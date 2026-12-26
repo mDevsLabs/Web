@@ -2,6 +2,7 @@ import { randomBytes } from "node:crypto";
 import { readFileSync } from "node:fs";
 import type * as readline from "node:readline/promises";
 import { z } from "zod";
+import { listLocalMusicTracks } from "../lib/music/local-catalog";
 import {
   formatMusicDuration,
   MUSIC_MOODS,
@@ -13,9 +14,9 @@ import { tui } from "./admin-tui";
 /**
  * Module CLI d'administration de mAI Music (`scripts/admin.ts`).
  *
- * Permet d'ajouter, modifier, publier, supprimer et importer en masse des
- * pistes audio (URL HTTPS `.mp3` + URL pochette image) ainsi que des playlists
- * officielles mAI directement en base de données.
+ * Permet d'ajouter, modifier, publier, supprimer, synchroniser le catalogue
+ * local (`public/music/*.mp3`) et importer en masse des pistes audio (URL HTTPS
+ * `.mp3` + URL pochette image) ainsi que des playlists officielles mAI en base.
  */
 
 const httpsUrlSchema = z
@@ -28,7 +29,6 @@ const httpsUrlSchema = z
 
 export const adminMusicTrackInputSchema = z.object({
   album: z.string().trim().max(160).nullable().optional(),
-  artist: z.string().trim().min(1).max(160).default("mAI Studio"),
   audioUrl: httpsUrlSchema,
   bpm: z.number().int().min(30).max(300).nullable().optional(),
   coverGifUrl: httpsUrlSchema.nullable().optional(),
@@ -105,7 +105,6 @@ function parseCliFlags(params: readonly string[]): Record<string, string> {
 }
 
 type DbTrackSummary = {
-  artist: string;
   bpm: number | null;
   coverGifUrl: string | null;
   durationSeconds: number;
@@ -129,14 +128,13 @@ export async function upsertMusicTrack(raw: unknown): Promise<{
 
   const rows = (await sql`
     INSERT INTO "MusicTrack" (
-      "slug", "title", "artist", "album", "genre", "mood", "bpm",
+      "slug", "title", "album", "genre", "mood", "bpm",
       "durationSeconds", "audioUrl", "coverImageUrl", "coverGifUrl",
       "description", "tags", "isFeatured", "isPublished", "updatedAt"
     )
     VALUES (
       ${slug},
       ${parsed.title},
-      ${parsed.artist},
       ${parsed.album ?? null},
       ${parsed.genre},
       ${parsed.mood.toLowerCase()},
@@ -153,7 +151,6 @@ export async function upsertMusicTrack(raw: unknown): Promise<{
     )
     ON CONFLICT ("slug") DO UPDATE SET
       "title" = EXCLUDED."title",
-      "artist" = EXCLUDED."artist",
       "album" = EXCLUDED."album",
       "genre" = EXCLUDED."genre",
       "mood" = EXCLUDED."mood",
@@ -173,9 +170,94 @@ export async function upsertMusicTrack(raw: unknown): Promise<{
   return rows[0];
 }
 
+export async function syncLocalMusicTracksToDb(): Promise<{
+  synced: number;
+}> {
+  const locals = listLocalMusicTracks();
+  if (locals.length === 0) {
+    console.log(tui.dim("Aucun fichier .mp3 détecté dans public/music/."));
+    return { synced: 0 };
+  }
+
+  for (const track of locals) {
+    await sql`
+      INSERT INTO "MusicTrack" (
+        "id", "slug", "title", "album", "genre", "mood", "bpm",
+        "durationSeconds", "audioUrl", "coverImageUrl",
+        "description", "tags", "isFeatured", "isPublished", "updatedAt"
+      )
+      VALUES (
+        ${track.id},
+        ${track.slug},
+        ${track.title},
+        ${track.album},
+        ${track.genre},
+        ${track.mood.toLowerCase()},
+        ${track.bpm},
+        ${track.durationSeconds},
+        ${track.audioUrl},
+        ${track.coverImageUrl},
+        ${track.description},
+        ${JSON.stringify(track.tags)}::jsonb,
+        ${track.isFeatured},
+        true,
+        now()
+      )
+      ON CONFLICT ("slug") DO UPDATE SET
+        "title" = EXCLUDED."title",
+        "album" = EXCLUDED."album",
+        "genre" = EXCLUDED."genre",
+        "mood" = EXCLUDED."mood",
+        "bpm" = COALESCE(EXCLUDED."bpm", "MusicTrack"."bpm"),
+        "durationSeconds" = EXCLUDED."durationSeconds",
+        "audioUrl" = EXCLUDED."audioUrl",
+        "coverImageUrl" = EXCLUDED."coverImageUrl",
+        "description" = EXCLUDED."description",
+        "tags" = EXCLUDED."tags",
+        "isFeatured" = EXCLUDED."isFeatured" OR "MusicTrack"."isFeatured",
+        "isPublished" = true,
+        "updatedAt" = now()
+    `;
+    console.log(
+      tui.ok(
+        `  ✓ ${track.title} (${formatMusicDuration(track.durationSeconds)}${track.hasCover ? " · pochette MP3" : " · sans pochette"})`
+      )
+    );
+  }
+  console.log(
+    tui.bold(
+      `\nSynchronisation terminée : ${locals.length} piste(s) locale(s) alignée(s) en base.`
+    )
+  );
+  return { synced: locals.length };
+}
+
 async function listTracksCli(): Promise<DbTrackSummary[]> {
+  const locals = listLocalMusicTracks();
+  if (locals.length > 0) {
+    console.log(
+      tui.bold(
+        `\nCatalogue local prioritaire public/music (${locals.length}) :`
+      )
+    );
+    for (const [idx, row] of locals.entries()) {
+      const flags = [
+        row.isFeatured ? "vedette" : null,
+        row.hasCover ? "pochette MP3" : "sans pochette",
+      ]
+        .filter(Boolean)
+        .join(", ");
+      console.log(
+        `  ${String(idx + 1).padStart(2)}. ${tui.bold(row.title)} [${row.genre}/${row.mood}] ${formatMusicDuration(row.durationSeconds)} (${flags})`
+      );
+      console.log(
+        tui.dim(`      slug: ${row.slug} · fichier: ${row.fileName}`)
+      );
+    }
+  }
+
   const rows = (await sql`
-    SELECT "id", "slug", "title", "artist", "genre", "mood", "bpm",
+    SELECT "id", "slug", "title", "genre", "mood", "bpm",
            "coverGifUrl", "durationSeconds", "isFeatured", "isPublished",
            "playCount"
     FROM "MusicTrack"
@@ -184,11 +266,13 @@ async function listTracksCli(): Promise<DbTrackSummary[]> {
   `) as DbTrackSummary[];
 
   if (rows.length === 0) {
-    console.log(tui.dim("Aucune piste musicale en base pour le moment."));
+    console.log(tui.dim("\nAucune piste musicale en base pour le moment."));
     return rows;
   }
 
-  console.log(tui.bold(`\nCatalogue mAI Music (${rows.length} piste(s)) :`));
+  console.log(
+    tui.bold(`\nCatalogue en base PostgreSQL (${rows.length} piste(s)) :`)
+  );
   for (const [idx, row] of rows.entries()) {
     const flags = [
       row.isPublished ? "publiée" : "brouillon",
@@ -198,7 +282,7 @@ async function listTracksCli(): Promise<DbTrackSummary[]> {
       .filter(Boolean)
       .join(", ");
     console.log(
-      `  ${String(idx + 1).padStart(2)}. ${tui.bold(row.title)} — ${row.artist} [${row.genre}/${row.mood}] ${formatMusicDuration(row.durationSeconds)} · ${row.playCount} écoutes (${flags})`
+      `  ${String(idx + 1).padStart(2)}. ${tui.bold(row.title)} [${row.genre}/${row.mood}] ${formatMusicDuration(row.durationSeconds)} · ${row.playCount} écoutes (${flags})`
     );
     console.log(tui.dim(`      slug: ${row.slug} · id: ${row.id}`));
   }
@@ -340,8 +424,6 @@ async function addTrackInteractive(rl: readline.Interface): Promise<void> {
   console.log(tui.bold("\nAjout d'une piste mAI Music"));
   const title = (await rl.question("Titre : ")).trim();
   if (!title || isBackOrCancel(title)) return;
-  const artist =
-    (await rl.question("Artiste [mAI Studio] : ")).trim() || "mAI Studio";
   const album = (await rl.question("Album (facultatif) : ")).trim() || null;
   const audioUrl = (await rl.question("URL audio HTTPS (.mp3) : ")).trim();
   const coverRaw = (
@@ -369,7 +451,6 @@ async function addTrackInteractive(rl: readline.Interface): Promise<void> {
 
   const saved = await upsertMusicTrack({
     album,
-    artist,
     audioUrl,
     bpm: bpmRaw ? Number.parseInt(bpmRaw, 10) : null,
     coverGifUrl: coverGifRaw || null,
@@ -401,11 +482,15 @@ export async function runMusicManager(
     return;
   }
 
+  if (sub === "sync") {
+    await syncLocalMusicTracksToDb();
+    return;
+  }
+
   if (sub === "add") {
     const flags = parseCliFlags(params.slice(1));
     const saved = await upsertMusicTrack({
       album: flags.album ?? null,
-      artist: flags.artist || "mAI Studio",
       audioUrl: flags.audio || flags.audioUrl || "",
       bpm: flags.bpm ? Number.parseInt(flags.bpm, 10) : null,
       coverGifUrl: flags.gif || flags.coverGifUrl || null,
@@ -485,7 +570,8 @@ export async function runMusicManager(
       [
         "Usage mAI Music Admin :",
         "  bun admin music list",
-        '  bun admin music add --title "Titre" --audio "https://.../piste.mp3" [--cover "https://.../cover.jpg"] [--gif "https://.../cover.gif"] [--artist "mAI Studio"] [--genre "Électro"] [--mood "focus"] [--bpm 120] [--duration "3:15"] [--tags "synth,focus"] [--featured]',
+        "  bun admin music sync",
+        '  bun admin music add --title "Titre" --audio "https://.../piste.mp3" [--cover "https://.../cover.jpg"] [--gif "https://.../cover.gif"] [--genre "Électro"] [--mood "focus"] [--bpm 120] [--duration "3:15"] [--tags "synth,focus"] [--featured]',
         "  bun admin music set-gif <id|slug> <https://.../cover.gif|clear>",
         "  bun admin music import ./tracks.json",
         "  bun admin music delete <id|slug>",
@@ -497,7 +583,7 @@ export async function runMusicManager(
   let loop = true;
   while (loop) {
     console.log(tui.bold("\n◆ mAI Music — Gestion du catalogue"));
-    console.log("  1  Lister les musiques");
+    console.log("  1  Lister les musiques (public/music + base)");
     console.log(
       "  2  Ajouter / mettre à jour une musique (.mp3 + pochette / GIF)"
     );
@@ -505,6 +591,7 @@ export async function runMusicManager(
     console.log("  4  Associer ou retirer un GIF animé sur une piste");
     console.log("  5  Créer une playlist officielle mAI");
     console.log("  6  Supprimer une musique");
+    console.log("  7  Synchroniser public/music vers la base PostgreSQL");
     console.log("  0  Retour");
 
     const choice = (await rl.question("\nMusic › ")).trim().toLowerCase();
@@ -582,6 +669,9 @@ export async function runMusicManager(
             await deleteTrackByIdOrSlug(identifier);
           }
         }
+        await waitEnter(rl);
+      } else if (choice === "7") {
+        await syncLocalMusicTracksToDb();
         await waitEnter(rl);
       }
     } catch (error) {

@@ -1,55 +1,43 @@
-# Prompt-cache model
+# Modèle du cache de prompts
 
-Prompt-cache stability is critical. A provider caches the prefix of each request, and any byte that changes inside
-that prefix makes the next request pay for the whole prompt again. `prompt-cache.tear.ts` encodes the contract the
-instruction system keeps with the cache, and it should rarely change. Loosening an invariant or adding an allowed
-rebuild needs a deliberate decision and evidence that the change can't be avoided.
+La stabilité du cache de prompts est essentielle. Un fournisseur met en cache le préfixe de chaque requête, et le moindre octet modifié dans ce préfixe fait repayer tout le prompt à la requête suivante. `prompt-cache.tear.ts` encode le contrat que le système d'instructions respecte vis-à-vis du cache, et il devrait rarement changer. Assouplir un invariant ou ajouter une reconstruction autorisée demande une décision délibérée et la preuve que le changement est inévitable.
 
-## What it drives
+## Ce que le test pilote
 
-`harness.ts` runs the real session runner, instruction sources and instruction state over one database, with a fake
-provider that records each request and compiles it to the body that would be sent. The test picks seeded sequences of:
+`harness.ts` exécute le vrai moteur de session, les vraies sources d'instructions et leur état sur une seule base de données, avec un faux fournisseur qui enregistre chaque requête et la compile dans le corps qui serait envoyé. Le test choisit des séquences, issues d'une graine, comprenant :
 
-- steps, including a turn whose tool call edits `AGENTS.md` between two model calls
-- adding, removing, pinning, unpinning and redescribing Code Mode tools, top-level and namespaced
-- attaching and detaching MCP servers, changing their instructions, and flapping a server between two steps
-- `AGENTS.md` changes, agent switches (build, Plan, an agent with its own instructions), date rollover and hours passing
-- turning Code Mode off and on, compaction, forks, reverts
-- process restarts (state reloaded from the database) and plugin load-order changes
+- des étapes, dont un tour où un appel d'outil modifie `AGENTS.md` entre deux appels au modèle ;
+- l'ajout, le retrait, l'épinglage, le désépinglage et la redescription d'outils du Code Mode, au premier niveau ou dans un espace de noms ;
+- le rattachement et le détachement de serveurs MCP, la modification de leurs instructions et la coupure intermittente d'un serveur entre deux étapes ;
+- des changements d'`AGENTS.md`, des changements d'agent (build, Plan, un agent avec ses propres instructions), le passage à une nouvelle date et l'écoulement des heures ;
+- la désactivation et la réactivation du Code Mode, le compactage, les bifurcations et les retours en arrière ;
+- des redémarrages du processus (état rechargé depuis la base) et des changements d'ordre de chargement des plugins.
 
 ## Invariants
 
-Checked on the provider request bytes after every step:
+Vérifiés sur les octets de la requête au fournisseur après chaque étape :
 
-1. **prefix-stable**: each request resends the previous request's messages byte for byte and appends. Text appended to
-   the last message already sent counts as appending, since providers cache a token prefix. A revert keeps the prefix
-   up to the reverted prompt, and a fork's first request keeps its parent's up to the fork point.
-2. **view-equals-truth**: the baseline in the request plus the update notices in it, folded in order, equal a fresh
-   read of every instruction source. A difference the source would render as nothing doesn't count.
-3. **no-op-silence**: a notice only names sources an action could have changed. A flap that ends before the next step
-   and a plugin reorder send nothing.
-4. No contradictions after a revert or fork: the fork and the reverted session are held to 2 and 3 like any other.
-5. **restart-determinism**: after a restart, 1 and 3 hold as if nothing happened.
+1. **prefix-stable** : chaque requête renvoie à l'octet près les messages de la précédente, puis ajoute à la suite. Un texte ajouté au dernier message déjà envoyé compte comme un ajout, puisque les fournisseurs mettent en cache un préfixe de jetons. Un retour en arrière conserve le préfixe jusqu'au prompt concerné, et la première requête d'une bifurcation conserve celui de son parent jusqu'au point de bifurcation.
+2. **view-equals-truth** : la base de référence de la requête, complétée dans l'ordre par les avis de mise à jour qu'elle contient, est égale à une lecture neuve de chaque source d'instructions. Une différence que la source n'afficherait pas ne compte pas.
+3. **no-op-silence** : un avis ne nomme que les sources qu'une action a pu changer. Une coupure terminée avant l'étape suivante et un réordonnancement de plugins n'envoient rien.
+4. Aucune contradiction après un retour en arrière ou une bifurcation : la session bifurquée et la session revenue en arrière respectent les points 2 et 3 comme les autres.
+5. **restart-determinism** : après un redémarrage, les points 1 et 3 restent vrais comme si de rien n'était.
 
-## Allowed rebuilds
+## Reconstructions autorisées
 
-Counted as `allowed-rebuild` events, never as failures:
+Comptées comme des événements `allowed-rebuild`, jamais comme des échecs :
 
-- **compaction**: the history before it becomes a summary and the instruction baseline is rendered fresh.
-- **tool definitions**: the set of directly callable tools changed (Code Mode turned off or on, or an agent's
-  permissions changing direct tools while Code Mode is off). Tool definitions come before everything else in a
-  request, and the system prompt names the direct tools, so this can't keep the cache. The conversation after the
-  system prompt is still checked.
+- **compactage** : l'historique antérieur devient un résumé et la base d'instructions est recalculée ;
+- **définitions d'outils** : l'ensemble des outils appelables directement a changé (Code Mode désactivé ou activé, ou permissions d'un agent modifiant les outils directs quand le Code Mode est désactivé). Les définitions d'outils précèdent tout le reste dans une requête et le prompt système nomme les outils directs : le cache ne peut donc pas être conservé. La conversation qui suit le prompt système reste vérifiée.
 
-A deploy that changes how instructions render, and decoding a catalog stored in the legacy format, also rebuild the
-baseline once. They aren't modeled here.
+Un déploiement qui change le rendu des instructions, ainsi que le décodage d'un catalogue stocké dans l'ancien format, reconstruisent aussi la base une fois. Ces cas ne sont pas modélisés ici.
 
-## Running
+## Exécution
 
-From `packages/core`:
+Depuis `packages/core` :
 
 ```sh
-bun run test:tear                       # the fixed-seed budget CI runs
-bun run test:tear:long                  # ten minutes of seeds
+bun run test:tear  # le budget à graines fixes exécuté par la CI
+bun run test:tear:long    # dix minutes de graines
 bunx tear test test/instructions/cache/prompt-cache.tear.ts --replay <token>
 ```

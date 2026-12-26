@@ -693,7 +693,6 @@ export function MusicPlayerProvider({ children }: { children: ReactNode }) {
     if (typeof MediaMetadata !== "undefined") {
       ms.metadata = new MediaMetadata({
         album: currentTrack.album ?? "mAI Music",
-        artist: currentTrack.artist,
         artwork: currentTrack.coverSrc
           ? [{ sizes: "512x512", src: currentTrack.coverSrc }]
           : [],

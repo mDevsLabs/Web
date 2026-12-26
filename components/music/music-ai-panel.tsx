@@ -389,8 +389,7 @@ function TrackSelectionCard({
                   {track.title}
                 </p>
                 <p className="truncate text-[10.5px] text-muted-foreground">
-                  {track.artist} · {track.genre} ·{" "}
-                  {formatMusicDuration(track.durationSeconds)}
+                  {track.genre} · {formatMusicDuration(track.durationSeconds)}
                 </p>
               </div>
               <Button

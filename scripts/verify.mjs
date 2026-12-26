@@ -1,14 +1,14 @@
 #!/usr/bin/env node
 
 /**
- * Pipeline de vérification unifiée (`pnpm verify`) pour tout le monorepo mAI.
+ * Pipeline de vérification unifiée (`pnpm verify`) alignée sur les contrôles
+ * exécutés par `.github/workflows/build.yml`.
  *
  * Exécute strictement en séquence (jamais deux commandes lourdes en parallèle)
  * avec un plafond mémoire de 2,5 Go :
- *  1. Biome / lint (racine, apps/code, apps/vibe)
- *  2. Typecheck (racine, packages/icons, packages/ui, apps/vibe,
- *     apps/desktop, apps/mobile, apps/code/packages/* bun check + tsc)
- *  3. Tests (Vitest racine --maxWorkers=3, apps/code/packages/*)
+ *  1. Biome (racine, apps/code)
+ *  2. Typecheck (racine, apps/desktop, apps/code/packages/* bun check + tsc)
+ *  3. Tests (Vitest racine --maxWorkers=3, sélection CI apps/code)
  *  4. Build (Vibe uniquement — jamais `next build` en local)
  *
  * Plafond mémoire 2,5 Go (2560 Mo) :
@@ -37,6 +37,7 @@ const GO_GC = "50";
 const GO_MAX_PROCS = "2";
 const LOCK_FILE = "/tmp/mai-heavy.lock";
 
+const BUN_BIN = process.platform === "win32" ? "bun.exe" : "bun";
 const PNPM_BIN = process.platform === "win32" ? "pnpm.cmd" : "pnpm";
 const NODE_BIN = process.execPath;
 
@@ -122,7 +123,7 @@ function wrapWithMemoryLimit(cmd, args) {
 
 /** @type {Array<{ label: string; cmd: string; args: string[]; cwd?: string }>} */
 const STEPS = [
-  // 1. Lint & Format (Biome / Ultracite / Oxlint)
+  // 1. Lint & Format (aligné sur build.yml : quality + code-check)
   {
     args: ["run", "check"],
     cmd: PNPM_BIN,
@@ -133,13 +134,8 @@ const STEPS = [
     cmd: PNPM_BIN,
     label: "Biome (apps/code)",
   },
-  {
-    args: ["--dir", "apps/vibe", "run", "check"],
-    cmd: PNPM_BIN,
-    label: "Lint Oxlint (apps/vibe)",
-  },
 
-  // 2. Typecheck (tous dépôts et applications)
+  // 2. Typecheck (aligné sur build.yml : quality, desktop `tsc`, code-check)
   {
     args: [
       path.join(ROOT_DIR, "node_modules/typescript/bin/tsc"),
@@ -150,29 +146,9 @@ const STEPS = [
     label: "Typecheck (mAI Web Next.js)",
   },
   {
-    args: ["--dir", "packages/icons", "run", "typecheck"],
-    cmd: PNPM_BIN,
-    label: "Typecheck (packages/icons)",
-  },
-  {
-    args: ["--dir", "packages/ui", "run", "typecheck"],
-    cmd: PNPM_BIN,
-    label: "Typecheck (packages/ui)",
-  },
-  {
-    args: ["--dir", "apps/vibe", "run", "typecheck"],
-    cmd: PNPM_BIN,
-    label: "Typecheck (apps/vibe)",
-  },
-  {
     args: ["--dir", "apps/desktop", "run", "typecheck"],
     cmd: PNPM_BIN,
     label: "Typecheck (apps/desktop)",
-  },
-  {
-    args: ["--dir", "apps/mobile", "run", "typecheck"],
-    cmd: PNPM_BIN,
-    label: "Typecheck (apps/mobile)",
   },
   {
     args: [
@@ -199,7 +175,7 @@ const STEPS = [
     label: "Typecheck tsc (apps/code/packages/*)",
   },
 
-  // 3. Tests unitaires
+  // 3. Tests unitaires (aligné sur build.yml : quality + code-check)
   {
     args: [
       path.join(ROOT_DIR, "node_modules/vitest/vitest.mjs"),
@@ -210,18 +186,58 @@ const STEPS = [
     label: "Tests unitaires Vitest (racine)",
   },
   {
+    args: ["test"],
+    cmd: BUN_BIN,
+    cwd: path.join(ROOT_DIR, "apps/code/packages/auth"),
+    label: "Tests (apps/code/packages/auth)",
+  },
+  {
+    args: ["run", "test"],
+    cmd: BUN_BIN,
+    cwd: path.join(ROOT_DIR, "apps/code/packages/ai"),
+    label: "Tests (apps/code/packages/ai)",
+  },
+  {
     args: [
-      "--dir",
-      "apps/code",
-      "--filter",
-      "./packages/*",
-      "--workspace-concurrency=1",
-      "--if-present",
       "run",
-      "test",
+      "script/test.ts",
+      "test/plugin/provider-mai.test.ts",
+      "test/tool-mai.test.ts",
     ],
-    cmd: PNPM_BIN,
-    label: "Tests (apps/code/packages/*)",
+    cmd: BUN_BIN,
+    cwd: path.join(ROOT_DIR, "apps/code/packages/core"),
+    label: "Tests ciblés (apps/code/packages/core)",
+  },
+  {
+    args: ["test", "test/mai-auth-routes.test.ts"],
+    cmd: BUN_BIN,
+    cwd: path.join(ROOT_DIR, "apps/code/packages/server"),
+    label: "Tests ciblés (apps/code/packages/server)",
+  },
+  // Englobe aussi les 5 fichiers ciblés de build.yml (job code-check).
+  {
+    args: ["run", "test"],
+    cmd: BUN_BIN,
+    cwd: path.join(ROOT_DIR, "apps/code/packages/cli"),
+    label: "Tests (apps/code/packages/cli)",
+  },
+  {
+    args: [
+      "test",
+      "test/cli/tui/dialog-integration.test.tsx",
+      "test/feature-plugins/sidebar-footer.test.tsx",
+      "test/util/tool-display.test.ts",
+      "test/util/presentation.test.ts",
+    ],
+    cmd: BUN_BIN,
+    cwd: path.join(ROOT_DIR, "apps/code/packages/tui"),
+    label: "Tests ciblés (apps/code/packages/tui)",
+  },
+  {
+    args: ["run", "test"],
+    cmd: BUN_BIN,
+    cwd: path.join(ROOT_DIR, "apps/code/packages/ui"),
+    label: "Tests (apps/code/packages/ui)",
   },
 
   // 4. Build (Vibe uniquement — jamais de next build en local)
@@ -229,11 +245,6 @@ const STEPS = [
     args: ["--dir", "apps/vibe", "run", "build"],
     cmd: PNPM_BIN,
     label: "Build Vite + tsc (apps/vibe)",
-  },
-  {
-    args: [path.join(ROOT_DIR, "scripts/build-vibe-css.mjs")],
-    cmd: NODE_BIN,
-    label: "Génération CSS Vibe",
   },
 ];
 

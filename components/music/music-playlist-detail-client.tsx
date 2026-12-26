@@ -348,7 +348,8 @@ export function MusicPlaylistDetailClient({
                       {track.title}
                     </p>
                     <p className="truncate text-[11px] text-muted-foreground">
-                      {track.artist} · {track.genre}
+                      {track.genre} ·{" "}
+                      {formatMusicDuration(track.durationSeconds)}
                     </p>
                   </div>
                   <Button

@@ -21,6 +21,8 @@ describe("CLI scripts/admin-music.ts", () => {
       "nuit",
     ]);
 
+    expect("artist" in adminMusicTrackInputSchema.shape).toBe(false);
+
     const ok = adminMusicTrackInputSchema.safeParse({
       audioUrl: "https://media.exemple.com/tracks/horizon.mp3",
       coverGifUrl: "https://media.exemple.com/covers/horizon.gif",
@@ -31,6 +33,7 @@ describe("CLI scripts/admin-music.ts", () => {
       title: "Horizon mAI",
     });
     expect(ok.success).toBe(true);
+    expect(ok.data && "artist" in ok.data).toBe(false);
 
     const badGif = adminMusicTrackInputSchema.safeParse({
       audioUrl: "https://media.exemple.com/tracks/horizon.mp3",

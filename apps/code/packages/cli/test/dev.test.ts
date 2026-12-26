@@ -61,7 +61,7 @@ describe("mai dev commands & upstream status", () => {
           "--dir",
           repo,
           "--add",
-          "printf 'cli-dev-ok'",
+          "echo cli-dev-ok",
           "--label",
           "Ping Dev",
           "--pin",
@@ -79,7 +79,7 @@ describe("mai dev commands & upstream status", () => {
       expect(runRes.exitCode).toBe(0)
       const runPayload = JSON.parse(runRes.stdout) as { exitCode: number; stdout: string }
       expect(runPayload.exitCode).toBe(0)
-      expect(runPayload.stdout).toBe("cli-dev-ok")
+      expect(runPayload.stdout.trim()).toBe("cli-dev-ok")
     } finally {
       rmSync(tmp, { recursive: true, force: true })
     }

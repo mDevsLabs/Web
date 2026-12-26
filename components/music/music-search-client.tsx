@@ -78,7 +78,7 @@ export function MusicSearchClient() {
       <header className="space-y-1">
         <h1 className="text-2xl font-bold tracking-tight">Recherche</h1>
         <p className="text-sm text-muted-foreground">
-          Parcourez les musiques mAI par titre, artiste, genre, ambiance ou BPM.
+          Parcourez les musiques mAI par titre, genre, ambiance, mot-clé ou BPM.
         </p>
       </header>
 
@@ -90,7 +90,7 @@ export function MusicSearchClient() {
               aria-label="Rechercher une musique mAI"
               className="field-input w-full pl-9 text-sm"
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="Titre, artiste, genre, mot-clé…"
+              placeholder="Titre, genre, ambiance, mot-clé…"
               type="search"
               value={query}
             />

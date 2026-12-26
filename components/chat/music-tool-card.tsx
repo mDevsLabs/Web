@@ -122,8 +122,7 @@ export function MusicToolCard({
                   {track.title}
                 </p>
                 <p className="truncate text-[11px] text-muted-foreground">
-                  {track.artist} · {track.genre} ·{" "}
-                  {formatMusicDuration(track.durationSeconds)}
+                  {track.genre} · {formatMusicDuration(track.durationSeconds)}
                 </p>
               </div>
               <Button

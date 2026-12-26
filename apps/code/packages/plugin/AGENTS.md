@@ -1,9 +1,7 @@
-# Plugin Package Guide
+# Guide du paquet `plugin`
 
-- The server SDK has two versions: Effect and Promise. `src/tui/` is the TUI SDK.
-- In the Effect version, every domain must extend the corresponding Effect API client interface from `@mdevs/mai-client/effect/api`.
-- Do not redefine functions that already exist on the Effect API client interface.
-- Plugin domains add only the additional functions that make sense in the plugin context.
-- `gui-experimental/tsconfig.json` is committed here; the four generated Psychoscript desktop GUI authoring files (`mai.d.ts`, `types/plugin.d.ts`, `types/ui.d.ts`, `plugin.schema.json`) are gitignored in this package and copied from `packages/desktop/plugins/` by `script/sync-gui-types.ts` during `bun run build` and `bun run pack`. Never edit those generated files by hand: regenerate the canonical copies from `packages/desktop` with `cargo run -p mai-plugin-spec -- --write` (enforced by `packages/desktop/scripts/tables-check.sh`).
-- Psychoscript plugin folders can place a scoped `tsconfig.json` extending `@mdevs/mai-plugin/gui-experimental/tsconfig.json` so `@mdevs/mai-plugin` and `@mdevs/mai-ui` resolve to Psychoscript declarations inside that folder without affecting ESM server/TUI imports (packages export `./gui-experimental` pointing directly to `plugin.toml` on mAI Code Desktop; there is no dual export).
-- GUI authoring artifacts never load in the server or TUI runtime; `runtime-modules.ts` skips `gui/` and `gui-experimental/` so the CLI bundle does not grow.
+- Le SDK serveur existe en deux versions : Effect et Promise. `src/tui/` contient le SDK de la TUI.
+- Dans la version Effect, chaque domaine doit étendre l'interface correspondante du client d'API Effect, issue de `@mdevs/mai-client/effect/api`.
+- Ne redéfinissez pas les fonctions qui existent déjà sur l'interface du client d'API Effect.
+- Les domaines de plugins n'ajoutent que les fonctions supplémentaires qui ont un sens dans le contexte d'un plugin.
+- Les artefacts de création d'interface ne sont jamais chargés par le serveur ni par la TUI : `runtime-modules.ts` ignore `gui/` et `gui-experimental/` pour que le bundle de la CLI ne grossisse pas.

@@ -15,8 +15,10 @@ import {
 /**
  * Schéma de la sous-application mAI Music :
  * - `MusicTrack` : catalogue des pistes créées par mAI (audio .mp3 en URL HTTPS
- *   + pochette image en URL HTTPS), alimenté directement en base ou via
- *   `scripts/admin.ts`.
+ *   ou sentinel local `public/music/`, pochette image ou extraite du MP3),
+ *   alimenté prioritairement par `public/music/` puis en base ou via
+ *   `scripts/admin.ts`. La colonne historique `artist` est conservée en base
+ *   pour compatibilité additive mais n'est plus exposée ni modifiée par l'app.
  * - `MusicPlaylist` & `MusicPlaylistTrack` : playlists officielles mAI et
  *   playlists personnelles avec partage public par jeton (`shareToken`).
  * - `MusicFavorite` & `MusicPlayHistory` : titres aimés et historique d'écoute

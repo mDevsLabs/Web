@@ -208,8 +208,7 @@ export function MusicHomeClient({
                 {heroTrack.title}
               </h1>
               <p className="text-sm text-muted-foreground">
-                {heroTrack.artist} · {heroTrack.genre} ·{" "}
-                {labelForMood(heroTrack.mood)}
+                {heroTrack.genre} · {labelForMood(heroTrack.mood)}
                 {heroTrack.bpm ? ` · ${heroTrack.bpm} BPM` : ""} ·{" "}
                 {formatMusicDuration(heroTrack.durationSeconds)}
               </p>
@@ -361,7 +360,7 @@ export function MusicHomeClient({
                     {track.title}
                   </p>
                   <p className="truncate text-xs text-muted-foreground">
-                    {track.artist} · {track.genre}
+                    {track.genre} · {formatMusicDuration(track.durationSeconds)}
                     {track.bpm ? ` · ${track.bpm} BPM` : ""}
                   </p>
                 </div>

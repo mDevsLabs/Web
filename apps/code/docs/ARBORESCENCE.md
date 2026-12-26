@@ -152,22 +152,6 @@ catalogue, `search`/`scanTools`, OpenAPI, hooks, limite d'appels.
 
 ## 4. Interfaces
 
-### `app` — `@mdevs/mai-app`
-
-Interface Web et de bureau (SolidJS + Vite). `src/runtime/` (serveur, i18n,
-persistance, `persistence/README.md`), `src/session/` (timeline, composeur,
-revue), `src/composer/`, `src/home/`, `src/new-session/`, `src/settings/`
-(général, apparence, raccourcis, agents, greffons), `src/shell/`,
-`src/servers/`, `src/workspaces/`, `src/automations/`, `src/usage/`,
-`src/voice/`, `src/secrets/`, `src/providers/`, `src/assets/` (vide : les
-polices viennent du design system `@mdevs/ui`).
-`e2e/` : `regression/` (suites gardiennes), `utils/` (harnais, serveur simulé),
-`stability/`, et `QUARANTINE.md` pour les cas instables. `perf/` : 13
-benchmarks strobe (`README.md`).
-`AGENTS.md` : oui, le plus complet du dépôt — priorités, machines à états,
-Suspense, typographie, polices, indicateurs, défilement, stabilité de la
-timeline, i18n, tests.
-
 ### `ui` — `@mdevs/mai-ui`
 
 Design system : `src/components/`, `src/forms/`, `src/overlays/`,
@@ -175,15 +159,6 @@ Design system : `src/components/`, `src/forms/`, `src/overlays/`,
 `src/typography/`, `src/theme/`, `src/styles/`, `src/icons/` (catalogue),
 `src/i18n/` (dictionnaire anglais), `src/hooks/`, `src/lab/`.
 `AGENTS.md` : oui.
-
-### `session-ui` — `@mdevs/mai-session-ui`
-
-Composants de session partagés par l'application et les greffons :
-`src/timeline/` et `src/timeline-next/` (projection, rangées, défilement),
-`src/message/`, `src/components/` (markdown, diff, outils, copie),
-`src/tools/`, `src/sources/`, `src/media/`, `src/pierre/` (surlignage et
-diff), `src/context/`, `src/styles/`, `src/v2/`.
-`AGENTS.md` : oui — localisation, machines à états, typographie, stabilité.
 
 ### `tui` — `@mdevs/mai-tui`
 
@@ -214,14 +189,6 @@ alias racine `login`, `register`, `logout`, `whoami`, `usage`), `session`
 `heap-dump`, `paths`).
 `AGENTS.md` : oui, court.
 
-### `desktop` — `@mdevs/mai-desktop`
-
-Enveloppe Electron. `src/main/` (cycle de vie, fenêtres, IPC, greffons,
-stockage SQLite, mise à jour), `src/preload/` (pont `window.electron`),
-`src/renderer/` (montage de l'application, API MessagePort), `src/shared/`.
-`script/` : `build.ts`, `pack.ts`, `dev.ts`, `migration.ts`, `picker.ts`.
-`perf/startup.bench.ts`. `AGENTS.md` : oui — tests, IPC, i18n des menus natifs.
-
 ### `plugin` — `@mdevs/mai-plugin`
 
 SDK de greffons. `src/effect/` et `src/promise/` (serveur), `src/tui/`,
@@ -230,35 +197,23 @@ et les modules internes `host`, `builtin`). `src/runtime-modules.ts` évite de
 charger `gui/` dans le serveur et la TUI.
 `AGENTS.md` : oui.
 
-### `gui-plugins` — `@mdevs/mai-gui-plugins`
-
-Greffons d'interface **intégrés**, un dossier par greffon : `browser`,
-`terminal`, `file`, `review`, `sources`, `ssh`, `wsl`, `pairing`, `updater`,
-`mcp-app`, `microsoft-office`, `goal`, `btw`, `debug`, `details`, `context`.
-`src/renderer.ts` et `src/main.ts` listent les greffons ; `src/schemes.ts`
-déclare les schémas d'URL avant Electron.
-`AGENTS.md` : oui, et `README.md` est le guide d'auteur.
-
 ### `plugin-browser` — `@mdevs/mai-plugin-browser`
 
 Navigateur intégré : `proxy.ts`, `tunnel.ts`, `machine.ts` (états),
 `egress-policy.ts` (destinations autorisées), `files.ts`, `preview-path.ts`,
 `stream.ts` (multiplexage des flux), `tools.ts` (outils exposés à l'agent).
 
-### `theme`, `nav-menus`
+### `theme`
 
-`theme/src/tui/` : thèmes du terminal. `nav-menus/src/` : `brand.ts`,
-`index.ts`, `nav-menus.css` (styles et marque des menus).
+`theme/src/tui/` : thèmes du terminal.
 
 ## 5. Rendu de contenu
 
 | Paquet       | Dossiers                                                                                             | Rôle                                                                              |
 | ------------ | ---------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------- |
-| `patchmark`  | `src/` : `blocks.ts`, `inline.ts`, `stream.ts`, `heal.ts`, `html.ts`, `entities.ts`                  | Rendu et réparation du markdown en flux (parties incomplètes tolérées).           |
 | `merman`     | `src/core/`, `flowchart/`, `sequence/`, `gantt/`, `state/`, `timeline/`, `gitgraph/`, `test/`        | Rendu de diagrammes Mermaid, disposition et palette.                              |
 | `latex`      | `src/parser.ts`, `layout.ts`, `render.ts`, `inline.ts`, `markdown.ts`, `limits.ts`                   | Rendu LaTeX pour la TUI et l'interface.                                           |
 | `simulation` | `src/backend/`, `src/frontend/`, `src/protocol/`, `manifest.ts`, `recording.ts`, `control-server.ts` | Scénarios reproductibles (même entrée, même sortie) pour la TUI et l'application. |
-| `locale`     | `src/index.ts`                                                                                       | Liste des locales, négociation `Accept-Language`, cookie, sens RTL.               |
 
 ## 6. Ce que git ignore
 
@@ -273,23 +228,8 @@ source de vérité.
 
 ## 7. Points d'attention constatés
 
-Trois restes de l'amont ne fonctionnent plus dans ce fork, et un garde-fou est
-volontaire. Signalés ici pour éviter d'y perdre du temps :
+Un garde-fou est volontaire. Signalé ici pour éviter d'y perdre du temps :
 
-- `packages/app` et `packages/session-ui` déclarent `test:components`
-  (`playwright.components.config.ts`). Ce fichier de configuration **n'existe
-  pas** : le script échoue. Les tests d'interface passent par `e2e/regression/`.
-- Plusieurs `AGENTS.md` hérités (`gui-plugins`, `plugin`) citent
-  `packages/app/component-tests/` et `bun run lint`. Ce dossier et ce script
-  **n'existent pas** : le lint Biome est désactivé pour `apps`, et la
-  vérification passe par `bun run typecheck`.
-- La section « Fonts » de `packages/app/AGENTS.md` décrit des fichiers
-  OpenMono dans `src/assets/fonts` qui **n'existent plus** : `packages/app/src`
-  ne contient aucun `@font-face` et son dossier `assets/` est vide. Inter est
-  livrée par `@mdevs/ui` (racine mAI : `packages/ui/src/styles.css`,
-  `packages/ui/src/fonts/`). `packages/ui/src/assets/fonts` contient bien un
-  `JetBrainsMonoNerdFontMono-Regular.woff2`, mais aucun `@font-face` ne le
-  référence. Les trois rôles restent, en variables CSS.
 - `bunfig.toml` pointe `[test] root` vers `./do-not-run-tests-from-root`, un
   dossier absent **exprès** : c'est le garde-fou qui empêche `bun test` de
   partir de la racine. Ne pas le créer.

@@ -24,10 +24,10 @@ l'utilisateur est la seule exception possible.
 ### Interdits
 
 - **Aucun build en local** : ni `pnpm build`, ni `build:*`, ni `desktop:build`,
-  ni `next build`, `vite build` ou `electron-builder`. La CI construit
-  (détail : § 8.0).
-- **Aucune commande lourde sans plafond de 2 Go de RAM**, et **jamais deux
-  commandes lourdes en même temps** (§ 8.0).
+  ni `next build`, `vite build` ou `electron-builder`. La CI construit. Seule
+  exception : les étapes lancées par `bun verify` (§ 8.0).
+- **Une seule vérification, à la fin** : `bun verify`, sans autre commande de
+  contrôle avant ou à côté (§ 8.0).
 - **Aucune opération Git perturbante** : rester sur la branche ouverte ; pas de
   nouvelle branche, `stash`, `reset`, `checkout -- <fichier>` ni push forcé.
   L'arbre contient souvent du travail en cours : ne jamais annuler, reformater
@@ -46,7 +46,7 @@ l'utilisateur est la seule exception possible.
    présente avant d'en créer ou d'en ajouter.
 4. **Modifier peu** : un changement ciblé, sans refonte opportuniste. Dans un
    fichier généré, corriger la source puis relancer son générateur.
-5. **Vérifier** : appliquer le tableau du § 8.0, du plus ciblé au plus large.
+5. **Vérifier** : lancer `bun verify` une fois les modifications terminées (§ 8.0).
 6. **Rendre compte** : ce qui a changé, ce qui a été vérifié, ce qui ne l'a pas
    été et pourquoi.
 
@@ -57,7 +57,7 @@ l'utilisateur est la seule exception possible.
 - [ ] Un correctif de bug ou une règle métier est couvert par un test.
 - [ ] Les contrôles d'accès, de forfait et de quota sont faits côté serveur.
 - [ ] L'interface est en français, responsive, et correcte en clair et en sombre.
-- [ ] Les vérifications du § 8.0 passent, ou leur absence est signalée.
+- [ ] `bun verify` passe, ou son absence est signalée.
 - [ ] `git diff` ne contient que des changements voulus, sans secret ni débogage.
 
 ---
@@ -427,7 +427,7 @@ psql "$DATABASE_URL" -c "SELECT id, username FROM users WHERE username ~ '^[0-9]
   ignorer ou affaiblir un test pour le faire passer.
 - **Pas de code mort** : ni code commenté, ni `console.log` de débogage, ni
   abstraction « au cas où ».
-- Avant de dire « fini » : appliquer les vérifications du § 8.0.
+- Avant de dire « fini » : lancer la vérification finale du § 8.0.
 
 ### 7.1 Notifications: une table, deux applications
 
@@ -519,72 +519,28 @@ par compte côté serveur: la ligne d'un autre compte ne matche jamais.
 
 ## 8. Commandes
 
-### 8.0 Vérifier sans saturer la machine
+### 8.0 Vérification finale unique
 
-Trois règles, sans exception implicite :
-
-1. **Zéro build local.** Le job qualité de `build.yml` (push sur `main` et
-   `canary`) et `pr-audit.yml` (pull requests) construisent l'application. Si un
-   doute ne peut être levé que par un build, le dire au lieu de le lancer.
-2. **2 Go maximum** par commande lourde, processus enfants compris.
-3. **Une seule commande lourde à la fois.** Pas de `&`, pas de terminaux ni
-   d'appels d'outils parallèles. Arrêter `pnpm dev` avant une vérification
-   lourde. Les lectures et recherches, elles, peuvent être parallèles.
-
-Sont **lourds** : `tsc`, Vitest, Biome, Playwright, `next dev`,
-`pnpm install` et `drizzle-kit`.
-
-#### Le lanceur `run2g` (Linux)
-
-`systemd-run` plafonne la mémoire par cgroup ; `flock` met en attente toute
-seconde commande lourde. Chaque appel de shell repart à zéro : redéfinir la
-fonction dans le **même** appel que la commande.
+Une fois toutes les modifications terminées, lancer une seule commande à la
+racine :
 
 ```bash
-run2g() {
-  flock -w 600 /tmp/mai-heavy.lock \
-    systemd-run --user --scope --quiet -p MemoryMax=2G -p MemorySwapMax=0 "$@"
-}
-
-# Lint et format des fichiers modifiés (ajouter --write pour corriger)
-run2g node node_modules/@biomejs/biome/bin/biome check <fichiers>
-
-# Tests ciblés, un seul worker
-run2g node node_modules/vitest/vitest.mjs run --maxWorkers=1 <fichiers.test.ts>
-
-# Tests liés aux fichiers modifiés
-run2g node node_modules/vitest/vitest.mjs related --run --maxWorkers=1 <fichiers>
-
-# Types de tout le projet (incrémental)
-run2g node --max-old-space-size=1536 node_modules/typescript/bin/tsc --noEmit
+bun verify
 ```
 
-- Contrôler `free -m` avant `tsc` ou une suite complète. Le plafond ne réserve
-  pas la mémoire : sous 2 Go disponibles, s'en tenir aux contrôles ciblés.
-- **Code 137** : plafond dépassé, processus tué. Ce n'est ni un succès ni une
-  erreur du code. Réduire le périmètre, **ne pas relever le plafond**, et
-  signaler la vérification comme non faite ; la CI prendra le relais.
-- Enchaîner avec `&&`, jamais avec `&`. Ne pas relancer une commande identique
-  sans avoir changé quelque chose.
-- `scripts/run-with-memory-limit.mjs` ne fonctionne que sous **Windows**.
+Elle exécute le script `verify` de `package.json` (`scripts/verify.mjs`) : lint,
+types, tests, build de Vibe et génération de son CSS, étape par étape.
+
+- **Ne pas limiter la RAM soi-même** (ni `run2g`, ni `systemd-run`, ni
+  `NODE_OPTIONS`) : le script gère déjà le plafond mémoire.
+- **Aucune autre vérification** à lancer séparément (Biome, `tsc`, Vitest).
+- Arrêter `pnpm dev` avant de la lancer.
+- En cas d'échec, corriger la cause puis relancer `bun verify`. Ne pas la
+  relancer sans avoir changé quelque chose.
+- **Code 137** : plafond mémoire dépassé. Ce n'est ni un succès ni une erreur du
+  code : signaler la vérification comme non faite.
 - Node doit correspondre à `.nvmrc` ; vérifier `node --version` en cas d'erreur
-  inattendue. Si `pnpm` est introuvable, utiliser `corepack pnpm <script>` : la
-  version est épinglée par `packageManager` dans `package.json`.
-
-#### Que vérifier selon le changement
-
-| Changement | Vérifications locales |
-|---|---|
-| Documentation seule | relecture du diff |
-| Style ou composant | Biome ciblé, puis `tsc` |
-| Logique `lib/`, route API, Server Action | Biome ciblé, tests liés, puis `tsc` |
-| Forfait, quota, authentification, sécurité | idem, plus les tests du domaine dans `tests/unit/` |
-| Schéma ou migration | idem, plus `db:check` et relecture du SQL et du journal (§ 6.1) |
-| Fichier généré | générateur concerné, puis relecture du diff produit |
-| Parcours utilisateur complet | test Playwright ciblé, **uniquement à la demande** : il lance aussi `pnpm dev` et des navigateurs |
-
-La suite unitaire complète et `pnpm check` sur tout le dépôt sont exécutés par
-la CI : ne les lancer en local que pour un changement transversal, via `run2g`.
+  inattendue.
 
 ### Référence des scripts
 
@@ -664,8 +620,7 @@ Six règles à ne pas contourner:
 - **E-mails du Site**: importer `@/lib/site/email`.
 
 > **Applications de bureau & Releases CI**: **mAI Desktop (`apps/desktop`)** est
-> l'unique application de bureau (le paquet autonome `apps/code/packages/desktop`
-> et les jobs `code-windows`/`code-macos`/`code-linux` ont été retirés). mAI
+> l'unique application de bureau. mAI
 > Desktop n'embarque que le binaire CLI `mai` (`Resources/cli`) et conserve
 > `local-runtime-view.ts`. La page `/site/downloads` ne référence que mAI
 > Desktop. Dans `.github/workflows/build.yml`, le job `publish` publie les
@@ -851,8 +806,8 @@ déployé refuse. Le bypass local exige **deux** conditions (voir
 Les `pnpm.overrides` restants corrigent des versions **transitives** (sécurité
 ou déduplication) : `@auth/core`, `undici`, `ws`, `nodemailer`, `kysely`, les
 `prosemirror-*`. Les retirer sans vérifier réinstalle la version transitive
-fautive. Avant toute suppression : `pnpm why <paquet>`, puis `tsc` et les tests
-unitaires via `run2g` (§ 8.0). Ne jamais monter une dépendance directe bêta « pour
+fautive. Avant toute suppression : `pnpm why <paquet>`, puis `bun verify`
+(§ 8.0). Ne jamais monter une dépendance directe bêta « pour
 nettoyer » : le build casse sans que l'audit y voie un rapport.
 
 <!-- BEGIN:nextjs-agent-upgrade -->

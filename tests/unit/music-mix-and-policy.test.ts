@@ -21,7 +21,6 @@ import {
 function track(overrides: Partial<MusicTrackDTO>): MusicTrackDTO {
   return {
     album: null,
-    artist: "mAI Studio",
     audioSrc: "/api/music/media/t1?kind=audio",
     bpm: 120,
     coverSrc: null,

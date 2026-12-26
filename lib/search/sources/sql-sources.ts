@@ -35,6 +35,9 @@ import {
   usageEvent,
   userMemory,
 } from "@/lib/db/schema";
+import { trackMatchesSearchTerms } from "@/lib/music/catalog-merge";
+import { listLocalMusicTracks } from "@/lib/music/local-catalog";
+import { formatMusicDuration, labelForMood } from "@/lib/music/types";
 import { getAccessibleProjectIds } from "@/lib/projects/access";
 import {
   EMPTY,
@@ -822,17 +825,22 @@ const audioSource: SourceResolver = {
 const musicSource: SourceResolver = {
   key: "music",
   search: async (ctx, terms) => {
+    const rawTerms = terms.map((term) => term.raw);
+    const localTracks = listLocalMusicTracks();
     const database = getSearchReadDb();
-    const [tracks, playlists] = await Promise.all([
+
+    const [dbTracks, playlists] = await Promise.all([
       database
         .select({
           album: musicTrack.album,
-          artist: musicTrack.artist,
+          description: musicTrack.description,
+          durationSeconds: musicTrack.durationSeconds,
           genre: musicTrack.genre,
           id: musicTrack.id,
           mood: musicTrack.mood,
+          slug: musicTrack.slug,
+          tags: musicTrack.tags,
           title: musicTrack.title,
-          total: totalColumn(),
         })
         .from(musicTrack)
         .where(
@@ -840,24 +848,39 @@ const musicSource: SourceResolver = {
             eq(musicTrack.isPublished, true),
             matchAllTerms(terms, (term) => [
               sql`${musicTrack.title} ILIKE ${term.like}`,
-              sql`${musicTrack.artist} ILIKE ${term.like}`,
               sql`${musicTrack.album} ILIKE ${term.like}`,
               sql`${musicTrack.genre} ILIKE ${term.like}`,
               sql`${musicTrack.mood} ILIKE ${term.like}`,
+              sql`${musicTrack.description} ILIKE ${term.like}`,
               sql`${musicTrack.tags}::text ILIKE ${term.like}`,
             ])
           )
         )
         .orderBy(...relevance(sql`${musicTrack.title}`, terms))
-        .limit(ctx.limit)
-        .offset(ctx.offset),
+        .limit(200)
+        .catch((error) => {
+          console.error(
+            "[mAI] Recherche interne : lecture MusicTrack impossible :",
+            error instanceof Error ? error.message : error
+          );
+          return [] as Array<{
+            album: string | null;
+            description: string | null;
+            durationSeconds: number;
+            genre: string;
+            id: string;
+            mood: string;
+            slug: string;
+            tags: unknown;
+            title: string;
+          }>;
+        }),
       database
         .select({
           description: musicPlaylist.description,
           id: musicPlaylist.id,
           isOfficial: musicPlaylist.isOfficial,
           title: musicPlaylist.title,
-          total: totalColumn(),
         })
         .from(musicPlaylist)
         .where(
@@ -873,32 +896,83 @@ const musicSource: SourceResolver = {
           )
         )
         .orderBy(...relevance(sql`${musicPlaylist.title}`, terms))
-        .limit(Math.max(2, Math.floor(ctx.limit / 2)))
-        .offset(ctx.offset),
+        .limit(50)
+        .catch((error) => {
+          console.error(
+            "[mAI] Recherche interne : lecture MusicPlaylist impossible :",
+            error instanceof Error ? error.message : error
+          );
+          return [] as Array<{
+            description: string | null;
+            id: string;
+            isOfficial: boolean;
+            title: string;
+          }>;
+        }),
     ]);
 
-    const hits = [
-      ...tracks.map((row) => ({
+    const dbBySlug = new Map<string, (typeof dbTracks)[number]>();
+    for (const row of dbTracks) {
+      dbBySlug.set(row.slug, row);
+    }
+
+    const localSlugs = new Set<string>();
+    const trackHits: Array<{
+      href: string;
+      id: string;
+      meta: string;
+      source: "music";
+      subtitle: string;
+      title: string;
+    }> = [];
+
+    for (const local of localTracks) {
+      localSlugs.add(local.slug);
+      if (!trackMatchesSearchTerms(local, rawTerms)) {
+        continue;
+      }
+      const existingDb = dbBySlug.get(local.slug);
+      const effectiveId = existingDb?.id ?? local.id;
+      trackHits.push({
+        href: `/music/search?q=${encodeURIComponent(local.title)}`,
+        id: `track:${effectiveId}`,
+        meta: `${local.genre} · ${formatMusicDuration(local.durationSeconds)}`,
+        source: "music" as const,
+        subtitle: excerpt(local.description, 100),
+        title: local.title,
+      });
+    }
+
+    for (const row of dbTracks) {
+      if (localSlugs.has(row.slug)) {
+        continue;
+      }
+      trackHits.push({
         href: `/music/search?q=${encodeURIComponent(row.title)}`,
         id: `track:${row.id}`,
-        meta: row.genre,
-        source: "music" as const,
-        subtitle: [row.artist, row.album, row.mood].filter(Boolean).join(" · "),
-        title: row.title,
-      })),
-      ...playlists.map((row) => ({
-        href: `/music/playlists/${row.id}`,
-        id: `playlist:${row.id}`,
-        meta: row.isOfficial ? "Playlist officielle" : "Playlist",
+        meta: `${row.genre} · ${formatMusicDuration(row.durationSeconds)}`,
         source: "music" as const,
         subtitle: row.description
           ? excerpt(row.description, 100)
-          : "Playlist mAI Music",
+          : [row.album, labelForMood(row.mood)].filter(Boolean).join(" · "),
         title: row.title,
-      })),
-    ].slice(0, ctx.limit);
+      });
+    }
 
-    const total = toNumber(tracks[0]?.total) + toNumber(playlists[0]?.total);
+    const playlistHits = playlists.map((row) => ({
+      href: `/music/playlists/${row.id}`,
+      id: `playlist:${row.id}`,
+      meta: row.isOfficial ? "Playlist officielle" : "Playlist",
+      source: "music" as const,
+      subtitle: row.description
+        ? excerpt(row.description, 100)
+        : "Playlist mAI Music",
+      title: row.title,
+    }));
+
+    const allHits = [...trackHits, ...playlistHits];
+    const total = allHits.length;
+    const hits = allHits.slice(ctx.offset, ctx.offset + ctx.limit);
     return {
       capped: total > ctx.offset + hits.length,
       hits,

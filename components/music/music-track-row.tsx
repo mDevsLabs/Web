@@ -134,9 +134,7 @@ export function MusicTrackRow({
           {track.title}
         </button>
         <p className="truncate text-xs text-muted-foreground">
-          {track.artist}
-          {track.album ? ` · ${track.album}` : ""}
-          {" · "}
+          {track.album ? `${track.album} · ` : ""}
           {track.genre}
           {" · "}
           {labelForMood(track.mood)}

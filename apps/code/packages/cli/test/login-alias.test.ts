@@ -1,6 +1,7 @@
 import { NodeServices } from "@effect/platform-node"
 import { expect, test } from "bun:test"
 import { Console, Effect, Option, Stdio } from "effect"
+import { CliOutput } from "effect/cli"
 import { Commands, Server } from "../src/commands/commands"
 import { Runtime } from "../src/framework/runtime"
 
@@ -58,6 +59,8 @@ async function run(args: ReadonlyArray<string>) {
       ],
       { version: "test" },
     ).pipe(
+      // Désactive les codes ANSI afin que les assertions sur l'aide restent stables dans un TTY ou avec FORCE_COLOR.
+      Effect.provide(CliOutput.layer(CliOutput.defaultFormatter({ colors: false }))),
       Effect.provideService(
         Console.Console,
         Object.assign(Object.create(console), { log: (page: string) => pages.push(page) }),

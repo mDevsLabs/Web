@@ -145,7 +145,7 @@ export function GlobalMusicPlayerBar() {
             {currentTrack.title}
           </span>
           <span className="truncate text-[10px] text-muted-foreground">
-            {currentTrack.artist}
+            {currentTrack.genre}
           </span>
         </button>
         <Button
@@ -214,7 +214,7 @@ export function GlobalMusicPlayerBar() {
                 <div className="min-w-0 flex-1">
                   <p className="truncate text-foreground">{item.title}</p>
                   <p className="truncate text-[10.5px] text-muted-foreground">
-                    {item.artist}
+                    {item.genre}
                   </p>
                 </div>
               </button>
@@ -270,7 +270,7 @@ export function GlobalMusicPlayerBar() {
                   {currentTrack.title}
                 </Link>
                 <p className="truncate text-[11px] text-muted-foreground">
-                  {currentTrack.artist} · {currentTrack.genre}
+                  {currentTrack.genre} · {labelForMood(currentTrack.mood)}
                 </p>
               </div>
               <Button
@@ -452,8 +452,7 @@ export function GlobalMusicPlayerBar() {
                     {currentTrack.title}
                   </h3>
                   <p className="truncate text-xs text-muted-foreground">
-                    {currentTrack.artist}
-                    {currentTrack.album ? ` · ${currentTrack.album}` : ""}
+                    {currentTrack.album ?? labelForMood(currentTrack.mood)}
                   </p>
                 </div>
                 <Button
@@ -538,7 +537,7 @@ export function GlobalMusicPlayerBar() {
               {currentTrack.title}
             </p>
             <p className="truncate text-xs text-muted-foreground">
-              {currentTrack.artist} · {currentTrack.genre}
+              {currentTrack.genre} · {labelForMood(currentTrack.mood)}
             </p>
           </div>
           <Button

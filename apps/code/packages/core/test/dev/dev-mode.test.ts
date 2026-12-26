@@ -159,7 +159,7 @@ describe("dev-mode upstream sync & saved commands", () => {
 
       const added = await upsertSavedCommand(storeFile, root, {
         label: "Echo Dev",
-        command: "printf 'mai-dev-ok'",
+        command: "echo mai-dev-ok",
         pinned: true,
       })
       const created = added.find((item) => item.label === "Echo Dev")
@@ -171,7 +171,7 @@ describe("dev-mode upstream sync & saved commands", () => {
         cwd: root,
       })
       expect(run.exitCode).toBe(0)
-      expect(run.stdout).toBe("mai-dev-ok")
+      expect(run.stdout.trim()).toBe("mai-dev-ok")
 
       const remaining = await removeSavedCommand(storeFile, root, created!.id)
       expect(remaining.some((item) => item.id === created!.id)).toBe(false)

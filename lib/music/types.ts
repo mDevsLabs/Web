@@ -21,7 +21,6 @@ export type MusicTrackDTO = {
   id: string;
   slug: string;
   title: string;
-  artist: string;
   album: string | null;
   genre: string;
   mood: string;

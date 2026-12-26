@@ -1,5 +1,7 @@
 import { logError } from "@/lib/api/error-response";
 import { requireUser } from "@/lib/auth/require-user";
+import { findLocalMusicTrackBySentinel } from "@/lib/music/local-catalog";
+import { serveLocalMusicMedia } from "@/lib/music/local-media";
 import { proxySafeHttpsMedia } from "@/lib/music/media-proxy";
 import { getMusicTrackMediaSources } from "@/lib/music/queries";
 
@@ -7,9 +9,10 @@ const UUID_REGEX =
   /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 /**
- * GET /api/music/media/[trackId]?kind=audio|cover&share=<token>
+ * GET /api/music/media/[trackId]?kind=audio|cover|gif&share=<token>
  * Proxy média same-origin respectant la CSP stricte (`media-src 'self'` et
- * `img-src 'self'`) et la protection anti-SSRF, avec support complet `Range`.
+ * `img-src 'self'`). Priorise les fichiers MP3 locaux (`public/music/`) et
+ * leurs pochettes `APIC` intégrées avant tout relais HTTPS anti-SSRF.
  */
 export async function GET(
   request: Request,
@@ -50,6 +53,17 @@ export async function GET(
       return new Response("Pochette absente pour cette piste.", {
         status: 404,
       });
+    }
+
+    if (kind !== "gif") {
+      const localEntry = findLocalMusicTrackBySentinel(targetUrl);
+      if (localEntry) {
+        return serveLocalMusicMedia({
+          entry: localEntry,
+          kind,
+          rangeHeader: request.headers.get("range"),
+        });
+      }
     }
 
     return await proxySafeHttpsMedia({

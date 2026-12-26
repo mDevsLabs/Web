@@ -1,23 +1,23 @@
-# V2 Plugin System Implementation Plan
+# Plan de mise en œuvre du système de plugins V2
 
-## Status
+## État
 
-This document describes the agreed target design for the V2 plugin system. It is an implementation plan, not documentation for the current API.
+Ce document décrit la conception cible convenue pour le système de plugins V2. C'est un plan de mise en œuvre, pas la documentation de l'API actuelle.
 
-## Goals
+## Objectifs
 
-- Internal and external plugins use the same public plugin API.
-- Effect plugins import `@mdevs/mai-plugin/effect`, not `@mdevs/mai-core`.
-- Public domain values use generated `@mdevs/mai-sdk` types.
-- Core may retain branded IDs, decoded Effect schemas, and internal service types.
-- Plugins may register replayable domain transforms and runtime hooks imperatively during setup.
-- Registrations are scoped, independently disposable, ordered, and removable.
-- Dynamic sources such as models.dev, config files, and skill directories can rebuild one domain without reloading the entire Location.
-- The initial implementation covers the Effect API. A Promise API will be designed afterward as a wrapper over the same capabilities.
+- Les plugins internes et externes utilisent la même API publique.
+- Les plugins Effect importent `@mdevs/mai-plugin/effect`, pas `@mdevs/mai-core`.
+- Les valeurs métier publiques utilisent les types générés de `@mdevs/mai-sdk`.
+- Core peut conserver des identifiants marqués, des schémas Effect décodés et des types de services internes.
+- Les plugins peuvent enregistrer de façon impérative, à l'initialisation, des transformations de domaine rejouables et des hooks d'exécution.
+- Les enregistrements ont une portée, sont ordonnés, retirables et libérables indépendamment.
+- Les sources dynamiques comme models.dev, les fichiers de configuration et les répertoires de compétences peuvent reconstruire un domaine sans recharger toute la Location.
+- La première mise en œuvre couvre l'API Effect. Une API Promise sera conçue ensuite, comme enveloppe des mêmes capacités.
 
-## Authoring Model
+## Modèle d'écriture
 
-A plugin setup effect receives `PluginHost` and imperatively registers transforms and hooks.
+L'effet d'initialisation d'un plugin reçoit `PluginHost` et enregistre de façon impérative des transformations et des hooks.
 
 ```ts
 export const Plugin = define({
@@ -43,23 +43,23 @@ export const Plugin = define({
 })
 ```
 
-Plugin setup does not return hooks.
+L'initialisation d'un plugin ne renvoie pas de hooks.
 
-## Public Naming
+## Nommage public
 
-Settled names:
+Noms arrêtés :
 
-- Replayable domain registration: `transform`
-- Explicit domain replay: `rebuild`
-- Runtime callback registration: `hook`
-- Registration cleanup: `dispose`
-- Event domain: singular `event`
-- Other domains are singular: `agent`, `command`, `integration`, `reference`, `session`, `skill`, and `tool`; `catalog` remains `catalog`
-- Hook names use dotted lifecycle names such as `"execute.before"` and `"execute.after"`
+- Enregistrement de domaine rejouable : `transform`
+- Relecture explicite d'un domaine : `rebuild`
+- Enregistrement d'un rappel d'exécution : `hook`
+- Nettoyage d'un enregistrement : `dispose`
+- Domaine des événements : `event`, au singulier
+- Les autres domaines sont au singulier : `agent`, `command`, `integration`, `reference`, `session`, `skill` et `tool` ; `catalog` reste `catalog`
+- Les noms de hooks utilisent des noms de cycle de vie à points, comme `"execute.before"` et `"execute.after"`
 
-## Transform API
+## API de transformation
 
-Each transformable domain exposes:
+Chaque domaine transformable expose :
 
 ```ts
 interface TransformDomain<Editor> {
@@ -69,7 +69,7 @@ interface TransformDomain<Editor> {
 }
 ```
 
-The actual callback may be represented with the project's normal `Effect.fn` style.
+Le rappel réel peut s'écrire dans le style `Effect.fn` habituel du projet.
 
 ```ts
 const registration =
@@ -80,36 +80,36 @@ const registration =
       if (!integration) return
 
       catalog.provider.update("anthropic", (provider) => {
-        provider.name = "Anthropic"
+ provider.name = "Anthropic"
       })
     }),
   )
 ```
 
-Transforms may perform arbitrary Effects, including reads from other PluginHost services, filesystem I/O, and network I/O. Reads from another domain observe that domain's latest committed state.
+Les transformations peuvent exécuter des Effects quelconques, dont des lectures d'autres services de PluginHost, des entrées-sorties de fichiers et des accès réseau. La lecture d'un autre domaine observe son dernier état validé.
 
-Transforms have no typed error channel. Unexpected failures are defects.
+Les transformations n'ont pas de canal d'erreur typé. Les échecs inattendus sont des défauts.
 
-## Transform Semantics
+## Sémantique des transformations
 
-- Every call to `transform()` creates an independent registration.
-- Multiple transforms from one plugin and domain are allowed.
-- Transform order is plugin registration order, then transform registration order within the plugin.
-- A transform is automatically removed when its registration scope closes.
-- `Registration.dispose` removes it early and is idempotent.
-- Registering or disposing a transform automatically rebuilds its domain.
-- During bulk plugin boot, automatic rebuilds are deferred and each affected domain is rebuilt once after the batch.
-- `rebuild()` waits until replay and finalization complete.
-- `rebuild()` always replays every active transform for the domain.
-- Rebuilds are serialized and coalesced. Calls arriving during an active rebuild schedule at most one additional rebuild.
-- A rebuild captures its registration list at the start. Concurrent registration changes affect the next rebuild.
-- Transforms may not register or dispose transforms while replaying. Such changes are rejected or deferred by the runtime.
-- Calling `rebuild()` for the currently rebuilding domain from one of its transforms is rejected.
-- Rebuilding another domain from a transform is deferred until the current transform finishes.
+- Chaque appel à `transform()` crée un enregistrement indépendant.
+- Plusieurs transformations d'un même plugin et domaine sont autorisées.
+- L'ordre des transformations suit l'ordre d'enregistrement des plugins, puis celui des transformations au sein du plugin.
+- Une transformation est retirée automatiquement à la fermeture de la portée de son enregistrement.
+- `Registration.dispose` la retire plus tôt et est idempotent.
+- Enregistrer ou libérer une transformation reconstruit automatiquement son domaine.
+- Pendant le démarrage groupé des plugins, les reconstructions automatiques sont différées et chaque domaine touché est reconstruit une fois après le lot.
+- `rebuild()` attend la fin de la relecture et de la finalisation.
+- `rebuild()` rejoue toujours toutes les transformations actives du domaine.
+- Les reconstructions sont sérialisées et regroupées. Les appels reçus pendant une reconstruction n'en programment qu'une de plus au maximum.
+- Une reconstruction capture sa liste d'enregistrements au début. Les changements concurrents touchent la suivante.
+- Les transformations ne peuvent ni enregistrer ni libérer de transformations pendant la relecture. De tels changements sont rejetés ou différés par l'environnement d'exécution.
+- Appeler `rebuild()` sur le domaine en cours de reconstruction depuis l'une de ses transformations est rejeté.
+- La reconstruction d'un autre domaine depuis une transformation est différée jusqu'à la fin de la transformation courante.
 
-## Registration API
+## API d'enregistrement
 
-Transforms and runtime hooks return the same Effect registration type.
+Les transformations et les hooks d'exécution renvoient le même type d'enregistrement Effect.
 
 ```ts
 interface Registration {
@@ -117,16 +117,16 @@ interface Registration {
 }
 ```
 
-Registration behavior:
+Comportement d'un enregistrement :
 
-- Automatically attached to the current `Scope.Scope`
-- Explicitly disposable before scope closure
-- Disposal affects future replays or invocations
-- An in-flight rebuild or hook invocation uses the registration snapshot captured when it started and is allowed to finish
+- Rattaché automatiquement à la `Scope.Scope` courante
+- Libérable explicitement avant la fermeture de la portée
+- La libération touche les relectures ou invocations futures
+- Une reconstruction ou un hook en cours utilise l'instantané des enregistrements capturé à son démarrage et peut se terminer
 
-## Runtime Hook API
+## API des hooks d'exécution
 
-Domains expose runtime interception through `hook()`.
+Les domaines exposent l'interception à l'exécution avec `hook()`.
 
 ```ts
 const registration =
@@ -139,19 +139,19 @@ const registration =
   )
 ```
 
-Runtime hook behavior:
+Comportement des hooks d'exécution :
 
-- Multiple registrations for the same hook are allowed.
-- Hooks run sequentially in plugin and registration order.
-- Later hooks observe mutations made by earlier hooks.
-- Hook registration is scope-owned and independently disposable.
-- Disposal affects future invocations; an in-flight invocation finishes using its captured registration snapshot.
-- Runtime hooks are not replayed during domain rebuilds.
-- Runtime hook callbacks have no typed error channel.
+- Plusieurs enregistrements d'un même hook sont autorisés.
+- Les hooks s'exécutent l'un après l'autre, dans l'ordre des plugins et des enregistrements.
+- Les hooks suivants voient les modifications des précédents.
+- Leur enregistrement appartient à une portée et se libère indépendamment.
+- La libération touche les invocations futures ; une invocation en cours se termine avec son instantané.
+- Les hooks d'exécution ne sont pas rejoués lors des reconstructions de domaine.
+- Leurs rappels n'ont pas de canal d'erreur typé.
 
-## Hook Contexts
+## Contextes des hooks
 
-Each hook receives one purpose-built context object rather than separate input/output parameters.
+Chaque hook reçoit un objet de contexte dédié plutôt que des paramètres d'entrée et de sortie séparés.
 
 ```ts
 ctx.tool.hook("execute.before", (event) => {
@@ -162,35 +162,35 @@ ctx.tool.hook("execute.before", (event) => {
 })
 ```
 
-Hook context objects may contain:
+Les objets de contexte peuvent contenir :
 
-- Readonly SDK-typed operation data
-- Purpose-built methods for allowed mutations
-- Capability methods where the operation requires more than field assignment
+- des données d'opération en lecture seule, typées par le SDK ;
+- des méthodes dédiées aux modifications autorisées ;
+- des méthodes de capacité quand l'opération exige plus qu'une affectation de champ.
 
-They must not expose core editors or unrestricted internal objects.
+Ils ne doivent exposer ni les éditeurs de Core ni des objets internes sans restriction.
 
-## Domain Transforms Versus Runtime Hooks
+## Transformations de domaine et hooks d'exécution
 
-Both use the same low-level scoped registration registry, but consumers invoke them differently.
+Les deux utilisent le même registre de bas niveau à portée, mais les consommateurs les invoquent différemment.
 
 ```ts
-ctx.tool.transform(...) // replayed to build effective tool registry state
-ctx.tool.hook(...)     // invoked at a live tool operation boundary
+ctx.tool.transform(...) // rejoué pour construire l'état effectif du registre d'outils
+ctx.tool.hook(...)     // invoqué à la frontière d'une opération d'outil en cours
 ```
 
-The shared low-level machinery owns registration order, scope cleanup, disposal, and snapshots. Each domain owns when its transforms or runtime hooks execute.
+La mécanique commune gère l'ordre d'enregistrement, le nettoyage des portées, la libération et les instantanés. Chaque domaine décide du moment où ses transformations ou ses hooks s'exécutent.
 
-## Event API
+## API des événements
 
-The Effect API exposes the existing event system as typed streams using generated SDK event discriminants.
+L'API Effect expose le système d'événements existant sous forme de flux typés, avec les discriminants d'événements générés du SDK.
 
 ```ts
 ctx.event.subscribe("catalog.updated")
 // Stream.Stream<EventCatalogUpdated>
 ```
 
-Example:
+Exemple :
 
 ```ts
 yield *
@@ -200,7 +200,7 @@ yield *
   )
 ```
 
-The plugin package derives event payload types from the generated SDK `Event` union:
+Le paquet de plugins dérive les types des charges utiles à partir de l'union `Event` générée par le SDK :
 
 ```ts
 type EventMap = {
@@ -208,95 +208,95 @@ type EventMap = {
 }
 ```
 
-Core resolves the public event type string to its internal event definition and delegates to `Event.Service.subscribe`.
+Core fait correspondre la chaîne publique du type d'événement à sa définition interne et délègue à `Event.Service.subscribe`.
 
-## Domain State Model
+## Modèle d'état des domaines
 
-Each transformable core service continues to own:
+Chaque service transformable de Core continue de posséder :
 
-- Base state
-- Effective committed state
-- Editor creation
-- Ordered transform registrations for that domain
-- Rebuild serialization and coalescing
-- Core finalization
-- Commit and post-commit events
+- l'état de base ;
+- l'état effectif validé ;
+- la création de l'éditeur ;
+- les enregistrements ordonnés de transformations du domaine ;
+- la sérialisation et le regroupement des reconstructions ;
+- la finalisation de Core ;
+- la validation et les événements qui la suivent.
 
-The initial implementation should evolve the existing generic `State` helper rather than create a central cross-domain state manager.
-
-```text
-base state
-→ replay active transforms in order
-→ core domain finalization
-→ commit effective state
-→ publish updated event
-```
-
-No cross-domain transform or transaction API is included.
-
-## Finalization
-
-Each domain has one plugin transform phase followed by core finalization.
-
-Core finalization is for invariants and materialization, not plugin extension behavior.
-
-Examples:
-
-- Catalog policy filtering and validation
-- Reference repository materialization
-- Integration connection projection
-- Index construction
-- Post-commit update events
-
-Finalizers should distinguish pre-commit work from post-commit notification. Update events should publish after the new state is visible.
-
-## Plugin Order
-
-The default distribution uses an opinionated internal order:
+La première mise en œuvre doit faire évoluer l'utilitaire générique `State` existant plutôt que créer un gestionnaire d'état central commun aux domaines.
 
 ```text
-1. Built-in agents, commands, and skills
-2. Base data sources such as models.dev
-3. Configuration projections
-4. Provider-specific normalization and authentication
-5. External user plugins
-6. Core domain finalization
+état de base
+→ relecture ordonnée des transformations actives
+→ finalisation du domaine par Core
+→ validation de l'état effectif
+→ publication de l'événement de mise à jour
 ```
 
-For catalog transforms:
+Aucune API de transformation ni de transaction entre domaines n'est prévue.
+
+## Finalisation
+
+Chaque domaine a une phase de transformation par les plugins, suivie de la finalisation de Core.
+
+La finalisation de Core sert aux invariants et à la matérialisation, pas à l'extension par les plugins.
+
+Exemples :
+
+- filtrage et validation des politiques du catalogue ;
+- matérialisation des dépôts de référence ;
+- projection des connexions d'intégration ;
+- construction d'index ;
+- événements de mise à jour après validation.
+
+Les finaliseurs doivent distinguer le travail antérieur à la validation de la notification postérieure. Les événements de mise à jour sont publiés une fois le nouvel état visible.
+
+## Ordre des plugins
+
+La distribution par défaut utilise un ordre interne arrêté :
+
+```text
+1. Agents, commandes et compétences intégrés
+2. Sources de données de base comme models.dev
+3. Projections de la configuration
+4. Normalisation et authentification propres aux fournisseurs
+5. Plugins externes de l'utilisateur
+6. Finalisation des domaines par Core
+```
+
+Pour les transformations du catalogue :
 
 ```text
 models.dev
-→ config provider overrides
-→ built-in provider normalization
-→ user catalog transforms
-→ catalog finalization
+→ surcharges de fournisseurs issues de la configuration
+→ normalisation intégrée des fournisseurs
+→ transformations du catalogue par l'utilisateur
+→ finalisation du catalogue
 ```
 
-This replaces the current distinction between setup-installed State transforms and catalog hooks invoked from the catalog finalizer.
+Cela remplace la distinction actuelle entre les transformations d'état installées à l'initialisation et les hooks de catalogue invoqués par le finaliseur.
 
-Replacing a plugin with the same ID retains its existing order position. The old plugin is disabled before the replacement setup starts.
+Remplacer un plugin de même identifiant conserve sa position. L'ancien plugin est désactivé avant le début de l'initialisation du remplaçant.
 
-## Boot Batching
+## Regroupement au démarrage
 
-Plugin boot runs in an internal registration batch.
+Le démarrage des plugins s'exécute dans un lot d'enregistrement interne.
 
 ```text
-begin batch
-→ initialize plugins sequentially
-→ register transforms and hooks
-→ collect affected domains
-→ rebuild each affected domain once
-→ end batch
+début du lot
+→ initialisation successive des plugins
+→ enregistrement des transformations et des hooks
+→ collecte des domaines touchés
+→ une reconstruction par domaine touché
+→ fin du lot
 ```
 
-Registration itself is not staged per plugin. If setup fails, closing the plugin's child scope removes every registration made before the failure. A replacement then retries the previous definition; if that setup also fails, the plugin remains inactive.
+L'enregistrement n'est pas mis en attente plugin par plugin. Si l'initialisation échoue, la fermeture de la portée enfant du plugin retire tous les enregistrements antérieurs à l'échec. Un remplacement réessaie alors la définition précédente ; si son initialisation échoue aussi, le plugin reste inactif.
 
-Outside a batch, transform registration and disposal rebuild immediately.
+Hors d'un lot, l'enregistrement et la libération d'une transformation reconstruisent immédiatement.
 
-## Models.dev Example
+## Exemple avec models.dev
 
-Models.dev performs effectful reads directly from its transforms and rebuilds affected domains after refresh.
+Models.dev lit ses données par des effets directement depuis ses transformations et reconstruit les domaines touchés après un rafraîchissement.
 
 ```ts
 export const ModelsDevPlugin = define({
@@ -333,9 +333,9 @@ export const ModelsDevPlugin = define({
 })
 ```
 
-The two domains rebuild sequentially. This plan does not add a cross-domain atomic transaction.
+Les deux domaines sont reconstruits l'un après l'autre. Ce plan n'ajoute pas de transaction atomique entre domaines.
 
-## Config Watcher Example
+## Exemple avec un observateur de configuration
 
 ```ts
 export const ConfigPlugin = define({
@@ -369,9 +369,9 @@ export const ConfigPlugin = define({
 })
 ```
 
-## Cross-Domain Read Example
+## Exemple de lecture entre domaines
 
-A transform may read another committed service. It must still arrange for its own domain to rebuild when that dependency changes.
+Une transformation peut lire un autre service validé. Elle doit tout de même faire reconstruire son propre domaine quand cette dépendance change.
 
 ```ts
 export const AnthropicAgentPlugin = define({
@@ -402,11 +402,11 @@ export const AnthropicAgentPlugin = define({
 })
 ```
 
-The runtime does not infer cross-domain dependencies.
+L'environnement d'exécution ne déduit pas les dépendances entre domaines.
 
-## Embedding API Compatibility
+## Compatibilité avec une API d'intégration
 
-The imperative registration model maps naturally to a future application embedding API:
+Le modèle d'enregistrement impératif se transpose naturellement à une future API d'intégration pour les applications :
 
 ```ts
 const registration = oc.agent.transform((agent) => {
@@ -416,37 +416,37 @@ const registration = oc.agent.transform((agent) => {
 registration.dispose()
 ```
 
-An application registration is stored as an application-level plugin registration. It attaches to every current Location and is installed during future Location boot. Disposal removes all current attachments and prevents future attachment.
+Un enregistrement d'application est conservé comme enregistrement de plugin au niveau de l'application. Il se rattache à chaque Location actuelle et s'installe au démarrage des futures. La libération retire tous les rattachements actuels et empêche les suivants.
 
-The Effect implementation remains the canonical runtime. Promise and embedding wrappers are deferred until after the Effect API is stable.
+L'implémentation Effect reste l'environnement d'exécution canonique. Les enveloppes Promise et d'intégration sont reportées jusqu'à la stabilisation de l'API Effect.
 
-## Migration Plan
+## Plan de migration
 
-### 1. Define Public Contracts
+### 1. Définir les contrats publics
 
-- Define `PluginHost` domain capabilities in `@mdevs/mai-plugin/effect`.
-- Define SDK-typed editors for agent, catalog, command, integration, reference, skill, and tool.
-- Define typed runtime hook maps per domain.
-- Define `Registration`.
-- Define typed `event.subscribe(type)`.
+- Définir les capacités de domaine de `PluginHost` dans `@mdevs/mai-plugin/effect`.
+- Définir des éditeurs typés par le SDK pour agent, catalog, command, integration, reference, skill et tool.
+- Définir les tables typées de hooks d'exécution par domaine.
+- Définir `Registration`.
+- Définir `event.subscribe(type)` typé.
 
-### 2. Generalize Registration Machinery
+### 2. Généraliser la mécanique d'enregistrement
 
-- Add one low-level scoped registration registry used by transforms and runtime hooks.
-- Preserve plugin order and registration order.
-- Support idempotent disposal and registration snapshots.
-- Retain plugin position during same-ID replacement.
+- Ajouter un registre de bas niveau à portée, commun aux transformations et aux hooks d'exécution.
+- Préserver l'ordre des plugins et des enregistrements.
+- Prendre en charge la libération idempotente et les instantanés d'enregistrements.
+- Conserver la position d'un plugin lors d'un remplacement de même identifiant.
 
-### 3. Evolve State
+### 3. Faire évoluer State
 
-- Replace the current returned transform-slot updater with direct `transform(callback)` registration.
-- Support Effectful callbacks.
-- Add public `rebuild()`.
-- Add rebuild serialization and coalescing.
-- Add boot batching that defers automatic rebuilds.
-- Move update event publication after commit.
+- Remplacer l'actuel outil de mise à jour renvoyé par un enregistrement direct `transform(callback)`.
+- Prendre en charge les rappels avec effets.
+- Ajouter un `rebuild()` public.
+- Ajouter la sérialisation et le regroupement des reconstructions.
+- Ajouter le regroupement au démarrage, qui diffère les reconstructions automatiques.
+- Publier l'événement de mise à jour après la validation.
 
-### 4. Expand Domain Transform Hooks
+### 4. Étendre les transformations de domaine
 
 - Agent
 - Catalog
@@ -456,60 +456,60 @@ The Effect implementation remains the canonical runtime. Promise and embedding w
 - Skill
 - Tool
 
-### 5. Migrate Existing Plugins
+### 5. Migrer les plugins existants
 
-- Built-in agent transform
-- Built-in command transform
-- Built-in skill transform
-- Models.dev catalog and integration transforms
-- Config transforms
-- OpenAI integration transform
-- Provider catalog transforms
+- Transformation des agents intégrés
+- Transformation des commandes intégrées
+- Transformation des compétences intégrées
+- Transformations du catalogue et des intégrations de models.dev
+- Transformations de la configuration
+- Transformation de l'intégration OpenAI
+- Transformations du catalogue des fournisseurs
 
-### 6. Migrate Runtime Hooks
+### 6. Migrer les hooks d'exécution
 
-- AI SDK resolution
-- Language model resolution
-- Tool execution hooks
-- Session prompt/context hooks as required
+- Résolution de l'AI SDK
+- Résolution des modèles de langage
+- Hooks d'exécution des outils
+- Hooks de prompt et de contexte de session selon les besoins
 
-### 7. Remove Returned Hooks
+### 7. Retirer les hooks renvoyés
 
-- Remove `HookFunctions` as the plugin setup return value.
-- Remove catalog's special finalizer-triggered plugin hook path.
-- Remove `plugin.added` catalog mutation handling.
-- Make add/remove/replacement rely on scoped registration and domain rebuilds.
+- Retirer `HookFunctions` comme valeur de retour de l'initialisation.
+- Retirer le chemin particulier des hooks de catalogue déclenchés par le finaliseur.
+- Retirer le traitement de mutation du catalogue sur `plugin.added`.
+- Faire reposer l'ajout, le retrait et le remplacement sur les enregistrements à portée et les reconstructions de domaine.
 
-### 8. Add Event Adapter
+### 8. Ajouter l'adaptateur d'événements
 
-- Build the SDK event discriminant map.
-- Resolve public type strings to internal Event definitions.
-- Return typed Effect streams.
+- Construire la table des discriminants d'événements du SDK.
+- Faire correspondre les chaînes de types publics aux définitions internes d'événements.
+- Renvoyer des flux Effect typés.
 
-### 9. Verification
+### 9. Vérification
 
-- Transform order is deterministic.
-- Multiple transforms per plugin/domain compose.
-- Registration and disposal rebuild automatically outside boot batches.
-- Boot performs one rebuild per affected domain.
-- Plugin setup failure removes prior registrations.
-- Same-ID replacement retains order and disables the old plugin first.
-- Rebuilds serialize and coalesce.
-- Registration changes during replay affect the next rebuild.
-- Same-domain recursive rebuild is rejected.
-- Cross-domain rebuild requests from transforms are deferred.
-- Hook execution is sequential and snapshot-based.
-- Models.dev refresh replays config and provider transforms.
-- Config and skill watcher refreshes remove stale entries.
-- Plugin removal restores prior effective state.
-- Events observe newly committed state.
+- L'ordre des transformations est déterministe.
+- Plusieurs transformations par plugin et domaine se composent.
+- Hors lot de démarrage, l'enregistrement et la libération reconstruisent automatiquement.
+- Le démarrage effectue une reconstruction par domaine touché.
+- Un échec d'initialisation retire les enregistrements antérieurs.
+- Un remplacement de même identifiant conserve l'ordre et désactive d'abord l'ancien plugin.
+- Les reconstructions sont sérialisées et regroupées.
+- Les changements d'enregistrement pendant une relecture touchent la reconstruction suivante.
+- La reconstruction récursive du même domaine est rejetée.
+- Les demandes de reconstruction d'un autre domaine depuis une transformation sont différées.
+- L'exécution des hooks est successive et fondée sur des instantanés.
+- Le rafraîchissement de models.dev rejoue les transformations de configuration et de fournisseurs.
+- Les rafraîchissements de la configuration et des compétences retirent les entrées obsolètes.
+- Le retrait d'un plugin restaure l'état effectif antérieur.
+- Les événements observent l'état nouvellement validé.
 
-## Deferred Decisions
+## Décisions reportées
 
-- Promise API shape
-- Typed error model
-- Transform timeouts
-- Cross-domain atomic rebuilds
-- Automatic dependency tracking
-- Whole-Location generation reload
-- Exact editors and runtime hooks not required by current plugins
+- Forme de l'API Promise
+- Modèle d'erreurs typées
+- Délais maximaux des transformations
+- Reconstructions atomiques entre domaines
+- Suivi automatique des dépendances
+- Rechargement d'une Location entière par génération
+- Éditeurs et hooks d'exécution exacts non exigés par les plugins actuels

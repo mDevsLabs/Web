@@ -16,12 +16,16 @@ async function runCli(
   args: string[],
   env: Record<string, string | undefined>,
 ): Promise<{ exitCode: number; stdout: string; stderr: string }> {
+  // Neutralise FORCE_COLOR hérité pour obtenir une sortie texte brute sans codes ANSI ni avertissement Node.
+  const childEnv: Record<string, string | undefined> = {
+    ...process.env,
+    NO_COLOR: "1",
+    ...env,
+  }
+  delete childEnv.FORCE_COLOR
   const proc = Bun.spawn([process.execPath, "run", "src/index.ts", ...args], {
     cwd: path.join(import.meta.dir, ".."),
-    env: {
-      ...process.env,
-      ...env,
-    },
+    env: childEnv,
     stdout: "pipe",
     stderr: "pipe",
   })

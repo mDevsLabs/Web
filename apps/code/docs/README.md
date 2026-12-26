@@ -1,8 +1,7 @@
 # mAI Code — documentation du dépôt `apps/code`
 
 **mAI Code** est l'outil de développement assisté par agent de la plateforme
-mAI : un moteur d'agent, un serveur local, une CLI et une TUI, une interface Web
-et une application de bureau. Ce dossier contient tout le code de l'outil.
+mAI : un moteur d'agent, un serveur local, une CLI et une TUI. Ce dossier contient tout le code de l'outil.
 
 - **Version** : détectée dynamiquement depuis [`apps/code/package.json`](../package.json) (synchronisée sur les 38 `package.json` du monorepo via [`scripts/admin-versions.ts`](../../../scripts/admin-versions.ts)).
 - **Provenance** : fork interne d'**OpenCode** `v2.5.1`
@@ -46,8 +45,7 @@ Conséquence pratique : malgré cette appartenance au workspace, `pnpm check`,
 échoue volontairement. Les commandes utiles sont en §3.
 
 Les paquets `@mdevs/icons` et `@mdevs/ui` (design system de la plateforme)
-restent à la racine du dépôt et sont référencés en `file:` par `packages/app`
-et `packages/ui`.
+restent à la racine du dépôt et sont référencés en `file:` par `packages/ui`.
 
 ---
 
@@ -55,7 +53,7 @@ et `packages/ui`.
 
 ```
              ┌──────────────────────── interface ────────────────────────┐
-             │  app (Web + Desktop)   tui (terminal)   cli (binaire `mai`) │
+             │  tui (terminal)   cli (binaire `mai`) │
              └───────────────┬───────────────┬───────────────┬───────────┘
                              │               │               │
                         client (contrat + transports Effect / Promise / Solid)
@@ -73,7 +71,7 @@ et `packages/ui`.
   instantanés Git, PTY, base SQLite, politique de configuration.
 - **`ai`** possède les protocoles de modèle. Le fournisseur `mai` y est un
   adaptateur OpenAI-compatible authentifié par le jeton de session.
-- **Les interfaces** (`app`, `cli`) ne parlent au moteur que par le serveur
+- **Les interfaces** (`cli`, `tui`) ne parlent au moteur que par le serveur
   local (`client`). `tui` fait exception : il importe `@mdevs/mai-core` dans
   deux fichiers seulement (`component/dialog-worktree-name.tsx`,
   `config/flag.ts`). Ne pas élargir ce couplage.
@@ -81,10 +79,10 @@ et `packages/ui`.
 ### Deux modes d'exécution
 
 1. **Service d'arrière-plan** (par défaut) : la CLI démarre ou rejoint un
-   serveur `mai serve` local, puis la TUI ou l'interface Web s'y connectent.
+   serveur `mai serve` local, puis la TUI s'y connecte.
    `--standalone` démarre un serveur privé pour la durée de la commande.
 2. **Serveur distant** : `--server <url>` (ou `mai serve` exposé) permet à
-   l'interface Web et à l'application de bureau de viser un autre serveur, y
+   la TUI de viser un autre serveur, y
    compris par tunnel (`packages/cli/src/services/remote-tunnel.ts`).
 
 ---
@@ -99,27 +97,16 @@ pnpm run check                 # Biome (apps/code/biome.jsonc)
 pnpm run typecheck             # turbo typecheck, 3 en parallèle
 pnpm run typecheck:tsc         # même périmètre avec tsc
 bun run dev                    # CLI/TUI depuis les sources
-bun run dev:web                # interface Web (Vite)
-bun run dev:desktop            # application Electron
-bun run dev:vite               # hôte Vite de l'interface (conditions navigateur)
-```
-
-Interface locale, deux processus :
-
-```bash
-bun dev serve --port 4096                    # depuis apps/code
-(cd packages/app && bun dev -- --port 4444)  # puis http://localhost:4444
 ```
 
 Tests, **dans le paquet** :
 
-| Paquet                                      | Commande                                                                  |
-| ------------------------------------------- | ------------------------------------------------------------------------- |
-| `core`                                      | `bun run test` (`script/test.ts`)                                         |
-| `server`                                    | `bun run test` (délègue à `core/script/test.ts`)                          |
-| `cli`, `tui`                                | `bun run test`                                                            |
-| `app`                                       | `bun run test:unit`, `test:browser`, `test:e2e` (voir la note ci-dessous) |
-| `plugin`, `ui`, `session-ui`, `gui-plugins` | `bun run test` / `bun test <fichier>`                                     |
+| Paquet         | Commande                                         |
+| -------------- | ------------------------------------------------ |
+| `core`         | `bun run test` (`script/test.ts`)                |
+| `server`       | `bun run test` (délègue à `core/script/test.ts`) |
+| `cli`, `tui`   | `bun run test`                                   |
+| `plugin`, `ui` | `bun run test` / `bun test <fichier>`            |
 
 Livraison :
 
@@ -134,7 +121,7 @@ Génération (voir `../AGENTS.md` §10) : `bun run generate` dans `packages/clie
 
 ## 4. Les paquets
 
-Vingt-huit paquets : 27 `@mdevs/mai-*` et `@mdevs/cli` (le paquet `desktop` a été retiré ; seule l'application `apps/desktop` est maintenue). Chaque paquet a sa fiche dans
+Vingt-deux paquets, dont `@mdevs/cli`. Chaque paquet a sa fiche dans
 [`packages/`](packages/README.md) (rôle, structure de `src/`, commandes,
 pièges) ; la carte structurelle est dans [`ARBORESCENCE.md`](ARBORESCENCE.md).
 Les liens ci-dessous ne sont qu'un index par famille.
@@ -144,18 +131,15 @@ Les liens ci-dessous ne sont qu'un index par famille.
 [`auth`](packages/auth.md), [`client`](packages/client.md), [`sdk`](packages/sdk.md),
 [`codemode`](packages/codemode.md), [`util`](packages/util.md).
 
-**Interfaces** : [`app`](packages/app.md), [`session-ui`](packages/session-ui.md),
-[`ui`](packages/ui.md), [`tui`](packages/tui.md), [`cli`](packages/cli.md),
-[`plugin`](packages/plugin.md),
-[`gui-plugins`](packages/gui-plugins.md), [`plugin-browser`](packages/plugin-browser.md).
+**Interfaces** : [`ui`](packages/ui.md), [`tui`](packages/tui.md), [`cli`](packages/cli.md),
+[`plugin`](packages/plugin.md), [`plugin-browser`](packages/plugin-browser.md).
 
-**Rendu** : [`latex`](packages/latex.md), [`merman`](packages/merman.md),
-[`patchmark`](packages/patchmark.md).
+**Rendu** : [`latex`](packages/latex.md), [`merman`](packages/merman.md).
 
 **Outillage** : [`http-recorder`](packages/http-recorder.md),
 [`httpapi-codegen`](packages/httpapi-codegen.md), [`script`](packages/script.md),
-[`simulation`](packages/simulation.md), [`locale`](packages/locale.md),
-[`theme`](packages/theme.md), [`nav-menus`](packages/nav-menus.md).
+[`simulation`](packages/simulation.md),
+[`theme`](packages/theme.md).
 
 ---
 
@@ -182,13 +166,9 @@ est filtré, pas exécuté.
 | `MAI_CODE_API_BASE`, `MAI_API_BASE`, `MAI_API_URL`        | Base d'API mAI (défaut : `https://mai-officiel.vercel.app/api/code`). |
 | `MAI_SESSION_TOKEN`                                       | Jeton de session fourni par mAI Desktop ou par la CI.                 |
 | `MAI_SESSION_FILE`                                        | Chemin explicite du fichier de session (stockage CLI).                |
-| `MAI_CODE_CHANNEL`, `MAI_CODE_VERSION`, `MAI_CODE_TARGET` | Identité, version et cible native d'un build de bureau.               |
-| `MAI_CODE_CLIENT`                                         | Client annoncé au serveur (ex. `desktop`, sidecar WSL).               |
+| `MAI_CODE_CHANNEL`, `MAI_CODE_VERSION`, `MAI_CODE_TARGET` | Identité, version et cible native d'un build natif.                   |
+| `MAI_CODE_CLIENT`                                         | Client annoncé au serveur (ex. sidecar WSL).                          |
 | `MAI_CODE_SERVER_PASSWORD`                                | Mot de passe du serveur exposé par le sidecar WSL.                    |
-
-`test:components` est déclaré dans `packages/app` et `packages/session-ui`, mais
-son fichier `playwright.components.config.ts` est absent : la commande échoue.
-Voir `ARBORESCENCE.md` §7.
 
 ---
 

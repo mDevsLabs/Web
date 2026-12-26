@@ -27,9 +27,6 @@ export function scoreTrackSimilarity(
   if (seed.mood.toLowerCase() === candidate.mood.toLowerCase()) {
     score += 5;
   }
-  if (seed.artist.toLowerCase() === candidate.artist.toLowerCase()) {
-    score += 2;
-  }
   if (
     seed.bpm !== null &&
     candidate.bpm !== null &&

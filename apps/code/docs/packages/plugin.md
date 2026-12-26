@@ -51,4 +51,4 @@ bun run build
 
 ## Voir aussi
 
-- [`gui-plugins.md`](gui-plugins.md), [`plugin-browser.md`](plugin-browser.md)
+- [`plugin-browser.md`](plugin-browser.md)

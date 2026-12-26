@@ -5,6 +5,7 @@
 ### Retraits
 
 - **Navigation simplifiée** : mAI Code et mAI CLI ne sont plus présentés comme des applications indépendantes dans le sélecteur d'espaces, la recherche globale ni le centre d'assistance. Les espaces principaux sont désormais mAI, Vibe et Quizzly, accompagnés de Tools et du Site officiel.
+- **BlackLine/BlackWorld** : BlackWorld est désormais déprécié et n'est plus pris en charge dans mAI. Nous réflechissons à une meilmleure façon de vous faire patienter pendant les tâches d'IA.
 
 ### Nouveautés
 
@@ -16,6 +17,7 @@
 - **Nouveaux outils intégrés** : l'assistant gagne de nouveaux utilitaires du quotidien pour effectuer des calculs, convertir des unités, consulter la date et l'heure, suivre des flux d'actualités, rechercher dans votre espace, analyser des textes et proposer des questions de suivi.
 - **Tools et Community Apps** : un nouveau centre réunit vos applications natives, comptes externes connectés, applications communautaires vérifiées, Bots et Skills, avec un contrôle clair des permissions et une confirmation obligatoire pour toute action sensible.
 - **Site officiel, documentation et assistance** : ajout de nouveaux guides utilisateur, intégration des fiches complètes de chaque modèle dans la documentation, enrichissement du suivi et des statistiques de tickets d'assistance, et amélioration de la connexion et de la sécurité du compte.
+- **Music** : mAI Music débarque dans mAI pour vous donner une ambiance musicale pendant votre navigation dans mAI ! Ces itres son en parie ou complètemet générés par l'IA (Suno v6-mini, Lyria 4).
 
 ### Améliorations
 

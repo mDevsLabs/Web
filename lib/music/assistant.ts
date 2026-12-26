@@ -83,7 +83,7 @@ function summarizeTrackForPrompt(track: MusicTrackDTO): string {
   const bpm = track.bpm ? `, ${track.bpm} BPM` : "";
   const tags =
     track.tags.length > 0 ? `, tags: ${track.tags.slice(0, 5).join("/")}` : "";
-  return `- [${track.id}] "${track.title}" par ${track.artist} (${track.genre}, ambiance: ${track.mood}${bpm}${tags})`;
+  return `- [${track.id}] "${track.title}" (${track.genre}, ambiance: ${track.mood}${bpm}${tags})`;
 }
 
 async function buildMusicAssistantContext(params: {
@@ -181,7 +181,7 @@ function buildMusicSystemPrompt(
     "Règles impératives :",
     "- Tu ne génères jamais de nouveaux fichiers audio : tu travailles exclusivement avec les pistes publiées du catalogue mAI Music.",
     "- Utilise toujours tes outils pour rechercher et exécuter réellement les actions demandées. Ne prétends jamais avoir créé, modifié, supprimé une playlist, modifié un favori ou piloté le lecteur sans avoir appelé l'outil correspondant avec succès.",
-    "- N'invente jamais d'identifiant (UUID), de titre ou d'artiste absent du contexte ou des résultats d'outils.",
+    "- N'invente jamais d'identifiant (UUID) ni de titre absent du contexte ou des résultats d'outils.",
     "- Pour une demande de création de playlist depuis les favoris, les écoutes récentes ou les plus écoutés, utilise `createPlaylist` avec `source` (« favorites », « recent » ou « top »).",
     "- Pour une demande de pilotage du lecteur (pause, reprendre, piste suivante/précédente, boucle, aléatoire, vider la file, lancer des pistes ou les ajouter à la file), utilise `controlPlayer`.",
     "- Pour trier/réorganiser une playlist (par BPM croissant/décroissant, titre, ordre inversé ou aléatoire), utilise `reorderPlaylist`.",
@@ -326,7 +326,6 @@ function createMusicAssistantTools(params: {
           count: resolvedTracks.length,
           executed: true,
           tracks: resolvedTracks.slice(0, 8).map((t) => ({
-            artist: t.artist,
             id: t.id,
             title: t.title,
           })),
@@ -429,7 +428,6 @@ function createMusicAssistantTools(params: {
           title: created.title,
           trackCount: created.trackCount,
           tracks: created.tracks.map((t) => ({
-            artist: t.artist,
             bpm: t.bpm,
             genre: t.genre,
             id: t.id,
@@ -565,7 +563,6 @@ function createMusicAssistantTools(params: {
           favoritesCount: favorites.length,
           officialPlaylistsCount: home.officialPlaylists.length,
           recentlyPlayed: home.recentlyPlayed.slice(0, 6).map((t) => ({
-            artist: t.artist,
             genre: t.genre,
             id: t.id,
             title: t.title,
@@ -573,7 +570,6 @@ function createMusicAssistantTools(params: {
           topGenres,
           topMoods,
           topTracks: home.topTracks.slice(0, 6).map((t) => ({
-            artist: t.artist,
             genre: t.genre,
             id: t.id,
             playCount: t.playCount,
@@ -606,7 +602,6 @@ function createMusicAssistantTools(params: {
           title: detail.title,
           trackCount: detail.trackCount,
           tracks: detail.tracks.map((t) => ({
-            artist: t.artist,
             bpm: t.bpm,
             genre: t.genre,
             id: t.id,
@@ -651,7 +646,6 @@ function createMusicAssistantTools(params: {
           return {
             count: favs.length,
             tracks: favs.slice(0, 30).map((t) => ({
-              artist: t.artist,
               bpm: t.bpm,
               genre: t.genre,
               id: t.id,
@@ -712,7 +706,6 @@ function createMusicAssistantTools(params: {
               mixTitle: detail.similarMix.title,
               subtitle: detail.similarMix.subtitle,
               tracks: tracks.map((t) => ({
-                artist: t.artist,
                 bpm: t.bpm,
                 genre: t.genre,
                 id: t.id,
@@ -753,7 +746,6 @@ function createMusicAssistantTools(params: {
           mixTitle: matchingMix?.title ?? "Sélection mAI Music",
           subtitle: matchingMix?.subtitle ?? "Pistes recommandées pour vous",
           tracks: tracks.map((t) => ({
-            artist: t.artist,
             bpm: t.bpm,
             genre: t.genre,
             id: t.id,
@@ -862,7 +854,6 @@ function createMusicAssistantTools(params: {
         return {
           count: tracks.length,
           tracks: tracks.map((t) => ({
-            artist: t.artist,
             bpm: t.bpm,
             description: t.description,
             durationSeconds: t.durationSeconds,
