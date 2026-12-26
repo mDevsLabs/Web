@@ -1,5 +1,78 @@
+import { readFileSync } from "node:fs";
+import path from "node:path";
 import { describe, expect, it, vi } from "vitest";
 import { rethrowIfPrerenderError } from "@/lib/next/prerender";
+
+describe("app/layout.tsx — frontière Suspense autour de GlobalMusicPlayerBar", () => {
+  it("enveloppe GlobalMusicPlayerBar dans <Suspense fallback={null}> pour usePathname()", () => {
+    const layout = readFileSync(
+      path.join(process.cwd(), "app/layout.tsx"),
+      "utf8"
+    );
+    expect(layout).toMatch(
+      /<Suspense\s+fallback=\{null\}>\s*<GlobalMusicPlayerBar\s*\/>\s*<\/Suspense>/
+    );
+  });
+});
+
+describe("GET /api/forms — propagation des rejets de pré-rendu Next.js", () => {
+  it("re-lance HANGING_PROMISE_REJECTION sans journaliser ni retourner 500", async () => {
+    vi.resetModules();
+    const prerenderErr = Object.assign(
+      new Error("During prerendering, `io()` rejects"),
+      { digest: "HANGING_PROMISE_REJECTION" }
+    );
+    const consoleErrorSpy = vi
+      .spyOn(console, "error")
+      .mockImplementation(() => undefined);
+
+    vi.doMock("@/lib/auth/session", () => ({
+      getMaiUser: async () => {
+        throw prerenderErr;
+      },
+    }));
+    vi.doMock("@/lib/forms/queries", () => ({
+      getActiveForms: async () => [],
+    }));
+
+    try {
+      const { GET } = await import("@/app/(chat)/api/forms/route");
+      await expect(GET()).rejects.toBe(prerenderErr);
+      expect(consoleErrorSpy).not.toHaveBeenCalled();
+    } finally {
+      consoleErrorSpy.mockRestore();
+      vi.doUnmock("@/lib/auth/session");
+      vi.doUnmock("@/lib/forms/queries");
+    }
+  });
+
+  it("retourne une erreur 500 normalisée pour une panne ordinaire", async () => {
+    vi.resetModules();
+    const consoleErrorSpy = vi
+      .spyOn(console, "error")
+      .mockImplementation(() => undefined);
+
+    vi.doMock("@/lib/auth/session", () => ({
+      getMaiUser: async () => {
+        throw new Error("db_unavailable");
+      },
+    }));
+    vi.doMock("@/lib/forms/queries", () => ({
+      getActiveForms: async () => [],
+    }));
+
+    try {
+      const { GET } = await import("@/app/(chat)/api/forms/route");
+      const response = await GET();
+      expect(response.status).toBe(500);
+      expect(consoleErrorSpy).toHaveBeenCalledOnce();
+    } finally {
+      consoleErrorSpy.mockRestore();
+      vi.doUnmock("@/lib/auth/session");
+      vi.doUnmock("@/lib/forms/queries");
+    }
+  });
+});
 
 describe("rethrowIfPrerenderError — abandon de pré-rendu encapsulé par Neon/Drizzle", () => {
   it("re-lance HANGING_PROMISE_REJECTION imbriqué dans cause -> sourceError", () => {

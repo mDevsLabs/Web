@@ -137,7 +137,9 @@ export default function RootLayout({
                     compte aligne next-themes (voir le composant pour le contrat). */}
                 <ThemePreferenceSync />
                 {children}
-                <GlobalMusicPlayerBar />
+                <Suspense fallback={null}>
+                  <GlobalMusicPlayerBar />
+                </Suspense>
                 <AppDialogHost />
                 <Suspense fallback={null}>
                   <SuiteCommandBarHost />
