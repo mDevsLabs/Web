@@ -10,6 +10,7 @@ import { createDocument } from "@/lib/ai/tools/create-document";
 import { cryptoTools } from "@/lib/ai/tools/crypto-tools";
 import { currencyConverter } from "@/lib/ai/tools/currency-converter";
 import { dateTime } from "@/lib/ai/tools/datetime";
+import { devToolbox } from "@/lib/ai/tools/dev-toolbox";
 import { documentParser } from "@/lib/ai/tools/document-parser";
 import { editDocument } from "@/lib/ai/tools/edit-document";
 import { generateChart } from "@/lib/ai/tools/generate-chart";
@@ -20,12 +21,14 @@ import { getConversationsByDateTool } from "@/lib/ai/tools/get-conversations-by-
 import { getUsageStatsTool } from "@/lib/ai/tools/get-usage-stats";
 import { searchGithub } from "@/lib/ai/tools/github-search";
 import { imageGenerate } from "@/lib/ai/tools/image-generate";
+import { maiMusicTool } from "@/lib/ai/tools/mai-music";
 import { memory } from "@/lib/ai/tools/memory";
 import { note } from "@/lib/ai/tools/note";
 import { qrCodeGenerator } from "@/lib/ai/tools/qr-code-generator";
 import { createQuizzlyChatTools } from "@/lib/ai/tools/quizzly";
 import { readUrl } from "@/lib/ai/tools/read-url";
 import { requestSuggestions } from "@/lib/ai/tools/request-suggestions";
+import { unitFormatConverter } from "@/lib/ai/tools/unit-format-converter";
 import { updateAccountProfile } from "@/lib/ai/tools/update-account-profile";
 import { updateDocument } from "@/lib/ai/tools/update-document";
 import { updateProfilePicture } from "@/lib/ai/tools/update-profile-picture";
@@ -209,6 +212,7 @@ export function createChatTools(
       cryptoTools,
       currencyConverter,
       dateTime,
+      devToolbox,
       documentParser,
       editDocument: editDocument({
         dataStream,
@@ -240,6 +244,8 @@ export function createChatTools(
             username: maiUser.username,
           })),
       ...(isGhostMode ? {} : createWorkspaceChatTools({ userId })),
+      ...(isGhostMode ? {} : { maiMusic: maiMusicTool({ userId }) }),
+      unitFormatConverter,
       imageGenerate: imageGenerate({
         dataStream,
         session: userSessionWithToken,

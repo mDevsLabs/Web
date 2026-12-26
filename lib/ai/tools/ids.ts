@@ -64,6 +64,9 @@ export const TOOL_IDS = [
   "fetchRss",
   "textStats",
   "updateProfilePicture",
+  "maiMusic",
+  "unitFormatConverter",
+  "devToolbox",
 ] as const;
 
 export type ChatToolId = (typeof TOOL_IDS)[number];
@@ -139,6 +142,9 @@ export const CHAT_AGENT_TOOL_PAIRS = [
   { agent: "manage_search_alerts", chat: "manageSearchAlerts" },
   { agent: "fetch_rss", chat: "fetchRss" },
   { agent: "text_stats", chat: "textStats" },
+  { agent: "mai_music", chat: "maiMusic" },
+  { agent: "unit_format_converter", chat: "unitFormatConverter" },
+  { agent: "dev_toolbox", chat: "devToolbox" },
 ] as const satisfies ReadonlyArray<{
   agent: string;
   chat: ChatToolId;

@@ -1,0 +1,33 @@
+{
+  "id": "hackernews",
+  "name": "Hacker News",
+  "version": "1.0.0",
+  "description": "Veille tech et discussions développeurs depuis Hacker News (stories en tendance, recherche Algolia et fils).",
+  "author": "mAI",
+  "category": "dev",
+  "tags": ["veille", "tech", "dev", "actualités", "startups"],
+  "icon": {
+    "type": "lucide",
+    "name": "Newspaper"
+  },
+  "permissions": {
+    "network": "read-only",
+    "readsUserData": false,
+    "writesUserData": false,
+    "requiresApproval": false
+  },
+  "tools": [
+    {
+      "id": "getHackerNewsFrontPage",
+      "label": "Une de Hacker News",
+      "description": "Récupère les articles actuellement en une de Hacker News.",
+      "systemHint": "getHackerNewsFrontPage (top stories actuelles de Hacker News avec points et commentaires)"
+    },
+    {
+      "id": "searchHackerNews",
+      "label": "Rechercher sur Hacker News",
+      "description": "Recherche des discussions, annonces et articles techniques sur Hacker News.",
+      "systemHint": "searchHackerNews (recherche d'articles et discussions tech sur Hacker News via Algolia)"
+    }
+  ]
+}

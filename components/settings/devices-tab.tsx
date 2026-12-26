@@ -1,6 +1,7 @@
 "use client";
 
 import {
+  ActivityIcon,
   AlertTriangleIcon,
   ArrowUpIcon,
   CheckIcon,
@@ -15,6 +16,7 @@ import {
   ShieldAlertIcon,
   Trash2Icon,
 } from "@mdevs/icons";
+import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useCallback, useState } from "react";
 import { toast } from "sonner";
@@ -72,6 +74,34 @@ type DirectoryBrowseState = {
   truncated: boolean;
 };
 
+type DeviceDiagnosticsState = {
+  loading: boolean;
+  open: boolean;
+  error: string | null;
+  health?: {
+    ok: boolean;
+    latencyMs: number | null;
+    activeRunCount?: number;
+    activeSessionCount?: number;
+    uptimeSeconds?: number | null;
+    error?: string;
+  };
+  linkedChats?: Array<{
+    id: string;
+    title: string;
+    mode: string;
+    directory: string | null;
+    lastMessageAt: string;
+  }>;
+  recentAudits?: Array<{
+    id: string;
+    action: string;
+    result: string;
+    surface: string;
+    createdAt: string;
+  }>;
+};
+
 /**
  * Écran « Appareils » dans les réglages mAI Web (WEB-3, WEB-4, CLI-D5, D6, D8, D22, D25, D27, D34).
  *
@@ -102,7 +132,66 @@ export function DevicesTab() {
   const [browserByDevice, setBrowserByDevice] = useState<
     Record<string, DirectoryBrowseState>
   >({});
+  const [diagnosticsByDevice, setDiagnosticsByDevice] = useState<
+    Record<string, DeviceDiagnosticsState>
+  >({});
   const [busyId, setBusyId] = useState<string | null>(null);
+
+  const runDiagnostics = useCallback(async (deviceId: string) => {
+    setDiagnosticsByDevice((prev) => ({
+      ...prev,
+      [deviceId]: {
+        ...(prev[deviceId] ?? { error: null, loading: true, open: true }),
+        error: null,
+        loading: true,
+        open: true,
+      },
+    }));
+    try {
+      const res = await fetch(
+        `/api/code/devices/${encodeURIComponent(deviceId)}/diagnostics`,
+        { cache: "no-store" }
+      );
+      const payload = (await res.json().catch(() => ({}))) as {
+        health?: DeviceDiagnosticsState["health"];
+        linkedChats?: DeviceDiagnosticsState["linkedChats"];
+        message?: string;
+        recentAudits?: DeviceDiagnosticsState["recentAudits"];
+      };
+      if (!res.ok) {
+        setDiagnosticsByDevice((prev) => ({
+          ...prev,
+          [deviceId]: {
+            error:
+              payload.message ?? "Impossible de diagnostiquer cet appareil.",
+            loading: false,
+            open: true,
+          },
+        }));
+        return;
+      }
+      setDiagnosticsByDevice((prev) => ({
+        ...prev,
+        [deviceId]: {
+          error: null,
+          health: payload.health,
+          linkedChats: payload.linkedChats ?? [],
+          loading: false,
+          open: true,
+          recentAudits: payload.recentAudits ?? [],
+        },
+      }));
+    } catch {
+      setDiagnosticsByDevice((prev) => ({
+        ...prev,
+        [deviceId]: {
+          error: "Erreur réseau lors du diagnostic de l'appareil.",
+          loading: false,
+          open: true,
+        },
+      }));
+    }
+  }, []);
 
   const devices = data?.devices ?? [];
   const limit = data?.limit ?? 5;
@@ -491,6 +580,7 @@ export function DevicesTab() {
               )
             : device.roots;
           const dirBrowser = browserByDevice[device.id];
+          const diag = diagnosticsByDevice[device.id];
 
           return (
             <div className="surface-card space-y-4" key={device.id}>
@@ -515,16 +605,139 @@ export function DevicesTab() {
                   </p>
                 </div>
 
-                <Button
-                  disabled={busyId === device.id}
-                  onClick={() => void handleRevoke(device)}
-                  size="sm"
-                  variant="outline"
-                >
-                  <Trash2Icon className="mr-1.5 size-3.5 text-destructive" />
-                  Révoquer
-                </Button>
+                <div className="flex flex-wrap items-center gap-2">
+                  <Button
+                    disabled={diag?.loading}
+                    onClick={() => void runDiagnostics(device.id)}
+                    size="sm"
+                    type="button"
+                    variant="outline"
+                  >
+                    {diag?.loading ? (
+                      <Loader2Icon className="mr-1.5 size-3.5 animate-spin" />
+                    ) : (
+                      <ActivityIcon className="mr-1.5 size-3.5" />
+                    )}
+                    Tester la connexion
+                  </Button>
+                  <Button
+                    disabled={busyId === device.id}
+                    onClick={() => void handleRevoke(device)}
+                    size="sm"
+                    variant="outline"
+                  >
+                    <Trash2Icon className="mr-1.5 size-3.5 text-destructive" />
+                    Révoquer
+                  </Button>
+                </div>
               </div>
+
+              {diag?.open ? (
+                <div className="space-y-3 rounded-xl border border-border/60 bg-muted/20 p-3 text-xs">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <span className="font-medium text-foreground">
+                      Diagnostics tunnel &amp; activité récente
+                    </span>
+                    <button
+                      className="cursor-pointer text-[11px] text-muted-foreground hover:text-foreground"
+                      onClick={() =>
+                        setDiagnosticsByDevice((prev) => ({
+                          ...prev,
+                          [device.id]: { ...diag, open: false },
+                        }))
+                      }
+                      type="button"
+                    >
+                      Fermer
+                    </button>
+                  </div>
+
+                  {diag.loading ? (
+                    <div className="flex items-center gap-2 text-muted-foreground">
+                      <Loader2Icon className="size-3.5 animate-spin" />
+                      Test de latence via le tunnel sécurisé…
+                    </div>
+                  ) : diag.error ? (
+                    <p className="text-destructive">{diag.error}</p>
+                  ) : (
+                    <>
+                      <div className="flex flex-wrap gap-2">
+                        <span
+                          className={`rounded-full px-2.5 py-0.5 font-medium ${
+                            diag.health?.ok
+                              ? "bg-success/15 text-success"
+                              : "bg-warning/15 text-warning"
+                          }`}
+                        >
+                          {diag.health?.ok
+                            ? `Tunnel joignable (${diag.health.latencyMs ?? 0} ms)`
+                            : (diag.health?.error ?? "Hors ligne")}
+                        </span>
+                        {diag.health?.ok ? (
+                          <>
+                            <span className="rounded-full bg-muted px-2.5 py-0.5 text-muted-foreground">
+                              {diag.health.activeRunCount ?? 0} run(s) actif(s)
+                            </span>
+                            <span className="rounded-full bg-muted px-2.5 py-0.5 text-muted-foreground">
+                              {diag.health.activeSessionCount ?? 0} session(s)
+                            </span>
+                            {diag.health.uptimeSeconds !== null &&
+                            diag.health.uptimeSeconds !== undefined ? (
+                              <span className="rounded-full bg-muted px-2.5 py-0.5 text-muted-foreground">
+                                Uptime :{" "}
+                                {Math.floor(diag.health.uptimeSeconds / 60)} min
+                              </span>
+                            ) : null}
+                          </>
+                        ) : null}
+                      </div>
+
+                      {diag.linkedChats && diag.linkedChats.length > 0 ? (
+                        <div className="space-y-1">
+                          <p className="text-[11px] font-medium text-muted-foreground">
+                            Conversations liées à cet appareil
+                          </p>
+                          <div className="flex flex-wrap gap-1.5">
+                            {diag.linkedChats.map((c) => (
+                              <Link
+                                className="chip text-[11px]"
+                                href={`/chat/${c.id}`}
+                                key={c.id}
+                              >
+                                {c.title}
+                              </Link>
+                            ))}
+                          </div>
+                        </div>
+                      ) : null}
+
+                      {diag.recentAudits && diag.recentAudits.length > 0 ? (
+                        <div className="space-y-1">
+                          <p className="text-[11px] font-medium text-muted-foreground">
+                            Dernières actions relayées
+                          </p>
+                          <ul className="max-h-28 space-y-1 overflow-y-auto font-mono text-[11px] text-muted-foreground">
+                            {diag.recentAudits.slice(0, 6).map((audit) => (
+                              <li
+                                className="flex items-center justify-between gap-2"
+                                key={audit.id}
+                              >
+                                <span className="truncate">{audit.action}</span>
+                                <span className="shrink-0">
+                                  {audit.result} ·{" "}
+                                  {new Date(audit.createdAt).toLocaleTimeString(
+                                    "fr-FR"
+                                  )}
+                                </span>
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+                      ) : null}
+                    </>
+                  )}
+                </div>
+              ) : null}
 
               {(!device.protocolCompatible || device.updateRecommended) && (
                 <div className="surface-muted flex items-start gap-2 text-xs text-warning">

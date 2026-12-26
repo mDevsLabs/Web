@@ -1,3 +1,4 @@
+import { execFileSync } from "node:child_process"
 import { createHash } from "node:crypto"
 import fs from "node:fs"
 import os from "node:os"
@@ -481,5 +482,100 @@ export function listSafeLocalDirectories(input: {
     ok: true,
     parent,
     truncated: matches.length > maxEntries,
+  }
+}
+
+export const LOCAL_GIT_DIFF_MAX_BYTES = 256 * 1024
+
+/**
+ * Lit en lecture seule le statut et le diff Git d'un dossier confiné aux racines
+ * approuvées, en excluant tout fichier sensible (.env, clés, secrets).
+ */
+export function readConfinedGitDiff(input: {
+  readonly directory: string
+  readonly approvedRoots: readonly string[]
+  readonly maxBytes?: number
+}):
+  | {
+      readonly ok: true
+      readonly isGitRepo: boolean
+      readonly branch: string | null
+      readonly changedFiles: Array<{ readonly path: string; readonly status: string }>
+      readonly diffText: string
+      readonly truncated: boolean
+    }
+  | { readonly ok: false; readonly reason: string } {
+  const check = assertLocalPathConfined({
+    approvedRoots: input.approvedRoots,
+    isRemote: true,
+    targetPath: input.directory,
+  })
+  if (!check.ok) return check
+
+  const maxBytes = Math.min(LOCAL_GIT_DIFF_MAX_BYTES, Math.max(4096, input.maxBytes ?? LOCAL_GIT_DIFF_MAX_BYTES))
+  const cwd = check.canonicalPath
+
+  const runGit = (args: string[]): string | null => {
+    try {
+      return execFileSync("git", args, {
+        cwd,
+        encoding: "utf8",
+        maxBuffer: maxBytes + 64 * 1024,
+        stdio: ["ignore", "pipe", "pipe"],
+        timeout: 8_000,
+      })
+    } catch {
+      return null
+    }
+  }
+
+  const inside = runGit(["rev-parse", "--is-inside-work-tree"])
+  if (!inside || inside.trim() !== "true") {
+    return {
+      branch: null,
+      changedFiles: [],
+      diffText: "",
+      isGitRepo: false,
+      ok: true,
+      truncated: false,
+    }
+  }
+
+  const branch = runGit(["rev-parse", "--abbrev-ref", "HEAD"])?.trim() || null
+  const rawStatus = runGit(["status", "--porcelain=v1", "-uall"]) ?? ""
+  const changedFiles: Array<{ readonly path: string; readonly status: string }> = []
+  const safePaths: string[] = []
+
+  for (const line of rawStatus.split(/\r?\n/)) {
+    if (!line || line.length < 4) continue
+    const status = line.slice(0, 2).trim() || "M"
+    const rawRel = line.slice(3).trim()
+    const relPath = rawRel.includes(" -> ") ? (rawRel.split(" -> ").at(-1) ?? rawRel) : rawRel
+    const full = path.join(cwd, relPath)
+    if (isLocalSecretEnvFile(relPath) || isBlockedSensitiveLocalPath(full)) continue
+    changedFiles.push({ path: relPath, status })
+    safePaths.push(relPath)
+  }
+
+  let diffText = ""
+  if (safePaths.length > 0) {
+    const unstaged = runGit(["diff", "--no-color", "--no-ext-diff", "--", ...safePaths.slice(0, 80)]) ?? ""
+    const staged = runGit(["diff", "--cached", "--no-color", "--no-ext-diff", "--", ...safePaths.slice(0, 80)]) ?? ""
+    diffText = [staged.trim(), unstaged.trim()].filter(Boolean).join("\n")
+  }
+
+  const buf = Buffer.from(diffText, "utf8")
+  const truncated = buf.byteLength > maxBytes
+  const finalDiff = truncated
+    ? `${buf.subarray(0, maxBytes).toString("utf8")}\n… [diff tronqué à ${Math.round(maxBytes / 1024)} Ko]`
+    : diffText
+
+  return {
+    branch,
+    changedFiles: changedFiles.slice(0, 150),
+    diffText: finalDiff,
+    isGitRepo: true,
+    ok: true,
+    truncated,
   }
 }

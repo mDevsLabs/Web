@@ -63,7 +63,7 @@ function HighlightedSnippet({
     return parts.map((part, i) =>
       regex.test(part) ? (
         <mark
-          className="rounded bg-info/25 px-0.5 font-medium text-foreground"
+          className="rounded-xs bg-foreground/14 px-0.5 font-semibold text-foreground"
           key={i}
         >
           {part}
@@ -109,32 +109,35 @@ export function WebSearchResults({ query, results }: WebSearchResultsProps) {
   }
 
   return (
-    <div className="w-[min(100%,560px)] overflow-hidden rounded-2xl border border-info/30 bg-card shadow-sm backdrop-blur-xs transition">
-      {/* En-tête enrichi */}
-      <div className="flex items-center justify-between gap-2 border-b border-info/20 bg-info/10 px-3.5 py-2.5">
-        <div className="flex items-center gap-2">
-          <span className="flex size-7 items-center justify-center rounded-lg bg-info/20 text-info">
-            <GlobeIcon className="size-4" />
+    <div className="surface-card w-[min(100%,600px)] overflow-hidden p-0 shadow-sm">
+      {/* En-tête achromatique épuré avec accent discret */}
+      <div className="flex items-center justify-between gap-2 border-b border-border/60 bg-muted/35 px-3.5 py-2.5">
+        <div className="flex min-w-0 items-center gap-2.5">
+          <span className="flex size-7 shrink-0 items-center justify-center rounded-lg border border-border/60 bg-card text-foreground">
+            <GlobeIcon className="size-4 text-info" />
           </span>
-          <div className="flex flex-col">
-            <span className="font-semibold text-[13px] text-foreground">
-              Recherche Web
+          <div className="flex min-w-0 flex-col">
+            <span className="text-[13px] font-semibold text-foreground">
+              Recherche Web &amp; Actualités
             </span>
             {query && (
-              <span className="max-w-[180px] truncate text-[11px] text-muted-foreground sm:max-w-[260px]">
+              <span className="max-w-[180px] truncate text-[11px] text-muted-foreground sm:max-w-[280px]">
                 « {query} »
               </span>
             )}
           </div>
         </div>
 
-        <div className="flex items-center gap-2">
-          <span className="rounded-full bg-info/15 px-2 py-0.5 text-[10.5px] font-semibold text-info">
+        <div className="flex shrink-0 items-center gap-2">
+          <span
+            className="chip border-info/30 bg-info/10 px-2 py-0.5 text-[10.5px] font-semibold text-info"
+            data-static="true"
+          >
             {results.length} source{results.length > 1 ? "s" : ""}
           </span>
-          <div className="flex items-center rounded-lg border border-border/40 bg-background/60 p-0.5">
+          <div className="flex items-center rounded-lg border border-border/60 bg-background/80 p-0.5">
             <Button
-              className={`h-6 w-6 p-0 rounded-sm ${viewMode === "list" ? "bg-muted text-foreground" : "text-muted-foreground hover:text-foreground"}`}
+              className={`h-6 w-6 rounded-sm p-0 ${viewMode === "list" ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:text-foreground"}`}
               onClick={() => setViewMode("list")}
               size="icon"
               title="Vue liste"
@@ -144,7 +147,7 @@ export function WebSearchResults({ query, results }: WebSearchResultsProps) {
               <ListIcon className="size-3.5" />
             </Button>
             <Button
-              className={`h-6 w-6 p-0 rounded-sm ${viewMode === "grid" ? "bg-muted text-foreground" : "text-muted-foreground hover:text-foreground"}`}
+              className={`h-6 w-6 rounded-sm p-0 ${viewMode === "grid" ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:text-foreground"}`}
               onClick={() => setViewMode("grid")}
               size="icon"
               title="Vue grille"

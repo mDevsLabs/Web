@@ -1334,6 +1334,22 @@
   background-color: #18181b;
 }
 
+/* Boutons et badges primaires sombres inversés en blanc net en mode sombre
+   pour conserver un contraste élevé (> 14:1) sur fond #09090b / #131317. */
+.site-root.dark .bg-zinc-950.text-white:not([class*="dark:bg-"]), .site-root.dark .bg-slate-900.text-white:not([class*="dark:bg-"]) {
+  background-color: #fafafa;
+  color: #09090b;
+}
+
+.site-root.dark .bg-zinc-950.text-white:not([class*="dark:bg-"]):hover, .site-root.dark .bg-slate-900.text-white:not([class*="dark:bg-"]):hover {
+  background-color: #e4e4e7;
+  color: #09090b;
+}
+
+.site-root.dark .border-zinc-950:not([class*="dark:border-"]) {
+  border-color: #fafafa;
+}
+
 .site-root.dark .bg-black\/5:not([class*="dark:bg-"]) {
   background-color: rgba(255, 255, 255, 0.06);
 }

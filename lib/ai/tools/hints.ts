@@ -110,6 +110,12 @@ export const TOOL_SYSTEM_HINTS = {
     "webCapture (capture d'écran réelle d'une URL + métadonnées OpenGraph/SEO et technologies détectées — pour critiquer un design, auditer une page ou montrer un site)",
   webSearch:
     "webSearch (recherche sur le Web en temps réel : actualités, documentation, faits vérifiables — citer les sources retournées. Quand l'extrait ne suffit pas, appeler readUrl sur l'URL retenue avant de répondre)",
+  maiMusic:
+    "maiMusic (catalogue mAI Music : rechercher des pistes mAI, recommander un mix selon l'ambiance, lister ou créer une playlist, ou lancer la lecture dans le lecteur persistant en parallèle — aucune génération audio)",
+  unitFormatConverter:
+    "unitFormatConverter (conversions exactes d'unités physiques/données, JSON ↔ CSV, Base64/URL et couleurs HEX ↔ RGB ↔ HSL)",
+  devToolbox:
+    "devToolbox (testeur d'expressions régulières protégé anti-ReDoS, décodeur CRON avec prochaines exécutions UTC, diff de textes ligne par ligne et décodage d'en-tête/payload JWT)",
 } satisfies Record<ChatToolId, string>;
 
 /** Hints natifs plus ceux d'un registre (plugins), indexables par n'importe quel id. */

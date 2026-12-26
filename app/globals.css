@@ -193,38 +193,39 @@
 }
 
 .dark {
-  --background: oklch(0.18 0 0);
-  --foreground: oklch(0.94 0 0);
-  --card: oklch(0.22 0 0);
-  --card-foreground: oklch(0.94 0 0);
-  --popover: oklch(0.22 0 0);
-  --popover-foreground: oklch(0.94 0 0);
-  --primary: oklch(0.94 0 0);
-  --primary-foreground: oklch(0.18 0 0);
-  --secondary: oklch(0.24 0 0);
-  --secondary-foreground: oklch(0.78 0 0);
-  --muted: oklch(0.21 0 0);
-  --muted-foreground: oklch(0.65 0 0);
-  --accent: oklch(0.24 0 0);
-  --accent-foreground: oklch(0.94 0 0);
-  --destructive: oklch(0.7 0.15 25);
-  --border: oklch(0.28 0 0);
-  --input: oklch(0.28 0 0);
-  --ring: oklch(0.6 0 0);
+  color-scheme: dark;
+  --background: oklch(0.135 0 0);
+  --foreground: oklch(0.965 0 0);
+  --card: oklch(0.175 0 0);
+  --card-foreground: oklch(0.965 0 0);
+  --popover: oklch(0.19 0 0);
+  --popover-foreground: oklch(0.965 0 0);
+  --primary: oklch(0.97 0 0);
+  --primary-foreground: oklch(0.13 0 0);
+  --secondary: oklch(0.225 0 0);
+  --secondary-foreground: oklch(0.88 0 0);
+  --muted: oklch(0.205 0 0);
+  --muted-foreground: oklch(0.73 0 0);
+  --accent: oklch(0.235 0 0);
+  --accent-foreground: oklch(0.965 0 0);
+  --destructive: oklch(0.71 0.16 25);
+  --border: oklch(0.285 0 0);
+  --input: oklch(0.3 0 0);
+  --ring: oklch(0.72 0 0);
 
-  /* Accents sémantiques : éclaircis pour rester lisibles sur fond sombre.
-     Même concept que le mode clair — une seule variable par état. */
-  --success: oklch(0.72 0.14 152);
-  --warning: oklch(0.75 0.13 75);
-  --info: oklch(0.7 0.12 250);
+  /* Accents sémantiques : calibrés pour garantir un contraste ≥ 4,5:1
+     sur --background (0.135), --card (0.175) et les badges translucides. */
+  --success: oklch(0.76 0.14 152);
+  --warning: oklch(0.79 0.13 75);
+  --info: oklch(0.75 0.13 248);
 
   /* Tokens des bulles de messagerie (May, Quizzly) */
-  --bubble-incoming: #262629;
-  --bubble-incoming-foreground: #f2f2f4;
+  --bubble-incoming: #232327;
+  --bubble-incoming-foreground: #f4f4f6;
   --bubble-outgoing: #1d8fe8;
   --bubble-outgoing-foreground: #ffffff;
-  --bubble-link: #6ab7ff;
-  --ghost: oklch(0.76 0 0);
+  --bubble-link: #7cc4ff;
+  --ghost: oklch(0.78 0 0);
   --tier-plus-from: oklch(0.84 0 0);
   --tier-plus-to: oklch(0.7 0 0);
   --tier-pro-from: oklch(0.92 0 0);
@@ -235,42 +236,42 @@
   --studio-cta-via: oklch(0.84 0 0);
   --studio-cta-to: oklch(0.96 0 0);
 
-  --chart-1: oklch(0.488 0.243 264.376);
-  --chart-2: oklch(0.696 0.17 162.48);
-  --chart-3: oklch(0.769 0.188 70.08);
-  --chart-4: oklch(0.627 0.265 303.9);
-  --chart-5: oklch(0.645 0.246 16.439);
-  --sidebar: oklch(0.155 0 0);
-  --sidebar-foreground: oklch(0.8 0 0);
-  --sidebar-primary: oklch(0.94 0 0);
-  --sidebar-primary-foreground: oklch(0.18 0 0);
-  --sidebar-accent: oklch(0.94 0 0 / 0.07);
-  --sidebar-accent-foreground: oklch(0.94 0 0);
+  --chart-1: oklch(0.62 0.22 264.376);
+  --chart-2: oklch(0.72 0.17 162.48);
+  --chart-3: oklch(0.79 0.18 70.08);
+  --chart-4: oklch(0.68 0.24 303.9);
+  --chart-5: oklch(0.69 0.22 16.439);
+  --sidebar: oklch(0.115 0 0);
+  --sidebar-foreground: oklch(0.86 0 0);
+  --sidebar-primary: oklch(0.97 0 0);
+  --sidebar-primary-foreground: oklch(0.13 0 0);
+  --sidebar-accent: oklch(0.97 0 0 / 0.085);
+  --sidebar-accent-foreground: oklch(0.97 0 0);
   --sidebar-border: oklch(0.24 0 0);
-  --sidebar-ring: oklch(0.6 0 0);
+  --sidebar-ring: oklch(0.72 0 0);
 
   --shadow-card:
-    inset 0 1px 0 oklch(1 0 0 / 0.035), 0 1px 2px oklch(0 0 0 / 0.22),
-    0 0.5px 1px oklch(0 0 0 / 0.18);
+    inset 0 1px 0 oklch(1 0 0 / 0.05), 0 1px 3px oklch(0 0 0 / 0.36),
+    0 1px 1px oklch(0 0 0 / 0.28);
   --shadow-float:
-    0 0 0 1px oklch(1 0 0 / 0.05), 0 16px 40px -8px oklch(0 0 0 / 0.4),
-    0 4px 12px -2px oklch(0 0 0 / 0.22);
+    0 0 0 1px oklch(1 0 0 / 0.08), 0 18px 44px -8px oklch(0 0 0 / 0.56),
+    0 4px 12px -2px oklch(0 0 0 / 0.34);
   --shadow-composer:
-    0 1px 2px oklch(0 0 0 / 0.22), inset 0 1px 0 oklch(1 0 0 / 0.025);
+    0 1px 3px oklch(0 0 0 / 0.34), inset 0 1px 0 oklch(1 0 0 / 0.045);
   --shadow-composer-focus:
-    0 0 0 1px oklch(1 0 0 / 0.1), 0 4px 16px -4px oklch(0 0 0 / 0.3),
-    inset 0 1px 0 oklch(1 0 0 / 0.04);
+    0 0 0 1px oklch(1 0 0 / 0.16), 0 6px 20px -4px oklch(0 0 0 / 0.44),
+    inset 0 1px 0 oklch(1 0 0 / 0.07);
 
   /* Tokens Liquid Glass (@mdevs/ui) harmonisés avec l'achromatisme mAI */
   --md-font: var(--font-sans);
   --md-font-mono: var(--font-mono);
   --md-text: var(--foreground);
   --md-bg: var(--background);
-  --md-surface: oklch(0.18 0 0 / 0.92);
-  --md-solid: oklch(0.16 0 0);
-  --md-border: oklch(0.28 0 0 / 0.6);
-  --md-highlight: transparent;
-  --md-shadow: 0 1px 2px oklch(0 0 0 / 0.28);
+  --md-surface: oklch(0.175 0 0 / 0.92);
+  --md-solid: oklch(0.155 0 0);
+  --md-border: oklch(0.3 0 0 / 0.72);
+  --md-highlight: oklch(1 0 0 / 0.06);
+  --md-shadow: 0 2px 6px oklch(0 0 0 / 0.38);
   --md-blur: 10px;
   --md-radius: 0.75rem;
   --md-input-radius: 0.5rem;
@@ -502,9 +503,9 @@ html.dark .md-root[data-md-variant="chatgpt"]:not(.light) {
   --md-muted: var(--muted-foreground);
   --md-accent: var(--primary);
   --md-accent-ink: var(--primary-foreground);
-  --md-surface: oklch(0.18 0 0 / 0.82);
-  --md-solid: oklch(0.16 0 0);
-  --md-border: oklch(0.28 0 0 / 0.65);
+  --md-surface: oklch(0.175 0 0 / 0.88);
+  --md-solid: oklch(0.155 0 0);
+  --md-border: oklch(0.31 0 0 / 0.75);
   --md-highlight: oklch(1 0 0 / 0.1);
   --md-shadow:
     0 18px 48px -20px oklch(0 0 0 / 0.5), 0 3px 10px -4px oklch(0 0 0 / 0.35);
@@ -1064,25 +1065,25 @@ html.dark .md-root[data-md-variant="chatgpt"]:not(.light) {
  */
 @utility chip {
   color: var(--muted-foreground);
-  background-color: color-mix(in oklab, var(--foreground) 3%, transparent);
-  border-color: color-mix(in oklab, var(--border) 75%, transparent);
+  background-color: color-mix(in oklab, var(--foreground) 4%, transparent);
+  border-color: color-mix(in oklab, var(--border) 82%, transparent);
   -webkit-backdrop-filter: blur(8px);
   backdrop-filter: blur(8px);
   @apply inline-flex cursor-pointer items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] font-normal transition-all;
 
   &:hover {
     color: var(--foreground);
-    background-color: color-mix(in oklab, var(--foreground) 6%, transparent);
-    border-color: color-mix(in oklab, var(--border) 95%, transparent);
+    background-color: color-mix(in oklab, var(--foreground) 8%, transparent);
+    border-color: color-mix(in oklab, var(--border) 100%, transparent);
   }
 
   &[data-active="true"] {
-    color: var(--background);
-    background-color: var(--foreground);
-    border-color: var(--foreground);
+    color: var(--primary-foreground);
+    background-color: var(--primary);
+    border-color: var(--primary);
     font-weight: 500;
     box-shadow: 0 1px 4px -1px
-      color-mix(in oklab, var(--foreground) 18%, transparent);
+      color-mix(in oklab, var(--foreground) 22%, transparent);
   }
 
   /*

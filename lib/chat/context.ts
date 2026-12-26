@@ -9,6 +9,7 @@ import {
   compactChatContext,
   getChatContextSummary,
 } from "@/lib/chat/compaction";
+import { deriveInitialChatTitle } from "@/lib/chat/initial-title";
 import { buildProjectFilesPromptBlock } from "@/lib/chat/project-files";
 import { assertChatUnlocked } from "@/lib/chat/security";
 import { intersecterFiltres, prepareSkillContext } from "@/lib/chat/skills";
@@ -29,7 +30,7 @@ import type { Chat, DBMessage } from "@/lib/db/schema";
 import { ChatbotError } from "@/lib/errors";
 import { getProjectAccess } from "@/lib/projects/access";
 import type { ChatMessage } from "@/lib/types";
-import { convertToUIMessages } from "@/lib/utils";
+import { convertToUIMessages, getTextFromMessage } from "@/lib/utils";
 
 export type ChatRequestBodyShape = {
   id: string;
@@ -122,6 +123,8 @@ export type ChatRequestContext = {
   isToolApprovalFlow: boolean;
   userApiKey: string | null;
   shouldRenameAfterFirst: boolean;
+  initialChatTitle: string | null;
+  mode: "chat" | "agent" | "plan";
   firstUserMessageForTitle: ChatMessage | null;
   uiMessages: ChatMessage[];
   requestHints: RequestHints;
@@ -385,6 +388,7 @@ export async function buildChatContext(
 
   let messagesFromDb: DBMessage[] = [];
   let shouldRenameAfterFirst = false;
+  let initialChatTitle: string | null = null;
   let firstUserMessageForTitle: ChatMessage | null = null;
 
   if (chat) {
@@ -458,11 +462,12 @@ export async function buildChatContext(
       hour: "2-digit",
       minute: "2-digit",
     }).format(new Date());
+    const promptPreview = message ? getTextFromMessage(message) : "";
     const initialTitle = voiceMode
       ? voiceLabel?.trim()
         ? `Appel vocal · ${voiceLabel.trim().slice(0, 40)} · ${nowTime}`
         : `Appel vocal · ${nowTime}`
-      : "Nouvelle discussion";
+      : deriveInitialChatTitle(promptPreview, "Nouvelle discussion");
 
     await saveChat({
       agentId: effectiveAgentId ?? null,
@@ -477,6 +482,7 @@ export async function buildChatContext(
       userId,
       visibility: selectedVisibilityType,
     });
+    initialChatTitle = initialTitle;
     shouldRenameAfterFirst = !voiceMode;
     firstUserMessageForTitle = voiceMode ? null : message;
   } else if (chat && projectId !== undefined && !isGhostMode) {
@@ -714,8 +720,10 @@ export async function buildChatContext(
     enabledTools: body.enabledTools,
     firstUserMessageForTitle,
     id,
+    initialChatTitle,
     isFreeUser,
     isGhostMode,
+    mode: mode ?? "chat",
 
     isToolApprovalFlow,
     maiUser,

@@ -18,12 +18,16 @@ import {
   agentRun,
   agentStep,
   chat,
+  cliDevice,
   customCommand,
   page as maiPage,
+  maiSearchAlert,
   mcpServer,
   message,
   mprojectsImageGenerations,
   mprojectsSpeechGenerations,
+  musicPlaylist,
+  musicTrack,
   project,
   projectFile,
   scheduledMessage,
@@ -813,6 +817,187 @@ const audioSource: SourceResolver = {
   },
 };
 
+// ── mAI Music (pistes publiées & playlists accessibles) ────────────────────
+
+const musicSource: SourceResolver = {
+  key: "music",
+  search: async (ctx, terms) => {
+    const database = getSearchReadDb();
+    const [tracks, playlists] = await Promise.all([
+      database
+        .select({
+          album: musicTrack.album,
+          artist: musicTrack.artist,
+          genre: musicTrack.genre,
+          id: musicTrack.id,
+          mood: musicTrack.mood,
+          title: musicTrack.title,
+          total: totalColumn(),
+        })
+        .from(musicTrack)
+        .where(
+          and(
+            eq(musicTrack.isPublished, true),
+            matchAllTerms(terms, (term) => [
+              sql`${musicTrack.title} ILIKE ${term.like}`,
+              sql`${musicTrack.artist} ILIKE ${term.like}`,
+              sql`${musicTrack.album} ILIKE ${term.like}`,
+              sql`${musicTrack.genre} ILIKE ${term.like}`,
+              sql`${musicTrack.mood} ILIKE ${term.like}`,
+              sql`${musicTrack.tags}::text ILIKE ${term.like}`,
+            ])
+          )
+        )
+        .orderBy(...relevance(sql`${musicTrack.title}`, terms))
+        .limit(ctx.limit)
+        .offset(ctx.offset),
+      database
+        .select({
+          description: musicPlaylist.description,
+          id: musicPlaylist.id,
+          isOfficial: musicPlaylist.isOfficial,
+          title: musicPlaylist.title,
+          total: totalColumn(),
+        })
+        .from(musicPlaylist)
+        .where(
+          and(
+            or(
+              eq(musicPlaylist.isOfficial, true),
+              inArray(musicPlaylist.userId, ctx.userIds)
+            ),
+            matchAllTerms(terms, (term) => [
+              sql`${musicPlaylist.title} ILIKE ${term.like}`,
+              sql`${musicPlaylist.description} ILIKE ${term.like}`,
+            ])
+          )
+        )
+        .orderBy(...relevance(sql`${musicPlaylist.title}`, terms))
+        .limit(Math.max(2, Math.floor(ctx.limit / 2)))
+        .offset(ctx.offset),
+    ]);
+
+    const hits = [
+      ...tracks.map((row) => ({
+        href: `/music/search?q=${encodeURIComponent(row.title)}`,
+        id: `track:${row.id}`,
+        meta: row.genre,
+        source: "music" as const,
+        subtitle: [row.artist, row.album, row.mood].filter(Boolean).join(" · "),
+        title: row.title,
+      })),
+      ...playlists.map((row) => ({
+        href: `/music/playlists/${row.id}`,
+        id: `playlist:${row.id}`,
+        meta: row.isOfficial ? "Playlist officielle" : "Playlist",
+        source: "music" as const,
+        subtitle: row.description
+          ? excerpt(row.description, 100)
+          : "Playlist mAI Music",
+        title: row.title,
+      })),
+    ].slice(0, ctx.limit);
+
+    const total = toNumber(tracks[0]?.total) + toNumber(playlists[0]?.total);
+    return {
+      capped: total > ctx.offset + hits.length,
+      hits,
+      total,
+    };
+  },
+};
+
+// ── Alertes de veille mAI Search ───────────────────────────────────────────
+
+const alertSource: SourceResolver = {
+  key: "alert",
+  search: async (ctx, terms) => {
+    const database = getSearchReadDb();
+    const rows = await database
+      .select({
+        enabled: maiSearchAlert.enabled,
+        frequency: maiSearchAlert.frequency,
+        id: maiSearchAlert.id,
+        query: maiSearchAlert.query,
+        total: totalColumn(),
+      })
+      .from(maiSearchAlert)
+      .where(
+        and(
+          inArray(maiSearchAlert.userId, ctx.userIds),
+          matchAllTerms(terms, (term) => [
+            sql`${maiSearchAlert.query} ILIKE ${term.like}`,
+          ])
+        )
+      )
+      .orderBy(desc(maiSearchAlert.updatedAt))
+      .limit(ctx.limit)
+      .offset(ctx.offset);
+
+    return {
+      capped: rows.length === ctx.limit,
+      hits: rows.map((row) => ({
+        href: `/search?q=${encodeURIComponent(row.query)}`,
+        id: row.id,
+        meta: row.enabled
+          ? row.frequency === "daily"
+            ? "Quotidienne"
+            : "Hebdomadaire"
+          : "En pause",
+        source: "alert" as const,
+        subtitle: "Alerte de veille mAI Search",
+        title: row.query,
+      })),
+      total: toNumber(rows[0]?.total),
+    };
+  },
+};
+
+// ── Appareils CLI connectés ────────────────────────────────────────────────
+
+const deviceSource: SourceResolver = {
+  key: "device",
+  search: async (ctx, terms) => {
+    const database = getSearchReadDb();
+    const rows = await database
+      .select({
+        cliVersion: cliDevice.cliVersion,
+        id: cliDevice.id,
+        name: cliDevice.name,
+        platform: cliDevice.platform,
+        status: cliDevice.status,
+        total: totalColumn(),
+      })
+      .from(cliDevice)
+      .where(
+        and(
+          inArray(cliDevice.userId, ctx.userIds),
+          sql`${cliDevice.revokedAt} IS NULL`,
+          matchAllTerms(terms, (term) => [
+            sql`${cliDevice.name} ILIKE ${term.like}`,
+            sql`${cliDevice.platform} ILIKE ${term.like}`,
+          ])
+        )
+      )
+      .orderBy(desc(cliDevice.lastSeenAt))
+      .limit(ctx.limit)
+      .offset(ctx.offset);
+
+    return {
+      capped: rows.length === ctx.limit,
+      hits: rows.map((row) => ({
+        href: "/settings?tab=devices",
+        id: row.id,
+        meta: row.status === "online" ? "En ligne" : "Hors ligne",
+        source: "device" as const,
+        subtitle: `${row.platform} · CLI ${row.cliVersion}`,
+        title: row.name,
+      })),
+      total: toNumber(rows[0]?.total),
+    };
+  },
+};
+
 /** Sources interrogées en base : une requête chacune, total compris. */
 export const SQL_SOURCES: SourceResolver[] = [
   chatSource,
@@ -820,12 +1005,15 @@ export const SQL_SOURCES: SourceResolver[] = [
   projectSource,
   pageSource,
   docSource,
+  musicSource,
   skillSource,
   mcpSource,
   botSource,
   memorySource,
   commandSource,
   planningSource,
+  alertSource,
+  deviceSource,
   runSource,
   statsSource,
   imageSource,

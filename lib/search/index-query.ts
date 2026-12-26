@@ -23,10 +23,12 @@ const ALL_SOURCES = [...SQL_SOURCES, ...UPSTREAM_SOURCES];
 export const SOURCE_ORDER: SearchSourceKey[] = [
   "chat",
   "message",
-  "quizzly",
+  "music",
   "project",
   "page",
   "doc",
+  "quizzly",
+  "settings",
   "coder",
   "skill",
   "command",
@@ -35,6 +37,8 @@ export const SOURCE_ORDER: SearchSourceKey[] = [
   "bot",
   "memory",
   "planning",
+  "alert",
+  "device",
   "run",
   "image",
   "audio",
@@ -68,8 +72,27 @@ type SearchCacheEntry = {
   expiresAt: number;
 };
 const searchMemoryCache = new Map<string, SearchCacheEntry>();
+const inFlightSearches = new Map<string, Promise<SearchIndexResponse>>();
 const SEARCH_CACHE_TTL_MS = 45_000;
-const SEARCH_CACHE_MAX_ENTRIES = 200;
+const SEARCH_CACHE_MAX_ENTRIES = 250;
+
+function foldForScore(value: string): string {
+  return value.toLowerCase().normalize("NFD").replace(/\p{M}/gu, "");
+}
+
+/** Score de pertinence léger pour remonter les correspondances exactes/préfixes. */
+function scoreHit(hit: SearchHit, foldedTerms: readonly string[]): number {
+  const title = foldForScore(hit.title);
+  const subtitle = foldForScore(hit.subtitle ?? "");
+  let score = 0;
+  for (const term of foldedTerms) {
+    if (title === term) score += 100;
+    else if (title.startsWith(term)) score += 45;
+    else if (title.includes(term)) score += 20;
+    if (subtitle.includes(term)) score += 6;
+  }
+  return score;
+}
 
 function getCachedSearch(key: string): SearchIndexResponse | null {
   const entry = searchMemoryCache.get(key);
@@ -128,73 +151,90 @@ export async function searchIndex(
     return { counts: {}, failed: [], hits: [], nextOffset: null, total: 0 };
   }
 
-  // Vérification du cache mémoire
+  // Vérification du cache mémoire et mutualisation des requêtes identiques en vol
   const cacheKey = `${userIds.join(",")}:${input.query.trim().toLowerCase()}:${[...input.sources].sort().join(",")}:${input.limit}:${input.offset}`;
   const cachedResponse = getCachedSearch(cacheKey);
   if (cachedResponse) {
     return cachedResponse;
   }
+  const existingFlight = inFlightSearches.get(cacheKey);
+  if (existingFlight) {
+    return existingFlight;
+  }
 
-  const ctx: SourceSearchContext = {
-    limit: input.limit,
-    offset: input.offset,
-    user: {
-      email: input.user.email ?? null,
-      id: input.user.id ?? null,
-    },
-    userIds,
+  const runSearch = async (): Promise<SearchIndexResponse> => {
+    const ctx: SourceSearchContext = {
+      limit: input.limit,
+      offset: input.offset,
+      user: {
+        email: input.user.email ?? null,
+        id: input.user.id ?? null,
+      },
+      userIds,
+    };
+
+    const hasSpecificSources =
+      Array.isArray(input.sources) && input.sources.length > 0;
+    const requested = hasSpecificSources ? new Set(input.sources) : null;
+    const resolvers = ALL_SOURCES.filter(
+      (resolver) => requested === null || requested.has(resolver.key)
+    );
+
+    const settled = await Promise.allSettled(
+      resolvers.map((resolver) =>
+        withSourceTimeout(resolver.search(ctx, terms), 1500)
+      )
+    );
+
+    const counts: SearchIndexResponse["counts"] = {};
+    const failed: SearchSourceKey[] = [];
+    const hits: SearchHit[] = [];
+    let total = 0;
+    let cappedSources = 0;
+    const foldedTerms = terms.map((t) => foldForScore(t.raw));
+
+    settled.forEach((outcome, position) => {
+      const resolver = resolvers[position];
+      if (outcome.status === "rejected") {
+        failed.push(resolver.key);
+        console.error(
+          `[mAI] Index de recherche : source « ${resolver.key} » indisponible`,
+          outcome.reason instanceof Error
+            ? outcome.reason.message
+            : outcome.reason
+        );
+        return;
+      }
+      const result = outcome.value;
+      counts[resolver.key] = result.total;
+      total += result.total;
+      const rankedHits =
+        result.hits.length > 1
+          ? [...result.hits].sort(
+              (a, b) => scoreHit(b, foldedTerms) - scoreHit(a, foldedTerms)
+            )
+          : result.hits;
+      hits.push(...rankedHits);
+      if (result.capped) {
+        cappedSources += 1;
+      }
+    });
+
+    const response: SearchIndexResponse = {
+      counts,
+      failed,
+      hits,
+      nextOffset: cappedSources > 0 ? input.offset + input.limit : null,
+      total,
+    };
+
+    setCachedSearch(cacheKey, response);
+    return response;
   };
 
-  // Si aucune source n'est précisée (sources = [] ou non spécifié, scope "all"),
-  // interroger l'ensemble des sources autorisées pour le forfait.
-  const hasSpecificSources =
-    Array.isArray(input.sources) && input.sources.length > 0;
-  const requested = hasSpecificSources ? new Set(input.sources) : null;
-  const resolvers = ALL_SOURCES.filter(
-    (resolver) => requested === null || requested.has(resolver.key)
-  );
-
-  const settled = await Promise.allSettled(
-    resolvers.map((resolver) =>
-      withSourceTimeout(resolver.search(ctx, terms), 1500)
-    )
-  );
-
-  const counts: SearchIndexResponse["counts"] = {};
-  const failed: SearchSourceKey[] = [];
-  const hits: SearchHit[] = [];
-  let total = 0;
-  let cappedSources = 0;
-
-  settled.forEach((outcome, position) => {
-    const resolver = resolvers[position];
-    if (outcome.status === "rejected") {
-      failed.push(resolver.key);
-      console.error(
-        `[mAI] Index de recherche : source « ${resolver.key} » indisponible`,
-        outcome.reason instanceof Error
-          ? outcome.reason.message
-          : outcome.reason
-      );
-      return;
-    }
-    const result = outcome.value;
-    counts[resolver.key] = result.total;
-    total += result.total;
-    hits.push(...result.hits);
-    if (result.capped) {
-      cappedSources += 1;
-    }
+  const pending = runSearch().finally(() => {
+    inFlightSearches.delete(cacheKey);
   });
-
-  const response: SearchIndexResponse = {
-    counts,
-    failed,
-    hits,
-    nextOffset: cappedSources > 0 ? input.offset + input.limit : null,
-    total,
-  };
-
-  setCachedSearch(cacheKey, response);
-  return response;
+  inFlightSearches.set(cacheKey, pending);
+  return pending;
 }

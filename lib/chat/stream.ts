@@ -137,6 +137,20 @@ export function createChatStream(params: ChatStreamParams) {
     execute: async ({ writer: dataStream }) => {
       let hasModelActivity = false;
 
+      // Notifie immédiatement la barre latérale dès la création de la
+      // conversation en base (avant le premier token LLM).
+      if (ctx.initialChatTitle && !ctx.isGhostMode) {
+        dataStream.write({
+          data: {
+            id: ctx.id,
+            mode: ctx.mode ?? "chat",
+            title: ctx.initialChatTitle,
+          },
+          transient: true,
+          type: "data-chat-created",
+        });
+      }
+
       const markModelActive = () => {
         if (hasModelActivity) {
           return;

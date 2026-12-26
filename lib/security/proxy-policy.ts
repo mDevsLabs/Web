@@ -35,6 +35,10 @@ export const PREFIXES_API_AUTONOMES = [
   // déclarer d'origine externe dans la CSP.
   "/api/site/github/",
   "/api/skills/share/",
+  // Partages publics et proxy média mAI Music (chaque handler contrôle
+  // en base que la piste/playlist est publiée ou autorisée par jeton).
+  "/api/music/share/",
+  "/api/music/media/",
   // Endpoints dédiés à mAI CLI et mAI Code : authentification par Bearer JWT
   // (ou routes /api/code/auth/* pour la connexion OTP), jamais par cookie.
   "/api/code/",

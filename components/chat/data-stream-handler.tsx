@@ -5,6 +5,7 @@ import { useSWRConfig } from "swr";
 import { unstable_serialize } from "swr/infinite";
 import { initialArtifactData, useArtifact } from "@/hooks/use-artifact";
 import { refreshSettingsForce } from "@/hooks/use-settings";
+import { upsertChatInHistoryCache } from "@/lib/chat/optimistic-history";
 import { artifactDefinitions } from "./artifact";
 import { useDataStream } from "./data-stream-provider";
 import { getChatHistoryPaginationKey } from "./sidebar-history";
@@ -24,6 +25,11 @@ export function DataStreamHandler() {
     setDataStream([]);
 
     for (const delta of newDeltas) {
+      if (delta.type === "data-chat-created") {
+        upsertChatInHistoryCache(mutate, delta.data);
+        mutate(unstable_serialize(getChatHistoryPaginationKey));
+        continue;
+      }
       if (delta.type === "data-chat-title") {
         mutate(unstable_serialize(getChatHistoryPaginationKey));
         continue;

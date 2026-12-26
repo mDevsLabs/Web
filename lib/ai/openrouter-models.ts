@@ -84,6 +84,35 @@ export function isFreeModelId(id: string): boolean {
   return id.endsWith(":free");
 }
 
+/** Retire le suffixe `:free` d'un identifiant de modèle (insensible à la casse). */
+export function stripFreeSuffix(id: string): string {
+  return id.trim().replace(/:free$/i, "");
+}
+
+/**
+ * Si un modèle `<base>:free` est présent dans le catalogue, ne conserve que la
+ * variante `:free` et retire la variante payante `<base>` (ex. conserve
+ * `nvidia/nemotron-3.5-lightning:free` et retire `nvidia/nemotron-3.5-lightning`).
+ */
+export function preferFreeVariantsOnly<T extends { id: string }>(
+  models: readonly T[]
+): T[] {
+  const freeBases = new Set<string>();
+  for (const model of models) {
+    if (typeof model.id === "string" && isFreeModelId(model.id)) {
+      freeBases.add(stripFreeSuffix(model.id).toLowerCase());
+    }
+  }
+  if (freeBases.size === 0) {
+    return [...models];
+  }
+  return models.filter(
+    (model) =>
+      isFreeModelId(model.id) ||
+      !freeBases.has(stripFreeSuffix(model.id).toLowerCase())
+  );
+}
+
 function stripInstaboxPrefix(id: string): string {
   return id
     .trim()
@@ -777,6 +806,14 @@ export async function requireChatModel(
   }
   const catalog = await getModelCatalog(sql);
   let model = catalog.byId.get(requested);
+  // Si la variante payante a été retirée au profit de sa version `:free`,
+  // basculer de façon transparente vers `<requested>:free` si active.
+  if (!model && !isFreeModelId(requested)) {
+    const freeCandidate = catalog.byId.get(`${requested}:free`);
+    if (freeCandidate && isPublicChatModel(freeCandidate)) {
+      model = freeCandidate;
+    }
+  }
   if (!model && !requested.includes("/")) {
     const strippedLookup = stripInstaboxPrefix(requested);
     for (const candidate of catalog.models) {

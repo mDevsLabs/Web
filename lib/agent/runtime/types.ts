@@ -26,6 +26,7 @@ export type AgentStreamParams = {
   firstUserMessageForTitle: ChatMessage | null;
   flags: AgentFlags;
   isContinuation: boolean;
+  mode?: "chat" | "agent" | "plan";
   model: LanguageModel;
   modelId: string;
   plan: AgentPlan | null;

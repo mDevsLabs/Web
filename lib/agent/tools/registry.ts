@@ -31,6 +31,11 @@ import { exportDeliverableTool } from "@/lib/agent/tools/internal/export-deliver
 import { fetchRssTool } from "@/lib/agent/tools/internal/fetch-rss";
 import { generateAudioTool } from "@/lib/agent/tools/internal/generate-audio";
 import { generateImageTool } from "@/lib/agent/tools/internal/generate-image";
+import {
+  devToolboxAgentTool,
+  maiMusicAgentTool,
+  unitFormatConverterAgentTool,
+} from "@/lib/agent/tools/internal/mai-music-and-dev";
 import { manageMemoryTool } from "@/lib/agent/tools/internal/manage-memory";
 import {
   quizzlyCreateQuizAgentTool,
@@ -133,6 +138,9 @@ export function registerBuiltinAgentTools(): void {
   registerAgentTool(managePlanningAgentTool);
   registerAgentTool(listSearchAlertsAgentTool);
   registerAgentTool(manageSearchAlertsAgentTool);
+  registerAgentTool(maiMusicAgentTool);
+  registerAgentTool(unitFormatConverterAgentTool);
+  registerAgentTool(devToolboxAgentTool);
 }
 
 export function getRegisteredAgentTool(

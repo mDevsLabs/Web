@@ -115,7 +115,7 @@
   }
 
   .dark * {
-    scrollbar-color: oklch(1 0 0 / 0.1) transparent;
+    scrollbar-color: oklch(1 0 0 / 0.16) transparent;
   }
 
   *::-webkit-scrollbar {
@@ -137,11 +137,11 @@
   }
 
   .dark *::-webkit-scrollbar-thumb {
-    background: oklch(1 0 0 / 0.1);
+    background: oklch(1 0 0 / 0.16);
   }
 
   .dark *::-webkit-scrollbar-thumb:hover {
-    background: oklch(1 0 0 / 0.2);
+    background: oklch(1 0 0 / 0.28);
   }
 
   *::-webkit-scrollbar-corner {
@@ -176,20 +176,17 @@
   backdrop-filter: blur(var(--md-blur));
 }
 
-/* Thème sombre subtil — améliorations de lisibilité */
-.dark [data-sidebar="sidebar"] {
-  background-color: var(--sidebar);
-}
+/* Thème sombre subtil — séparation claire des surfaces et lisibilité */
 .dark .bg-background {
   background-color: var(--background);
 }
 .dark .border-border\/40 {
-  border-color: oklch(0.28 0 0 / 0.55);
+  border-color: oklch(0.32 0 0 / 0.65);
 }
 
 /* Chrome & Navigation Liquid Glass (@mdevs/ui) */
 .dark [data-sidebar="sidebar"] {
-  background-color: color-mix(in oklab, var(--sidebar) 88%, transparent);
+  background-color: color-mix(in oklab, var(--sidebar) 92%, transparent);
 }
 
 [data-sidebar="menu-button"]:hover,

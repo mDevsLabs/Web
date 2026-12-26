@@ -34,6 +34,7 @@ export const GHOST_EXCLUDED_CHAT_TOOL_IDS = [
   "managePlanning",
   "listSearchAlerts",
   "manageSearchAlerts",
+  "maiMusic",
 ] as const;
 
 export type GhostExcludedChatToolId =
@@ -75,6 +76,7 @@ export const GHOST_EXCLUDED_CHAT_TOOL_MESSAGE: Record<
   listPlanning: "La planification est indisponible en Mode fantôme",
   listSearchAlerts: "Les alertes de veille sont indisponibles en Mode fantôme",
   listSkills: "La liste des Skills est indisponible en Mode fantôme",
+  maiMusic: "mAI Music est indisponible en Mode fantôme",
   managePlanning:
     "La gestion de planification est indisponible en Mode fantôme",
   manageSearchAlerts: "La gestion des veilles est indisponible en Mode fantôme",

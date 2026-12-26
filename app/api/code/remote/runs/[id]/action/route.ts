@@ -4,6 +4,7 @@ import { NextResponse } from "next/server";
 import { z } from "zod";
 import { remoteDeviceExecutor } from "@/lib/agent/remote-device-executor";
 import { fetchModelsForUser } from "@/lib/ai/models.server";
+import { REASONING_LEVELS } from "@/lib/ai/registry/reasoning";
 import { isModelAllowedForTier } from "@/lib/ai/registry/tiers";
 import { BODY_LIMITS, readBoundedJsonBody } from "@/lib/api/bounded-body";
 import {
@@ -29,21 +30,25 @@ const actionSchema = z.object({
   action: z.discriminatedUnion("type", [
     z.object({
       modelId: z.string().trim().min(1).max(160).optional(),
-      reasoningLevel: z.enum(["low", "medium", "high", "xhigh"]).optional(),
+      reasoningLevel: z.enum(REASONING_LEVELS).optional(),
       text: z.string().trim().min(1).max(20_000),
       type: z.literal("message"),
     }),
     z.object({
       modelId: z.string().trim().min(1).max(160).optional(),
       name: z.string().trim().min(1).max(100),
-      reasoningLevel: z.enum(["low", "medium", "high", "xhigh"]).optional(),
+      reasoningLevel: z.enum(REASONING_LEVELS).optional(),
       text: z.string().trim().max(10_000).default(""),
       type: z.literal("command"),
     }),
     z.object({
       modelId: z.string().trim().min(1).max(160),
-      reasoningLevel: z.enum(["low", "medium", "high", "xhigh"]).optional(),
+      reasoningLevel: z.enum(REASONING_LEVELS).optional(),
       type: z.literal("switch_model"),
+    }),
+    z.object({
+      mode: z.enum(["agent", "plan"]),
+      type: z.literal("switch_mode"),
     }),
     z.object({
       approvalId: z.string().trim().min(1).max(128),
@@ -197,29 +202,47 @@ export async function POST(
     }
 
     // Persiste les messages et commandes de suivi dans la conversation Web.
+    let userMessage:
+      | {
+          createdAt: string;
+          id: string;
+          parts: Array<{ text: string; type: "text" }>;
+          role: "user";
+        }
+      | undefined;
     if (action.type === "message" || action.type === "command") {
       const userText =
         action.type === "message"
           ? action.text
           : `/${action.name}${action.text ? ` ${action.text}` : ""}`;
+      userMessage = {
+        createdAt: new Date().toISOString(),
+        id: randomUUID(),
+        parts: [{ text: userText, type: "text" }],
+        role: "user",
+      };
       await syncConversationEventsBatch({
         chatId: conv.id,
         deviceId: conv.executionDeviceId,
-        messages: [
-          {
-            createdAt: new Date().toISOString(),
-            id: randomUUID(),
-            parts: [{ text: userText, type: "text" }],
-            role: "user",
-          },
-        ],
+        messages: [userMessage],
         userId: auth.userId,
       }).catch(() => undefined);
     }
 
-    return NextResponse.json(result, {
-      headers: { "Cache-Control": "no-store" },
-    });
+    if (action.type === "switch_mode") {
+      await db
+        .update(chat)
+        .set({ mode: action.mode })
+        .where(and(eq(chat.id, conv.id), eq(chat.userId, auth.userId)))
+        .catch(() => undefined);
+    }
+
+    return NextResponse.json(
+      { ...result, ...(userMessage ? { userMessage } : {}) },
+      {
+        headers: { "Cache-Control": "no-store" },
+      }
+    );
   } catch (error) {
     logError("POST /api/code/remote/runs/[id]/action", error);
     return errorResponse("internal_error", {

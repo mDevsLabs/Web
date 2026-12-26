@@ -7,6 +7,8 @@ import { PwaHost } from "@/components/common/pwa-host";
 import { SuiteCommandBarHost } from "@/components/common/suite-command-bar-host";
 import { SWRProvider } from "@/components/common/swr-provider";
 import { ThemePreferenceSync } from "@/components/common/theme-preference-sync";
+import { GlobalMusicPlayerBar } from "@/components/music/global-music-player-bar";
+import { MusicPlayerProvider } from "@/components/music/music-player-provider";
 import { ThemeProvider } from "@/components/theme-provider";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { resolveCanonicalOrigin } from "@/lib/seo/canonical-origin";
@@ -126,26 +128,29 @@ export default function RootLayout({
         >
           <TooltipProvider>
             <SWRProvider>
-              <Suspense fallback={null}>
-                <PlatformBridge />
-              </Suspense>
-              <PwaHost />
-              {/* Le thème est partagé par la suite : au montage, la préférence du
-                  compte aligne next-themes (voir le composant pour le contrat). */}
-              <ThemePreferenceSync />
-              {children}
-              <AppDialogHost />
-              <Suspense fallback={null}>
-                <SuiteCommandBarHost />
-              </Suspense>
-              <Toaster
-                position="top-center"
-                theme="system"
-                toastOptions={{
-                  className:
-                    "!bg-card !text-foreground !border-border/50 !shadow-[var(--shadow-float)] font-sans text-sm",
-                }}
-              />
+              <MusicPlayerProvider>
+                <Suspense fallback={null}>
+                  <PlatformBridge />
+                </Suspense>
+                <PwaHost />
+                {/* Le thème est partagé par la suite : au montage, la préférence du
+                    compte aligne next-themes (voir le composant pour le contrat). */}
+                <ThemePreferenceSync />
+                {children}
+                <GlobalMusicPlayerBar />
+                <AppDialogHost />
+                <Suspense fallback={null}>
+                  <SuiteCommandBarHost />
+                </Suspense>
+                <Toaster
+                  position="top-center"
+                  theme="system"
+                  toastOptions={{
+                    className:
+                      "!bg-card !text-foreground !border-border/50 !shadow-[var(--shadow-float)] font-sans text-sm",
+                  }}
+                />
+              </MusicPlayerProvider>
             </SWRProvider>
           </TooltipProvider>
         </ThemeProvider>

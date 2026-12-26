@@ -184,3 +184,51 @@ export async function fetchRemoteDeviceCommands(params: {
     userId: params.userId,
   });
 }
+
+export async function fetchRemoteDeviceHealth(params: {
+  userId: string;
+  deviceId: string;
+}) {
+  return relaySignedDeviceRequest<{
+    ok: boolean;
+    activeRunCount?: number;
+    activeSessionCount?: number;
+    hostname?: string;
+    platform?: string;
+    arch?: string;
+    protocolVersion?: number;
+    uptimeSeconds?: number;
+    streamEpoch?: string;
+  }>({
+    auditAction: "remote.device.health",
+    deviceId: params.deviceId,
+    method: "GET",
+    path: "/api/remote/health",
+    timeoutMs: 10_000,
+    userId: params.userId,
+  });
+}
+
+export async function fetchRemoteGitDiff(params: {
+  userId: string;
+  deviceId: string;
+  directory: string;
+}) {
+  const path = `/api/remote/git/diff?directory=${encodeURIComponent(params.directory)}`;
+  return relaySignedDeviceRequest<{
+    ok: boolean;
+    isGitRepo?: boolean;
+    branch?: string | null;
+    changedFiles?: Array<{ path: string; status: string }>;
+    diffText?: string;
+    truncated?: boolean;
+  }>({
+    auditAction: "remote.git.diff",
+    deviceId: params.deviceId,
+    method: "GET",
+    path,
+    targetDirectory: params.directory,
+    timeoutMs: 15_000,
+    userId: params.userId,
+  });
+}

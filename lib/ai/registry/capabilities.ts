@@ -95,6 +95,14 @@ export const MODEL_CAPABILITY_OVERRIDES: Record<
 > = {
   // Modèles internes May : garantissent la prise en charge outils, vision et fichiers
   // même sur une instance froide sans entrée explicite dans le catalogue public.
+  "nvidia/nemotron-3.5-lightning:free": {
+    reasoning: true,
+    reasoningDefault: "medium",
+    reasoningLevels: ["high", "medium", "low"],
+    reasoningMandatory: false,
+    toolChoice: true,
+    tools: true,
+  },
   "nvidia/nemotron-3.5-super-vl:free": {
     contextWindow: 131_072,
     documents: true,
@@ -151,21 +159,43 @@ function readReasoningDefault(
 // le vocabulaire partagé ne connaît pas, plutôt que d'inverser le tri : un
 // fournisseur qui ajoute un niveau intermédiaire doit apparaître sans qu'on
 // touche au code.
+// Niveaux standard OpenRouter lorsqu'un modèle déclare explicitement
+// `reasoning_effort` dans `supported_parameters` sans exposer de tableau
+// `reasoning.supported_efforts` (cas courant sur OpenRouter, ex. modèles
+// NVIDIA Nemotron / OpenAI récents). Ne s'applique PAS aux modèles qui
+// déclarent uniquement `reasoning` sans `reasoning_effort` (ex. mAI-2-Mini).
+const DEFAULT_OPENROUTER_EFFORT_LEVELS: ReasoningLevel[] = [
+  "high",
+  "medium",
+  "low",
+];
+
 function readReasoningLevels(model: ChatModel | string): ReasoningLevel[] {
   if (typeof model === "string") {
     return [];
   }
   const declared = model.reasoning?.supported_efforts;
-  if (!Array.isArray(declared)) {
-    return [];
-  }
-  const seen = new Set<ReasoningLevel>();
-  for (const value of declared) {
-    if (isReasoningLevel(value)) {
-      seen.add(value);
+  if (Array.isArray(declared)) {
+    const seen = new Set<ReasoningLevel>();
+    for (const value of declared) {
+      if (isReasoningLevel(value)) {
+        seen.add(value);
+      }
     }
+    return REASONING_LEVELS.filter((level) => seen.has(level));
   }
-  return REASONING_LEVELS.filter((level) => seen.has(level));
+
+  const supportedParams = readSupportedParameters(model);
+  if (supportedParams.includes("reasoning_effort")) {
+    const seen = new Set<ReasoningLevel>(DEFAULT_OPENROUTER_EFFORT_LEVELS);
+    const defaultEffort = readReasoningDefault(model);
+    if (defaultEffort) {
+      seen.add(defaultEffort);
+    }
+    return REASONING_LEVELS.filter((level) => seen.has(level));
+  }
+
+  return [];
 }
 
 export function deriveModelCapabilities(
@@ -189,9 +219,10 @@ export function deriveModelCapabilities(
     images: base.image,
     maxFiles: supportsFiles ? DEFAULT_MAX_FILES : 0,
     reasoning: base.reasoning,
-    // Niveaux et niveau par défaut lus depuis le catalogue. Un modèle qui
-    // raisonne sans exposer `supported_efforts` n'a pas de sélecteur à proposer
-    // : on laisse la liste vide plutôt que d'en inventer une.
+    // Niveaux et niveau par défaut lus depuis le catalogue (ou inférés si
+    // `reasoning_effort` figure dans `supported_parameters`). Un modèle qui
+    // raisonne sans exposer ni `supported_efforts` ni `reasoning_effort` reste
+    // à liste vide plutôt que d'inventer des niveaux.
     reasoningDefault: readReasoningDefault(model),
     reasoningLevels: readReasoningLevels(model),
     reasoningMandatory: readReasoningMandatory(model),
@@ -200,7 +231,22 @@ export function deriveModelCapabilities(
     vision: base.vision,
   };
 
-  return { ...derived, ...MODEL_CAPABILITY_OVERRIDES[modelId] };
+  const override = MODEL_CAPABILITY_OVERRIDES[modelId];
+  if (!override) {
+    return derived;
+  }
+  return {
+    ...derived,
+    ...override,
+    // Si le catalogue distant fournit déjà explicitement des `supported_efforts`,
+    // ils font autorité face à la liste par défaut de la surcharge.
+    reasoningLevels:
+      derived.reasoningLevels.length > 0
+        ? derived.reasoningLevels
+        : (override.reasoningLevels ?? derived.reasoningLevels),
+    reasoningDefault:
+      derived.reasoningDefault ?? override.reasoningDefault ?? null,
+  };
 }
 
 // Les modèles du catalogue évoluent rarement : mémoïsation par identifiant pour
@@ -227,7 +273,10 @@ export function getMemoizedCapabilities(
           reasoning: model.reasoning,
           supported_parameters: model.supported_parameters,
         });
-  const cacheKey = `v4:${modelId}:${metadataKey}`;
+  // Le préfixe v5 invalide les objets calculés avant la prise en charge des
+  // niveaux inférés via `supported_parameters: ["reasoning_effort"]` et des
+  // surcharges Nemotron 3.5 Lightning.
+  const cacheKey = `v5:${modelId}:${metadataKey}`;
   const cached = capabilitiesCache.get(cacheKey);
   if (cached) {
     return cached;

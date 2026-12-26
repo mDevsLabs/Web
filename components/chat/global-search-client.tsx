@@ -1,6 +1,7 @@
 "use client";
 
 import {
+  BellIcon,
   BrainIcon,
   CalendarClockIcon,
   ChevronDownIcon,
@@ -10,12 +11,15 @@ import {
   GlobeIcon,
   GraduationCapIcon,
   ImageIcon,
+  LaptopIcon,
   ListChecksIcon,
   Loader2Icon,
   MessageSquareIcon,
+  MusicIcon,
   PuzzleIcon,
   SearchIcon,
   ServerIcon,
+  SettingsIcon,
   SparklesIcon,
   SquarePenIcon,
   UsersIcon,
@@ -74,9 +78,11 @@ const SOURCES: Array<{
 }> = [
   { href: pagePath("/"), icon: MessageSquareIcon, key: "chat" },
   { href: pagePath("/"), icon: MessageSquareIcon, key: "message" },
+  { href: pagePath("/music"), icon: MusicIcon, key: "music" },
   { href: pagePath("/quizzly"), icon: GraduationCapIcon, key: "quizzly" },
   { href: pagePath("/projects"), icon: FolderKanbanIcon, key: "project" },
   { href: pagePath("/projects"), icon: FileIcon, key: "doc" },
+  { href: pagePath("/settings"), icon: SettingsIcon, key: "settings" },
   {
     href: pagePath("/tools?tab=skills"),
     icon: SparklesIcon,
@@ -91,6 +97,8 @@ const SOURCES: Array<{
     icon: CalendarClockIcon,
     key: "planning",
   },
+  { href: pagePath("/search"), icon: BellIcon, key: "alert" },
+  { href: pagePath("/settings?tab=devices"), icon: LaptopIcon, key: "device" },
   { href: pagePath("/"), icon: ListChecksIcon, key: "run" },
   { href: pagePath("/images"), icon: ImageIcon, key: "image" },
   { href: pagePath("/audio"), icon: Volume2Icon, key: "audio" },

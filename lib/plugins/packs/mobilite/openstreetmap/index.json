@@ -1,0 +1,33 @@
+{
+  "id": "openstreetmap",
+  "name": "OpenStreetMap",
+  "version": "1.0.0",
+  "description": "Géocodage, recherche de lieux et adresses dans le monde entier via OpenStreetMap / Nominatim.",
+  "author": "mAI",
+  "category": "mobilite",
+  "tags": ["cartes", "géocodage", "adresses", "coordonnées", "lieux"],
+  "icon": {
+    "type": "lucide",
+    "name": "Map"
+  },
+  "permissions": {
+    "network": "read-only",
+    "readsUserData": false,
+    "writesUserData": false,
+    "requiresApproval": false
+  },
+  "tools": [
+    {
+      "id": "geocodeOsmPlace",
+      "label": "Géocoder un lieu",
+      "description": "Trouve les coordonnées GPS et l'adresse d'un lieu via Nominatim.",
+      "systemHint": "geocodeOsmPlace (convertit un nom de lieu ou une adresse en coordonnées latitude/longitude OpenStreetMap)"
+    },
+    {
+      "id": "reverseGeocodeOsm",
+      "label": "Géocodage inversé",
+      "description": "Identifie l'adresse et la ville correspondant à des coordonnées GPS.",
+      "systemHint": "reverseGeocodeOsm (trouve l'adresse complète à partir de latitude et longitude)"
+    }
+  ]
+}

@@ -1173,6 +1173,41 @@ export const MAI_CODE_BUILTIN_PLUGINS: readonly BundledPluginCatalogEntry[] = [
   },
   {
     "author": "mAI",
+    "category": "dev",
+    "categoryLabel": "Développement",
+    "description": "Veille tech et discussions développeurs depuis Hacker News (stories en tendance, recherche Algolia et fils).",
+    "id": "hackernews",
+    "integration": null,
+    "name": "Hacker News",
+    "permissions": {
+      "network": "read-only",
+      "readsUserData": false,
+      "writesUserData": false,
+      "requiresApproval": false
+    },
+    "tags": [
+      "veille",
+      "tech",
+      "dev",
+      "actualités",
+      "startups"
+    ],
+    "tools": [
+      {
+        "description": "Récupère les articles actuellement en une de Hacker News.",
+        "id": "getHackerNewsFrontPage",
+        "name": "Une de Hacker News"
+      },
+      {
+        "description": "Recherche des discussions, annonces et articles techniques sur Hacker News.",
+        "id": "searchHackerNews",
+        "name": "Rechercher sur Hacker News"
+      }
+    ],
+    "version": "1.0.0"
+  },
+  {
+    "author": "mAI",
     "category": "research",
     "categoryLabel": "Recherche & Savoir",
     "description": "Reliez Hugging Face via OAuth 2.0 (+ PKCE) ou jeton personnel (hf_…), ou explorez librement le Hub public : modèles, datasets, Spaces privés et publics, licences et fiches détaillées en lecture seule.",
@@ -1567,6 +1602,81 @@ export const MAI_CODE_BUILTIN_PLUGINS: readonly BundledPluginCatalogEntry[] = [
   },
   {
     "author": "mAI",
+    "category": "culture",
+    "categoryLabel": "Culture & Médias",
+    "description": "Encyclopédie musicale ouverte : artistes, albums, enregistrements, labels et dates de sortie.",
+    "id": "musicbrainz",
+    "integration": null,
+    "name": "MusicBrainz",
+    "permissions": {
+      "network": "read-only",
+      "readsUserData": false,
+      "writesUserData": false,
+      "requiresApproval": false
+    },
+    "tags": [
+      "musique",
+      "artistes",
+      "albums",
+      "discographie",
+      "labels"
+    ],
+    "tools": [
+      {
+        "description": "Recherche des artistes et groupes sur MusicBrainz.",
+        "id": "searchMusicArtists",
+        "name": "Rechercher des artistes"
+      },
+      {
+        "description": "Recherche des albums et sorties musicales sur MusicBrainz.",
+        "id": "searchMusicReleases",
+        "name": "Rechercher des albums"
+      },
+      {
+        "description": "Recherche des enregistrements et morceaux avec durée et artistes.",
+        "id": "searchMusicRecordings",
+        "name": "Rechercher des titres"
+      }
+    ],
+    "version": "1.0.0"
+  },
+  {
+    "author": "mAI",
+    "category": "research",
+    "categoryLabel": "Recherche & Savoir",
+    "description": "Archives publiques de la NASA : médiathèque spatiale (images/vidéos) et actualités astronomiques.",
+    "id": "nasa",
+    "integration": null,
+    "name": "NASA Espace",
+    "permissions": {
+      "network": "read-only",
+      "readsUserData": false,
+      "writesUserData": false,
+      "requiresApproval": false
+    },
+    "tags": [
+      "espace",
+      "astronomie",
+      "nasa",
+      "planètes",
+      "science"
+    ],
+    "tools": [
+      {
+        "description": "Recherche photos, missions et archives publiques dans la bibliothèque NASA.",
+        "id": "searchNasaLibrary",
+        "name": "Rechercher la médiathèque NASA"
+      },
+      {
+        "description": "Récupère l'image astronomique du jour (APOD) de la NASA et son explication.",
+        "id": "getNasaApod",
+        "name": "Image astronomique du jour"
+      }
+    ],
+    "version": "1.0.0"
+  },
+  {
+    "author": "mAI",
     "category": "infra",
     "categoryLabel": "Infrastructure & Cloud",
     "description": "Reliez Neon par clé API : l'IA liste vos projets, branches, bases de données, endpoints compute et opérations récentes. Dans l'Agent, avec votre accord, elle peut créer une branche, ce qui peut consommer du calcul.",
@@ -1875,6 +1985,41 @@ export const MAI_CODE_BUILTIN_PLUGINS: readonly BundledPluginCatalogEntry[] = [
   },
   {
     "author": "mAI",
+    "category": "mobilite",
+    "categoryLabel": "Mobilité & Cartes",
+    "description": "Géocodage, recherche de lieux et adresses dans le monde entier via OpenStreetMap / Nominatim.",
+    "id": "openstreetmap",
+    "integration": null,
+    "name": "OpenStreetMap",
+    "permissions": {
+      "network": "read-only",
+      "readsUserData": false,
+      "writesUserData": false,
+      "requiresApproval": false
+    },
+    "tags": [
+      "cartes",
+      "géocodage",
+      "adresses",
+      "coordonnées",
+      "lieux"
+    ],
+    "tools": [
+      {
+        "description": "Trouve les coordonnées GPS et l'adresse d'un lieu via Nominatim.",
+        "id": "geocodeOsmPlace",
+        "name": "Géocoder un lieu"
+      },
+      {
+        "description": "Identifie l'adresse et la ville correspondant à des coordonnées GPS.",
+        "id": "reverseGeocodeOsm",
+        "name": "Géocodage inversé"
+      }
+    ],
+    "version": "1.0.0"
+  },
+  {
+    "author": "mAI",
     "category": "data",
     "categoryLabel": "Données & Analytics",
     "description": "Reliez PostHog (US ou EU) par clé personnelle : l'IA liste vos projets, leurs feature flags et leurs insights analytiques. Le plugin ne modifie rien chez PostHog.",
@@ -1926,6 +2071,42 @@ export const MAI_CODE_BUILTIN_PLUGINS: readonly BundledPluginCatalogEntry[] = [
       }
     ],
     "version": "1.1.0"
+  },
+  {
+    "author": "mAI",
+    "category": "dev",
+    "categoryLabel": "Développement",
+    "description": "Registres de paquets Python (PyPI) et Rust (Crates.io) : versions, licences, dépendances et dépôts.",
+    "id": "pypi",
+    "integration": null,
+    "name": "PyPI & Crates.io",
+    "permissions": {
+      "network": "read-only",
+      "readsUserData": false,
+      "writesUserData": false,
+      "requiresApproval": false
+    },
+    "tags": [
+      "python",
+      "rust",
+      "pypi",
+      "crates",
+      "paquets",
+      "dépendances"
+    ],
+    "tools": [
+      {
+        "description": "Consulte la fiche, la dernière version, la licence et les dépendances d'un paquet Python sur PyPI.",
+        "id": "getPypiPackage",
+        "name": "Fiche paquet PyPI"
+      },
+      {
+        "description": "Consulte la fiche d'une bibliothèque Rust sur Crates.io (version, téléchargements, dépôt).",
+        "id": "getCratesPackage",
+        "name": "Fiche crate Rust"
+      }
+    ],
+    "version": "1.0.0"
   },
   {
     "author": "mAI",
@@ -2650,6 +2831,36 @@ export const MAI_CODE_BUILTIN_PLUGINS: readonly BundledPluginCatalogEntry[] = [
         "description": "Extrait l'introduction et les sections principales d'un article Wikipédia.",
         "id": "wikipediaGetArticleContent",
         "name": "Contenu d'article Wikipédia"
+      }
+    ],
+    "version": "1.0.0"
+  },
+  {
+    "author": "mAI",
+    "category": "culture",
+    "categoryLabel": "Culture & Médias",
+    "description": "Dictionnaire ouvert multilingue : définitions, nature grammaticale et exemples via Wikimedia Wiktionnaire.",
+    "id": "wiktionary",
+    "integration": null,
+    "name": "Wiktionnaire",
+    "permissions": {
+      "network": "read-only",
+      "readsUserData": false,
+      "writesUserData": false,
+      "requiresApproval": false
+    },
+    "tags": [
+      "dictionnaire",
+      "définitions",
+      "langues",
+      "orthographe",
+      "étymologie"
+    ],
+    "tools": [
+      {
+        "description": "Récupère les définitions et exemples d'un mot sur le Wiktionnaire.",
+        "id": "defineWiktionaryTerm",
+        "name": "Définir un mot"
       }
     ],
     "version": "1.0.0"

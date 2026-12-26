@@ -52,9 +52,9 @@ describe("mAI 1.0.0 — Navigation, Modes & Runtimes", () => {
     expect(isAgentMode("unknown")).toBe(false);
   });
 
-  it("expose les espaces principaux du sélecteur (mAI, Vibe, Quizzly) et Tools", () => {
+  it("expose les espaces principaux du sélecteur (mAI, Vibe, Quizzly, Music) et Tools", () => {
     const keys = APP_MENU_ORDER.map((item) => item.entry.key);
-    expect(keys).toEqual(["mai", "vibe", "quizzly"]);
+    expect(keys).toEqual(["mai", "vibe", "quizzly", "music"]);
     expect(APP_CATALOG.quizzly.path).toBe("/quizzly");
     expect(MAI_TOOLS_NAV_ENTRY.path).toBe("/tools");
   });

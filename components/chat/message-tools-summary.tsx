@@ -97,22 +97,22 @@ export function MessageToolsSummary({
   return (
     <div
       aria-label="Outils utilisés dans cette réponse"
-      className="flex flex-wrap items-center gap-1.5 rounded-xl border border-border/50 bg-muted/25 px-2.5 py-1.5"
+      className="flex flex-wrap items-center gap-1.5 rounded-xl border border-border/65 bg-card/75 px-3 py-2 shadow-xs backdrop-blur-xs"
       data-testid="message-tools-summary"
     >
-      <span className="inline-flex items-center gap-1 text-[11px] font-medium text-muted-foreground mr-0.5">
-        <WrenchIcon className="size-3 shrink-0" />
-        <span>Outils utilisés{totalCalls > 1 ? ` (${totalCalls})` : ""} :</span>
+      <span className="mr-1 inline-flex items-center gap-1.5 text-[11px] font-semibold text-muted-foreground">
+        <WrenchIcon className="size-3 shrink-0 text-foreground/75" />
+        <span>Outils utilisés{totalCalls > 1 ? ` (${totalCalls})` : ""}</span>
       </span>
 
       {summary.map((item) => (
         <button
           className={cn(
-            "chip py-0.5 px-2 text-[11px] font-medium text-foreground/90",
+            "chip px-2.5 py-0.5 text-[11px] font-medium text-foreground",
             item.status === "error" &&
-              "border-destructive/35 bg-destructive/10 text-destructive",
+              "border-destructive/40 bg-destructive/12 text-destructive",
             item.status === "running" &&
-              "border-info/35 bg-info/10 text-foreground"
+              "border-info/40 bg-info/12 text-foreground"
           )}
           key={item.rawToolId}
           onClick={() => handleJumpToTool(item)}

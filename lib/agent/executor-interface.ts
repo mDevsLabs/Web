@@ -1,3 +1,4 @@
+import type { ReasoningLevel } from "@/lib/ai/registry/reasoning";
 import type { ConversationExecutionTarget } from "@/lib/code/bridge-config";
 
 /**
@@ -52,7 +53,7 @@ export type ExecutorStartRunInput = {
   readonly deviceId?: string;
   readonly directory?: string;
   readonly modelId?: string;
-  readonly reasoningLevel?: string;
+  readonly reasoningLevel?: ReasoningLevel | string;
   readonly command?: ExecutorCommandInvocation;
 };
 
@@ -61,19 +62,23 @@ export type ExecutorRunAction =
       readonly type: "message";
       readonly text: string;
       readonly modelId?: string;
-      readonly reasoningLevel?: string;
+      readonly reasoningLevel?: ReasoningLevel | string;
     }
   | {
       readonly type: "command";
       readonly name: string;
       readonly text: string;
       readonly modelId?: string;
-      readonly reasoningLevel?: string;
+      readonly reasoningLevel?: ReasoningLevel | string;
     }
   | {
       readonly type: "switch_model";
       readonly modelId: string;
-      readonly reasoningLevel?: string;
+      readonly reasoningLevel?: ReasoningLevel | string;
+    }
+  | {
+      readonly type: "switch_mode";
+      readonly mode: "agent" | "plan";
     }
   | {
       readonly type: "approve";

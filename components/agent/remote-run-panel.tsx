@@ -2,9 +2,7 @@
 
 import {
   AlertTriangleIcon,
-  BrainIcon,
   CheckIcon,
-  ChevronDownIcon,
   CloudIcon,
   FolderIcon,
   Loader2Icon,
@@ -17,35 +15,18 @@ import {
 } from "@mdevs/icons";
 import { useState } from "react";
 import { toast } from "sonner";
-import useSWR from "swr";
-import { RemoteFileExplorer } from "@/components/agent/remote-file-explorer";
-import type { SharedModel } from "@/components/chat/model-selector-compact";
 import { Button } from "@/components/ui/button";
 import type {
   RemoteFormField,
   RemoteLiveApprovalItem,
   RemoteLiveFormItem,
-  RemoteLiveShellItem,
   RemoteLiveStatus,
-  RemoteLiveToolItem,
   RemoteSyncedArtifact,
 } from "@/hooks/use-remote-run-stream";
-import { cn, fetcher } from "@/lib/utils";
+import { cn } from "@/lib/utils";
 
 export type RemotePendingApproval = RemoteLiveApprovalItem;
 export type RemoteSyncedArtifactItem = RemoteSyncedArtifact;
-
-const EFFORT_OPTIONS = [
-  { id: "low", label: "Léger" },
-  { id: "medium", label: "Équilibré" },
-  { id: "high", label: "Approfondi" },
-  { id: "xhigh", label: "Maximal" },
-] as const;
-
-type CliCommandOption = {
-  description: string;
-  name: string;
-};
 
 function RemoteInteractiveFormCard({
   busy,
@@ -237,18 +218,17 @@ function RemoteInteractiveFormCard({
 }
 
 /**
- * Panneau complet de contrôle et de suivi en direct d'un run sur appareil CLI :
- * - raisonnement en continu (dépliable) ;
- * - appels d'outils, commandes shell, arguments et sorties ;
- * - demandes d'approbation (accord unique, session ou refus avec motif) ;
- * - formulaires/questions interactifs de l'agent ;
- * - sélection à chaud du modèle réel, du niveau de réflexion et des commandes CLI ;
- * - reconnexion SSE fiable, arrêt, annulation checkpoint et explorateur lecture seule.
+ * Bandeau compagnon léger pour les conversations exécutées sur appareil local.
+ *
+ * La timeline, les messages Markdown et le raisonnement dépliable utilisent
+ * désormais exactement les composants natifs Cloud (`AgentRunTimeline`,
+ * `PreviewMessage`, `AgentComposer`) ; ce panneau ne porte que les contrôles
+ * propres au matériel local (approbations, formulaires CLI, checkpoint, bascule
+ * hors ligne et ouverture du tiroir latéral appareil).
  */
 export function RemoteRunPanel({
   chatId,
   runId,
-  deviceId,
   deviceName,
   directory,
   deviceOnline,
@@ -257,26 +237,15 @@ export function RemoteRunPanel({
   canControlRemote,
   liveError = null,
   liveStatus = "idle",
-  liveReasoning = "",
-  liveText = "",
-  liveTools = [],
-  liveShells = [],
   pendingApprovals = [],
   pendingForms = [],
-  artifacts = [],
-  activeModelId,
-  activeReasoningLevel,
-  models = [],
   reconnectAttempt = 0,
-  onModelChange,
-  onReasoningLevelChange,
+  onOpenWorkspaceDrawer,
   onReconnect,
-  onRunCommand,
   onForkedToCloud,
 }: {
   chatId: string;
   runId?: string | null;
-  deviceId: string;
   deviceName: string;
   directory: string;
   deviceOnline: boolean;
@@ -285,46 +254,16 @@ export function RemoteRunPanel({
   canControlRemote: boolean;
   liveError?: string | null;
   liveStatus?: RemoteLiveStatus;
-  liveReasoning?: string;
-  liveText?: string;
-  liveTools?: RemoteLiveToolItem[];
-  liveShells?: RemoteLiveShellItem[];
   pendingApprovals?: RemotePendingApproval[];
   pendingForms?: RemoteLiveFormItem[];
-  artifacts?: RemoteSyncedArtifactItem[];
-  activeModelId?: string | null;
-  activeReasoningLevel?: string | null;
-  models?: SharedModel[];
   reconnectAttempt?: number;
-  onModelChange?: (modelId: string) => void;
-  onReasoningLevelChange?: (level: "low" | "medium" | "high" | "xhigh") => void;
+  onOpenWorkspaceDrawer?: () => void;
   onReconnect?: () => void;
-  onRunCommand?: (name: string, args: string) => Promise<void> | void;
   onForkedToCloud?: (newChatId: string) => void;
 }) {
   const [busyAction, setBusyAction] = useState<string | null>(null);
   const [revertConflicts, setRevertConflicts] = useState<string[] | null>(null);
-  const [showExplorer, setShowExplorer] = useState(false);
-  const [showReasoning, setShowReasoning] = useState(true);
-  const [showCommands, setShowCommands] = useState(false);
-  const [selectedCommand, setSelectedCommand] = useState<string>("");
-  const [commandArgs, setCommandArgs] = useState<string>("");
-  const [expandedTools, setExpandedTools] = useState<Record<string, boolean>>(
-    {}
-  );
   const [denyReasons, setDenyReasons] = useState<Record<string, string>>({});
-
-  const { data: commandsData } = useSWR<{
-    commands: CliCommandOption[];
-    ok: boolean;
-  }>(
-    canControlRemote && deviceOnline && showCommands
-      ? `/api/code/remote/commands?deviceId=${encodeURIComponent(deviceId)}&directory=${encodeURIComponent(directory)}`
-      : null,
-    fetcher,
-    { dedupingInterval: 30_000, revalidateOnFocus: false }
-  );
-  const cliCommands = commandsData?.commands ?? [];
 
   async function sendRemoteAction(
     action: Record<string, unknown>,
@@ -354,65 +293,6 @@ export function RemoteRunPanel({
       }
       setRevertConflicts(null);
       toast.success(data.message ?? "Action transmise à l'appareil.");
-    } finally {
-      setBusyAction(null);
-    }
-  }
-
-  async function handleModelSelect(nextModelId: string) {
-    onModelChange?.(nextModelId);
-    if (!runId || !canControlRemote || !deviceOnline) return;
-    await sendRemoteAction(
-      {
-        modelId: nextModelId,
-        ...(activeReasoningLevel
-          ? { reasoningLevel: activeReasoningLevel }
-          : {}),
-        type: "switch_model",
-      },
-      "switch_model"
-    );
-  }
-
-  async function handleEffortSelect(
-    nextLevel: "low" | "medium" | "high" | "xhigh"
-  ) {
-    onReasoningLevelChange?.(nextLevel);
-    if (!runId || !canControlRemote || !deviceOnline || !activeModelId) return;
-    await sendRemoteAction(
-      {
-        modelId: activeModelId,
-        reasoningLevel: nextLevel,
-        type: "switch_model",
-      },
-      "switch_effort"
-    );
-  }
-
-  async function handleRunCliCommand(event: React.FormEvent) {
-    event.preventDefault();
-    const cmdName = selectedCommand.trim().replace(/^\/+/, "");
-    if (!cmdName) return;
-    setBusyAction("command");
-    try {
-      if (onRunCommand) {
-        await onRunCommand(cmdName, commandArgs.trim());
-      } else if (runId) {
-        await sendRemoteAction(
-          {
-            ...(activeModelId ? { modelId: activeModelId } : {}),
-            name: cmdName,
-            ...(activeReasoningLevel
-              ? { reasoningLevel: activeReasoningLevel }
-              : {}),
-            text: commandArgs.trim(),
-            type: "command",
-          },
-          "command"
-        );
-      }
-      setCommandArgs("");
-      setShowCommands(false);
     } finally {
       setBusyAction(null);
     }
@@ -452,7 +332,7 @@ export function RemoteRunPanel({
         : liveStatus === "running"
           ? "En cours"
           : liveStatus === "completed"
-            ? "Terminé"
+            ? "Connecté"
             : liveStatus === "stopped"
               ? "Arrêté"
               : liveStatus === "disconnected"
@@ -474,6 +354,86 @@ export function RemoteRunPanel({
 
   return (
     <div className="space-y-3" data-testid="remote-run-panel">
+      {/* Barre compacte d'état de l'appareil et raccourcis */}
+      <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-border/50 bg-card/50 px-3 py-2 text-xs">
+        <div className="flex min-w-0 flex-wrap items-center gap-2">
+          <TerminalIcon className="size-3.5 shrink-0 text-muted-foreground" />
+          <span className="font-semibold text-foreground">{deviceName}</span>
+          <span className="max-w-52 truncate font-mono text-[11px] text-muted-foreground sm:max-w-80">
+            {directory}
+          </span>
+          <span
+            className={cn(
+              "inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10.5px] font-medium",
+              statusPillClass
+            )}
+          >
+            {liveStatus === "connecting" ||
+            liveStatus === "reconnecting" ||
+            liveStatus === "running" ? (
+              <Loader2Icon className="size-2.5 animate-spin" />
+            ) : null}
+            {statusLabel}
+          </span>
+        </div>
+
+        <div className="flex flex-wrap items-center gap-1.5">
+          {runId &&
+          (liveStatus === "disconnected" || liveStatus === "failed") &&
+          onReconnect ? (
+            <Button
+              onClick={onReconnect}
+              size="sm"
+              type="button"
+              variant="outline"
+            >
+              <RefreshCwIcon className="mr-1 size-3" />
+              Reconnecter
+            </Button>
+          ) : null}
+          {canControlRemote &&
+          runId &&
+          (liveStatus === "running" || liveStatus === "connecting") ? (
+            <Button
+              disabled={busyAction !== null || !deviceOnline}
+              onClick={() => void sendRemoteAction({ type: "stop" }, "stop")}
+              size="sm"
+              type="button"
+              variant="outline"
+            >
+              <SquareStopIcon className="mr-1 size-3 text-destructive" />
+              Arrêter
+            </Button>
+          ) : null}
+          {canControlRemote && runId ? (
+            <Button
+              disabled={busyAction !== null || !deviceOnline}
+              onClick={() =>
+                void sendRemoteAction({ type: "revert_last_run" }, "revert")
+              }
+              size="sm"
+              title="Restaurer les fichiers avant le dernier run"
+              type="button"
+              variant="outline"
+            >
+              <RotateCcwIcon className="mr-1 size-3" />
+              Annuler le run
+            </Button>
+          ) : null}
+          {onOpenWorkspaceDrawer ? (
+            <Button
+              onClick={onOpenWorkspaceDrawer}
+              size="sm"
+              type="button"
+              variant="outline"
+            >
+              <FolderIcon className="mr-1 size-3" />
+              Espace appareil
+            </Button>
+          ) : null}
+        </div>
+      </div>
+
       {/* Bandeau permanent --auto/--yolo */}
       {autoApproveMode !== "off" && (
         <div className="surface-muted flex items-start gap-2 text-xs text-warning">
@@ -534,267 +494,16 @@ export function RemoteRunPanel({
         </div>
       )}
 
-      {/* Carte principale d'exécution en direct sur l'appareil */}
-      <div className="surface-card space-y-3 text-xs">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <div className="flex min-w-0 flex-wrap items-center gap-2">
-            <TerminalIcon className="size-4 shrink-0 text-muted-foreground" />
-            <span className="font-semibold text-foreground">{deviceName}</span>
-            <span className="truncate font-mono text-[11px] text-muted-foreground">
-              {directory}
-            </span>
-          </div>
-
-          <div className="flex items-center gap-2">
-            <span
-              className={cn(
-                "inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[11px] font-medium",
-                statusPillClass
-              )}
-            >
-              {liveStatus === "connecting" ||
-              liveStatus === "reconnecting" ||
-              liveStatus === "running" ? (
-                <Loader2Icon className="size-3 animate-spin" />
-              ) : null}
-              {statusLabel}
-            </span>
-            {runId &&
-            (liveStatus === "disconnected" || liveStatus === "failed") &&
-            onReconnect ? (
-              <Button
-                onClick={onReconnect}
-                size="sm"
-                type="button"
-                variant="outline"
-              >
-                <RefreshCwIcon className="mr-1 size-3" />
-                Reconnecter
-              </Button>
-            ) : null}
-          </div>
+      {liveError ? (
+        <div
+          className="rounded-xl border border-destructive/30 bg-destructive/10 px-3 py-2 text-xs text-destructive"
+          role="alert"
+        >
+          {liveError}
         </div>
+      ) : null}
 
-        {/* Sélecteur de modèle réel et d'effort de réflexion synchronisé avec l'appareil */}
-        {canControlRemote && models.length > 0 ? (
-          <div className="flex flex-wrap items-center gap-2 border-t border-border/40 pt-2">
-            <label className="inline-flex items-center gap-1.5 text-[11px] text-muted-foreground">
-              <span>Modèle :</span>
-              <select
-                aria-label="Modèle exécuté sur l'appareil"
-                className="field-input py-1 text-xs"
-                disabled={busyAction !== null}
-                onChange={(e) => void handleModelSelect(e.target.value)}
-                value={activeModelId ?? models[0]?.id ?? ""}
-              >
-                {models.map((m) => (
-                  <option key={m.id} value={m.id}>
-                    {m.name}
-                  </option>
-                ))}
-              </select>
-            </label>
-
-            <label className="inline-flex items-center gap-1.5 text-[11px] text-muted-foreground">
-              <span>Réflexion :</span>
-              <select
-                aria-label="Niveau de réflexion sur l'appareil"
-                className="field-input py-1 text-xs"
-                disabled={busyAction !== null}
-                onChange={(e) =>
-                  void handleEffortSelect(
-                    e.target.value as "low" | "medium" | "high" | "xhigh"
-                  )
-                }
-                value={activeReasoningLevel ?? "medium"}
-              >
-                {EFFORT_OPTIONS.map((opt) => (
-                  <option key={opt.id} value={opt.id}>
-                    {opt.label}
-                  </option>
-                ))}
-              </select>
-            </label>
-          </div>
-        ) : null}
-
-        {/* Raisonnement en direct (dépliable) */}
-        {liveReasoning ? (
-          <div className="rounded-xl border border-border/50 bg-muted/25">
-            <button
-              className="flex w-full cursor-pointer items-center justify-between gap-2 px-3 py-2 text-left text-[11px] font-medium text-muted-foreground hover:text-foreground"
-              onClick={() => setShowReasoning((v) => !v)}
-              type="button"
-            >
-              <span className="inline-flex items-center gap-1.5">
-                <BrainIcon className="size-3.5" />
-                Raisonnement en direct
-              </span>
-              <ChevronDownIcon
-                className={cn(
-                  "size-3.5 transition-transform",
-                  showReasoning ? "rotate-180" : ""
-                )}
-              />
-            </button>
-            {showReasoning ? (
-              <div className="max-h-56 overflow-auto border-t border-border/40 px-3 py-2 font-mono text-[11px] leading-relaxed whitespace-pre-wrap text-muted-foreground">
-                {liveReasoning}
-              </div>
-            ) : null}
-          </div>
-        ) : null}
-
-        {/* Appels d'outils et détails d'exécution */}
-        {liveTools.length > 0 ? (
-          <div className="space-y-1.5">
-            <p className="text-[11px] font-medium text-muted-foreground">
-              Outils exécutés ({liveTools.length})
-            </p>
-            <div className="space-y-1.5">
-              {liveTools.map((tool) => {
-                const isExpanded = Boolean(expandedTools[tool.toolCallId]);
-                const hasDetails = Boolean(
-                  tool.inputPreview || tool.output || tool.error
-                );
-                const toolStatusClass =
-                  tool.status === "completed"
-                    ? "text-success"
-                    : tool.status === "failed"
-                      ? "text-destructive"
-                      : "text-info";
-                return (
-                  <div
-                    className="rounded-xl border border-border/60 bg-muted/20"
-                    key={tool.toolCallId}
-                  >
-                    <button
-                      className="flex w-full cursor-pointer items-center justify-between gap-2 px-3 py-2 text-left"
-                      disabled={!hasDetails}
-                      onClick={() =>
-                        setExpandedTools((prev) => ({
-                          ...prev,
-                          [tool.toolCallId]: !prev[tool.toolCallId],
-                        }))
-                      }
-                      type="button"
-                    >
-                      <div className="flex min-w-0 items-center gap-2">
-                        <span className="font-mono text-[11px] font-semibold text-foreground">
-                          {tool.toolName}
-                        </span>
-                        {tool.inputPreview ? (
-                          <span className="truncate font-mono text-[11px] text-muted-foreground">
-                            {tool.inputPreview}
-                          </span>
-                        ) : null}
-                      </div>
-                      <div className="flex shrink-0 items-center gap-1.5">
-                        <span
-                          className={cn(
-                            "text-[11px] font-medium",
-                            toolStatusClass
-                          )}
-                        >
-                          {tool.status === "completed"
-                            ? "Terminé"
-                            : tool.status === "failed"
-                              ? "Échec"
-                              : "En cours"}
-                        </span>
-                        {hasDetails ? (
-                          <ChevronDownIcon
-                            className={cn(
-                              "size-3.5 text-muted-foreground transition-transform",
-                              isExpanded ? "rotate-180" : ""
-                            )}
-                          />
-                        ) : null}
-                      </div>
-                    </button>
-                    {isExpanded && hasDetails ? (
-                      <div className="space-y-1.5 border-t border-border/40 px-3 py-2">
-                        {tool.inputPreview ? (
-                          <pre className="max-h-32 overflow-auto rounded bg-background/60 p-2 font-mono text-[11px] text-muted-foreground">
-                            {tool.inputPreview}
-                          </pre>
-                        ) : null}
-                        {tool.output ? (
-                          <pre className="max-h-48 overflow-auto rounded bg-background/60 p-2 font-mono text-[11px] text-foreground">
-                            {tool.output}
-                          </pre>
-                        ) : null}
-                        {tool.error ? (
-                          <p className="text-[11px] text-destructive">
-                            {tool.error}
-                          </p>
-                        ) : null}
-                      </div>
-                    ) : null}
-                  </div>
-                );
-              })}
-            </div>
-          </div>
-        ) : null}
-
-        {/* Commandes shell directes */}
-        {liveShells.length > 0 ? (
-          <div className="space-y-1.5">
-            <p className="text-[11px] font-medium text-muted-foreground">
-              Commandes exécutées ({liveShells.length})
-            </p>
-            {liveShells.map((shell) => (
-              <div
-                className="rounded-xl border border-border/60 bg-muted/20 p-2.5 space-y-1.5"
-                key={shell.id}
-              >
-                <div className="flex items-center justify-between gap-2">
-                  <code className="truncate font-mono text-[11px] text-foreground">
-                    $ {shell.command}
-                  </code>
-                  <span
-                    className={cn(
-                      "shrink-0 text-[11px] font-medium",
-                      shell.status === "completed"
-                        ? "text-success"
-                        : shell.status === "failed"
-                          ? "text-destructive"
-                          : "text-info"
-                    )}
-                  >
-                    {shell.status === "running"
-                      ? "En cours"
-                      : shell.exitCode !== null && shell.exitCode !== undefined
-                        ? `Code ${shell.exitCode}`
-                        : "Terminé"}
-                  </span>
-                </div>
-                {shell.output ? (
-                  <pre className="max-h-44 overflow-auto rounded bg-background/60 p-2 font-mono text-[11px] text-foreground">
-                    {shell.output}
-                  </pre>
-                ) : null}
-              </div>
-            ))}
-          </div>
-        ) : null}
-
-        {/* Texte de réponse en direct */}
-        {liveText ? (
-          <div className="whitespace-pre-wrap rounded-xl bg-muted/30 p-3 text-xs leading-relaxed text-foreground">
-            {liveText}
-          </div>
-        ) : null}
-
-        {liveError ? (
-          <p className="text-destructive" role="alert">
-            {liveError}
-          </p>
-        ) : null}
-      </div>
-
-      {/* Demandes d'approbation interactives (accord unique, session ou refus motivé) */}
+      {/* Demandes d'approbation interactives */}
       {canControlRemote &&
         pendingApprovals.map((req) => (
           <div
@@ -910,120 +619,6 @@ export function RemoteRunPanel({
           />
         ))}
 
-      {/* Barre d'actions distantes (Commandes CLI, Arrêter, Annuler, Explorateur) */}
-      {canControlRemote && (
-        <div className="flex flex-wrap items-center gap-2">
-          <Button
-            disabled={!deviceOnline}
-            onClick={() => setShowCommands((v) => !v)}
-            size="sm"
-            type="button"
-            variant="outline"
-          >
-            <TerminalIcon className="mr-1.5 size-3.5" />
-            {showCommands ? "Masquer les commandes" : "Commandes CLI"}
-          </Button>
-          {runId ? (
-            <>
-              {liveStatus === "running" || liveStatus === "connecting" ? (
-                <Button
-                  disabled={busyAction !== null || !deviceOnline}
-                  onClick={() =>
-                    void sendRemoteAction({ type: "stop" }, "stop")
-                  }
-                  size="sm"
-                  type="button"
-                  variant="outline"
-                >
-                  <SquareStopIcon className="mr-1.5 size-3 text-destructive" />
-                  Arrêter le run
-                </Button>
-              ) : null}
-              <Button
-                disabled={busyAction !== null || !deviceOnline}
-                onClick={() =>
-                  void sendRemoteAction({ type: "revert_last_run" }, "revert")
-                }
-                size="sm"
-                type="button"
-                variant="outline"
-              >
-                <RotateCcwIcon className="mr-1.5 size-3.5" />
-                Annuler le dernier run
-              </Button>
-            </>
-          ) : null}
-          <Button
-            onClick={() => setShowExplorer((v) => !v)}
-            size="sm"
-            type="button"
-            variant="outline"
-          >
-            <FolderIcon className="mr-1.5 size-3.5" />
-            {showExplorer
-              ? "Masquer l'explorateur"
-              : "Explorateur de fichiers (lecture seule)"}
-          </Button>
-        </div>
-      )}
-
-      {/* Lanceur de commandes slash CLI */}
-      {showCommands && canControlRemote && deviceOnline ? (
-        <form
-          className="surface-card space-y-2.5 text-xs"
-          onSubmit={(e) => void handleRunCliCommand(e)}
-        >
-          <p className="font-medium text-foreground">
-            Exécuter une commande sur {deviceName}
-          </p>
-          {cliCommands.length > 0 ? (
-            <div className="flex flex-wrap gap-1.5">
-              {cliCommands.map((cmd) => (
-                <button
-                  className="chip font-mono text-[11px]"
-                  data-active={selectedCommand === cmd.name}
-                  key={cmd.name}
-                  onClick={() => setSelectedCommand(cmd.name)}
-                  title={cmd.description || `/${cmd.name}`}
-                  type="button"
-                >
-                  /{cmd.name}
-                </button>
-              ))}
-            </div>
-          ) : (
-            <p className="text-[11px] text-muted-foreground">
-              Saisissez le nom d&apos;une commande configurée sur cet appareil.
-            </p>
-          )}
-          <div className="flex flex-wrap gap-2">
-            <input
-              aria-label="Nom de la commande CLI"
-              className="field-input min-w-[140px] flex-1 font-mono text-xs"
-              onChange={(e) => setSelectedCommand(e.target.value)}
-              placeholder="Nom de commande (ex. review)"
-              type="text"
-              value={selectedCommand}
-            />
-            <input
-              aria-label="Arguments de la commande CLI"
-              className="field-input min-w-[180px] flex-[2] text-xs"
-              onChange={(e) => setCommandArgs(e.target.value)}
-              placeholder="Arguments facultatifs…"
-              type="text"
-              value={commandArgs}
-            />
-            <Button
-              disabled={busyAction !== null || !selectedCommand.trim()}
-              size="sm"
-              type="submit"
-            >
-              Exécuter
-            </Button>
-          </div>
-        </form>
-      ) : null}
-
       {/* Alerte de conflit avant annulation du dernier run */}
       {revertConflicts && revertConflicts.length > 0 && (
         <div className="surface-card space-y-2 border-destructive/40 text-xs">
@@ -1058,45 +653,6 @@ export function RemoteRunPanel({
               Annuler
             </Button>
           </div>
-        </div>
-      )}
-
-      {/* Explorateur Web en lecture seule */}
-      {showExplorer && canControlRemote && (
-        <RemoteFileExplorer deviceId={deviceId} directory={directory} />
-      )}
-
-      {/* Diffs et sorties synchronisés avec mention honnête d'expiration 90 j */}
-      {artifacts.length > 0 && (
-        <div className="space-y-2">
-          {artifacts.map((art) => (
-            <div className="surface-card space-y-1.5 text-xs" key={art.id}>
-              <div className="flex items-center justify-between gap-2">
-                <span className="font-medium">{art.title}</span>
-                {art.truncated ? (
-                  <span className="text-[11px] text-warning">Tronqué</span>
-                ) : null}
-              </div>
-              {art.diffExpired ? (
-                <p className="italic text-muted-foreground">
-                  {art.expiredNotice ?? "Diff expiré"}
-                </p>
-              ) : (
-                <>
-                  {art.diffText ? (
-                    <pre className="max-h-56 overflow-auto rounded bg-muted/40 p-2 font-mono text-[11px]">
-                      {art.diffText}
-                    </pre>
-                  ) : null}
-                  {art.commandOutput ? (
-                    <pre className="max-h-48 overflow-auto rounded bg-muted/40 p-2 font-mono text-[11px]">
-                      {art.commandOutput}
-                    </pre>
-                  ) : null}
-                </>
-              )}
-            </div>
-          ))}
         </div>
       )}
     </div>

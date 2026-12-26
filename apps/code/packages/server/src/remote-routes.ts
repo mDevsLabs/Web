@@ -1,6 +1,7 @@
 export * as RemoteRoutes from "./remote-routes"
 
 import { randomUUID } from "node:crypto"
+import os from "node:os"
 import {
   MaiAuthClient,
   fetchLocalDeviceApprovedRoots,
@@ -30,10 +31,12 @@ import { RemoteAccess } from "./remote-access"
 import {
   LOCAL_EXPLORER_MAX_ENTRIES,
   LOCAL_EXPLORER_MAX_FILE_BYTES,
+  LOCAL_GIT_DIFF_MAX_BYTES,
   LocalRemoteRunCoordinator,
   listConfinedDirectory,
   listSafeLocalDirectories,
   readConfinedFile,
+  readConfinedGitDiff,
 } from "./remote-runner"
 import { LocalRelayVerifier } from "./security/remote-verify"
 
@@ -116,16 +119,26 @@ interface TrackedRemoteRun {
   readonly runId: string
   readonly chatId: string
   readonly directory: string
-  readonly mode: "agent" | "plan"
+  mode: "agent" | "plan"
   readonly sessionID: SessionID
   readonly createdAt: number
   updatedAt: number
+  turnStartedAt: number
+  currentTurnId: string
+  stepCount: number
+  usage: {
+    inputTokens?: number
+    outputTokens?: number
+    reasoningTokens?: number
+    totalTokens?: number
+  }
   status: RemoteRunStatus
   modelId: string | null
   reasoningLevel: string | null
   reasoningText: string
   assistantText: string
   error: string | null
+  pendingWebPrompts: number
   readonly tools: Map<string, RemoteToolState>
   readonly shells: Map<string, RemoteShellState>
   readonly pendingApprovals: Map<string, RemotePendingApprovalState>
@@ -140,10 +153,12 @@ interface BufferedSseEvent {
   readonly data: Record<string, unknown>
 }
 
-const MAX_BUFFERED_EVENTS_PER_RUN = 500
+const MAX_BUFFERED_EVENTS_PER_RUN = 1_000
 const MAX_PREVIEW_CHARS = 8_000
 const MAX_STORED_TEXT_CHARS = 120_000
-const VALID_REASONING_EFFORTS = new Set(["low", "medium", "high", "xhigh"])
+const VALID_REASONING_EFFORTS = new Set(["none", "minimal", "low", "medium", "high", "xhigh", "max"])
+const SERVER_STREAM_EPOCH = randomUUID()
+const SERVER_STARTED_AT = Date.now()
 
 function formatSseFrame(entry: BufferedSseEvent): string {
   return `id: ${entry.id}\nevent: ${entry.event}\ndata: ${JSON.stringify(entry.data)}\n\n`
@@ -270,12 +285,37 @@ function buildModelRef(modelId?: string, reasoningLevel?: string): ModelSchema.R
   const normalizedId = cleaned.startsWith("mai/") ? cleaned.slice(4).trim() : cleaned
   if (!normalizedId) return undefined
   const effort = (reasoningLevel ?? "").trim().toLowerCase()
-  const validVariant = effort && VALID_REASONING_EFFORTS.has(effort) ? effort : undefined
+  const validVariant = effort && effort !== "none" && VALID_REASONING_EFFORTS.has(effort) ? effort : undefined
   return ModelSchema.Ref.make({
     id: ModelSchema.ID.make(normalizedId),
     providerID: ProviderSchema.ID.mai,
     ...(validVariant ? { variant: ModelSchema.VariantID.make(validVariant) } : {}),
   })
+}
+
+function normalizeEffortValue(reasoningLevel?: string | null): string | null {
+  const effort = (reasoningLevel ?? "").trim().toLowerCase()
+  if (!effort || !VALID_REASONING_EFFORTS.has(effort)) return null
+  return effort
+}
+
+function extractInboxUserText(item: unknown): string {
+  const obj = asObject(item)
+  const direct = readString(obj, "text").trim()
+  if (direct) return direct
+  const parts = Array.isArray(obj.parts) ? obj.parts : Array.isArray(obj.content) ? obj.content : []
+  const chunks: string[] = []
+  for (const part of parts) {
+    if (typeof part === "string" && part.trim()) {
+      chunks.push(part.trim())
+    } else if (part && typeof part === "object") {
+      const rec = part as Record<string, unknown>
+      if (typeof rec.text === "string" && rec.text.trim()) {
+        chunks.push(rec.text.trim())
+      }
+    }
+  }
+  return chunks.join("\n").trim()
 }
 
 function sanitizeFormAnswer(raw: unknown): FormSchema.Answer {
@@ -296,6 +336,7 @@ function buildRunSnapshot(tracked: TrackedRemoteRun): Record<string, unknown> {
     assistantText: tracked.assistantText,
     chatId: tracked.chatId,
     createdAt: tracked.createdAt,
+    currentTurnId: tracked.currentTurnId,
     directory: tracked.directory,
     error: tracked.error,
     lastEventId: tracked.lastEventId,
@@ -309,8 +350,43 @@ function buildRunSnapshot(tracked: TrackedRemoteRun): Record<string, unknown> {
     sessionId: tracked.sessionID,
     shells: Array.from(tracked.shells.values()),
     status: tracked.status,
+    stepCount: tracked.stepCount,
+    streamEpoch: SERVER_STREAM_EPOCH,
     tools: Array.from(tracked.tools.values()),
+    turnStartedAt: tracked.turnStartedAt,
     updatedAt: tracked.updatedAt,
+    usage: tracked.usage,
+  }
+}
+
+async function syncUserMessageFromCliToWeb(tracked: TrackedRemoteRun, messageId: string, text: string): Promise<void> {
+  const token = readActiveToken()
+  if (!token || !text.trim()) return
+  const stored = readStoredLocalDeviceState()
+  const apiBase = (stored?.apiBase || getMaiCodeApiBase()).replace(/\/+$/, "")
+  try {
+    await fetch(`${apiBase}/conversations/${encodeURIComponent(tracked.chatId)}/sync`, {
+      body: JSON.stringify({
+        deviceId: stored?.deviceId ?? null,
+        messages: [
+          {
+            createdAt: new Date().toISOString(),
+            id: messageId,
+            parts: [{ text: text.trim(), type: "text" }],
+            role: "user" as const,
+          },
+        ],
+      }),
+      headers: {
+        Accept: "application/json",
+        Authorization: `Bearer ${token}`,
+        "Content-Type": "application/json",
+      },
+      method: "POST",
+      signal: AbortSignal.timeout(8_000),
+    })
+  } catch {
+    // Synchronisation au mieux : ne perturbe jamais l'exécution locale.
   }
 }
 
@@ -330,28 +406,28 @@ async function syncCompletedTurnToWeb(tracked: TrackedRemoteRun): Promise<void> 
   for (const tool of tracked.tools.values()) {
     if (tool.status === "running") continue
     artifacts.push({
-      clientEventId: `tool:${tracked.runId}:${tool.toolCallId}`,
+      clientEventId: `tool:${tracked.currentTurnId}:${tool.toolCallId}`,
       commandOutput: tool.output || tool.error || tool.inputPreview || null,
       kind: "tool_call",
-      metadata: { status: tool.status, toolName: tool.toolName },
+      metadata: { status: tool.status, toolName: tool.toolName, turnId: tracked.currentTurnId },
       runId: tracked.runId,
       title: `${tool.toolName}${tool.inputPreview ? ` — ${tool.inputPreview.slice(0, 120)}` : ""}`,
     })
   }
   for (const shell of tracked.shells.values()) {
     artifacts.push({
-      clientEventId: `shell:${tracked.runId}:${shell.id}`,
+      clientEventId: `shell:${tracked.currentTurnId}:${shell.id}`,
       commandOutput: shell.output ?? null,
       kind: "command_output",
-      metadata: { exitCode: shell.exitCode ?? null, status: shell.status },
+      metadata: { exitCode: shell.exitCode ?? null, status: shell.status, turnId: tracked.currentTurnId },
       runId: tracked.runId,
       title: shell.command.slice(0, 200),
     })
   }
-  const messageId = randomUUID()
+  const turnMessageId = tracked.currentTurnId
   const messages =
-    parts.length > 0 && !tracked.syncedMessageIds.has(`${tracked.runId}:${tracked.assistantText.length}`)
-      ? [{ createdAt: new Date().toISOString(), id: messageId, parts, role: "assistant" as const }]
+    parts.length > 0 && !tracked.syncedMessageIds.has(turnMessageId)
+      ? [{ createdAt: new Date().toISOString(), id: turnMessageId, parts, role: "assistant" as const }]
       : []
   if (messages.length === 0 && artifacts.length === 0) return
 
@@ -371,7 +447,7 @@ async function syncCompletedTurnToWeb(tracked: TrackedRemoteRun): Promise<void> 
       signal: AbortSignal.timeout(8_000),
     })
     if (res.ok && messages.length > 0) {
-      tracked.syncedMessageIds.add(`${tracked.runId}:${tracked.assistantText.length}`)
+      tracked.syncedMessageIds.add(turnMessageId)
     }
   } catch {
     // Synchronisation au mieux : ne doit jamais perturber l'exécution locale.
@@ -443,22 +519,69 @@ export const layer = HttpRouter.use((router) =>
     ): void => {
       const data = asObject(busEvent.data)
       switch (busEvent.type) {
+        case "session.inbox.enqueued": {
+          // Synchronisation bidirectionnelle TUI → Web : si l'utilisateur envoie
+          // un prompt directement depuis son terminal CLI, on prépare un nouveau
+          // tour propre et on relaie le message utilisateur vers mAI Web.
+          if (tracked.pendingWebPrompts > 0) {
+            tracked.pendingWebPrompts -= 1
+            return
+          }
+          const userText = extractInboxUserText(data.item)
+          const userMsgId = randomUUID()
+          tracked.currentTurnId = randomUUID()
+          tracked.turnStartedAt = Date.now()
+          tracked.stepCount = 0
+          tracked.usage = {}
+          tracked.assistantText = ""
+          tracked.reasoningText = ""
+          tracked.tools.clear()
+          tracked.shells.clear()
+          tracked.error = null
+          tracked.status = "running"
+          pushRunEvent(tracked.runId, "turn_started", {
+            modelId: tracked.modelId,
+            origin: "cli",
+            reasoningLevel: tracked.reasoningLevel,
+            turnId: tracked.currentTurnId,
+            userMessageId: userMsgId,
+            userText: userText || undefined,
+          })
+          if (userText) {
+            void syncUserMessageFromCliToWeb(tracked, userMsgId, userText)
+          }
+          return
+        }
+        case "session.agent.selected": {
+          const agentName = readString(data, "agent").toLowerCase()
+          if (agentName === "plan" || agentName === "build" || agentName === "agent") {
+            tracked.mode = agentName === "plan" ? "plan" : "agent"
+            pushRunEvent(tracked.runId, "mode_changed", {
+              mode: tracked.mode,
+            })
+          }
+          return
+        }
         case "session.execution.started": {
           tracked.status = "running"
           tracked.error = null
           pushRunEvent(tracked.runId, "run_started", {
+            mode: tracked.mode,
             modelId: tracked.modelId,
             reasoningLevel: tracked.reasoningLevel,
             status: "running",
+            turnId: tracked.currentTurnId,
           })
           return
         }
         case "session.model.selected": {
           const modelObj = asObject(data.model)
           const modelId = readString(modelObj, "id") || tracked.modelId
-          const variant = readString(modelObj, "variant") || null
+          const rawVariant = readString(modelObj, "variant")
           tracked.modelId = modelId
-          if (variant) tracked.reasoningLevel = variant
+          // Si le variant est retiré côté TUI/CLI, refléter explicitement "none"
+          // au lieu de conserver l'ancienne valeur figée.
+          tracked.reasoningLevel = normalizeEffortValue(rawVariant) ?? "none"
           pushRunEvent(tracked.runId, "model_changed", {
             modelId: tracked.modelId,
             reasoningLevel: tracked.reasoningLevel,
@@ -470,13 +593,42 @@ export const layer = HttpRouter.use((router) =>
           const stepModelId = readString(modelObj, "id")
           const stepVariant = readString(modelObj, "variant")
           if (stepModelId) tracked.modelId = stepModelId
-          if (stepVariant) tracked.reasoningLevel = stepVariant
+          if (stepVariant) {
+            tracked.reasoningLevel = normalizeEffortValue(stepVariant) ?? tracked.reasoningLevel
+          }
+          tracked.stepCount += 1
           tracked.status = "running"
           pushRunEvent(tracked.runId, "step_update", {
             agent: readString(data, "agent") || tracked.mode,
             modelId: tracked.modelId,
             reasoningLevel: tracked.reasoningLevel,
             status: "running",
+            stepCount: tracked.stepCount,
+            turnId: tracked.currentTurnId,
+          })
+          return
+        }
+        case "session.step.ended": {
+          const tokensObj = asObject(data.tokens)
+          const inputTokens = typeof tokensObj.input === "number" ? tokensObj.input : undefined
+          const outputTokens = typeof tokensObj.output === "number" ? tokensObj.output : undefined
+          const reasoningTokens = typeof tokensObj.reasoning === "number" ? tokensObj.reasoning : undefined
+          if (inputTokens !== undefined) {
+            tracked.usage.inputTokens = (tracked.usage.inputTokens ?? 0) + inputTokens
+          }
+          if (outputTokens !== undefined) {
+            tracked.usage.outputTokens = (tracked.usage.outputTokens ?? 0) + outputTokens
+          }
+          if (reasoningTokens !== undefined) {
+            tracked.usage.reasoningTokens = (tracked.usage.reasoningTokens ?? 0) + reasoningTokens
+          }
+          const total = (tracked.usage.inputTokens ?? 0) + (tracked.usage.outputTokens ?? 0)
+          if (total > 0) tracked.usage.totalTokens = total
+          pushRunEvent(tracked.runId, "step_update", {
+            status: "running",
+            stepCount: tracked.stepCount,
+            turnId: tracked.currentTurnId,
+            usage: tracked.usage,
           })
           return
         }
@@ -688,8 +840,12 @@ export const layer = HttpRouter.use((router) =>
           tracked.pendingForms.clear()
           pushRunEvent(tracked.runId, "run_completed", {
             assistantText: tracked.assistantText,
+            durationMs: Math.max(0, Date.now() - tracked.turnStartedAt),
             reasoningText: tracked.reasoningText,
             status: "completed",
+            stepCount: tracked.stepCount,
+            turnId: tracked.currentTurnId,
+            usage: tracked.usage,
           })
           void syncCompletedTurnToWeb(tracked)
           return
@@ -885,7 +1041,8 @@ export const layer = HttpRouter.use((router) =>
         }
 
         const sessionService = maybeSession.value
-        const runId = `rem_${randomUUID()}`
+        const runId = randomUUID()
+        const initialTurnId = randomUUID()
         const admission = coordinator.admitRun({
           chatId,
           directory: confinement.canonicalPath,
@@ -893,6 +1050,7 @@ export const layer = HttpRouter.use((router) =>
           runId,
         })
         const modelRef = buildModelRef(modelId, reasoningLevel)
+        const normalizedReasoning = normalizeEffortValue(reasoningLevel)
 
         let sessionID = sessionByChatId.get(chatId)
         if (!sessionID) {
@@ -917,10 +1075,12 @@ export const layer = HttpRouter.use((router) =>
           yield* sessionService.switchModel({ model: modelRef, sessionID }).pipe(Effect.catchCause(() => Effect.void))
         }
 
+        const nowMs = Date.now()
         const tracked: TrackedRemoteRun = {
           assistantText: "",
           chatId,
-          createdAt: Date.now(),
+          createdAt: nowMs,
+          currentTurnId: initialTurnId,
           directory: confinement.canonicalPath,
           error: null,
           lastEventId: 0,
@@ -928,15 +1088,19 @@ export const layer = HttpRouter.use((router) =>
           modelId: modelRef?.id ?? null,
           pendingApprovals: new Map(),
           pendingForms: new Map(),
-          reasoningLevel: modelRef?.variant ?? reasoningLevel ?? null,
+          pendingWebPrompts: 1,
+          reasoningLevel: modelRef?.variant ?? normalizedReasoning ?? null,
           reasoningText: "",
           runId,
           sessionID,
           shells: new Map(),
           status: admission.started ? "running" : "queued",
+          stepCount: 0,
           syncedMessageIds: new Set(),
           tools: new Map(),
-          updatedAt: Date.now(),
+          turnStartedAt: nowMs,
+          updatedAt: nowMs,
+          usage: {},
         }
         runsById.set(runId, tracked)
         latestRunIdByChatId.set(chatId, runId)
@@ -951,6 +1115,7 @@ export const layer = HttpRouter.use((router) =>
           reasoningLevel: tracked.reasoningLevel,
           runId,
           status: tracked.status,
+          turnId: initialTurnId,
         })
 
         // Lancement asynchrone du prompt ou de la commande sur la session locale
@@ -1166,7 +1331,8 @@ export const layer = HttpRouter.use((router) =>
         if (actionType === "switch_model") {
           const modelId = readString(action, "modelId").trim()
           const reasoningLevel = readString(action, "reasoningLevel").trim() || undefined
-          const modelRef = buildModelRef(modelId, reasoningLevel)
+          const normalizedReasoning = normalizeEffortValue(reasoningLevel)
+          const modelRef = buildModelRef(modelId, normalizedReasoning ?? undefined)
           if (!modelRef) {
             return HttpServerResponse.jsonUnsafe({ ok: false, message: "Modèle invalide." }, { status: 400 })
           }
@@ -1174,29 +1340,54 @@ export const layer = HttpRouter.use((router) =>
             .switchModel({ model: modelRef, sessionID: tracked.sessionID })
             .pipe(Effect.catchCause(() => Effect.void))
           tracked.modelId = modelRef.id
-          if (modelRef.variant) tracked.reasoningLevel = modelRef.variant
+          if (normalizedReasoning !== null) {
+            tracked.reasoningLevel = normalizedReasoning
+          }
           pushRunEvent(runId, "model_changed", {
             modelId: tracked.modelId,
             reasoningLevel: tracked.reasoningLevel,
           })
           return HttpServerResponse.jsonUnsafe({
-            message: "Modèle mis à jour sur l'appareil.",
+            message: "Modèle et réflexion mis à jour sur l'appareil.",
             modelId: tracked.modelId,
             ok: true,
             reasoningLevel: tracked.reasoningLevel,
           })
         }
 
+        if (actionType === "switch_mode") {
+          const requestedMode = readString(action, "mode") === "plan" ? "plan" : "agent"
+          yield* sessionService
+            .switchAgent({
+              agent: Agent.ID.make(requestedMode === "plan" ? "plan" : "build"),
+              sessionID: tracked.sessionID,
+            })
+            .pipe(Effect.catchCause(() => Effect.void))
+          tracked.mode = requestedMode
+          pushRunEvent(runId, "mode_changed", { mode: tracked.mode })
+          return HttpServerResponse.jsonUnsafe({
+            message:
+              requestedMode === "plan"
+                ? "Mode Plan (lecture seule) activé sur l'appareil."
+                : "Mode Agent activé sur l'appareil.",
+            mode: tracked.mode,
+            ok: true,
+          })
+        }
+
         if (actionType === "message" || actionType === "command") {
           const modelId = readString(action, "modelId").trim() || undefined
           const reasoningLevel = readString(action, "reasoningLevel").trim() || undefined
-          const modelRef = buildModelRef(modelId, reasoningLevel)
+          const normalizedReasoning = normalizeEffortValue(reasoningLevel)
+          const modelRef = buildModelRef(modelId, normalizedReasoning ?? undefined)
           if (modelRef) {
             yield* sessionService
               .switchModel({ model: modelRef, sessionID: tracked.sessionID })
               .pipe(Effect.catchCause(() => Effect.void))
             tracked.modelId = modelRef.id
-            if (modelRef.variant) tracked.reasoningLevel = modelRef.variant
+            if (normalizedReasoning !== null) {
+              tracked.reasoningLevel = normalizedReasoning
+            }
           }
 
           if (actionType === "message") {
@@ -1204,14 +1395,30 @@ export const layer = HttpRouter.use((router) =>
             if (!text) {
               return HttpServerResponse.jsonUnsafe({ ok: false, message: "Message vide." }, { status: 400 })
             }
+            const nextTurnId = randomUUID()
+            tracked.currentTurnId = nextTurnId
+            tracked.turnStartedAt = Date.now()
+            tracked.stepCount = 0
+            tracked.usage = {}
             tracked.status = "running"
             tracked.error = null
             tracked.assistantText = ""
             tracked.reasoningText = ""
+            tracked.tools.clear()
+            tracked.shells.clear()
+            tracked.pendingWebPrompts += 1
+            pushRunEvent(runId, "turn_started", {
+              modelId: tracked.modelId,
+              origin: "web",
+              reasoningLevel: tracked.reasoningLevel,
+              turnId: nextTurnId,
+            })
             pushRunEvent(runId, "run_started", {
+              mode: tracked.mode,
               modelId: tracked.modelId,
               reasoningLevel: tracked.reasoningLevel,
               status: "running",
+              turnId: nextTurnId,
             })
             yield* Effect.forkDetach(
               sessionService.prompt({ sessionID: tracked.sessionID, text }).pipe(
@@ -1223,7 +1430,7 @@ export const layer = HttpRouter.use((router) =>
                     )
                     tracked.status = "failed"
                     tracked.error = message
-                    pushRunEvent(runId, "run_failed", { message, status: "failed" })
+                    pushRunEvent(runId, "run_failed", { message, status: "failed", turnId: nextTurnId })
                   }),
                 ),
               ),
@@ -1231,7 +1438,10 @@ export const layer = HttpRouter.use((router) =>
             )
             return HttpServerResponse.jsonUnsafe({
               message: "Message transmis à l'appareil.",
+              modelId: tracked.modelId,
               ok: true,
+              reasoningLevel: tracked.reasoningLevel,
+              turnId: nextTurnId,
             })
           }
 
@@ -1240,14 +1450,30 @@ export const layer = HttpRouter.use((router) =>
           if (!commandName) {
             return HttpServerResponse.jsonUnsafe({ ok: false, message: "Nom de commande requis." }, { status: 400 })
           }
+          const nextTurnId = randomUUID()
+          tracked.currentTurnId = nextTurnId
+          tracked.turnStartedAt = Date.now()
+          tracked.stepCount = 0
+          tracked.usage = {}
           tracked.status = "running"
           tracked.error = null
           tracked.assistantText = ""
           tracked.reasoningText = ""
+          tracked.tools.clear()
+          tracked.shells.clear()
+          tracked.pendingWebPrompts += 1
+          pushRunEvent(runId, "turn_started", {
+            modelId: tracked.modelId,
+            origin: "web",
+            reasoningLevel: tracked.reasoningLevel,
+            turnId: nextTurnId,
+          })
           pushRunEvent(runId, "run_started", {
+            mode: tracked.mode,
             modelId: tracked.modelId,
             reasoningLevel: tracked.reasoningLevel,
             status: "running",
+            turnId: nextTurnId,
           })
           yield* Effect.forkDetach(
             sessionService
@@ -1265,7 +1491,7 @@ export const layer = HttpRouter.use((router) =>
                     )
                     tracked.status = "failed"
                     tracked.error = message
-                    pushRunEvent(runId, "run_failed", { message, status: "failed" })
+                    pushRunEvent(runId, "run_failed", { message, status: "failed", turnId: nextTurnId })
                   }),
                 ),
               ),
@@ -1273,7 +1499,10 @@ export const layer = HttpRouter.use((router) =>
           )
           return HttpServerResponse.jsonUnsafe({
             message: `Commande /${commandName} transmise à l'appareil.`,
+            modelId: tracked.modelId,
             ok: true,
+            reasoningLevel: tracked.reasoningLevel,
+            turnId: nextTurnId,
           })
         }
 
@@ -1408,14 +1637,21 @@ export const layer = HttpRouter.use((router) =>
         const rawLastIdStr = verified.request.headers["last-event-id"] ?? reqUrl.searchParams.get("lastEventId") ?? "0"
         const rawLastId = Number.parseInt(rawLastIdStr, 10)
         const lastEventId = Number.isFinite(rawLastId) && rawLastId > 0 ? rawLastId : 0
+        const requestedEpoch = reqUrl.searchParams.get("epoch")?.trim() || null
 
         const buffer = runBuffers.get(runId) ?? []
         const oldestBufferedId = buffer[0]?.id ?? 0
-        const needsSnapshot = lastEventId === 0 || (oldestBufferedId > 0 && lastEventId < oldestBufferedId - 1)
+        const epochMismatch = requestedEpoch !== null && requestedEpoch !== SERVER_STREAM_EPOCH
+        const lastIdAheadOfServer = lastEventId > tracked.lastEventId
+        const needsSnapshot =
+          lastEventId === 0 ||
+          epochMismatch ||
+          lastIdAheadOfServer ||
+          (oldestBufferedId > 0 && lastEventId < oldestBufferedId - 1)
         const backlog = needsSnapshot ? [] : buffer.filter((entry) => entry.id > lastEventId)
 
         const queue = yield* Effect.acquireRelease(
-          Queue.dropping<string>(512).pipe(
+          Queue.dropping<string>(2048).pipe(
             Effect.tap((q) =>
               Effect.sync(() => {
                 const set = runSubscribers.get(runId) ?? new Set<Queue.Queue<string>>()
@@ -1584,6 +1820,62 @@ export const layer = HttpRouter.use((router) =>
           ...listed,
           base: canonicalizePath(listed.base),
         })
+      }),
+    )
+
+    // 11. GET /api/remote/health — Diagnostics temps réel de l'appareil et du tunnel
+    yield* router.add(
+      "GET",
+      "/api/remote/health",
+      Effect.gen(function* () {
+        const verified = yield* verifySignedRequest()
+        if (!verified.ok) return verified.response
+
+        let activeRunCount = 0
+        for (const r of runsById.values()) {
+          if (r.status === "running" || r.status === "queued") activeRunCount += 1
+        }
+        return HttpServerResponse.jsonUnsafe({
+          activeRunCount,
+          activeSessionCount: sessionByChatId.size,
+          arch: process.arch,
+          hostname: os.hostname(),
+          ok: true,
+          platform: process.platform,
+          protocolVersion: 1,
+          streamEpoch: SERVER_STREAM_EPOCH,
+          uptimeSeconds: Math.max(0, Math.floor((Date.now() - SERVER_STARTED_AT) / 1000)),
+        })
+      }),
+    )
+
+    // 12. GET /api/remote/git/diff — Diff Git lecture seule confiné aux racines approuvées
+    yield* router.add(
+      "GET",
+      "/api/remote/git/diff",
+      Effect.gen(function* () {
+        const verified = yield* verifySignedRequest()
+        if (!verified.ok) return verified.response
+
+        const url = new URL(verified.request.url, "http://localhost")
+        const directory = url.searchParams.get("directory")?.trim() ?? ""
+        const maxBytes = Number(url.searchParams.get("maxBytes") ?? LOCAL_GIT_DIFF_MAX_BYTES)
+        if (!directory) {
+          return HttpServerResponse.jsonUnsafe({ ok: false, message: "Paramètre directory requis." }, { status: 400 })
+        }
+
+        const approvedRoots = yield* Effect.tryPromise(() => relayConfig.getApprovedRoots()).pipe(
+          Effect.catch(() => Effect.succeed([] as readonly string[])),
+        )
+        const result = readConfinedGitDiff({
+          approvedRoots,
+          directory,
+          maxBytes: Number.isFinite(maxBytes) ? maxBytes : LOCAL_GIT_DIFF_MAX_BYTES,
+        })
+        if (!result.ok) {
+          return HttpServerResponse.jsonUnsafe({ ok: false, message: result.reason }, { status: 403 })
+        }
+        return HttpServerResponse.jsonUnsafe(result)
       }),
     )
   }),

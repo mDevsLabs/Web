@@ -9,6 +9,7 @@ import {
   invalidateModelCatalog,
   isExcludedOpenRouterSyncModelId,
   type ModelConflictResolver,
+  preferFreeVariantsOnly,
   resolveModelConflicts,
   type SqlClient,
   type StoredSyncModel,
@@ -123,7 +124,7 @@ export function normalizeOpenRouterModels(
         upstream: m,
       };
     });
-  return models;
+  return preferFreeVariantsOnly(models as Array<JsonObject & { id: string }>);
 }
 
 export const FALLBACK_COMET_IMAGE_MODELS: JsonObject[] = [

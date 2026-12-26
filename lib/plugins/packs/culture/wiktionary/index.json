@@ -1,0 +1,33 @@
+{
+  "id": "wiktionary",
+  "name": "Wiktionnaire",
+  "version": "1.0.0",
+  "description": "Dictionnaire ouvert multilingue : définitions, nature grammaticale et exemples via Wikimedia Wiktionnaire.",
+  "author": "mAI",
+  "category": "culture",
+  "tags": [
+    "dictionnaire",
+    "définitions",
+    "langues",
+    "orthographe",
+    "étymologie"
+  ],
+  "icon": {
+    "type": "lucide",
+    "name": "Languages"
+  },
+  "permissions": {
+    "network": "read-only",
+    "readsUserData": false,
+    "writesUserData": false,
+    "requiresApproval": false
+  },
+  "tools": [
+    {
+      "id": "defineWiktionaryTerm",
+      "label": "Définir un mot",
+      "description": "Récupère les définitions et exemples d'un mot sur le Wiktionnaire.",
+      "systemHint": "defineWiktionaryTerm (définitions, nature grammaticale et exemples depuis le Wiktionnaire)"
+    }
+  ]
+}

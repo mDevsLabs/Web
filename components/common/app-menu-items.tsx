@@ -19,9 +19,11 @@ import {
   GraduationCapIcon,
   LockIcon,
   MessageCircleIcon,
+  MusicIcon,
 } from "@mdevs/icons";
 import Image from "next/image";
 import type React from "react";
+import { useState } from "react";
 import {
   DropdownMenuItem,
   DropdownMenuSeparator,
@@ -43,12 +45,30 @@ function VibeGlyph({ className }: { className?: string }) {
   );
 }
 
+function MusicGlyph({ className }: { className?: string }) {
+  const [failed, setFailed] = useState(false);
+  if (failed) {
+    return <MusicIcon className={className} />;
+  }
+  return (
+    <img
+      alt="mAI Music"
+      className={cn("size-4 rounded-sm object-contain", className)}
+      height={16}
+      onError={() => setFailed(true)}
+      src="/music.png"
+      width={16}
+    />
+  );
+}
+
 /** Glyphe de chaque application. */
 export const APP_MENU_ICONS: Record<
   AppKey,
   React.ComponentType<{ className?: string }>
 > = {
   mai: MessageCircleIcon,
+  music: MusicGlyph,
   quizzly: GraduationCapIcon,
   site: GlobeIcon,
   vibe: VibeGlyph,

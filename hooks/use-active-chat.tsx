@@ -30,6 +30,10 @@ import {
 import { DEFAULT_ENABLED_TOOLS, type ToolId } from "@/lib/ai/tools/config";
 import { clearInFlightChat, markInFlightChat } from "@/lib/chat/in-flight";
 import {
+  deriveInitialChatTitle,
+  upsertChatInHistoryCache,
+} from "@/lib/chat/optimistic-history";
+import {
   GHOST_EXCLUDED_CHAT_TOOL_MESSAGE,
   isGhostExcludedChatTool,
 } from "@/lib/chat/tool-policy";
@@ -499,7 +503,7 @@ export function ActiveChatProvider({
   const {
     messages,
     setMessages,
-    sendMessage,
+    sendMessage: rawSendMessage,
     status,
     stop,
     regenerate,
@@ -835,6 +839,41 @@ export function ActiveChatProvider({
       }
     }
   }, [chatData, isNewChat]);
+
+  const sendMessage = useCallback<typeof rawSendMessage>(
+    (messageArg, optionsArg) => {
+      if (!isGhostModeRef.current && isNewChat && messageArg) {
+        const parts =
+          "parts" in messageArg && Array.isArray(messageArg.parts)
+            ? messageArg.parts
+            : [];
+        const firstText = parts
+          .filter(
+            (p): p is { text: string; type: "text" } =>
+              Boolean(p) &&
+              typeof p === "object" &&
+              (p as { type?: unknown }).type === "text" &&
+              typeof (p as { text?: unknown }).text === "string"
+          )
+          .map((p) => p.text)
+          .join(" ")
+          .trim();
+        const fallbackText =
+          "text" in messageArg && typeof messageArg.text === "string"
+            ? messageArg.text
+            : "";
+        upsertChatInHistoryCache(mutate, {
+          id: chatIdRef.current,
+          mode: "chat",
+          projectId: pendingProjectRef.current?.id ?? null,
+          title: deriveInitialChatTitle(firstText || fallbackText),
+          visibility,
+        });
+      }
+      return rawSendMessage(messageArg, optionsArg);
+    },
+    [isNewChat, mutate, rawSendMessage, visibility]
+  );
 
   const hasAppendedQueryRef = useRef(false);
   useEffect(() => {

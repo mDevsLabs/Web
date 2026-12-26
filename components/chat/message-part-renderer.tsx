@@ -56,6 +56,7 @@ import {
 } from "./message-media";
 import { MessageReasoning } from "./message-reasoning";
 import { ToolApprovalActions } from "./message-tool-approval";
+import { MusicToolCard } from "./music-tool-card";
 import { PodcastCard } from "./podcast-card";
 import { ProfilePictureCard } from "./profile-picture-card";
 import { QuizCard } from "./quiz-card";
@@ -1068,6 +1069,18 @@ export function renderMessagePart({
       <CalendarReminderCard
         key={toolPart.toolCallId ?? key}
         output={toolPart.output as never}
+        state={toolPart.state}
+      />
+    );
+  }
+
+  if (type === "tool-maiMusic") {
+    const toolPart = part as unknown as GenericToolPart;
+    const unwrapped = unwrapAgentToolOutput(toolPart.output);
+    return (
+      <MusicToolCard
+        key={toolPart.toolCallId ?? key}
+        output={unwrapped as never}
         state={toolPart.state}
       />
     );

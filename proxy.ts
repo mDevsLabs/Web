@@ -20,6 +20,7 @@ import {
   MESSAGE_MAINTENANCE_API,
 } from "./lib/maintenance/maintenance-policy";
 import { getMaintenanceState } from "./lib/maintenance/maintenance-service";
+import { estMusiquePublique } from "./lib/music/public-policy";
 import { estPagePublique } from "./lib/pages/public-policy";
 import {
   buildContentSecurityPolicy,
@@ -181,9 +182,13 @@ export async function proxy(request: NextRequest) {
     return continueWithCsp();
   }
 
-  // Page partagée ou conversation publique : lisible sans session uniquement
-  // sur `/p/<jeton>` ou `/c/<jeton>`. Toute autre variante retombe dans l'auth.
-  if (estPagePublique(pathname, base) || estChatPublic(pathname, base)) {
+  // Page partagée, conversation publique ou playlist Music partagée :
+  // lisibles sans session uniquement sur `/p/<jeton>`, `/c/<jeton>` ou `/music/share/<jeton>`.
+  if (
+    estPagePublique(pathname, base) ||
+    estChatPublic(pathname, base) ||
+    estMusiquePublique(pathname, base)
+  ) {
     return continueWithCsp();
   }
 

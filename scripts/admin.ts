@@ -20,6 +20,7 @@ import {
 } from "./admin-maintenance.ts";
 import { runMayComputerManager, runMayFlagsManager } from "./admin-may.ts";
 import { createConflictResolver, runModelManager } from "./admin-models.ts";
+import { runMusicManager } from "./admin-music.ts";
 import {
   ADMIN_COMMANDS,
   type AdminCommandDef,
@@ -53,6 +54,7 @@ import {
   tui,
   withActivity,
 } from "./admin-tui.ts";
+import { runDiagnosticManager, runVerifyManager } from "./admin-verify.ts";
 import {
   applyVersionToAll,
   isValidVersion,
@@ -212,6 +214,25 @@ async function executeDirectCommand(
     }
   }
 
+  if (command.flag === "--music") {
+    if (params.length > 0 || !isTtyInteractive()) {
+      await runMusicManager(undefined, params);
+      return;
+    }
+  }
+
+  if (command.flag === "--verify") {
+    if (params.length > 0 || !isTtyInteractive()) {
+      await runVerifyManager(undefined, params);
+      return;
+    }
+  }
+
+  if (command.flag === "--diagnostic") {
+    await runDiagnosticManager();
+    return;
+  }
+
   if (params.length > 0) {
     console.error(`Arguments inattendus pour ${command.cmd}.`);
     process.exitCode = 1;
@@ -313,6 +334,15 @@ async function dispatchWithRl(
       break;
     case "25":
       await runCodeApiManager(rl);
+      break;
+    case "26":
+      await runMusicManager(rl);
+      break;
+    case "27":
+      await runVerifyManager(rl);
+      break;
+    case "28":
+      await runDiagnosticManager(rl);
       break;
     case "8":
       await runNewsletterStudio();

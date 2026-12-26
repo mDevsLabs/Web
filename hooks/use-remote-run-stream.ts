@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import { shouldReopenRemoteStream } from "@/lib/agent/remote-stream-adapter";
 
 export type RemoteLiveToolItem = {
   toolCallId: string;
@@ -79,10 +80,20 @@ export type RemoteSyncedArtifact = {
   truncated?: boolean;
 };
 
+export type RemoteLiveUsage = {
+  inputTokens?: number;
+  outputTokens?: number;
+  reasoningTokens?: number;
+  totalTokens?: number;
+};
+
 export type RemoteLiveStreamState = {
+  activeMode: "agent" | "plan" | null;
   activeModelId: string | null;
   activeReasoningLevel: string | null;
   artifacts: RemoteSyncedArtifact[];
+  currentTurnId: string | null;
+  durationMs: number | null;
   error: string | null;
   pendingApprovals: RemoteLiveApprovalItem[];
   pendingForms: RemoteLiveFormItem[];
@@ -90,14 +101,19 @@ export type RemoteLiveStreamState = {
   reconnectAttempt: number;
   shells: RemoteLiveShellItem[];
   status: RemoteLiveStatus;
+  stepCount: number;
   text: string;
   tools: RemoteLiveToolItem[];
+  usage: RemoteLiveUsage | null;
 };
 
 const INITIAL_STREAM_STATE: RemoteLiveStreamState = {
+  activeMode: null,
   activeModelId: null,
   activeReasoningLevel: null,
   artifacts: [],
+  currentTurnId: null,
+  durationMs: null,
   error: null,
   pendingApprovals: [],
   pendingForms: [],
@@ -105,11 +121,13 @@ const INITIAL_STREAM_STATE: RemoteLiveStreamState = {
   reconnectAttempt: 0,
   shells: [],
   status: "idle",
+  stepCount: 0,
   text: "",
   tools: [],
+  usage: null,
 };
 
-const MAX_RECONNECT_ATTEMPTS = 5;
+const MAX_RECONNECT_ATTEMPTS = 8;
 
 function parseJsonObject(raw: string): Record<string, unknown> {
   try {
@@ -120,6 +138,29 @@ function parseJsonObject(raw: string): Record<string, unknown> {
   } catch {
     return {};
   }
+}
+
+function parseUsage(raw: unknown): RemoteLiveUsage | null {
+  if (!raw || typeof raw !== "object" || Array.isArray(raw)) {
+    return null;
+  }
+  const obj = raw as Record<string, unknown>;
+  const usage: RemoteLiveUsage = {
+    inputTokens:
+      typeof obj.inputTokens === "number" ? obj.inputTokens : undefined,
+    outputTokens:
+      typeof obj.outputTokens === "number" ? obj.outputTokens : undefined,
+    reasoningTokens:
+      typeof obj.reasoningTokens === "number" ? obj.reasoningTokens : undefined,
+    totalTokens:
+      typeof obj.totalTokens === "number" ? obj.totalTokens : undefined,
+  };
+  return usage.inputTokens !== undefined ||
+    usage.outputTokens !== undefined ||
+    usage.reasoningTokens !== undefined ||
+    usage.totalTokens !== undefined
+    ? usage
+    : null;
 }
 
 function mapSnapshotToState(
@@ -138,7 +179,21 @@ function mapSnapshotToState(
         ? rawStatus
         : prev.status;
 
+  const rawMode = snapshot.mode;
+  const activeMode =
+    rawMode === "agent" || rawMode === "plan" ? rawMode : prev.activeMode;
+
+  const turnStartedAt =
+    typeof snapshot.turnStartedAt === "number" ? snapshot.turnStartedAt : null;
+  const updatedAt =
+    typeof snapshot.updatedAt === "number" ? snapshot.updatedAt : null;
+  const computedDuration =
+    turnStartedAt && updatedAt && updatedAt >= turnStartedAt
+      ? updatedAt - turnStartedAt
+      : prev.durationMs;
+
   return {
+    activeMode,
     activeModelId:
       typeof snapshot.modelId === "string"
         ? snapshot.modelId
@@ -146,8 +201,15 @@ function mapSnapshotToState(
     activeReasoningLevel:
       typeof snapshot.reasoningLevel === "string"
         ? snapshot.reasoningLevel
-        : prev.activeReasoningLevel,
+        : snapshot.reasoningLevel === null
+          ? null
+          : prev.activeReasoningLevel,
     artifacts: artifacts ?? prev.artifacts,
+    currentTurnId:
+      typeof snapshot.currentTurnId === "string"
+        ? snapshot.currentTurnId
+        : prev.currentTurnId,
+    durationMs: computedDuration,
     error: typeof snapshot.error === "string" ? snapshot.error : null,
     pendingApprovals: Array.isArray(snapshot.pendingApprovals)
       ? (snapshot.pendingApprovals as RemoteLiveApprovalItem[])
@@ -164,6 +226,10 @@ function mapSnapshotToState(
       ? (snapshot.shells as RemoteLiveShellItem[])
       : prev.shells,
     status,
+    stepCount:
+      typeof snapshot.stepCount === "number"
+        ? snapshot.stepCount
+        : prev.stepCount,
     text:
       typeof snapshot.assistantText === "string"
         ? snapshot.assistantText
@@ -171,28 +237,35 @@ function mapSnapshotToState(
     tools: Array.isArray(snapshot.tools)
       ? (snapshot.tools as RemoteLiveToolItem[])
       : prev.tools,
+    usage: parseUsage(snapshot.usage) ?? prev.usage,
   };
 }
 
 /**
- * Gère la connexion SSE résiliente vers un run distant sur appareil CLI :
+ * Gère la connexion SSE résiliente et bidirectionnelle vers un run distant sur
+ * appareil CLI :
  * - hydratation automatique du run actif au chargement d'une conversation ;
- * - réception en direct du raisonnement, des outils/sorties, des commandes
- *   shell, des approbations, des formulaires interactifs et de la réponse ;
- * - rotation transparente avant expiration de fenêtre et reconnexion
- *   automatique avec backoff exponentiel + `Last-Event-ID`.
+ * - maintien de la connexion SSE entre deux tours (rotation transparente à 52 s
+ *   même en veille entre messages, avec pause propre quand l'onglet est caché) ;
+ * - réouverture immédiate si la socket a été fermée avant un message de suivi ;
+ * - synchro temps réel des tours lancés côté terminal TUI, du modèle, des 7
+ *   niveaux de réflexion et de la bascule Agent ↔ Plan.
  */
 export function useRemoteRunStream({
   chatId,
   enabled,
+  onCliUserMessage,
   onDiscoveredRunId,
+  onModeSynced,
   onModelSynced,
   onTurnSettled,
   runId,
 }: {
   chatId: string | null;
   enabled: boolean;
+  onCliUserMessage?: (msg: { id: string; text: string }) => void;
   onDiscoveredRunId?: (discoveredRunId: string) => void;
+  onModeSynced?: (mode: "agent" | "plan") => void;
   onModelSynced?: (modelId: string, reasoningLevel?: string | null) => void;
   onTurnSettled?: () => void;
   runId: string | null;
@@ -200,13 +273,21 @@ export function useRemoteRunStream({
   const [streamState, setStreamState] =
     useState<RemoteLiveStreamState>(INITIAL_STREAM_STATE);
   const [reconnectEpoch, setReconnectEpoch] = useState(0);
+
   const lastEventIdRef = useRef<number>(0);
+  const streamEpochRef = useRef<string | null>(null);
   const reconnectTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const reconnectAttemptRef = useRef<number>(0);
-  const settledRef = useRef<boolean>(false);
+  const streamAliveRef = useRef<boolean>(false);
+  const statusRef = useRef<RemoteLiveStatus>("idle");
+  statusRef.current = streamState.status;
 
+  const onCliUserMessageRef = useRef(onCliUserMessage);
+  onCliUserMessageRef.current = onCliUserMessage;
   const onDiscoveredRunIdRef = useRef(onDiscoveredRunId);
   onDiscoveredRunIdRef.current = onDiscoveredRunId;
+  const onModeSyncedRef = useRef(onModeSynced);
+  onModeSyncedRef.current = onModeSynced;
   const onModelSyncedRef = useRef(onModelSynced);
   onModelSyncedRef.current = onModelSynced;
   const onTurnSettledRef = useRef(onTurnSettled);
@@ -214,8 +295,9 @@ export function useRemoteRunStream({
 
   const resetStream = useCallback(() => {
     lastEventIdRef.current = 0;
+    streamEpochRef.current = null;
     reconnectAttemptRef.current = 0;
-    settledRef.current = false;
+    streamAliveRef.current = false;
     if (reconnectTimerRef.current) {
       clearTimeout(reconnectTimerRef.current);
       reconnectTimerRef.current = null;
@@ -242,6 +324,9 @@ export function useRemoteRunStream({
             data.run.lastEventId
           );
         }
+        if (typeof data.run.streamEpoch === "string") {
+          streamEpochRef.current = data.run.streamEpoch;
+        }
         setStreamState((prev) =>
           mapSnapshotToState(data.run!, prev, data.artifacts)
         );
@@ -252,12 +337,12 @@ export function useRemoteRunStream({
         }));
       }
     } catch {
-      // Échec transitoire : le flux SSE ou une nouvelle tentative prendra le relais.
+      // Échec transitoire : la reconnexion SSE reprendra le relais.
     }
   }, [chatId, enabled, runId]);
 
   // À l'ouverture d'une conversation existante sans `runId` en mémoire,
-  // interroger l'appareil pour raccrocher le run actif ou récent + artefacts.
+  // raccrocher le run actif ou récent + artefacts synchronisés.
   useEffect(() => {
     if (!enabled || !chatId || runId) return;
     let cancelled = false;
@@ -281,9 +366,23 @@ export function useRemoteRunStream({
           if (typeof data.run.lastEventId === "number") {
             lastEventIdRef.current = data.run.lastEventId;
           }
+          if (typeof data.run.streamEpoch === "string") {
+            streamEpochRef.current = data.run.streamEpoch;
+          }
           setStreamState((prev) =>
             mapSnapshotToState(data.run!, prev, data.artifacts)
           );
+          if (typeof data.run.modelId === "string" && data.run.modelId) {
+            onModelSyncedRef.current?.(
+              data.run.modelId,
+              typeof data.run.reasoningLevel === "string"
+                ? data.run.reasoningLevel
+                : null
+            );
+          }
+          if (data.run.mode === "agent" || data.run.mode === "plan") {
+            onModeSyncedRef.current?.(data.run.mode);
+          }
           onDiscoveredRunIdRef.current?.(data.run.runId);
         } else if (Array.isArray(data.artifacts)) {
           setStreamState((prev) => ({
@@ -302,11 +401,28 @@ export function useRemoteRunStream({
 
   const reconnect = useCallback(() => {
     reconnectAttemptRef.current = 0;
-    settledRef.current = false;
     setReconnectEpoch((n) => n + 1);
   }, []);
 
-  // Abonnement SSE avec rotation transparente et reconnexion backoff
+  // Reconnexion propre lorsque l'onglet redevient visible après une pause.
+  useEffect(() => {
+    if (!enabled || !chatId || !runId) return;
+    const handleVisibility = () => {
+      if (document.visibilityState === "visible") {
+        void refreshSnapshot();
+        if (!streamAliveRef.current) {
+          reconnectAttemptRef.current = 0;
+          setReconnectEpoch((n) => n + 1);
+        }
+      }
+    };
+    document.addEventListener("visibilitychange", handleVisibility);
+    return () => {
+      document.removeEventListener("visibilitychange", handleVisibility);
+    };
+  }, [chatId, enabled, refreshSnapshot, runId]);
+
+  // Abonnement SSE persistant avec rotation transparente à 52 s et backoff.
   useEffect(() => {
     if (!enabled || !chatId || !runId || reconnectEpoch < 0) {
       return;
@@ -324,22 +440,29 @@ export function useRemoteRunStream({
 
     const openStream = (isReconnect: boolean) => {
       if (closed) return;
-      settledRef.current = false;
-      setStreamState((prev) => ({
-        ...prev,
-        error: isReconnect ? prev.error : null,
-        reconnectAttempt: reconnectAttemptRef.current,
-        status: isReconnect ? "reconnecting" : "connecting",
-      }));
+      const wasIdleTerminal =
+        statusRef.current === "completed" || statusRef.current === "stopped";
+      if (!wasIdleTerminal) {
+        setStreamState((prev) => ({
+          ...prev,
+          error: isReconnect ? prev.error : null,
+          reconnectAttempt: reconnectAttemptRef.current,
+          status: isReconnect ? "reconnecting" : "connecting",
+        }));
+      }
 
       const params = new URLSearchParams({ chatId });
       if (lastEventIdRef.current > 0) {
         params.set("lastEventId", String(lastEventIdRef.current));
       }
+      if (streamEpochRef.current) {
+        params.set("epoch", streamEpochRef.current);
+      }
       const source = new EventSource(
         `/api/code/remote/runs/${encodeURIComponent(runId)}/stream?${params.toString()}`
       );
       activeSource = source;
+      streamAliveRef.current = true;
 
       const trackId = (ev: Event) => {
         const msgEv = ev as MessageEvent;
@@ -350,8 +473,20 @@ export function useRemoteRunStream({
       };
 
       const scheduleReconnect = (delayMs: number, countAttempt: boolean) => {
-        if (closed || settledRef.current) return;
+        if (closed) return;
         source.close();
+        streamAliveRef.current = false;
+
+        // Si l'onglet est caché et aucun tour n'est en cours, éviter tout
+        // trafic inutile : `visibilitychange` rouvrira le flux au retour.
+        if (
+          typeof document !== "undefined" &&
+          document.visibilityState === "hidden" &&
+          statusRef.current !== "running"
+        ) {
+          return;
+        }
+
         if (countAttempt) {
           reconnectAttemptRef.current += 1;
         }
@@ -367,11 +502,16 @@ export function useRemoteRunStream({
           void refreshSnapshot();
           return;
         }
-        setStreamState((prev) => ({
-          ...prev,
-          reconnectAttempt: reconnectAttemptRef.current,
-          status: "reconnecting",
-        }));
+        if (
+          statusRef.current !== "completed" &&
+          statusRef.current !== "stopped"
+        ) {
+          setStreamState((prev) => ({
+            ...prev,
+            reconnectAttempt: reconnectAttemptRef.current,
+            status: "reconnecting",
+          }));
+        }
         clearTimer();
         reconnectTimerRef.current = setTimeout(() => {
           if (!closed) {
@@ -384,6 +524,9 @@ export function useRemoteRunStream({
         trackId(ev);
         reconnectAttemptRef.current = 0;
         const payload = parseJsonObject((ev as MessageEvent).data);
+        if (typeof payload.streamEpoch === "string") {
+          streamEpochRef.current = payload.streamEpoch;
+        }
         setStreamState((prev) => mapSnapshotToState(payload, prev));
         if (typeof payload.modelId === "string" && payload.modelId) {
           onModelSyncedRef.current?.(
@@ -393,13 +536,25 @@ export function useRemoteRunStream({
               : null
           );
         }
+        if (payload.mode === "agent" || payload.mode === "plan") {
+          onModeSyncedRef.current?.(payload.mode);
+        }
       });
 
-      source.addEventListener("run_started", (ev) => {
+      source.addEventListener("turn_started", (ev) => {
         trackId(ev);
         reconnectAttemptRef.current = 0;
-        settledRef.current = false;
         const payload = parseJsonObject((ev as MessageEvent).data);
+        const nextTurnId =
+          typeof payload.turnId === "string" ? payload.turnId : null;
+        const origin = payload.origin === "cli" ? "cli" : "web";
+        const userText =
+          typeof payload.userText === "string" ? payload.userText : "";
+        const userMessageId =
+          typeof payload.userMessageId === "string"
+            ? payload.userMessageId
+            : `cli-user-${Date.now()}`;
+
         setStreamState((prev) => ({
           ...prev,
           activeModelId:
@@ -410,6 +565,46 @@ export function useRemoteRunStream({
             typeof payload.reasoningLevel === "string"
               ? payload.reasoningLevel
               : prev.activeReasoningLevel,
+          currentTurnId: nextTurnId ?? prev.currentTurnId,
+          durationMs: null,
+          error: null,
+          reasoning: "",
+          reconnectAttempt: 0,
+          shells: [],
+          status: "running",
+          stepCount: 0,
+          text: "",
+          tools: [],
+          usage: null,
+        }));
+
+        if (origin === "cli" && userText) {
+          onCliUserMessageRef.current?.({ id: userMessageId, text: userText });
+        }
+      });
+
+      source.addEventListener("run_started", (ev) => {
+        trackId(ev);
+        reconnectAttemptRef.current = 0;
+        const payload = parseJsonObject((ev as MessageEvent).data);
+        setStreamState((prev) => ({
+          ...prev,
+          activeMode:
+            payload.mode === "agent" || payload.mode === "plan"
+              ? payload.mode
+              : prev.activeMode,
+          activeModelId:
+            typeof payload.modelId === "string"
+              ? payload.modelId
+              : prev.activeModelId,
+          activeReasoningLevel:
+            typeof payload.reasoningLevel === "string"
+              ? payload.reasoningLevel
+              : prev.activeReasoningLevel,
+          currentTurnId:
+            typeof payload.turnId === "string"
+              ? payload.turnId
+              : prev.currentTurnId,
           error: null,
           reconnectAttempt: 0,
           status: "running",
@@ -421,6 +616,7 @@ export function useRemoteRunStream({
         const payload = parseJsonObject((ev as MessageEvent).data);
         const modelId =
           typeof payload.modelId === "string" ? payload.modelId : null;
+        const hasReasoningKey = Object.hasOwn(payload, "reasoningLevel");
         const reasoningLevel =
           typeof payload.reasoningLevel === "string"
             ? payload.reasoningLevel
@@ -428,16 +624,31 @@ export function useRemoteRunStream({
         setStreamState((prev) => ({
           ...prev,
           activeModelId: modelId ?? prev.activeModelId,
-          activeReasoningLevel: reasoningLevel ?? prev.activeReasoningLevel,
+          activeReasoningLevel: hasReasoningKey
+            ? reasoningLevel
+            : prev.activeReasoningLevel,
         }));
         if (modelId) {
           onModelSyncedRef.current?.(modelId, reasoningLevel);
         }
       });
 
+      source.addEventListener("mode_changed", (ev) => {
+        trackId(ev);
+        const payload = parseJsonObject((ev as MessageEvent).data);
+        if (payload.mode === "agent" || payload.mode === "plan") {
+          setStreamState((prev) => ({
+            ...prev,
+            activeMode: payload.mode as "agent" | "plan",
+          }));
+          onModeSyncedRef.current?.(payload.mode);
+        }
+      });
+
       source.addEventListener("step_update", (ev) => {
         trackId(ev);
         const payload = parseJsonObject((ev as MessageEvent).data);
+        const nextUsage = parseUsage(payload.usage);
         setStreamState((prev) => ({
           ...prev,
           activeModelId:
@@ -450,6 +661,11 @@ export function useRemoteRunStream({
               : prev.activeReasoningLevel,
           error: typeof payload.error === "string" ? payload.error : prev.error,
           status: payload.status === "failed" ? "failed" : "running",
+          stepCount:
+            typeof payload.stepCount === "number"
+              ? payload.stepCount
+              : prev.stepCount,
+          usage: nextUsage ?? prev.usage,
         }));
       });
 
@@ -635,13 +851,43 @@ export function useRemoteRunStream({
 
       source.addEventListener("run_completed", (ev) => {
         trackId(ev);
-        settledRef.current = true;
+        const payload = parseJsonObject((ev as MessageEvent).data);
+        const finalText =
+          typeof payload.assistantText === "string"
+            ? payload.assistantText
+            : null;
+        const finalReasoning =
+          typeof payload.reasoningText === "string"
+            ? payload.reasoningText
+            : null;
+        const nextUsage = parseUsage(payload.usage);
         setStreamState((prev) => ({
           ...prev,
+          currentTurnId:
+            typeof payload.turnId === "string"
+              ? payload.turnId
+              : prev.currentTurnId,
+          durationMs:
+            typeof payload.durationMs === "number"
+              ? payload.durationMs
+              : prev.durationMs,
           pendingApprovals: [],
           pendingForms: [],
+          reasoning:
+            finalReasoning && finalReasoning.length > prev.reasoning.length
+              ? finalReasoning
+              : prev.reasoning,
           reconnectAttempt: 0,
           status: "completed",
+          stepCount:
+            typeof payload.stepCount === "number"
+              ? payload.stepCount
+              : prev.stepCount,
+          text:
+            finalText && finalText.length > prev.text.length
+              ? finalText
+              : prev.text,
+          usage: nextUsage ?? prev.usage,
         }));
         onTurnSettledRef.current?.();
         void refreshSnapshot();
@@ -649,7 +895,6 @@ export function useRemoteRunStream({
 
       source.addEventListener("run_stopped", (ev) => {
         trackId(ev);
-        settledRef.current = true;
         setStreamState((prev) => ({
           ...prev,
           pendingApprovals: [],
@@ -663,7 +908,6 @@ export function useRemoteRunStream({
 
       source.addEventListener("run_failed", (ev) => {
         trackId(ev);
-        settledRef.current = true;
         const payload = parseJsonObject((ev as MessageEvent).data);
         setStreamState((prev) => ({
           ...prev,
@@ -681,7 +925,8 @@ export function useRemoteRunStream({
       });
 
       source.addEventListener("stream_rotate", () => {
-        // Reconnexion immédiate et transparente avant la limite de durée SSE.
+        // Reconnexion immédiate et transparente avant la limite de durée SSE,
+        // y compris entre deux tours pour recevoir les événements TUI et suivis.
         scheduleReconnect(250, false);
       });
 
@@ -691,8 +936,9 @@ export function useRemoteRunStream({
       });
 
       source.onerror = () => {
-        if (settledRef.current || closed) {
+        if (closed) {
           source.close();
+          streamAliveRef.current = false;
           return;
         }
         const delay = Math.min(16_000, 1000 * 2 ** reconnectAttemptRef.current);
@@ -704,23 +950,70 @@ export function useRemoteRunStream({
 
     return () => {
       closed = true;
+      streamAliveRef.current = false;
       clearTimer();
       activeSource?.close();
     };
   }, [chatId, enabled, reconnectEpoch, refreshSnapshot, runId]);
 
-  const prepareNewTurn = useCallback(() => {
-    settledRef.current = false;
-    setStreamState((prev) => ({
-      ...prev,
-      error: null,
-      reasoning: "",
-      status: "running",
-      text: "",
-    }));
-  }, []);
+  const prepareNewTurn = useCallback(
+    (nextTurnId?: string | null) => {
+      setStreamState((prev) => ({
+        ...prev,
+        currentTurnId: nextTurnId ?? `pending-turn-${Date.now()}`,
+        durationMs: null,
+        error: null,
+        reasoning: "",
+        shells: [],
+        status: "running",
+        stepCount: 0,
+        text: "",
+        tools: [],
+        usage: null,
+      }));
+      if (
+        shouldReopenRemoteStream({
+          hasRunId: Boolean(runId),
+          streamAlive: streamAliveRef.current,
+        })
+      ) {
+        reconnectAttemptRef.current = 0;
+        setReconnectEpoch((n) => n + 1);
+      }
+    },
+    [runId]
+  );
+
+  /**
+   * Synchronise immédiatement la configuration locale (modèle, réflexion, mode)
+   * dès la réponse HTTP d'une mutation `switch_model` / `switch_mode` sans
+   * attendre le round-trip SSE.
+   */
+  const applySyncedConfig = useCallback(
+    (patch: {
+      mode?: "agent" | "plan" | null;
+      modelId?: string | null;
+      reasoningLevel?: string | null;
+      turnId?: string | null;
+    }) => {
+      setStreamState((prev) => ({
+        ...prev,
+        activeMode: patch.mode === undefined ? prev.activeMode : patch.mode,
+        activeModelId:
+          patch.modelId === undefined ? prev.activeModelId : patch.modelId,
+        activeReasoningLevel:
+          patch.reasoningLevel === undefined
+            ? prev.activeReasoningLevel
+            : patch.reasoningLevel,
+        currentTurnId:
+          patch.turnId === undefined ? prev.currentTurnId : patch.turnId,
+      }));
+    },
+    []
+  );
 
   return {
+    applySyncedConfig,
     prepareNewTurn,
     reconnect,
     refreshSnapshot,

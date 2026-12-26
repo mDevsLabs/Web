@@ -276,6 +276,7 @@ export async function openSignedDeviceEventStream(params: {
   deviceId: string;
   runId: string;
   lastEventId?: string | null;
+  epoch?: string | null;
   signal: AbortSignal;
 }): Promise<
   | { ok: true; upstream: Response }
@@ -310,7 +311,12 @@ export async function openSignedDeviceEventStream(params: {
     };
   }
 
-  const streamPath = `/api/remote/runs/${encodeURIComponent(params.runId)}/stream`;
+  const qs = new URLSearchParams();
+  if (params.epoch) {
+    qs.set("epoch", params.epoch);
+  }
+  const suffix = qs.toString() ? `?${qs.toString()}` : "";
+  const streamPath = `/api/remote/runs/${encodeURIComponent(params.runId)}/stream${suffix}`;
   const signed = signRelayRequest({
     body: "",
     method: "GET",

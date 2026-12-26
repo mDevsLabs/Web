@@ -15,6 +15,7 @@ describe("catalogue des applications", () => {
       "mai",
       "vibe",
       "quizzly",
+      "music",
       "site",
     ]);
   });
@@ -24,6 +25,7 @@ describe("catalogue des applications", () => {
       "mai",
       "vibe",
       "quizzly",
+      "music",
     ]);
   });
 

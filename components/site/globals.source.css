@@ -570,6 +570,24 @@ html.dark .bg-zinc-950 {
   background-color: #18181b;
 }
 
+/* Boutons et badges primaires sombres inversés en blanc net en mode sombre
+   pour conserver un contraste élevé (> 14:1) sur fond #09090b / #131317. */
+html.dark .bg-zinc-950.text-white,
+html.dark .bg-slate-900.text-white {
+  background-color: #fafafa;
+  color: #09090b;
+}
+
+html.dark .bg-zinc-950.text-white:hover,
+html.dark .bg-slate-900.text-white:hover {
+  background-color: #e4e4e7;
+  color: #09090b;
+}
+
+html.dark .border-zinc-950 {
+  border-color: #fafafa;
+}
+
 html.dark .bg-black\/5 {
   background-color: rgba(255, 255, 255, 0.06);
 }

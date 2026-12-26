@@ -463,6 +463,12 @@ export const FALLBACK_MODELS: ChatModel[] = [
     maxOutput: 65_536,
     name: "Nemotron 3.5 Lightning",
     provider: "nvidia",
+    reasoning: {
+      default_effort: "medium",
+      default_enabled: true,
+      mandatory: false,
+      supported_efforts: ["high", "medium", "low"],
+    },
     supported_parameters: [
       "temperature",
       "top_p",
@@ -470,6 +476,9 @@ export const FALLBACK_MODELS: ChatModel[] = [
       "tools",
       "tool_choice",
       "response_format",
+      "reasoning",
+      "reasoning_effort",
+      "include_reasoning",
     ],
   },
   {
@@ -485,6 +494,12 @@ export const FALLBACK_MODELS: ChatModel[] = [
     maxOutput: 65_536,
     name: "Nemotron 3 Ultra",
     provider: "nvidia",
+    reasoning: {
+      default_effort: "medium",
+      default_enabled: true,
+      mandatory: false,
+      supported_efforts: ["high", "medium", "low"],
+    },
     supported_parameters: [
       "temperature",
       "top_p",
@@ -492,6 +507,8 @@ export const FALLBACK_MODELS: ChatModel[] = [
       "stream",
       "tools",
       "reasoning",
+      "reasoning_effort",
+      "include_reasoning",
     ],
   },
   // Modèles mAI hébergés dans le cloud sur le serveur Instabox (repli si DB + /v1/models indisponibles).

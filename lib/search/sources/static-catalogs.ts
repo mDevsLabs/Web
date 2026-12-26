@@ -75,6 +75,106 @@ export const CLI_STATIC_ENTRIES: Array<{
   title: string;
 }> = [];
 
+export const SETTINGS_STATIC_ENTRIES: Array<{
+  description: string;
+  href: string;
+  id: string;
+  keywords: string;
+  meta: string;
+  title: string;
+}> = [
+  {
+    description:
+      "Thème clair/sombre, modèle par défaut, niveau de réflexion et menu favori.",
+    href: "/settings?tab=preferences",
+    id: "settings-preferences",
+    keywords: "theme sombre clair dark mode modele reflexion apparence",
+    meta: "Paramètres",
+    title: "Préférences & Apparence",
+  },
+  {
+    description:
+      "Gérer vos préférences de confidentialité, sécurité 2FA, sessions et mot de passe.",
+    href: "/settings?tab=security",
+    id: "settings-security",
+    keywords: "securite 2fa totp session mot de passe compte",
+    meta: "Paramètres",
+    title: "Sécurité & Sessions",
+  },
+  {
+    description:
+      "Consulter, modifier ou effacer les souvenirs persistés par mAI.",
+    href: "/settings?tab=memory",
+    id: "settings-memory",
+    keywords: "memoire souvenirs contexte personnalisation",
+    meta: "Paramètres",
+    title: "Mémoire IA",
+  },
+  {
+    description:
+      "Régler les notifications mAI, alertes d'actualités et notifications Vibe.",
+    href: "/settings?tab=notifications",
+    id: "settings-notifications",
+    keywords: "notifications alertes cloche actualites vibe",
+    meta: "Paramètres",
+    title: "Notifications",
+  },
+  {
+    description:
+      "Connecter et superviser vos machines locales mAI CLI / exécution distante.",
+    href: "/settings?tab=devices",
+    id: "settings-devices",
+    keywords: "appareils devices cli machine distante code",
+    meta: "Paramètres",
+    title: "Appareils connectés",
+  },
+  {
+    description:
+      "Consulter votre consommation hebdomadaire de jetons, quotas et statistiques.",
+    href: "/settings/statistiques",
+    id: "settings-stats",
+    keywords: "statistiques usage quotas tokens forfait consommation",
+    meta: "Paramètres",
+    title: "Statistiques & Quotas",
+  },
+  {
+    description:
+      "Configurer les règles, l'autonomie et les modèles du mode Agent.",
+    href: "/settings/agent",
+    id: "settings-agent",
+    keywords: "agent autonome reflexion outils permissions",
+    meta: "Paramètres",
+    title: "Paramètres du mode Agent",
+  },
+  {
+    description:
+      "Écouter les pistes mAI Music, créer des playlists et lancer des mix radio.",
+    href: "/music",
+    id: "app-music",
+    keywords: "music musique pistes playlists mix radio ecouter",
+    meta: "Application",
+    title: "mAI Music",
+  },
+  {
+    description:
+      "Explorer les plugins, connecteurs, serveurs MCP, skills et apps communautaires.",
+    href: "/tools",
+    id: "app-tools",
+    keywords: "outils tools plugins mcp skills extensions",
+    meta: "Application",
+    title: "Catalogue d'Outils",
+  },
+  {
+    description:
+      "Planifier des tâches récurrentes, rappels et automatisations mAI.",
+    href: "/planning",
+    id: "app-planning",
+    keywords: "planning planification taches rappels cron",
+    meta: "Application",
+    title: "Planification & Tâches",
+  },
+];
+
 export const QUIZZLY_STATIC_ENTRIES = [
   {
     description:

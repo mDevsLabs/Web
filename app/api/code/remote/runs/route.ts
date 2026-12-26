@@ -4,6 +4,7 @@ import { NextResponse } from "next/server";
 import { z } from "zod";
 import { remoteDeviceExecutor } from "@/lib/agent/remote-device-executor";
 import { fetchModelsForUser } from "@/lib/ai/models.server";
+import { REASONING_LEVELS } from "@/lib/ai/registry/reasoning";
 import { isModelAllowedForTier } from "@/lib/ai/registry/tiers";
 import { BODY_LIMITS, readBoundedJsonBody } from "@/lib/api/bounded-body";
 import {
@@ -29,7 +30,7 @@ const startRunSchema = z
       .optional(),
     modelId: z.string().trim().min(1).max(160).optional(),
     prompt: z.string().trim().max(20_000).optional(),
-    reasoningLevel: z.enum(["low", "medium", "high", "xhigh"]).optional(),
+    reasoningLevel: z.enum(REASONING_LEVELS).optional(),
   })
   .refine(
     (data) => Boolean(data.prompt?.trim() || data.command?.name?.trim()),
@@ -182,24 +183,26 @@ export async function POST(request: Request) {
 
     // Persiste immédiatement le message utilisateur pour que l'historique Web
     // reflète la demande dès l'envoi et survive au rechargement.
+    const userMessage = {
+      createdAt: new Date().toISOString(),
+      id: randomUUID(),
+      parts: [{ text: effectivePrompt, type: "text" as const }],
+      role: "user" as const,
+    };
     await syncConversationEventsBatch({
       chatId: conv.id,
       deviceId: conv.executionDeviceId,
-      messages: [
-        {
-          createdAt: new Date().toISOString(),
-          id: randomUUID(),
-          parts: [{ text: effectivePrompt, type: "text" }],
-          role: "user",
-        },
-      ],
+      messages: [userMessage],
       userId: auth.userId,
     }).catch(() => undefined);
 
-    return NextResponse.json(result, {
-      headers: { "Cache-Control": "no-store" },
-      status: 201,
-    });
+    return NextResponse.json(
+      { ...result, userMessage },
+      {
+        headers: { "Cache-Control": "no-store" },
+        status: 201,
+      }
+    );
   } catch (error) {
     logError("POST /api/code/remote/runs", error);
     return errorResponse("internal_error", {

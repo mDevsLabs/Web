@@ -17,6 +17,7 @@ import githubPluginManifest from "./packs/dev/github/index.json";
 import gitlabPublicPluginManifest from "./packs/dev/gitlab-public/index.json";
 import googlePluginManifest from "./packs/productivite/google/index.json";
 import googleMapsPluginManifest from "./packs/mobilite/google-maps/index.json";
+import hackernewsPluginManifest from "./packs/dev/hackernews/index.json";
 import huggingfacePluginManifest from "./packs/research/huggingface/index.json";
 import jiraPluginManifest from "./packs/productivite/jira/index.json";
 import jsonToolboxPluginManifest from "./packs/dev/json-toolbox/index.json";
@@ -24,13 +25,17 @@ import linearPluginManifest from "./packs/dev/linear/index.json";
 import makePluginManifest from "./packs/automation/make/index.json";
 import mapboxPluginManifest from "./packs/mobilite/mapbox/index.json";
 import mobiliteFrPluginManifest from "./packs/mobilite/mobilite-fr/index.json";
+import musicbrainzPluginManifest from "./packs/culture/musicbrainz/index.json";
+import nasaPluginManifest from "./packs/research/nasa/index.json";
 import neonPluginManifest from "./packs/infra/neon/index.json";
 import notionPluginManifest from "./packs/productivite/notion/index.json";
 import npmPluginManifest from "./packs/dev/npm/index.json";
 import openFoodFactsPluginManifest from "./packs/food/open-food-facts/index.json";
 import openLibraryPluginManifest from "./packs/culture/open-library/index.json";
 import openalexPluginManifest from "./packs/research/openalex/index.json";
+import openstreetmapPluginManifest from "./packs/mobilite/openstreetmap/index.json";
 import posthogPluginManifest from "./packs/data/posthog/index.json";
+import pypiPluginManifest from "./packs/dev/pypi/index.json";
 import resendPluginManifest from "./packs/communication/resend/index.json";
 import semanticScholarPluginManifest from "./packs/research/semantic-scholar/index.json";
 import sentryPluginManifest from "./packs/dev/sentry/index.json";
@@ -47,6 +52,7 @@ import weatherPluginManifest from "./packs/meteo/weather/index.json";
 import webToolboxPluginManifest from "./packs/web/web-toolbox/index.json";
 import wikidataPluginManifest from "./packs/research/wikidata/index.json";
 import wikipediaPluginManifest from "./packs/research/wikipedia/index.json";
+import wiktionaryPluginManifest from "./packs/culture/wiktionary/index.json";
 import worldBankPluginManifest from "./packs/data/world-bank/index.json";
 import youtubePluginManifest from "./packs/culture/youtube/index.json";
 import zapierPluginManifest from "./packs/automation/zapier/index.json";
@@ -73,6 +79,7 @@ export const PLUGIN_MANIFESTS = [
   gitlabPublicPluginManifest,
   googlePluginManifest,
   googleMapsPluginManifest,
+  hackernewsPluginManifest,
   huggingfacePluginManifest,
   jiraPluginManifest,
   jsonToolboxPluginManifest,
@@ -80,13 +87,17 @@ export const PLUGIN_MANIFESTS = [
   makePluginManifest,
   mapboxPluginManifest,
   mobiliteFrPluginManifest,
+  musicbrainzPluginManifest,
+  nasaPluginManifest,
   neonPluginManifest,
   notionPluginManifest,
   npmPluginManifest,
   openFoodFactsPluginManifest,
   openLibraryPluginManifest,
   openalexPluginManifest,
+  openstreetmapPluginManifest,
   posthogPluginManifest,
+  pypiPluginManifest,
   resendPluginManifest,
   semanticScholarPluginManifest,
   sentryPluginManifest,
@@ -103,6 +114,7 @@ export const PLUGIN_MANIFESTS = [
   webToolboxPluginManifest,
   wikidataPluginManifest,
   wikipediaPluginManifest,
+  wiktionaryPluginManifest,
   worldBankPluginManifest,
   youtubePluginManifest,
   zapierPluginManifest,

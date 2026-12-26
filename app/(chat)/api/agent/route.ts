@@ -1005,6 +1005,7 @@ export async function POST(request: Request) {
       firstUserMessageForTitle: ctx.firstUserMessageForTitle,
       flags,
       isContinuation,
+      mode: isPlanMode ? "plan" : "agent",
       model,
       modelId: resolvedModel,
       plan,

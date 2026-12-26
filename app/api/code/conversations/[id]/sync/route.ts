@@ -10,6 +10,26 @@ import { requireCodeOrWebUser } from "@/lib/code/auth-dual";
 import { syncConversationEventsBatch } from "@/lib/code/conversation-sync";
 import { refuserMutationCrossOrigin } from "@/lib/security/origine-confiance";
 
+const UUID_REGEX =
+  /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+/**
+ * Normalise un `runId` distant vers un UUID v4 valide pour Postgres :
+ * accepte aussi les anciens identifiants préfixés `rem_<uuid>` envoyés par des
+ * CLI non encore mis à jour afin de ne jamais rejeter silencieusement la synchro.
+ */
+function normalizeOptionalRunUuid(value: unknown): string | null | undefined {
+  if (value === undefined || value === null || value === "") {
+    return value === null ? null : undefined;
+  }
+  if (typeof value !== "string") {
+    return null;
+  }
+  const trimmed = value.trim();
+  const stripped = trimmed.startsWith("rem_") ? trimmed.slice(4) : trimmed;
+  return UUID_REGEX.test(stripped) ? stripped : null;
+}
+
 const syncSchema = z.object({
   artifacts: z
     .array(
@@ -26,7 +46,10 @@ const syncSchema = z.object({
           "plan_deliverable",
         ]),
         metadata: z.record(z.string(), z.unknown()).optional(),
-        runId: z.string().uuid().nullable().optional(),
+        runId: z.preprocess(
+          normalizeOptionalRunUuid,
+          z.string().uuid().nullable().optional()
+        ),
         title: z.string().max(240),
       })
     )

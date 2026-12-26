@@ -23,6 +23,7 @@ import type { createDocument } from "./ai/tools/create-document";
 import type { cryptoTools } from "./ai/tools/crypto-tools";
 import type { currencyConverter } from "./ai/tools/currency-converter";
 import type { dateTime } from "./ai/tools/datetime";
+import type { devToolbox } from "./ai/tools/dev-toolbox";
 import type { documentParser } from "./ai/tools/document-parser";
 import type { editDocument } from "./ai/tools/edit-document";
 import type { generateChart } from "./ai/tools/generate-chart";
@@ -32,11 +33,13 @@ import type { getUsageStatsTool } from "./ai/tools/get-usage-stats";
 import type { getWeather } from "./ai/tools/get-weather";
 import type { searchGithub } from "./ai/tools/github-search";
 import type { imageGenerate } from "./ai/tools/image-generate";
+import type { maiMusicTool } from "./ai/tools/mai-music";
 import type { memory } from "./ai/tools/memory";
 import type { note } from "./ai/tools/note";
 import type { qrCodeGenerator } from "./ai/tools/qr-code-generator";
 import type { readUrl } from "./ai/tools/read-url";
 import type { requestSuggestions } from "./ai/tools/request-suggestions";
+import type { unitFormatConverter } from "./ai/tools/unit-format-converter";
 import type { updateAccountProfile } from "./ai/tools/update-account-profile";
 import type { updateDocument } from "./ai/tools/update-document";
 import type { updateProfilePicture } from "./ai/tools/update-profile-picture";
@@ -124,6 +127,9 @@ type getAccountUsageTool = InferUITool<ReturnType<typeof getAccountUsage>>;
 // L'alias de type est suffixé `Ui` : la fonction importée porte déjà ce nom,
 // et un alias identique la masquerait dans tout le fichier.
 type getUsageStatsUiTool = InferUITool<ReturnType<typeof getUsageStatsTool>>;
+type maiMusicUiTool = InferUITool<ReturnType<typeof maiMusicTool>>;
+type unitFormatConverterUiTool = InferUITool<typeof unitFormatConverter>;
+type devToolboxUiTool = InferUITool<typeof devToolbox>;
 
 export type ChatTools = {
   getWeather: weatherTool;
@@ -157,6 +163,9 @@ export type ChatTools = {
   updateProfilePicture: updateProfilePictureTool;
   getAccountUsage: getAccountUsageTool;
   getUsageStats: getUsageStatsUiTool;
+  maiMusic: maiMusicUiTool;
+  unitFormatConverter: unitFormatConverterUiTool;
+  devToolbox: devToolboxUiTool;
 };
 
 export type WaitingStatusData = {
@@ -191,6 +200,11 @@ export type CustomUIDataTypes = {
   finish: null;
   // Proposition de modification ciblée d'un Artifact (patch IA à approuver).
   proposal: DocumentProposalPayload;
+  "chat-created": {
+    id: string;
+    mode: "chat" | "agent" | "plan" | "may";
+    title: string;
+  };
   "chat-title": string;
   "waiting-status": WaitingStatusData;
   // La réflexion est un sous-ensemble des tokens de sortie : elle est déjà

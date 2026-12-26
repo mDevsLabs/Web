@@ -17,6 +17,7 @@ import {
   isFreeModelId,
   isHiddenBackingModelId,
   isPublicChatModel,
+  preferFreeVariantsOnly,
   type SqlClient,
   type StoredModel,
 } from "@/lib/ai/openrouter-models";
@@ -217,7 +218,8 @@ async function loadPublicChatCatalogFromNeon(): Promise<ChatModel[] | null> {
       combined.push(model);
     }
 
-    return combined.length > 0 ? combined : null;
+    const deduped = preferFreeVariantsOnly(combined);
+    return deduped.length > 0 ? deduped : null;
   } catch {
     return null;
   }
@@ -262,9 +264,10 @@ export async function buildCatalogModelsFromStored(
     combined.push(model);
   }
 
+  const deduped = preferFreeVariantsOnly(combined);
   const paid = isPaidTier(tier);
   return filterChatModelsByAccess(
-    combined.length > 0 ? combined : FALLBACK_MODELS,
+    deduped.length > 0 ? deduped : FALLBACK_MODELS,
     paid
   );
 }

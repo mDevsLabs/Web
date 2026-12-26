@@ -82,6 +82,12 @@ export const TOOL_FRIENDLY_NAMES: Record<string, string> = {
   updateProfilePicture: "Photo de profil",
   webCapture: "Capture d'écran Web",
   webSearch: "Recherche Web",
+  maiMusic: "mAI Music",
+  unitFormatConverter: "Convertisseur d'unités & formats",
+  devToolbox: "Boîte à outils Dev",
+  mai_music: "mAI Music",
+  unit_format_converter: "Convertisseur d'unités & formats",
+  dev_toolbox: "Boîte à outils Dev",
 
   // Équivalents snake_case émis par le mode Agent (`lib/agent/tools/catalog.ts`)
   ask_user: "Question à l'utilisateur",

@@ -20,6 +20,10 @@ import type {
 import type { ReasoningLevel } from "@/lib/ai/registry/reasoning";
 import { formatUserFacingAiError } from "@/lib/ai/server-error-message";
 import { clearInFlightChat, markInFlightChat } from "@/lib/chat/in-flight";
+import {
+  deriveInitialChatTitle,
+  upsertChatInHistoryCache,
+} from "@/lib/chat/optimistic-history";
 import { apiEndpoints, apiUrl } from "@/lib/client/api-endpoints";
 import type { Attachment, ChatMessage } from "@/lib/types";
 import { fetchWithErrorHandlers, generateUUID } from "@/lib/utils";
@@ -294,6 +298,11 @@ export function useAgentChat({
     id: chatId,
     messages: initialMessages,
     onData: (dataPart) => {
+      if (dataPart.type === "data-chat-created") {
+        upsertChatInHistoryCache(mutate, dataPart.data);
+        mutate(unstable_serialize(getChatHistoryPaginationKey));
+        return;
+      }
       if (dataPart.type === "data-chat-title") {
         mutate(unstable_serialize(getChatHistoryPaginationKey));
         return;
@@ -536,6 +545,15 @@ export function useAgentChat({
         markInFlightChat(chatId);
         window.history.pushState({}, "", apiEndpoints.chatPath(chatId));
       }
+      if (isNewChat) {
+        upsertChatInHistoryCache(mutate, {
+          id: chatId,
+          mode: modeRef.current,
+          projectId: requestOptions.projectId,
+          title: deriveInitialChatTitle(text),
+          visibility: visibilityRef.current,
+        });
+      }
       const request = sendMessage(
         {
           parts: [
@@ -562,7 +580,7 @@ export function useAgentChat({
           .catch(() => {});
       }
     },
-    [chatId, sendMessage]
+    [chatId, isNewChat, mutate, sendMessage]
   );
 
   const runId = streamState.run?.runId ?? null;

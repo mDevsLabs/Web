@@ -1,0 +1,33 @@
+{
+  "id": "pypi",
+  "name": "PyPI & Crates.io",
+  "version": "1.0.0",
+  "description": "Registres de paquets Python (PyPI) et Rust (Crates.io) : versions, licences, dépendances et dépôts.",
+  "author": "mAI",
+  "category": "dev",
+  "tags": ["python", "rust", "pypi", "crates", "paquets", "dépendances"],
+  "icon": {
+    "type": "lucide",
+    "name": "Code"
+  },
+  "permissions": {
+    "network": "read-only",
+    "readsUserData": false,
+    "writesUserData": false,
+    "requiresApproval": false
+  },
+  "tools": [
+    {
+      "id": "getPypiPackage",
+      "label": "Fiche paquet PyPI",
+      "description": "Consulte la fiche, la dernière version, la licence et les dépendances d'un paquet Python sur PyPI.",
+      "systemHint": "getPypiPackage (métadonnées, version, Python requis et dépendances d'un paquet PyPI)"
+    },
+    {
+      "id": "getCratesPackage",
+      "label": "Fiche crate Rust",
+      "description": "Consulte la fiche d'une bibliothèque Rust sur Crates.io (version, téléchargements, dépôt).",
+      "systemHint": "getCratesPackage (métadonnées, version, téléchargements et documentation d'un crate Rust)"
+    }
+  ]
+}

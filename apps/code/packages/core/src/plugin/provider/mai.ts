@@ -17,12 +17,16 @@ const MAI_INTEGRATION_ID = Integration.ID.make("mai")
 
 function toCoreModel(entry: MaiModelEntry): Model.Info {
   const base = Model.Info.default(Provider.ID.mai, Model.ID.make(entry.id))
-  const reasoningVariants: Model.Variant[] = entry.reasoning
-    ? (["low", "medium", "high", "xhigh"] as const).map((effort) => ({
-        id: Model.VariantID.make(effort),
-        settings: { reasoningEffort: effort },
-      }))
-    : []
+  const efforts =
+    entry.reasoningLevels && entry.reasoningLevels.length > 0
+      ? entry.reasoningLevels
+      : entry.reasoning
+        ? (["low", "medium", "high", "xhigh"] as const)
+        : []
+  const reasoningVariants: Model.Variant[] = efforts.map((effort) => ({
+    id: Model.VariantID.make(effort),
+    settings: { reasoningEffort: effort },
+  }))
 
   return {
     ...base,

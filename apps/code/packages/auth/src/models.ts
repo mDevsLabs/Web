@@ -22,6 +22,7 @@ export interface MaiModelEntry {
   readonly maxContext: number
   readonly maxOutput: number
   readonly reasoning: boolean
+  readonly reasoningLevels?: readonly string[]
   readonly toolcall: boolean
   readonly vision: boolean
   readonly minTier?: string
@@ -106,13 +107,45 @@ export function normalizeMaiCatalogModels(rawData: unknown): MaiModelEntry[] {
     const maxOutput =
       typeof rec.maxOutput === "number" && Number.isFinite(rec.maxOutput) && rec.maxOutput > 0 ? rec.maxOutput : 32_000
 
+    const supportedParams = Array.isArray(rec.supported_parameters)
+      ? rec.supported_parameters.filter((p): p is string => typeof p === "string").map((p) => p.trim().toLowerCase())
+      : []
+    const rawReasoning = rec.reasoning
+    const reasoningObj =
+      rawReasoning && typeof rawReasoning === "object" && !Array.isArray(rawReasoning)
+        ? (rawReasoning as Record<string, unknown>)
+        : null
+    const declaredEfforts = Array.isArray(reasoningObj?.supported_efforts)
+      ? reasoningObj.supported_efforts.filter((e): e is string => typeof e === "string" && e.trim().length > 0)
+      : undefined
+    const hasReasoningParam =
+      supportedParams.includes("reasoning") ||
+      supportedParams.includes("reasoning_effort") ||
+      supportedParams.includes("include_reasoning") ||
+      supportedParams.includes("thinking")
+    const reasoning =
+      typeof rawReasoning === "boolean"
+        ? rawReasoning
+        : reasoningObj !== null
+          ? true
+          : supportedParams.length > 0
+            ? hasReasoningParam
+            : true
+    const reasoningLevels =
+      declaredEfforts && declaredEfforts.length > 0
+        ? declaredEfforts
+        : supportedParams.includes("reasoning_effort")
+          ? ["low", "medium", "high"]
+          : undefined
+
     normalized.push({
       id,
       name: typeof rec.name === "string" && rec.name.trim() ? rec.name.trim() : id,
       ownedBy: "mai",
       maxContext,
       maxOutput,
-      reasoning: typeof rec.reasoning === "boolean" ? rec.reasoning : true,
+      reasoning,
+      ...(reasoningLevels ? { reasoningLevels } : {}),
       toolcall: typeof rec.toolcall === "boolean" ? rec.toolcall : true,
       vision: typeof rec.vision === "boolean" ? rec.vision : true,
       minTier: typeof rec.minTier === "string" ? rec.minTier : undefined,

@@ -38,6 +38,7 @@ export async function GET(
   const { id: runId } = await context.params;
   const { searchParams } = new URL(request.url);
   const chatId = searchParams.get("chatId")?.trim();
+  const epoch = searchParams.get("epoch")?.trim() ?? null;
   const lastEventId =
     request.headers.get("last-event-id") ??
     searchParams.get("lastEventId")?.trim() ??
@@ -70,6 +71,7 @@ export async function GET(
 
     const opened = await openSignedDeviceEventStream({
       deviceId: conv.executionDeviceId,
+      epoch,
       lastEventId,
       runId,
       signal: upstreamController.signal,

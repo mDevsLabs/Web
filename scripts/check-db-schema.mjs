@@ -117,6 +117,12 @@ const REQUIRED_TABLES = [
   // Migration 0079 : sans ces tables, le Coach n'a pas d'historique.
   "QuizzlyCoachConversation",
   "QuizzlyCoachMessage",
+  // Migration 0155 : sous-application mAI Music.
+  "MusicTrack",
+  "MusicPlaylist",
+  "MusicPlaylistTrack",
+  "MusicFavorite",
+  "MusicPlayHistory",
   // Migration 0082 & 0095 : catalogue boutique Quizzly.
   "QuizzlyShopItem",
   // Migration 0085 : fenêtres de maintenance et verrouillage du site.
@@ -198,6 +204,8 @@ const REQUIRED_COLUMNS = [
   { column: "provider", table: "user_oauth_accounts" },
   { column: "provider_account_id", table: "user_oauth_accounts" },
   { column: "email_verified", table: "user_oauth_accounts" },
+  // Migration 0156 : pochette GIF animée sur les pistes mAI Music.
+  { column: "coverGifUrl", table: "MusicTrack" },
   // Migration 0151 : lieu d'exécution figé et réconciliation CLI sur Chat.
   { column: "executionTarget", table: "Chat" },
   { column: "executionDeviceId", table: "Chat" },

@@ -186,7 +186,7 @@ it.live("routes /api/remote/* vérifient HMAC-SHA256, anti-rejeu et confinement 
       reasoningLevel: string | null
     }
     expect(startJson.ok).toBe(true)
-    expect(startJson.runId.startsWith("rem_")).toBe(true)
+    expect(/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(startJson.runId)).toBe(true)
     expect(startJson.modelId).toBe("mai-3-opal")
     expect(startJson.reasoningLevel).toBe("high")
 
@@ -238,5 +238,44 @@ it.live("routes /api/remote/* vérifient HMAC-SHA256, anti-rejeu et confinement 
     expect(switchJson.ok).toBe(true)
     expect(switchJson.modelId).toBe("mai-3-apex")
     expect(switchJson.reasoningLevel).toBe("xhigh")
+
+    // 9. Bascule de mode Plan -> Agent + niveau de réflexion max + endpoint /api/remote/health
+    const modeBody = JSON.stringify({
+      action: { mode: "agent", type: "switch_mode" },
+      chatId,
+    })
+    const modeRes = yield* Effect.promise(() =>
+      handle(
+        new Request(`http://127.0.0.1:4096${switchPath}`, {
+          body: modeBody,
+          headers: {
+            "content-type": "application/json",
+            ...signHeaders({
+              body: modeBody,
+              method: "POST",
+              nonce: "nonce-remote-mode-0009",
+              requestPath: switchPath,
+            }),
+          },
+          method: "POST",
+        }),
+      ),
+    )
+    expect(modeRes.status).toBe(200)
+    const modeJson = (yield* Effect.promise(() => modeRes.json())) as { ok: boolean; mode: string }
+    expect(modeJson.ok).toBe(true)
+    expect(modeJson.mode).toBe("agent")
+
+    const healthRes = yield* Effect.promise(() =>
+      handle(
+        new Request("http://127.0.0.1:4096/api/remote/health", {
+          headers: signHeaders({ method: "GET", nonce: "nonce-remote-health-0010", requestPath: "/api/remote/health" }),
+        }),
+      ),
+    )
+    expect(healthRes.status).toBe(200)
+    const healthJson = (yield* Effect.promise(() => healthRes.json())) as { ok: boolean; activeSessionCount: number }
+    expect(healthJson.ok).toBe(true)
+    expect(healthJson.activeSessionCount).toBeGreaterThanOrEqual(1)
   }),
 )

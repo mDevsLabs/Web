@@ -5,14 +5,18 @@ import {
   FileIcon,
   FolderKanbanIcon,
   GlobeIcon,
+  HistoryIcon,
   MessageSquareIcon,
+  MusicIcon,
   SearchIcon,
+  SettingsIcon,
   SparklesIcon,
+  Trash2Icon,
   XIcon,
 } from "@mdevs/icons";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { Button } from "@/components/ui/button";
 import {
   Command,
@@ -34,27 +38,197 @@ import { useQuickSearch } from "@/hooks/use-quick-search";
 import { countQuickSearchResults } from "@/lib/chat/quick-search";
 import { MAI_PENDING_ATTACHMENT_KEY } from "@/lib/constants";
 import {
+  parseInternalSearchOperators,
   SEARCH_SOURCE_LABELS,
   type SearchHit,
   type SearchIndexResponse,
+  type SearchSourceKey,
 } from "@/lib/search/types";
 import { cn } from "@/lib/utils";
 
 type SearchFilter =
-  "all" | "chats" | "messages" | "projects" | "files" | "tools";
+  "all" | "chats" | "messages" | "projects" | "files" | "music" | "tools";
 
-/**
- * Résultats demandés par source à l'index `/api/recherche`.
- */
+const FILTER_ORDER: readonly SearchFilter[] = [
+  "all",
+  "chats",
+  "messages",
+  "projects",
+  "files",
+  "music",
+  "tools",
+];
+
+const FILTER_TO_SOURCES: Record<SearchFilter, SearchSourceKey[] | undefined> = {
+  all: undefined,
+  chats: ["chat"],
+  files: ["file", "doc", "image", "audio"],
+  messages: ["message"],
+  music: ["music"],
+  projects: ["project"],
+  tools: [
+    "skill",
+    "plugin",
+    "mcp",
+    "bot",
+    "command",
+    "memory",
+    "planning",
+    "alert",
+    "device",
+    "settings",
+    "quizzly",
+    "vibe",
+    "site",
+    "model",
+    "page",
+  ],
+};
+
+const RECENT_STORAGE_KEY = "mai.quick-search.recent.v1";
+const MAX_RECENT_QUERIES = 6;
 const SEARCH_LIMIT = 10;
+
+const QUICK_SHORTCUTS = [
+  { href: "/music", icon: MusicIcon, label: "mAI Music", meta: "Application" },
+  {
+    href: "/tools",
+    icon: SparklesIcon,
+    label: "Outils & Plugins",
+    meta: "Catalogue",
+  },
+  {
+    href: "/projects",
+    icon: FolderKanbanIcon,
+    label: "Mes Projets",
+    meta: "Espace",
+  },
+  {
+    href: "/settings",
+    icon: SettingsIcon,
+    label: "Paramètres",
+    meta: "Compte",
+  },
+] as const;
+
+function readRecentQueries(): string[] {
+  if (typeof window === "undefined") return [];
+  try {
+    const raw = window.localStorage.getItem(RECENT_STORAGE_KEY);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw) as unknown;
+    return Array.isArray(parsed)
+      ? parsed
+          .filter(
+            (v): v is string => typeof v === "string" && v.trim().length >= 2
+          )
+          .slice(0, MAX_RECENT_QUERIES)
+      : [];
+  } catch {
+    return [];
+  }
+}
+
+function HighlightText({ text, query }: { query: string; text: string }) {
+  const parts = useMemo(() => {
+    const terms = query
+      .trim()
+      .split(/\s+/)
+      .filter((t) => t.length >= 2)
+      .slice(0, 4);
+    if (terms.length === 0) return [text];
+    const escaped = terms
+      .map((t) => t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"))
+      .join("|");
+    const regex = new RegExp(`(${escaped})`, "gi");
+    return text.split(regex);
+  }, [text, query]);
+
+  if (parts.length <= 1) return <>{text}</>;
+  const loweredTerms = query
+    .trim()
+    .toLowerCase()
+    .split(/\s+/)
+    .filter((t) => t.length >= 2);
+
+  return (
+    <>
+      {parts.map((part, idx) =>
+        loweredTerms.includes(part.toLowerCase()) ? (
+          <mark
+            className="rounded-xs bg-foreground/12 px-0.5 font-semibold text-foreground"
+            key={`${idx}-${part}`}
+          >
+            {part}
+          </mark>
+        ) : (
+          part
+        )
+      )}
+    </>
+  );
+}
 
 export function SearchDialog() {
   const router = useRouter();
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
   const [filter, setFilter] = useState<SearchFilter>("all");
+  const [recentQueries, setRecentQueries] = useState<string[]>([]);
+
+  useEffect(() => {
+    if (open) {
+      setRecentQueries(readRecentQueries());
+    }
+  }, [open]);
+
+  const parsedInput = useMemo(
+    () => parseInternalSearchOperators(query),
+    [query]
+  );
+
+  const effectiveSources = useMemo(() => {
+    if (parsedInput.sources.length > 0) {
+      return parsedInput.sources;
+    }
+    return FILTER_TO_SOURCES[filter];
+  }, [filter, parsedInput.sources]);
+
   const { data, error, loading, retry, retrying } =
-    useQuickSearch<SearchIndexResponse>(query, open, SEARCH_LIMIT);
+    useQuickSearch<SearchIndexResponse>(
+      parsedInput.query,
+      open,
+      SEARCH_LIMIT,
+      effectiveSources
+    );
+
+  const persistRecentQuery = useCallback((value: string) => {
+    const cleaned = value.trim();
+    if (cleaned.length < 2 || typeof window === "undefined") return;
+    setRecentQueries((prev) => {
+      const next = [cleaned, ...prev.filter((q) => q !== cleaned)].slice(
+        0,
+        MAX_RECENT_QUERIES
+      );
+      try {
+        window.localStorage.setItem(RECENT_STORAGE_KEY, JSON.stringify(next));
+      } catch {
+        // Ignorer si le stockage local est indisponible.
+      }
+      return next;
+    });
+  }, []);
+
+  const clearRecentQueries = useCallback(() => {
+    setRecentQueries([]);
+    if (typeof window !== "undefined") {
+      try {
+        window.localStorage.removeItem(RECENT_STORAGE_KEY);
+      } catch {
+        // Ignorer.
+      }
+    }
+  }, []);
 
   const grouped = useMemo(() => {
     const hits = data?.hits ?? [];
@@ -62,6 +236,7 @@ export function SearchDialog() {
     const messages: SearchHit[] = [];
     const projects: SearchHit[] = [];
     const files: SearchHit[] = [];
+    const music: SearchHit[] = [];
     const tools: SearchHit[] = [];
 
     for (const hit of hits) {
@@ -71,6 +246,8 @@ export function SearchDialog() {
         messages.push(hit);
       } else if (hit.source === "project") {
         projects.push(hit);
+      } else if (hit.source === "music") {
+        music.push(hit);
       } else if (
         hit.source === "file" ||
         hit.source === "doc" ||
@@ -83,7 +260,7 @@ export function SearchDialog() {
       }
     }
 
-    return { chats, files, messages, projects, tools };
+    return { chats, files, messages, music, projects, tools };
   }, [data]);
 
   useEffect(() => {
@@ -94,15 +271,16 @@ export function SearchDialog() {
         setOpen((o) => !o);
       }
     };
-    window.addEventListener("open-search-dialog", handleOpen as any);
+    window.addEventListener("open-search-dialog", handleOpen);
     window.addEventListener("keydown", handleKeyDown);
     return () => {
-      window.removeEventListener("open-search-dialog", handleOpen as any);
+      window.removeEventListener("open-search-dialog", handleOpen);
       window.removeEventListener("keydown", handleKeyDown);
     };
   }, []);
 
   const handleSelectHit = (hit: SearchHit) => {
+    persistRecentQuery(query);
     setOpen(false);
     if (hit.pendingPrompt) {
       try {
@@ -118,11 +296,15 @@ export function SearchDialog() {
     router.push(hit.href);
   };
 
-  const showChats = filter === "all" || filter === "chats";
-  const showMessages = filter === "all" || filter === "messages";
-  const showProjects = filter === "all" || filter === "projects";
-  const showFiles = filter === "all" || filter === "files";
-  const showTools = filter === "all" || filter === "tools";
+  const hasOperatorScope = parsedInput.sources.length > 0;
+  const showChats = hasOperatorScope || filter === "all" || filter === "chats";
+  const showMessages =
+    hasOperatorScope || filter === "all" || filter === "messages";
+  const showProjects =
+    hasOperatorScope || filter === "all" || filter === "projects";
+  const showFiles = hasOperatorScope || filter === "all" || filter === "files";
+  const showMusic = hasOperatorScope || filter === "all" || filter === "music";
+  const showTools = hasOperatorScope || filter === "all" || filter === "tools";
 
   const coreCount = countQuickSearchResults(
     {
@@ -131,7 +313,7 @@ export function SearchDialog() {
       messages: grouped.messages,
       projects: grouped.projects,
     },
-    filter === "tools" ? "all" : filter
+    filter === "tools" || filter === "music" ? "all" : filter
   );
   const totalResults =
     countQuickSearchResults(
@@ -142,16 +324,31 @@ export function SearchDialog() {
         projects: grouped.projects,
       },
       "all"
-    ) + grouped.tools.length;
-  const visibleResults =
-    filter === "all"
+    ) +
+    grouped.music.length +
+    grouped.tools.length;
+  const visibleResults = hasOperatorScope
+    ? totalResults
+    : filter === "all"
       ? totalResults
       : filter === "tools"
         ? grouped.tools.length
-        : coreCount;
+        : filter === "music"
+          ? grouped.music.length
+          : coreCount;
 
   const hasAny = totalResults > 0;
   const isSaturated = Boolean(data?.nextOffset);
+  const effectiveTextQuery = parsedInput.query;
+
+  const cycleFilter = (direction: 1 | -1) => {
+    const idx = FILTER_ORDER.indexOf(filter);
+    const next =
+      FILTER_ORDER[
+        (idx + direction + FILTER_ORDER.length) % FILTER_ORDER.length
+      ];
+    setFilter(next);
+  };
 
   return (
     <Dialog onOpenChange={setOpen} open={open}>
@@ -162,121 +359,128 @@ export function SearchDialog() {
         <DialogHeader className="sr-only">
           <DialogTitle>Rechercher dans mon compte</DialogTitle>
           <DialogDescription>
-            Rechercher discussions, messages, projets, fichiers, skills, modèles
-            d&apos;agents et outils de votre compte.
+            Rechercher discussions, messages, projets, fichiers, mAI Music,
+            paramètres, skills et outils de votre compte.
           </DialogDescription>
         </DialogHeader>
-        <Command className="min-h-0" shouldFilter={false}>
-          <div className="flex flex-col border-b border-border/50">
+        <Command
+          className="min-h-0"
+          onKeyDown={(e) => {
+            if (e.key === "Tab") {
+              e.preventDefault();
+              cycleFilter(e.shiftKey ? -1 : 1);
+            }
+          }}
+          shouldFilter={false}
+        >
+          <div className="flex flex-col border-b border-border/60">
             <CommandInput
               aria-label="Rechercher dans mon compte"
               className="pr-14"
               onValueChange={setQuery}
-              placeholder="Rechercher dans mon compte (discussions, fichiers, skills, modèles d'agents...)"
+              placeholder="Rechercher partout (ex. in:music lofi, in:chat bilan, thème…)"
               value={query}
             />
-            {/* Filtres de catégorie */}
-            <div className="flex items-center gap-1.5 px-3 py-1.5 bg-muted/20 text-xs overflow-x-auto no-scrollbar">
-              <button
-                aria-pressed={filter === "all"}
-                className={cn(
-                  "px-2.5 py-1 rounded-lg text-xs font-medium transition cursor-pointer shrink-0",
-                  filter === "all"
-                    ? "bg-primary text-primary-foreground shadow-xs"
-                    : "text-muted-foreground hover:bg-muted hover:text-foreground"
-                )}
-                onClick={() => setFilter("all")}
-                type="button"
-              >
-                Tous {hasAny && `(${totalResults})`}
-              </button>
-              <button
-                aria-pressed={filter === "chats"}
-                className={cn(
-                  "px-2.5 py-1 rounded-lg text-xs font-medium transition cursor-pointer shrink-0 flex items-center gap-1",
-                  filter === "chats"
-                    ? "bg-primary text-primary-foreground shadow-xs"
-                    : "text-muted-foreground hover:bg-muted hover:text-foreground"
-                )}
-                onClick={() => setFilter("chats")}
-                type="button"
-              >
-                <MessageSquareIcon className="size-3" />
-                Discussions{" "}
-                {grouped.chats.length > 0 && `(${grouped.chats.length})`}
-              </button>
-              <button
-                aria-pressed={filter === "messages"}
-                className={cn(
-                  "px-2.5 py-1 rounded-lg text-xs font-medium transition cursor-pointer shrink-0 flex items-center gap-1",
-                  filter === "messages"
-                    ? "bg-primary text-primary-foreground shadow-xs"
-                    : "text-muted-foreground hover:bg-muted hover:text-foreground"
-                )}
-                onClick={() => setFilter("messages")}
-                type="button"
-              >
-                <ClockIcon className="size-3" />
-                Messages{" "}
-                {grouped.messages.length > 0 && `(${grouped.messages.length})`}
-              </button>
-              <button
-                aria-pressed={filter === "projects"}
-                className={cn(
-                  "px-2.5 py-1 rounded-lg text-xs font-medium transition cursor-pointer shrink-0 flex items-center gap-1",
-                  filter === "projects"
-                    ? "bg-primary text-primary-foreground shadow-xs"
-                    : "text-muted-foreground hover:bg-muted hover:text-foreground"
-                )}
-                onClick={() => setFilter("projects")}
-                type="button"
-              >
-                <FolderKanbanIcon className="size-3" />
-                Projets{" "}
-                {grouped.projects.length > 0 && `(${grouped.projects.length})`}
-              </button>
-              <button
-                aria-pressed={filter === "files"}
-                className={cn(
-                  "px-2.5 py-1 rounded-lg text-xs font-medium transition cursor-pointer shrink-0 flex items-center gap-1",
-                  filter === "files"
-                    ? "bg-primary text-primary-foreground shadow-xs"
-                    : "text-muted-foreground hover:bg-muted hover:text-foreground"
-                )}
-                onClick={() => setFilter("files")}
-                type="button"
-              >
-                <FileIcon className="size-3" />
-                Fichiers{" "}
-                {grouped.files.length > 0 && `(${grouped.files.length})`}
-              </button>
-              <button
-                aria-pressed={filter === "tools"}
-                className={cn(
-                  "px-2.5 py-1 rounded-lg text-xs font-medium transition cursor-pointer shrink-0 flex items-center gap-1",
-                  filter === "tools"
-                    ? "bg-primary text-primary-foreground shadow-xs"
-                    : "text-muted-foreground hover:bg-muted hover:text-foreground"
-                )}
-                onClick={() => setFilter("tools")}
-                type="button"
-              >
-                <SparklesIcon className="size-3" />
-                Outils & apps{" "}
-                {grouped.tools.length > 0 && `(${grouped.tools.length})`}
-              </button>
-            </div>
+            {hasOperatorScope ? (
+              <div className="flex flex-wrap items-center gap-1.5 bg-muted/25 px-3 py-1.5 text-[11px] text-muted-foreground">
+                <span>Filtre opérateur :</span>
+                {parsedInput.sources.map((src) => (
+                  <span
+                    className="chip py-0.5 text-[10.5px]"
+                    data-active="true"
+                    data-static="true"
+                    key={src}
+                  >
+                    {SEARCH_SOURCE_LABELS[src]}
+                  </span>
+                ))}
+              </div>
+            ) : (
+              <div className="flex items-center gap-1.5 overflow-x-auto bg-muted/20 px-3 py-1.5 text-xs no-scrollbar">
+                {(
+                  [
+                    { count: totalResults, id: "all", label: "Tous" },
+                    {
+                      count: grouped.chats.length,
+                      icon: MessageSquareIcon,
+                      id: "chats",
+                      label: "Discussions",
+                    },
+                    {
+                      count: grouped.messages.length,
+                      icon: ClockIcon,
+                      id: "messages",
+                      label: "Messages",
+                    },
+                    {
+                      count: grouped.music.length,
+                      icon: MusicIcon,
+                      id: "music",
+                      label: "Music",
+                    },
+                    {
+                      count: grouped.projects.length,
+                      icon: FolderKanbanIcon,
+                      id: "projects",
+                      label: "Projets",
+                    },
+                    {
+                      count: grouped.files.length,
+                      icon: FileIcon,
+                      id: "files",
+                      label: "Fichiers",
+                    },
+                    {
+                      count: grouped.tools.length,
+                      icon: SparklesIcon,
+                      id: "tools",
+                      label: "Outils & apps",
+                    },
+                  ] as Array<{
+                    count: number;
+                    icon?: React.ComponentType<{ className?: string }>;
+                    id: SearchFilter;
+                    label: string;
+                  }>
+                ).map((item) => {
+                  const Icon = item.icon;
+                  const active = filter === item.id;
+                  return (
+                    <button
+                      aria-pressed={active}
+                      className={cn(
+                        "flex shrink-0 cursor-pointer items-center gap-1 rounded-lg px-2.5 py-1 text-xs font-medium transition",
+                        active
+                          ? "bg-primary text-primary-foreground shadow-xs"
+                          : "text-muted-foreground hover:bg-muted hover:text-foreground"
+                      )}
+                      key={item.id}
+                      onClick={() => setFilter(item.id)}
+                      type="button"
+                    >
+                      {Icon ? <Icon className="size-3" /> : null}
+                      <span>
+                        {item.label}
+                        {item.count > 0 ? ` (${item.count})` : ""}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+            )}
           </div>
 
           <CommandList className="min-h-0 max-h-[60dvh] flex-1">
             {!visibleResults &&
-              query.trim().length >= 2 &&
+              effectiveTextQuery.length >= 2 &&
               !loading &&
               !error && (
                 <CommandEmpty>
                   Aucun résultat{" "}
-                  {filter === "all" ? "" : "dans cette catégorie "}pour «{" "}
-                  {query} »
+                  {filter === "all" && !hasOperatorScope
+                    ? ""
+                    : "dans cette catégorie "}
+                  pour « {effectiveTextQuery} »
                 </CommandEmpty>
               )}
             {error && (
@@ -297,18 +501,93 @@ export function SearchDialog() {
                 </Button>
               </div>
             )}
-            {!hasAny && query.trim().length < 2 && (
-              <div className="py-8 text-center text-xs text-muted-foreground flex flex-col items-center gap-2">
-                <SearchIcon className="size-5 text-muted-foreground/50" />
-                <span>
-                  Tapez 2 caractères minimum pour rechercher dans tout votre
-                  compte.
-                </span>
+            {!hasAny && effectiveTextQuery.length < 2 && (
+              <div className="space-y-3 p-3">
+                {recentQueries.length > 0 ? (
+                  <div className="space-y-1.5">
+                    <div className="flex items-center justify-between px-1">
+                      <span className="flex items-center gap-1.5 text-[11px] font-medium text-muted-foreground">
+                        <HistoryIcon className="size-3" />
+                        Recherches récentes
+                      </span>
+                      <button
+                        className="inline-flex cursor-pointer items-center gap-1 text-[11px] text-muted-foreground hover:text-foreground"
+                        onClick={clearRecentQueries}
+                        type="button"
+                      >
+                        <Trash2Icon className="size-3" />
+                        Effacer
+                      </button>
+                    </div>
+                    <div className="flex flex-wrap gap-1.5 px-1">
+                      {recentQueries.map((recent) => (
+                        <button
+                          className="chip text-xs"
+                          key={recent}
+                          onClick={() => setQuery(recent)}
+                          type="button"
+                        >
+                          {recent}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                ) : null}
+
+                <div className="space-y-1.5">
+                  <span className="px-1 text-[11px] font-medium text-muted-foreground">
+                    Accès rapides
+                  </span>
+                  <div className="grid grid-cols-2 gap-1.5">
+                    {QUICK_SHORTCUTS.map((shortcut) => {
+                      const Icon = shortcut.icon;
+                      return (
+                        <button
+                          className="flex cursor-pointer items-center gap-2 rounded-xl border border-border/60 bg-card/60 px-3 py-2 text-left text-xs transition-colors hover:bg-muted/60"
+                          key={shortcut.href}
+                          onClick={() => {
+                            setOpen(false);
+                            router.push(shortcut.href);
+                          }}
+                          type="button"
+                        >
+                          <Icon className="size-3.5 shrink-0 text-muted-foreground" />
+                          <span className="truncate font-medium text-foreground">
+                            {shortcut.label}
+                          </span>
+                          <span className="ml-auto text-[10px] text-muted-foreground">
+                            {shortcut.meta}
+                          </span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+
+                <p className="px-1 text-[11px] text-muted-foreground">
+                  Astuce : utilisez{" "}
+                  <code className="rounded bg-muted px-1 py-0.5 text-[10.5px] text-foreground">
+                    in:music
+                  </code>
+                  ,{" "}
+                  <code className="rounded bg-muted px-1 py-0.5 text-[10.5px] text-foreground">
+                    in:chat
+                  </code>
+                  ,{" "}
+                  <code className="rounded bg-muted px-1 py-0.5 text-[10.5px] text-foreground">
+                    in:project
+                  </code>{" "}
+                  ou{" "}
+                  <code className="rounded bg-muted px-1 py-0.5 text-[10.5px] text-foreground">
+                    in:settings
+                  </code>{" "}
+                  pour filtrer instantanément.
+                </p>
               </div>
             )}
             {loading && (
               <div className="py-4 text-center text-xs text-muted-foreground">
-                Recherche en cours...
+                Recherche en cours…
               </div>
             )}
 
@@ -324,18 +603,24 @@ export function SearchDialog() {
                     <div className="flex size-7 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
                       <MessageSquareIcon className="size-3.5" />
                     </div>
-                    <div className="flex flex-col min-w-0 flex-1">
-                      <span className="truncate font-medium text-sm text-foreground">
-                        {hit.title}
+                    <div className="flex min-w-0 flex-1 flex-col">
+                      <span className="truncate text-sm font-medium text-foreground">
+                        <HighlightText
+                          query={effectiveTextQuery}
+                          text={hit.title}
+                        />
                       </span>
                       {hit.subtitle ? (
                         <span className="truncate text-[11px] text-muted-foreground">
-                          {hit.subtitle}
+                          <HighlightText
+                            query={effectiveTextQuery}
+                            text={hit.subtitle}
+                          />
                         </span>
                       ) : null}
                     </div>
                     {hit.meta ? (
-                      <span className="ml-auto text-[10px] text-muted-foreground shrink-0">
+                      <span className="ml-auto shrink-0 text-[10px] text-muted-foreground">
                         {hit.meta}
                       </span>
                     ) : null}
@@ -353,22 +638,63 @@ export function SearchDialog() {
                     onSelect={() => handleSelectHit(hit)}
                     value={`msg-${hit.id}-${hit.title}`}
                   >
-                    <div className="flex size-7 shrink-0 items-center justify-center rounded-lg bg-muted text-muted-foreground mt-0.5">
+                    <div className="mt-0.5 flex size-7 shrink-0 items-center justify-center rounded-lg bg-muted text-muted-foreground">
                       <ClockIcon className="size-3.5" />
                     </div>
-                    <div className="flex flex-col min-w-0 flex-1">
-                      <span className="text-xs text-foreground font-medium line-clamp-2">
-                        {hit.subtitle || hit.title}
+                    <div className="flex min-w-0 flex-1 flex-col">
+                      <span className="line-clamp-2 text-xs font-medium text-foreground">
+                        <HighlightText
+                          query={effectiveTextQuery}
+                          text={hit.subtitle || hit.title}
+                        />
                       </span>
-                      <span className="text-[11px] text-muted-foreground mt-0.5 truncate">
+                      <span className="mt-0.5 truncate text-[11px] text-muted-foreground">
                         Dans :{" "}
-                        <strong className="text-foreground/80 font-medium">
+                        <strong className="font-medium text-foreground/85">
                           {hit.title}
                         </strong>
                       </span>
                     </div>
                     {hit.meta ? (
-                      <span className="ml-auto text-[10px] text-muted-foreground shrink-0 mt-0.5">
+                      <span className="mt-0.5 ml-auto shrink-0 text-[10px] text-muted-foreground">
+                        {hit.meta}
+                      </span>
+                    ) : null}
+                  </CommandItem>
+                ))}
+              </CommandGroup>
+            )}
+
+            {showMusic && grouped.music.length > 0 && (
+              <CommandGroup heading={`mAI Music (${grouped.music.length})`}>
+                {grouped.music.map((hit) => (
+                  <CommandItem
+                    className="flex items-center gap-2.5 py-2"
+                    key={`${hit.source}-${hit.id}`}
+                    onSelect={() => handleSelectHit(hit)}
+                    value={`music-${hit.id}-${hit.title}`}
+                  >
+                    <div className="flex size-7 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
+                      <MusicIcon className="size-3.5" />
+                    </div>
+                    <div className="flex min-w-0 flex-1 flex-col">
+                      <span className="truncate text-sm font-medium text-foreground">
+                        <HighlightText
+                          query={effectiveTextQuery}
+                          text={hit.title}
+                        />
+                      </span>
+                      {hit.subtitle ? (
+                        <span className="truncate text-[11px] text-muted-foreground">
+                          <HighlightText
+                            query={effectiveTextQuery}
+                            text={hit.subtitle}
+                          />
+                        </span>
+                      ) : null}
+                    </div>
+                    {hit.meta ? (
+                      <span className="ml-auto shrink-0 text-[10px] text-muted-foreground">
                         {hit.meta}
                       </span>
                     ) : null}
@@ -389,18 +715,24 @@ export function SearchDialog() {
                     <div className="flex size-7 shrink-0 items-center justify-center rounded-lg bg-info/10 text-info">
                       <FolderKanbanIcon className="size-3.5" />
                     </div>
-                    <div className="flex flex-col min-w-0 flex-1">
-                      <span className="font-medium text-sm text-foreground truncate">
-                        {hit.title}
+                    <div className="flex min-w-0 flex-1 flex-col">
+                      <span className="truncate text-sm font-medium text-foreground">
+                        <HighlightText
+                          query={effectiveTextQuery}
+                          text={hit.title}
+                        />
                       </span>
                       {hit.subtitle ? (
-                        <span className="text-[11px] text-muted-foreground truncate">
-                          {hit.subtitle}
+                        <span className="truncate text-[11px] text-muted-foreground">
+                          <HighlightText
+                            query={effectiveTextQuery}
+                            text={hit.subtitle}
+                          />
                         </span>
                       ) : null}
                     </div>
                     {hit.meta ? (
-                      <span className="ml-auto text-[10px] text-muted-foreground shrink-0">
+                      <span className="ml-auto shrink-0 text-[10px] text-muted-foreground">
                         {hit.meta}
                       </span>
                     ) : null}
@@ -420,20 +752,26 @@ export function SearchDialog() {
                     onSelect={() => handleSelectHit(hit)}
                     value={`file-${hit.source}-${hit.id}-${hit.title}`}
                   >
-                    <span className="shrink-0 size-7 flex items-center justify-center rounded-lg bg-muted/60">
+                    <span className="flex size-7 shrink-0 items-center justify-center rounded-lg bg-muted/60">
                       <FileIcon className="size-3.5 text-muted-foreground" />
                     </span>
                     <div className="flex min-w-0 flex-1 flex-col">
                       <span className="truncate text-xs font-medium text-foreground">
-                        {hit.title}
+                        <HighlightText
+                          query={effectiveTextQuery}
+                          text={hit.title}
+                        />
                       </span>
                       {hit.subtitle ? (
                         <span className="truncate text-[10px] text-muted-foreground">
-                          {hit.subtitle}
+                          <HighlightText
+                            query={effectiveTextQuery}
+                            text={hit.subtitle}
+                          />
                         </span>
                       ) : null}
                     </div>
-                    <span className="ml-auto text-[10px] text-muted-foreground shrink-0">
+                    <span className="ml-auto shrink-0 text-[10px] text-muted-foreground">
                       {SEARCH_SOURCE_LABELS[hit.source]}
                     </span>
                   </CommandItem>
@@ -443,7 +781,7 @@ export function SearchDialog() {
 
             {showTools && grouped.tools.length > 0 && (
               <CommandGroup
-                heading={`Outils, mémoire & applications (${grouped.tools.length})`}
+                heading={`Outils, paramètres & applications (${grouped.tools.length})`}
               >
                 {grouped.tools.map((hit) => (
                   <CommandItem
@@ -452,20 +790,26 @@ export function SearchDialog() {
                     onSelect={() => handleSelectHit(hit)}
                     value={`tool-${hit.source}-${hit.id}-${hit.title}`}
                   >
-                    <span className="shrink-0 size-7 flex items-center justify-center rounded-lg bg-muted/60">
+                    <span className="flex size-7 shrink-0 items-center justify-center rounded-lg bg-muted/60">
                       <SparklesIcon className="size-3.5 text-muted-foreground" />
                     </span>
                     <div className="flex min-w-0 flex-1 flex-col">
                       <span className="truncate text-xs font-medium text-foreground">
-                        {hit.title}
+                        <HighlightText
+                          query={effectiveTextQuery}
+                          text={hit.title}
+                        />
                       </span>
                       {hit.subtitle ? (
                         <span className="truncate text-[10px] text-muted-foreground">
-                          {hit.subtitle}
+                          <HighlightText
+                            query={effectiveTextQuery}
+                            text={hit.subtitle}
+                          />
                         </span>
                       ) : null}
                     </div>
-                    <span className="ml-auto text-[10px] text-muted-foreground shrink-0">
+                    <span className="ml-auto shrink-0 text-[10px] text-muted-foreground">
                       {SEARCH_SOURCE_LABELS[hit.source]}
                     </span>
                   </CommandItem>
@@ -478,7 +822,7 @@ export function SearchDialog() {
                 Davantage de résultats disponibles dans{" "}
                 <Link
                   className="font-medium text-primary hover:underline"
-                  href={`/recherche${query.trim() ? `?q=${encodeURIComponent(query.trim())}` : ""}`}
+                  href={`/recherche${effectiveTextQuery ? `?q=${encodeURIComponent(effectiveTextQuery)}` : ""}`}
                   onClick={() => setOpen(false)}
                 >
                   Rechercher dans mon compte
@@ -487,27 +831,27 @@ export function SearchDialog() {
               </p>
             )}
           </CommandList>
-          <div className="border-t border-border/50 px-3 py-2 text-[10px] text-muted-foreground flex flex-wrap items-center justify-between gap-2">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-t border-border/60 px-3 py-2 text-[10px] text-muted-foreground">
             <span className="flex items-center gap-1">
               <SearchIcon className="size-3" /> Rechercher dans mon compte (⌘K)
             </span>
             <div className="flex items-center gap-3">
               <Link
                 className="inline-flex items-center gap-1 font-medium text-foreground hover:underline"
-                href={`/search${query.trim() ? `?q=${encodeURIComponent(query.trim())}` : ""}`}
+                href={`/search${effectiveTextQuery ? `?q=${encodeURIComponent(effectiveTextQuery)}` : ""}`}
                 onClick={() => setOpen(false)}
               >
                 <GlobeIcon className="size-3" />
                 mAI Search
               </Link>
-              <span>↵ ouvrir • esc fermer</span>
+              <span>Tab filtre • ↵ ouvrir • esc fermer</span>
             </div>
           </div>
         </Command>
         <DialogClose asChild>
           <Button
             aria-label="Fermer la recherche"
-            className="absolute right-2 top-2"
+            className="absolute top-2 right-2"
             size="icon-sm"
             variant="ghost"
           >

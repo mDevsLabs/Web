@@ -230,6 +230,24 @@ export function createAgentStream(params: AgentStreamParams) {
       if (plan && params.tasksEnabled) {
         emitAgentPlan(writer, plan);
       }
+      // Dès qu'une nouvelle conversation Agent/Plan est créée, notifier la
+      // barre latérale sans attendre la fin de la première réponse.
+      if (params.shouldRenameAfterFirst) {
+        writer.write({
+          data: {
+            id: params.chatId,
+            mode: params.mode ?? "agent",
+            title: params.firstUserMessageForTitle
+              ? getTextFromMessage(params.firstUserMessageForTitle)
+                  .replace(/\s+/g, " ")
+                  .trim()
+                  .slice(0, 72) || "Nouvelle discussion"
+              : "Nouvelle discussion",
+          },
+          transient: true,
+          type: "data-chat-created",
+        });
+      }
       // Un run n'est annoncé qu'une fois : une reprise (approbation, question)
       // avance le MÊME run et ne redéclenche pas l'événement de démarrage.
       if (!params.isContinuation) {

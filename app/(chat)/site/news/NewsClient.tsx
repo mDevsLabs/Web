@@ -26,15 +26,15 @@ function NewsCard({
 }) {
   return (
     <Link className="group block h-full" href={`/news/${article.slug}`}>
-      <article className="relative flex h-full flex-col overflow-hidden rounded-2xl border border-zinc-200 bg-white p-5 transition-colors hover:border-zinc-400">
+      <article className="site-card-interactive relative flex h-full flex-col overflow-hidden rounded-2xl border border-zinc-200 bg-white p-5 transition-all hover:border-zinc-400">
         <div
-          className={`relative mb-4 overflow-hidden rounded-xl border border-zinc-100 bg-zinc-100 ${
-            featured ? "h-44 md:h-52" : "h-40"
+          className={`relative mb-4 overflow-hidden rounded-xl border border-zinc-200/80 bg-zinc-100 ${
+            featured ? "h-48 md:h-56" : "h-40"
           }`}
         >
           <NewsMedia
             alt={article.title}
-            className="h-full w-full object-cover"
+            className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
             fill
             kind={article.imageType}
             src={article.image || "/site/logo.png"}

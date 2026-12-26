@@ -21,17 +21,20 @@ import {
   KeyRoundIcon,
   LightbulbIcon,
   LineChartIcon,
+  MusicIcon,
   NotebookIcon,
   PencilIcon,
   PlayIcon,
   PodcastIcon,
   PuzzleIcon,
   QrCodeIcon,
+  ScaleIcon,
   SparklesIcon,
   UserRoundIcon,
   UsersIcon,
   Volume2Icon,
   WaypointsIcon,
+  WrenchIcon,
 } from "@mdevs/icons";
 import type { ComponentType } from "react";
 
@@ -423,6 +426,27 @@ export const TOOLS_META: Record<ToolId, ToolMeta> = {
     icon: GlobeIcon as any,
     id: "webSearch",
     label: "Recherche Web",
+  },
+  maiMusic: {
+    description:
+      "Recherche et recommande des musiques mAI, crée des playlists personnalisées et lance la lecture en direct dans le lecteur global mAI Music en parallèle du chat.",
+    icon: MusicIcon as any,
+    id: "maiMusic",
+    label: "mAI Music",
+  },
+  unitFormatConverter: {
+    description:
+      "Convertit avec exactitude unités physiques/données, formats structurés (JSON ↔ CSV), encodages Base64/URL et couleurs HEX/RGB/HSL.",
+    icon: ScaleIcon as any,
+    id: "unitFormatConverter",
+    label: "Convertisseur d'unités & formats",
+  },
+  devToolbox: {
+    description:
+      "Boîte à outils développeur déterministe : testeur Regex anti-ReDoS, explicateur CRON avec prochaines exécutions, diff ligne par ligne et inspecteur JWT.",
+    icon: WrenchIcon as any,
+    id: "devToolbox",
+    label: "Boîte à outils Dev",
   },
 };
 

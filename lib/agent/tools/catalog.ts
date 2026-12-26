@@ -744,6 +744,57 @@ export const AGENT_TOOL_CATALOG: Record<string, AgentToolMetadata> = {
       readOnly: false,
     },
   },
+  mai_music: {
+    availability: {
+      categories: ["internal"],
+      requires: { tools: true },
+      tiers: "all",
+    },
+    category: "internal",
+    description:
+      "Consulte le catalogue mAI Music, propose des mix, crée des playlists ou prépare la lecture dans le lecteur persistant.",
+    id: "mai_music",
+    name: "mAI Music",
+    permissions: {
+      default: "auto",
+      impact: "read",
+      readOnly: true,
+    },
+  },
+  unit_format_converter: {
+    availability: {
+      categories: ["internal"],
+      requires: { tools: true },
+      tiers: "all",
+    },
+    category: "internal",
+    description:
+      "Convertit avec exactitude unités physiques/données, JSON ↔ CSV, Base64/URL et couleurs HEX/RGB/HSL.",
+    id: "unit_format_converter",
+    name: "Convertisseur d'unités & formats",
+    permissions: {
+      default: "auto",
+      impact: "read",
+      readOnly: true,
+    },
+  },
+  dev_toolbox: {
+    availability: {
+      categories: ["internal"],
+      requires: { tools: true },
+      tiers: "all",
+    },
+    category: "internal",
+    description:
+      "Testeur Regex anti-ReDoS, explicateur CRON avec prochaines dates UTC, diff texte ligne par ligne et inspecteur JWT.",
+    id: "dev_toolbox",
+    name: "Boîte à outils Dev",
+    permissions: {
+      default: "auto",
+      impact: "read",
+      readOnly: true,
+    },
+  },
 };
 
 export const AGENT_TOOL_IDS = Object.keys(AGENT_TOOL_CATALOG);
