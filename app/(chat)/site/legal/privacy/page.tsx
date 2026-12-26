@@ -1,380 +1,144 @@
-"use client";
-
-import {
-  ArrowLeftIcon as ArrowLeft,
-  CheckCircle2Icon as CheckCircle2,
-  CircleDotIcon as CircleDot,
-  CookieIcon as Cookie,
-  CpuIcon as Cpu,
-  DatabaseIcon as Database,
-  EyeOffIcon as EyeOff,
-  GlobeIcon as Globe,
-  HardDriveIcon as HardDrive,
-  LockIcon as Lock,
-  ServerIcon as Server,
-  ShieldIcon as Shield,
-  UserCheckIcon as UserCheck,
-} from "@mdevs/icons";
-import { motion } from "motion/react";
+import { ArrowLeftIcon as ArrowLeft } from "@mdevs/icons";
+import type { Metadata } from "next";
 import Link from "@/components/site/router";
+
+export const metadata: Metadata = {
+  description:
+    "Politique de confidentialité de mAI : données utilisées, conservation, cookies et droits des utilisateurs.",
+  title: "Confidentialité",
+};
 
 export default function PrivacyPage() {
   return (
-    <div className="max-w-4xl mx-auto px-4 py-8 relative z-10">
+    <div className="max-w-3xl mx-auto px-4 py-8 relative z-10">
       <Link
         className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/40 backdrop-blur-md border border-white/60 shadow-sm text-sm font-medium text-slate-700 hover:text-slate-900 hover:bg-white/60 transition-all duration-300 mb-8"
         href="/"
       >
         <ArrowLeft className="w-4 h-4" />
-        Retour à l'accueil
+        Retour à l&apos;accueil
       </Link>
 
-      <motion.div
-        animate={{ opacity: 1, y: 0 }}
-        className="bg-white/40 backdrop-blur-xl border border-white/60 rounded-3xl p-8 md:p-12 shadow-[0_8px_32px_0_rgba(31,38,135,0.07)]"
-        initial={{ opacity: 0, y: 20 }}
-        transition={{ duration: 0.6, ease: "easeOut" }}
-      >
-        <div className="inline-flex items-center justify-center p-4 mb-6 rounded-full bg-purple-100 text-purple-600">
-          <Shield className="w-8 h-8" />
-        </div>
-
-        <h1 className="text-3xl sm:text-5xl md:text-7xl font-black italic tracking-tighter leading-[0.9] md:leading-[0.85] uppercase text-slate-900 mb-6 break-words">
-          Politique de <br className="hidden sm:block" />
-          <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-500 via-blue-500 to-emerald-500">
-            Confidentialité
-          </span>{" "}
-          <Shield className="inline w-4 h-4 align-middle" />
+      <article className="bg-white/60 backdrop-blur-xl border border-white/60 rounded-3xl p-6 sm:p-10 shadow-sm">
+        <h1 className="text-3xl sm:text-4xl font-black tracking-tight text-slate-900 mb-3">
+          Politique de confidentialité
         </h1>
-
-        <p className="text-slate-500 font-light mb-8 text-base md:text-lg">
-          Dernière mise à jour: 22 novembre 2026. Chez{" "}
-          <strong>mDevsLabs</strong>, la protection de vos données personnelles,
-          la conformité réglementaire internationale et la transparence de notre
-          plateforme <strong>mAI</strong> sont au cœur de nos engagements. Cette
-          politique détaille la répartition de l&apos;hébergement de vos données
-          (données structurées et comptes stockés dans l&apos;Union Européenne,
-          stockage d&apos;objets et fichiers aux États-Unis), le traitement des
-          requêtes d&apos;IA avec notre politique prioritaire de{" "}
-          <strong>Zero Data Retention (ZDR)</strong>, et la gestion sécurisée de
-          votre compte.
+        <p className="text-sm text-slate-500 mb-8">
+          Dernière mise à jour : 15 décembre 2026
         </p>
 
-        {/* Badge Résumé de Souveraineté UE & ZDR */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-10">
-          <div className="p-4 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-900">
-            <div className="flex items-center gap-2 font-bold text-sm mb-1 text-emerald-800">
-              <Globe className="w-4 h-4 text-emerald-600" />
-              Données dans l&apos;UE / Fichiers USA
-            </div>
-            <p className="text-xs text-emerald-700 leading-relaxed font-light">
-              Bases de données et comptes hébergés dans l&apos;UE (RGPD).
-              Fichiers et stockage d&apos;objets sécurisés aux USA.
-            </p>
-          </div>
-          <div className="p-4 rounded-2xl bg-purple-500/10 border border-purple-500/20 text-purple-900">
-            <div className="flex items-center gap-2 font-bold text-sm mb-1 text-purple-800">
-              <EyeOff className="w-4 h-4 text-purple-600" />
-              Priorité ZDR (Zero Data Retention){" "}
-              <Lock className="inline w-4 h-4 align-middle" />
-            </div>
-            <p className="text-xs text-purple-700 leading-relaxed font-light">
-              Politique ZDR priorisée: vos prompts et inférences d&apos;IA ne
-              sont jamais réutilisés pour l&apos;entraînement.
-            </p>
-          </div>
-          <div className="p-4 rounded-2xl bg-blue-500/10 border border-blue-500/20 text-blue-900">
-            <div className="flex items-center gap-2 font-bold text-sm mb-1 text-blue-800">
-              <Shield className="w-4 h-4 text-blue-600" />
-              Sessions &amp; Coffre Chiffré
-            </div>
-            <p className="text-xs text-blue-700 leading-relaxed font-light">
-              Jetons de session signés, contrôle granulaire des quotas et
-              gestion des appareils connectés.
-            </p>
-          </div>
-        </div>
+        <p className="text-slate-700 leading-relaxed mb-8">
+          Cette politique explique quelles informations mAI utilise, pourquoi et
+          comment vous pouvez exercer vos droits. mAI est édité par mDevsLabs.
+        </p>
 
-        <div className="space-y-10 text-slate-600">
-          {/* Section 1: Stockage UE & USA */}
-          <section className="space-y-4">
-            <h2 className="text-xl font-bold text-slate-900 flex items-center gap-2.5">
-              <Globe className="w-5 h-5 text-emerald-600" />
-              1. Hébergement des Données (Union Européenne) &amp; Stockage
-              Fichiers (États-Unis)
+        <div className="space-y-8 text-slate-700">
+          <section className="space-y-2">
+            <h2 className="text-lg font-bold text-slate-900">
+              1. Informations nécessaires
             </h2>
-            <p className="leading-relaxed font-light">
-              Nous appliquons une politique claire et transparente de
-              localisation et de chiffrement des données:
-            </p>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 pt-1 text-xs">
-              <div className="p-4 bg-white/70 rounded-2xl border border-slate-200/90 shadow-sm space-y-1.5">
-                <div className="flex items-center gap-2 font-bold text-slate-900">
-                  <Database className="w-4 h-4 text-emerald-600" />
-                  Données Structurées &amp; Comptes (Union Européenne)
-                </div>
-                <p className="text-slate-600 leading-relaxed font-light">
-                  Nos bases de données relationnelles PostgreSQL managées (Neon
-                  DB), données de comptes, profils et quotas sont hébergés
-                  exclusivement dans l&apos;
-                  <strong>
-                    Union Européenne (région EU - Francfort, Allemagne)
-                  </strong>{" "}
-                  en conformité stricte avec le RGPD.
-                </p>
-              </div>
-
-              <div className="p-4 bg-white/70 rounded-2xl border border-slate-200/90 shadow-sm space-y-1.5">
-                <div className="flex items-center gap-2 font-bold text-slate-900">
-                  <HardDrive className="w-4 h-4 text-blue-600" />
-                  Stockage d&apos;Objets &amp; Fichiers (États-Unis)
-                </div>
-                <p className="text-slate-600 leading-relaxed font-light">
-                  Les fichiers téléversés, images générées et artefacts
-                  volumineux de mAI Cloud Storage sont hébergés sur des serveurs
-                  haute performance situés aux <strong>États-Unis (USA)</strong>
-                  , avec chiffrement au repos AES-256 et clauses contractuelles
-                  types (SCC) garantissant un haut niveau de protection.
-                </p>
-              </div>
-
-              <div className="p-4 bg-white/70 rounded-2xl border border-slate-200/90 shadow-sm space-y-1.5">
-                <div className="flex items-center gap-2 font-bold text-slate-900">
-                  <Server className="w-4 h-4 text-purple-600" />
-                  Routage Applicatif &amp; Orchestration Sécurisée
-                </div>
-                <p className="text-slate-600 leading-relaxed font-light">
-                  Les passerelles applicatives mAI et les moteurs
-                  d&apos;orchestration répartissent les traitements de manière
-                  optimale avec chiffrement de bout en bout.
-                </p>
-              </div>
-
-              <div className="p-4 bg-white/70 rounded-2xl border border-slate-200/90 shadow-sm space-y-1.5">
-                <div className="flex items-center gap-2 font-bold text-slate-900">
-                  <Lock className="w-4 h-4 text-amber-600" />
-                  Chiffrement Intégral (AES-256 &amp; TLS 1.3)
-                </div>
-                <p className="text-slate-600 leading-relaxed font-light">
-                  Toutes les communications transitent via HTTPS / TLS 1.3 et
-                  les données au repos sont chiffrées selon les standards
-                  industriels et bancaires les plus rigoureux.
-                </p>
-              </div>
-            </div>
-          </section>
-
-          {/* Section 2: Données Collectées & Sessions */}
-          <section className="space-y-4">
-            <h2 className="text-xl font-bold text-slate-900 flex items-center gap-2.5">
-              <Lock className="w-5 h-5 text-purple-500" />
-              2. Données Collectées &amp; Authentification
-            </h2>
-            <p className="leading-relaxed font-light">
-              Nous appliquons le principe de minimisation des données: seules
-              les données strictement nécessaires à la fourniture de nos
-              services d'IA sont traitées:
-            </p>
-            <ul className="list-disc list-inside space-y-2 ml-2 text-sm font-light">
-              <li>
-                <strong>Données d'Identité &amp; Profil</strong>: Adresse e-mail
-                valide, nom d'utilisateur unique, numéro de téléphone
-                (optionnel), mot de passe sécurisé (haché de manière
-                irréversible) et formule d'abonnement (Free, Plus, Pro, Max).
-              </li>
-              <li>
-                <strong>Sessions &amp; Appareils Connectés</strong>: Des jetons
-                de session sécurisés et la liste de vos appareils connectés
-                permettent de protéger l'accès à votre compte et de révoquer
-                toute session à distance.
-              </li>
-              <li>
-                <strong>Télémétrie Technique d&apos;Usage</strong>: Pour assurer
-                le suivi de vos forfaits (tokens mAI, génération d&apos;images,
-                audio TTS et stockage Cloud), seules les métriques agrégées et
-                horodatées strictement nécessaires au service sont enregistrées
-                (
-                <CircleDot className="inline w-3.5 h-3.5 align-middle" /> volume
-                consommé, code statut, date d&apos;échéance des quotas).
-              </li>
-            </ul>
-          </section>
-
-          {/* Section 3: Traitement des Requêtes IA (Politique ZDR) */}
-          <section className="space-y-4">
-            <h2 className="text-xl font-bold text-slate-900 flex items-center gap-2.5">
-              <Cpu className="w-5 h-5 text-blue-500" />
-              3. Traitement des Inférences IA &amp; Priorité Absolue au ZDR
-              (Zero Data Retention)
-            </h2>
-            <div className="p-4 rounded-2xl bg-blue-500/10 border border-blue-500/20 text-slate-800 text-sm leading-relaxed space-y-2">
-              <p className="font-bold flex items-center gap-2 text-blue-900">
-                <CheckCircle2 className="w-4 h-4 text-blue-600" />
-                Politique Prioritaire de Zero Data Retention (ZDR) &amp;
-                Non-Entraînement:
-              </p>
-              <p className="font-light text-slate-700">
-                mDevsLabs priorise et applique une politique stricte de{" "}
-                <strong>Zero Data Retention (ZDR)</strong> sur l&apos;ensemble
-                des inférences d&apos;intelligence artificielle. Les invites
-                (prompts), documents joints, messages et réponses générées{" "}
-                <strong>
-                  ne sont JAMAIS réutilisés pour entraîner, réentraîner ou
-                  affiner des modèles d&apos;IA
-                </strong>
-                .
-              </p>
-            </div>
-            <p className="leading-relaxed font-light text-sm">
-              <strong>Traitement Éphémère en Mémoire Volatile</strong> : Lors de
-              l&apos;exécution des modèles cloud, vos échanges sont traités en
-              mémoire vive volatile (RAM) par le moteur d&apos;inférence puis
-              libérés dès l&apos;envoi de la réponse.
+            <p className="leading-relaxed">
+              Pour créer un compte et utiliser le service, nous utilisons votre
+              adresse e-mail, votre nom d&apos;utilisateur, votre mot de passe
+              et votre forfait. Nous utilisons aussi les informations
+              nécessaires au fonctionnement du service, comme vos échanges avec
+              les modèles et l&apos;usage de votre forfait.
             </p>
           </section>
 
-          {/* Section 4: Forfaits & Quotas d'Usage */}
-          <section className="space-y-4">
-            <h2 className="text-xl font-bold text-slate-900 flex items-center gap-2.5">
-              <Cpu className="w-5 h-5 text-purple-500" />
-              4. Forfaits, Quotas &amp; Réinitialisations
+          <section className="space-y-2">
+            <h2 className="text-lg font-bold text-slate-900">
+              2. Utilisation des informations
             </h2>
-            <p className="leading-relaxed font-light">
-              L'utilisation des ressources d'intelligence artificielle et de
-              stockage est encadrée par des plafonds propres à chaque forfait :
-            </p>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1 text-xs">
-              <div className="p-3.5 bg-white/70 rounded-2xl border border-slate-200">
-                <p className="font-bold text-slate-900">
-                  Forfait Free (Gratuit)
-                </p>
-                <p className="text-slate-600 mt-1">
-                  Quotas hebdomadaires et journaliers dédiés (tokens mAI,
-                  images, audio TTS et 10 Go de stockage Cloud).
-                </p>
-              </div>
-              <div className="p-3.5 bg-white/70 rounded-2xl border border-slate-200">
-                <p className="font-bold text-purple-700">Forfait Plus</p>
-                <p className="text-slate-600 mt-1">
-                  Plafonds étendus sur l&apos;ensemble des modèles Cloud &amp;
-                  Locaux mAI et 20 Go de stockage Cloud.
-                </p>
-              </div>
-              <div className="p-3.5 bg-white/70 rounded-2xl border border-slate-200">
-                <p className="font-bold text-blue-700">Forfait Pro</p>
-                <p className="text-slate-600 mt-1">
-                  Quotas supérieurs, priorité de calcul et 40 Go de stockage
-                  Cloud.
-                </p>
-              </div>
-              <div className="p-3.5 bg-white/70 rounded-2xl border border-slate-200">
-                <p className="font-bold text-emerald-700">Forfait Max</p>
-                <p className="text-slate-600 mt-1">
-                  Limites maximales sur tous les services mAI et 60 Go de
-                  stockage Cloud.
-                </p>
-              </div>
-            </div>
-            <p className="leading-relaxed font-light text-xs text-slate-500 mt-1">
-              La réinitialisation automatique des compteurs hebdomadaires
-              s'effectue chaque lundi à 00:00 UTC.
+            <p className="leading-relaxed">
+              Ces informations servent à fournir le service, gérer votre compte,
+              appliquer les limites de votre forfait, répondre à vos demandes
+              d&apos;assistance et améliorer la sécurité.
             </p>
           </section>
 
-          {/* Section 5: Cookies et Stockage Navigateur */}
-          <section className="space-y-4">
-            <h2 className="text-xl font-bold text-slate-900 flex items-center gap-2.5">
-              <Cookie className="w-5 h-5 text-amber-500" />
-              5. Cookies et Stockage Local
-            </h2>
-            <p className="leading-relaxed font-light">
-              Nous n'utilisons aucun traceur publicitaire tiers. Nous exploitons
-              uniquement des cookies strictement nécessaires au fonctionnement
-              et à la sécurité de l'application:
-            </p>
-            <ul className="list-disc list-inside space-y-2 ml-4 text-sm font-light">
-              <li>
-                <strong className="text-slate-800">
-                  mai_token &amp; mai_user
-                </strong>{" "}
-                : Cookies de session sécurisés avec attributs{" "}
-                <code className="bg-slate-100 px-1.5 py-0.5 rounded font-mono text-xs">
-                  SameSite=Lax
-                </code>{" "}
-                et{" "}
-                <code className="bg-slate-100 px-1.5 py-0.5 rounded font-mono text-xs">
-                  Secure
-                </code>{" "}
-                permettant de préserver votre authentification.
-              </li>
-              <li>
-                <strong className="text-slate-800">mai_cookie_consent</strong>:
-                Enregistre vos préférences de consentement conformément à la
-                directive ePrivacy.
-              </li>
-            </ul>
-          </section>
-
-          {/* Section 6: Conservation et Sécurité */}
-          <section className="space-y-4">
-            <h2 className="text-xl font-bold text-slate-900 flex items-center gap-2.5">
-              <Database className="w-5 h-5 text-emerald-500" />
-              6. Durée de Conservation &amp; Mesures de Sécurité
-            </h2>
-            <p className="leading-relaxed font-light text-sm">
-              Vos données de compte sont conservées aussi longtemps que votre
-              compte mAI demeure actif. En cas d'inactivité prolongée ou sur
-              demande expresse de résiliation, vos données personnelles sont
-              définitivement purgées de nos serveurs sous 30 jours. Les journaux
-              techniques de sécurité sont automatiquement archivés puis détruits
-              au terme d'une période de rotation glissante de 30 jours.
+          <section className="space-y-2">
+            <h2 className="text-lg font-bold text-slate-900">3. Cookies</h2>
+            <p className="leading-relaxed">
+              Nous utilisons uniquement les cookies nécessaires au
+              fonctionnement du site et à votre connexion. Ils ne servent pas à
+              la publicité.
             </p>
           </section>
 
-          {/* Section 7: Vos Droits RGPD */}
-          <section className="space-y-4">
-            <h2 className="text-xl font-bold text-slate-900 flex items-center gap-2.5">
-              <UserCheck className="w-5 h-5 text-purple-500" />
-              7. Vos Droits sous le RGPD
+          <section className="space-y-2">
+            <h2 className="text-lg font-bold text-slate-900">
+              4. Durée de conservation
             </h2>
-            <p className="leading-relaxed font-light text-sm">
-              Conformément à la réglementation européenne (articles 15 à 22 du
-              RGPD), vous disposez des droits suivants concernant vos données:
+            <p className="leading-relaxed">
+              Nous conservons vos informations pendant la durée nécessaire au
+              service et au respect de nos obligations. Vous pouvez demander la
+              suppression de votre compte.
             </p>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-              <div className="p-3 bg-white/60 rounded-xl border border-slate-200 font-light">
-                <strong className="text-slate-800 block mb-1">
-                  Droit d'accès &amp; Portabilité
-                </strong>
-                Consulter et exporter l'ensemble de vos données de profil et de
-                consommation à tout moment.
-              </div>
-              <div className="p-3 bg-white/60 rounded-xl border border-slate-200 font-light">
-                <strong className="text-slate-800 block mb-1">
-                  Droit de Rectification &amp; Effacement
-                </strong>
-                Modifier vos informations de compte ou demander la suppression
-                intégrale ("droit à l'oubli").
-              </div>
-              <div className="p-3 bg-white/60 rounded-xl border border-slate-200 font-light">
-                <strong className="text-slate-800 block mb-1">
-                  Contrôle des Sessions &amp; Appareils
-                </strong>
-                Désactiver ou déconnecter instantanément vos sessions et
-                appareils depuis votre espace compte.
-              </div>
-              <div className="p-3 bg-white/60 rounded-xl border border-slate-200 font-light">
-                <strong className="text-slate-800 block mb-1">
-                  Contact &amp; Réclamations
-                </strong>
-                Pour toute demande relative à vos données, contactez notre
-                équipe via votre espace mAI ou déposez une réclamation auprès de
-                l'autorité compétente (CNIL).
-              </div>
-            </div>
+          </section>
+
+          <section className="space-y-2">
+            <h2 className="text-lg font-bold text-slate-900">5. Vos droits</h2>
+            <p className="leading-relaxed">
+              Vous pouvez demander à consulter, corriger ou supprimer vos
+              informations, et vous opposer à leur utilisation. Pour exercer ces
+              droits, contactez-nous depuis la page{" "}
+              <Link
+                className="font-semibold text-zinc-800 hover:underline"
+                href="/support"
+              >
+                Assistance
+              </Link>
+              .
+            </p>
+          </section>
+
+          <section className="space-y-2">
+            <h2 className="text-lg font-bold text-slate-900">
+              6. Données spécifiques au mode May
+            </h2>
+            <p className="leading-relaxed">
+              Lorsque vous utilisez <strong>May</strong> (forfaits Plus, Pro et
+              Max), votre fil unique reste strictement privé et isolé des
+              conversations Chat, Agent et Plan. La mémoire partagée est
+              visible, modifiable et supprimable dans vos paramètres (le mode
+              Plan reste en lecture seule). Les centres d&apos;intérêt déduits
+              affichent leur message source exact et peuvent être supprimés
+              définitivement sans jamais être redéduits depuis cette source ;
+              aucune catégorie sensible (santé, politique, religion, orientation
+              sexuelle, finances personnelles, localisation précise) n&apos;est
+              déduite. Les notifications push May sont strictement réservées aux
+              alertes urgentes et ne transportent jamais le contenu de vos
+              messages. En cas de retour au forfait Free, May est gelée avec
+              lecture et export disponibles pendant un délai de grâce de 30
+              jours avant suppression complète des données May et des souvenirs
+              d&apos;origine May. Vous pouvez exporter ou réinitialiser May à
+              tout moment indépendamment de votre compte mAI. Concernant
+              l&apos;ordinateur de May, chaque utilisateur dispose d&apos;un
+              environnement de travail isolé et sécurisé : l&apos;espace de
+              travail personnel (plafonné à 1 Go, non réservé), les fichiers
+              temporaires et le journal en lecture seule expirent après 7 jours,
+              la navigation est strictement publique (aucun compte connecté ni
+              cookie persistant), et l&apos;espace personnel est supprimé
+              immédiatement en cas de retour au forfait Free.
+            </p>
+          </section>
+
+          <section className="space-y-2">
+            <h2 className="text-lg font-bold text-slate-900">7. Contact</h2>
+            <p className="leading-relaxed">
+              Pour toute question sur cette politique, utilisez la page{" "}
+              <Link
+                className="font-semibold text-zinc-800 hover:underline"
+                href="/support"
+              >
+                Assistance
+              </Link>
+              .
+            </p>
           </section>
         </div>
-      </motion.div>
+      </article>
     </div>
   );
 }

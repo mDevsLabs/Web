@@ -225,6 +225,29 @@ export async function processDueSchedule(params: {
       return { outcome: "claimed", runId: execution.runId };
     }
 
+    if (execution.outcome === "failed") {
+      if (execution.runId) {
+        await startOccurrence({
+          id: occurrence.id,
+          now: params.now,
+          runId: execution.runId,
+        });
+      }
+      await finishOccurrence({
+        id: occurrence.id,
+        now: params.now,
+        status: "failed",
+        workerId: params.workerId,
+      });
+
+      await setAgentScheduleError({
+        expectedRevision: params.schedule.revision,
+        id: params.schedule.id,
+        lastError: execution.reason,
+      });
+      return { outcome: "claimed", runId: execution.runId ?? undefined };
+    }
+
     if (execution.outcome === "no_tools") {
       if (execution.runId) {
         await startOccurrence({

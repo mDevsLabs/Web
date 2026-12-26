@@ -1,9 +1,6 @@
 "use server";
 
 import { cookies, headers } from "next/headers";
-// Schéma de mot de passe PARTAGÉ avec le backend Hono (auth.ts) : les deux
-// parcours appliquent les mêmes bornes et ne peuvent pas diverger.
-import { checkPasswordPolicy } from "@/auth-password-policy";
 import type { ApiErrorCode } from "@/lib/api/error-codes";
 import { DEFAULT_MESSAGES_FR } from "@/lib/api/error-messages";
 import {
@@ -11,10 +8,13 @@ import {
   getClientIp,
   guardAuthAction,
 } from "@/lib/auth/actions-guard";
+import { setLastLoginMethodCookie } from "@/lib/auth/oauth/last-method.server";
 import {
   OTP_CHALLENGE_COOKIE,
   TOTP_CHALLENGE_COOKIE,
 } from "@/lib/auth/otp-challenge";
+// Schéma de mot de passe partagé entre l'interface et les actions serveur.
+import { checkPasswordPolicy } from "@/lib/auth/password-policy";
 import {
   loginUser,
   registerUser,
@@ -174,6 +174,7 @@ export async function loginAction(formData: FormData): Promise<AuthResponse> {
     // formulaire attendrait un code qui ne viendra jamais).
     if (result.token) {
       await setMaiSessionToken(result.token);
+      await setLastLoginMethodCookie("email");
       return {
         success: true,
         status: "authenticated",
@@ -254,6 +255,7 @@ export async function verifyLoginAction(
 
     if (result.token) {
       await setMaiSessionToken(result.token);
+      await setLastLoginMethodCookie("email");
     }
     await clearOtpChallengeCookie();
 
@@ -262,7 +264,7 @@ export async function verifyLoginAction(
     console.error("Erreur verifyLoginAction:", err);
     return {
       code: "service_unavailable",
-      error: "Erreur serveur lors de la vérification du code.",
+      error: "Impossible de vérifier le code pour le moment.",
       success: false,
     };
   }
@@ -396,6 +398,7 @@ export async function verifyRegisterAction(
 
     if (result.token) {
       await setMaiSessionToken(result.token);
+      await setLastLoginMethodCookie("email");
     }
     await clearOtpChallengeCookie();
     return { success: true, tier: result.tier };
@@ -412,7 +415,7 @@ export async function verifyRegisterAction(
     console.error("Erreur verifyRegisterAction:", err);
     return {
       code: "service_unavailable",
-      error: "Erreur serveur lors de la finalisation de l'inscription.",
+      error: "Impossible de finaliser l'inscription pour le moment.",
       success: false,
     };
   }

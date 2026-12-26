@@ -16,6 +16,7 @@ import {
   normalizeDictationLanguage,
   normalizeTranslationTarget,
 } from "@/lib/i18n/languages";
+import { rethrowIfPrerenderError } from "@/lib/next/prerender";
 import { normalizePageFont } from "@/lib/pages/style";
 import {
   type MaiSearchLanguage,
@@ -66,6 +67,11 @@ export async function getUserPreferences(userId: string) {
 
     if (row) {
       return {
+        autoCompactEnabled: row.autoCompactEnabled ?? true,
+        autoCompactThresholdPct: Math.min(
+          95,
+          Math.max(50, Math.round(row.autoCompactThresholdPct ?? 80))
+        ),
         customInstructions: row.customInstructions || "",
         defaultAgentId: row.defaultAgentId || null,
         defaultApp: normalizeAppKey(row.defaultApp),
@@ -109,11 +115,14 @@ export async function getUserPreferences(userId: string) {
       };
     }
   } catch (e) {
+    rethrowIfPrerenderError(e);
     console.error("getUserPreferences query error:", e);
   }
 
   const legacy = await getUserModelPreferences(userId);
   return {
+    autoCompactEnabled: true,
+    autoCompactThresholdPct: 80,
     customInstructions: legacy.customInstructions ?? "",
     defaultAgentId: null,
     defaultApp: "mai",
@@ -152,6 +161,8 @@ export async function getUserPreferences(userId: string) {
 }
 
 type UserPreferencesPatch = Partial<{
+  autoCompactEnabled: boolean;
+  autoCompactThresholdPct: number;
   customInstructions: string;
   enabled: boolean;
   temperature: number;
@@ -294,6 +305,15 @@ export async function upsertUserPreferences(
     const updatePayload: Partial<typeof userPreferences.$inferInsert> = {
       updatedAt: new Date(),
     };
+    if (data.autoCompactEnabled !== undefined) {
+      updatePayload.autoCompactEnabled = data.autoCompactEnabled;
+    }
+    if (data.autoCompactThresholdPct !== undefined) {
+      updatePayload.autoCompactThresholdPct = Math.min(
+        95,
+        Math.max(50, Math.round(data.autoCompactThresholdPct))
+      );
+    }
     if (data.customInstructions !== undefined)
       updatePayload.customInstructions = data.customInstructions;
     if (data.enabled !== undefined)
@@ -373,6 +393,11 @@ export async function upsertUserPreferences(
     const [saved] = await db
       .insert(userPreferences)
       .values({
+        autoCompactEnabled: data.autoCompactEnabled ?? true,
+        autoCompactThresholdPct: Math.min(
+          95,
+          Math.max(50, Math.round(data.autoCompactThresholdPct ?? 80))
+        ),
         customInstructions: data.customInstructions ?? "",
         customInstructionsEnabled: data.enabled ?? false,
         defaultAgentId: data.defaultAgentId ?? null,
@@ -486,6 +511,7 @@ export async function getUserModelPreferences(userId: string): Promise<{
       };
     }
   } catch (error) {
+    rethrowIfPrerenderError(error);
     // Une base ancienne peut ne pas encore connaître user_preferences.
     console.warn("getUserModelPreferences canonical read skipped:", error);
   }

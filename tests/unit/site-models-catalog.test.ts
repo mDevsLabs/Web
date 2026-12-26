@@ -1,16 +1,15 @@
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-
-import { FALLBACK_MODELS } from "@/lib/ai/models";
-import { maiModelsList } from "@/lib/site/mai-models";
-import { getModelById } from "@/lib/site/models";
-import { modelsData } from "@/lib/site/models-data";
 import {
   resolveMaiIdentityPrompt,
   resolveMaiModelTraits,
-} from "@/mai-identity";
-import { ModelAccessError, requireChatModel } from "@/openrouter-models";
+} from "@/lib/ai/mai-identity";
+import { FALLBACK_MODELS } from "@/lib/ai/models";
+import { ModelAccessError, requireChatModel } from "@/lib/ai/openrouter-models";
+import { maiModelsList } from "@/lib/site/mai-models";
+import { getModelById } from "@/lib/site/models";
+import { modelsData } from "@/lib/site/models-data";
 
 describe("catalogue des modèles mAI-2.5", () => {
   const modelIds = ["mai-2.5-opal", "mai-2.5-apex", "mai-2.5-omni"] as const;
@@ -29,11 +28,6 @@ describe("catalogue des modèles mAI-2.5", () => {
   });
 
   it("déclare les trois modèles dans maiModelsList de l'API", () => {
-    const expectedBacking: Record<string, string> = {
-      "mai-2.5-apex": "openai/gpt-6.1-terra",
-      "mai-2.5-omni": "openai/gpt-6-luna",
-      "mai-2.5-opal": "openai/gpt-6.1-sol",
-    };
     for (const id of modelIds) {
       const apiEntry = maiModelsList.find((m) => m.id === id);
       expect(apiEntry).toBeDefined();
@@ -42,7 +36,6 @@ describe("catalogue des modèles mAI-2.5", () => {
       expect(apiEntry?.capabilities.vision).toBe(true);
       expect(apiEntry?.capabilities.reasoning).toBe(true);
       expect(apiEntry?.capabilities.coding).toBe(true);
-      expect(apiEntry?.backingModel).toBe(expectedBacking[id]);
       expect(apiEntry?.license).toBe("Propriétaire");
     }
   });
@@ -59,10 +52,10 @@ describe("catalogue des modèles mAI-2.5", () => {
     }
   });
 
-  it("dispose des fichiers README.md complets dans apps/site/docs/", () => {
+  it("dispose des fichiers README.md complets dans content/site-docs/", () => {
     const root = process.cwd();
     for (const id of modelIds) {
-      const readmePath = join(root, "apps", "site", "docs", id, "README.md");
+      const readmePath = join(root, "content", "site-docs", id, "README.md");
       expect(existsSync(readmePath)).toBe(true);
       const content = readFileSync(readmePath, "utf8");
       expect(content).toContain("# mAI-2.5");
@@ -79,8 +72,8 @@ describe("catalogue des modèles mAI-2.5", () => {
   it("charge les fiches README.md et benchmarks mAI-2.5 sans colonnes GPT associées via getModelById", () => {
     const root = process.cwd();
     expect(
-      existsSync(join(root, "apps", "site", "docs", "documentation"))
-    ).toBe(false);
+      existsSync(join(root, "content", "site-docs", "documentation"))
+    ).toBe(true);
 
     const opal = getModelById("mai-2.5-opal")?.readmeContent ?? "";
     expect(opal).toContain("mAI-2.5 Opal");
@@ -107,22 +100,20 @@ describe("catalogue des modèles mAI-2.5", () => {
     }
   });
 
-  it("dispose de l'article d'annonce dans apps/site/docs/news/introducing-mai-2.5", () => {
+  it("dispose de l'article d'annonce dans content/site-docs/news/introducing-mai-2.5", () => {
     const root = process.cwd();
     const jsonPath = join(
       root,
-      "apps",
-      "site",
-      "docs",
+      "content",
+      "site-docs",
       "news",
       "introducing-mai-2.5",
       "index.json"
     );
     const mdPath = join(
       root,
-      "apps",
-      "site",
-      "docs",
+      "content",
+      "site-docs",
       "news",
       "introducing-mai-2.5",
       "index.md"
@@ -153,31 +144,21 @@ describe("catalogue des modèles mAI-2.5", () => {
 describe("catalogue des modèles mAI-2 (mai-2, mai-2-mini)", () => {
   const modelIds = ["mai-2", "mai-2-mini"] as const;
 
-  it("publie les deux modèles dans modelsData avec le bon backingModel", () => {
-    const expectedBacking: Record<string, string> = {
-      "mai-2": "deepseek/deepseek-v4.1-flash",
-      "mai-2-mini": "minimax/minimax-m3",
-    };
+  it("publie les deux modèles dans modelsData avec le bon apiAlias", () => {
     for (const id of modelIds) {
       const card = modelsData.find((m) => m.id === id);
       expect(card).toBeDefined();
       expect(card?.cloud).toBe(true);
       expect(card?.apiAlias).toBe(id);
-      expect(card?.backingModel).toBe(expectedBacking[id]);
     }
   });
 
-  it("déclare les deux modèles dans maiModelsList avec les backends et licence Propriétaire", () => {
-    const expectedBacking: Record<string, string> = {
-      "mai-2": "deepseek/deepseek-v4.1-flash",
-      "mai-2-mini": "minimax/minimax-m3",
-    };
+  it("déclare les deux modèles dans maiModelsList avec la licence Propriétaire", () => {
     for (const id of modelIds) {
       const apiEntry = maiModelsList.find((m) => m.id === id);
       expect(apiEntry).toBeDefined();
       expect(apiEntry?.cloud).toBe(true);
       expect(apiEntry?.contextWindow).toBe(1_000_000);
-      expect(apiEntry?.backingModel).toBe(expectedBacking[id]);
       expect(apiEntry?.license).toBe("Propriétaire");
     }
   });
@@ -185,7 +166,7 @@ describe("catalogue des modèles mAI-2 (mai-2, mai-2-mini)", () => {
   it("dispose des fichiers README.md avec licence Propriétaire et sans mention MIT", () => {
     const root = process.cwd();
     for (const id of modelIds) {
-      const readmePath = join(root, "apps", "site", "docs", id, "README.md");
+      const readmePath = join(root, "content", "site-docs", id, "README.md");
       expect(existsSync(readmePath)).toBe(true);
       const content = readFileSync(readmePath, "utf8");
       expect(content).toContain("# mAI-2");

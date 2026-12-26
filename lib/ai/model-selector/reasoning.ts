@@ -62,7 +62,16 @@ export function supportedReasoningLevels(
   if (Array.isArray(fromModel) && fromModel.length > 0) {
     return fromModel.filter((l): l is ReasoningLevel => isReasoningLevel(l));
   }
+  const supportedParams = Array.isArray(model.supported_parameters)
+    ? model.supported_parameters.map((p) => String(p).trim().toLowerCase())
+    : [];
+  if (supportedParams.includes("reasoning_effort")) {
+    return ["high", "medium", "low"] as ReasoningLevel[];
+  }
   const idLower = (model.id || "").toLowerCase();
+  if (idLower === "nvidia/nemotron-3.5-lightning:free") {
+    return ["high", "medium", "low"] as ReasoningLevel[];
+  }
   if (
     idLower === "mai-2-mini" ||
     idLower.endsWith("/mai-2-mini") ||

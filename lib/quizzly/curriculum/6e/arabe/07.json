@@ -1,2133 +1,2154 @@
 {
+  "flashcards": [
+    {
+      "answer": "J'aime / J'apprécie / j'aime bien",
+      "hint": "أحَبُّ (uḥibbu) est positif : j'aime ou j'apprécie.",
+      "id": "6e-arabe-07-fc-1",
+      "question": "Quelles traductions vont avec « أحَبُّ » (uḥibbu) ?"
+    },
+    {
+      "answer": "أحَبُّ (uḥibbu) / سَعِيد (saʿīd)",
+      "hint": "أحَبُّ et سَعِيد sont positifs.",
+      "id": "6e-arabe-07-fc-2",
+      "question": "Mots à sentiment positif :"
+    },
+    {
+      "answer": "أنا سَعِيد (ana saʿīd) / أنا سَعِيدة (ana saʿīda)",
+      "hint": "سَعِيد / سَعِيدة selon le locuteur.",
+      "id": "6e-arabe-07-fc-3",
+      "question": "Phrases « je suis content(e) » :"
+    },
+    {
+      "answer": "أحَبُّ المَدْرَسَة / لا أُحِبُّ الوَاجِب",
+      "hint": "Deux opinions explicites.",
+      "id": "6e-arabe-07-fc-4",
+      "question": "Avis scolaires avec أحَبُّ / لا أُحِبُّ :"
+    }
+  ],
   "id": "6e-arabe-07",
-  "year": "6e",
-  "subject": "arabe",
-  "title": "Opinions et sentiments en l'arabe",
   "order": 7,
+  "subject": "arabe",
+  "summarySheet": {
+    "category": "langues",
+    "commonMistakes": [
+      "Confondre les notions de « Donner son avis » et « Nuancer »."
+    ],
+    "keyPoints": [
+      "Unité 1 — Donner son avis",
+      "Unité 2 — Nuancer",
+      "أحَبُّ (uḥibbu) est positif : j'aime ou j'apprécie.",
+      "أحَبُّ et سَعِيد sont positifs.",
+      "سَعِيد / سَعِيدة selon le locuteur."
+    ],
+    "summary": "Synthèse de Arabe (6e) sur « Opinions et sentiments en l'arabe » : Donner son avis et Nuancer.",
+    "title": "Opinions et sentiments en l'arabe"
+  },
+  "title": "Opinions et sentiments en l'arabe",
   "units": [
     {
       "id": "u1",
       "order": 1,
-      "title": "Donner son avis",
       "quizzes": [
         {
           "id": "q01",
-          "order": 1,
-          "title": "J'aime et je n'aime pas",
           "questions": [
             {
+              "correctAnswers": [0, 2],
+              "explanation": "أحَبُّ (uḥibbu) est positif : j'aime ou j'apprécie.",
               "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quelles traductions vont avec « أحَبُّ » (uḥibbu) ?",
               "options": [
                 "J'aime",
                 "Je n'aime pas",
                 "J'apprécie / j'aime bien",
                 "Je déteste"
               ],
-              "correctAnswers": [0, 2],
-              "explanation": "أحَبُّ (uḥibbu) est positif : j'aime ou j'apprécie."
+              "question": "Quelles traductions vont avec « أحَبُّ » (uḥibbu) ?",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "لا nie le verbe : لا أُحِبُّ.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "« Je n'aime pas » en arabe :",
               "options": [
                 "لا أُحِبُّ (lā uḥibbu)",
                 "أحَبُّ (uḥibbu)",
                 "سَعِيد (saʿīd)",
                 "قَلِيلًا (qalīlan)"
               ],
-              "correctAnswers": [0],
-              "explanation": "لا nie le verbe : لا أُحِبُّ."
+              "question": "« Je n'aime pas » en arabe :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "« سَعِيد » (saʿīd) signifie :",
-              "options": ["Triste", "Content / heureux", "Un peu", "Non"],
               "correctAnswers": [1],
-              "explanation": "سَعِيد décrit une humeur positive."
+              "explanation": "سَعِيد décrit une humeur positive.",
+              "id": "q3",
+              "options": ["Triste", "Content / heureux", "Un peu", "Non"],
+              "question": "« سَعِيد » (saʿīd) signifie :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [1],
+              "explanation": "أحَبُّ + nom de l'objet aimé.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "Pour dire « J'aime le thé » :",
               "options": [
                 "لا أُحِبُّ الشَّاي",
                 "أحَبُّ الشَّاي (uḥibbu sh-shāy)",
                 "قَلِيلًا شَاي",
                 "سَعِيد شَاي"
               ],
-              "correctAnswers": [1],
-              "explanation": "أحَبُّ + nom de l'objet aimé."
+              "question": "Pour dire « J'aime le thé » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [1],
+              "explanation": "لا = ne… pas.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "Rôle de « لا » devant un verbe :",
               "options": ["Saluer", "Nier", "Demander", "Compter"],
-              "correctAnswers": [1],
-              "explanation": "لا = ne… pas."
+              "question": "Rôle de « لا » devant un verbe :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [2],
+              "explanation": "لا أُحِبُّ = je n'aime pas.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "Avis négatif :",
               "options": [
                 "أنا سَعِيد",
                 "أحَبُّ الرياضة",
                 "لا أُحِبُّ الرياضة",
                 "أحَبُّ الموسيقى"
               ],
-              "correctAnswers": [2],
-              "explanation": "لا أُحِبُّ = je n'aime pas."
+              "question": "Avis négatif :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "أنا + سَعِيد = je suis content.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "« أنا سَعِيد » veut dire :",
               "options": [
                 "Je suis content",
                 "Je n'aime pas",
                 "Un peu",
                 "J'aime beaucoup"
               ],
-              "correctAnswers": [0],
-              "explanation": "أنا + سَعِيد = je suis content."
+              "question": "« أنا سَعِيد » veut dire :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "On utilise أحَبُّ pour un goût.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "Opinion sur un plat :",
               "options": [
                 "أحَبُّ هٰذا الطَّعام",
                 "قَلِيلًا طعام",
                 "سَعِيد طعام",
                 "لا سَعِيد"
               ],
-              "correctAnswers": [0],
-              "explanation": "On utilise أحَبُّ pour un goût."
+              "question": "Opinion sur un plat :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Transcription de أحَبُّ :",
-              "options": ["saʿīd", "uḥibbu", "qalīlan", "ḥazīn"],
               "correctAnswers": [1],
-              "explanation": "uḥibbu = j'aime."
+              "explanation": "uḥibbu = j'aime.",
+              "id": "q9",
+              "options": ["saʿīd", "uḥibbu", "qalīlan", "ḥazīn"],
+              "question": "Transcription de أحَبُّ :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [1],
+              "explanation": "Formule d'avis négatif.",
               "id": "q10",
-              "type": "single_choice",
-              "question": "« لا أُحِبُّ » sert à :",
               "options": [
                 "Saluer",
                 "Refuser un goût",
                 "Dire l'heure",
                 "Nommer une couleur"
               ],
-              "correctAnswers": [1],
-              "explanation": "Formule d'avis négatif."
+              "question": "« لا أُحِبُّ » sert à :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "J'aime et je n'aime pas"
         },
         {
           "id": "q02",
-          "order": 2,
-          "title": "Parler de ce qu'on aime",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "أحَبُّ et سَعِيد sont positifs.",
               "id": "q1",
-              "type": "multiple_choice",
-              "question": "Mots à sentiment positif :",
               "options": [
                 "أحَبُّ (uḥibbu)",
                 "سَعِيد (saʿīd)",
                 "لا أُحِبُّ (lā uḥibbu)",
                 "لا سَعِيد"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "أحَبُّ et سَعِيد sont positifs."
+              "question": "Mots à sentiment positif :",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [1],
+              "explanation": "اللُّغة العربية = la langue arabe.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "« أحَبُّ اللُّغة العربية » :",
               "options": [
                 "Je n'aime pas l'arabe",
                 "J'aime la langue arabe",
                 "Je suis un peu arabe",
                 "L'arabe est triste"
               ],
-              "correctAnswers": [1],
-              "explanation": "اللُّغة العربية = la langue arabe."
+              "question": "« أحَبُّ اللُّغة العربية » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [1],
+              "explanation": "لا أُحِبُّ + activité.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "Je n'aime pas les devoirs :",
               "options": [
                 "أحَبُّ الوَاجِب",
                 "لا أُحِبُّ الوَاجِب",
                 "سَعِيد وَاجِب",
                 "قَلِيلًا وَاجِب"
               ],
-              "correctAnswers": [1],
-              "explanation": "لا أُحِبُّ + activité."
+              "question": "Je n'aime pas les devoirs :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [1],
+              "explanation": "أ- = première personne.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "Le préfixe « أ » dans أحَبُّ indique :",
               "options": ["Tu", "Je", "Ils", "Nous"],
-              "correctAnswers": [1],
-              "explanation": "أ- = première personne."
+              "question": "Le préfixe « أ » dans أحَبُّ indique :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Avis sur la musique :",
-              "options": ["أحَبُّ الموسيقى", "لا أَنَا", "سَعِيد لا", "قَلِيلًا فقط"],
               "correctAnswers": [0],
-              "explanation": "أحَبُّ الموسيقى = j'aime la musique."
+              "explanation": "أحَبُّ الموسيقى = j'aime la musique.",
+              "id": "q5",
+              "options": ["أحَبُّ الموسيقى", "لا أَنَا", "سَعِيد لا", "قَلِيلًا فقط"],
+              "question": "Avis sur la musique :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [1],
+              "explanation": "سَعِيد pour l'humeur.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "Content aujourd'hui :",
               "options": [
                 "لا أُحِبُّ اليوم",
                 "أنا سَعِيد اليوم",
                 "أحَبُّ قَلِيلًا",
                 "لا سَعِيد"
               ],
-              "correctAnswers": [1],
-              "explanation": "سَعِيد pour l'humeur."
+              "question": "Content aujourd'hui :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Opposé de أحَبُّ ici :",
-              "options": ["سَعِيد", "قَلِيلًا", "لا أُحِبُّ", "نعَم"],
               "correctAnswers": [2],
-              "explanation": "Paire positive / négative."
+              "explanation": "Paire positive / négative.",
+              "id": "q7",
+              "options": ["سَعِيد", "قَلِيلًا", "لا أُحِبُّ", "نعَم"],
+              "question": "Opposé de أحَبُّ ici :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [1],
+              "explanation": "Structure أحَبُّ + sport.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "J'aime le football :",
               "options": [
                 "لا أُحِبُّ كُرَة القَدَم",
                 "أحَبُّ كُرَة القَدَم",
                 "سَعِيد كُرة",
                 "قَلِيلًا كُرة"
               ],
-              "correctAnswers": [1],
-              "explanation": "Structure أحَبُّ + sport."
+              "question": "J'aime le football :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Adjectif de sentiment.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "سَعِيد (saʿīd) est :",
               "options": [
                 "Un adjectif",
                 "Une négation",
                 "Un nombre",
                 "Une question"
               ],
-              "correctAnswers": [0],
-              "explanation": "Adjectif de sentiment."
+              "question": "سَعِيد (saʿīd) est :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Objectif de l'unité u1.",
               "id": "q10",
-              "type": "single_choice",
-              "question": "Donner son avis, c'est :",
               "options": [
                 "Dire ce qu'on aime ou pense",
                 "Compter",
                 "Lire l'heure",
                 "Décrire une carte"
               ],
-              "correctAnswers": [0],
-              "explanation": "Objectif de l'unité u1."
+              "question": "Donner son avis, c'est :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Parler de ce qu'on aime"
         },
         {
           "id": "q03",
-          "order": 3,
-          "title": "Être content",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "سَعِيد / سَعِيدة selon le locuteur.",
               "id": "q1",
-              "type": "multiple_choice",
-              "question": "Phrases « je suis content(e) » :",
               "options": [
                 "أنا سَعِيد (ana saʿīd)",
                 "أنا سَعِيدة (ana saʿīda)",
                 "لا أُحِبُّ",
                 "قَلِيلًا"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "سَعِيد / سَعِيدة selon le locuteur."
+              "question": "Phrases « je suis content(e) » :",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Garçon content :",
-              "options": ["أنا سَعِيدة", "أنا سَعِيد", "لا أُحِبُّ", "قَلِيلًا"],
               "correctAnswers": [1],
-              "explanation": "Forme masculine سَعِيد."
+              "explanation": "Forme masculine سَعِيد.",
+              "id": "q2",
+              "options": ["أنا سَعِيدة", "أنا سَعِيد", "لا أُحِبُّ", "قَلِيلًا"],
+              "question": "Garçon content :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [1],
+              "explanation": "هٰذا = ce/cette.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "Je n'aime pas ce film :",
               "options": [
                 "أحَبُّ هٰذا الفيلم",
                 "لا أُحِبُّ هٰذا الفيلم",
                 "سَعِيد فيلم",
                 "أنا سَعِيد"
               ],
-              "correctAnswers": [1],
-              "explanation": "هٰذا = ce/cette."
+              "question": "Je n'aime pas ce film :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Humeur d'une personne.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "سَعِيد qualifie surtout :",
               "options": [
                 "Une personne",
                 "Une heure",
                 "Un verbe seul",
                 "Un nombre"
               ],
-              "correctAnswers": [0],
-              "explanation": "Humeur d'une personne."
+              "question": "سَعِيد qualifie surtout :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [1],
+              "explanation": "القِراءة = la lecture.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "J'aime lire :",
               "options": [
                 "لا أُحِبُّ القِراءة",
                 "أحَبُّ القِراءة",
                 "سَعِيد قِراءة",
                 "قَلِيلًا"
               ],
-              "correctAnswers": [1],
-              "explanation": "القِراءة = la lecture."
+              "question": "J'aime lire :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "لا + أُحِبُّ.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "Dans lā uḥibbu on trouve :",
               "options": ["Négation + j'aime", "Bonjour", "Un peu", "Beaucoup"],
-              "correctAnswers": [0],
-              "explanation": "لا + أُحِبُّ."
+              "question": "Dans lā uḥibbu on trouve :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "أُسْرَتِي = ma famille.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "J'aime ma famille :",
               "options": ["أحَبُّ أُسْرَتِي", "لا أُحِبُّ أُسْرَتِي", "سَعِيد أُسْرَة", "قَلِيلًا"],
-              "correctAnswers": [0],
-              "explanation": "أُسْرَتِي = ma famille."
+              "question": "J'aime ma famille :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "هل تُحِبُّ = est-ce que tu aimes ?",
               "id": "q8",
-              "type": "single_choice",
-              "question": "Demander un goût :",
               "options": ["هل تُحِبُّ… ?", "أَيْنَ ?", "كَم ?", "مَن ?"],
-              "correctAnswers": [0],
-              "explanation": "هل تُحِبُّ = est-ce que tu aimes ?"
+              "question": "Demander un goût :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [1],
+              "explanation": "نعَم confirme.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "Réponse oui j'aime :",
               "options": ["لا", "نعَم، أحَبُّ", "لا أُحِبُّ", "حَزِين"],
-              "correctAnswers": [1],
-              "explanation": "نعَم confirme."
+              "question": "Réponse oui j'aime :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Réponse non :",
-              "options": ["أحَبُّ جِدًّا", "لا، لا أُحِبُّ", "أنا سَعِيد", "سَعِيد"],
               "correctAnswers": [1],
-              "explanation": "Refus clair."
+              "explanation": "Refus clair.",
+              "id": "q10",
+              "options": ["أحَبُّ جِدًّا", "لا، لا أُحِبُّ", "أنا سَعِيد", "سَعِيد"],
+              "question": "Réponse non :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Être content"
         },
         {
           "id": "q04",
-          "order": 4,
-          "title": "Avis à l'école",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "Deux opinions explicites.",
               "id": "q1",
-              "type": "multiple_choice",
-              "question": "Avis scolaires avec أحَبُّ / لا أُحِبُّ :",
               "options": [
                 "أحَبُّ المَدْرَسَة",
                 "لا أُحِبُّ الوَاجِب",
                 "سَعِيد seul",
                 "قَلِيلًا seul"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Deux opinions explicites."
+              "question": "Avis scolaires avec أحَبُّ / لا أُحِبُّ :",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "J'aime ma classe :",
-              "options": ["أحَبُّ صَفِّي", "لا أُحِبُّ صَفِّي", "سَعِيد صَفّ", "قَلِيلًا"],
               "correctAnswers": [0],
-              "explanation": "صَفِّي = ma classe."
+              "explanation": "صَفِّي = ma classe.",
+              "id": "q2",
+              "options": ["أحَبُّ صَفِّي", "لا أُحِبُّ صَفِّي", "سَعِيد صَفّ", "قَلِيلًا"],
+              "question": "J'aime ma classe :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [1],
+              "explanation": "Négation du verbe aimer.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "Je n'aime pas me lever tôt :",
               "options": [
                 "أحَبُّ الاستيقاظ باكرًا",
                 "لا أُحِبُّ الاستيقاظ باكرًا",
                 "سَعِيد",
                 "قَلِيلًا"
               ],
-              "correctAnswers": [1],
-              "explanation": "Négation du verbe aimer."
+              "question": "Je n'aime pas me lever tôt :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [1],
+              "explanation": "Vocabulaire école.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "المَدْرَسَة signifie :",
               "options": ["Maison", "École", "Parc", "Marché"],
-              "correctAnswers": [1],
-              "explanation": "Vocabulaire école."
+              "question": "المَدْرَسَة signifie :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [1],
+              "explanation": "أحَبُّ + personne.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "J'apprécie le professeur :",
               "options": [
                 "لا أُحِبُّ الأُسْتاذ",
                 "أحَبُّ الأُسْتاذ",
                 "سَعِيد أُسْتاذ",
                 "قَلِيلًا"
               ],
-              "correctAnswers": [1],
-              "explanation": "أحَبُّ + personne."
+              "question": "J'apprécie le professeur :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [1],
+              "explanation": "سَعِيد + lieu.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "Content à l'école :",
               "options": [
                 "لا أُحِبُّ المَدْرَسَة",
                 "أنا سَعِيد في المَدْرَسَة",
                 "قَلِيلًا",
                 "أحَبُّ لا"
               ],
-              "correctAnswers": [1],
-              "explanation": "سَعِيد + lieu."
+              "question": "Content à l'école :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "الاستراحة = pause.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "J'aime la récréation :",
               "options": [
                 "أحَبُّ الاستراحة",
                 "لا أُحِبُّ الاستراحة",
                 "لا أَنَا",
                 "سَعِيد لا"
               ],
-              "correctAnswers": [0],
-              "explanation": "الاستراحة = pause."
+              "question": "J'aime la récréation :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Je n'aime pas ce cours :",
-              "options": ["أحَبُّ هٰذا الدَّرْس", "لا أُحِبُّ هٰذا الدَّرْس", "سَعِيد", "قَلِيلًا"],
               "correctAnswers": [1],
-              "explanation": "الدَّرْس = leçon."
+              "explanation": "الدَّرْس = leçon.",
+              "id": "q8",
+              "options": ["أحَبُّ هٰذا الدَّرْس", "لا أُحِبُّ هٰذا الدَّرْس", "سَعِيد", "قَلِيلًا"],
+              "question": "Je n'aime pas ce cours :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "uḥibbu sert surtout aux :",
-              "options": ["Goûts", "Heures", "Directions", "Couleurs seules"],
               "correctAnswers": [0],
-              "explanation": "Préférences et opinions."
+              "explanation": "Préférences et opinions.",
+              "id": "q9",
+              "options": ["Goûts", "Heures", "Directions", "Couleurs seules"],
+              "question": "uḥibbu sert surtout aux :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [1],
+              "explanation": "Titre de l'unité.",
               "id": "q10",
-              "type": "single_choice",
-              "question": "Unité u1 :",
               "options": [
                 "Nuancer",
                 "Donner son avis",
                 "Conjuguer passé",
                 "Géographie"
               ],
-              "correctAnswers": [1],
-              "explanation": "Titre de l'unité."
+              "question": "Unité u1 :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Avis à l'école"
         },
         {
           "id": "q05",
-          "order": 5,
-          "title": "Nourriture",
           "questions": [
             {
+              "correctAnswers": [0, 2],
+              "explanation": "Deux phrases positives.",
               "id": "q1",
-              "type": "multiple_choice",
-              "question": "Phrases « j'aime » (nourriture) :",
               "options": [
                 "أحَبُّ التُّفّاح (uḥibbu t-tuffāḥ)",
                 "لا أُحِبُّ السَّمك",
                 "أحَبُّ الخُبْز",
                 "سَعِيد فقط"
               ],
-              "correctAnswers": [0, 2],
-              "explanation": "Deux phrases positives."
+              "question": "Phrases « j'aime » (nourriture) :",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [1],
+              "explanation": "السَّمك = poisson.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "Je n'aime pas le poisson :",
               "options": ["أحَبُّ السَّمك", "لا أُحِبُّ السَّمك", "سَعِيد", "قَلِيلًا"],
-              "correctAnswers": [1],
-              "explanation": "السَّمك = poisson."
+              "question": "Je n'aime pas le poisson :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "J'aime les fruits :",
-              "options": ["أحَبُّ الفَوَاكِه", "لا أُحِبُّ الفَوَاكِه", "سَعِيد", "قَلِيلًا"],
               "correctAnswers": [0],
-              "explanation": "الفَوَاكِه = fruits."
+              "explanation": "الفَوَاكِه = fruits.",
+              "id": "q3",
+              "options": ["أحَبُّ الفَوَاكِه", "لا أُحِبُّ الفَوَاكِه", "سَعِيد", "قَلِيلًا"],
+              "question": "J'aime les fruits :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [1],
+              "explanation": "الكَعْك = gâteau.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "J'aime le gâteau :",
               "options": ["لا أُحِبُّ الكَعْك", "أحَبُّ الكَعْك", "سَعِيد", "لا"],
-              "correctAnswers": [1],
-              "explanation": "الكَعْك = gâteau."
+              "question": "J'aime le gâteau :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [1],
+              "explanation": "سَعِيد = content.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "Après un bon repas (humeur) :",
               "options": ["لا أُحِبُّ", "أنا سَعِيد", "قَلِيلًا", "لا"],
-              "correctAnswers": [1],
-              "explanation": "سَعِيد = content."
+              "question": "Après un bon repas (humeur) :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Ordre أحَبُّ + nom.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "أحَبُّ se place :",
               "options": [
                 "Avant l'objet aimé",
                 "Après لا seule",
                 "Jamais avec nom",
                 "Toujours à la fin"
               ],
-              "correctAnswers": [0],
-              "explanation": "Ordre أحَبُّ + nom."
+              "question": "أحَبُّ se place :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Refuser un aliment :",
-              "options": ["أحَبُّ هٰذا", "لا أُحِبُّ هٰذا", "سَعِيد", "أنا"],
               "correctAnswers": [1],
-              "explanation": "لا أُحِبُّ هٰذا."
+              "explanation": "لا أُحِبُّ هٰذا.",
+              "id": "q7",
+              "options": ["أحَبُّ هٰذا", "لا أُحِبُّ هٰذا", "سَعِيد", "أنا"],
+              "question": "Refuser un aliment :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "الحَلِيب = lait.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "J'aime le lait :",
               "options": ["أحَبُّ الحَلِيب", "لا أُحِبُّ الحَلِيب", "سَعِيد", "قَلِيلًا"],
-              "correctAnswers": [0],
-              "explanation": "الحَلِيب = lait."
+              "question": "J'aime le lait :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Négation.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "lā uḥibbu =",
               "options": ["Je n'aime pas", "J'aime", "Content", "Un peu"],
-              "correctAnswers": [0],
-              "explanation": "Négation."
+              "question": "lā uḥibbu =",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Question goût :",
-              "options": ["هل تُحِبُّ… ?", "مَاذا اسمُك ?", "أَيْنَ ?", "كَم ?"],
               "correctAnswers": [0],
-              "explanation": "Est-ce que tu aimes ?"
+              "explanation": "Est-ce que tu aimes ?",
+              "id": "q10",
+              "options": ["هل تُحِبُّ… ?", "مَاذا اسمُك ?", "أَيْنَ ?", "كَم ?"],
+              "question": "Question goût :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Nourriture"
         },
         {
           "id": "q06",
-          "order": 6,
-          "title": "Loisirs",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Loisirs après أحَبُّ :",
-              "options": ["أحَبُّ الرَّسْم", "أحَبُّ السِّباحة", "لا seul", "سَعِيد seul"],
               "correctAnswers": [0, 1],
-              "explanation": "Dessin et natation."
+              "explanation": "Dessin et natation.",
+              "id": "q1",
+              "options": ["أحَبُّ الرَّسْم", "أحَبُّ السِّباحة", "لا seul", "سَعِيد seul"],
+              "question": "Loisirs après أحَبُّ :",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [1],
+              "explanation": "الجَرْy = course.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "Je n'aime pas courir :",
               "options": ["أحَبُّ الجَرْي", "لا أُحِبُّ الجَرْy", "سَعِيد", "قَلِيلًا"],
-              "correctAnswers": [1],
-              "explanation": "الجَرْy = course."
+              "question": "Je n'aime pas courir :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "لَعِب = jouer.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "J'aime jouer au foot :",
               "options": ["أحَبُّ لَعِب كُرَة القَدَم", "لا أُحِبُّ", "سَعِيد", "قَلِيلًا"],
-              "correctAnswers": [0],
-              "explanation": "لَعِب = jouer."
+              "question": "J'aime jouer au foot :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [1],
+              "explanation": "Positive.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "J'aime la lecture :",
               "options": ["لا أُحِبُّ القِراءة", "أحَبُّ القِراءة", "سَعِيد", "لا"],
-              "correctAnswers": [1],
-              "explanation": "Positive."
+              "question": "J'aime la lecture :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [1],
+              "explanation": "Humeur.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "Content après le sport :",
               "options": ["لا أُحِبُّ", "أنا سَعِيد", "قَلِيلًا", "لا"],
-              "correctAnswers": [1],
-              "explanation": "Humeur."
+              "question": "Content après le sport :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "lā uḥibbu exprime :",
-              "options": ["Refus de goût", "Joie seule", "Heure", "Couleur"],
               "correctAnswers": [0],
-              "explanation": "Avis négatif."
+              "explanation": "Avis négatif.",
+              "id": "q6",
+              "options": ["Refus de goût", "Joie seule", "Heure", "Couleur"],
+              "question": "lā uḥibbu exprime :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "الاستماع = écouter.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "J'aime écouter la musique :",
               "options": [
                 "أحَبُّ الاستماع إلى الموسيقى",
                 "لا أُحِبُّ",
                 "سَعِيد",
                 "قَلِيلًا"
               ],
-              "correctAnswers": [0],
-              "explanation": "الاستماع = écouter."
+              "question": "J'aime écouter la musique :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [1],
+              "explanation": "Négatif.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "Je n'aime pas les jeux vidéo :",
               "options": [
                 "أحَبُّ ألعاب الفيديو",
                 "لا أُحِبُّ ألعاب الفيديو",
                 "سَعِيد",
                 "أنا"
               ],
-              "correctAnswers": [1],
-              "explanation": "Négatif."
+              "question": "Je n'aime pas les jeux vidéo :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "saʿīd =",
-              "options": ["Content", "Un peu", "Je n'aime pas", "Beaucoup"],
               "correctAnswers": [0],
-              "explanation": "Traduction."
+              "explanation": "Traduction.",
+              "id": "q9",
+              "options": ["Content", "Un peu", "Je n'aime pas", "Beaucoup"],
+              "question": "saʿīd =",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "أحَبُّ… وَأحَبُّ…",
               "id": "q10",
-              "type": "single_choice",
-              "question": "Deux activités aimées :",
               "options": [
                 "Deux fois أحَبُّ",
                 "Seulement سَعِيد",
                 "Rien",
                 "Un nombre"
               ],
-              "correctAnswers": [0],
-              "explanation": "أحَبُّ… وَأحَبُّ…"
+              "question": "Deux activités aimées :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Loisirs"
         },
         {
           "id": "q07",
-          "order": 7,
-          "title": "Répondre à un ami",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Réponses à « هل تُحِبُّ… ? » :",
-              "options": ["نعَم، أحَبُّ", "لا، لا أُحِبُّ", "ما اسْمُكَ ?", "أَيْنَ ?"],
               "correctAnswers": [0, 1],
-              "explanation": "Oui ou non."
+              "explanation": "Oui ou non.",
+              "id": "q1",
+              "options": ["نعَم، أحَبُّ", "لا، لا أُحِبُّ", "ما اسْمُكَ ?", "أَيْنَ ?"],
+              "question": "Réponses à « هل تُحِبُّ… ? » :",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [1],
+              "explanation": "نعَم + أحَبُّ.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "Oui, j'aime le thé :",
               "options": ["لا، لا أُحِبُّ", "نعَم، أحَبُّ الشَّاي", "سَعِيد", "قَلِيلًا"],
-              "correctAnswers": [1],
-              "explanation": "نعَم + أحَبُّ."
+              "question": "Oui, j'aime le thé :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [1],
+              "explanation": "Refus.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "Non, je n'aime pas :",
               "options": ["أحَبُّ", "لا، لا أُحِبُّ", "سَعِيد", "نعَم"],
-              "correctAnswers": [1],
-              "explanation": "Refus."
+              "question": "Non, je n'aime pas :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Relance.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "Et toi ? :",
               "options": ["وَأَنْتَ ?", "أَيْنَ ?", "كَم ?", "مَتَى ?"],
-              "correctAnswers": [0],
-              "explanation": "Relance."
+              "question": "Et toi ? :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Content de te voir (simple) :",
-              "options": ["لا أُحِبُّكَ", "أنا سَعِيد", "قَلِيلًا", "لا"],
               "correctAnswers": [1],
-              "explanation": "سَعِيد."
+              "explanation": "سَعِيد.",
+              "id": "q5",
+              "options": ["لا أُحِبُّكَ", "أنا سَعِيد", "قَلِيلًا", "لا"],
+              "question": "Content de te voir (simple) :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "فِكْرَتَك = ton idée.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "J'aime ton idée :",
               "options": ["أحَبُّ فِكْرَتَك", "لا أُحِبُّ", "سَعِيد", "قَلِيلًا"],
-              "correctAnswers": [0],
-              "explanation": "فِكْرَتَك = ton idée."
+              "question": "J'aime ton idée :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "شُكْرًا = merci.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "Refus poli :",
               "options": ["لا أُحِبُّ، شُكْرًا", "أحَبُّ لا", "سَعِيد لا", "لا شُكْرًا seul"],
-              "correctAnswers": [0],
-              "explanation": "شُكْرًا = merci."
+              "question": "Refus poli :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "أيضًا = aussi.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "Moi aussi j'aime :",
               "options": ["أنا أيضًا أحَبُّ", "لا أيضًا", "سَعِيد", "قَلِيلًا"],
-              "correctAnswers": [0],
-              "explanation": "أيضًا = aussi."
+              "question": "Moi aussi j'aime :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [1],
+              "explanation": "Contraste.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "Avis différents :",
               "options": [
                 "أحَبُّ وَأحَبُّ",
                 "أنا أحَبُّ وَأَنْتَ لا تُحِبُّ",
                 "سَعِيد سَعِيد",
                 "نعَم نعَم"
               ],
-              "correctAnswers": [1],
-              "explanation": "Contraste."
+              "question": "Avis différents :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Communication.",
               "id": "q10",
-              "type": "single_choice",
-              "question": "Conversation : avis sert à",
               "options": [
                 "Partager goûts",
                 "Compter lettres",
                 "Ignorer",
                 "Saluer seulement"
               ],
-              "correctAnswers": [0],
-              "explanation": "Communication."
+              "question": "Conversation : avis sert à",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Répondre à un ami"
         },
         {
           "id": "q08",
-          "order": 8,
-          "title": "Négatif poli",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Formes négatives correctes :",
-              "options": ["لا أُحِبُّ", "لا أُحِبُّ هٰذا", "أحَبُّ لا", "سَعِيد لا"],
               "correctAnswers": [0, 1],
-              "explanation": "لا avant أُحِبُّ."
+              "explanation": "لا avant أُحِبُّ.",
+              "id": "q1",
+              "options": ["لا أُحِبُّ", "لا أُحِبُّ هٰذا", "أحَبُّ لا", "سَعِيد لا"],
+              "question": "Formes négatives correctes :",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [1],
+              "explanation": "Pas لا après أحَبُّ.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "Erreur à éviter :",
               "options": ["لا أُحِبُّ", "أحَبُّ لا", "لا أُحِبُّ الشَّيء", "نعَم"],
-              "correctAnswers": [1],
-              "explanation": "Pas لا après أحَبُّ."
+              "question": "Erreur à éviter :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [1],
+              "explanation": "البَرْd = froid.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "Je n'aime pas le froid :",
               "options": ["أحَبُّ البَرْd", "لا أُحِبُّ البَرْd", "سَعِيد", "قَلِيلًا"],
-              "correctAnswers": [1],
-              "explanation": "البَرْd = froid."
+              "question": "Je n'aime pas le froid :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "النَّشاط = activité.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "Je n'aime pas cette activité :",
               "options": ["لا أُحِبُّ هٰذه النَّشاط", "أحَبُّ", "سَعِيد", "قَلِيلًا"],
-              "correctAnswers": [0],
-              "explanation": "النَّشاط = activité."
+              "question": "Je n'aime pas cette activité :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Négation.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "لا se lit :",
               "options": ["lā", "naʿam", "uḥibbu", "saʿīd"],
-              "correctAnswers": [0],
-              "explanation": "Négation."
+              "question": "لا se lit :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "حَزِين = triste.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "Triste (≠ n'aime pas) :",
               "options": ["حَزِين (ḥazīn)", "سَعِيد", "أحَبُّ", "قَلِيلًا"],
-              "correctAnswers": [0],
-              "explanation": "حَزِين = triste."
+              "question": "Triste (≠ n'aime pas) :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Refus.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "Pas pour moi (goût) :",
               "options": ["لا أُحِبُّ هٰذا", "أنا سَعِيد", "أحَبُّ", "نعَم"],
-              "correctAnswers": [0],
-              "explanation": "Refus."
+              "question": "Pas pour moi (goût) :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Je n'aime pas le film :",
-              "options": ["أحَبُّ", "لا أُحِبُّ الفيلم", "سَعِيد", "قَلِيلًا"],
               "correctAnswers": [1],
-              "explanation": "Négatif."
+              "explanation": "Négatif.",
+              "id": "q8",
+              "options": ["أحَبُّ", "لا أُحِبُّ الفيلم", "سَعِيد", "قَلِيلًا"],
+              "question": "Je n'aime pas le film :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Politesse.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "Après « لا », rester poli :",
               "options": ["Ajouter شُكْرًا", "Crier", "Se taire", "Partir"],
-              "correctAnswers": [0],
-              "explanation": "Politesse."
+              "question": "Après « لا », rester poli :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Opposé de أحَبُّ :",
-              "options": ["لا أُحِبُّ", "سَعِيد", "قَلِيلًا", "Bonjour"],
               "correctAnswers": [0],
-              "explanation": "Paire claire."
+              "explanation": "Paire claire.",
+              "id": "q10",
+              "options": ["لا أُحِبُّ", "سَعِيد", "قَلِيلًا", "Bonjour"],
+              "question": "Opposé de أحَبُّ :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Négatif poli"
         },
         {
           "id": "q09",
-          "order": 9,
-          "title": "Humeur du jour",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "سَعِيد / سَعِيدة + اليوم.",
               "id": "q1",
-              "type": "multiple_choice",
-              "question": "Content(e) aujourd'hui :",
               "options": [
                 "أنا سَعِيد اليوم",
                 "أنا سَعِيدة اليوم",
                 "لا أُحِبُّ اليوم",
                 "أحَبُّ سَعِيد"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "سَعِيد / سَعِيدة + اليوم."
+              "question": "Content(e) aujourd'hui :",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "اليوم = aujourd'hui.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "Aujourd'hui je suis content :",
               "options": ["أنا سَعِيد اليوم", "لا أُحِبُّ", "قَلِيلًا", "أحَبُّ"],
-              "correctAnswers": [0],
-              "explanation": "اليوم = aujourd'hui."
+              "question": "Aujourd'hui je suis content :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Goût pour le jour.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "J'aime ce samedi :",
               "options": ["أحَبُّ هٰذا السَّبْت", "لا أُحِبُّ", "سَعِيد", "لا"],
-              "correctAnswers": [0],
-              "explanation": "Goût pour le jour."
+              "question": "J'aime ce samedi :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [1],
+              "explanation": "Avis négatif.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "Je n'aime pas l'école aujourd'hui :",
               "options": ["أحَبُّ المَدْرَسَة", "لا أُحِبُّ المَدْرَسَة اليوم", "سَعِيد", "نعَم"],
-              "correctAnswers": [1],
-              "explanation": "Avis négatif."
+              "question": "Je n'aime pas l'école aujourd'hui :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Question humeur.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "Es-tu content ? :",
               "options": ["هل أَنْتَ سَعِيد ?", "هل تُحِبُّ ?", "أَيْنَ ?", "مَن ?"],
-              "correctAnswers": [0],
-              "explanation": "Question humeur."
+              "question": "Es-tu content ? :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Réponse positive.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "Oui, je suis content :",
               "options": ["نعَم، أنا سَعِيد", "لا", "قَلِيلًا", "حَزِين"],
-              "correctAnswers": [0],
-              "explanation": "Réponse positive."
+              "question": "Oui, je suis content :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Je n'aime pas dormir tard :",
-              "options": ["أحَبُّ", "لا أُحِبُّ النَّوْم متأخرًا", "سَعِيد", "قَلِيلًا"],
               "correctAnswers": [1],
-              "explanation": "النَّوْم = sommeil."
+              "explanation": "النَّوْم = sommeil.",
+              "id": "q7",
+              "options": ["أحَبُّ", "لا أُحِبُّ النَّوْم متأخرًا", "سَعِيد", "قَلِيلًا"],
+              "question": "Je n'aime pas dormir tard :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Deux infos avec وَ.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "Content et j'aime jouer :",
               "options": ["أنا سَعِيد وَأحَبُّ اللَّعِب", "لا سَعِيد", "قَلِيلًا", "لا"],
-              "correctAnswers": [0],
-              "explanation": "Deux infos avec وَ."
+              "question": "Content et j'aime jouer :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Vocabulaire.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "saʿīd en français :",
               "options": ["Content", "Un peu", "Non", "Grand"],
-              "correctAnswers": [0],
-              "explanation": "Vocabulaire."
+              "question": "saʿīd en français :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "uḥibbu en français :",
-              "options": ["J'aime", "Triste", "Un peu", "Non"],
               "correctAnswers": [0],
-              "explanation": "Vocabulaire."
+              "explanation": "Vocabulaire.",
+              "id": "q10",
+              "options": ["J'aime", "Triste", "Un peu", "Non"],
+              "question": "uḥibbu en français :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Humeur du jour"
         },
         {
           "id": "q10",
-          "order": 10,
-          "title": "Révision u1",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "Cœur de u1 : aimer / ne pas aimer.",
               "id": "q1",
-              "type": "multiple_choice",
-              "question": "Outils u1 (avis direct) :",
               "options": [
                 "أحَبُّ (uḥibbu)",
                 "لا أُحِبُّ (lā uḥibbu)",
                 "سَعِيد (saʿīd)",
                 "قَلِيلًا (qalīlan)"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Cœur de u1 : aimer / ne pas aimer."
+              "question": "Outils u1 (avis direct) :",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Je n'aime pas :",
-              "options": ["لا أُحِبُّ", "أحَبُّ", "سَعِيد", "قَلِيلًا"],
               "correctAnswers": [0],
-              "explanation": "Révision."
+              "explanation": "Révision.",
+              "id": "q2",
+              "options": ["لا أُحِبُّ", "أحَبُّ", "سَعِيد", "قَلِيلًا"],
+              "question": "Je n'aime pas :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Content :",
-              "options": ["حَزِين", "سَعِيد", "لا", "كَبِير"],
               "correctAnswers": [1],
-              "explanation": "سَعِيد."
+              "explanation": "سَعِيد.",
+              "id": "q3",
+              "options": ["حَزِين", "سَعِيد", "لا", "كَبِير"],
+              "question": "Content :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Structure.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "Modèle positif :",
               "options": [
                 "أحَبُّ + nom",
                 "لا + nom seul",
                 "سَعِيد + verbe",
                 "قَلِيلًا seul"
               ],
-              "correctAnswers": [0],
-              "explanation": "Structure."
+              "question": "Modèle positif :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Modèle négatif :",
-              "options": ["أحَبُّ لا", "لا أُحِبُّ + nom", "سَعِيد لا", "نعَم لا"],
               "correctAnswers": [1],
-              "explanation": "لا avant verbe."
+              "explanation": "لا avant verbe.",
+              "id": "q5",
+              "options": ["أحَبُّ لا", "لا أُحِبُّ + nom", "سَعِيد لا", "نعَم لا"],
+              "question": "Modèle négatif :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Phrase type.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "J'aime l'arabe :",
               "options": ["أحَبُّ اللُّغة العربية", "لا أُحِبُّ", "سَعِيد", "قَلِيلًا"],
-              "correctAnswers": [0],
-              "explanation": "Phrase type."
+              "question": "J'aime l'arabe :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "أنا سَعِيد.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "Je suis content :",
               "options": ["أنا سَعِيد", "لا أُحِبُّ", "قَلِيلًا", "أحَبُّ أنا"],
-              "correctAnswers": [0],
-              "explanation": "أنا سَعِيد."
+              "question": "Je suis content :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "هل تُحِبُّ.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "Question goût :",
               "options": ["هل تُحِبُّ… ?", "كم", "أَيْنَ", "مَتَى"],
-              "correctAnswers": [0],
-              "explanation": "هل تُحِبُّ."
+              "question": "Question goût :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Réponse.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "Oui j'aime :",
               "options": ["نعَم، أحَبُّ", "لا", "قَلِيلًا", "حَزِين"],
-              "correctAnswers": [0],
-              "explanation": "Réponse."
+              "question": "Oui j'aime :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [1],
+              "explanation": "Nuancer = u2.",
               "id": "q10",
-              "type": "single_choice",
-              "question": "u1 permet de :",
               "options": [
                 "Nuancer seulement",
                 "Exprimer goûts et humeur",
                 "Passé composé",
                 "Carte"
               ],
-              "correctAnswers": [1],
-              "explanation": "Nuancer = u2."
+              "question": "u1 permet de :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Révision u1"
         }
-      ]
+      ],
+      "title": "Donner son avis"
     },
     {
       "id": "u2",
       "order": 2,
-      "title": "Nuancer",
       "quizzes": [
         {
           "id": "q01",
-          "order": 1,
-          "title": "قَلِيلًا",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "قَلِيلًا = un peu, pour nuancer.",
               "id": "q1",
-              "type": "multiple_choice",
-              "question": "« قَلِيلًا » (qalīlan) sert à :",
               "options": [
                 "Nuancer / adoucir",
                 "Dire « un peu »",
                 "Dire « jamais »",
                 "Remplacer bonjour"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "قَلِيلًا = un peu, pour nuancer."
+              "question": "« قَلِيلًا » (qalīlan) sert à :",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Traduction de قَلِيلًا :",
-              "options": ["Beaucoup", "Un peu", "Jamais", "Content"],
               "correctAnswers": [1],
-              "explanation": "qalīlan = un peu."
+              "explanation": "qalīlan = un peu.",
+              "id": "q2",
+              "options": ["Beaucoup", "Un peu", "Jamais", "Content"],
+              "question": "Traduction de قَلِيلًا :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "قَلِيلًا adoucit l'avis.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "J'aime un peu le café :",
               "options": [
                 "أحَبُّ القَهْوة قَلِيلًا",
                 "لا أُحِبُّ القَهْوة",
                 "سَعِيد قَهْوة",
                 "قَلِيلًا فقط"
               ],
-              "correctAnswers": [0],
-              "explanation": "قَلِيلًا adoucit l'avis."
+              "question": "J'aime un peu le café :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Je n'aime pas beaucoup (nuancé) :",
-              "options": ["أحَبُّ جِدًّا", "لا أُحِبُّ كَثِيرًا", "أنا سَعِيد", "نعَم"],
               "correctAnswers": [1],
-              "explanation": "Pas totalement ≠ un peu ; ici « pas beaucoup »."
+              "explanation": "Pas totalement ≠ un peu ; ici « pas beaucoup ».",
+              "id": "q4",
+              "options": ["أحَبُّ جِدًّا", "لا أُحِبُّ كَثِيرًا", "أنا سَعِيد", "نعَم"],
+              "question": "Je n'aime pas beaucoup (nuancé) :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Adverbe de degré.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "قَلِيلًا se place souvent :",
               "options": [
                 "En fin d'idée pour nuancer",
                 "Avant bonjour",
                 "Seul comme verbe",
                 "Après لا seule"
               ],
-              "correctAnswers": [0],
-              "explanation": "Adverbe de degré."
+              "question": "قَلِيلًا se place souvent :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Nuancer la joie.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "Content mais pas énormément (6e) :",
               "options": ["أنا سَعِيد قَلِيلًا", "لا أُحِبُّ", "أحَبُّ لا", "حَزِين"],
-              "correctAnswers": [0],
-              "explanation": "Nuancer la joie."
+              "question": "Content mais pas énormément (6e) :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Opposé de « un peu » ici :",
-              "options": ["قَلِيلًا", "كَثِيرًا (beaucoup)", "لا", "سَعِيد"],
               "correctAnswers": [1],
-              "explanation": "كَثِيرًا = beaucoup."
+              "explanation": "كَثِيرًا = beaucoup.",
+              "id": "q7",
+              "options": ["قَلِيلًا", "كَثِيرًا (beaucoup)", "لا", "سَعِيد"],
+              "question": "Opposé de « un peu » ici :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Aimer un peu.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "Avis adouci positif :",
               "options": ["أحَبُّ… قَلِيلًا", "لا أُحِبُّ… أبدًا", "سَعِيد لا", "لا قَلِيلًا"],
-              "correctAnswers": [0],
-              "explanation": "Aimer un peu."
+              "question": "Avis adouci positif :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Mot arabe + transcription.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "qalīlan transcrit :",
               "options": ["قَلِيلًا", "uḥibbu", "lā", "saʿīd"],
-              "correctAnswers": [0],
-              "explanation": "Mot arabe + transcription."
+              "question": "qalīlan transcrit :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Objectif u2.",
               "id": "q10",
-              "type": "single_choice",
-              "question": "Nuancer, c'est :",
               "options": [
                 "Parler plus précisément du degré",
                 "Tout nier",
                 "Saluer",
                 "Compter"
               ],
-              "correctAnswers": [0],
-              "explanation": "Objectif u2."
+              "question": "Nuancer, c'est :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "قَلِيلًا"
         },
         {
           "id": "q02",
-          "order": 2,
-          "title": "Adoucir un avis",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "Degré modéré.",
               "id": "q1",
-              "type": "multiple_choice",
-              "question": "Phrases nuancées :",
               "options": [
                 "أحَبُّ… قَلِيلًا",
                 "أنا سَعِيد قَلِيلًا",
                 "لا أُحِبُّ أبدًا",
                 "أحَبُّ لا"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Degré modéré."
+              "question": "Phrases nuancées :",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Vocabulaire degré.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "Un peu seulement :",
               "options": ["قَلِيلًا", "كَثِيرًا", "أبدًا", "لا"],
-              "correctAnswers": [0],
-              "explanation": "Vocabulaire degré."
+              "question": "Un peu seulement :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Loisir nuancé.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "J'aime un peu dessiner :",
               "options": ["أحَبُّ الرَّسْم قَلِيلًا", "لا أُحِبُّ الرَّسْم", "سَعِيد", "لا"],
-              "correctAnswers": [0],
-              "explanation": "Loisir nuancé."
+              "question": "J'aime un peu dessiner :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Oui mais modéré.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "Pas totalement d'accord (soft) :",
               "options": ["نعَم، قَلِيلًا", "لا أُحِبُّ أبدًا", "أحَبُّ جِدًّا", "حَزِين"],
-              "correctAnswers": [0],
-              "explanation": "Oui mais modéré."
+              "question": "Pas totalement d'accord (soft) :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "قَلِيلًا ≠",
-              "options": ["Un peu", "Trop", "Modéré", "Léger"],
               "correctAnswers": [1],
-              "explanation": "Trop = autre idée."
+              "explanation": "Trop = autre idée.",
+              "id": "q5",
+              "options": ["Un peu", "Trop", "Modéré", "Léger"],
+              "question": "قَلِيلًا ≠",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Je suis un peu content :",
-              "options": ["أنا سَعِيد قَلِيلًا", "لا أُحِبُّ", "أحَبُّ", "لا"],
               "correctAnswers": [0],
-              "explanation": "Humeur nuancée."
+              "explanation": "Humeur nuancée.",
+              "id": "q6",
+              "options": ["أنا سَعِيد قَلِيلًا", "لا أُحِبُّ", "أحَبُّ", "لا"],
+              "question": "Je suis un peu content :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Ordre simple.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "Avec uḥibbu, nuancer :",
               "options": [
                 "أحَبُّ + nom + قَلِيلًا",
                 "قَلِيلًا + لا",
                 "سَعِيد + لا",
                 "لا + قَلِيلًا seul"
               ],
-              "correctAnswers": [0],
-              "explanation": "Ordre simple."
+              "question": "Avec uḥibbu, nuancer :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Pas beaucoup ≠ pas du tout.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "Réponse nuancée négative :",
               "options": ["لا أُحِبُّ… كَثِيرًا", "أحَبُّ جِدًّا", "سَعِيد", "نعَم"],
-              "correctAnswers": [0],
-              "explanation": "Pas beaucoup ≠ pas du tout."
+              "question": "Réponse nuancée négative :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Titre u2.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "Unité u2 titre :",
               "options": ["Nuancer", "Donner son avis", "Grammaire", "Sports"],
-              "correctAnswers": [0],
-              "explanation": "Titre u2."
+              "question": "Unité u2 titre :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Sens du mot.",
               "id": "q10",
-              "type": "single_choice",
-              "question": "En français « nuancer » :",
               "options": [
                 "Préciser le degré",
                 "Tout refuser",
                 "Saluer",
                 "Lire"
               ],
-              "correctAnswers": [0],
-              "explanation": "Sens du mot."
+              "question": "En français « nuancer » :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Adoucir un avis"
         },
         {
           "id": "q03",
-          "order": 3,
-          "title": "Mélanger avis et humeur",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Combinaisons possibles en 6e :",
-              "options": ["أحَبُّ… قَلِيلًا", "أنا سَعِيد", "لا أُحِبُّ", "أحَبُّ وَأنا سَعِيد"],
               "correctAnswers": [0, 3],
-              "explanation": "Nuance + humeur ensemble."
+              "explanation": "Nuance + humeur ensemble.",
+              "id": "q1",
+              "options": ["أحَبُّ… قَلِيلًا", "أنا سَعِيد", "لا أُحِبُّ", "أحَبُّ وَأنا سَعِيد"],
+              "question": "Combinaisons possibles en 6e :",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Deux infos.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "Content et j'aime un peu lire :",
               "options": [
                 "أنا سَعِيد وَأحَبُّ القِراءة قَلِيلًا",
                 "لا",
                 "قَلِيلًا فقط",
                 "حَزِين"
               ],
-              "correctAnswers": [0],
-              "explanation": "Deux infos."
+              "question": "Content et j'aime un peu lire :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Degré négatif modéré.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "Je n'aime pas trop (nuance) :",
               "options": ["لا أُحِبُّ كَثِيرًا", "أحَبُّ جِدًّا", "سَعِيد", "نعَم"],
-              "correctAnswers": [0],
-              "explanation": "Degré négatif modéré."
+              "question": "Je n'aime pas trop (nuance) :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [1],
+              "explanation": "Base avant قَلِيلًا.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "سَعِيد sans nuance =",
               "options": [
                 "Très content (fort)",
                 "Content (neutre)",
                 "Triste",
                 "Un peu"
               ],
-              "correctAnswers": [1],
-              "explanation": "Base avant قَلِيلًا."
+              "question": "سَعِيد sans nuance =",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "أحَبُّ sans nuance =",
-              "options": ["J'aime (neutre)", "Je déteste", "Bonjour", "Heure"],
               "correctAnswers": [0],
-              "explanation": "Base positive."
+              "explanation": "Base positive.",
+              "id": "q5",
+              "options": ["J'aime (neutre)", "Je déteste", "Bonjour", "Heure"],
+              "question": "أحَبُّ sans nuance =",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Rôle de l'adverbe.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "Ajouter قَلِيلًا :",
               "options": [
                 "Diminue l'intensité",
                 "Augmente toujours",
                 "Change en négation",
                 "Salut"
               ],
-              "correctAnswers": [0],
-              "explanation": "Rôle de l'adverbe."
+              "question": "Ajouter قَلِيلًا :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Même logique de degré.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "Phrase : un peu triste (hors cœur u1) :",
               "options": ["حَزِين قَلِيلًا", "سَعِيد", "أحَبُّ", "لا"],
-              "correctAnswers": [0],
-              "explanation": "Même logique de degré."
+              "question": "Phrase : un peu triste (hors cœur u1) :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Question nuancée.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "Question : tu aimes un peu ?",
               "options": ["هل تُحِبُّ قَلِيلًا ?", "أَيْنَ", "كم", "مَن"],
-              "correctAnswers": [0],
-              "explanation": "Question nuancée."
+              "question": "Question : tu aimes un peu ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Accord modéré.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "Réponse : oui un peu :",
               "options": ["نعَم، قَلِيلًا", "لا أبدًا", "حَزِين", "لا"],
-              "correctAnswers": [0],
-              "explanation": "Accord modéré."
+              "question": "Réponse : oui un peu :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Vocabulaire 6e.",
               "id": "q10",
-              "type": "single_choice",
-              "question": "Trois mots clés chapitre :",
               "options": [
                 "uḥibbu, saʿīd, qalīlan",
                 "Bonjour seul",
                 "Couleurs",
                 "Nombres"
               ],
-              "correctAnswers": [0],
-              "explanation": "Vocabulaire 6e."
+              "question": "Trois mots clés chapitre :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Mélanger avis et humeur"
         },
         {
           "id": "q04",
-          "order": 4,
-          "title": "Pas complètement",
           "questions": [
             {
+              "correctAnswers": [0, 2],
+              "explanation": "Pas beaucoup ou aimer un peu.",
               "id": "q1",
-              "type": "multiple_choice",
-              "question": "Nuancer un refus :",
               "options": [
                 "لا أُحِبُّ… كَثِيرًا",
                 "لا أُحِبُّ… قَلِيلًا (ironie rare)",
                 "أحَبُّ… قَلِيلًا",
                 "سَعِيد أبدًا"
               ],
-              "correctAnswers": [0, 2],
-              "explanation": "Pas beaucoup ou aimer un peu."
+              "question": "Nuancer un refus :",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Refus adouci.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "Je n'aime pas vraiment (modéré) :",
               "options": ["لا أُحِبُّ كَثِيرًا", "أحَبُّ جِدًّا", "سَعِيد", "نعَم"],
-              "correctAnswers": [0],
-              "explanation": "Refus adouci."
+              "question": "Je n'aime pas vraiment (modéré) :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Musique.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "J'aime un peu cette chanson :",
               "options": ["أحَبُّ هٰذه الأُغْنِية قَلِيلًا", "لا أُحِبُّ", "حَزِين", "لا"],
-              "correctAnswers": [0],
-              "explanation": "Musique."
+              "question": "J'aime un peu cette chanson :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Avec négation ou verbe.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "« Pas beaucoup » en arabe (6e) :",
               "options": ["لا… كَثِيرًا", "قَلِيلًا seul", "سَعِيد", "uḥibbu"],
-              "correctAnswers": [0],
-              "explanation": "Avec négation ou verbe."
+              "question": "« Pas beaucoup » en arabe (6e) :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Intensité forte.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "Totalement (fort) ≠ nuancer :",
               "options": ["جِدًّا / كَثِيرًا", "قَلِيلًا", "سَعِيد", "لا"],
-              "correctAnswers": [0],
-              "explanation": "Intensité forte."
+              "question": "Totalement (fort) ≠ nuancer :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Humeur modérée.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "Content un peu après cours :",
               "options": [
                 "أنا سَعِيد قَلِيلًا",
                 "لا أُحِبُّ المَدْرَسَة أبدًا",
                 "أحَبُّ لا",
                 "حَزِين"
               ],
-              "correctAnswers": [0],
-              "explanation": "Humeur modérée."
+              "question": "Content un peu après cours :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Aimer un peu.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "Avis mitigé positif :",
               "options": ["أحَبُّ… قَلِيلًا", "لا أُحِبُّ أبدًا", "لا", "حَزِين"],
-              "correctAnswers": [0],
-              "explanation": "Aimer un peu."
+              "question": "Avis mitigé positif :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Nuance s'ajoute à côté.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "lā uḥibbu reste :",
               "options": [
                 "Négatif clair",
                 "Toujours avec قَلِيلًا obligé",
                 "Bonjour",
                 "Heure"
               ],
-              "correctAnswers": [0],
-              "explanation": "Nuance s'ajoute à côté."
+              "question": "lā uḥibbu reste :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Graphie.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "kalīlan écrit en arabe :",
               "options": ["قَلِيلًا", "سَعِيد", "أحَبُّ", "لا"],
-              "correctAnswers": [0],
-              "explanation": "Graphie."
+              "question": "kalīlan écrit en arabe :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Communication plus fine.",
               "id": "q10",
-              "type": "single_choice",
-              "question": "Nuancer évite :",
               "options": [
                 "Les extrêmes absolus",
                 "Toute phrase",
                 "Saluer",
                 "Lire"
               ],
-              "correctAnswers": [0],
-              "explanation": "Communication plus fine."
+              "question": "Nuancer évite :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Pas complètement"
         },
         {
           "id": "q05",
-          "order": 5,
-          "title": "Un peu vs beaucoup",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "Paire degré faible / fort.",
               "id": "q1",
-              "type": "multiple_choice",
-              "question": "Degrés en 6e :",
               "options": [
                 "قَلِيلًا (un peu)",
                 "كَثِيرًا (beaucoup)",
                 "لا (non)",
                 "سَعِيد (content)"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Paire degré faible / fort."
+              "question": "Degrés en 6e :",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Intensité haute.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "Beaucoup :",
               "options": ["كَثِيرًا", "قَلِيلًا", "لا", "حَزِين"],
-              "correctAnswers": [0],
-              "explanation": "Intensité haute."
+              "question": "Beaucoup :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Contraste avec قَلِيلًا.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "J'aime beaucoup (fort) :",
               "options": ["أحَبُّ… جِدًّا / كَثِيرًا", "أحَبُّ… قَلِيلًا", "لا أُحِبُّ", "سَعِيد"],
-              "correctAnswers": [0],
-              "explanation": "Contraste avec قَلِيلًا."
+              "question": "J'aime beaucoup (fort) :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Nuance u2.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "J'aime un peu :",
               "options": ["أحَبُّ… قَلِيلًا", "أحَبُّ… كَثِيرًا", "لا", "حَزِين"],
-              "correctAnswers": [0],
-              "explanation": "Nuance u2."
+              "question": "J'aime un peu :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Intensité.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "Très content :",
               "options": ["سَعِيد جِدًّا", "سَعِيد قَلِيلًا", "لا", "حَزِين"],
-              "correctAnswers": [0],
-              "explanation": "Intensité."
+              "question": "Très content :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Nuance humeur.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "Un peu content :",
               "options": ["سَعِيد قَلِيلًا", "سَعِيد جِدًّا", "لا", "حَزِين"],
-              "correctAnswers": [0],
-              "explanation": "Nuance humeur."
+              "question": "Un peu content :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Refus modéré.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "Pas beaucoup (négatif doux) :",
               "options": ["لا… كَثِيرًا", "أحَبُّ كَثِيرًا", "نعَم", "سَعِيد"],
-              "correctAnswers": [0],
-              "explanation": "Refus modéré."
+              "question": "Pas beaucoup (négatif doux) :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Rôle adverbe.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "قَلِيلًا avec أحَبُّ :",
               "options": [
                 "Réduit l'intensité du like",
                 "Change en لا",
                 "Remplace سَعِيد",
                 "Bonjour"
               ],
-              "correctAnswers": [0],
-              "explanation": "Rôle adverbe."
+              "question": "قَلِيلًا avec أحَبُّ :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Axe degré.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "Comparer : un peu / beaucoup",
               "options": [
                 "قَلِيلًا / كَثِيرًا",
                 "لا / نعَم",
                 "سَعِيد / حَزِين",
                 "uḥibbu / lā"
               ],
-              "correctAnswers": [0],
-              "explanation": "Axe degré."
+              "question": "Comparer : un peu / beaucoup",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Choix nuancé poli :",
-              "options": ["قَلِيلًا ou لا… كَثِيرًا", "Crier", "Silence", "Insulte"],
               "correctAnswers": [0],
-              "explanation": "Politesse."
+              "explanation": "Politesse.",
+              "id": "q10",
+              "options": ["قَلِيلًا ou لا… كَثِيرًا", "Crier", "Silence", "Insulte"],
+              "question": "Choix nuancé poli :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Un peu vs beaucoup"
         },
         {
           "id": "q06",
-          "order": 6,
-          "title": "Accord partiel",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Accord partiel :",
-              "options": ["نعَم، قَلِيلًا", "أحَبُّ… قَلِيلًا", "لا أُحِبُّ أبدًا", "أحَبُّ لا"],
               "correctAnswers": [0, 1],
-              "explanation": "Oui modéré ou aimer un peu."
+              "explanation": "Oui modéré ou aimer un peu.",
+              "id": "q1",
+              "options": ["نعَم، قَلِيلًا", "أحَبُّ… قَلِيلًا", "لا أُحِبُّ أبدًا", "أحَبُّ لا"],
+              "question": "Accord partiel :",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Réponse courte.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "D'accord un peu :",
               "options": ["نعَم، قَلِيلًا", "لا", "حَزِين", "أبدًا"],
-              "correctAnswers": [0],
-              "explanation": "Réponse courte."
+              "question": "D'accord un peu :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Désaccord adouci.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "Pas entièrement d'accord :",
               "options": ["لا… كَثِيرًا", "أحَبُّ جِدًّا", "سَعِيد جِدًّا", "نعَم نعَم"],
-              "correctAnswers": [0],
-              "explanation": "Désaccord adouci."
+              "question": "Pas entièrement d'accord :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Accord faible.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "Ami aime ; toi un peu :",
               "options": [
                 "أنا أيضًا قَلِيلًا / أحَبُّ قَلِيلًا",
                 "لا أبدًا",
                 "حَزِين",
                 "لا"
               ],
-              "correctAnswers": [0],
-              "explanation": "Accord faible."
+              "question": "Ami aime ; toi un peu :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Traduction.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "سَعِيد قَلِيلًا =",
               "options": [
                 "Un peu content",
                 "Très triste",
                 "Je n'aime pas",
                 "Beaucoup"
               ],
-              "correctAnswers": [0],
-              "explanation": "Traduction."
+              "question": "سَعِيد قَلِيلًا =",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Traduction.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "أحَبُّ قَلِيلًا =",
               "options": ["J'aime un peu", "Je déteste", "Bonjour", "Nuit"],
-              "correctAnswers": [0],
-              "explanation": "Traduction."
+              "question": "أحَبُّ قَلِيلًا =",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Zone mitigée.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "Entre oui et non :",
               "options": [
                 "Nuancer avec قَلِيلًا / كَثِيرًا",
                 "Ignorer",
                 "Crier",
                 "Compter"
               ],
-              "correctAnswers": [0],
-              "explanation": "Zone mitigée."
+              "question": "Entre oui et non :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Question.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "Question partial : tu aimes un peu le thé ?",
               "options": ["هل تُحِبُّ الشَّاي قَلِيلًا ?", "أَيْنَ الشَّاي", "كم", "مَن"],
-              "correctAnswers": [0],
-              "explanation": "Question."
+              "question": "Question partial : tu aimes un peu le thé ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Réponse.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "Réponse : un peu oui :",
               "options": ["نعَم، قَلِيلًا", "لا أبدًا", "حَزِين", "لا"],
-              "correctAnswers": [0],
-              "explanation": "Réponse."
+              "question": "Réponse : un peu oui :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Synthèse.",
               "id": "q10",
-              "type": "single_choice",
-              "question": "u2 + u1 :",
               "options": [
                 "Avis + degré",
                 "Seulement nombres",
                 "Carte",
                 "Passé"
               ],
-              "correctAnswers": [0],
-              "explanation": "Synthèse."
+              "question": "u2 + u1 :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Accord partiel"
         },
         {
           "id": "q07",
-          "order": 7,
-          "title": "Modificateurs",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Modificateurs de degré 6e :",
-              "options": ["قَلِيلًا (qalīlan)", "كَثِيرًا", "جِدًّا (très)", "لا seul"],
               "correctAnswers": [0, 2],
-              "explanation": "Peu et très."
+              "explanation": "Peu et très.",
+              "id": "q1",
+              "options": ["قَلِيلًا (qalīlan)", "كَثِيرًا", "جِدًّا (très)", "لا seul"],
+              "question": "Modificateurs de degré 6e :",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Renforce.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "Très (intensité) :",
               "options": ["جِدًّا", "قَلِيلًا", "لا", "حَزِين"],
-              "correctAnswers": [0],
-              "explanation": "Renforce."
+              "question": "Très (intensité) :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Contraste.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "J'aime vraiment (fort) :",
               "options": ["أحَبُّ… جِدًّا", "أحَبُّ… قَلِيلًا", "لا", "سَعِيد قَلِيلًا"],
-              "correctAnswers": [0],
-              "explanation": "Contraste."
+              "question": "J'aime vraiment (fort) :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Rôle u2.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "Modificateur adoucit :",
               "options": [
                 "قَلِيلًا",
                 "جِدًّا avec أحَبُّ positif fort",
                 "كَثِيرًا seul fort",
                 "لا"
               ],
-              "correctAnswers": [0],
-              "explanation": "Rôle u2."
+              "question": "Modificateur adoucit :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Pédagogie simple.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "Placement typique قَلِيلًا :",
               "options": [
                 "Fin de phrase (6e)",
                 "Début seul",
                 "Milieu nom",
                 "Remplace verbe"
               ],
-              "correctAnswers": [0],
-              "explanation": "Pédagogie simple."
+              "question": "Placement typique قَلِيلًا :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Intensité humeur.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "saʿīd + جِدًّa :",
               "options": ["Très content", "Un peu content", "Triste", "Non"],
-              "correctAnswers": [0],
-              "explanation": "Intensité humeur."
+              "question": "saʿīd + جِدًّa :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Nuance.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "saʿīd + qalīlan :",
               "options": [
                 "Un peu content",
                 "Très content",
                 "Je n'aime pas",
                 "Beaucoup"
               ],
-              "correctAnswers": [0],
-              "explanation": "Nuance."
+              "question": "saʿīd + qalīlan :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Degrés.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "Ne pas confondre :",
               "options": [
                 "Un peu ≠ beaucoup",
                 "uḥibbu = lā",
                 "سَعِيد = حَزِين",
                 "لا = oui"
               ],
-              "correctAnswers": [0],
-              "explanation": "Degrés."
+              "question": "Ne pas confondre :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Structure.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "Phrase modèle u2 :",
               "options": [
                 "أحَبُّ X قَلِيلًا",
                 "لا X سَعِيد",
                 "سَعِيد X uḥibbu",
                 "قَلِيلًا لا seul"
               ],
-              "correctAnswers": [0],
-              "explanation": "Structure."
+              "question": "Phrase modèle u2 :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Définition.",
               "id": "q10",
-              "type": "single_choice",
-              "question": "Modificateur =",
               "options": [
                 "Mot qui précise le degré",
                 "Salutation",
                 "Nom propre",
                 "Verbe seul"
               ],
-              "correctAnswers": [0],
-              "explanation": "Définition."
+              "question": "Modificateur =",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Modificateurs"
         },
         {
           "id": "q08",
-          "order": 8,
-          "title": "Sentiments nuancés",
           "questions": [
             {
+              "correctAnswers": [0, 2],
+              "explanation": "Peu content / peu triste.",
               "id": "q1",
-              "type": "multiple_choice",
-              "question": "Humeurs nuancées :",
               "options": [
                 "سَعِيد قَلِيلًا (saʿīd qalīlan)",
                 "سَعِيد جِدًّa",
                 "حَزِين قَلِيلًا",
                 "لا أُحِبُّ"
               ],
-              "correctAnswers": [0, 2],
-              "explanation": "Peu content / peu triste."
+              "question": "Humeurs nuancées :",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Un peu heureux :",
-              "options": ["سَعِيد قَلِيلًا", "حَزِين", "لا", "أحَبُّ لا"],
               "correctAnswers": [0],
-              "explanation": "Nuance positive faible."
+              "explanation": "Nuance positive faible.",
+              "id": "q2",
+              "options": ["سَعِيد قَلِيلًا", "حَزِين", "لا", "أحَبُّ لا"],
+              "question": "Un peu heureux :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Intensité basse.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "Pas très content :",
               "options": [
                 "لَسْتُ سَعِيدًا جِدًّa (idée 6e)",
                 "أحَبُّ جِدًّa",
                 "نعَم",
                 "قَلِيلًا seul"
               ],
-              "correctAnswers": [0],
-              "explanation": "Intensité basse."
+              "question": "Pas très content :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Lieu + degré.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "Aimer un peu ma ville :",
               "options": ["أحَبُّ مَدِينَتِي قَلِيلًا", "لا أُحِبُّ", "سَعِيد", "حَزِين"],
-              "correctAnswers": [0],
-              "explanation": "Lieu + degré."
+              "question": "Aimer un peu ma ville :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Sens.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "Expressif : uḥibbu + qalīlan",
               "options": ["Goût modéré", "Haine", "Silence", "Heure"],
-              "correctAnswers": [0],
-              "explanation": "Sens."
+              "question": "Expressif : uḥibbu + qalīlan",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Sens.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "Expressif : saʿīd + qalīlan",
               "options": ["Joie modérée", "Colère", "Non", "Beaucoup"],
-              "correctAnswers": [0],
-              "explanation": "Sens."
+              "question": "Expressif : saʿīd + qalīlan",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Relance nuancée.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "Dialogue : « Et toi, un peu ? »",
               "options": ["وَأَنْتَ، قَلِيلًا ?", "أَيْنَ", "كم", "مَن"],
-              "correctAnswers": [0],
-              "explanation": "Relance nuancée."
+              "question": "Dialogue : « Et toi, un peu ? »",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Communication.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "Éviter extrême sans nuance :",
               "options": [
                 "Ajouter قَلِيلًا ou كَثِيرًا",
                 "Ne rien dire",
                 "Crier",
                 "Mentir"
               ],
-              "correctAnswers": [0],
-              "explanation": "Communication."
+              "question": "Éviter extrême sans nuance :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Titre chapitre.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "Chapitre 07 thème :",
               "options": [
                 "Opinions et sentiments",
                 "Géographie",
                 "Maths",
                 "Sport seul"
               ],
-              "correctAnswers": [0],
-              "explanation": "Titre chapitre."
+              "question": "Chapitre 07 thème :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Récap.",
               "id": "q10",
-              "type": "single_choice",
-              "question": "4 mots 6e du chapitre :",
               "options": [
                 "uḥibbu, lā uḥibbu, saʿīd, qalīlan",
                 "Bonjour",
                 "Merci",
                 "Au revoir"
               ],
-              "correctAnswers": [0],
-              "explanation": "Récap."
+              "question": "4 mots 6e du chapitre :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Sentiments nuancés"
         },
         {
           "id": "q09",
-          "order": 9,
-          "title": "Phrases combinées",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "Deux bonnes structures.",
               "id": "q1",
-              "type": "multiple_choice",
-              "question": "Phrases complètes nuancées :",
               "options": [
                 "أنا سَعِيد قَلِيلًا وَأحَبُّ القِراءة",
                 "أحَبُّ الموسيقى قَلِيلًا",
                 "لا أُحِبُّ لا",
                 "سَعِيد سَعِيد"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Deux bonnes structures."
+              "question": "Phrases complètes nuancées :",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Combinaison.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "Content un peu et j'aime le sport :",
               "options": ["أنا سَعِيد قَلِيلًا وَأحَبُّ الرياضة", "لا", "حَزِين", "قَلِيلًا"],
-              "correctAnswers": [0],
-              "explanation": "Combinaison."
+              "question": "Content un peu et j'aime le sport :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Nuance négative.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "Je n'aime pas beaucoup les devoirs :",
               "options": ["لا أُحِبُّ الوَاجِب كَثِيرًا", "أحَبُّ جِدًّa", "سَعِيد", "نعَم"],
-              "correctAnswers": [0],
-              "explanation": "Nuance négative."
+              "question": "Je n'aime pas beaucoup les devoirs :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Affection modérée.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "J'aime un peu ma famille :",
               "options": ["أحَبُّ أُسْرَتِي قَلِيلًا", "لا أُحِبُّ", "حَزِين", "لا"],
-              "correctAnswers": [0],
-              "explanation": "Affection modérée."
+              "question": "J'aime un peu ma famille :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Conjonction.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "Waw وَ sert à :",
               "options": ["Lier deux idées", "Nier", "Saluer", "Compter"],
-              "correctAnswers": [0],
-              "explanation": "Conjonction."
+              "question": "Waw وَ sert à :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Exemple type.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "Ordre logique : humeur + goût",
               "options": [
                 "أنا سَعِيد… وَأحَبُّ…",
                 "لا… سَعِيد…",
                 "قَلِيلًا… لا",
                 "حَزِين… نعَم"
               ],
-              "correctAnswers": [0],
-              "explanation": "Exemple type."
+              "question": "Ordre logique : humeur + goût",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Poli.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "Réponse ami nuancée :",
               "options": ["نعَم، أحَبُّ قَلِيلًا", "لا أبدًا", "حَزِين", "Silence"],
-              "correctAnswers": [0],
-              "explanation": "Poli."
+              "question": "Réponse ami nuancée :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Understatement.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "Pas vraiment (sentiment) :",
               "options": ["لَسْتُ سَعِيدًا جِدًّa", "سَعِيد جِدًّa", "أحَبُّ", "نعَم"],
-              "correctAnswers": [0],
-              "explanation": "Understatement."
+              "question": "Pas vraiment (sentiment) :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Usage pédagogique.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "qalīlan avec lā uḥibbu (6e) :",
               "options": [
                 "Rare ; on préfère لا… كَثِيرًا",
                 "Toujours obligatoire",
                 "Bonjour",
                 "Heure"
               ],
-              "correctAnswers": [0],
-              "explanation": "Usage pédagogique."
+              "question": "qalīlan avec lā uḥibbu (6e) :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "u1 + u2.",
               "id": "q10",
-              "type": "single_choice",
-              "question": "But final chapitre :",
               "options": [
                 "Donner avis et nuancer",
                 "Conjuguer tout",
                 "Carte monde",
                 "Poème long"
               ],
-              "correctAnswers": [0],
-              "explanation": "u1 + u2."
+              "question": "But final chapitre :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Phrases combinées"
         },
         {
           "id": "q10",
-          "order": 10,
-          "title": "Révision u2",
           "questions": [
             {
+              "correctAnswers": [0, 3],
+              "explanation": "Outils de degré et phrase type.",
               "id": "q1",
-              "type": "multiple_choice",
-              "question": "Nuancer avec :",
               "options": [
                 "قَلِيلًا (qalīlan)",
                 "كَثِيرًا / جِدًّa (fort)",
                 "لا أُحِبُّ (avis net)",
                 "أحَبُّ… قَلِيلًا"
               ],
-              "correctAnswers": [0, 3],
-              "explanation": "Outils de degré et phrase type."
+              "question": "Nuancer avec :",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "qalīlan.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "Un peu en arabe :",
               "options": ["قَلِيلًا", "سَعِيد", "أحَبُّ", "لا"],
-              "correctAnswers": [0],
-              "explanation": "qalīlan."
+              "question": "Un peu en arabe :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Structure u2.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "J'aime un peu :",
               "options": ["أحَبُّ… قَلِيلًا", "لا أُحِبُّ", "سَعِيد", "حَزِين"],
-              "correctAnswers": [0],
-              "explanation": "Structure u2."
+              "question": "J'aime un peu :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Humeur.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "Un peu content :",
               "options": ["سَعِيد قَلِيلًا", "سَعِيد جِدًّa", "لا", "حَزِين"],
-              "correctAnswers": [0],
-              "explanation": "Humeur."
+              "question": "Un peu content :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Refus doux.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "Pas beaucoup :",
               "options": ["لا… كَثِيرًا", "أحَبُّ جِدًّa", "نعَم", "سَعِيد"],
-              "correctAnswers": [0],
-              "explanation": "Refus doux."
+              "question": "Pas beaucoup :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "u1.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "J'aime (neutre) :",
               "options": ["أحَبُّ (uḥibbu)", "قَلِيلًا", "كَثِيرًا", "حَزِين"],
-              "correctAnswers": [0],
-              "explanation": "u1."
+              "question": "J'aime (neutre) :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "u1.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "Je n'aime pas :",
               "options": ["لا أُحِبُّ", "قَلِيلًا", "سَعِيد", "جِدًّa"],
-              "correctAnswers": [0],
-              "explanation": "u1."
+              "question": "Je n'aime pas :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "u1.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "Content :",
               "options": ["سَعِيد (saʿīd)", "qalīlan seul", "lā", "ḥazīn"],
-              "correctAnswers": [0],
-              "explanation": "u1."
+              "question": "Content :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "u2.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "Accord partiel :",
               "options": ["نعَم، قَلِيلًا", "لا أبدًا", "حَزِين", "Silence"],
-              "correctAnswers": [0],
-              "explanation": "u2."
+              "question": "Accord partiel :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Titre du chapitre.",
               "id": "q10",
-              "type": "single_choice",
-              "question": "Chapitre 07 :",
               "options": [
                 "Opinions et sentiments en l'arabe",
                 "Grammaire passé",
                 "Géographie",
                 "Musique seule"
               ],
-              "correctAnswers": [0],
-              "explanation": "Titre du chapitre."
+              "question": "Chapitre 07 :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Révision u2"
         }
-      ]
+      ],
+      "title": "Nuancer"
     }
-  ]
+  ],
+  "year": "6e"
 }

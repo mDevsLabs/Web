@@ -15,7 +15,7 @@ vi.mock("electron", () => ({
   shell: { openExternal: vi.fn() },
 }));
 
-describe("mAI Desktop — intégration mAI Code (apps/code) et CLI (@mdevs/cli)", () => {
+describe("mAI Desktop — intégration CLI (@mdevs/cli)", () => {
   const dirsToClean: string[] = [];
 
   afterEach(() => {
@@ -25,33 +25,16 @@ describe("mAI Desktop — intégration mAI Code (apps/code) et CLI (@mdevs/cli)"
     }
   });
 
-  it("prépare les candidats exécutables mAI Code multiplateformes et supprime les clés tierces", async () => {
-    // Chargement dynamique via variable pour isoler le typecheck Web des dépendances natives Electron.
-    const codeLauncherModule = "../../apps/desktop/src/code-launcher";
-    const {
-      resolveCodeApiBase,
-      resolveCodeExecutableCandidates,
-      sanitizeCodeChildEnv,
-    } = (await import(codeLauncherModule)) as {
+  it("prépare l'environnement CLI et supprime les clés tierces", async () => {
+    const cliEnvModule = "../../apps/desktop/src/cli-env";
+    const { resolveCodeApiBase, sanitizeCodeChildEnv } = (await import(
+      cliEnvModule
+    )) as {
       resolveCodeApiBase: (env?: Record<string, string | undefined>) => string;
-      resolveCodeExecutableCandidates: (
-        root: string,
-        platform?: NodeJS.Platform
-      ) => string[];
       sanitizeCodeChildEnv: (
         source: Record<string, string | undefined>
       ) => Record<string, string | undefined>;
     };
-
-    expect(resolveCodeExecutableCandidates("/res/code", "linux")).toContain(
-      "/res/code/app.mai.officiel.code"
-    );
-    expect(resolveCodeExecutableCandidates("/res/code", "win32")).toContain(
-      path.join("/res/code", "mAI Code.exe")
-    );
-    expect(resolveCodeExecutableCandidates("/res/code", "darwin")).toContain(
-      path.join("/res/code", "mAI Code.app", "Contents", "MacOS", "mAI Code")
-    );
 
     const cleaned = sanitizeCodeChildEnv({
       ANTHROPIC_API_KEY: "sk-ant-secret",
@@ -81,35 +64,6 @@ describe("mAI Desktop — intégration mAI Code (apps/code) et CLI (@mdevs/cli)"
         MAI_CODE_API_BASE: "http://127.0.0.1:3000/api/code/",
       })
     ).toBe("http://127.0.0.1:3000/api/code");
-  });
-
-  it("refuse le lancement de mAI Code sans session mAI valide", async () => {
-    const codeLauncherModule = "../../apps/desktop/src/code-launcher";
-    const { launchCode } = (await import(codeLauncherModule)) as {
-      launchCode: (options: {
-        sessionToken: string;
-        workspacePath?: string;
-      }) => Promise<{ error?: string; success: boolean }>;
-    };
-
-    const empty = await launchCode({ sessionToken: "" });
-    expect(empty.success).toBe(false);
-    expect(empty.error).toContain("Connectez-vous à votre compte mAI");
-
-    const header = Buffer.from(JSON.stringify({ alg: "HS256" })).toString(
-      "base64url"
-    );
-    const body = Buffer.from(
-      JSON.stringify({
-        sub: "u1",
-        exp: Math.floor(Date.now() / 1000) - 60,
-      })
-    ).toString("base64url");
-    const expired = await launchCode({
-      sessionToken: `${header}.${body}.sig`,
-    });
-    expect(expired.success).toBe(false);
-    expect(expired.error).toContain("Connectez-vous");
   });
 
   it("résout le binaire mAI CLI embarqué avant le PATH global", async () => {
@@ -156,7 +110,7 @@ describe("mAI Desktop — intégration mAI Code (apps/code) et CLI (@mdevs/cli)"
     );
   });
 
-  it("le hook check-code.mjs valide build/code-x64 et build/cli-x64 en version 0.9.8", async () => {
+  it("le hook check-code.mjs valide uniquement build/cli-x64 en version 0.9.8", async () => {
     const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "mai-desktop-check-"));
     dirsToClean.push(tmp);
 
@@ -165,21 +119,8 @@ describe("mAI Desktop — intégration mAI Code (apps/code) et CLI (@mdevs/cli)"
       JSON.stringify({ name: "@mdevs/desktop", version: "0.9.8" }),
       "utf8"
     );
-    const codeDir = path.join(tmp, "build/code-x64");
     const cliDir = path.join(tmp, "build/cli-x64/bin");
-    fs.mkdirSync(path.join(codeDir, "resources"), { recursive: true });
     fs.mkdirSync(cliDir, { recursive: true });
-    fs.writeFileSync(
-      path.join(codeDir, "app.mai.officiel.code"),
-      "elf",
-      "utf8"
-    );
-    fs.writeFileSync(path.join(codeDir, "resources/app.asar"), "asar", "utf8");
-    fs.writeFileSync(
-      path.join(codeDir, "code-version.json"),
-      JSON.stringify({ version: "0.9.8" }),
-      "utf8"
-    );
     fs.writeFileSync(path.join(cliDir, "mai"), "binary", "utf8");
     fs.writeFileSync(
       path.join(tmp, "build/cli-x64/cli-version.json"),

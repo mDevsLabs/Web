@@ -40,6 +40,17 @@ function cloudflareListZones(deps: PluginToolDeps) {
           status: textField(row.status, 40),
         }));
       return {
+        connectorCards: zones.slice(0, 4).map((zone) => ({
+          kind: "cloudflare_zone" as const,
+          provider: "Cloudflare",
+          subtitle: zone.status ?? undefined,
+          title: zone.name ?? "Zone Cloudflare",
+          tone:
+            zone.status === "active"
+              ? ("success" as const)
+              : ("default" as const),
+          url: "https://dash.cloudflare.com/",
+        })),
         source: sourceRef(`${BASE}/client/v4/zones`, "Zones Cloudflare"),
         total: zones.length,
         zones,

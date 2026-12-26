@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { BODY_LIMITS, readBoundedJsonBody } from "@/lib/api/bounded-body";
 import { errorResponse } from "@/lib/api/error-response";
 import { getUserPreferences } from "@/lib/db/queries";
 import {
@@ -72,7 +73,7 @@ export async function GET(request: Request) {
     ]);
 
     return Response.json({
-      limit: getTierPageLimit(auth.session.user.tier),
+      limit: getTierPageLimit(auth.tier),
       pages: rows.map((row) =>
         presentSummary(
           row,
@@ -104,10 +105,20 @@ export async function POST(request: Request) {
     if ("error" in auth) {
       return auth.error;
     }
-    const body = createSchema.parse(await request.json().catch(() => ({})));
+    const bodyResult = await readBoundedJsonBody(
+      request,
+      BODY_LIMITS.RICH_CONTENT,
+      {
+        fallbackOnInvalidJson: {},
+      }
+    );
+    if (!bodyResult.ok) {
+      return bodyResult.response;
+    }
+    const body = createSchema.parse(bodyResult.data);
     const used = await countPagesByOwner(auth.ownerIds);
-    const limit = getTierPageLimit(auth.session.user.tier);
-    if (isPageQuotaExceeded(auth.session.user.tier, used)) {
+    const limit = getTierPageLimit(auth.tier);
+    if (isPageQuotaExceeded(auth.tier, used)) {
       return errorResponse("quota_exceeded", {
         details: { limit, used },
         message: pageQuotaMessage(limit ?? used),

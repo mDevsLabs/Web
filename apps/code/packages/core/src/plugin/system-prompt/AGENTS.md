@@ -1,5 +1,5 @@
-# System Prompts
+# Prompts système
 
-Most prompts in this directory override the baseline prompt at `packages/core/src/session/runner/prompt/system.txt` (see `packages/core/src/plugin/optimize.ts`; `anthropic.txt` and `meta.txt` append to it).
+La plupart des prompts de ce répertoire remplacent le prompt de base `packages/core/src/session/runner/prompt/system.txt` (voir `packages/core/src/plugin/optimize.ts` ; `anthropic.txt`, `meta.txt` et `kimi.txt` s'y ajoutent à la fin, et `meta-ember.txt` s'insère après sa première ligne).
 
-When updating high-level harness instructions in `system.txt` or any override prompt here — such as `# Harness` rules, `<system-update>`, `<background-result>`, `${MAI_CODE_TOOL_GUIDANCE}`, or `# Working in codebases` — update the other override prompts in this directory too so they stay consistent.
+Lorsque vous mettez à jour des instructions générales dans `system.txt` ou dans l'un des prompts de remplacement d'ici (règles `# Harness`, `<system-update>`, `<background-result>`, `${MAI_CODE_TOOL_GUIDANCE}` ou `# Working in codebases`), mettez aussi à jour les autres prompts de remplacement de ce répertoire pour qu'ils restent cohérents.

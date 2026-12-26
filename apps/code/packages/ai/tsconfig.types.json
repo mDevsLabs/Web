@@ -6,11 +6,11 @@
     "rootDir": "."
   },
   "include": [
-    "example/**/*.ts",
+    "script/promise-surface.ts",
+    "test/promise-surface.test.ts",
     "test/**/*.types.ts",
     "test/loop.test.ts",
     "test/promise.test.ts",
-    "test/testing.test.ts",
-    "test/provider/checkpoint.test.ts"
+    "test/testing.test.ts"
   ]
 }

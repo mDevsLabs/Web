@@ -1,8 +1,5 @@
 // ---------------------------------------------------------------------------
-// PORTAGE HÔTE — copie fidèle de vibe-mai-reasoning.ts (backend Val Town).
-// Transformations : imports .ts sans extension, npm:hono -> hono,
-// Deno.env -> process.env, KV SQLite remplacé par un stub (config.ts).
-// Ce module est désormais entièrement vérifié par TypeScript.
+// BACKEND VIBE HÔTE — exécuté côté serveur Next.js (`local-app.ts`).
 // ---------------------------------------------------------------------------
 /**
  * Extraction de la réflexion des réponses OpenRouter côté Vibe.
@@ -13,7 +10,7 @@
  * les lisait pas : la réflexion était perdue avant la persistance, alors que
  * l'interface sait déjà afficher des chips et du Markdown.
  *
- * Module pur, sans import Deno : il est testable avec Vitest et réutilisable
+ * Module pur : il est testable avec Vitest et réutilisable
  * par le chat, la régénération et la flotte.
  */
 

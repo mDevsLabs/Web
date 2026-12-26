@@ -59,7 +59,7 @@ export function GithubRepoStats({ repo }: { repo: string }) {
           className="flex items-center gap-1 text-xs font-bold text-slate-700 bg-white/50 backdrop-blur-md border border-white/60 px-2.5 py-1 rounded-full shadow-sm"
           title={titre}
         >
-          <Tag aria-hidden="true" className="w-3.5 h-3.5 text-purple-500" />
+          <Tag aria-hidden="true" className="w-3.5 h-3.5 text-zinc-700" />
           <span>Release: {data.release}</span>
         </div>
       )}

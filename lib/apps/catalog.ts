@@ -11,15 +11,7 @@
 // unitaires. Aucun import server-only ici — la logique est pure, les chemins
 // sont des constantes statiques.
 
-export const APP_KEYS = [
-  "mai",
-  "site",
-  "vibe",
-  "code",
-  "cli",
-  "blackline",
-  "quizzly",
-] as const;
+export const APP_KEYS = ["mai", "site", "vibe", "quizzly", "music"] as const;
 export type AppKey = (typeof APP_KEYS)[number];
 
 export type AppCatalogEntry = {
@@ -43,37 +35,19 @@ export type AppCatalogEntry = {
 };
 
 export const APP_CATALOG: Record<AppKey, AppCatalogEntry> = {
-  blackline: {
-    description: "Détendez-vous en attendant votre agent !",
-    key: "blackline",
-    label: "BlackWorld",
-    // Jeu 3D embarqué : la page hôte monte le bundle statique du jeu.
-    path: "/blackline",
-    pathPrefix: "/blackline",
-  },
-  cli: {
-    description: "Terminal CLI agentique mAI Code",
-    key: "cli",
-    label: "mAI CLI",
-    path: "/coder#cli",
-    pathPrefix: "/cli",
-  },
-  code: {
-    description: "L'outil de codage pour IA",
-    key: "code",
-    label: "mAI Code",
-    // La route réelle est /coder ; l'alias /code est réécrit par
-    // next.config.ts. Le menu pointe vers la route canonique.
-    path: "/coder",
-    pathAliases: ["/code"],
-    pathPrefix: "/coder",
-  },
   mai: {
     description: "L'application de conversations et travail",
     key: "mai",
     label: "mAI",
     path: "/",
     pathPrefix: "/",
+  },
+  music: {
+    description: "Écoutez, créez des playlists et mix avec les musiques mAI",
+    key: "music",
+    label: "Music",
+    path: "/music",
+    pathPrefix: "/music",
   },
   quizzly: {
     description: "Révisez le collège et le lycée, un quiz à la fois",
@@ -98,38 +72,42 @@ export const APP_CATALOG: Record<AppKey, AppCatalogEntry> = {
   },
 };
 
-/** Ordre d'affichage canonique (menu du logo, réglage, redirection). */
+/** Espaces principaux du sélecteur d'espaces mAI 1.0.0. */
+export const PRIMARY_SPACE_KEYS = ["mai", "vibe", "quizzly", "music"] as const;
+
+export type PrimarySpaceKey = (typeof PRIMARY_SPACE_KEYS)[number];
+
+/** Accès dédié au système central d'applications Tools. */
+export const MAI_TOOLS_NAV_ENTRY = {
+  description:
+    "Catalogue d'applications natives, communautaires, MCP et Skills",
+  label: "Tools",
+  path: "/tools",
+} as const;
+
+/** Ordre d'affichage canonique des espaces principaux. */
 export const APP_ORDER: AppCatalogEntry[] = [
   APP_CATALOG.mai,
-  APP_CATALOG.site,
   APP_CATALOG.vibe,
-  APP_CATALOG.code,
-  APP_CATALOG.cli,
-  APP_CATALOG.blackline,
   APP_CATALOG.quizzly,
+  APP_CATALOG.music,
+  APP_CATALOG.site,
 ];
 
 /**
- * Entrée du menu des applications.
- *
- * Modéliser cette liste ici, plutôt que dans chaque composant qui rend le menu,
- * évite que les trois rendus (le sélecteur commun, le logo de la barre latérale
- * et le nom « mAI ») divergent.
+ * Entrée du menu des espaces.
  */
 export type AppMenuEntry = { entry: AppCatalogEntry; kind: "app" };
 
 /**
- * Ordre d'affichage du MENU des applications : mAI, Site, Vibe, mAI Code, mAI CLI,
- * Blackline, Quizzly.
+ * Ordre d'affichage du sélecteur d'espaces principal : mAI, Vibe, Quizzly, Music.
+ * mAI Code et mAI CLI ne sont plus présentés comme espaces indépendants.
  */
 export const APP_MENU_ORDER: AppMenuEntry[] = [
   { entry: APP_CATALOG.mai, kind: "app" },
-  { entry: APP_CATALOG.site, kind: "app" },
   { entry: APP_CATALOG.vibe, kind: "app" },
-  { entry: APP_CATALOG.code, kind: "app" },
-  { entry: APP_CATALOG.cli, kind: "app" },
-  { entry: APP_CATALOG.blackline, kind: "app" },
   { entry: APP_CATALOG.quizzly, kind: "app" },
+  { entry: APP_CATALOG.music, kind: "app" },
 ];
 
 // Fail-safe maison : un tier illisible vaut « free » — une préférence d'app
@@ -143,9 +121,6 @@ export function isAppKey(value: unknown): value is AppKey {
 }
 
 export function normalizeAppKey(value: unknown): AppKey {
-  if (value === "coder") {
-    return "code";
-  }
   return isAppKey(value) ? value : DEFAULT_APP_KEY;
 }
 

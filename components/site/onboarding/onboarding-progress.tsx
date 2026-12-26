@@ -17,12 +17,12 @@ export function OnboardingProgress({
         <span className="text-slate-500">
           Étape {current + 1} / {total}
         </span>
-        <span className="text-purple-600">{percent}%</span>
+        <span className="text-zinc-900">{percent}%</span>
       </div>
       <div className="w-full h-2 rounded-full bg-slate-200/80 overflow-hidden">
         <motion.div
           animate={{ width: `${percent}%` }}
-          className="h-full rounded-full bg-gradient-to-r from-purple-600 via-blue-600 to-indigo-600"
+          className="h-full rounded-full bg-gradient-to-r from-zinc-900 via-zinc-900 to-zinc-900"
           initial={{ width: 0 }}
           transition={{ duration: 0.6, ease: "easeOut" }}
         />
@@ -36,9 +36,9 @@ export function OnboardingProgress({
             }}
             className={`h-2 rounded-full transition-colors ${
               i === current
-                ? "w-6 bg-purple-600"
+                ? "w-6 bg-zinc-900"
                 : i < current
-                  ? "w-2 bg-purple-300"
+                  ? "w-2 bg-zinc-300"
                   : "w-2 bg-slate-300"
             }`}
             initial={false}

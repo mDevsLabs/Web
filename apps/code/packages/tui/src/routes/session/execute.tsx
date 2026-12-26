@@ -10,7 +10,7 @@ import { collapseToolOutput } from "../../util/collapse-tool-output"
 import { filetype } from "../../util/filetype"
 import { normalizePath } from "../../util/path"
 import { parseTodos } from "../../util/todo"
-import { executeCalls, executeCallSummary, type ExecuteCall } from "../../util/tool-display"
+import { executeCalls, executeCallSummary, fitExecuteCallSummary, type ExecuteCall } from "../../util/tool-display"
 import { DialogExecute } from "./dialog-execute"
 import { INLINE_TOOL_ICON_WIDTH } from "./message-parts"
 import {
@@ -25,9 +25,40 @@ import {
 } from "./parse"
 import { use } from "./render-context"
 import { InlineTool, BlockTool, type ToolProps } from "./tools"
+import type { RGBA } from "@opentui/core"
 import { useRenderer } from "@opentui/solid"
 import { createMemo, createSignal, For, Index, Match, Show, Switch, type Accessor } from "solid-js"
 import stripAnsi from "strip-ansi"
+
+export function ExecuteCallSummaryRow(props: { call: ExecuteCall; expanded?: boolean; color?: RGBA }) {
+  let measured: number | undefined
+  const [width, setWidth] = createSignal<number>()
+  const hasUrl = () =>
+    Object.values(props.call.input ?? {}).some((value) => typeof value === "string" && /^\s*https?:\/\//i.test(value))
+  const summary = () => {
+    if (props.expanded) return props.call.tool
+    if (!hasUrl()) return executeCallSummary(props.call)
+    const limit = width() ?? measured
+    return limit === undefined ? executeCallSummary(props.call) : fitExecuteCallSummary(props.call, limit)
+  }
+
+  return (
+    <box
+      flexDirection="row"
+      onSizeChange={function () {
+        measured = Math.max(0, this.width - INLINE_TOOL_ICON_WIDTH)
+        if (hasUrl() || width() !== undefined) setWidth(measured)
+      }}
+    >
+      <box width={INLINE_TOOL_ICON_WIDTH} flexShrink={0}>
+        <text fg={props.color}>{props.call.status === "error" ? "✗" : "›"}</text>
+      </box>
+      <text flexGrow={1} wrapMode="none" truncate fg={props.color}>
+        {summary()}
+      </text>
+    </box>
+  )
+}
 
 function ExecuteCallView(props: { call: Accessor<ExecuteCall> }) {
   const theme = useTheme()
@@ -53,14 +84,7 @@ function ExecuteCallView(props: { call: Accessor<ExecuteCall> }) {
         setExpanded((value) => !value)
       }}
     >
-      <box flexDirection="row">
-        <box width={INLINE_TOOL_ICON_WIDTH} flexShrink={0}>
-          <text fg={color()}>{props.call().status === "error" ? "✗" : "›"}</text>
-        </box>
-        <text flexGrow={1} wrapMode="none" truncate fg={color()}>
-          {expanded() ? props.call().tool : executeCallSummary(props.call())}
-        </text>
-      </box>
+      <ExecuteCallSummaryRow call={props.call()} expanded={expanded()} color={color()} />
       <Show when={expanded()}>
         <box paddingLeft={1} border={["left"]} borderColor={expandedColor()}>
           <For each={input()}>

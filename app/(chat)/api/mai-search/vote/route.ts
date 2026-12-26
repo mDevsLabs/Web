@@ -1,15 +1,21 @@
 import { NextResponse } from "next/server";
+import { BODY_LIMITS, readBoundedJsonBody } from "@/lib/api/bounded-body";
 import { errorResponse } from "@/lib/api/error-response";
 import { requireUser } from "@/lib/auth/require-user";
 import { updateSearchQueryVote } from "@/lib/db/queries/search-history";
 
 export async function POST(request: Request) {
   try {
-    const body = (await request.json().catch(() => ({}))) as {
+    // La route accepte les sessions anonymes (réponse `{ recorded: false }`),
+    // on borne donc le corps en amont (64 Ko) avant de résoudre la session.
+    const bodyResult = await readBoundedJsonBody<{
       searchId?: string;
       vote?: string;
-    };
-    const { searchId, vote } = body;
+    }>(request, BODY_LIMITS.SIMPLE_ACTION, { fallbackOnInvalidJson: {} });
+    if (!bodyResult.ok) {
+      return bodyResult.response;
+    }
+    const { searchId, vote } = bodyResult.data;
 
     if (!searchId || (vote !== "good" && vote !== "bad")) {
       return errorResponse("invalid_request", {

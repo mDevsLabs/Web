@@ -1,5 +1,8 @@
 import { jwtVerify } from "jose";
+import { io } from "next/cache";
 import { cookies } from "next/headers";
+import { unstable_rethrow } from "next/navigation";
+import { invalidateSettingsCache } from "@/lib/account/settings-cache";
 import {
   evaluateSessionAuthority,
   invalidateAccountState,
@@ -21,7 +24,6 @@ import {
 } from "@/lib/auth/session-revocation";
 import {
   isProductionEnvironment,
-  MAI_API_URL,
   MAI_SESSION_COOKIE,
   MAI_SESSION_COOKIE_LEGACY,
   MAI_SESSION_COOKIE_NAMES,
@@ -81,7 +83,8 @@ export async function getMaiSessionToken(): Promise<string | null> {
       return token;
     }
     return isDevPreviewEnabled() ? DEV_PREVIEW_SESSION_TOKEN : null;
-  } catch {
+  } catch (error) {
+    unstable_rethrow(error);
     return isDevPreviewEnabled() ? DEV_PREVIEW_SESSION_TOKEN : null;
   }
 }
@@ -108,9 +111,9 @@ export async function setMaiSessionToken(token: string) {
 //  • taille BORNÉE (LRU) : un cache non borné indexé par jeton est un vecteur
 //    d'épuisement mémoire — il suffisait d'accumuler des jetons distincts ;
 //  • purge des entrées expirées : elles ne restent jamais indéfiniment ;
-//  • entrée NÉGATIVE pour un refus DÉFINITIF de l'API distante : sans elle, un
-//    client porteur d'un jeton mort ferait interroger le backend à chaque
-//    requête. Un simple échec réseau, lui, n'est jamais mis en cache : il ne
+//  • entrée NÉGATIVE pour un refus DÉFINITIF (révocation / compte bloqué) : sans elle, un
+//    client porteur d'un jeton mort relancerait les contrôles à chaque
+//    requête. Une simple indisponibilité, elle, n'est jamais mise en cache : elle ne
 //    doit pas faire croire à une déconnexion.
 // Le jeton complet n'est jamais journalisé (aucun log ne le contient).
 type SessionCacheEntry = {
@@ -221,7 +224,6 @@ function cacheUser(
   if (userCache.size >= CACHE_MAX_ENTRIES) {
     const oldest = userCache.keys().next().value as string;
     userCache.delete(oldest);
-    remoteFallbackNotices.delete(oldest);
   }
   userCache.set(token, {
     expiresAt,
@@ -234,44 +236,15 @@ function cacheUser(
   });
 }
 
-// Diagnostic « repli distant » : une seule ligne par jeton, et uniquement
-// hors production (en production le silence évite de révéler la configuration
-// de déploiement).
-const remoteFallbackNotices = new Set<string>();
-
-function noteRemoteValidation(
-  token: string,
-  reason: "no_secret" | "signature" | "unreachable"
-) {
-  if (
-    process.env.NODE_ENV === "production" ||
-    remoteFallbackNotices.has(token)
-  ) {
-    return;
-  }
-  if (remoteFallbackNotices.size >= CACHE_MAX_ENTRIES) {
-    remoteFallbackNotices.clear();
-  }
-  remoteFallbackNotices.add(token);
-  console.warn(
-    reason === "no_secret"
-      ? "[auth] MAI_JWT_SECRET absent : session contrôlée par l'API distante."
-      : reason === "signature"
-        ? "[auth] Signature locale refusée : session contrôlée par l'API distante."
-        : "[auth] API de session injoignable : repli local temporaire sur la signature HS256."
-  );
-}
-
 let _jwtSecret: Uint8Array | null | undefined;
 
 function getJwtSecret(): Uint8Array | null {
   if (_jwtSecret === undefined) {
     _jwtSecret = readMaiJwtSecret();
     if (!_jwtSecret && process.env.NODE_ENV === "production") {
-      // Signal fort : sans clé locale, la vérification est déléguée à l'API
-      // distante (ligne suivante du flux d'authentification).
+      // Signal fort : sans clé locale, la vérification s'appuie sur Neon PostgreSQL.
       console.warn(
-        "[auth] MAI_JWT_SECRET absent ou trop court : vérification des sessions déléguée à l'API distante."
+        "[auth] MAI_JWT_SECRET absent ou trop court : vérification des sessions sur Neon PostgreSQL."
       );
     }
   }
@@ -370,7 +343,7 @@ export async function removeMaiSessionToken() {
   const token = readMaiSessionCookie(cookieStore);
   if (token) {
     userCache.delete(token);
-    remoteFallbackNotices.delete(token);
+    invalidateSettingsCache(token);
     markMaiSessionRevoked(token);
     await revokeSessionInRedis(token);
   }
@@ -384,6 +357,7 @@ export async function removeMaiSessionToken() {
 // mémoire est jetée pour que la prochaine requête relise l'amont.
 export function invalidateMaiUserCache(token: string): void {
   userCache.delete(token);
+  invalidateSettingsCache(token);
 }
 
 /**
@@ -403,6 +377,7 @@ export async function invalidateMaiUserSessions(
     if (entry.userId === userId) {
       userCache.delete(token);
       if (token !== options?.keepToken) {
+        invalidateSettingsCache(token);
         markMaiSessionRevoked(token);
       }
     }
@@ -423,7 +398,8 @@ async function clearSessionCookieIfMatches(token: string): Promise<void> {
         cookieStore.delete(name);
       }
     }
-  } catch {
+  } catch (error) {
+    unstable_rethrow(error);
     // Contexte en lecture seule (RSC), test ou CLI : rien à effacer ici.
   }
 }
@@ -456,7 +432,7 @@ function userFromVerifiedPayload(payload: any): MaiUser | null {
       : payload.sub
         ? String(payload.sub)
         : payload.email || "",
-    limit: Number(payload.limit || getTierChatWeeklyLimit(payload.tier)),
+    limit: getTierChatWeeklyLimit(payload.tier),
     phone: payload.phone || "",
     resetAt: payload.resetAt,
     tier: payload.tier || "Free",
@@ -477,17 +453,16 @@ export type MaiSessionResolution =
   // parfaitement valide.
   | { status: "unreachable" };
 
-// Déduplication des résolutions distantes en vol (évite les rafales de requêtes
-// fetch concurrentes vers le backend lors du chargement des routes).
+// Déduplication des résolutions Neon en vol (évite les rafales de requêtes
+// SQL concurrentes lors du chargement des routes).
 const inFlightResolutions = new Map<string, Promise<MaiSessionResolution>>();
-const REMOTE_AUTH_TIMEOUT_MS = 10_000;
 
 async function resolveUserFromDb(
   token: string,
   verifiedPayload: any | null
 ): Promise<MaiSessionResolution | null> {
-  // Dans les tests unitaires hermétiques où fetch est stubbé pour tester l'API distante,
-  // ne pas interroger Neon (le driver serverless utilise fetch, qui serait intercepté).
+  // Dans les tests unitaires hermétiques sans base réelle,
+  // ne pas interroger Neon (le driver serverless utilise fetch).
   if (process.env.VITEST && !process.env.TEST_WITH_REAL_DB) {
     return null;
   }
@@ -562,9 +537,8 @@ async function resolveUserFromDb(
      * Les trois étaient séquentielles (blacklist, users, weekly_usage) : trois
      * allers-retours Neon à chaque session non cachée, donc à chaque instance
      * froide. Ici la consommation est une sous-requête corrélée : elle ne coûte
-     * pas un aller-retour de plus. Si `weekly_usage` manque (base neuve), la
-     * requête échoue et la résolution délègue à l'API émettrice, qui reste
-     * l'autorité — jamais un refus inventé.
+     * pas un aller-retour de plus. Si la base échoue, la résolution renvoie
+     * `null` (indisponible), jamais un refus inventé.
      *
      * `numeric_id` ne caste que les identifiants numériques : un uuid ou un
      * e-mail ne doit pas faire échouer l'expression.
@@ -652,7 +626,7 @@ async function resolveUserFromDb(
       // La base a répondu et ne connaît aucun porteur pour ce jeton : le compte
       // a été supprimé. Un `sub` orphelin ne doit plus ouvrir `/cloud/upload`,
       // `/request-delete-account` ni le temps réel pendant 7 jours — c'est un
-      // refus définitif, pas une délégation à l'API distante.
+      // refus définitif.
       return { status: "refused" };
     }
     if (row.is_blocked === true) {
@@ -693,6 +667,7 @@ async function resolveUserFromDb(
         phone: row.phone || "",
         resetAt: nextMonday.toISOString(),
         tier,
+        tokenVersion: Number(row.token_version || 0),
         tokensUsed: Number(row.tokens_used || 0),
         username: row.username || "Utilisateur",
         weekStart: weekStartStr,
@@ -703,11 +678,9 @@ async function resolveUserFromDb(
   }
 }
 
-// Résolution de l'identité par la base locale ou l'API distante. C'est elle qui a émis le jeton :
-// seule elle peut dire s'il est encore valide, si le compte est bloqué et quel
-// est le forfait actuel. Le payload local n'est consulté qu'en repli technique
-// lorsque l'API est injoignable, et jamais s'il a déjà été refusé.
-async function resolveUserFromApi(
+// Résolution de l'identité par Neon PostgreSQL. C'est la base qui fait foi :
+// un refus (401/403 : jeton révoqué, compte bloqué) prévaut sur un cache ou une signature locale.
+async function resolveUserFromAuthority(
   token: string,
   verifiedPayload: any | null
 ): Promise<MaiSessionResolution> {
@@ -717,70 +690,10 @@ async function resolveUserFromApi(
   }
 
   const resolutionPromise = (async (): Promise<MaiSessionResolution> => {
-    // 1. Accès direct prioritaire à Neon PostgreSQL
-    const dbResolution = await resolveUserFromDb(token, verifiedPayload);
-    if (dbResolution) {
-      return dbResolution;
-    }
-
     try {
-      const controller = new AbortController();
-      const timeout = setTimeout(
-        () => controller.abort(),
-        REMOTE_AUTH_TIMEOUT_MS
-      );
-      const res = await fetch(`${MAI_API_URL}/usage`, {
-        cache: "no-store",
-        headers: { Authorization: `Bearer ${token}` },
-        signal: controller.signal,
-      }).finally(() => clearTimeout(timeout));
-
-      // 401/403 : refus explicite de l'autorité (jeton révoqué, compte bloqué).
-      // Les 5xx et 429 sont des indisponibilités : elles ne révoquent rien.
-      if (res.status === 401 || res.status === 403) {
-        return { status: "refused" };
-      }
-      if (!res.ok) {
-        return { status: "unreachable" };
-      }
-      const data = await res.json().catch(() => null);
-      if (!data || typeof data !== "object") {
-        return { status: "unreachable" };
-      }
-      if (data.error) {
-        return { status: "refused" };
-      }
-
-      const userId = data.id
-        ? String(data.id)
-        : verifiedPayload?.sub
-          ? String(verifiedPayload.sub)
-          : undefined;
-
-      return {
-        status: "ok",
-        user: {
-          avatarUrl: data.avatarUrl || null,
-          email: data.email || "",
-          id: userId || data.email,
-          limit: Number(data.limit || getTierChatWeeklyLimit(data.tier)),
-          phone: data.phone || "",
-          resetAt: data.resetAt,
-          tier: data.tier || "Free",
-          tokensUsed: Number(data.tokensUsed || 0),
-          username: data.username || "Utilisateur",
-          weekStart: data.weekStart,
-        },
-      };
-    } catch (error: any) {
-      if (error?.name === "AbortError") {
-        console.warn(
-          `[auth] Délai dépassé (${REMOTE_AUTH_TIMEOUT_MS}ms) lors de la récupération utilisateur mAI.`
-        );
-      } else {
-        console.error("Erreur récupération utilisateur mAI:", error);
-      }
-      return { status: "unreachable" };
+      // Autorité unique : Neon PostgreSQL.
+      const dbResolution = await resolveUserFromDb(token, verifiedPayload);
+      return dbResolution ?? { status: "unreachable" };
     } finally {
       inFlightResolutions.delete(token);
     }
@@ -819,10 +732,28 @@ async function refuseToken(
  *   `requireSensitiveUser` avec `strict: true`) pour trancher `token_blacklist`,
  *   `is_blocked` et `token_version`.
  */
+// Next.js 16 (cacheComponents + partialPrefetching) : `cookies()` peut se
+// résoudre pendant le prérendu runtime. Appeler `await io()` avant toute
+// lecture de `Date.now()` évite l'erreur de prérendu bloquant sur les pages
+// authentifiées (/planning, /mcp, /tools/plugins/[pluginId], etc.).
+// Hors contexte de rendu ou dans `after()`, `io()` est ignoré proprement.
+async function ensureDynamicIo(): Promise<void> {
+  if (process.env.VITEST || typeof io !== "function") {
+    return;
+  }
+  try {
+    await io();
+  } catch (error) {
+    unstable_rethrow(error);
+    // Hors phase autorisée (ex. callback `after()`) : ne bloque pas l'appel.
+  }
+}
+
 export async function resolveMaiSession(
   tokenInput?: string | null,
   options?: { strict?: boolean }
 ): Promise<MaiSessionResolution> {
+  await ensureDynamicIo();
   const token = tokenInput || (await getMaiSessionToken());
   // Le mode aperçu est confiné à la boucle locale ICI AUSSI : `proxy.ts` n'est
   // pas le seul point d'entrée (routes, Server Actions, appels directs).
@@ -923,11 +854,18 @@ export async function resolveMaiSession(
   }
 
   const hasSecret = getJwtSecret() !== null;
-  const payload = hasSecret ? await verifyJwtPayload(token) : null;
+  // Sans secret de signature utilisable (`MAI_JWT_SECRET` absent ou trop court),
+  // aucun payload ne peut être extrait ni vérifié localement : fail-closed au
+  // lieu d'appeler `resolveUserFromDb(token, null)` (qui retournait toujours
+  // `null` / `unreachable`).
+  if (!hasSecret) {
+    return { status: "refused" };
+  }
+  const payload = await verifyJwtPayload(token);
   // S-06 : si MAI_JWT_SECRET est configuré et que la signature/structure HS256
-  // est invalide, refus local IMMÉDIAT sans appel sortant vers MAI_API_URL et
+  // est invalide, refus local IMMÉDIAT sans requête Neon et
   // sans mémorisation en `revokedTokens` (empêche le remplissage RAM + DoS).
-  if (hasSecret && !payload) {
+  if (!payload) {
     return { status: "refused" };
   }
   const localUser = payload ? userFromVerifiedPayload(payload) : null;
@@ -978,19 +916,13 @@ export async function resolveMaiSession(
     return { status: "ok", user: localUser };
   }
 
-  if (!localUser) {
-    // Le chemin rapide n'a pas conclu (secret absent ou signature divergente) :
-    // c'est l'API émettrice qui tranche, et le diagnostic le dit.
-    noteRemoteValidation(token, hasSecret ? "signature" : "no_secret");
-  }
-
-  const resolution = await resolveUserFromApi(token, payload);
+  const resolution = await resolveUserFromAuthority(token, payload);
   if (resolution.status === "ok") {
     cacheUser(token, resolution.user, Date.now() + CACHE_TTL_MS, {
       iat: typeof payload?.iat === "number" ? payload.iat : undefined,
       jti: typeof payload?.jti === "string" ? payload.jti : undefined,
       tokenExp: typeof payload?.exp === "number" ? payload.exp : undefined,
-      tokenVersion: localUser?.tokenVersion,
+      tokenVersion: localUser?.tokenVersion ?? resolution.user.tokenVersion,
       userId: resolution.user.id || resolution.user.email,
     });
     return resolution;

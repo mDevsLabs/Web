@@ -61,7 +61,9 @@ export function AgentModeProvider({
   const pathname = usePathname();
   const chatId = extractChatIdFromPath(pathname);
 
-  const [mode, setModeState] = useState<AgentMode>(initialMode ?? "chat");
+  const [mode, setModeState] = useState<AgentMode>(
+    initialMode && initialMode !== "may" ? initialMode : "chat"
+  );
   const [isForced, setIsForced] = useState(false);
   const [canUseAgent, setCanUseAgent] = useState(false);
   // La préférence a-t-elle déjà été lue ? Avant cela, le localStorage peut
@@ -69,9 +71,19 @@ export function AgentModeProvider({
   const preferenceLoadedRef = useRef(false);
 
   useEffect(() => {
+    // Priorité au paramètre d'URL explicite (?mode=chat|agent|plan), notamment
+    // lors des redirections /coder -> /?mode=agent&source=code ou mai://code.
+    if (typeof window !== "undefined" && !chatId) {
+      const urlMode = new URLSearchParams(window.location.search).get("mode");
+      if (isAgentMode(urlMode)) {
+        setModeState(urlMode);
+        document.cookie = `${AGENT_MODE_COOKIE_NAME}=${encodeURIComponent(urlMode)}; path=/; max-age=${AGENT_MODE_COOKIE_MAX_AGE}`;
+        return;
+      }
+    }
     try {
       const stored = localStorage.getItem(STORAGE_KEY);
-      if (isAgentMode(stored) && stored !== mode) {
+      if (isAgentMode(stored) && stored !== "may" && stored !== mode) {
         setModeState(stored);
         if (typeof document !== "undefined") {
           document.cookie = `${AGENT_MODE_COOKIE_NAME}=${encodeURIComponent(stored)}; path=/; max-age=${AGENT_MODE_COOKIE_MAX_AGE}`;
@@ -80,7 +92,7 @@ export function AgentModeProvider({
     } catch {
       // Stockage indisponible : on reste sur Chat.
     }
-  }, [mode]);
+  }, [chatId, mode]);
 
   const { data: preference } = useSWR<AgentModePayload>(
     apiEndpoints.agentMode(),
@@ -98,9 +110,12 @@ export function AgentModeProvider({
     }
     preferenceLoadedRef.current = true;
     // La base l'emporte sur le cache local, sauf si elle dit « chat » alors
-    // que le cache dit « agent » : c'est le cas d'un compte qui perd l'accès,
-    // où appliquer « agent » afficherait un écran que le gate refusera.
-    if (isAgentMode(preference.defaultMode)) {
+    // que le cache dit « agent » ou « plan » : c'est le cas d'un compte qui
+    // perd l'accès, où appliquer ces modes afficherait un écran refusé par le gate.
+    if (
+      isAgentMode(preference.defaultMode) &&
+      preference.defaultMode !== "may"
+    ) {
       setModeState(preference.defaultMode);
       if (typeof document !== "undefined") {
         document.cookie = `${AGENT_MODE_COOKIE_NAME}=${encodeURIComponent(preference.defaultMode)}; path=/; max-age=${AGENT_MODE_COOKIE_MAX_AGE}`;
@@ -116,7 +131,7 @@ export function AgentModeProvider({
     }
     try {
       const stored = localStorage.getItem(STORAGE_KEY);
-      if (!isAgentMode(stored) || stored === "agent") {
+      if (!isAgentMode(stored) || stored === "agent" || stored === "plan") {
         setModeState("chat");
         if (typeof document !== "undefined") {
           document.cookie = `${AGENT_MODE_COOKIE_NAME}=chat; path=/; max-age=${AGENT_MODE_COOKIE_MAX_AGE}`;
@@ -133,7 +148,12 @@ export function AgentModeProvider({
   const { data } = useSWR<{ mode?: string; runs?: AgentRunRecord[] }>(
     chatId ? apiEndpoints.agentRunsForChat(chatId) : null,
     fetcher,
-    { dedupingInterval: 30_000, revalidateOnFocus: false }
+    {
+      dedupingInterval: 30_000,
+      revalidateOnFocus: false,
+      shouldRetryOnError: (error) =>
+        (error as { status?: number } | undefined)?.status !== 404,
+    }
   );
 
   useEffect(() => {
@@ -141,8 +161,8 @@ export function AgentModeProvider({
       setIsForced(false);
       return;
     }
-    if (data?.mode === "agent") {
-      setModeState("agent");
+    if (data?.mode === "agent" || data?.mode === "plan") {
+      setModeState(data.mode);
       setIsForced(true);
       return;
     }
@@ -152,6 +172,11 @@ export function AgentModeProvider({
   }, [chatId, data]);
 
   const setMode = useCallback((next: AgentMode) => {
+    // mAI s'ouvre toujours sur Chat par défaut : May vit sur sa propre route `/may`
+    // et ne remplace jamais le mode d'accueil stocké.
+    if (next === "may") {
+      return;
+    }
     setModeState(next);
     setIsForced(false);
     if (typeof document !== "undefined") {
@@ -162,14 +187,16 @@ export function AgentModeProvider({
     } catch {
       // Sans stockage, le choix ne survit pas au rechargement : sans gravité.
     }
-    // Écriture opportuniste : l'affichage est déjà à jour, la base suit derrière.
-    // Un échec n'a rien à signaler — l'utilisateur a ce qu'il a demandé, et le
-    // gate interdit de toute façon d'utiliser un mode interdit.
-    fetch(apiEndpoints.agentMode(), {
-      body: JSON.stringify({ defaultMode: next }),
-      headers: { "Content-Type": "application/json" },
-      method: "PATCH",
-    }).catch(() => {});
+    // Écriture opportuniste uniquement pour les modes d'accueil persistés
+    // (« chat » / « agent ») afin d'éviter un PATCH inutile lorsque l'utilisateur
+    // sélectionne « plan ».
+    if (next === "chat" || next === "agent") {
+      fetch(apiEndpoints.agentMode(), {
+        body: JSON.stringify({ defaultMode: next }),
+        headers: { "Content-Type": "application/json" },
+        method: "PATCH",
+      }).catch(() => {});
+    }
   }, []);
 
   const value = useMemo<AgentModeContextValue>(

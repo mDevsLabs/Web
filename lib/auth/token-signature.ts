@@ -9,17 +9,16 @@ import { readMaiJwtSecret } from "./jwt-secret";
  * proxy et atteignait les pages privées — la route refusait ensuite, mais la
  * couche d'entrée avait déjà laissé passer une identité non authentifiée.
  *
- * Le repli « secret absent ⇒ jeton accepté » est volontaire et borné : sans
- * `MAI_JWT_SECRET`, vérifier localement enfermerait tous les utilisateurs hors
- * de l'application (cookie présent, session jugée invalide, plus d'accès à
- * `/login`). Dans ce cas, la décision reste celle de l'API émettrice, comme
- * documenté dans AGENTS.md. En production, le secret est obligatoire et le
- * chemin structurel ne s'applique jamais.
+ * Le repli « secret absent ⇒ jeton accepté » est limité au développement local
+ * explicite (`NODE_ENV === "development"`). En production (ou dans tout autre
+ * environnement où `MAI_JWT_SECRET` manque ou fait moins de 32 octets), la
+ * vérification échoue en fail-closed (`false`) pour éviter de laisser passer
+ * des jetons forgés au niveau du proxy.
  */
 export async function isSignedSessionToken(token: string): Promise<boolean> {
   const secret = readMaiJwtSecret();
   if (!secret) {
-    return true;
+    return process.env.NODE_ENV === "development";
   }
   try {
     await jwtVerify(token, secret, { algorithms: ["HS256"] });

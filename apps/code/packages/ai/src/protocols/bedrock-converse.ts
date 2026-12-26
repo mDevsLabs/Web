@@ -25,7 +25,12 @@ import { JsonObject, ProviderShared } from "./shared.js"
 import { BedrockCache } from "./utils/bedrock-cache.js"
 import { warnDropped } from "./utils/cache.js"
 import { BedrockMedia } from "./utils/bedrock-media.js"
-import { claudeVersion, supportsThinkingBlockBinding, THINKING_BINDING_BETA } from "./utils/claude-model.js"
+import {
+  claudeAtLeast,
+  supportsThinkingBlockBinding,
+  THINKING_BINDING_BETA,
+  THINKING_TITLES_BETA,
+} from "./utils/claude-model.js"
 import { Lifecycle } from "./utils/lifecycle.js"
 import { MistralToolID } from "./utils/mistral-tool-id.js"
 import { ToolStream } from "./utils/tool-stream.js"
@@ -58,6 +63,8 @@ type BedrockToolResultBlock = {
 type BedrockUserBlock =
   | BedrockTextBlock
   | BedrockMedia.ImageBlock
+  | BedrockMedia.AudioBlock
+  | BedrockMedia.VideoBlock
   | BedrockMedia.DocumentBlock
   | BedrockToolResultBlock
   | BedrockCache.CachePointBlock
@@ -224,6 +231,7 @@ const textWithCache = (
   text: string,
   cache: CacheHint | undefined,
 ): Array<BedrockTextBlock | BedrockCache.CachePointBlock> => {
+  if (text.trim().length === 0) return []
   const cachePoint = BedrockCache.block(breakpoints, cache)
   return cachePoint ? [{ text }, cachePoint] : [{ text }]
 }
@@ -271,7 +279,7 @@ const lowerToolResultContent = Effect.fnUntraced(function* (part: ToolResultPart
     return [{ text: ProviderShared.toolResultText(part) }]
   if (part.result.type === "json") return [{ json: part.result.value }]
 
-  const content: Array<BedrockToolResultContentItem> = []
+  const content: Array<BedrockToolResultContentItem | BedrockMedia.AudioBlock | BedrockMedia.VideoBlock> = []
   for (const item of part.result.value) {
     if (item.type === "text") {
       content.push({ text: item.text })
@@ -281,20 +289,6 @@ const lowerToolResultContent = Effect.fnUntraced(function* (part: ToolResultPart
     content.push(...media)
   }
   return content
-})
-
-const lowerToolResult = Effect.fnUntraced(function* (
-  part: ToolResultPart,
-  documentNames: Set<string>,
-  normalizeID: (id: string) => string,
-) {
-  return {
-    toolResult: {
-      toolUseId: normalizeID(part.id),
-      content: yield* lowerToolResultContent(part, documentNames),
-      status: part.result.type === "error" ? "error" : "success",
-    },
-  } satisfies BedrockToolResultBlock
 })
 
 // Keep Claude and Nova tool-result images inline; put other models' images beside the result.
@@ -307,21 +301,22 @@ const lowerMessages = Effect.fnUntraced(function* (request: LLMRequest, breakpoi
   const normalizeID = request.model.id.includes("mistral.") ? MistralToolID.normalizer(request) : (id: string) => id
   const metadataKey = request.model.api.metadataKey ?? request.model.provider
   const hoistImages = !keepToolImagesInline(request.model.id)
-  // Bedrock expects parallel tool results before any images hoisted beside them.
-  const pendingImages: BedrockMedia.ImageBlock[] = []
-  const flushImages = () => {
-    if (pendingImages.length === 0) return
+  // toolResult has no audio block, and Nova and GLM reject nested video. Keep parallel results before their media.
+  const pendingMedia: Array<BedrockMedia.ImageBlock | BedrockMedia.AudioBlock | BedrockMedia.VideoBlock> = []
+  const flushMedia = () => {
+    if (pendingMedia.length === 0) return
     const previous = messages.at(-1)
     if (previous?.role === "user")
-      messages[messages.length - 1] = { role: "user", content: [...previous.content, ...pendingImages] }
-    pendingImages.length = 0
+      messages[messages.length - 1] = { role: "user", content: [...previous.content, ...pendingMedia] }
+    pendingMedia.length = 0
   }
 
   for (const message of request.messages) {
-    if (message.role !== "tool") flushImages()
+    if (message.role !== "tool") flushMedia()
     if (message.role === "system") {
       const part = yield* ProviderShared.wrappedSystemUpdate("Bedrock Converse", message)
       const content = textWithCache(breakpoints, part.text, part.cache)
+      if (content.length === 0) continue
       const previous = messages.at(-1)
       if (previous?.role === "user")
         messages[messages.length - 1] = { role: "user", content: [...previous.content, ...content] }
@@ -338,8 +333,11 @@ const lowerMessages = Effect.fnUntraced(function* (request: LLMRequest, breakpoi
         }
         if (part.type === "media") {
           content.push(...(yield* BedrockMedia.lower(part, documentNames)))
+          const cachePoint = BedrockCache.block(breakpoints, part.cache)
+          if (cachePoint) content.push(cachePoint)
         }
       }
+      if (content.length === 0) continue
       const previous = messages.at(-1)
       if (previous?.role === "user")
         messages[messages.length - 1] = { role: "user", content: [...previous.content, ...content] }
@@ -373,6 +371,8 @@ const lowerMessages = Effect.fnUntraced(function* (request: LLMRequest, breakpoi
         }
         if (part.type === "tool-call") {
           content.push(lowerToolCall(part, normalizeID))
+          const cachePoint = BedrockCache.block(breakpoints, part.cache)
+          if (cachePoint) content.push(cachePoint)
         }
       }
       if (content.length > 0) messages.push({ role: "assistant", content })
@@ -381,22 +381,30 @@ const lowerMessages = Effect.fnUntraced(function* (request: LLMRequest, breakpoi
 
     const content: BedrockUserBlock[] = []
     for (const part of message.content) {
-      const result = yield* lowerToolResult(part, documentNames, normalizeID)
-      const images: BedrockMedia.ImageBlock[] = hoistImages
-        ? result.toolResult.content.filter((item) => "image" in item)
-        : []
-      const nonImageContent = result.toolResult.content.filter((item) => !("image" in item))
-      content.push(
-        images.length === 0
-          ? result
-          : {
-              toolResult: {
-                ...result.toolResult,
-                content: nonImageContent.length > 0 ? nonImageContent : [{ text: "See attached image." }],
-              },
-            },
-      )
-      pendingImages.push(...images)
+      const items = yield* lowerToolResultContent(part, documentNames)
+      const kept: BedrockToolResultContentItem[] = []
+      for (const item of items) {
+        if ("audio" in item || "video" in item || (hoistImages && "image" in item)) {
+          pendingMedia.push(item)
+          continue
+        }
+        kept.push(item)
+      }
+      if (kept.length === 0 && items.length > 0) {
+        const text = items.some((item) => "audio" in item)
+          ? "Audio retrieved."
+          : items.some((item) => "video" in item)
+            ? "Video retrieved."
+            : "See attached image."
+        kept.push({ text })
+      }
+      content.push({
+        toolResult: {
+          toolUseId: normalizeID(part.id),
+          content: kept,
+          status: part.result.type === "error" ? "error" : "success",
+        },
+      })
       const cachePoint = BedrockCache.block(breakpoints, part.cache)
       if (cachePoint) content.push(cachePoint)
     }
@@ -406,16 +414,14 @@ const lowerMessages = Effect.fnUntraced(function* (request: LLMRequest, breakpoi
     else messages.push({ role: "user", content })
   }
 
-  flushImages()
+  flushMedia()
   return messages
 })
 
 // System prompts share the cache-point convention: emit the text block, then
 // optionally a positional `cachePoint` marker.
 const lowerSystem = (breakpoints: BedrockCache.Breakpoints, system: ReadonlyArray<LLMRequest["system"][number]>) => {
-  const content = system
-    .filter((part) => part.text.length > 0)
-    .flatMap((part) => textWithCache(breakpoints, part.text, part.cache))
+  const content = system.flatMap((part) => textWithCache(breakpoints, part.text, part.cache))
   return content.length === 0 ? undefined : content
 }
 
@@ -431,10 +437,7 @@ const isHighReasoningEffort = Schema.is(
 )
 
 // Claude 4.6+ pairs effort with adaptive thinking; earlier Claude models take effort beside a manual budget.
-const supportsAdaptiveThinking = (model: LanguageModel) => {
-  const version = claudeVersion(model.id)
-  return version !== undefined && (version.major > 4 || (version.major === 4 && version.minor >= 6))
-}
+const supportsAdaptiveThinking = (model: LanguageModel) => claudeAtLeast(model.id, 4, 6)
 
 const effortFields = (model: LanguageModel, effort: string) => {
   if (model.id.includes("anthropic")) return { output_config: { effort } }
@@ -451,7 +454,7 @@ const Options = Schema.Struct({
       Schema.Struct({ type: Schema.Literal("enabled"), budgetTokens: Schema.Number }),
       Schema.Struct({
         type: Schema.Literal("adaptive"),
-        display: Schema.optional(ProviderShared.knownString<"summarized" | "omitted">()),
+        display: Schema.optional(ProviderShared.knownString<"summarized" | "omitted" | "titles" | "updates">()),
       }),
       Schema.Struct({ type: Schema.Literal("disabled") }),
     ]),
@@ -530,12 +533,16 @@ const fromRequest = Effect.fn("BedrockConverse.fromRequest")(function* (
       if (options.effort !== undefined && supportsAdaptiveThinking(request.model)) return { type: "adaptive" }
     })(),
   )
+  // Converse takes Anthropic betas in the body; emit the titles beta only when requested (HIPAA orgs reject it).
+  const betas = [
+    ...(thinking?.block_binding === undefined ? [] : [THINKING_BINDING_BETA]),
+    ...(thinking?.display === "titles" ? [THINKING_TITLES_BETA] : []),
+  ]
   const additionalModelRequestFields = {
     ...(request.topK === undefined ? {} : { top_k: request.topK }),
     ...(thinking === undefined ? {} : { thinking }),
     ...(options.effort === undefined ? {} : effortFields(request.model, options.effort)),
-    // Converse takes Anthropic betas in the body, and Bedrock rejects `block_binding` without this one.
-    ...(thinking?.block_binding === undefined ? {} : { anthropic_beta: [THINKING_BINDING_BETA] }),
+    ...(betas.length === 0 ? {} : { anthropic_beta: betas }),
   }
   // Bedrock-Claude shares Anthropic's 4-breakpoint cap. Spend the budget in
   // tools → system → messages order to favour the highest-impact prefixes.
@@ -888,6 +895,8 @@ export const protocol = Protocol.make({
   body: {
     from: fromRequest,
   },
+  nativeKeys: Object.keys(Options.fields),
+  nativeField: "additionalModelRequestFields",
   stream: {
     event: BedrockEventStream.Frame.pipe(Schema.decodeTo(BedrockEvent)),
     initial: (request) => ({
@@ -912,6 +921,13 @@ const path = ({ body }: EndpointInput<BedrockConverseBody>) =>
   `/model/${encodeURIComponent(body.modelId)}/converse-stream`
 
 /** The Bedrock Converse API, which any host binds with its own regional base URL and auth. */
-export const api = Api.http({ name: "converse", kind: "language", protocol, path, framing, cachePolicy: "auto" })
+export const api = Api.http({
+  name: "converse",
+  kind: "language",
+  protocol,
+  path,
+  framing,
+  capabilities: { cache: { explicit: true } },
+})
 
 export * as BedrockConverse from "./bedrock-converse.js"

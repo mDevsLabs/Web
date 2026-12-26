@@ -80,12 +80,32 @@ function readIfExists(rootDir, rel) {
   return fs.existsSync(full) ? fs.readFileSync(full) : null;
 }
 
+export function isPreservedPath(rel, preservePrefixes = []) {
+  for (const raw of preservePrefixes) {
+    const normalized = String(raw ?? "").replaceAll("\\", "/");
+    if (!normalized) continue;
+    if (normalized.endsWith("/")) {
+      const bare = normalized.slice(0, -1);
+      if (rel === bare || rel.startsWith(normalized)) return true;
+    } else if (rel === normalized || rel.startsWith(`${normalized}/`)) {
+      return true;
+    }
+  }
+  return false;
+}
+
+/**
+ * Fusion à 3 voies entre base, version locale et amont.
+ *
+ * @param {{ baseDir: string; oursDir: string; theirsDir: string; stageOutDir: string; targetLabel: string; preservePrefixes?: string[] }} options
+ */
 export function mergeThreeWay({
   baseDir,
   oursDir,
   theirsDir,
   stageOutDir,
   targetLabel,
+  preservePrefixes = [],
 }) {
   const baseFiles = new Set(listFilesRecursive(baseDir));
   const oursFiles = new Set(listFilesRecursive(oursDir));
@@ -119,6 +139,17 @@ export function mergeThreeWay({
 
   for (const rel of allPaths) {
     if (METADATA_FILES.has(rel)) continue;
+
+    if (isPreservedPath(rel, preservePrefixes)) {
+      const oursPreserved = oursFiles.has(rel)
+        ? readIfExists(oursDir, rel)
+        : null;
+      if (oursPreserved !== null) {
+        writeStaged(rel, oursPreserved);
+        identicalCount += 1;
+      }
+      continue;
+    }
 
     const baseBuf = baseFiles.has(rel) ? readIfExists(baseDir, rel) : null;
     const oursBuf = oursFiles.has(rel) ? readIfExists(oursDir, rel) : null;

@@ -14,7 +14,7 @@ import {
   agentTierFailureResponse,
   checkAgentAccess,
   checkAgentModelAccess,
-  checkAgentWeeklyQuota,
+  reserveAgentWeeklyQuota,
   resolveAgentReasoning,
 } from "@/lib/agent/gate";
 import { buildAgentOneShotInstructions } from "@/lib/agent/instructions";
@@ -48,8 +48,14 @@ import {
 } from "@/lib/ai/registry";
 import { MAI_SERVER_DIFFICULTIES_MESSAGE } from "@/lib/ai/server-error-message";
 import { toAgentToolId } from "@/lib/ai/tools/ids";
+import { BODY_LIMITS, readBoundedJsonBody } from "@/lib/api/bounded-body";
 import { errorResponse } from "@/lib/api/error-response";
 import { authenticateChatRequest, enforceChatRateLimit } from "@/lib/chat/auth";
+import {
+  buildChatContextSnapshot,
+  compactChatContext,
+  getChatContextSummary,
+} from "@/lib/chat/compaction";
 import { buildChatContext } from "@/lib/chat/context";
 import { loadMcpContext } from "@/lib/chat/mcp";
 import { buildMemoryContext } from "@/lib/chat/memory";
@@ -73,6 +79,7 @@ import {
 } from "@/lib/db/queries";
 import { ChatbotError } from "@/lib/errors";
 import { describeTools } from "@/lib/prompts/capabilities";
+import { PLAN_CLOUD_SYSTEM_PROMPT } from "@/lib/prompts/plan";
 import type { ChatMessage } from "@/lib/types";
 import { getTextFromMessage } from "@/lib/utils";
 import { type AgentRequestBody, agentRequestBodySchema } from "./schema";
@@ -111,13 +118,24 @@ export async function POST(request: Request) {
   let body: AgentRequestBody;
 
   try {
-    body = agentRequestBodySchema.parse(await request.json());
+    const bodyResult = await readBoundedJsonBody(
+      request,
+      BODY_LIMITS.RICH_CONTENT
+    );
+    if (!bodyResult.ok) {
+      return bodyResult.response;
+    }
+    body = agentRequestBodySchema.parse(bodyResult.data);
   } catch {
     return errorResponse("invalid_request", {
       message: "Requête Agent invalide.",
     });
   }
 
+  let quotaReservation: Awaited<
+    ReturnType<typeof reserveAgentWeeklyQuota>
+  > | null = null;
+  let quotaHandedOff = false;
   try {
     // Les notifications Agent (attente de réponse, approbation, fin de run)
     // sont branchées ici, une seule fois, avant tout run.
@@ -192,14 +210,16 @@ export async function POST(request: Request) {
       }
     }
 
-    // 3. Garde serveur : flag, forfait payant, quota hebdomadaire (S-01 DB).
-    const access = checkAgentAccess(auth);
+    // 3. Garde serveur : flag, forfait payant (Agent et Plan réservés à Plus/Pro/Max), quota hebdomadaire (S-01 DB).
+    const requestedMode = body.mode === "plan" ? "plan" : "agent";
+    const access = checkAgentAccess(auth, { mode: requestedMode });
     if (!access.allowed) {
       return access.response;
     }
-    const agentQuotaResponse = await checkAgentWeeklyQuota(auth);
-    if (agentQuotaResponse) {
-      return agentQuotaResponse;
+    const quotaCheck = await reserveAgentWeeklyQuota(auth);
+    quotaReservation = quotaCheck;
+    if (quotaCheck.response) {
+      return quotaCheck.response;
     }
     const { flags, tier } = access;
 
@@ -267,19 +287,28 @@ export async function POST(request: Request) {
       isGhostMode: false,
       message: (body.message as ChatMessage | undefined) ?? null,
       messages: (body.messages as ChatMessage[] | undefined) ?? null,
-      mode: "agent",
+      mode: requestedMode,
       pendingPrompt: null,
       persistIncomingMessage: false,
       projectId: body.projectId,
       selectedAgentId: body.assistantId ?? null,
-      selectedChatMode: "agent",
+      selectedChatMode: requestedMode,
       selectedChatModel: resolvedModel,
       selectedVisibilityType: body.visibility,
       skillId: body.skillId,
       skillParams: body.skillParams,
-      tags: ["agent"],
+      tags: [requestedMode],
       truncateAfterMessageId: body.truncateAfterMessageId ?? null,
     });
+
+    if (ctx.chat && ctx.chat.mode !== requestedMode) {
+      return errorResponse("invalid_request", {
+        message:
+          "Le mode d'une conversation est fixe : impossible de changer de mode sur ce fil.",
+        status: 409,
+      });
+    }
+    const isPlanMode = requestedMode === "plan";
 
     const memoryContext = await buildMemoryContext({
       effectiveAgentId: ctx.effectiveAgentId,
@@ -468,7 +497,7 @@ export async function POST(request: Request) {
     const selectedMcpServerIds = Array.from(
       new Set([...ctx.agentMcpServerIds, ...ctx.skillMcpServerIds])
     );
-    const baselineTools = filterToolsByFlags(
+    const rawBaselineTools = filterToolsByFlags(
       flags["agent.mcp"]
         ? [
             ...registeredTools,
@@ -484,6 +513,7 @@ export async function POST(request: Request) {
             })
               .then((mcp) =>
                 listMcpAgentTools({
+                  mcpToolFilter: ctx.skillMcpToolFilter,
                   serverIds: selectedMcpServerIds,
                   servers: mcp.userMcpServers,
                   userId: ctx.userId,
@@ -494,6 +524,16 @@ export async function POST(request: Request) {
         : registeredTools,
       flags
     );
+    // En mode Plan, seuls les outils strictement en lecture seule sont exposés.
+    // Défense en profondeur : les outils `computer*` sont également exclus
+    // explicitement pour tout compte `free` (en plus de `availability.tiers`).
+    const paidAccount = tier !== "free";
+    const tierFilteredTools = paidAccount
+      ? rawBaselineTools
+      : rawBaselineTools.filter((tool) => !tool.id.startsWith("computer"));
+    const baselineTools = isPlanMode
+      ? tierFilteredTools.filter((tool) => tool.permissions.readOnly === true)
+      : tierFilteredTools;
     const skillAgentToolIds = new Set(
       ctx.skillTools
         .filter((toolId) => toolId !== "mcp")
@@ -506,15 +546,25 @@ export async function POST(request: Request) {
 
     // Options one-shot du menu « + » (valides uniquement sur un envoi initial,
     // jamais sur une reprise où le plateau d'outils du run doit rester stable).
+    // En mode Plan : Tâches est activé de base et non désactivable, et les
+    // capacités de mutation/création média sont désactivées.
     const oneShotOptions = isContinuation
       ? null
-      : {
-          audio: body.audioEnabled === true,
-          image: body.imageEnabled === true,
-          memory: body.memoryEnabled === true,
-          tasks: body.tasksEnabled === true,
-          web: body.forceWeb === true,
-        };
+      : isPlanMode
+        ? {
+            audio: false,
+            image: false,
+            memory: false,
+            tasks: true,
+            web: body.forceWeb === true,
+          }
+        : {
+            audio: body.audioEnabled === true,
+            image: body.imageEnabled === true,
+            memory: body.memoryEnabled === true,
+            tasks: body.tasksEnabled === true,
+            web: body.forceWeb === true,
+          };
 
     let selectedTools: RegisteredAgentTool[];
     if (continuationSnapshot) {
@@ -588,6 +638,34 @@ export async function POST(request: Request) {
           selectedTools = [...selectedTools, tool];
         }
       }
+
+      // Transition Plan → Agent : garantir la présence des outils d'action VM
+      // (écriture, terminal, suppression avec approbation, navigateur) lorsque
+      // le compte est payant, sans laisser `toolMode: "auto"` ou le routeur LLM
+      // réduire le plateau aux seuls outils de lecture seule.
+      if (!isPlanMode && ctx.chat?.parentChatId && paidAccount) {
+        const planExecComputerToolIds = [
+          "computerfilelist",
+          "computerfileread",
+          "computerfilewrite",
+          "computerfiledelete",
+          "computerterminalexec",
+          "computerbrowseropen",
+          "computerbrowserclick",
+          "computerbrowsertype",
+          "computerbrowsersubmit",
+          "computerbrowserdownload",
+          "computerfilesendtothread",
+        ];
+        for (const toolId of planExecComputerToolIds) {
+          if (!selectedTools.some((selected) => selected.id === toolId)) {
+            const candidate = baselineTools.find((tool) => tool.id === toolId);
+            if (candidate) {
+              selectedTools = [...selectedTools, candidate];
+            }
+          }
+        }
+      }
     }
 
     const permissions = applyToolPermissions({
@@ -606,6 +684,32 @@ export async function POST(request: Request) {
     const approvalRequiredToolIds = flags["agent.approvals"]
       ? permissions.approvalRequiredToolIds
       : [];
+
+    if (!isPlanMode && ctx.chat?.parentChatId && paidAccount) {
+      const enabledIds = new Set(enabledTools.map((tool) => tool.id));
+      const missingActions = [
+        "computerfilewrite",
+        "computerfiledelete",
+        "computerterminalexec",
+      ].filter((id) => !enabledIds.has(id));
+      if (missingActions.length > 0) {
+        console.warn(
+          JSON.stringify({
+            approvalsFlag: flags["agent.approvals"],
+            chatId: ctx.id,
+            event: "plan_to_agent_missing_tools",
+            missingActions,
+            parentChatId: ctx.chat.parentChatId,
+            policyOverrides: Object.fromEntries(
+              missingActions.map((id) => [
+                id,
+                settings.toolPolicies?.[id] ?? null,
+              ])
+            ),
+          })
+        );
+      }
+    }
 
     if (enabledTools.length === 0) {
       return errorResponse("service_unavailable", {
@@ -645,8 +749,8 @@ export async function POST(request: Request) {
           status: "running",
           // Le plan, lui, existe pour tous les runs (il cadre les tâches
           // longues) ; seule l'option « Tâches » décide s'il est visible.
-          // Une reprise réutilise activeRun et n'enregistre rien de nouveau.
-          tasksEnabled: oneShotOptions?.tasks === true,
+          // En mode Plan, Tâches est toujours actif et non désactivable.
+          tasksEnabled: isPlanMode || oneShotOptions?.tasks === true,
           toolPolicySnapshot: permissions.snapshot,
           userId: ctx.userId,
         });
@@ -770,14 +874,73 @@ export async function POST(request: Request) {
 
     // Les options one-shot et la consigne de plan partagent un contrat unique ;
     // la route ne duplique plus les instructions selon le chemin d'envoi.
-    const oneShotInstructions = buildAgentOneShotInstructions(oneShotOptions);
+    const oneShotInstructions = buildAgentOneShotInstructions(oneShotOptions, {
+      planOnly: isPlanMode,
+    });
+
+    const planExecutionOverride =
+      !isPlanMode && ctx.chat?.parentChatId
+        ? (() => {
+            const availableActionIds = enabledTools
+              .map((t) => t.id)
+              .filter((id) =>
+                [
+                  "computerfilewrite",
+                  "computerfiledelete",
+                  "computerterminalexec",
+                  "computerbrowseropen",
+                  "computerbrowserclick",
+                  "computerbrowsertype",
+                  "computerbrowsersubmit",
+                ].includes(id)
+              );
+            const listLabel =
+              availableActionIds.length > 0
+                ? availableActionIds.map((id) => `\`${id}\``).join(", ")
+                : "aucun outil d'action VM actif";
+            return `TRANSITION PLAN → AGENT : cette conversation exécute un plan préparé précédemment en mode Plan. Tu N'ES PLUS en mode lecture seule. Outils d'action VM effectivement actifs dans ce tour : ${listLabel}. Ignore toute mention « lecture seule », « aucun droit d'écriture » ou « commande théorique » issue du texte du plan source et appelle directement les outils (la suppression via \`computerfiledelete\` déclenche une demande d'approbation utilisateur).`;
+          })()
+        : null;
+
+    let chatContextSummaryBlock: string | null = null;
+    if (ctx.id) {
+      const ctxSnap = await buildChatContextSnapshot({
+        chatId: ctx.id,
+        explicitContextWindow: capabilities.contextWindow,
+        modelId: ctx.chatModel,
+        userId: ctx.userId,
+      }).catch(() => null);
+      if (ctxSnap?.shouldAutoCompact) {
+        await compactChatContext({
+          chatId: ctx.id,
+          mode: isPlanMode ? "plan" : "agent",
+          modelId: ctx.chatModel,
+          sessionToken: ctx.sessionToken,
+          userId: ctx.userId,
+        }).catch(() => null);
+      }
+      const existingSummary = await getChatContextSummary({
+        chatId: ctx.id,
+        userId: ctx.userId,
+      }).catch(() => null);
+      if (existingSummary?.summary?.trim()) {
+        chatContextSummaryBlock = `Résumé compacté des échanges précédents (conservés dans l'interface) :\n${existingSummary.summary.trim()}`;
+      }
+    }
 
     const agentContext = await buildAgentContext({
       assistantInstructions: ctx.agentInstructions,
       attachments,
       autonomy,
       chatInstructions:
-        [ctx.chatCustomInstructions, oneShotInstructions, resumeSummary]
+        [
+          isPlanMode ? PLAN_CLOUD_SYSTEM_PROMPT : null,
+          planExecutionOverride,
+          ctx.chatCustomInstructions,
+          oneShotInstructions,
+          chatContextSummaryBlock,
+          resumeSummary,
+        ]
           .filter(Boolean)
           .join("\n\n") || null,
       contextWindow: capabilities.contextWindow,
@@ -842,10 +1005,12 @@ export async function POST(request: Request) {
       firstUserMessageForTitle: ctx.firstUserMessageForTitle,
       flags,
       isContinuation,
+      mode: isPlanMode ? "plan" : "agent",
       model,
       modelId: resolvedModel,
       plan,
       projectId: ctx.effectiveProjectId ?? null,
+      quotaReservation,
       // Niveau transmis au fournisseur. `null` = on n'envoie rien : le modèle
       // applique son propre défaut, et `reasoningLevel` reste l'intention
       // enregistrée. Les deux diffèrent dès que le modèle expose moins de
@@ -869,19 +1034,24 @@ export async function POST(request: Request) {
       startToolCallCount: activeRun?.toolCallCount ?? 0,
       supportsToolChoice: resolvedEntry.capabilities.toolChoice,
       task,
-      // Sur une reprise, la valeur vient du run d'origine : l'option a été
-      // décidée à l'envoi initial, pas à chaque question posée en cours de route.
-      tasksEnabled: activeRun?.tasksEnabled ?? oneShotOptions?.tasks === true,
+      // Sur une reprise, la valeur vient du run d'origine (ou toujours true en Plan).
+      tasksEnabled:
+        isPlanMode || activeRun?.tasksEnabled || oneShotOptions?.tasks === true,
       tier,
       tools: enabledTools,
       truncateAfterMessageId: body.truncateAfterMessageId ?? null,
+      regenerateVariant: body.regenerateVariant ?? null,
 
       userEmail: ctx.userEmail,
       userId: ctx.userId,
     });
 
+    quotaHandedOff = true;
     return createAgentStreamResponse({ chatId: ctx.id, stream });
   } catch (error) {
+    if (!quotaHandedOff) {
+      await quotaReservation?.release();
+    }
     if (error instanceof ChatbotError) {
       return error.toResponse();
     }
@@ -889,5 +1059,9 @@ export async function POST(request: Request) {
     return errorResponse("internal_error", {
       message: MAI_SERVER_DIFFICULTIES_MESSAGE,
     });
+  } finally {
+    if (!quotaHandedOff) {
+      await quotaReservation?.release();
+    }
   }
 }

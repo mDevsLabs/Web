@@ -18,9 +18,9 @@ import {
 } from "@mdevs/icons";
 import Image from "next/image";
 import { useEffect, useState } from "react";
-import { toast } from "react-hot-toast";
 import { useAuth } from "@/components/site/auth-provider";
-import Link from "@/components/site/router";
+import { HostLink } from "@/components/site/router";
+import { toast } from "@/components/site/ui/toast-provider";
 import { formatDisplayDate } from "@/lib/site/date-format";
 
 export type Comment = {
@@ -43,12 +43,12 @@ interface ShareButtonsProps {
 export function ShareButtons({ title, description, url }: ShareButtonsProps) {
   return (
     <div className="mt-12 pt-8 border-t border-black/5">
-      <h3 className="text-lg font-semibold text-slate-900 mb-4">
+      <h3 className="text-lg font-semibold text-slate-900 dark:text-zinc-100 mb-4">
         Partager cet article
       </h3>
       <div className="flex flex-wrap gap-3">
         <button
-          className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/40 backdrop-blur-md border border-white/60 shadow-sm hover:shadow-md transition-all text-sm font-medium text-slate-700 hover:text-slate-900"
+          className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/40 backdrop-blur-md border border-white/60 shadow-sm hover:shadow-md transition-all text-sm font-medium text-slate-700 hover:text-slate-900 dark:bg-zinc-900/60 dark:border-zinc-700/60 dark:text-zinc-200 dark:hover:text-white"
           onClick={async () => {
             if (navigator.share) {
               try {
@@ -57,7 +57,7 @@ export function ShareButtons({ title, description, url }: ShareButtonsProps) {
                 // Partage annulé par l'utilisateur : rien à signaler.
               }
             } else {
-              toast.error("Partage non supporté sur cet appareil");
+              toast.error("Partage non pris en charge sur cet appareil");
             }
           }}
           type="button"
@@ -66,7 +66,7 @@ export function ShareButtons({ title, description, url }: ShareButtonsProps) {
           Partager
         </button>
         <a
-          className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/40 backdrop-blur-md border border-white/60 shadow-sm hover:shadow-md transition-all text-sm font-medium text-slate-700 hover:text-[#1DA1F2]"
+          className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/40 backdrop-blur-md border border-white/60 shadow-sm hover:shadow-md transition-all text-sm font-medium text-slate-700 hover:text-[#1DA1F2] dark:bg-zinc-900/60 dark:border-zinc-700/60 dark:text-zinc-200"
           href={`https://twitter.com/intent/tweet?text=${encodeURIComponent(title)}&url=${encodeURIComponent(url)}`}
           rel="noopener noreferrer"
           target="_blank"
@@ -75,7 +75,7 @@ export function ShareButtons({ title, description, url }: ShareButtonsProps) {
           Twitter/X
         </a>
         <a
-          className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/40 backdrop-blur-md border border-white/60 shadow-sm hover:shadow-md transition-all text-sm font-medium text-slate-700 hover:text-[#1877F2]"
+          className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/40 backdrop-blur-md border border-white/60 shadow-sm hover:shadow-md transition-all text-sm font-medium text-slate-700 hover:text-[#1877F2] dark:bg-zinc-900/60 dark:border-zinc-700/60 dark:text-zinc-200"
           href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}`}
           rel="noopener noreferrer"
           target="_blank"
@@ -84,7 +84,7 @@ export function ShareButtons({ title, description, url }: ShareButtonsProps) {
           Facebook
         </a>
         <a
-          className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/40 backdrop-blur-md border border-white/60 shadow-sm hover:shadow-md transition-all text-sm font-medium text-slate-700 hover:text-[#0A66C2]"
+          className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/40 backdrop-blur-md border border-white/60 shadow-sm hover:shadow-md transition-all text-sm font-medium text-slate-700 hover:text-[#0A66C2] dark:bg-zinc-900/60 dark:border-zinc-700/60 dark:text-zinc-200"
           href={`https://www.linkedin.com/sharing/share-plugin/?url=${encodeURIComponent(url)}&title=${encodeURIComponent(title)}&summary=${encodeURIComponent(description || "")}`}
           rel="noopener noreferrer"
           target="_blank"
@@ -93,7 +93,7 @@ export function ShareButtons({ title, description, url }: ShareButtonsProps) {
           LinkedIn
         </a>
         <a
-          className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/40 backdrop-blur-md border border-white/60 shadow-sm hover:shadow-md transition-all text-sm font-medium text-slate-700 hover:text-[#E4405F]"
+          className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/40 backdrop-blur-md border border-white/60 shadow-sm hover:shadow-md transition-all text-sm font-medium text-slate-700 hover:text-[#E4405F] dark:bg-zinc-900/60 dark:border-zinc-700/60 dark:text-zinc-200"
           href={`https://www.instagram.com/share?url=${encodeURIComponent(url)}`}
           rel="noopener noreferrer"
           target="_blank"
@@ -102,7 +102,7 @@ export function ShareButtons({ title, description, url }: ShareButtonsProps) {
           Instagram
         </a>
         <a
-          className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/40 backdrop-blur-md border border-white/60 shadow-sm hover:shadow-md transition-all text-sm font-medium text-slate-700 hover:text-[#FF0000]"
+          className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/40 backdrop-blur-md border border-white/60 shadow-sm hover:shadow-md transition-all text-sm font-medium text-slate-700 hover:text-[#FF0000] dark:bg-zinc-900/60 dark:border-zinc-700/60 dark:text-zinc-200"
           href={`https://www.youtube.com/share?url=${encodeURIComponent(url)}`}
           rel="noopener noreferrer"
           target="_blank"
@@ -111,7 +111,7 @@ export function ShareButtons({ title, description, url }: ShareButtonsProps) {
           YouTube
         </a>
         <button
-          className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/40 backdrop-blur-md border border-white/60 shadow-sm hover:shadow-md transition-all text-sm font-medium text-slate-700 hover:text-slate-900"
+          className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/40 backdrop-blur-md border border-white/60 shadow-sm hover:shadow-md transition-all text-sm font-medium text-slate-700 hover:text-slate-900 dark:bg-zinc-900/60 dark:border-zinc-700/60 dark:text-zinc-200 dark:hover:text-white"
           onClick={async () => {
             try {
               await navigator.clipboard.writeText(url);
@@ -190,24 +190,24 @@ function CommentForm({
     <form className="space-y-4 mb-8 relative" onSubmit={handleSubmit}>
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         <div>
-          <label className="block text-sm font-medium text-slate-700 mb-2">
+          <label className="block text-sm font-medium text-slate-700 dark:text-zinc-300 mb-2">
             Nom
           </label>
           <input
             aria-label="Nom d'utilisateur du compte"
-            className="w-full px-3 py-2 rounded-lg border border-slate-200 bg-slate-50 text-slate-700 cursor-not-allowed"
+            className="w-full px-3 py-2 rounded-lg border border-slate-200 bg-slate-50 text-slate-700 cursor-not-allowed dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-300"
             readOnly
             type="text"
             value={authorName}
           />
         </div>
         <div>
-          <label className="block text-sm font-medium text-slate-700 mb-2">
-            Email
+          <label className="block text-sm font-medium text-slate-700 dark:text-zinc-300 mb-2">
+            E-mail
           </label>
           <input
-            aria-label="Email du compte"
-            className="w-full px-3 py-2 rounded-lg border border-slate-200 bg-slate-50 text-slate-700 cursor-not-allowed"
+            aria-label="E-mail du compte"
+            className="w-full px-3 py-2 rounded-lg border border-slate-200 bg-slate-50 text-slate-700 cursor-not-allowed dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-300"
             readOnly
             type="email"
             value={authorEmail}
@@ -216,13 +216,13 @@ function CommentForm({
       </div>
 
       <div>
-        <label className="block text-sm font-medium text-slate-700 mb-2">
+        <label className="block text-sm font-medium text-slate-700 dark:text-zinc-300 mb-2">
           Note (optionnel)
         </label>
         <div className="flex gap-2">
           {[1, 2, 3, 4, 5].map((value) => (
             <button
-              className={`w-10 h-10 rounded-full border-2 transition-colors ${value <= rating ? "bg-orange-500 border-orange-500 text-white" : "bg-white border-slate-300 hover:bg-orange-50"}`}
+              className={`w-10 h-10 rounded-full border-2 transition-colors ${value <= rating ? "bg-orange-500 border-orange-500 text-white" : "bg-white border-slate-300 hover:bg-orange-50 dark:bg-zinc-900 dark:border-zinc-700 dark:text-zinc-200 dark:hover:bg-orange-950/40"}`}
               key={value}
               onClick={() => setRating(value)}
               type="button"
@@ -234,11 +234,11 @@ function CommentForm({
       </div>
 
       <div>
-        <label className="block text-sm font-medium text-slate-700 mb-2">
+        <label className="block text-sm font-medium text-slate-700 dark:text-zinc-300 mb-2">
           Commentaire
         </label>
         <textarea
-          className="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-slate-900 focus:outline-none focus:ring-2 focus:ring-orange-500 resize-none"
+          className="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-slate-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-orange-500 resize-none dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100 dark:placeholder:text-zinc-400"
           onChange={(e) => setMessage(e.target.value)}
           placeholder="Partagez votre avis..."
           required
@@ -375,7 +375,7 @@ function CommentItem({
       return (
         <Image
           alt={comment.name}
-          className="w-12 h-12 rounded-full object-cover border-2 border-orange-200 bg-white"
+          className="w-12 h-12 rounded-full object-cover border-2 border-orange-200 bg-white dark:border-orange-500/40 dark:bg-zinc-900"
           height={48}
           src={comment.avatar}
           unoptimized
@@ -407,20 +407,26 @@ function CommentItem({
   };
 
   return (
-    <div className="bg-white/40 backdrop-blur-md border border-white/60 rounded-2xl p-6 transition-all hover:shadow-md">
+    <div className="bg-white/40 backdrop-blur-md border border-white/60 rounded-2xl p-6 transition-all hover:shadow-md dark:bg-zinc-900/60 dark:border-zinc-800">
       <div className="flex items-start gap-4 mb-4">
         {getAvatarElement()}
         <div className="flex-1">
           <div className="flex items-center justify-between mb-1">
-            <h4 className="font-semibold text-slate-900">{comment.name}</h4>
-            <span className="text-xs text-slate-500">
+            <h4 className="font-semibold text-slate-900 dark:text-zinc-100">
+              {comment.name}
+            </h4>
+            <span className="text-xs text-slate-500 dark:text-zinc-400">
               {formatDate(comment.timestamp)}
             </span>
           </div>
-          <p className="text-sm text-slate-500 mb-2">{comment.email}</p>
+          <p className="text-sm text-slate-500 mb-2 dark:text-zinc-400">
+            {comment.email}
+          </p>
           {comment.rating && (
             <div className="flex items-center gap-1 mb-2">
-              <span className="text-sm text-slate-600">Note:</span>
+              <span className="text-sm text-slate-600 dark:text-zinc-400">
+                Note:
+              </span>
               <div className="flex gap-1">
                 {[...new Array(5)].map((_, i) => (
                   <ThumbsUp
@@ -434,18 +440,20 @@ function CommentItem({
         </div>
       </div>
 
-      <p className="text-slate-700 mb-4 leading-relaxed">{comment.message}</p>
+      <p className="text-slate-700 mb-4 leading-relaxed dark:text-zinc-300">
+        {comment.message}
+      </p>
 
-      <div className="flex items-center gap-4 pt-4 border-t border-slate-200">
+      <div className="flex items-center gap-4 pt-4 border-t border-slate-200 dark:border-zinc-800">
         <button
-          className={`flex items-center gap-2 px-3 py-1 rounded-full transition-colors text-sm ${hasVoted === "helpful" ? "text-orange-500 bg-orange-100" : hasVoted === "unhelpful" ? "text-slate-400" : "text-slate-600 hover:bg-slate-100"}`}
+          className={`flex items-center gap-2 px-3 py-1 rounded-full transition-colors text-sm ${hasVoted === "helpful" ? "text-orange-500 bg-orange-100 dark:bg-orange-500/20 dark:text-orange-300" : hasVoted === "unhelpful" ? "text-slate-400 dark:text-zinc-500" : "text-slate-600 hover:bg-slate-100 dark:text-zinc-300 dark:hover:bg-zinc-800"}`}
           onClick={handleHelpful}
         >
           <ThumbsUp className="w-4 h-4" />
           Utile ({helpfulCount})
         </button>
         <button
-          className={`flex items-center gap-2 px-3 py-1 rounded-full transition-colors text-sm ${hasVoted === "unhelpful" ? "text-slate-500 bg-slate-100" : hasVoted === "helpful" ? "text-slate-400" : "text-slate-600 hover:bg-slate-100"}`}
+          className={`flex items-center gap-2 px-3 py-1 rounded-full transition-colors text-sm ${hasVoted === "unhelpful" ? "text-slate-500 bg-slate-100 dark:bg-zinc-800 dark:text-zinc-200" : hasVoted === "helpful" ? "text-slate-400 dark:text-zinc-500" : "text-slate-600 hover:bg-slate-100 dark:text-zinc-300 dark:hover:bg-zinc-800"}`}
           onClick={handleUnhelpful}
         >
           <ThumbsDown className="w-4 h-4" />
@@ -453,7 +461,7 @@ function CommentItem({
         </button>
         {onEdit && (
           <button
-            className="flex items-center gap-2 px-3 py-1 rounded-full text-slate-600 hover:bg-slate-100 transition-colors text-sm"
+            className="flex items-center gap-2 px-3 py-1 rounded-full text-slate-600 hover:bg-slate-100 transition-colors text-sm dark:text-zinc-300 dark:hover:bg-zinc-800"
             onClick={() => onEdit(comment)}
           >
             <Edit className="w-4 h-4" />
@@ -462,7 +470,7 @@ function CommentItem({
         )}
         {onDelete && (
           <button
-            className="flex items-center gap-2 px-3 py-1 rounded-full text-slate-600 hover:bg-red-100 transition-colors text-sm"
+            className="flex items-center gap-2 px-3 py-1 rounded-full text-slate-600 hover:bg-red-100 transition-colors text-sm dark:text-zinc-300 dark:hover:bg-red-950/50 dark:hover:text-red-300"
             onClick={() => {
               onDelete(commentId);
               toast.success("Commentaire supprimé !");
@@ -483,7 +491,7 @@ export function CommentSection({ articleSlug }: { articleSlug: string }) {
   const [editingComment, setEditingComment] = useState<Comment | null>(null);
   const [hydrated, setHydrated] = useState(false);
 
-  const nextPath = `/news/${articleSlug}`;
+  const nextPath = `/site/news/${articleSlug}`;
 
   useEffect(() => {
     const storedComments = localStorage.getItem(`comments_${articleSlug}`);
@@ -559,15 +567,19 @@ export function CommentSection({ articleSlug }: { articleSlug: string }) {
     <div className="mt-16">
       <div className="flex items-center justify-between mb-8">
         <div>
-          <h3 className="text-2xl font-bold text-slate-900 mb-2 flex items-center gap-2">
+          <h3 className="text-2xl font-bold text-slate-900 mb-2 flex items-center gap-2 dark:text-zinc-100">
             <MessageCircle className="w-6 h-6 text-orange-500" />
             Commentaires ({comments.length})
           </h3>
-          <p className="text-slate-600">Partagez votre avis sur cet article</p>
+          <p className="text-slate-600 dark:text-zinc-400">
+            Partagez votre avis sur cet article
+          </p>
         </div>
         {comments.length > 0 && (
           <div className="text-right">
-            <div className="text-sm text-slate-600 mb-1">Note moyenne</div>
+            <div className="text-sm text-slate-600 mb-1 dark:text-zinc-400">
+              Note moyenne
+            </div>
             <div className="flex items-center gap-2">
               <div className="flex gap-1">
                 {[...new Array(5)].map((_, i) => (
@@ -577,7 +589,7 @@ export function CommentSection({ articleSlug }: { articleSlug: string }) {
                   />
                 ))}
               </div>
-              <span className="font-semibold text-slate-900">
+              <span className="font-semibold text-slate-900 dark:text-zinc-100">
                 {avgRating.toFixed(1)}/5
               </span>
             </div>
@@ -586,7 +598,7 @@ export function CommentSection({ articleSlug }: { articleSlug: string }) {
       </div>
 
       {authLoading ? (
-        <div className="mb-8 p-6 rounded-2xl bg-white/40 border border-white/60 text-slate-500 text-sm">
+        <div className="mb-8 p-6 rounded-2xl bg-white/40 border border-white/60 text-slate-500 text-sm dark:bg-zinc-900/60 dark:border-zinc-800 dark:text-zinc-400">
           Chargement de la session…
         </div>
       ) : isAuthenticated && user ? (
@@ -599,29 +611,29 @@ export function CommentSection({ articleSlug }: { articleSlug: string }) {
           onUpdateComment={updateComment}
         />
       ) : (
-        <div className="mb-8 p-6 rounded-2xl bg-white/40 backdrop-blur-md border border-white/60 text-center space-y-4">
-          <p className="text-slate-700 font-medium">
+        <div className="mb-8 p-6 rounded-2xl bg-white/40 backdrop-blur-md border border-white/60 text-center space-y-4 dark:bg-zinc-900/60 dark:border-zinc-800">
+          <p className="text-slate-700 font-medium dark:text-zinc-200">
             Connectez-vous avec votre compte mAI pour commenter.
           </p>
-          <p className="text-sm text-slate-500">
+          <p className="text-sm text-slate-500 dark:text-zinc-400">
             Votre e-mail et nom d&apos;utilisateur seront associés au
             commentaire.
           </p>
           <div className="flex flex-wrap justify-center gap-3">
-            <Link
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-purple-600 hover:bg-purple-500 text-white text-sm font-semibold transition-colors"
-              href={`/account/login?next=${encodeURIComponent(nextPath)}`}
+            <HostLink
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-zinc-900 hover:bg-zinc-700 text-white text-sm font-semibold transition-colors"
+              href={`/login?redirectUrl=${encodeURIComponent(nextPath)}`}
             >
               <LogIn className="w-4 h-4" />
               Se connecter
-            </Link>
-            <Link
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-purple-200 bg-purple-50 hover:bg-purple-100 text-purple-700 text-sm font-semibold transition-colors"
-              href={`/account/register?next=${encodeURIComponent(nextPath)}`}
+            </HostLink>
+            <HostLink
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-zinc-200 bg-zinc-50 hover:bg-zinc-100 text-zinc-800 text-sm font-semibold transition-colors"
+              href={`/register?redirectUrl=${encodeURIComponent(nextPath)}`}
             >
               <UserPlus className="w-4 h-4" />
               Créer un compte
-            </Link>
+            </HostLink>
           </div>
         </div>
       )}
@@ -639,13 +651,13 @@ export function CommentSection({ articleSlug }: { articleSlug: string }) {
           ))}
         </div>
       ) : (
-        <div className="text-center py-12 bg-white/40 backdrop-blur-md border border-white/60 rounded-2xl">
+        <div className="text-center py-12 bg-white/40 backdrop-blur-md border border-white/60 rounded-2xl dark:bg-zinc-900/60 dark:border-zinc-800">
           <MessageCircle className="w-12 h-12 text-slate-400 mx-auto mb-4" />
           <h4 className="text-lg font-medium text-slate-700 mb-2">
             Soyez le premier à commenter
           </h4>
-          <p className="text-slate-500">
-            Partagez vos thoughts et aidez les autres à découvrir cet article
+          <p className="text-zinc-600">
+            Partagez votre avis et échangez avec les autres lecteurs.
           </p>
         </div>
       )}

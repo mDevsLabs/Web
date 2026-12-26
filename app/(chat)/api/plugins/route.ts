@@ -1,4 +1,6 @@
+import { unstable_rethrow } from "next/navigation";
 import { z } from "zod";
+import { BODY_LIMITS, readBoundedJsonBody } from "@/lib/api/bounded-body";
 import {
   errorResponse,
   logError,
@@ -52,6 +54,7 @@ export async function GET() {
       }
     );
   } catch (error) {
+    unstable_rethrow(error);
     logError("GET /api/plugins", error);
     return errorResponse("internal_error");
   }
@@ -66,7 +69,14 @@ export async function POST(request: Request) {
 
   try {
     await enforceChatRateLimit(request, userId);
-    const json = await request.json();
+    const bodyResult = await readBoundedJsonBody(
+      request,
+      BODY_LIMITS.STANDARD_CRUD
+    );
+    if (!bodyResult.ok) {
+      return bodyResult.response;
+    }
+    const json = bodyResult.data;
     const parsed = installPluginSchema.parse(json);
 
     const manifest = getPluginManifest(parsed.pluginId);

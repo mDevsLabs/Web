@@ -1,12 +1,8 @@
-import { DialogGoUpsell } from "../../component/dialog-go-upsell"
-import { DialogSessionRename } from "../../component/dialog-session-rename"
 import { serverFileExists } from "../../component/media/file"
-import { viewerMedia } from "../../component/media/model"
 import { useMediaSources } from "../../component/media/source"
 import { Prompt, type PromptRef } from "../../component/prompt"
-import { appendToSessionPrompt, clearRestoredSessionPrompt } from "../../component/prompt/draft-stash"
-import { useUsageAlerts } from "../../component/usage"
-import { useConfig, useSessionFindExperiment } from "../../config"
+import { appendToSessionPrompt } from "../../component/prompt/draft-stash"
+import { useConfig } from "../../config"
 import { useRichMedia } from "../../config/flag"
 import { useArgs } from "../../context/args"
 import { useClient } from "../../context/client"
@@ -24,14 +20,12 @@ import { useTuiPaths } from "../../context/runtime"
 import { useSessionTabs, type ScrollAnchor } from "../../context/session-tabs"
 import { useStorage } from "../../context/storage"
 import { useTheme } from "../../context/theme"
-import { nextThinkingMode, type ThinkingMode } from "../../context/thinking"
+import { type ThinkingMode } from "../../context/thinking"
 import parsers from "../../parsers-config"
 import { Slot } from "../../plugin/render"
 import { type ProjectedPrompt } from "../../prompt/codec"
 import { usePromptRestore } from "../../prompt/restore"
 import { useDialog } from "../../ui/dialog"
-import { DialogExportOptions } from "../../ui/dialog-export-options"
-import { DialogExportResult } from "../../ui/dialog-export-result"
 import { DialogSelect } from "../../ui/dialog-select"
 import { useToast } from "../../ui/toast"
 import { errorMessage } from "../../util/error"
@@ -41,9 +35,7 @@ import { createSingleFlight } from "../../util/single-flight"
 import { containsAnchor, createTimelineAnchors, groupID } from "./anchors"
 import { Composer } from "./composer"
 import { busyCounts, busyTab } from "./composer/tabs"
-import { DialogFork } from "./dialog-fork"
-import { DialogTimeline } from "./dialog-timeline"
-import { findMatches, findParts, findPattern, sameFindMatch, type FindMatch } from "./find"
+import { sameFindMatch } from "./find"
 import { FindBar } from "./find-view"
 import { FormPrompt } from "./form"
 import { createSessionGallery, galleryMessages } from "./gallery"
@@ -53,24 +45,27 @@ import { SessionLocationMissing } from "./location-missing"
 import { findMessageBoundary, messageNavigationSlack } from "./message-navigation"
 import { SessionRowView, BackgroundToolHint, RevertMessage } from "./messages"
 import { rowsAfter, rowsBefore, rowWeight } from "./mount-budget"
-import { freeLimitReset, QueuedPromptDock } from "./notices"
-import { formatSessionTranscript } from "./parse"
+import { QueuedPromptDock } from "./notices"
 import { PermissionPrompt } from "./permission"
 import { context, type PendingAction } from "./render-context"
-import { completeGroupBoundary, createSessionRows, messageBoundaryIDs } from "./rows"
-import { type SessionMessageUser, type PermissionRequest } from "@mdevs/mai-client"
+import { completeGroupBoundary, createSessionRows, messageBoundaryIDs, type SessionRow } from "./rows"
+import { type PermissionRequest } from "@mdevs/mai-client"
 import { SessionTurn } from "@mdevs/mai-util/session-turn"
 import { ScrollBoxRenderable, addDefaultParsers } from "@opentui/core"
-import { useRenderer, useTerminalDimensions } from "@opentui/solid"
+import { useRenderer } from "@opentui/solid"
+import { useTerminalDimensions } from "../../util/terminal-dimensions"
 import { mkdir, writeFile } from "node:fs/promises"
-import { EOL, tmpdir } from "node:os"
 import path from "node:path"
 import { batch, createEffect, createMemo, createSignal, For, Match, on, onCleanup, Show, Switch } from "solid-js"
-import { createStore, reconcile } from "solid-js/store"
+import { createStore } from "solid-js/store"
 
 import { NAVIGATION_SLACK_ID, TRANSCRIPT_BACKFILL_CHUNK, TRANSCRIPT_TAIL_ROWS } from "./constants"
 
+import { createSessionFind, registerSessionUpsell } from "./session-find"
+import { createSessionCommands } from "./session-commands"
+
 export { InlineToolRow, toolDisplay } from "./message-parts"
+export { ExecuteCallSummaryRow } from "./execute"
 export { executeCallSummary } from "../../util/tool-display"
 export { genericToolSummary, subagentModelLabel } from "./tools"
 export {
@@ -202,8 +197,8 @@ export function Session(props: {
   const disabled = createMemo(() => promptedPermissions().length > 0 || forms().length > 0)
 
   const renderer = useRenderer()
-  // Registered before useTerminalDimensions, so off-screen rows unmount before anything reads the new size.
-  renderer.on("resize", windowTranscript)
+  // Prepended so off-screen rows unmount before the shared terminal dimensions, and anything reading them, update.
+  renderer.prependListener("resize", windowTranscript)
   onCleanup(() => renderer.off("resize", windowTranscript))
   const dimensions = useTerminalDimensions()
   const thinkingMode = createMemo<ThinkingMode>(() => config.session?.thinking ?? "hide")
@@ -213,7 +208,7 @@ export function Session(props: {
   const groupExploration = createMemo(() => config.session?.grouping !== "none")
   const verbosity = createMemo(() => config.session?.verbosity ?? defaultVerbosity)
   // High opens exploration and instruction summaries by default; everything else starts collapsed.
-  const groupExpanded = (groupID: string, kind: GroupKind) =>
+  const groupExpanded = (groupID: string, kind: GroupKind | "compaction") =>
     sessionTabs.groupExpanded(sessionID, groupID) ??
     (verbosity() === "high" && (kind === "exploration" || kind === "instructions"))
   const groupedKind = (kind: GroupKind) =>
@@ -252,6 +247,7 @@ export function Session(props: {
   })
   const editor = useEditorContext()
   const [rowsSynced, setRowsSynced] = createSignal(false)
+  let pendingWindow: { oldest?: string; first?: SessionRow; start: number; end?: number } | undefined
   const rows = createSessionRows(
     () => route.sessionID,
     (id) => {
@@ -259,6 +255,16 @@ export function Session(props: {
     },
     // A scroll-triggered history load joins this boundary load instead of publishing its own page.
     () => pinAbove(),
+    (delta) => {
+      const window = pendingWindow
+      if (!window || messages()[0]?.id === window.oldest) return
+      pendingWindow = undefined
+      const index = window.first ? rows.indexOf(window.first) : -1
+      const shift = index >= 0 ? index - window.start : delta
+      if (shift <= 0) return
+      setHiddenRows(window.start + shift)
+      if (window.end !== undefined) setVisibleRowsEnd(window.end + shift)
+    },
   )
   const boundaries = createMemo(() => messageBoundaryIDs(rows, messages()))
   const anchors = createTimelineAnchors()
@@ -629,135 +635,25 @@ export function Session(props: {
     sent = true
     current.submit()
   })
+
   const dialog = useDialog()
   const storage = useStorage()
-  const [goUpsell, updateGoUpsell] = storage.store<{ lastSeenAt?: number; dontShow?: boolean }>("go-upsell", {
-    initial: {},
-  })
-  const [goUpsellMemory, updateGoUpsellMemory] = storage.memory<{ lastSeenAt?: number; dontShow?: boolean }>(
-    "go-upsell",
-    { initial: {} },
-  )
-  const handledLimits = new Set<string>()
-  useUsageAlerts(() => route.sessionID)
   let sessionDisposed = false
   onCleanup(() => {
     sessionDisposed = true
   })
-  // Restore the prompt when the free allowance, an MaiCode Go limit or Go's standing stops it, and offer MaiCode Go on
-  // the first free allowance hit in a day.
-  onCleanup(
-    data.on("session.step.failed", async (event) => {
-      const type = event.data.error.type
-      if (event.data.sessionID !== route.sessionID) return
-      if (type !== "provider.free-limit" && type !== "provider.go-limit" && type !== "provider.go-access") return
-      if (handledLimits.has(event.data.assistantMessageID)) return
-      handledLimits.add(event.data.assistantMessageID)
-      const empty = (ref: PromptRef | undefined): ref is PromptRef =>
-        !!ref &&
-        !ref.current.text.trim() &&
-        !ref.current.files?.length &&
-        !ref.current.agents?.length &&
-        !ref.current.skills?.length &&
-        !ref.current.pasted.length
-      if (!empty(prompt())) return
-      const list = messages()
-      const end = list.findIndex((item) => item.id === event.data.assistantMessageID)
-      let recalled: SessionMessageUser | undefined
-      for (let i = end - 1; i >= 0 && !recalled; i--) {
-        const item = list[i]
-        if (!item || item.type === "shell" || item.type === "idle") break
-        if (item.type === "user" && !data.session.input.has(route.sessionID, item.id)) recalled = item
-      }
-      const restored = recalled
-        ? await restorePrompt(recalled).catch((error) => {
-            toast.show({ message: errorMessage(error), variant: "error", duration: 5000 })
-            return null
-          })
-        : undefined
-      // Media refs load before the prompt comes back; typing or a shell command meanwhile keeps it and skips the offer.
-      if (restored === null || sessionDisposed || route.sessionID !== event.data.sessionID) return
-      const current = prompt()
-      if (!empty(current) || current.mode !== "normal") return
-      if (restored) current.set(restored)
-      if (type !== "provider.free-limit" || dialog.stack.length > 0) return
-      if (goUpsell.dontShow || goUpsellMemory.dontShow) return
-      const now = Date.now()
-      const seen = Math.max(goUpsell.lastSeenAt ?? 0, goUpsellMemory.lastSeenAt ?? 0)
-      if (seen > 0 && now - seen < 86_400_000) return
-      const expectedText = current.current.text
-      const expectedFiles = current.current.files?.length ?? 0
-      const expectedAgents = current.current.agents?.length ?? 0
-      const expectedSkills = current.current.skills?.length ?? 0
-      const expectedPasted = current.current.pasted.length
-      const hasRecalledPrompt = () => {
-        const active = prompt()
-        return Boolean(
-          !sessionDisposed &&
-            route.sessionID === event.data.sessionID &&
-            active &&
-            active.current.text === expectedText &&
-            (active.current.files?.length ?? 0) === expectedFiles &&
-            (active.current.agents?.length ?? 0) === expectedAgents &&
-            (active.current.skills?.length ?? 0) === expectedSkills &&
-            active.current.pasted.length === expectedPasted,
-        )
-      }
-      const canOpen = () =>
-        Boolean(hasRecalledPrompt() && dialog.stack.length === 0 && !goUpsell.dontShow && !goUpsellMemory.dontShow)
-      const previousSeen = goUpsellMemory.lastSeenAt
-      updateGoUpsellMemory((draft) => {
-        draft.lastSeenAt = now
-      })
-      let claimed = false
-      void updateGoUpsell((draft) => {
-        if (draft.dontShow) {
-          updateGoUpsellMemory((mem) => {
-            mem.dontShow = true
-            mem.lastSeenAt = draft.lastSeenAt ?? previousSeen
-          })
-          return
-        }
-        if ((draft.lastSeenAt ?? 0) > 0 && now - (draft.lastSeenAt ?? 0) < 86_400_000) {
-          updateGoUpsellMemory((mem) => {
-            mem.lastSeenAt = draft.lastSeenAt
-          })
-          return
-        }
-        if (!canOpen()) {
-          updateGoUpsellMemory((mem) => {
-            mem.lastSeenAt = previousSeen
-          })
-          return
-        }
-        draft.lastSeenAt = now
-        claimed = true
-      })
-        .catch(() => {
-          claimed = true
-        })
-        .then(() => {
-          if (!claimed || !canOpen()) return
-          dialog.replace(() => (
-            <DialogGoUpsell
-              reset={freeLimitReset(event.data.error.retryAfterMs, event.created)}
-              canContinue={hasRecalledPrompt}
-              onDontShowAgain={() => {
-                updateGoUpsellMemory((draft) => {
-                  draft.dontShow = true
-                })
-                void updateGoUpsell((draft) => {
-                  draft.dontShow = true
-                }).catch(() => undefined)
-              }}
-              onSubscribe={() => {
-                prompt()?.submit()
-              }}
-            />
-          ))
-        })
-    }),
-  )
+  registerSessionUpsell({
+    dialog,
+    storage,
+    data,
+    route,
+    messages,
+    prompt,
+    restorePrompt,
+    toast,
+    isDisposed: () => sessionDisposed,
+  })
+
   const runPendingAction = createSingleFlight<string>()
   // Uses the captured sessionID: after an await, route.sessionID may already name another tab, or none.
   const requestPending = async (action: PendingAction, inboxID: string, failureLabel?: string) => {
@@ -898,113 +794,34 @@ export function Session(props: {
       alignMessage(messageID, Math.max(0, y - (message?.type === "assistant" ? 1 : 0)))
     })
 
-  // Find, like the web app's: plain case-insensitive text over the loaded prompts and assistant
-  // text. A new query selects the first match; a selected match that goes away falls back to it.
-  const findEnabled = useSessionFindExperiment()
-  const [findOpen, setFindOpen] = createSignal(false)
-  const [findFocus, setFindFocus] = createSignal(0)
-  const [findQuery, setFindQuery] = createSignal("")
-  const [findSelected, setFindSelected] = createSignal<FindMatch>()
-  const findActivePattern = createMemo(() => (findOpen() ? findPattern(findQuery()) : undefined), undefined, {
-    equals: (previous, next) => previous?.source === next?.source,
+  const findState = createSessionFind({
+    rows,
+    data,
+    route,
+    anchors,
+    getScroll: () => scroll,
+    ensureAllRows,
+    alignMessage,
+    prompt,
   })
-  // How many matches each rendered part shows, which can differ from its source.
-  const [findShown, setFindShown] = createStore<Record<string, { source: string; text: string; count: number }>>({})
-  const findList = createMemo(() => {
-    const pattern = findActivePattern()
-    if (!pattern) return []
-    return findMatches(
-      findParts(rows, (messageID) => data.session.message.get(route.sessionID, messageID)),
-      pattern,
-      (part) => {
-        const shown = findShown[`${part.messageID}:${part.partID}`]
-        return shown?.source === pattern.source && shown.text === part.text ? shown.count : undefined
-      },
-    )
-  })
-  const findIndex = createMemo(() =>
-    Math.max(
-      0,
-      findList().findIndex((match) => sameFindMatch(match, findSelected())),
-    ),
-  )
-  const findCurrent = () => findList()[findIndex()]
-  // The match a reveal is waiting for, and where a part last rendered the current match.
-  let findSeek: FindMatch | undefined
-  let findSpot: { match: FindMatch; pattern: RegExp; row: () => number | undefined } | undefined
-
-  // Every row mounts, so each part counts what it shows, even when no source has a match.
-  const revealFind = (match: FindMatch | undefined) => {
-    findSeek = match
-    if (findActivePattern()) ensureAllRows(() => match && locateFind(match))
-  }
-  const locateFind = (match: FindMatch) => {
-    if (findSeek !== match || !scroll || scroll.isDestroyed) return
-    const spot = findSpot
-    const row =
-      spot && sameFindMatch(spot.match, match) && spot.pattern === findActivePattern() ? spot.row() : undefined
-    if (row !== undefined) {
-      findSeek = undefined
-      centerFind(match.messageID, row)
-      return
-    }
-    // Until the match's block paints and reports its row, bring the part on screen.
-    const anchor = anchors.get({ type: "part", ref: { messageID: match.messageID, partID: match.partID } })
-    if (!anchor) return
-    const viewport = scroll.viewport
-    if (anchor.node.y + anchor.node.height > viewport.y && anchor.node.y < viewport.y + viewport.height) return
-    centerFind(match.messageID, anchor.node.y)
-  }
-  const centerFind = (messageID: string, y: number) => {
-    const slack = scroll.getRenderable(NAVIGATION_SLACK_ID)?.height ?? 0
-    const top = scroll.scrollTop + y - scroll.viewport.y - Math.floor(scroll.viewport.height / 2)
-    alignMessage(messageID, Math.max(0, Math.min(top, scroll.scrollHeight - slack - scroll.viewport.height)))
-  }
-  const searchFind = (value: string) => {
-    const previous = findActivePattern()
-    batch(() => {
-      setFindQuery(value)
-      // Whitespace or case changes keep the current match.
-      if (findActivePattern() === previous) return
-      setFindSelected(undefined)
-      revealFind(findCurrent())
-    })
-  }
-  const moveFind = (delta: 1 | -1) => {
-    const list = findList()
-    if (list.length === 0) return
-    const next = list[(findIndex() + delta + list.length) % list.length]
-    batch(() => {
-      setFindSelected(next)
-      revealFind(next)
-    })
-  }
-  // Parts recount once they render, which can change the current match without a key press.
-  createEffect(
-    on(
-      findCurrent,
-      (match, previous) => {
-        if (!sameFindMatch(match, previous) && !sameFindMatch(match, findSeek)) revealFind(match)
-      },
-      { defer: true },
-    ),
-  )
-  // The prompt refocuses itself once it is visible again.
-  const closeFind = () => {
-    findSeek = undefined
-    batch(() => {
-      setFindOpen(false)
-      setFindQuery("")
-      setFindSelected(undefined)
-      setFindShown(reconcile({}))
-    })
-  }
-  // Find lives in the prompt's place, so a permission, form or composer that replaces the prompt closes it.
-  createEffect(
-    on(prompt, (ref) => {
-      if (!ref && findOpen()) closeFind()
-    }),
-  )
+  const {
+    findEnabled,
+    findOpen,
+    setFindOpen,
+    findFocus,
+    setFindFocus,
+    findQuery,
+    findActivePattern,
+    findShown,
+    setFindShown,
+    findList,
+    findIndex,
+    findCurrent,
+    locateFind,
+    searchFind,
+    moveFind,
+    closeFind,
+  } = findState
 
   function toBottom() {
     clearMessageNavigation()
@@ -1037,540 +854,66 @@ export function Session(props: {
     dialog.clear()
   }
 
-  const globalCommands = [
-    {
-      id: "session.page.up",
-      title: "Page précédente",
-      group: "Session",
-      palette: undefined,
-      run: () => moveTranscript(-scroll.height / 2),
-    },
-    {
-      id: "session.page.down",
-      title: "Page suivante",
-      group: "Session",
-      palette: undefined,
-      run: () => moveTranscript(scroll.height / 2),
-    },
-    {
-      id: "session.line.up",
-      title: "Ligne précédente",
-      group: "Session",
-      palette: undefined,
-      run: () => moveTranscript(-1),
-    },
-    {
-      id: "session.line.down",
-      title: "Ligne suivante",
-      group: "Session",
-      palette: undefined,
-      run: () => moveTranscript(1),
-    },
-    {
-      id: "session.half.page.up",
-      title: "Demi-page précédente",
-      group: "Session",
-      palette: undefined,
-      run: () => moveTranscript(-scroll.height / 4),
-    },
-    {
-      id: "session.half.page.down",
-      title: "Demi-page suivante",
-      group: "Session",
-      palette: undefined,
-      run: () => moveTranscript(scroll.height / 4),
-    },
-  ]
-
-  const baseAndUnfocusedCommands = [
-    {
-      id: "session.first",
-      title: "Premier message",
-      group: "Session",
-      palette: undefined,
-      run: () => {
-        if (firstJump()) return
-        clearMessageNavigation()
-        const request = new AbortController()
-        const cancel = () => request.abort()
-        setFirstJump(() => cancel)
-        const start = () => {
-          if (firstJump() !== cancel || scroll.isDestroyed) return
-          if (revealingOlderRows || revealingNewerRows || ensureAllRowsPending) return afterLayout(start)
-          const previous = { start: hiddenRows(), end: visibleRowsEnd() }
-          const restore = () => {
-            cancel()
-            batch(() => {
-              setHiddenRows(previous.start)
-              setVisibleRowsEnd(previous.end)
-            })
-          }
-          const commit = () => {
-            if (firstJump() !== restore || scroll.isDestroyed) return
-            scroll.stickyScroll = false
-            batch(() => {
-              setHiddenRows(0)
-              setVisibleRowsEnd(TRANSCRIPT_BACKFILL_CHUNK)
-              setFirstJump(() => cancel)
-            })
-          }
-          // Pin both ends until the head budget commits in the same batch as history.
-          batch(() => {
-            setFirstJump(() => restore)
-            setHiddenRows(hidden())
-            setVisibleRowsEnd(visibleEnd())
-          })
-          void data.session.message
-            .loadMore(route.sessionID, {
-              all: true,
-              signal: request.signal,
-              beforePublish: commit,
-            })
-            .then(
-              () => {
-                commit()
-                if (firstJump() !== cancel || scroll.isDestroyed) return
-                if (rows.length <= TRANSCRIPT_BACKFILL_CHUNK) setVisibleRowsEnd(undefined)
-                scroll.scrollTo(0)
-                afterLayout(() => {
-                  if (firstJump() !== cancel) return
-                  scroll.scrollTo(0)
-                  setFirstJump(undefined)
-                  updateAwayFromBottom()
-                })
-              },
-              (error) => {
-                if (firstJump() !== restore || scroll.isDestroyed) return
-                clearMessageNavigation()
-                toast.error(error)
-                updateAwayFromBottom()
-              },
-            )
-        }
-        prependHistory.after(start)
-        dialog.clear()
-      },
-    },
-    {
-      id: "session.last",
-      title: "Dernier message",
-      group: "Session",
-      palette: undefined,
-      run: () => {
-        toBottom()
-        dialog.clear()
-      },
-    },
-  ]
-
-  const baseCommands = createMemo(() => [
-    {
-      title: "Renommer la session",
-      id: "session.rename",
-      group: "Session",
-      slash: { name: "rename", arguments: true as const },
-      run: (input?: string) => {
-        if (input === undefined) return DialogSessionRename.show(dialog, route.sessionID, session()?.title)
-        const title = input.trim()
-        void (
-          title
-            ? client.api.session.update({ sessionID: route.sessionID, title })
-            : data.session.title.generate(route.sessionID)
-        ).catch((error) => toast.error(error))
-      },
-    },
-    {
-      title: "Aller au message",
-      id: "session.timeline",
-      group: "Session",
-      slash: { name: "timeline" },
-      run: () => {
-        dialog.replace(() => <DialogTimeline sessionID={route.sessionID} onMove={jumpToMessage} />)
-      },
-    },
-    {
-      title: "Rechercher dans la session",
-      id: "session.find",
-      group: "Session",
-      enabled: findEnabled() && !!prompt(),
-      slash: { name: "find" },
-      run: () => {
-        dialog.clear()
-        batch(() => {
-          setFindOpen(true)
-          setFindFocus((count) => count + 1)
-        })
-      },
-    },
-    {
-      title: "Dupliquer la session",
-      id: "session.fork",
-      group: "Session",
-      slash: { name: "fork" },
-      run: () => {
-        dialog.replace(() => (
-          <DialogFork
-            sessionID={route.sessionID}
-            onMove={(messageID) => {
-              if (!messageID) return
-              jumpToMessage(messageID)
-            }}
-          />
-        ))
-      },
-    },
-    {
-      title: "Compacter la session",
-      id: "session.compact",
-      group: "Session",
-      slash: {
-        name: "compact",
-      },
-      run: () => {
-        const selection = local.model.current()
-        void data.session
-          .compact({
-            sessionID: route.sessionID,
-            model: selection
-              ? {
-                  providerID: selection.providerID,
-                  id: selection.modelID,
-                  variant: local.model.variant.current(),
-                }
-              : undefined,
-          })
-          .catch((error) => toast.show({ message: errorMessage(error), variant: "error" }))
-        dialog.clear()
-      },
-    },
-    {
-      title: "Annuler le message précédent",
-      id: "session.undo",
-      group: "Session",
-      slash: { name: "undo" },
-      run: () => {
-        const message = messagesBeforeRevert().findLast(
-          (message): message is SessionMessageUser => message.type === "user" && !!message.text.trim(),
-        )
-        if (!message) {
-          toast.show({ message: "Rien à annuler", variant: "error", duration: 3000 })
-          dialog.clear()
-          return
-        }
-        const undo = pendingDeliveries().has(message.id)
-          ? undoPending(message.id, message)
-          : (async () => {
-              const restored = await restorePrompt(message)
-              await client.api.session.interrupt({ sessionID })
-              await client.api.experimental.session.wait({ sessionID })
-              await client.api.session.revert.stage({ sessionID, messageID: message.id })
-              appendToSessionPrompt(sessionID, restored, renderer.widthMethod)
-            })()
-        void undo.catch((error) => toast.show({ message: errorMessage(error), variant: "error", duration: 5000 }))
-        dialog.clear()
-      },
-    },
-    {
-      title: "Rétablir",
-      id: "session.redo",
-      group: "Session",
-      enabled: !!session()?.revert?.messageID,
-      slash: { name: "redo" },
-      run: () => {
-        void (async () => {
-          const error = await client.api.session.revert.clear({ sessionID }).then(
-            () => undefined,
-            (error) => error,
-          )
-          if (error) toast.show({ message: errorMessage(error), variant: "error", duration: 5000 })
-          if (!error) clearRestoredSessionPrompt(sessionID, renderer.widthMethod)
-          dialog.clear()
-        })()
-      },
-    },
-    {
-      title: (() => {
-        const next = nextThinkingMode(thinkingMode())
-        if (next === "hide") return "Masquer la réflexion"
-        return "Afficher la réflexion"
-      })(),
-      id: "session.toggle.thinking",
-      group: "Session",
-      palette: undefined,
-      run: () => {
-        void configState
-          .update((draft) => {
-            draft.session = { ...draft.session, thinking: nextThinkingMode(thinkingMode()) }
-          })
-          .catch(toast.error)
-        dialog.clear()
-      },
-    },
-    {
-      title: "Afficher/masquer la barre de défilement",
-      id: "session.toggle.scrollbar",
-      group: "Session",
-      palette: undefined,
-      run: () => {
-        void configState
-          .update((draft) => {
-            draft.session = { ...draft.session, scrollbar: !showScrollbar() }
-          })
-          .catch(toast.error)
-        dialog.clear()
-      },
-    },
-    {
-      title: groupExploration() ? "Afficher les appels d’outils séparément" : "Regrouper les appels d’outils liés",
-      id: "session.toggle.exploration_grouping",
-      group: "Session",
-      palette: undefined,
-      run: () => {
-        void configState
-          .update((draft) => {
-            draft.session = { ...draft.session, grouping: groupExploration() ? "none" : "auto" }
-          })
-          .catch(toast.error)
-        dialog.clear()
-      },
-    },
-    {
-      title: `Verbosité : ${verbosity() === "low" ? "Faible" : verbosity() === "medium" ? "Moyenne" : "Élevée"}`,
-      id: "session.verbosity.cycle",
-      group: "Session",
-      run: () => {
-        const levels = ["low", "medium", "high"] as const
-        const next = levels[(levels.indexOf(verbosity()) + 1) % levels.length]
-        void configState
-          .update((draft) => {
-            draft.session = { ...draft.session, verbosity: next }
-          })
-          .catch(toast.error)
-        dialog.clear()
-      },
-    },
-    {
-      title: "Aller au dernier message utilisateur",
-      id: "session.messages_last_user",
-      group: "Session",
-      palette: undefined,
-      run: () => {
-        const messages = data.session.message.list(route.sessionID)
-        if (!messages?.length) return
-
-        // Find the most recent user message with non-ignored, non-synthetic text parts
-        for (let i = messages.length - 1; i >= 0; i--) {
-          const message = messages[i]
-          if (message?.type !== "user" || !message.text.trim()) continue
-          jumpToMessage(message.id)
-          break
-        }
-      },
-    },
-    {
-      title: "Message suivant",
-      id: "session.message.next",
-      group: "Session",
-      palette: undefined,
-      run: () => scrollToMessage("next", dialog),
-    },
-    {
-      title: "Message précédent",
-      id: "session.message.previous",
-      group: "Session",
-      palette: undefined,
-      run: () => scrollToMessage("prev", dialog),
-    },
-    {
-      title: "Message utilisateur suivant",
-      id: "session.message.user.next",
-      group: "Session",
-      palette: undefined,
-      run: () => scrollToMessage("next", dialog, true),
-    },
-    {
-      title: "Message utilisateur précédent",
-      id: "session.message.user.previous",
-      group: "Session",
-      palette: undefined,
-      run: () => scrollToMessage("prev", dialog, true),
-    },
-    {
-      title: "Copier le dernier message de l’assistant",
-      id: "messages.copy",
-      group: "Session",
-      slash: {
-        name: "copy",
-      },
-      run: () => {
-        const lastAssistantMessage = messagesBeforeRevert().findLast(
-          (msg) =>
-            msg.type === "assistant" ||
-            (msg.type === "compaction" && msg.status === "completed" && msg.summary.trim() !== ""),
-        )
-        if (!lastAssistantMessage) {
-          toast.show({ message: "Aucun message de l’assistant trouvé", variant: "error" })
-          dialog.clear()
-          return
-        }
-
-        const text =
-          lastAssistantMessage.type === "assistant"
-            ? lastAssistantMessage.content
-                .filter((part) => part.type === "text")
-                .map((part) => part.text)
-                .join("\n")
-                .trim()
-            : lastAssistantMessage.type === "compaction" && lastAssistantMessage.status === "completed"
-              ? lastAssistantMessage.summary.trim()
-              : ""
-        if (!text) {
-          toast.show({
-            message: "Aucun contenu texte dans le dernier message de l’assistant",
-            variant: "error",
-          })
-          dialog.clear()
-          return
-        }
-
-        clipboard
-          .write(text)
-          .then(() => toast.show({ message: "Message copié dans le presse-papiers !", variant: "success" }))
-          .catch(() => toast.show({ message: "Impossible de copier dans le presse-papiers", variant: "error" }))
-        dialog.clear()
-      },
-    },
-    {
-      title: "Copier l’ID de session",
-      id: "session.copy.id",
-      group: "Session",
-      run: () => {
-        clipboard
-          .write(route.sessionID)
-          .then(() => toast.show({ message: "ID de session copié dans le presse-papiers !", variant: "success" }))
-          .catch(() => toast.show({ message: "Impossible de copier l’ID de session", variant: "error" }))
-        dialog.clear()
-      },
-    },
-    {
-      title: "Copier la transcription de la session",
-      id: "session.copy",
-      group: "Session",
-      run: async () => {
-        try {
-          const sessionData = session()
-          if (!sessionData) return
-          const transcript = await client.api.experimental.session.export({ sessionID: sessionData.id })
-          const content = formatSessionTranscript(transcript.info, transcript.messages, true)
-          await clipboard.write(content)
-          toast.show({ message: "Transcription copiée dans le presse-papiers !", variant: "success" })
-        } catch {
-          toast.show({ message: "Impossible de copier la transcription de la session", variant: "error" })
-        }
-        dialog.clear()
-      },
-    },
-    {
-      title: "Exporter la transcription de la session",
-      id: "session.export",
-      group: "Session",
-      slash: {
-        name: "export",
-      },
-      run: async () => {
-        try {
-          const sessionData = session()
-          if (!sessionData) return
-
-          const options = await DialogExportOptions.show(dialog, true)
-
-          if (options === null) return
-
-          const transcript = await client.api.experimental.session.export({
-            sessionID: sessionData.id,
-            sanitize: options.format === "json" ? options.sanitize : undefined,
-          })
-          const content =
-            options.format === "markdown"
-              ? formatSessionTranscript(transcript.info, transcript.messages, options.thinking, options.tools)
-              : JSON.stringify(transcript, null, 2) + EOL
-
-          if (options.action === "copy") {
-            await clipboard.write(content)
-            dialog.clear()
-            toast.show({ message: "Copié dans le presse-papiers", variant: "success" })
-            return
-          }
-
-          const filepath = path.join(
-            options.location === "temp" ? tmpdir() : paths.cwd,
-            `session-${crypto.randomUUID()}.${options.format === "markdown" ? "md" : "json"}`,
-          )
-          await writeExport(filepath, content)
-          await DialogExportResult.show(dialog, filepath)
-        } catch {
-          toast.show({ message: "Impossible d’exporter la session", variant: "error" })
-        }
-        dialog.clear()
-      },
-    },
-    {
-      title: "Mettre les outils bloquants en arrière-plan",
-      id: "session.background",
-      group: "Session",
-      palette: undefined,
-      run: () => {
-        void client.api.session.background({ sessionID: route.sessionID })
-        dialog.clear()
-      },
-    },
-    {
-      title: "Afficher/masquer le sélecteur de sous-agents",
-      id: "session.child.first",
-      group: "Session",
-      run: (tab?: string) => {
-        if (tab === "shell" || tab === "subagents" || tab === "scripts") setComposer({ open: true, tab })
-        else if (composer.open || session()?.parentID) setComposer("open", false)
-        else setComposer({ open: true, tab: openingTab() })
-        dialog.clear()
-      },
-    },
-    {
-      title: "Voir les médias",
-      id: "session.media.view",
-      group: "Session",
-      enabled: gallery().length > 0,
-      run: () => {
-        dialog.clear()
-        const view = viewerMedia(gallery())
-        media.openViewer(view.items, view.index)
-      },
-    },
-    {
-      title: "Voir les invites en file",
-      id: "session.queued_prompts",
-      group: "Prompt",
-      enabled: queuedPrompts().length > 0,
-      run: openQueuedPrompts,
-    },
-    {
-      title: "Aller à la session parente",
-      id: "session.parent",
-      group: "Session",
-      palette: undefined,
-      enabled: !!session()?.parentID,
-      run: () => {
-        const parentID = session()?.parentID
-        if (parentID) {
-          navigate({
-            type: "session",
-            sessionID: parentID,
-          })
-        }
-        dialog.clear()
-      },
-    },
-  ])
+  const { globalCommands, baseAndUnfocusedCommands, baseCommands } = createSessionCommands({
+    renderer,
+    dialog,
+    data,
+    route,
+    sessionID,
+    client,
+    navigate,
+    location,
+    currentLocation,
+    sessionTabs,
+    local,
+    media,
+    clipboard,
+    paths,
+    toast,
+    config,
+    configState,
+    setComposer,
+    composer,
+    getScroll: () => scroll,
+    moveTranscript,
+    toBottom,
+    clearMessageNavigation,
+    afterLayout,
+    isWindowPending: () => revealingOlderRows || revealingNewerRows || !!ensureAllRowsPending,
+    firstJump,
+    setFirstJump,
+    hiddenRows,
+    visibleRowsEnd,
+    setHiddenRows,
+    setVisibleRowsEnd,
+    hidden,
+    visibleEnd,
+    prependHistory,
+    rows,
+    updateAwayFromBottom,
+    messages,
+    messagesBeforeRevert,
+    pendingDeliveries,
+    queuedPrompts,
+    undoPending,
+    restorePrompt,
+    openQueuedPrompts,
+    jumpToMessage,
+    prompt,
+    findEnabled,
+    setFindOpen,
+    setFindFocus,
+    gallery,
+    session,
+    navigationMessage,
+    scrollToMessage,
+    openingTab,
+    verbosity,
+    groupExploration,
+    thinkingMode,
+    showScrollbar,
+    writeExport,
+  })
 
   const commands = createMemo(() =>
     [...globalCommands, ...baseAndUnfocusedCommands, ...baseCommands()].map(
@@ -1668,8 +1011,8 @@ export function Session(props: {
           located: (match, row) => {
             const pattern = findActivePattern()
             if (!pattern) return
-            findSpot = { match, pattern, row }
-            const seek = findSeek
+            findState.findSpot = { match, pattern, row }
+            const seek = findState.findSeek
             if (seek && sameFindMatch(seek, match)) afterLayout(() => locateFind(seek))
           },
         },

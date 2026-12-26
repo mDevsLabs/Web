@@ -27,6 +27,7 @@
  */
 
 import { getClientIp, normalizeIp } from "@/lib/net/client-ip";
+import { timingSafeCompare } from "@/lib/security/timing";
 
 export const DEV_PREVIEW_SESSION_TOKEN = "mai_dev_preview_session_token";
 export const DEV_PREVIEW_USER_ID = "00000000-0000-4000-8000-000000000001";
@@ -164,17 +165,6 @@ export function isAllowedDevPreviewHost(hostname: string): boolean {
 
 type HeaderReader = { get: (name: string) => string | null };
 
-function constantTimeStringEqual(a: string, b: string): boolean {
-  if (a.length !== b.length) {
-    return false;
-  }
-  let diff = 0;
-  for (let i = 0; i < a.length; i++) {
-    diff |= a.charCodeAt(i) ^ b.charCodeAt(i);
-  }
-  return diff === 0;
-}
-
 /**
  * Vérifie qu'une requête HTTP provient réellement de la boucle locale sans
  * falsification via `Host` / `x-forwarded-*`.
@@ -191,7 +181,7 @@ export function isAllowedDevPreviewRequest(params: {
   const previewSecret = process.env.MAI_DEV_PREVIEW_SECRET?.trim();
   if (previewSecret) {
     const provided = headers.get("x-mai-dev-preview-secret")?.trim() ?? "";
-    if (!provided || !constantTimeStringEqual(provided, previewSecret)) {
+    if (!provided || !timingSafeCompare(provided, previewSecret)) {
       return false;
     }
   }

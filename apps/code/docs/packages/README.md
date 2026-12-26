@@ -22,18 +22,11 @@ interfaces, rendu, outillage. La carte structurelle est dans
 | `httpapi-codegen` | Génération de code depuis `HttpApi`                    | [`httpapi-codegen.md`](httpapi-codegen.md) |
 | `script`          | Assistants de build partagés (pack, surlignage)        | [`script.md`](script.md)                   |
 | `simulation`      | Scénarios reproductibles et serveur de contrôle        | [`simulation.md`](simulation.md)           |
-| `app`             | Interface Web et de bureau (SolidJS + Vite)            | [`app.md`](app.md)                         |
-| `session-ui`      | Composants de session : timeline, markdown, outils     | [`session-ui.md`](session-ui.md)           |
 | `ui`              | Design system : composants, styles, mouvement, i18n    | [`ui.md`](ui.md)                           |
 | `tui`             | Interface terminal (OpenTUI + Solid)                   | [`tui.md`](tui.md)                         |
 | `cli`             | Binaire `mai` : commandes, services, mise à jour       | [`cli.md`](cli.md)                         |
-| `desktop`         | Enveloppe Electron                                     | [`desktop.md`](desktop.md)                 |
-| `gui-plugins`     | Greffons d'interface intégrés                          | [`gui-plugins.md`](gui-plugins.md)         |
 | `latex`           | Rendu LaTeX en terminal                                | [`latex.md`](latex.md)                     |
 | `merman`          | Rendu de diagrammes Mermaid                            | [`merman.md`](merman.md)                   |
-| `patchmark`       | Markdown en flux, réparé au vol                        | [`patchmark.md`](patchmark.md)             |
-| `locale`          | Locales, négociation, cookie, RTL                      | [`locale.md`](locale.md)                   |
-| `nav-menus`       | Menus de navigation : marque et styles                 | [`nav-menus.md`](nav-menus.md)             |
 | `theme`           | Thèmes du terminal                                     | [`theme.md`](theme.md)                     |
 
 ## Lire une fiche

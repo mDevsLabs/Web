@@ -92,7 +92,7 @@ export const CircleAudienceSection: React.FC<CircleAudienceSectionProps> = ({
             <span>Audience par défaut dans les Vibes</span>
           </label>
           <span className="text-[10px] font-mono text-zinc-500 uppercase">
-            Enregistré en table SQL
+            Enregistré automatiquement
           </span>
         </div>
         <p className="text-[11px] text-zinc-400">

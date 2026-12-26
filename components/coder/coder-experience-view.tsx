@@ -17,6 +17,7 @@ import { CoderDesktopRequired } from "@/components/coder/coder-desktop-required"
 import { CoderInstallBar } from "@/components/coder/coder-install-bar";
 import { Button } from "@/components/ui/button";
 import { useIsDesktopApp } from "@/hooks/use-is-desktop-app";
+import { APP_VERSION } from "@/lib/version";
 
 // Squelette du temps de détection du pont Electron (un rendu, pas un écran
 // de chargement apparent) : évite le flash « erreur bloquante » puis
@@ -33,7 +34,7 @@ function CoderGateSkeleton() {
 const GITHUB_RELEASES_URL = "https://github.com/mDevsLabs/Web/releases";
 
 export function CoderExperienceView({
-  codeVersion = "0.9.8",
+  codeVersion = APP_VERSION,
 }: {
   codeVersion?: string;
 }) {

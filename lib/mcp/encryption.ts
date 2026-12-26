@@ -90,6 +90,35 @@ export function pluginSecretContext({
   return `plugin:${pluginId}:${userId}`;
 }
 
+/**
+ * Contexte d'un secret d'installation mAI Tools (utilisateur B).
+ * Isolé par couple `(installationId, userId)` : l'auteur A ne peut jamais y
+ * accéder, et un ciphertext déplacé vers une autre installation échoue à GCM.
+ */
+export function appInstallationSecretContext({
+  installationId,
+  userId,
+}: {
+  installationId: string;
+  userId: string;
+}): string {
+  return `app_install:${installationId}:user:${userId}`;
+}
+
+/**
+ * Contexte d'un secret OAuth d'auteur d'application communautaire (auteur A).
+ * Strictement séparé des secrets d'installation B.
+ */
+export function appAuthorSecretContext({
+  appId,
+  ownerUserId,
+}: {
+  appId: string;
+  ownerUserId: string;
+}): string {
+  return `app_author:${appId}:owner:${ownerUserId}`;
+}
+
 /** Contexte d'un secret TOTP : lié au compte (AAD anti-substitution). */
 export function totpSecretContext({ userId }: { userId: string }): string {
   return `totp:${userId}`;

@@ -11,18 +11,20 @@ import {
   registerInstaboxModelIds,
   resolveLiveInstaboxChatModels,
 } from "@/lib/ai/instabox-models";
-import { legacyIdentityMatchEnabled } from "@/lib/auth/legacy-identity";
-import { isPaidTier } from "@/lib/auth/plan";
-import { getMaiUser } from "@/lib/auth/session";
-import { getHttpSql } from "@/lib/db/queries/connection";
 import {
   effectiveModel,
   getModelCatalog,
   isFreeModelId,
+  isHiddenBackingModelId,
   isPublicChatModel,
+  preferFreeVariantsOnly,
   type SqlClient,
   type StoredModel,
-} from "@/openrouter-models";
+} from "@/lib/ai/openrouter-models";
+import { legacyIdentityMatchEnabled } from "@/lib/auth/legacy-identity";
+import { isPaidTier } from "@/lib/auth/plan";
+import { getMaiUser } from "@/lib/auth/session";
+import { getHttpSql } from "@/lib/db/queries/connection";
 import {
   type ChatModel,
   FALLBACK_MODELS,
@@ -40,7 +42,9 @@ function isFreeMaiCloudModelId(modelId: string): boolean {
   return (
     normalized === "mai-2" ||
     normalized === "mai-2-mini" ||
-    normalized === "mai-2.5-omni"
+    normalized === "mai-2.5-omni" ||
+    normalized === "mai-3-omni" ||
+    normalized === "mai-3-omni-oss"
   );
 }
 
@@ -202,14 +206,20 @@ async function loadPublicChatCatalogFromNeon(): Promise<ChatModel[] | null> {
       ...(enrichedLiveInstabox ?? []),
       ...dbChatModels,
     ]) {
-      if (!model.id || isBatchModelId(model.id) || seen.has(model.id)) {
+      if (
+        !model.id ||
+        isBatchModelId(model.id) ||
+        isHiddenBackingModelId(model.id) ||
+        seen.has(model.id)
+      ) {
         continue;
       }
       seen.add(model.id);
       combined.push(model);
     }
 
-    return combined.length > 0 ? combined : null;
+    const deduped = preferFreeVariantsOnly(combined);
+    return deduped.length > 0 ? deduped : null;
   } catch {
     return null;
   }
@@ -242,16 +252,22 @@ export async function buildCatalogModelsFromStored(
   const seen = new Set<string>();
   const combined: ChatModel[] = [];
   for (const model of [...sovereignModels, ...dbChatModels]) {
-    if (!model.id || isBatchModelId(model.id) || seen.has(model.id)) {
+    if (
+      !model.id ||
+      isBatchModelId(model.id) ||
+      isHiddenBackingModelId(model.id) ||
+      seen.has(model.id)
+    ) {
       continue;
     }
     seen.add(model.id);
     combined.push(model);
   }
 
+  const deduped = preferFreeVariantsOnly(combined);
   const paid = isPaidTier(tier);
   return filterChatModelsByAccess(
-    combined.length > 0 ? combined : FALLBACK_MODELS,
+    deduped.length > 0 ? deduped : FALLBACK_MODELS,
     paid
   );
 }

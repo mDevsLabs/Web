@@ -2,6 +2,7 @@ import { BlobStore } from "@mdevs/mai-core/blob-store"
 import { Session } from "@mdevs/mai-core/session"
 import {
   BlobNotFoundError,
+  ConflictError,
   InvalidCursorError,
   InvalidRequestError,
   ServiceUnavailableError,
@@ -100,7 +101,15 @@ export const makeBlob = Effect.gen(function* () {
       return { data: yield* blobs.update(id, payload).pipe(Effect.mapError(missing)) }
     }),
     remove: Effect.fn("BlobHandler.remove")(function* (id: BlobStore.ID) {
-      yield* blobs.remove(id).pipe(Effect.mapError(missing))
+      yield* blobs
+        .remove(id)
+        .pipe(
+          Effect.mapError((error) =>
+            error instanceof BlobStore.InUseError
+              ? new ConflictError({ message: error.message, resource: error.id })
+              : missing(error),
+          ),
+        )
     }),
   }
 })

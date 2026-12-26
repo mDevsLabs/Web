@@ -20,6 +20,7 @@ import {
   MESSAGE_MAINTENANCE_API,
 } from "./lib/maintenance/maintenance-policy";
 import { getMaintenanceState } from "./lib/maintenance/maintenance-service";
+import { estMusiquePublique } from "./lib/music/public-policy";
 import { estPagePublique } from "./lib/pages/public-policy";
 import {
   buildContentSecurityPolicy,
@@ -100,7 +101,7 @@ export async function proxy(request: NextRequest) {
   }
 
   // ─────────────────────────────────────────────
-  // 🔒 VÉRIFICATION DE LA PÉRIODE DE MAINTENANCE
+  // VÉRIFICATION DE LA PÉRIODE DE MAINTENANCE
   // ─────────────────────────────────────────────
   const isMaintenancePage = estPageMaintenance(pathname, base);
 
@@ -149,14 +150,23 @@ export async function proxy(request: NextRequest) {
       }
 
       // Toute tentative de navigation vers n'importe quelle URL est redirigée vers /maintenance
-      return withCsp(
-        NextResponse.redirect(new URL(`${base}/maintenance`, request.url))
-      );
+      // (sans mise en cache afin d'éviter toute boucle après la fin de maintenance).
+      if (!isMaintenancePage) {
+        const redirectResponse = NextResponse.redirect(
+          new URL(`${base}/maintenance`, request.url)
+        );
+        redirectResponse.headers.set("Cache-Control", "no-store, private");
+        return withCsp(redirectResponse);
+      }
     }
   } else if (isMaintenancePage) {
     // Si aucune maintenance n'est en cours et que l'utilisateur tente d'aller sur /maintenance,
-    // on le redirige vers l'accueil.
-    return withCsp(NextResponse.redirect(new URL(`${base}/`, request.url)));
+    // on le redirige vers l'accueil sans mise en cache de la redirection.
+    const redirectResponse = NextResponse.redirect(
+      new URL(`${base}/`, request.url)
+    );
+    redirectResponse.headers.set("Cache-Control", "no-store, private");
+    return withCsp(redirectResponse);
   }
 
   // La page de maintenance est exemptée du blocage ci-dessus : une fois atteinte
@@ -172,18 +182,18 @@ export async function proxy(request: NextRequest) {
     return continueWithCsp();
   }
 
-  // Page partagée ou conversation publique : lisible sans session uniquement
-  // sur `/p/<jeton>` ou `/c/<jeton>`. Toute autre variante retombe dans l'auth.
-  if (estPagePublique(pathname, base) || estChatPublic(pathname, base)) {
+  // Page partagée, conversation publique ou playlist Music partagée :
+  // lisibles sans session uniquement sur `/p/<jeton>`, `/c/<jeton>` ou `/music/share/<jeton>`.
+  if (
+    estPagePublique(pathname, base) ||
+    estChatPublic(pathname, base) ||
+    estMusiquePublique(pathname, base)
+  ) {
     return continueWithCsp();
   }
 
-  // Le site officiel et portail vitrine (/site) est public par défaut.
-  // Seul l'espace de gestion de compte (/site/account) exige une authentification.
-  if (
-    pathname === "/site" ||
-    (pathname.startsWith("/site/") && !pathname.startsWith("/site/account"))
-  ) {
+  // Le site officiel et portail vitrine (/site) est public.
+  if (pathname === "/site" || pathname.startsWith("/site/")) {
     return continueWithCsp();
   }
 
@@ -204,8 +214,6 @@ export async function proxy(request: NextRequest) {
   // Elles ne requièrent pas de cookie de session navigateur. La liste et la
   // normalisation du basePath vivent dans lib/security/proxy-policy.ts, module pur
   // dont la frontière d'authentification est testable sans runtime Next.
-  // `/api/site/v1/devices` est explicitement exclu de l'exemption : ce relais
-  // ne sert que la session du porteur, le cookie y est donc requis dès ici.
   if (estRouteApiAutonome(pathname, process.env.NEXT_PUBLIC_BASE_PATH ?? "")) {
     return continueWithCsp();
   }
@@ -219,9 +227,7 @@ export async function proxy(request: NextRequest) {
   // Bypass limité aux assets réellement statiques, identifiés par leur
   // RÉPERTOIRE de publication — jamais par l'extension du chemin. L'ancienne
   // règle exemptait tout chemin hors `/api/` finissant par `.png` : une route
-  // dynamique comme `/chat/mon-id.png` traversait le proxy sans session. Les
-  // artefacts Blackline restent exemptés : ce sont des fichiers servis avec un
-  // cache long, qu'une expiration de cookie rendrait inutilisables.
+  // dynamique comme `/chat/mon-id.png` traversait le proxy sans session.
   const isStaticRoute =
     estCheminStatiquePublic(pathname) || pathname === "/api/app-version";
 
@@ -306,6 +312,6 @@ export const config = {
     // Aucune exemption par EXTENSION : une route applicative nommée
     // `/chat/mon-id.png` doit traverser le proxy comme n'importe quelle page
     // privée. Seuls les répertoires d'assets déclarés sont exclus.
-    "/((?!_next/static|_next/image|favicon\\.ico|favicon\\.png|logo\\.png|preview\\.mp4|site/logo\\.png|sitemap\\.xml|robots\\.txt|models/|blackline/|images/|icons/|demo-assets/).*)",
+    "/((?!_next/static|_next/image|favicon\\.ico|favicon\\.png|logo\\.png|may\\.png|download\\.png|manifest\\.webmanifest|sw\\.js|theme-init\\.js|preview\\.mp4|coder/logo\\.png|vibe/logo\\.png|site/(?:[^/]+\\.(?:ico|png|jpg|JPG|jpeg|webp|svg)|(?:devices|mai-[^/]+|news|sounds)/)|quizzly/[^/]+\\.(?:gif|webp)$|sitemap\\.xml|robots\\.txt|models/|images/|icons/|plugins/|voice/|workers/|demo-assets/|may/avatar-(?:32|64|192|512)\\.(?:png|webp)$|may/may-(?:contente|coucou|idee|pc|recherche)\\.gif$).*)",
   ],
 };

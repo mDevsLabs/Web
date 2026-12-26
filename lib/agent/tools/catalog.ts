@@ -49,6 +49,243 @@ export const AGENT_TOOL_CATALOG: Record<string, AgentToolMetadata> = {
       readOnly: false,
     },
   },
+  calculator: {
+    availability: {
+      categories: ["internal"],
+      requires: { tools: true },
+      tiers: "all",
+    },
+    category: "internal",
+    description:
+      "Effectue un calcul mathématique exact (+, -, *, /, %, ^, parenthèses) sans approximation ni exécution de code arbitraire.",
+    id: "calculator",
+    name: "Calculatrice exacte",
+    permissions: { default: "auto", impact: "read", readOnly: true },
+  },
+  code_execution: {
+    availability: {
+      categories: ["internal"],
+      requires: { tools: true },
+      tiers: "all",
+    },
+    category: "internal",
+    description:
+      "Exécute du code Python ou JavaScript côté navigateur (Pyodide) pour calculer, traiter des données ou vérifier un algorithme. Jamais exécuté sur le serveur et exclu du mode Plan.",
+    id: "code_execution",
+    name: "Exécution de code (navigateur)",
+    permissions: {
+      default: "auto",
+      impact: "local_creation",
+      readOnly: false,
+    },
+  },
+  computerbrowserclick: {
+    availability: {
+      categories: ["internal", "web"],
+      requires: { tools: true },
+      tiers: ["plus", "pro", "max"],
+    },
+    category: "web",
+    description:
+      "Clique sur un élément d'une page web publique dans la machine virtuelle cloud (navigation publique uniquement, aucun compte ni CAPTCHA).",
+    id: "computerbrowserclick",
+    name: "Cliquer sur une page (VM)",
+    permissions: {
+      default: "auto",
+      impact: "external_mutation",
+      readOnly: false,
+    },
+  },
+  computerbrowserdownload: {
+    availability: {
+      categories: ["internal", "web", "files"],
+      requires: { tools: true },
+      tiers: ["plus", "pro", "max"],
+    },
+    category: "files",
+    description:
+      "Télécharge un petit fichier depuis une URL publique vers l'espace partagé de la machine virtuelle (1 Go, 7 jours ; exécutables refusés).",
+    id: "computerbrowserdownload",
+    name: "Télécharger un fichier (VM)",
+    permissions: {
+      default: "auto",
+      impact: "local_creation",
+      readOnly: false,
+    },
+  },
+  computerbrowseropen: {
+    availability: {
+      categories: ["internal", "web"],
+      requires: { tools: true },
+      tiers: ["plus", "pro", "max"],
+    },
+    category: "web",
+    description:
+      "Ouvre une URL web publique dans le navigateur isolé de la machine virtuelle cloud (lecture seule, profil vierge).",
+    id: "computerbrowseropen",
+    name: "Ouvrir une page web (VM)",
+    permissions: { default: "auto", impact: "read", readOnly: true },
+  },
+  computerbrowsersubmit: {
+    availability: {
+      categories: ["internal", "web"],
+      requires: { tools: true },
+      tiers: ["plus", "pro", "max"],
+    },
+    category: "web",
+    description:
+      "Envoie un formulaire public depuis la machine virtuelle (hors connexion/paiement). Approbation explicite requise.",
+    id: "computerbrowsersubmit",
+    name: "Envoyer un formulaire (VM)",
+    permissions: {
+      default: "ask",
+      impact: "external_mutation",
+      readOnly: false,
+    },
+  },
+  computerbrowsertype: {
+    availability: {
+      categories: ["internal", "web"],
+      requires: { tools: true },
+      tiers: ["plus", "pro", "max"],
+    },
+    category: "web",
+    description:
+      "Saisit du texte dans un champ d'une page publique dans la machine virtuelle (jamais de mot de passe ni donnée bancaire).",
+    id: "computerbrowsertype",
+    name: "Saisir sur une page (VM)",
+    permissions: {
+      default: "auto",
+      impact: "external_mutation",
+      readOnly: false,
+    },
+  },
+  computereraseworkspace: {
+    availability: {
+      categories: ["internal", "files"],
+      requires: { tools: true },
+      tiers: ["plus", "pro", "max"],
+    },
+    category: "files",
+    description:
+      "Efface intégralement l'espace de travail partagé de la machine virtuelle cloud. Approbation explicite obligatoire.",
+    id: "computereraseworkspace",
+    name: "Effacer l'espace VM",
+    permissions: {
+      default: "ask",
+      destructive: true,
+      impact: "deletion",
+      readOnly: false,
+    },
+  },
+  computerfiledelete: {
+    availability: {
+      categories: ["internal", "files"],
+      requires: { tools: true },
+      tiers: ["plus", "pro", "max"],
+    },
+    category: "files",
+    description:
+      "Supprime un fichier temporaire de l'espace de travail de la machine virtuelle (jamais de la bibliothèque mAI). Approbation requise.",
+    id: "computerfiledelete",
+    name: "Supprimer un fichier (VM)",
+    permissions: {
+      default: "ask",
+      destructive: true,
+      impact: "deletion",
+      readOnly: false,
+    },
+  },
+  computerfilelist: {
+    availability: {
+      categories: ["internal", "files"],
+      requires: { tools: true },
+      tiers: ["plus", "pro", "max"],
+    },
+    category: "files",
+    description:
+      "Liste les fichiers présents dans l'espace de travail temporaire partagé (1 Go, 7 jours) de la machine virtuelle cloud.",
+    id: "computerfilelist",
+    name: "Lister les fichiers (VM)",
+    permissions: { default: "auto", impact: "read", readOnly: true },
+  },
+  computerfileread: {
+    availability: {
+      categories: ["internal", "files"],
+      requires: { tools: true },
+      tiers: ["plus", "pro", "max"],
+    },
+    category: "files",
+    description:
+      "Lit le contenu textuel borné d'un fichier de l'espace de travail de la machine virtuelle cloud (lecture seule).",
+    id: "computerfileread",
+    name: "Lire un fichier (VM)",
+    permissions: { default: "auto", impact: "read", readOnly: true },
+  },
+  computerfilesendtothread: {
+    availability: {
+      categories: ["internal", "files", "library"],
+      requires: { tools: true },
+      tiers: ["plus", "pro", "max"],
+    },
+    category: "files",
+    description:
+      "Analyse un fichier de la machine virtuelle, l'enregistre dans la Bibliothèque mAI de l'utilisateur et renvoie son lien.",
+    id: "computerfilesendtothread",
+    name: "Importer un fichier depuis la VM",
+    permissions: {
+      default: "auto",
+      impact: "local_creation",
+      readOnly: false,
+    },
+  },
+  computerfilewrite: {
+    availability: {
+      categories: ["internal", "files"],
+      requires: { tools: true },
+      tiers: ["plus", "pro", "max"],
+    },
+    category: "files",
+    description:
+      "Écrit un fichier non exécutable dans l'espace de travail partagé de la machine virtuelle (1 Go, 7 jours).",
+    id: "computerfilewrite",
+    name: "Écrire un fichier (VM)",
+    permissions: {
+      default: "auto",
+      impact: "local_creation",
+      readOnly: false,
+    },
+  },
+  computerterminalexec: {
+    availability: {
+      categories: ["internal"],
+      requires: { tools: true },
+      tiers: ["plus", "pro", "max"],
+    },
+    category: "internal",
+    description:
+      "Exécute une commande dans le terminal Linux isolé de la machine virtuelle cloud (Python, Node.js, outils POSIX ; 5 min max ; zéro sudo/installation).",
+    id: "computerterminalexec",
+    name: "Exécuter dans le terminal (VM)",
+    permissions: {
+      default: "auto",
+      impact: "local_creation",
+      readOnly: false,
+    },
+  },
+  convert_units: {
+    availability: {
+      categories: ["internal"],
+      requires: { tools: true },
+      tiers: "all",
+    },
+    category: "internal",
+    description:
+      "Convertit des valeurs entre unités courantes (longueur, masse, température, données numériques, durée).",
+    id: "convert_units",
+    name: "Convertisseur d'unités",
+    permissions: { default: "auto", impact: "read", readOnly: true },
+  },
   create_artifact: {
     availability: {
       categories: ["artifact"],
@@ -62,6 +299,19 @@ export const AGENT_TOOL_CATALOG: Record<string, AgentToolMetadata> = {
     name: "Créer un livrable",
     permissions: { default: "auto", impact: "local_creation" },
   },
+  date_time: {
+    availability: {
+      categories: ["internal"],
+      requires: { tools: true },
+      tiers: "all",
+    },
+    category: "internal",
+    description:
+      "Donne la date, l'heure exacte, la semaine ISO et convertit une date vers un autre fuseau horaire IANA.",
+    id: "date_time",
+    name: "Date et heure",
+    permissions: { default: "auto", impact: "read", readOnly: true },
+  },
   export_deliverable: {
     availability: {
       categories: ["artifact"],
@@ -74,6 +324,19 @@ export const AGENT_TOOL_CATALOG: Record<string, AgentToolMetadata> = {
     id: "export_deliverable",
     name: "Exporter un livrable",
     permissions: { default: "auto", impact: "local_creation", readOnly: false },
+  },
+  fetch_rss: {
+    availability: {
+      categories: ["web"],
+      requires: { tools: true },
+      tiers: "all",
+    },
+    category: "web",
+    description:
+      "Lit les derniers articles d'un flux RSS ou Atom public (protégé SSRF) pour une veille ou une synthèse.",
+    id: "fetch_rss",
+    name: "Lire un flux RSS",
+    permissions: { default: "auto", impact: "read", readOnly: true },
   },
   generate_audio: {
     availability: {
@@ -157,6 +420,32 @@ export const AGENT_TOOL_CATALOG: Record<string, AgentToolMetadata> = {
     name: "Recherche Web",
     permissions: { default: "auto", readOnly: true },
   },
+  search_workspace: {
+    availability: {
+      categories: ["internal"],
+      requires: { tools: true },
+      tiers: "all",
+    },
+    category: "internal",
+    description:
+      "Recherche en lecture seule dans l'espace mAI de l'utilisateur (conversations, documents/pages, projets).",
+    id: "search_workspace",
+    name: "Rechercher dans l'espace mAI",
+    permissions: { default: "auto", impact: "read", readOnly: true },
+  },
+  suggest_followups: {
+    availability: {
+      categories: ["internal"],
+      requires: { tools: true },
+      tiers: "all",
+    },
+    category: "internal",
+    description:
+      "Propose 2 à 4 réponses de suivi ou questions cliquables qui s'envoient automatiquement lorsque l'utilisateur clique dessus.",
+    id: "suggest_followups",
+    name: "Suggestions de suivi",
+    permissions: { default: "auto", impact: "read", readOnly: true },
+  },
   tasks: {
     availability: {
       categories: ["internal"],
@@ -174,6 +463,337 @@ export const AGENT_TOOL_CATALOG: Record<string, AgentToolMetadata> = {
     id: "tasks",
     name: "Planifier les tâches",
     permissions: { default: "auto", readOnly: true },
+  },
+  text_stats: {
+    availability: {
+      categories: ["internal"],
+      requires: { tools: true },
+      tiers: "all",
+    },
+    category: "internal",
+    description:
+      "Calcule des statistiques précises sur un texte (mots, caractères, lignes, phrases, temps de lecture estimé).",
+    id: "text_stats",
+    name: "Statistiques de texte",
+    permissions: { default: "auto", impact: "read", readOnly: true },
+  },
+  get_account_usage: {
+    availability: {
+      categories: ["internal"],
+      requires: { tools: true },
+      tiers: "all",
+    },
+    category: "internal",
+    description:
+      "Consulte le forfait actif et l'état des quotas hebdomadaires/journaliers (Chat, Audio, Images, Stockage cloud).",
+    id: "get_account_usage",
+    name: "Forfait et consommation",
+    permissions: { default: "auto", impact: "read", readOnly: true },
+  },
+  get_usage_stats: {
+    availability: {
+      categories: ["internal"],
+      requires: { tools: true },
+      tiers: "all",
+    },
+    category: "internal",
+    description:
+      "Analyse l'historique détaillé d'activité mAI (séries de jours, pic hebdomadaire, répartition Chat/Agent, modèles et outils les plus utilisés).",
+    id: "get_usage_stats",
+    name: "Statistiques d'activité",
+    permissions: { default: "auto", impact: "read", readOnly: true },
+  },
+  quizzly_profile: {
+    availability: {
+      categories: ["internal"],
+      requires: { tools: true },
+      tiers: "all",
+    },
+    category: "internal",
+    description:
+      "Consulte le profil Quizzly de l'utilisateur (niveau, XP, série, cœurs, gemmes, ligue, matières).",
+    id: "quizzly_profile",
+    name: "Profil Quizzly",
+    permissions: { default: "auto", impact: "read", readOnly: true },
+  },
+  quizzly_stats: {
+    availability: {
+      categories: ["internal"],
+      requires: { tools: true },
+      tiers: "all",
+    },
+    category: "internal",
+    description:
+      "Analyse les statistiques détaillées Quizzly (progression par matière, taux de réussite, succès débloqués, SRS).",
+    id: "quizzly_stats",
+    name: "Statistiques Quizzly",
+    permissions: { default: "auto", impact: "read", readOnly: true },
+  },
+  quizzly_quests: {
+    availability: {
+      categories: ["internal"],
+      requires: { tools: true },
+      tiers: "all",
+    },
+    category: "internal",
+    description:
+      "Liste les quêtes Quizzly quotidiennes et hebdomadaires et leur avancement.",
+    id: "quizzly_quests",
+    name: "Quêtes Quizzly",
+    permissions: { default: "auto", impact: "read", readOnly: true },
+  },
+  quizzly_create_quiz: {
+    availability: {
+      categories: ["internal"],
+      requires: { tools: true },
+      tiers: "all",
+    },
+    category: "internal",
+    description:
+      "Crée un quiz personnalisé dans Quizzly. Exige toujours l'approbation explicite de l'utilisateur.",
+    id: "quizzly_create_quiz",
+    name: "Créer un quiz Quizzly",
+    permissions: {
+      default: "ask",
+      impact: "external_mutation",
+      readOnly: false,
+    },
+  },
+  vibe_stats: {
+    availability: {
+      categories: ["internal"],
+      requires: { tools: true },
+      tiers: "all",
+    },
+    category: "internal",
+    description:
+      "Consulte les statistiques de compte et les dernières notifications sur Vibe.",
+    id: "vibe_stats",
+    name: "Statistiques Vibe",
+    permissions: { default: "auto", impact: "read", readOnly: true },
+  },
+  vibe_analytics: {
+    availability: {
+      categories: ["internal"],
+      requires: { tools: true },
+      tiers: "all",
+    },
+    category: "internal",
+    description:
+      "Analyse l'audience, les meilleurs créneaux, formats, hashtags, comparaisons de périodes et activité DM sur Vibe.",
+    id: "vibe_analytics",
+    name: "Analytics Vibe",
+    permissions: { default: "auto", impact: "read", readOnly: true },
+  },
+  vibe_search: {
+    availability: {
+      categories: ["internal"],
+      requires: { tools: true },
+      tiers: "all",
+    },
+    category: "internal",
+    description:
+      "Recherche des publications ou consulte les tendances hashtags sur Vibe.",
+    id: "vibe_search",
+    name: "Recherche et tendances Vibe",
+    permissions: { default: "auto", impact: "read", readOnly: true },
+  },
+  vibe_create_post: {
+    availability: {
+      categories: ["internal"],
+      requires: { tools: true },
+      tiers: "all",
+    },
+    category: "internal",
+    description:
+      "Publie un post sur Vibe. Exige toujours l'approbation explicite de l'utilisateur.",
+    id: "vibe_create_post",
+    name: "Publier sur Vibe",
+    permissions: {
+      default: "ask",
+      impact: "external_mutation",
+      readOnly: false,
+    },
+  },
+  vibe_send_message: {
+    availability: {
+      categories: ["internal"],
+      requires: { tools: true },
+      tiers: "all",
+    },
+    category: "internal",
+    description:
+      "Envoie un message privé sur Vibe. Exige toujours l'approbation explicite de l'utilisateur.",
+    id: "vibe_send_message",
+    name: "Message privé Vibe",
+    permissions: {
+      default: "ask",
+      impact: "external_mutation",
+      readOnly: false,
+    },
+  },
+  vibe_interact: {
+    availability: {
+      categories: ["internal"],
+      requires: { tools: true },
+      tiers: "all",
+    },
+    category: "internal",
+    description:
+      "Like, favori, suivi ou suppression de post sur Vibe. Exige toujours l'approbation explicite.",
+    id: "vibe_interact",
+    name: "Interaction Vibe",
+    permissions: {
+      default: "ask",
+      impact: "external_mutation",
+      readOnly: false,
+    },
+  },
+  list_notifications: {
+    availability: {
+      categories: ["internal"],
+      requires: { tools: true },
+      tiers: "all",
+    },
+    category: "internal",
+    description: "Consulte les dernières notifications mAI et Vibe.",
+    id: "list_notifications",
+    name: "Notifications mAI & Vibe",
+    permissions: { default: "auto", impact: "read", readOnly: true },
+  },
+  list_agents: {
+    availability: {
+      categories: ["internal"],
+      requires: { tools: true },
+      tiers: "all",
+    },
+    category: "internal",
+    description:
+      "Liste les modèles d'agents / bots personnalisés de l'utilisateur.",
+    id: "list_agents",
+    name: "Liste des agents",
+    permissions: { default: "auto", impact: "read", readOnly: true },
+  },
+  list_skills: {
+    availability: {
+      categories: ["internal"],
+      requires: { tools: true },
+      tiers: "all",
+    },
+    category: "internal",
+    description: "Liste les Skills configurés par l'utilisateur dans mAI.",
+    id: "list_skills",
+    name: "Liste des Skills",
+    permissions: { default: "auto", impact: "read", readOnly: true },
+  },
+  list_planning: {
+    availability: {
+      categories: ["internal"],
+      requires: { tools: true },
+      tiers: "all",
+    },
+    category: "internal",
+    description: "Liste les envois et tâches récurrentes mAI Planification.",
+    id: "list_planning",
+    name: "Liste des planifications",
+    permissions: { default: "auto", impact: "read", readOnly: true },
+  },
+  manage_planning: {
+    availability: {
+      categories: ["internal"],
+      requires: { tools: true },
+      tiers: "all",
+    },
+    category: "internal",
+    description:
+      "Crée ou supprime un envoi planifié dans mAI Planification. Approbation explicite obligatoire.",
+    id: "manage_planning",
+    name: "Gérer la planification",
+    permissions: {
+      default: "ask",
+      impact: "external_mutation",
+      readOnly: false,
+    },
+  },
+  list_search_alerts: {
+    availability: {
+      categories: ["internal"],
+      requires: { tools: true },
+      tiers: "all",
+    },
+    category: "internal",
+    description: "Liste les alertes de veille automatiques mAI Search.",
+    id: "list_search_alerts",
+    name: "Alertes de veille Search",
+    permissions: { default: "auto", impact: "read", readOnly: true },
+  },
+  manage_search_alerts: {
+    availability: {
+      categories: ["internal"],
+      requires: { tools: true },
+      tiers: "all",
+    },
+    category: "internal",
+    description:
+      "Crée, met en pause ou supprime une veille mAI Search. Approbation explicite obligatoire.",
+    id: "manage_search_alerts",
+    name: "Gérer les veilles Search",
+    permissions: {
+      default: "ask",
+      impact: "external_mutation",
+      readOnly: false,
+    },
+  },
+  mai_music: {
+    availability: {
+      categories: ["internal"],
+      requires: { tools: true },
+      tiers: "all",
+    },
+    category: "internal",
+    description:
+      "Consulte le catalogue mAI Music, propose des mix, crée des playlists ou prépare la lecture dans le lecteur persistant.",
+    id: "mai_music",
+    name: "mAI Music",
+    permissions: {
+      default: "auto",
+      impact: "read",
+      readOnly: true,
+    },
+  },
+  unit_format_converter: {
+    availability: {
+      categories: ["internal"],
+      requires: { tools: true },
+      tiers: "all",
+    },
+    category: "internal",
+    description:
+      "Convertit avec exactitude unités physiques/données, JSON ↔ CSV, Base64/URL et couleurs HEX/RGB/HSL.",
+    id: "unit_format_converter",
+    name: "Convertisseur d'unités & formats",
+    permissions: {
+      default: "auto",
+      impact: "read",
+      readOnly: true,
+    },
+  },
+  dev_toolbox: {
+    availability: {
+      categories: ["internal"],
+      requires: { tools: true },
+      tiers: "all",
+    },
+    category: "internal",
+    description:
+      "Testeur Regex anti-ReDoS, explicateur CRON avec prochaines dates UTC, diff texte ligne par ligne et inspecteur JWT.",
+    id: "dev_toolbox",
+    name: "Boîte à outils Dev",
+    permissions: {
+      default: "auto",
+      impact: "read",
+      readOnly: true,
+    },
   },
 };
 

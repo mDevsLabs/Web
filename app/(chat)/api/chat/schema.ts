@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { REGENERATE_VARIANT_SCHEMA } from "@/lib/ai/regenerate-variant";
 import { REASONING_LEVELS } from "@/lib/ai/registry/reasoning";
 import { buildCustomInstructionsSchema } from "@/lib/plans/custom-instructions";
 
@@ -35,7 +36,7 @@ const filePartSchema = z.object({
         v.startsWith("text/") ||
         v === "application/pdf" ||
         v === "application/json",
-      { message: "Type de fichier non supporté" }
+      { message: "Type de fichier non pris en charge" }
     ),
   // AI SDK v7 (FileUIPart) nomme le fichier `filename` ; certains envois
   // historiques portent encore `name`. Accepter les deux évite un 400 sur un
@@ -123,6 +124,12 @@ export const buildPostRequestBodySchema = (tier?: string | null) =>
     // remplace tout ce qui suit. La suppression en base est différée tant que
     // la nouvelle réponse n'est pas persistée (issue #46).
     truncateAfterMessageId: z.string().min(8).max(64).optional(),
+    /** Variante de régénération : standard, plus courte ou plus longue. */
+    regenerateVariant: REGENERATE_VARIANT_SCHEMA.optional(),
+    /** Active les consignes d'oralité naturelle (appel vocal temps réel). */
+    voiceMode: z.boolean().optional(),
+    /** Libellé d'origine affiché dans le titre de la conversation vocale. */
+    voiceLabel: z.string().min(1).max(40).optional(),
   });
 
 // Le type est inchangé quelle que soit la limite : seule la contrainte

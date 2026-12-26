@@ -9,7 +9,7 @@
 import type { QuizzlyGift, ShopItem } from "@/lib/quizzly/shop";
 
 export const HEARTS_MAX = 5;
-export const HEART_REGEN_MS = 30 * 60 * 1000;
+export const HEART_REGEN_MS = 20 * 60 * 1000;
 export const PASS_CORRECT = 8;
 export const QUESTIONS_PER_QUIZ = 10;
 /** Une bonne réponse, à la première validation d'un quiz réussi. */
@@ -352,6 +352,17 @@ export function niveauDepuisXp(xp: number): NiveauQuizzly {
   return { niveau, xpDansPalier: reste, xpPalier };
 }
 
+export function scoreNormaliseSur10(
+  bonnesReponses: number,
+  totalQuestions: number
+): number {
+  if (!Number.isFinite(totalQuestions) || totalQuestions <= 0) {
+    return 0;
+  }
+  const borne = Math.max(0, Math.min(bonnesReponses, totalQuestions));
+  return Math.round((borne / totalQuestions) * QUESTIONS_PER_QUIZ);
+}
+
 export function recompensesPremiereValidation(bonnesReponses: number): {
   gems: number;
   xp: number;
@@ -363,6 +374,46 @@ export function recompensesPremiereValidation(bonnesReponses: number): {
     gems: GEMS_PER_QUIZ,
     xp: bonnesReponses * XP_PER_CORRECT,
   };
+}
+
+const PALIERS_SERIE_GEMMES = [3, 7, 14, 30, 50, 100, 180, 365] as const;
+
+/** Bonus de gemmes lors d'un passage de niveau ou d'un palier de série. */
+export function bonusGemmesProgression(params: {
+  newStreak: number;
+  newXp: number;
+  oldStreak: number;
+  oldXp: number;
+}): number {
+  let bonus = 0;
+  const oldLevel = niveauDepuisXp(params.oldXp).niveau;
+  const newLevel = niveauDepuisXp(params.newXp).niveau;
+  if (newLevel > oldLevel) {
+    bonus += (newLevel - oldLevel) * 5;
+  }
+  for (const palier of PALIERS_SERIE_GEMMES) {
+    if (params.oldStreak < palier && params.newStreak >= palier) {
+      bonus += 10;
+    }
+  }
+  return bonus;
+}
+
+/**
+ * Récompenses homogènes sur une échelle normalisée sur 10 questions :
+ * un quiz importé de 5 à 10 questions validé à >= 80 % accorde 8 à 10 XP et 5 gemmes.
+ */
+export function recompensesPremiereValidationNormalisee(
+  bonnesReponses: number,
+  totalQuestions: number
+): {
+  gems: number;
+  scaledScore: number;
+  xp: number;
+} {
+  const scaledScore = scoreNormaliseSur10(bonnesReponses, totalQuestions);
+  const recompenses = recompensesPremiereValidation(scaledScore);
+  return { ...recompenses, scaledScore };
 }
 
 /** Le premier quiz d'une matière est ouvert. Les suivants exigent le précédent validé. */

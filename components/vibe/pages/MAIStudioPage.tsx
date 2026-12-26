@@ -5,255 +5,79 @@
  * ============================================================================
  */
 
-import {
-  CheckIcon as Check,
-  ClipboardCopyIcon as ClipboardCopy,
-  CopyIcon as Copy,
-  CopyPlusIcon as CopyPlus,
-  DownloadIcon as Download,
-  Edit2Icon as Edit2,
-  FileJsonIcon as FileJson,
-  Loader2Icon as Loader2,
-  MenuIcon as Menu,
-  MessagesSquareIcon as MessagesSquare,
-  MoreVerticalIcon as MoreVertical,
-  RefreshCwIcon as RefreshCw,
-  SendIcon as Send,
-  Share2Icon as Share2,
-  ShieldAlertIcon as ShieldAlert,
-  ShieldCheckIcon as ShieldCheck,
-  SparklesIcon as Sparkles,
-  SquarePenIcon as SquarePen,
-  Trash2Icon as Trash2,
-  XCircleIcon as XCircle,
-} from "@mdevs/icons";
+import { SparklesIcon as Sparkles } from "@mdevs/icons";
+import { motion } from "framer-motion";
 import type React from "react";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { useConfirmDialog } from "@/components/vibe/common/ConfirmDialog";
-import { ModelDropdown } from "@/components/vibe/common/ModelDropdown";
-import { RichContent } from "@/components/vibe/common/RichContent";
+import { Shimmer } from "@/components/ai-elements/shimmer";
 import {
-  renderInlineRichMarkdown,
-  stripMarkdownText,
-} from "@/components/vibe/common/richMarkdown";
-import { sanitizeRichHtml } from "@/components/vibe/common/richSanitizer";
+  computeMessageGroupPosition,
+  shouldShowMessageTail,
+} from "@/components/common/message-bubble";
 import { ShareToDMModal } from "@/components/vibe/common/ShareToDMModal";
-import { ToolAutocomplete } from "@/components/vibe/layout/ToolAutocomplete";
-import { MaiReasoning } from "@/components/vibe/mai/MaiReasoning";
-import { MaiToolChips } from "@/components/vibe/mai/MaiToolChips";
-import { MODEL_CATALOG_REFRESH_INTERVAL } from "@/lib/ai/model-catalog";
 import { DEFAULT_CHAT_MODEL } from "@/lib/ai/models";
 import { formatUserFacingAiError } from "@/lib/ai/server-error-message";
-import {
-  buildMAIConversationJSON,
-  buildMAIConversationMarkdown,
-  maiExportSlug,
-} from "@/lib/vibe/algorithms";
 import { useAuth } from "@/lib/vibe/context/AuthContext";
+import { useTheme } from "@/lib/vibe/context/ThemeContext";
 import type { MAITool } from "@/lib/vibe/data/maiTools";
+import { useMotionPrefs } from "@/lib/vibe/hooks/useMotionPrefs";
 import { ApiService } from "@/lib/vibe/services/api";
 import { haptics } from "@/lib/vibe/services/haptics";
-import { downloadTextFile } from "@/lib/vibe/services/mediaActions";
 import { NotificationService } from "@/lib/vibe/services/notificationService";
-import type {
-  MAIConversationSummary,
-  MaiToolCall,
-} from "@/lib/vibe/types/vibe";
-import { useLocation } from "../router";
-
-/** Formate le Markdown inline dans l'historique mAI (gras, code, etc.) sans astérisques bruts */
-const formatConversationPreview = (
-  preview?: string,
-  messageCount?: number
-): { __html: string } | string => {
-  if (!preview) {
-    const count = messageCount || 0;
-    return `${count} message${count > 1 ? "s" : ""}`;
-  }
-  const cleaned = preview
-    .replace(/```[\s\S]*?```/g, " [code] ")
-    .replace(/^#+\s+/gm, "")
-    .replace(/^>\s+/gm, "")
-    .replace(/^[-*+]\s+/gm, "")
-    .replace(/^\d+\.\s+/gm, "")
-    .replace(/\s+/g, " ")
-    .trim();
-
-  const inlineHtml = renderInlineRichMarkdown(cleaned);
-  return { __html: sanitizeRichHtml(inlineHtml) };
-};
-
-interface ChatMessage {
-  content: string;
-  id: string;
-  modelUsed?: string;
-  /** Réflexion persistée du fournisseur. */
-  reasoning?: string;
-  requiresApproval?: boolean;
-  sender: "user" | "mai";
-  /** Id serveur du message persisté (mai_messages.id). */
-  serverId?: string;
-  time: string;
-  /** Outils utilisés par l'IA (chips persistantes). */
-  toolCalls?: MaiToolCall[];
-  toolExecuted?: any;
-}
-
-const formatConvDate = (iso?: string): string => {
-  if (!iso) return "";
-  try {
-    const d = new Date(iso);
-    const sameDay = d.toDateString() === new Date().toDateString();
-    return sameDay
-      ? d.toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" })
-      : d.toLocaleDateString("fr-FR", { day: "numeric", month: "short" });
-  } catch {
-    return "";
-  }
-};
-
-const DEFAULT_MODELS = [
-  {
-    description: "Modèle par défaut de l'application, rapide et multimodal",
-    id: DEFAULT_CHAT_MODEL,
-    name: "Gemini 3.8 Flash",
-    provider: "Google",
-  },
-  {
-    description: "Modèle IA d'élite mAI — Raisonnement profond & Vision",
-    id: "mai-1.5-apex",
-    name: "mAI 1.5 Apex",
-    provider: "mDevsLabs",
-  },
-  {
-    description: "Modèle agile mAI ultra-rapide",
-    id: "mai-1.5-light",
-    name: "mAI 1.5 Light",
-    provider: "mDevsLabs",
-  },
-  {
-    description: "Vitesse instantanée et compréhension multimodale",
-    id: "google/gemini-2.5-flash",
-    name: "Gemini 2.5 Flash",
-    provider: "Google",
-  },
-  {
-    description: "Raisonnement avancé et synthèse complexe",
-    id: "google/gemini-2.5-pro",
-    name: "Gemini 2.5 Pro",
-    provider: "Google",
-  },
-  {
-    description: "Écriture élégante et codage expert",
-    id: "anthropic/claude-3.7-sonnet",
-    name: "Claude 3.7 Sonnet",
-    provider: "Anthropic",
-  },
-  {
-    description: "Modèle polyvalent haut de gamme",
-    id: "openai/gpt-4o",
-    name: "GPT-4o",
-    provider: "OpenAI",
-  },
-  {
-    description: "Performances logiques et mathématiques",
-    id: "deepseek/deepseek-chat",
-    name: "DeepSeek V3",
-    provider: "DeepSeek",
-  },
-];
+import type { MaiToolCall } from "@/lib/vibe/types/vibe";
+import { MAIStudioComposer } from "./MAIStudioComposer";
+import { MAIStudioHeader } from "./MAIStudioHeader";
+import { MAIStudioMessageItem } from "./MAIStudioMessageItem";
+import {
+  type ChatMessage,
+  MAIStudioConversationList,
+} from "./MAIStudioSidebar";
+import { useMAIStudioConversations } from "./useMAIStudioConversations";
 
 export const MAIStudioPage: React.FC = () => {
   const { user, refreshQuotas } = useAuth();
-  const location = useLocation();
-  const isCreatingConvRef = useRef(false);
-  const lastHandledNewRef = useRef<string | null>(null);
+  const { resolvedTheme } = useTheme();
+  const { animationsEnabled } = useMotionPrefs();
+
   const [selectedModel, setSelectedModel] =
     useState<string>(DEFAULT_CHAT_MODEL);
-  const [availableModels, setAvailableModels] =
-    useState<
-      Array<{
-        id: string;
-        name: string;
-        description: string;
-        provider?: string;
-      }>
-    >(DEFAULT_MODELS);
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [promptInput, setPromptInput] = useState("");
   const [isExecuting, setIsExecuting] = useState(false);
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const [isRegenerating, setIsRegenerating] = useState(false);
   const [shareMessageText, setShareMessageText] = useState<string | null>(null);
-  // Approbation des outils sensibles: l'IA doit demander l'accord de
-  // l'utilisateur, sauf si l'auto-approbation a été activée en paramètre.
   const [pendingTool, setPendingTool] = useState<{
-    name: string;
     args: any;
+    name: string;
   } | null>(null);
   const [autoApprove, setAutoApprove] = useState<boolean>(false);
   const [isApproving, setIsApproving] = useState(false);
-
-  // Multi-conversations mAI (liste latérale, renommage, duplication, export)
-  const [conversations, setConversations] = useState<MAIConversationSummary[]>(
-    []
-  );
-  const [activeConversationId, setActiveConversationId] = useState<
-    string | null
-  >(null);
-  const [conversationsLoading, setConversationsLoading] = useState(false);
-  const [sidebarOpen, setSidebarOpen] = useState(false);
-  const [renamingId, setRenamingId] = useState<string | null>(null);
-  const [renameDraft, setRenameDraft] = useState("");
-  // Échap démonte le champ : le blur qui suit ne doit pas enregistrer le titre.
-  const cancelRenameRef = useRef(false);
-  const [convItemMenuId, setConvItemMenuId] = useState<string | null>(null);
-  const { confirm, confirmDialog } = useConfirmDialog();
-
-  // Autocomplete state
   const [autocompleteTrigger, setAutocompleteTrigger] = useState<
     "/" | "@" | null
   >(null);
   const [autocompleteQuery, setAutocompleteQuery] = useState("");
 
   const messagesEndRef = useRef<HTMLDivElement>(null);
-  const inputRef = useRef<HTMLInputElement>(null);
+  const inputRef = useRef<HTMLTextAreaElement>(null);
+  const abortControllerRef = useRef<AbortController | null>(null);
+
+  const conv = useMAIStudioConversations({
+    inputRef,
+    setMessages,
+    setPendingTool,
+  });
 
   useEffect(() => {
-    const loadModels = async () => {
-      try {
-        const res = await ApiService.getModels();
-        if (res.models && res.models.length > 0) {
-          const list = res.models.filter(
-            (m: any) =>
-              m && m.id !== "openrouter/free" && !m.id.startsWith("openrouter/")
-          );
-          const lagunaIdx = list.findIndex(
-            (m: any) => m.id === "poolside/laguna-xs-2.1:free"
-          );
-          if (lagunaIdx > 0) {
-            const [laguna] = list.splice(lagunaIdx, 1);
-            list.unshift(laguna);
-          }
-          if (list.length > 0) {
-            setAvailableModels(list);
-          }
-        }
-      } catch {}
-    };
-
-    // Préremplissage depuis un lien externe (?prefill=…) — ex. bouton mAI de la page Statistiques
     try {
       const prefill = new URLSearchParams(window.location.search).get(
         "prefill"
       );
       if (prefill?.trim()) {
         setPromptInput(prefill.trim());
-        // Nettoie l'URL pour éviter le renvoi du prompt au rafraîchissement
         window.history.replaceState({}, "", window.location.pathname);
       }
     } catch {}
-    // Préférence partagée de l'hôte d'abord, ancien réglage Vibe ensuite.
     Promise.allSettled([
       fetch(
         `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/api/user/preferences`
@@ -277,335 +101,12 @@ export const MAIStudioPage: React.FC = () => {
         setSelectedModel(String(saved));
       }
     });
-    loadModels();
-  }, []);
-
-  /**
-   * Rafraîchissement automatique de la liste de repli.
-   *
-   * Le `ModelDropdown` recharge déjà `/api/models` à la demande ;
-   * cette liste-ci n'est que le repli affiché avant que le catalogue du
-   * sélecteur ne réponde. Désactivé si `MODEL_CATALOG_REFRESH_INTERVAL <= 0`.
-   */
-  useEffect(() => {
-    if (MODEL_CATALOG_REFRESH_INTERVAL <= 0) return;
-    const timer = setInterval(() => {
-      void ApiService.getModels()
-        .then((res) => {
-          if (res?.models && res.models.length > 0) {
-            setAvailableModels(res.models as typeof DEFAULT_MODELS);
-          }
-        })
-        .catch(() => {});
-    }, MODEL_CATALOG_REFRESH_INTERVAL);
-    return () => {
-      clearInterval(timer);
-    };
   }, []);
 
   useEffect(() => {
     messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
   }, [messages]);
 
-  // Multi-conversations: liste + chargement de l'historique persisté
-  const loadConversations = useCallback(async (): Promise<
-    MAIConversationSummary[]
-  > => {
-    try {
-      const res = await ApiService.getMAIConversations();
-      const list = res.conversations || [];
-      setConversations(list);
-      return list;
-    } catch {
-      return [];
-    }
-  }, []);
-
-  const loadHistory = useCallback(async (conversationId?: string | null) => {
-    try {
-      const res = await ApiService.getMAIHistory(conversationId || undefined);
-      setActiveConversationId(res.conversation_id || null);
-      setMessages(
-        (res.messages || []).map((m) => ({
-          content: m.content,
-          id: m.id,
-          reasoning: m.reasoning || "",
-          sender: m.role === "assistant" ? ("mai" as const) : ("user" as const),
-          serverId: m.id,
-          time: new Date(m.created_at).toLocaleTimeString("fr-FR", {
-            hour: "2-digit",
-            minute: "2-digit",
-          }),
-          toolCalls: Array.isArray(m.tool_calls) ? m.tool_calls : [],
-        }))
-      );
-      setPendingTool(null);
-    } catch {}
-  }, []);
-
-  // Démarrer une nouvelle conversation mAI (vide l'historique actif)
-  const handleNewConversation = useCallback(async () => {
-    if (isCreatingConvRef.current) return;
-    isCreatingConvRef.current = true;
-    try {
-      const res = await ApiService.newMAIConversation();
-      if (res?.conversation_id) setActiveConversationId(res.conversation_id);
-      setMessages([]);
-      setPendingTool(null);
-      setConvItemMenuId(null);
-      setSidebarOpen(false);
-      await loadConversations();
-      inputRef.current?.focus();
-      haptics.selection();
-    } catch (err: any) {
-      NotificationService.showInAppToast(
-        "Nouvelle discussion",
-        err?.message || "Impossible de créer une nouvelle discussion.",
-        "error"
-      );
-    } finally {
-      isCreatingConvRef.current = false;
-    }
-  }, [loadConversations]);
-
-  useEffect(() => {
-    (async () => {
-      setConversationsLoading(true);
-      const params = new URLSearchParams(window.location.search);
-      const isNew = params.has("new");
-      if (isNew) {
-        lastHandledNewRef.current = params.get("new");
-        await handleNewConversation();
-      } else {
-        const list = await loadConversations();
-        await loadHistory(list[0]?.id);
-        // Aucune conversation existante: l'historique vient d'en créer une
-        if (list.length === 0) await loadConversations();
-      }
-      setConversationsLoading(false);
-    })();
-  }, [handleNewConversation, loadConversations, loadHistory]);
-
-  // Détection d'un clic sur mAI depuis la barre latérale quand on est déjà sur la page
-  useEffect(() => {
-    const params = new URLSearchParams(location.search);
-    const newParam = params.get("new");
-    if (newParam && newParam !== lastHandledNewRef.current) {
-      lastHandledNewRef.current = newParam;
-      handleNewConversation();
-    }
-  }, [location.search, handleNewConversation]);
-
-  // Événement personnalisé émis par la Sidebar pour garantir une nouvelle discussion au clic
-  useEffect(() => {
-    const onNewConvEvent = () => {
-      handleNewConversation();
-    };
-    window.addEventListener("vibe:mai:new_conversation", onNewConvEvent);
-    return () => {
-      window.removeEventListener("vibe:mai:new_conversation", onNewConvEvent);
-    };
-  }, [handleNewConversation]);
-
-  const handleSelectConversation = (conversationId: string) => {
-    haptics.light();
-    setActiveConversationId(conversationId);
-    setConvItemMenuId(null);
-    setSidebarOpen(false);
-    setPendingTool(null);
-    loadHistory(conversationId);
-  };
-
-  /** Renomme une conversation (Entrée / perte de focus valident, Échap annule). */
-  const handleRenameConversation = async (
-    conversationId: string,
-    title: string
-  ) => {
-    const clean = title.replace(/\s+/g, " ").trim();
-    setRenamingId(null);
-    setRenameDraft("");
-    if (!clean) return;
-    const current = conversations.find((c) => c.id === conversationId);
-    if (current && current.title === clean) return;
-    try {
-      await ApiService.renameMAIConversation(conversationId, clean);
-      setConversations((list) =>
-        list.map((c) => (c.id === conversationId ? { ...c, title: clean } : c))
-      );
-    } catch (err: any) {
-      NotificationService.showInAppToast(
-        "Renommage",
-        err?.message || "Impossible de renommer la discussion.",
-        "error"
-      );
-    }
-  };
-
-  /** Supprime une conversation (messages en cascade) + bascule sur la suivante. */
-  const handleDeleteConversation = async (conversationId: string) => {
-    setConvItemMenuId(null);
-    const ok = await confirm({
-      confirmLabel: "Supprimer",
-      message: "Tous ses messages seront définitivement supprimés.",
-      title: "Supprimer cette discussion?",
-      tone: "danger",
-    });
-    if (!ok) return;
-    try {
-      await ApiService.deleteMAIConversation(conversationId);
-      const list = await loadConversations();
-      if (activeConversationId === conversationId) {
-        const next = list[0]?.id || null;
-        setPendingTool(null);
-        await loadHistory(next);
-      }
-      haptics.medium();
-      NotificationService.showInAppToast(
-        "Discussion supprimée",
-        "La conversation a été supprimée.",
-        "info"
-      );
-    } catch (err: any) {
-      haptics.error();
-      NotificationService.showInAppToast(
-        "Suppression",
-        err?.message || "Impossible de supprimer la discussion.",
-        "error"
-      );
-    }
-  };
-
-  /** Duplique une conversation (messages copiés) puis l'ouvre. */
-  const handleDuplicateConversation = async (conversationId: string) => {
-    setConvItemMenuId(null);
-    try {
-      const res = await ApiService.duplicateMAIConversation(conversationId);
-      await loadConversations();
-      if (res?.conversation_id) {
-        await loadHistory(res.conversation_id);
-        setActiveConversationId(res.conversation_id);
-      }
-      haptics.success();
-      NotificationService.showInAppToast(
-        "Discussion dupliquée",
-        "La copie est prête dans la liste.",
-        "success"
-      );
-    } catch (err: any) {
-      haptics.error();
-      NotificationService.showInAppToast(
-        "Duplication",
-        err?.message || "Impossible de dupliquer la discussion.",
-        "error"
-      );
-    }
-  };
-
-  /** Charge l'intégralité d'une conversation (pour export / copie). */
-  const fetchFullConversation = async (conversationId: string) => {
-    const res = await ApiService.getMAIHistory(conversationId, 1000);
-    const summary = conversations.find((c) => c.id === conversationId);
-    return {
-      conv: {
-        created_at: summary?.created_at,
-        id: conversationId,
-        title: summary?.title || "Discussion mAI",
-        updated_at: summary?.updated_at,
-      },
-      messages: (res.messages || []).map((m) => ({
-        content: m.content,
-        created_at: m.created_at,
-        role: m.role,
-        tool_calls: Array.isArray(m.tool_calls) ? m.tool_calls : [],
-      })),
-    };
-  };
-
-  /** Export fichier Markdown / JSON d'une conversation. */
-  const handleExportConversation = async (
-    conversationId: string,
-    format: "md" | "json"
-  ) => {
-    setConvItemMenuId(null);
-    try {
-      const { conv, messages: msgs } =
-        await fetchFullConversation(conversationId);
-      const slug = maiExportSlug(conv.title);
-      if (format === "md") {
-        downloadTextFile(
-          `${slug}.md`,
-          buildMAIConversationMarkdown(conv, msgs),
-          "text/markdown;charset=utf-8"
-        );
-      } else {
-        downloadTextFile(
-          `${slug}.json`,
-          buildMAIConversationJSON(conv, msgs),
-          "application/json;charset=utf-8"
-        );
-      }
-      haptics.success();
-      NotificationService.showInAppToast(
-        "Export",
-        `Discussion exportée en ${format.toUpperCase()}.`,
-        "success"
-      );
-    } catch (err: any) {
-      haptics.error();
-      NotificationService.showInAppToast(
-        "Export",
-        err?.message || "L'export a échoué.",
-        "error"
-      );
-    }
-  };
-
-  /** Copie la conversation entière (Markdown) dans le presse-papiers. */
-  const handleCopyConversation = async (conversationId: string) => {
-    setConvItemMenuId(null);
-    try {
-      const { conv, messages: msgs } =
-        await fetchFullConversation(conversationId);
-      await navigator.clipboard.writeText(
-        buildMAIConversationMarkdown(conv, msgs)
-      );
-      haptics.success();
-      NotificationService.showInAppToast(
-        "Copié",
-        "La discussion a été copiée dans le presse-papiers.",
-        "success"
-      );
-    } catch (err: any) {
-      NotificationService.showInAppToast(
-        "Copie",
-        err?.message || "Impossible de copier la discussion.",
-        "error"
-      );
-    }
-  };
-
-  const handleCopyConversationAsJson = async (conversationId: string) => {
-    setConvItemMenuId(null);
-    try {
-      const { conv, messages: msgs } =
-        await fetchFullConversation(conversationId);
-      await navigator.clipboard.writeText(buildMAIConversationJSON(conv, msgs));
-      haptics.success();
-      NotificationService.showInAppToast(
-        "Copié",
-        "JSON de la discussion copié.",
-        "success"
-      );
-    } catch (err: any) {
-      NotificationService.showInAppToast(
-        "Copie",
-        err?.message || "Impossible de copier la discussion.",
-        "error"
-      );
-    }
-  };
-
-  // Charger le réglage d'auto-approbation des outils mAI
   useEffect(() => {
     ApiService.getSettings()
       .then((res) =>
@@ -637,7 +138,7 @@ export const MAIStudioPage: React.FC = () => {
     ApiService.updateSettings({ mai_default_model: modelId }).catch(() => {});
   };
 
-  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+  const handleInputChange = (e: React.ChangeEvent<HTMLTextAreaElement>) => {
     const text = e.target.value;
     setPromptInput(text);
 
@@ -654,15 +155,19 @@ export const MAIStudioPage: React.FC = () => {
     }
   };
 
+  const handleStopRequest = useCallback(() => {
+    abortControllerRef.current?.abort();
+    abortControllerRef.current = null;
+    setIsExecuting(false);
+  }, []);
+
   const handleSelectTool = (tool: MAITool) => {
     const tag =
       autocompleteTrigger === "/" ? tool.slashCommand : tool.mentionTag;
     const words = promptInput.split(/\s+/);
     words.pop();
     const newPrefix = words.length > 0 ? `${words.join(" ")} ` : "";
-    const updated = `${newPrefix}${tag} `;
-
-    setPromptInput(updated);
+    setPromptInput(`${newPrefix}${tag} `);
     setAutocompleteTrigger(null);
     setAutocompleteQuery("");
     inputRef.current?.focus();
@@ -686,6 +191,8 @@ export const MAIStudioPage: React.FC = () => {
     setPromptInput("");
     setAutocompleteTrigger(null);
     setIsExecuting(true);
+    const controller = new AbortController();
+    abortControllerRef.current = controller;
 
     try {
       const res = await ApiService.chatMAI(
@@ -693,9 +200,9 @@ export const MAIStudioPage: React.FC = () => {
         undefined,
         selectedModel,
         undefined,
-        activeConversationId || undefined
+        conv.activeConversationId || undefined,
+        controller.signal
       );
-      // Outils utilisés (persistés côté serveur) — repli local pour les anciens formats
       const toolCalls: MaiToolCall[] = res.toolCalls?.length
         ? res.toolCalls
         : res.toolExecuted
@@ -742,24 +249,32 @@ export const MAIStudioPage: React.FC = () => {
       if (res.requiresApproval && res.pendingTool) {
         setPendingTool(res.pendingTool);
       }
-      if (res.conversation_id && res.conversation_id !== activeConversationId) {
-        setActiveConversationId(res.conversation_id);
+      if (
+        res.conversation_id &&
+        res.conversation_id !== conv.activeConversationId
+      ) {
+        conv.setActiveConversationId(res.conversation_id);
       }
-      // Titre automatique (premier message) + ordre de la liste
-      loadConversations();
+      conv.loadConversations();
       refreshQuotas();
     } catch (err: any) {
-      const errorMsg: ChatMessage = {
-        content: formatUserFacingAiError(err),
-        id: (Date.now() + 1).toString(),
-        sender: "mai",
-        time: new Date().toLocaleTimeString("fr-FR", {
-          hour: "2-digit",
-          minute: "2-digit",
-        }),
-      };
-      setMessages((prev) => [...prev, errorMsg]);
+      if (err?.name === "AbortError") {
+        return;
+      }
+      setMessages((prev) => [
+        ...prev,
+        {
+          content: formatUserFacingAiError(err),
+          id: (Date.now() + 1).toString(),
+          sender: "mai",
+          time: new Date().toLocaleTimeString("fr-FR", {
+            hour: "2-digit",
+            minute: "2-digit",
+          }),
+        },
+      ]);
     } finally {
+      abortControllerRef.current = null;
       setIsExecuting(false);
     }
   };
@@ -793,12 +308,11 @@ export const MAIStudioPage: React.FC = () => {
     };
 
     if (!approved) {
-      // Refus persisté côté serveur (flux d'approbation conservé dans l'historique)
       try {
         const res = await ApiService.refuseMAITool(
           tool.name,
           tool.args,
-          activeConversationId || undefined
+          conv.activeConversationId || undefined
         );
         pushMaiMsg(res.reply, undefined, res.toolCalls);
       } catch {
@@ -816,7 +330,7 @@ export const MAIStudioPage: React.FC = () => {
         tool.args,
         selectedModel,
         true,
-        activeConversationId || undefined
+        conv.activeConversationId || undefined
       );
       pushMaiMsg(res.reply, res.toolExecuted, res.toolCalls);
       refreshQuotas();
@@ -839,20 +353,21 @@ export const MAIStudioPage: React.FC = () => {
   };
 
   const handlePublishAsPost = (content: string, imageUrl?: string) => {
-    // Préremplit le composer Vibe — l'utilisateur valide la publication lui-même
     window.dispatchEvent(
       new CustomEvent("vibe:open_composer", { detail: { content, imageUrl } })
     );
   };
 
-  /** Regénère la dernière réponse mAI (remplace la bulle, sans rejouer le prompt côté client). */
-  const handleRegenerate = async () => {
+  const handleRegenerate = async (
+    variant: "default" | "shorter" | "longer" = "default"
+  ) => {
     if (isRegenerating || isExecuting) return;
     setIsRegenerating(true);
     try {
       const res = await ApiService.regenerateMAI({
-        conversationId: activeConversationId || undefined,
+        conversationId: conv.activeConversationId || undefined,
         model: selectedModel,
+        variant,
       });
       setMessages((prev) => {
         const next = [...prev];
@@ -885,285 +400,72 @@ export const MAIStudioPage: React.FC = () => {
     }
   };
 
-  // Liste des conversations mAI (sidebar desktop + tiroir mobile)
   const conversationList = (
-    <>
-      <div className="p-3 border-b border-zinc-800 flex items-center justify-between gap-2 shrink-0">
-        <span className="text-xs font-bold text-white uppercase tracking-wide flex items-center gap-1.5">
-          <MessagesSquare className="w-3.5 h-3.5" /> Discussions
-        </span>
-        <button
-          className="p-1.5 rounded-full text-zinc-400 hover:text-white hover:bg-zinc-900 transition-colors"
-          onClick={handleNewConversation}
-          title="Nouvelle discussion mAI"
-        >
-          <SquarePen className="w-4 h-4" />
-        </button>
-      </div>
-      <div className="flex-1 overflow-y-auto p-1.5 space-y-0.5 min-h-0">
-        {conversationsLoading && conversations.length === 0 ? (
-          <div className="p-4 text-center text-[11px] text-zinc-500 flex items-center justify-center gap-2">
-            <Loader2 className="w-3.5 h-3.5 animate-spin" /> Chargement…
-          </div>
-        ) : conversations.length === 0 ? (
-          <p className="p-4 text-center text-[11px] text-zinc-500">
-            Aucune discussion pour l'instant.
-          </p>
-        ) : (
-          conversations.map((c) => {
-            const isActive = c.id === activeConversationId;
-            const isRenaming = renamingId === c.id;
-            return (
-              <div
-                className={`group/item relative rounded-xl transition-colors ${isActive ? "bg-zinc-900" : "hover:bg-zinc-900/60"}`}
-                key={c.id}
-              >
-                {isRenaming ? (
-                  <input
-                    autoFocus
-                    className="w-full px-3 py-2 rounded-xl bg-zinc-900 border border-zinc-700 text-xs text-white focus-visible:ring-2 focus-visible:ring-zinc-400/60"
-                    maxLength={120}
-                    onBlur={() => {
-                      if (cancelRenameRef.current) {
-                        cancelRenameRef.current = false;
-                        return;
-                      }
-                      handleRenameConversation(c.id, renameDraft);
-                    }}
-                    onChange={(e) => setRenameDraft(e.target.value)}
-                    onKeyDown={(e) => {
-                      if (e.key === "Enter") {
-                        e.preventDefault();
-                        handleRenameConversation(c.id, renameDraft);
-                      }
-                      if (e.key === "Escape") {
-                        e.preventDefault();
-                        cancelRenameRef.current = true;
-                        setRenamingId(null);
-                        setRenameDraft("");
-                      }
-                    }}
-                    value={renameDraft}
-                  />
-                ) : (
-                  <button
-                    className="w-full text-left px-3 py-2 pr-9"
-                    onClick={() => handleSelectConversation(c.id)}
-                    type="button"
-                  >
-                    <span className="flex items-center gap-1.5">
-                      <span className="block text-[11px] font-bold text-white truncate flex-1">
-                        {stripMarkdownText(c.title)}
-                      </span>
-                      <span className="text-[9px] text-zinc-600 font-mono shrink-0">
-                        {formatConvDate(c.updated_at)}
-                      </span>
-                    </span>
-                    {(() => {
-                      const formatted = formatConversationPreview(
-                        c.preview,
-                        c.message_count
-                      );
-                      if (typeof formatted === "string") {
-                        return (
-                          <span className="block text-[10px] text-zinc-600 truncate mt-0.5">
-                            {formatted}
-                          </span>
-                        );
-                      }
-                      return (
-                        <span
-                          className="block text-[10px] text-zinc-500 truncate mt-0.5 [&_strong]:font-semibold [&_strong]:text-zinc-300 [&_b]:font-semibold [&_b]:text-zinc-300 [&_code]:bg-zinc-800 [&_code]:px-1 [&_code]:rounded [&_code]:text-[9px]"
-                          // biome-ignore lint/security/noDangerouslySetInnerHtml: aperçu produit par formatConversationPreview → sanitizeRichHtml (DOMPurify).
-                          dangerouslySetInnerHTML={formatted}
-                        />
-                      );
-                    })()}
-                  </button>
-                )}
-                {!isRenaming && (
-                  <div className="absolute right-1 top-1.5">
-                    <button
-                      className={`p-1 rounded-full text-zinc-500 hover:text-white hover:bg-zinc-800 transition-opacity ${convItemMenuId === c.id ? "opacity-100" : "opacity-0 group-hover/item:opacity-100"}`}
-                      onClick={() =>
-                        setConvItemMenuId(convItemMenuId === c.id ? null : c.id)
-                      }
-                      title="Actions de la discussion"
-                      type="button"
-                    >
-                      <MoreVertical className="w-3.5 h-3.5" />
-                    </button>
-                    {convItemMenuId === c.id && (
-                      <>
-                        <div
-                          className="fixed inset-0 z-30"
-                          onClick={() => setConvItemMenuId(null)}
-                        />
-                        <div className="absolute right-0 top-full mt-1 w-48 z-40 p-1 rounded-xl vibe-menu shadow-2xl animate-fadeIn">
-                          <button
-                            className="w-full flex items-center gap-2 px-2.5 py-1.5 rounded-lg text-[11px] text-zinc-300 hover:bg-zinc-800 hover:text-white text-left"
-                            onClick={() => {
-                              setConvItemMenuId(null);
-                              setRenamingId(c.id);
-                              setRenameDraft(c.title);
-                            }}
-                            type="button"
-                          >
-                            <Edit2 className="w-3.5 h-3.5" /> Renommer
-                          </button>
-                          <button
-                            className="w-full flex items-center gap-2 px-2.5 py-1.5 rounded-lg text-[11px] text-zinc-300 hover:bg-zinc-800 hover:text-white text-left"
-                            onClick={() => handleDuplicateConversation(c.id)}
-                            type="button"
-                          >
-                            <CopyPlus className="w-3.5 h-3.5" /> Dupliquer
-                          </button>
-                          <div className="border-t border-zinc-800 my-1" />
-                          <button
-                            className="w-full flex items-center gap-2 px-2.5 py-1.5 rounded-lg text-[11px] text-zinc-300 hover:bg-zinc-800 hover:text-white text-left"
-                            onClick={() => handleExportConversation(c.id, "md")}
-                            type="button"
-                          >
-                            <Download className="w-3.5 h-3.5" /> Exporter
-                            (Markdown)
-                          </button>
-                          <button
-                            className="w-full flex items-center gap-2 px-2.5 py-1.5 rounded-lg text-[11px] text-zinc-300 hover:bg-zinc-800 hover:text-white text-left"
-                            onClick={() =>
-                              handleExportConversation(c.id, "json")
-                            }
-                            type="button"
-                          >
-                            <FileJson className="w-3.5 h-3.5" /> Exporter (JSON)
-                          </button>
-                          <button
-                            className="w-full flex items-center gap-2 px-2.5 py-1.5 rounded-lg text-[11px] text-zinc-300 hover:bg-zinc-800 hover:text-white text-left"
-                            onClick={() => handleCopyConversation(c.id)}
-                            type="button"
-                          >
-                            <ClipboardCopy className="w-3.5 h-3.5" /> Copier
-                            (Markdown)
-                          </button>
-                          <button
-                            className="w-full flex items-center gap-2 px-2.5 py-1.5 rounded-lg text-[11px] text-zinc-300 hover:bg-zinc-800 hover:text-white text-left"
-                            onClick={() => handleCopyConversationAsJson(c.id)}
-                            type="button"
-                          >
-                            <ClipboardCopy className="w-3.5 h-3.5" /> Copier
-                            (JSON)
-                          </button>
-                          <div className="border-t border-zinc-800 my-1" />
-                          <button
-                            className="w-full flex items-center gap-2 px-2.5 py-1.5 rounded-lg text-[11px] text-red-400 hover:bg-red-950/40 text-left"
-                            onClick={() => handleDeleteConversation(c.id)}
-                            type="button"
-                          >
-                            <Trash2 className="w-3.5 h-3.5" /> Supprimer
-                          </button>
-                        </div>
-                      </>
-                    )}
-                  </div>
-                )}
-              </div>
-            );
-          })
-        )}
-      </div>
-    </>
+    <MAIStudioConversationList
+      activeConversationId={conv.activeConversationId}
+      cancelRenameRef={conv.cancelRenameRef}
+      conversations={conv.conversations}
+      conversationsLoading={conv.conversationsLoading}
+      convItemMenuId={conv.convItemMenuId}
+      handleCopyConversation={conv.handleCopyConversation}
+      handleCopyConversationAsJson={conv.handleCopyConversationAsJson}
+      handleDeleteConversation={conv.handleDeleteConversation}
+      handleDuplicateConversation={conv.handleDuplicateConversation}
+      handleExportConversation={conv.handleExportConversation}
+      handleNewConversation={conv.handleNewConversation}
+      handleRenameConversation={conv.handleRenameConversation}
+      handleSelectConversation={conv.handleSelectConversation}
+      renameDraft={conv.renameDraft}
+      renamingId={conv.renamingId}
+      setConvItemMenuId={conv.setConvItemMenuId}
+      setRenameDraft={conv.setRenameDraft}
+      setRenamingId={conv.setRenamingId}
+    />
   );
+
+  const groupable = messages.map((item) => ({ authorKey: item.sender }));
+  const activeTitle = conv.conversations.find(
+    (c) => c.id === conv.activeConversationId
+  )?.title;
 
   return (
     <>
       <div
-        className="flex-1 h-screen border-r border-zinc-800 bg-black flex select-none"
+        className="flex h-dvh flex-1 select-none border-r border-zinc-800 bg-black"
         data-app-update-blocked={isExecuting || isRegenerating || isApproving}
         style={{ height: "calc(100dvh - var(--vibe-kb-offset, 0px))" }}
       >
-        {/* Sidebar desktop: multi-conversations mAI */}
-        <aside className="hidden md:flex w-64 lg:w-72 shrink-0 flex-col border-r border-zinc-800">
+        <aside className="hidden w-64 shrink-0 flex-col border-r border-zinc-800 md:flex lg:w-72">
           {conversationList}
         </aside>
 
-        <div className="flex-1 min-w-0 flex flex-col">
-          {/* Top Header */}
-          <header className="sticky top-0 z-20 backdrop-blur-md bg-black/80 border-b border-zinc-800 px-4 pt-[max(1rem,env(safe-area-inset-top))] pb-4 flex items-center justify-between">
-            <div className="flex items-center gap-3">
-              <button
-                className="p-2 -ml-1 rounded-full text-zinc-400 hover:text-white hover:bg-zinc-900 transition-colors md:hidden"
-                onClick={() => setSidebarOpen(true)}
-                title="Discussions mAI"
-              >
-                <Menu className="w-4 h-4" />
-              </button>
-              <div className="w-10 h-10 rounded-2xl bg-white text-black flex items-center justify-center font-black">
-                <Sparkles className="w-5 h-5 text-black" />
-              </div>
-              <div>
-                <h1 className="text-base font-bold text-white tracking-tight">
-                  <span>mAI</span>
-                </h1>
-                <p className="text-xs text-zinc-400 truncate max-w-[40vw]">
-                  {conversations.find((c) => c.id === activeConversationId)
-                    ?.title || "Assistant IA unifié & modèles intelligents"}
-                </p>
-              </div>
-            </div>
+        <div className="flex min-w-0 flex-1 flex-col">
+          <MAIStudioHeader
+            activeTitle={activeTitle}
+            autoApprove={autoApprove}
+            onNewConversation={conv.handleNewConversation}
+            onOpenSidebar={() => conv.setSidebarOpen(true)}
+            onSelectModel={handleSelectModel}
+            onToggleAutoApprove={toggleAutoApprove}
+            resolvedTheme={resolvedTheme}
+            selectedModel={selectedModel}
+          />
 
-            {/* Model Selector Bar */}
-            <div className="flex items-center gap-2">
-              <ModelDropdown
-                models={availableModels}
-                onSelectModel={handleSelectModel}
-                selectedModelId={selectedModel}
-              />
-
-              <button
-                className="p-2 rounded-full text-zinc-400 hover:text-white hover:bg-zinc-900 transition-colors"
-                onClick={handleNewConversation}
-                title="Nouvelle discussion mAI"
-              >
-                <SquarePen className="w-4 h-4" />
-              </button>
-
-              <button
-                className={`p-2 rounded-full transition-colors ${
-                  autoApprove
-                    ? "text-amber-400 bg-amber-400/10"
-                    : "text-zinc-400 hover:text-white hover:bg-zinc-900"
-                }`}
-                onClick={toggleAutoApprove}
-                title={
-                  autoApprove
-                    ? "Auto-approbation des outils mAI activée"
-                    : "Approbation manuelle des outils mAI"
-                }
-              >
-                {autoApprove ? (
-                  <ShieldAlert className="w-4 h-4" />
-                ) : (
-                  <ShieldCheck className="w-4 h-4" />
-                )}
-              </button>
-            </div>
-          </header>
-
-          {/* Bannière utilisateur (affichée uniquement avant le début de la conversation) */}
           {messages.length === 0 && (
-            <div className="mx-4 mt-3 p-3.5 sm:p-4 rounded-2xl bg-gradient-to-r from-zinc-900 via-zinc-900/80 to-zinc-950 border border-zinc-800 shadow-xl flex items-center justify-between gap-4 animate-fadeIn">
-              <div className="flex items-center gap-3.5 min-w-0">
-                <div className="w-10 h-10 rounded-2xl bg-white text-black flex items-center justify-center font-black shrink-0 shadow-md">
-                  <Sparkles className="w-5 h-5 text-black" />
+            <div className="mx-4 mt-3 flex animate-fadeIn items-center justify-between gap-4 rounded-2xl border border-zinc-800 bg-gradient-to-r from-zinc-900 via-zinc-900/80 to-zinc-950 p-3.5 shadow-xl sm:p-4">
+              <div className="flex min-w-0 items-center gap-3.5">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-white font-black text-black shadow-md">
+                  <Sparkles className="h-5 w-5 text-black" />
                 </div>
                 <div className="min-w-0">
-                  <h2 className="text-sm sm:text-base font-bold text-white tracking-tight truncate">
+                  <h2 className="truncate text-sm font-bold tracking-tight text-white sm:text-base">
                     Bienvenue,{" "}
-                    <span className="text-white font-black">
+                    <span className="font-black text-white">
                       @{user?.username || "utilisateur"}
                     </span>{" "}
                     !
                   </h2>
-                  <p className="text-xs text-zinc-400 truncate">
+                  <p className="truncate text-xs text-zinc-400">
                     Assistant mAI — Posez vos questions ou utilisez les
                     commandes @ et /.
                   </p>
@@ -1172,272 +474,101 @@ export const MAIStudioPage: React.FC = () => {
             </div>
           )}
 
-          {/* Chat Messages Log */}
-          <div className="flex-1 min-h-0 p-4 space-y-4 overflow-y-auto">
+          <div className="min-h-0 flex-1 space-y-4 overflow-y-auto p-4">
             {messages.length === 0 && (
-              <div className="h-full flex flex-col items-center justify-center text-center p-8 text-zinc-500 space-y-2">
-                <Sparkles className="w-8 h-8 text-zinc-600 animate-pulse" />
-                <p className="text-sm font-medium text-zinc-400">
-                  Comment puis-je vous aider aujourd'hui?
+              <motion.div
+                animate={{ opacity: 1, y: 0 }}
+                className="flex h-full flex-col items-center justify-center space-y-2 p-8 text-center text-zinc-500"
+                initial={animationsEnabled ? { opacity: 0, y: 10 } : false}
+                transition={{ duration: 0.25 }}
+              >
+                <div className="mb-1 flex size-12 items-center justify-center rounded-2xl border border-zinc-800 bg-zinc-900 text-zinc-200">
+                  <Sparkles className="h-6 w-6" />
+                </div>
+                <p className="text-base font-medium text-zinc-200">
+                  Comment puis-je vous aider aujourd&apos;hui ?
                 </p>
-                <p className="text-xs text-zinc-600 max-w-sm">
+                <p className="max-w-sm text-xs text-zinc-400">
                   Posez une question, ou tapez{" "}
-                  <span className="font-mono text-zinc-400">/image</span> pour
+                  <span className="font-mono text-zinc-300">/image</span> pour
                   créer un visuel,{" "}
-                  <span className="font-mono text-zinc-400">/search</span> pour
+                  <span className="font-mono text-zinc-300">/search</span> pour
                   chercher sur le web.
                 </p>
-              </div>
+              </motion.div>
             )}
+
             {messages.map((m, idx) => {
-              const isMe = m.sender === "user";
-              const isCopied = copiedId === m.id;
-              const imageUrl =
-                m.toolCalls?.find((tc) => tc.result?.result?.imageUrl)?.result
-                  ?.result?.imageUrl ||
-                m.toolExecuted?.result?.result?.imageUrl ||
-                null;
-
+              const groupPosition = computeMessageGroupPosition(groupable, idx);
               return (
-                <div
-                  className={`flex flex-col ${isMe ? "items-end" : "items-start"} group`}
+                <MAIStudioMessageItem
+                  animationsEnabled={animationsEnabled}
+                  copied={copiedId === m.id}
+                  groupPosition={groupPosition}
+                  isApproving={isApproving}
+                  isExecuting={isExecuting}
+                  isLast={idx === messages.length - 1}
+                  isRegenerating={isRegenerating}
                   key={m.id}
-                >
-                  <div
-                    className={`max-w-[85%] rounded-3xl p-4 text-xs sm:text-sm leading-relaxed relative ${
-                      isMe
-                        ? "bg-white text-black font-medium rounded-tr-sm shadow-lg"
-                        : "bg-zinc-950 border border-zinc-800 text-zinc-100 rounded-tl-sm"
-                    }`}
-                  >
-                    {!isMe && (
-                      <div className="flex items-center justify-between gap-2 pb-2 mb-2 border-b border-zinc-900 text-[11px] font-mono text-zinc-400">
-                        <span className="flex items-center gap-1 font-bold text-white">
-                          <Sparkles className="w-3 h-3" />
-                          mAI
-                        </span>
-                        <span>{m.time}</span>
-                      </div>
-                    )}
-
-                    <MaiReasoning
-                      defaultOpen={!isMe && idx === messages.length - 1}
-                      text={m.reasoning}
-                    />
-
-                    <div className="leading-relaxed space-y-2">
-                      <RichContent
-                        className="leading-relaxed"
-                        content={m.content}
-                      />
-                    </div>
-
-                    {/* Outils utilisés par mAI (chips persistantes, rechargées de l'historique) */}
-                    <MaiToolChips className="mt-2.5" toolCalls={m.toolCalls} />
-
-                    {/* Panneau d'approbation utilisateur pour les outils sensibles */}
-                    {m.requiresApproval && pendingTool && (
-                      <div className="mt-3 p-3 rounded-2xl bg-zinc-900 border border-amber-500/40 space-y-2">
-                        <p className="text-[11px] font-mono text-amber-300 uppercase tracking-wide">
-                          Outil sensible: {pendingTool.name}
-                        </p>
-                        <pre className="text-[10px] text-zinc-400 whitespace-pre-wrap break-all max-h-24 overflow-y-auto">
-                          {JSON.stringify(pendingTool.args, null, 2)}
-                        </pre>
-                        <div className="flex items-center gap-2">
-                          <button
-                            className="flex-1 flex items-center justify-center gap-1.5 py-2 rounded-xl bg-white text-black text-xs font-bold hover:bg-zinc-200 transition-colors disabled:opacity-50"
-                            disabled={isApproving}
-                            onClick={() => handleApproveTool(true)}
-                          >
-                            {isApproving ? (
-                              <Loader2 className="w-3.5 h-3.5 animate-spin" />
-                            ) : (
-                              <Check className="w-3.5 h-3.5" />
-                            )}
-                            Approuver
-                          </button>
-                          <button
-                            className="flex-1 flex items-center justify-center gap-1.5 py-2 rounded-xl bg-zinc-800 border border-zinc-700 text-zinc-200 text-xs font-bold hover:bg-zinc-700 transition-colors disabled:opacity-50"
-                            disabled={isApproving}
-                            onClick={() => handleApproveTool(false)}
-                          >
-                            <XCircle className="w-3.5 h-3.5" />
-                            Refuser
-                          </button>
-                        </div>
-                      </div>
-                    )}
-
-                    {/* Rich Tool Execution Display */}
-                    {imageUrl && (
-                      <div className="mt-3 rounded-2xl overflow-hidden border border-zinc-800">
-                        <img
-                          alt="Génération mAI"
-                          className="w-full max-h-96 object-cover"
-                          src={imageUrl}
-                        />
-                      </div>
-                    )}
-
-                    {/* Interactive Message Actions (Copy / Edit / Share) */}
-                    <div
-                      className={`flex flex-wrap items-center gap-x-2 gap-y-1.5 pt-2.5 mt-2 border-t text-[11px] font-mono ${isMe ? "border-zinc-200 text-zinc-600 justify-end" : "border-zinc-900 text-zinc-400 justify-between"}`}
-                    >
-                      <div className="flex items-center gap-2">
-                        <button
-                          className={`flex items-center gap-1 transition-colors p-1 rounded-md ${isMe ? "hover:text-black" : "hover:text-white"}`}
-                          onClick={() => handleCopyText(m.id, m.content)}
-                          title="Copier le texte"
-                          type="button"
-                        >
-                          {isCopied ? (
-                            <Check className="w-3.5 h-3.5 text-green-400" />
-                          ) : (
-                            <Copy className="w-3.5 h-3.5" />
-                          )}
-                          <span>{isCopied ? "Copié!" : "Copier"}</span>
-                        </button>
-
-                        <button
-                          className={`flex items-center gap-1 transition-colors p-1 rounded-md ${isMe ? "hover:text-black" : "hover:text-white"}`}
-                          onClick={() => setShareMessageText(m.content)}
-                          title="Partager par message Vibe"
-                          type="button"
-                        >
-                          <Send className="w-3.5 h-3.5" />
-                          <span>Partager</span>
-                        </button>
-
-                        {isMe && (
-                          <button
-                            className="flex items-center gap-1 hover:text-black transition-colors p-1 rounded-md"
-                            onClick={() => handleEditPrompt(m.content)}
-                            title="Modifier le prompt"
-                            type="button"
-                          >
-                            <Edit2 className="w-3.5 h-3.5" />
-                            <span>Modifier</span>
-                          </button>
-                        )}
-                      </div>
-
-                      {!isMe && (
-                        <div className="flex items-center gap-2">
-                          {idx === messages.length - 1 &&
-                            !m.toolExecuted &&
-                            !(m.toolCalls && m.toolCalls.length > 0) && (
-                              <button
-                                className="flex items-center gap-1 text-zinc-400 hover:text-white transition-colors p-1 disabled:opacity-40"
-                                disabled={
-                                  isRegenerating ||
-                                  isExecuting ||
-                                  Boolean(m.requiresApproval)
-                                }
-                                onClick={handleRegenerate}
-                                title="Regénérer la réponse"
-                                type="button"
-                              >
-                                {isRegenerating ? (
-                                  <Loader2 className="w-3.5 h-3.5 animate-spin" />
-                                ) : (
-                                  <RefreshCw className="w-3.5 h-3.5" />
-                                )}
-                                <span>Regénérer</span>
-                              </button>
-                            )}
-                          <button
-                            className="flex items-center gap-1 text-zinc-400 hover:text-white transition-colors p-1"
-                            onClick={() =>
-                              handlePublishAsPost(
-                                m.content,
-                                imageUrl || undefined
-                              )
-                            }
-                            title="Publier sur Vibe"
-                            type="button"
-                          >
-                            <Share2 className="w-3.5 h-3.5" />
-                            <span>Publier sur Vibe</span>
-                          </button>
-                        </div>
-                      )}
-                    </div>
-                  </div>
-
-                  {isMe && (
-                    <span className="text-[10px] text-zinc-500 px-2 mt-1 font-mono">
-                      {m.time}
-                    </span>
-                  )}
-                </div>
+                  message={m}
+                  onApproveTool={handleApproveTool}
+                  onCopy={handleCopyText}
+                  onEditPrompt={handleEditPrompt}
+                  onPublishAsPost={handlePublishAsPost}
+                  onRegenerate={handleRegenerate}
+                  onShare={setShareMessageText}
+                  pendingTool={pendingTool}
+                  showTail={shouldShowMessageTail(groupPosition)}
+                />
               );
             })}
 
             {isExecuting && (
-              <div className="flex items-center gap-2 text-xs text-zinc-400 p-3 bg-zinc-950 border border-zinc-800 rounded-2xl w-fit">
-                <Loader2 className="w-4 h-4 animate-spin text-white" />
-                <span>mAI analyse votre requête ({selectedModel})...</span>
+              <div className="flex items-center gap-3 p-1">
+                <div className="flex size-7 shrink-0 items-center justify-center rounded-lg border border-zinc-800 bg-zinc-900 text-zinc-300">
+                  <Sparkles className="h-3.5 w-3.5" />
+                </div>
+                <Shimmer
+                  as="span"
+                  className="text-[13px] font-medium text-zinc-300"
+                  duration={1}
+                >
+                  Réflexion
+                </Shimmer>
               </div>
             )}
 
             <div ref={messagesEndRef} />
           </div>
 
-          {/* Floating Prompt Input Form with @ and / autocomplete */}
-          <div className="p-3 sm:p-4 border-t border-zinc-800 bg-zinc-950 sticky bottom-0 z-20">
-            <form
-              className="relative flex items-center gap-2"
-              onSubmit={(e) => {
-                e.preventDefault();
-                handleSendPrompt();
-              }}
-            >
-              {autocompleteTrigger && (
-                <ToolAutocomplete
-                  onClose={() => setAutocompleteTrigger(null)}
-                  onSelect={handleSelectTool}
-                  query={autocompleteQuery}
-                  trigger={autocompleteTrigger}
-                />
-              )}
-
-              <input
-                className="flex-1 py-3 px-4 rounded-2xl bg-zinc-900 border border-zinc-800 text-xs sm:text-sm text-white placeholder-zinc-500 focus-visible:ring-2 focus-visible:ring-zinc-400/60 focus:border-zinc-500"
-                onChange={handleInputChange}
-                placeholder="Écrivez un message, ou tapez @ ou / pour un outil (ex: /image, /search, /trends)..."
-                ref={inputRef}
-                type="text"
-                value={promptInput}
-              />
-
-              <button
-                className="py-3 px-6 rounded-2xl bg-white text-black font-bold text-xs hover:bg-zinc-200 transition-all flex items-center gap-1.5 shadow-lg disabled:opacity-40"
-                disabled={!promptInput.trim() || isExecuting}
-                type="submit"
-              >
-                <Send className="w-4 h-4" />
-                <span className="hidden sm:inline">Envoyer</span>
-              </button>
-            </form>
-          </div>
+          <MAIStudioComposer
+            autocompleteQuery={autocompleteQuery}
+            autocompleteTrigger={autocompleteTrigger}
+            inputRef={inputRef}
+            isExecuting={isExecuting}
+            onCloseAutocomplete={() => setAutocompleteTrigger(null)}
+            onInputChange={handleInputChange}
+            onSelectTool={handleSelectTool}
+            onSend={handleSendPrompt}
+            onStop={handleStopRequest}
+            promptInput={promptInput}
+            setPromptInput={setPromptInput}
+          />
         </div>
       </div>
 
-      {/* Tiroir mobile: liste des conversations mAI */}
-      {sidebarOpen && (
-        <div className="md:hidden fixed inset-0 z-[70]">
+      {conv.sidebarOpen && (
+        <div className="fixed inset-0 z-[70] md:hidden">
           <div
-            className="absolute inset-0 bg-black/70 backdrop-blur-sm animate-fadeIn"
-            onClick={() => setSidebarOpen(false)}
+            className="absolute inset-0 animate-fadeIn bg-black/70 backdrop-blur-sm"
+            onClick={() => conv.setSidebarOpen(false)}
           />
-          <aside className="absolute inset-y-0 left-0 w-72 max-w-[85vw] bg-black border-r border-zinc-800 flex flex-col shadow-2xl animate-fadeIn">
+          <aside className="absolute inset-y-0 left-0 flex w-72 max-w-[85vw] animate-fadeIn flex-col border-r border-zinc-800 bg-black shadow-2xl">
             {conversationList}
           </aside>
         </div>
       )}
 
-      {/* Partage d'un message mAI par message Vibe */}
       {shareMessageText !== null && (
         <ShareToDMModal
           initialMessage={shareMessageText}
@@ -1446,7 +577,7 @@ export const MAIStudioPage: React.FC = () => {
         />
       )}
 
-      {confirmDialog}
+      {conv.confirmDialog}
     </>
   );
 };

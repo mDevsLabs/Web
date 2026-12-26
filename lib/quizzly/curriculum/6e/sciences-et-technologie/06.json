@@ -1,2733 +1,2754 @@
 {
+  "flashcards": [
+    {
+      "answer": "Des sommets et des pentes / Un relief très accidenté",
+      "hint": "La montagne se reconnaît à son relief élevé et incliné.",
+      "id": "6e-sciences-et-technologie-06-fc-1",
+      "question": "Quels traits décrivent un paysage de montagne ?"
+    },
+    {
+      "answer": "Un relief peu accentué / Un terrain souvent plus plat",
+      "hint": "Les plaines ont un relief bas ou faiblement incliné.",
+      "id": "6e-sciences-et-technologie-06-fc-2",
+      "question": "Une plaine se caractérise surtout par :"
+    },
+    {
+      "answer": "Un cours d'eau important / Un cours d'eau qui va vers la mer",
+      "hint": "Un fleuve est un grand cours d'eau qui rejoint la mer ou un lac.",
+      "id": "6e-sciences-et-technologie-06-fc-3",
+      "question": "Un fleuve est :"
+    },
+    {
+      "answer": "La mer ou l'océan / Une zone de contact terre-mer",
+      "hint": "Le littoral mêle terre et eau salée.",
+      "id": "6e-sciences-et-technologie-06-fc-4",
+      "question": "Un paysage côtier comprend souvent :"
+    }
+  ],
   "id": "6e-sciences-et-technologie-06",
-  "year": "6e",
-  "subject": "sciences-et-technologie",
-  "title": "La Terre et l'environnement",
   "order": 6,
+  "subject": "sciences-et-technologie",
+  "summarySheet": {
+    "category": "sciences",
+    "commonMistakes": [
+      "Confondre les notions de « Paysages » et « Risques naturels »."
+    ],
+    "keyPoints": [
+      "Unité 1 — Paysages",
+      "Unité 2 — Risques naturels",
+      "La montagne se reconnaît à son relief élevé et incliné.",
+      "Les plaines ont un relief bas ou faiblement incliné.",
+      "Un fleuve est un grand cours d'eau qui rejoint la mer ou un lac."
+    ],
+    "summary": "Synthèse de Sciences et technologie (6e) sur « La Terre et l'environnement » : Paysages et Risques naturels.",
+    "title": "La Terre et l'environnement"
+  },
+  "title": "La Terre et l'environnement",
   "units": [
     {
       "id": "u1",
       "order": 1,
-      "title": "Paysages",
       "quizzes": [
         {
           "id": "q01",
-          "order": 1,
-          "title": "Les montagnes",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "La montagne se reconnaît à son relief élevé et incliné.",
               "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quels traits décrivent un paysage de montagne ?",
               "options": [
                 "Des sommets et des pentes",
                 "Un relief très accidenté",
                 "Une plaine sans dénivelé",
                 "Un littoral de sable fin"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "La montagne se reconnaît à son relief élevé et incliné."
+              "question": "Quels traits décrivent un paysage de montagne ?",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Le sommet est le point le plus élevé.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "La partie la plus haute d'une montagne est :",
               "options": ["Le sommet", "La vallée", "L'estuaire", "La dune"],
-              "correctAnswers": [0],
-              "explanation": "Le sommet est le point le plus élevé."
+              "question": "La partie la plus haute d'une montagne est :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Les vallées séparent les reliefs.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "Entre deux versants montagneux on trouve souvent :",
               "options": ["Une vallée", "Un océan", "Un désert", "Un récif"],
-              "correctAnswers": [0],
-              "explanation": "Les vallées séparent les reliefs."
+              "question": "Entre deux versants montagneux on trouve souvent :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Les Alpes forment une grande chaîne montagneuse.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "Les Alpes en France sont :",
               "options": [
                 "Une chaîne de montagnes",
                 "Une plaine",
                 "Un delta",
                 "Une lagune"
               ],
-              "correctAnswers": [0],
-              "explanation": "Les Alpes forment une grande chaîne montagneuse."
+              "question": "Les Alpes en France sont :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La température diminue quand on monte.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "Il neige plus facilement en altitude car :",
               "options": [
                 "Il y fait plus froid",
                 "Il n'y a plus de nuages",
                 "La mer est salée",
                 "Le sol est plat"
               ],
-              "correctAnswers": [0],
-              "explanation": "La température diminue quand on monte."
+              "question": "Il neige plus facilement en altitude car :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Cartes et images aident à observer le relief.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "On peut étudier un paysage montagneux avec :",
               "options": [
                 "Une carte ou des photos",
                 "Seulement un microscope",
                 "Un thermomètre de piscine",
                 "Un radar de bateau"
               ],
-              "correctAnswers": [0],
-              "explanation": "Cartes et images aident à observer le relief."
+              "question": "On peut étudier un paysage montagneux avec :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Plus on monte, plus le froid limite les espèces.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "En montagne, la végétation change surtout avec :",
               "options": [
                 "L'altitude",
                 "La couleur des roches uniquement",
                 "Le numéro des routes",
                 "La phase de la Lune"
               ],
-              "correctAnswers": [0],
-              "explanation": "Plus on monte, plus le froid limite les espèces."
+              "question": "En montagne, la végétation change surtout avec :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Les cuvettes naturelles peuvent former des lacs.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "Un lac de montagne retient l'eau dans :",
               "options": [
                 "Une dépression du relief",
                 "Le milieu d'un désert",
                 "Sous les marées",
                 "Dans un cratère lunaire"
               ],
-              "correctAnswers": [0],
-              "explanation": "Les cuvettes naturelles peuvent former des lacs."
+              "question": "Un lac de montagne retient l'eau dans :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Les courbes indiquent l'altitude.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "Sur une carte, le relief montagneux se lit avec :",
               "options": [
                 "Des courbes de niveau",
                 "Des symboles de poisson",
                 "Des horaires de bus",
                 "Des codes postaux"
               ],
-              "correctAnswers": [0],
-              "explanation": "Les courbes indiquent l'altitude."
+              "question": "Sur une carte, le relief montagneux se lit avec :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Le temps change vite en altitude.",
               "id": "q10",
-              "type": "single_choice",
-              "question": "Avant une randonnée en montagne, il faut :",
               "options": [
                 "Consulter la météo",
                 "Ignorer la météo",
                 "Partir sans eau",
                 "Quitter les sentiers sans carte"
               ],
-              "correctAnswers": [0],
-              "explanation": "Le temps change vite en altitude."
+              "question": "Avant une randonnée en montagne, il faut :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Les montagnes"
         },
         {
           "id": "q02",
-          "order": 2,
-          "title": "Les plaines",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "Les plaines ont un relief bas ou faiblement incliné.",
               "id": "q1",
-              "type": "multiple_choice",
-              "question": "Une plaine se caractérise surtout par :",
               "options": [
                 "Un relief peu accentué",
                 "Un terrain souvent plus plat",
                 "Des pics très élevés partout",
                 "Des falaises sous-marines"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Les plaines ont un relief bas ou faiblement incliné."
+              "question": "Une plaine se caractérise surtout par :",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "C'est une vaste zone agricole céréalière.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "La plaine de Beauce est connue pour :",
               "options": [
                 "Les grandes cultures",
                 "La pêche hauturière",
                 "Les glaciers",
                 "Les volcans"
               ],
-              "correctAnswers": [0],
-              "explanation": "C'est une vaste zone agricole céréalière."
+              "question": "La plaine de Beauce est connue pour :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La faible pente ralentit le cours d'eau.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "En plaine, une rivière coule souvent :",
               "options": [
                 "Plus doucement qu'en pente forte",
                 "Toujours à l'envers",
                 "Sans jamais crue",
                 "Uniquement sous la glace"
               ],
-              "correctAnswers": [0],
-              "explanation": "La faible pente ralentit le cours d'eau."
+              "question": "En plaine, une rivière coule souvent :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Construire et circuler y est plus facile.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "Les villes s'installent souvent en plaine car :",
               "options": [
                 "Le relief est praticable",
                 "Il n'y a jamais de vent",
                 "Il n'y a pas d'eau",
                 "Le sol est toujours gelé"
               ],
-              "correctAnswers": [0],
-              "explanation": "Construire et circuler y est plus facile."
+              "question": "Les villes s'installent souvent en plaine car :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Elle se situe entre terre et océan.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "Une plaine côtière borde :",
               "options": [
                 "La mer",
                 "Le sommet des Alpes",
                 "Un désert sec",
                 "Un glacier alpin"
               ],
-              "correctAnswers": [0],
-              "explanation": "Elle se situe entre terre et océan."
+              "question": "Une plaine côtière borde :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Les dépôts enrichissent le sol.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "Les sols de plaine agricole sont souvent :",
               "options": [
                 "Fertiles",
                 "Toujours salés",
                 "Uniquement rocheux",
                 "Recouverts de lave"
               ],
-              "correctAnswers": [0],
-              "explanation": "Les dépôts enrichissent le sol."
+              "question": "Les sols de plaine agricole sont souvent :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "C'est la forme et la hauteur du terrain.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "Plaine et montagne diffèrent surtout par :",
               "options": [
                 "Le relief",
                 "La couleur du ciel",
                 "Le nombre d'étoiles",
                 "La vitesse du son"
               ],
-              "correctAnswers": [0],
-              "explanation": "C'est la forme et la hauteur du terrain."
+              "question": "Plaine et montagne diffèrent surtout par :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Paysages ouverts et activités humaines.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "En plaine on peut voir :",
               "options": [
                 "Champs et villages",
                 "Icebergs permanents",
                 "Fonds marins profonds",
                 "Cratères lunaires"
               ],
-              "correctAnswers": [0],
-              "explanation": "Paysages ouverts et activités humaines."
+              "question": "En plaine on peut voir :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Peu de variation d'altitude.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "Sur une carte, une plaine large montre :",
               "options": [
                 "Des courbes de niveau espacées",
                 "Des courbes très serrées partout",
                 "Des symboles de tsunami",
                 "Des lignes de plongée"
               ],
-              "correctAnswers": [0],
-              "explanation": "Peu de variation d'altitude."
+              "question": "Sur une carte, une plaine large montre :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Des sols sains gardent la terre productive.",
               "id": "q10",
-              "type": "single_choice",
-              "question": "Protéger les plaines agricoles, c'est :",
               "options": [
                 "Limiter la pollution des sols",
                 "Saliniser les champs",
                 "Brûler les récoltes",
                 "Couper toutes les haies"
               ],
-              "correctAnswers": [0],
-              "explanation": "Des sols sains gardent la terre productive."
+              "question": "Protéger les plaines agricoles, c'est :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Les plaines"
         },
         {
           "id": "q03",
-          "order": 3,
-          "title": "Les fleuves",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "Un fleuve est un grand cours d'eau qui rejoint la mer ou un lac.",
               "id": "q1",
-              "type": "multiple_choice",
-              "question": "Un fleuve est :",
               "options": [
                 "Un cours d'eau important",
                 "Un cours d'eau qui va vers la mer",
                 "Un vent du nord",
                 "Une chaîne de montagnes"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Un fleuve est un grand cours d'eau qui rejoint la mer ou un lac."
+              "question": "Un fleuve est :",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La Loire traverse la France vers l'Atlantique.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "La Loire est :",
               "options": [
                 "Un fleuve français",
                 "Un volcan",
                 "Un désert",
                 "Un glacier"
               ],
-              "correctAnswers": [0],
-              "explanation": "La Loire traverse la France vers l'Atlantique."
+              "question": "La Loire est :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Le courant transporte et creuse le sol.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "L'eau creuse parfois les berges, on parle d' :",
               "options": ["Érosion", "Photosynthèse", "Fusion", "Rotation"],
-              "correctAnswers": [0],
-              "explanation": "Le courant transporte et creuse le sol."
+              "question": "L'eau creuse parfois les berges, on parle d' :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Il alimente le fleuve principal.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "Un affluent :",
               "options": [
                 "Rejoint un fleuve",
                 "Devient toujours un océan",
                 "Est un type de nuage",
                 "Est un sommet"
               ],
-              "correctAnswers": [0],
-              "explanation": "Il alimente le fleuve principal."
+              "question": "Un affluent :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "C'est le tracé parcouru par le cours d'eau.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "Le lit d'un fleuve est :",
               "options": [
                 "Le canal où coule l'eau",
                 "Le sommet d'une montagne",
                 "Le toit d'une maison",
                 "Le centre d'un volcan"
               ],
-              "correctAnswers": [0],
-              "explanation": "C'est le tracé parcouru par le cours d'eau."
+              "question": "Le lit d'un fleuve est :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Trop d'eau fait monter le niveau du fleuve.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "Un fleuve peut déborder lors d'une :",
               "options": [
                 "Crue",
                 "Éclipse",
                 "Marée haute seule en montagne",
                 "Aurore boréale"
               ],
-              "correctAnswers": [0],
-              "explanation": "Trop d'eau fait monter le niveau du fleuve."
+              "question": "Un fleuve peut déborder lors d'une :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "On stocke ou limite le débit de l'eau.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "Un barrage sur un fleuve sert parfois à :",
               "options": [
                 "Réguler l'eau",
                 "Créer des séismes",
                 "Faire disparaître la pluie",
                 "Stopper la rotation de la Terre"
               ],
-              "correctAnswers": [0],
-              "explanation": "On stocke ou limite le débit de l'eau."
+              "question": "Un barrage sur un fleuve sert parfois à :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "L'estuaire de la Seine ouvre sur la Manche.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "La Seine se jette dans :",
               "options": [
                 "La Manche",
                 "Le Sahara",
                 "Les Alpes",
                 "Le Pacifique depuis Paris"
               ],
-              "correctAnswers": [0],
-              "explanation": "L'estuaire de la Seine ouvre sur la Manche."
+              "question": "La Seine se jette dans :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La végétation riveraine borde le cours d'eau.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "Les plantes au bord d'un fleuve forment souvent :",
               "options": [
                 "La ripisylve",
                 "Le sommet",
                 "Le cratère",
                 "Le delta lunaire"
               ],
-              "correctAnswers": [0],
-              "explanation": "La végétation riveraine borde le cours d'eau."
+              "question": "Les plantes au bord d'un fleuve forment souvent :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Les déchets et produits toxiques dégradent l'eau.",
               "id": "q10",
-              "type": "single_choice",
-              "question": "Polluer un fleuve, c'est :",
               "options": [
                 "Nuire à la vie aquatique",
                 "Améliorer toujours l'eau",
                 "Créer des montagnes",
                 "Arrêter la pluie"
               ],
-              "correctAnswers": [0],
-              "explanation": "Les déchets et produits toxiques dégradent l'eau."
+              "question": "Polluer un fleuve, c'est :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Les fleuves"
         },
         {
           "id": "q04",
-          "order": 4,
-          "title": "La côte et la mer",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "Le littoral mêle terre et eau salée.",
               "id": "q1",
-              "type": "multiple_choice",
-              "question": "Un paysage côtier comprend souvent :",
               "options": [
                 "La mer ou l'océan",
                 "Une zone de contact terre-mer",
                 "Un sommet enneigé isolé",
                 "Un champ de blé sans horizon"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Le littoral mêle terre et eau salée."
+              "question": "Un paysage côtier comprend souvent :",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Ce sont des reliefs abrupts face à l'eau.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "Les falaises se trouvent :",
               "options": [
                 "Au bord de la mer",
                 "Au centre d'une plaine sans relief",
                 "Sous un glacier uniquement",
                 "Dans le cosmos"
               ],
-              "correctAnswers": [0],
-              "explanation": "Ce sont des reliefs abrupts face à l'eau."
+              "question": "Les falaises se trouvent :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Les vagues déposent sable et galets.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "Une plage est :",
               "options": [
                 "Un rivage souvent couvert de sable ou galets",
                 "Un sommet alpin",
                 "Un champ de maïs",
                 "Un cratère volcanique"
               ],
-              "correctAnswers": [0],
-              "explanation": "Les vagues déposent sable et galets."
+              "question": "Une plage est :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La Lune attire les masses d'eau.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "La marée est due surtout à :",
               "options": [
                 "L'attraction de la Lune",
                 "Le vent uniquement",
                 "Les volcans",
                 "Les séismes"
               ],
-              "correctAnswers": [0],
-              "explanation": "La Lune attire les masses d'eau."
+              "question": "La marée est due surtout à :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Les bateaux accostent le long de la côte.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "Un port se situe :",
               "options": [
                 "Sur le littoral",
                 "Au sommet du Mont Blanc",
                 "Dans un désert",
                 "Sur la Lune"
               ],
-              "correctAnswers": [0],
-              "explanation": "Les bateaux accostent le long de la côte."
+              "question": "Un port se situe :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Le sel dissous donne le goût salé.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "L'eau de mer est :",
               "options": [
                 "Salée",
                 "Toujours douce",
                 "Gelée en permanence",
                 "Sans minéraux"
               ],
-              "correctAnswers": [0],
-              "explanation": "Le sel dissous donne le goût salé."
+              "question": "L'eau de mer est :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "L'érosion marine modifie la côte.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "Les vagues sculptent parfois :",
               "options": [
                 "Les rochers du littoral",
                 "Les étoiles",
                 "Les satellites",
                 "Les cratères lunaires"
               ],
-              "correctAnswers": [0],
-              "explanation": "L'érosion marine modifie la côte."
+              "question": "Les vagues sculptent parfois :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Le vent déplace les grains de sable.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "Une dune côtière est formée par :",
               "options": [
                 "Le vent et le sable",
                 "La lave uniquement",
                 "La neige éternelle",
                 "Les séismes"
               ],
-              "correctAnswers": [0],
-              "explanation": "Le vent déplace les grains de sable."
+              "question": "Une dune côtière est formée par :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La pollution menace la faune marine.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "Protéger la côte, c'est aussi :",
               "options": [
                 "Limiter les déchets en mer",
                 "Jeter les plastiques à la mer",
                 "Salir les plages",
                 "Couper toutes les dunes"
               ],
-              "correctAnswers": [0],
-              "explanation": "La pollution menace la faune marine."
+              "question": "Protéger la côte, c'est aussi :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Le littoral méditerranéen est une façade maritime.",
               "id": "q10",
-              "type": "single_choice",
-              "question": "La Méditerranée borde le sud de la France :",
               "options": [
                 "Vrai, c'est une mer",
                 "Faux, c'est un fleuve",
                 "Faux, c'est un désert",
                 "Faux, c'est une montagne"
               ],
-              "correctAnswers": [0],
-              "explanation": "Le littoral méditerranéen est une façade maritime."
+              "question": "La Méditerranée borde le sud de la France :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "La côte et la mer"
         },
         {
           "id": "q05",
-          "order": 5,
-          "title": "Observer un paysage",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "Images et croquis aident à observer et communiquer.",
               "id": "q1",
-              "type": "multiple_choice",
-              "question": "Pour décrire un paysage on peut utiliser :",
               "options": [
                 "Des photos",
                 "Des croquis ou schémas",
                 "Uniquement des chiffres sans image",
                 "Rien, on devine"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Images et croquis aident à observer et communiquer."
+              "question": "Pour décrire un paysage on peut utiliser :",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Montagnes, plaines et vallées forment le relief.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "Le relief désigne :",
               "options": [
                 "La forme du sol",
                 "La couleur des yeux",
                 "Le bruit du vent",
                 "Le goût de l'eau"
               ],
-              "correctAnswers": [0],
-              "explanation": "Montagnes, plaines et vallées forment le relief."
+              "question": "Le relief désigne :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Eau, vent, relief et vivants le composent.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "Un paysage naturel est surtout façonné par :",
               "options": [
                 "La nature",
                 "Les satellites artificiels",
                 "La Lune uniquement",
                 "Les astéroïdes"
               ],
-              "correctAnswers": [0],
-              "explanation": "Eau, vent, relief et vivants le composent."
+              "question": "Un paysage naturel est surtout façonné par :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Routes, champs et bâtiments modifient le paysage.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "Un paysage humain montre :",
               "options": [
                 "Des traces d'activités humaines",
                 "Aucune route ni maison",
                 "Uniquement des volcans",
                 "Seulement la nuit"
               ],
-              "correctAnswers": [0],
-              "explanation": "Routes, champs et bâtiments modifient le paysage."
+              "question": "Un paysage humain montre :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La vue porte plus loin sans obstacle.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "Observer depuis un point élevé permet de :",
               "options": [
                 "Voir plus loin",
                 "Voir à travers la Terre",
                 "Supprimer les montagnes",
                 "Arrêter la pluie"
               ],
-              "correctAnswers": [0],
-              "explanation": "La vue porte plus loin sans obstacle."
+              "question": "Observer depuis un point élevé permet de :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Elle aide à s'orienter nord-sud-est-ouest.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "Une boussole indique :",
               "options": [
                 "Les directions",
                 "La température de l'eau",
                 "La salinité",
                 "La profondeur d'un fleuve"
               ],
-              "correctAnswers": [0],
-              "explanation": "Elle aide à s'orienter nord-sud-est-ouest."
+              "question": "Une boussole indique :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Elle décrypte routes, rivières, bâtiments.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "Une légende de carte explique :",
               "options": [
                 "Les symboles",
                 "Les rêves",
                 "Les recettes",
                 "Les horoscopes"
               ],
-              "correctAnswers": [0],
-              "explanation": "Elle décrypte routes, rivières, bâtiments."
+              "question": "Une légende de carte explique :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "On repère évolution naturelle ou humaine.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "Comparer deux photos d'un même lieu à des dates différentes sert à :",
               "options": [
                 "Voir les changements",
                 "Changer le climat",
                 "Créer un volcan",
                 "Geler un fleuve"
               ],
-              "correctAnswers": [0],
-              "explanation": "On repère évolution naturelle ou humaine."
+              "question": "Comparer deux photos d'un même lieu à des dates différentes sert à :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Vue lointaine, terre et ciel se confondent.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "L'horizon est :",
               "options": [
                 "La ligne où ciel et terre semblent se joindre",
                 "Le fond d'un fleuve",
                 "Le centre d'un séisme",
                 "Le sommet d'un arbre"
               ],
-              "correctAnswers": [0],
-              "explanation": "Vue lointaine, terre et ciel se confondent."
+              "question": "L'horizon est :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Les pas répétés érodent les sols fragiles.",
               "id": "q10",
-              "type": "single_choice",
-              "question": "Respecter un sentier en montagne, c'est :",
               "options": [
                 "Limiter l'érosion",
                 "Abîmer les pentes",
                 "Couper tous les arbres",
                 "Laisser des déchets"
               ],
-              "correctAnswers": [0],
-              "explanation": "Les pas répétés érodent les sols fragiles."
+              "question": "Respecter un sentier en montagne, c'est :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Observer un paysage"
         },
         {
           "id": "q06",
-          "order": 6,
-          "title": "Carte et relief",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "Courbes et échelle permettent de lire le relief et les distances.",
               "id": "q1",
-              "type": "multiple_choice",
-              "question": "Sur une carte topographique on trouve :",
               "options": [
                 "Des courbes de niveau",
                 "Une échelle",
                 "Uniquement des dessins sans mesure",
                 "Jamais de légende"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Courbes et échelle permettent de lire le relief et les distances."
+              "question": "Sur une carte topographique on trouve :",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Tous les points d'une courbe ont la même hauteur.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "Une courbe de niveau relie des points de :",
               "options": [
                 "Même altitude",
                 "Même température",
                 "Même salinité",
                 "Même vitesse"
               ],
-              "correctAnswers": [0],
-              "explanation": "Tous les points d'une courbe ont la même hauteur."
+              "question": "Une courbe de niveau relie des points de :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "L'altitude change vite sur une courte distance.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "Des courbes très serrées indiquent :",
               "options": [
                 "Une pente forte",
                 "Une plaine très plate",
                 "L'absence de relief",
                 "Un fond marin"
               ],
-              "correctAnswers": [0],
-              "explanation": "L'altitude change vite sur une courte distance."
+              "question": "Des courbes très serrées indiquent :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "25 000 cm = 250 m sur le terrain.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "L'échelle 1/25 000 signifie :",
               "options": [
                 "1 cm sur la carte vaut 250 m réels",
                 "1 cm vaut 25 km",
                 "La carte n'a pas de mesure",
                 "1 cm vaut 1 m"
               ],
-              "correctAnswers": [0],
-              "explanation": "25 000 cm = 250 m sur le terrain."
+              "question": "L'échelle 1/25 000 signifie :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "L'orientation nord aide à se repérer.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "Le nord sur une carte est souvent indiqué par :",
               "options": ["Une flèche", "Un poisson", "Une fleur", "Un volcan"],
-              "correctAnswers": [0],
-              "explanation": "L'orientation nord aide à se repérer."
+              "question": "Le nord sur une carte est souvent indiqué par :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Convention cartographique pour l'eau.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "Un fleuve sur une carte est en général :",
               "options": [
                 "Une ligne bleue",
                 "Un triangle rouge",
                 "Un carré noir",
                 "Un cercle jaune"
               ],
-              "correctAnswers": [0],
-              "explanation": "Convention cartographique pour l'eau."
+              "question": "Un fleuve sur une carte est en général :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Les agglomérations ont des symboles dédiés.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "Une ville peut apparaître comme :",
               "options": [
                 "Un symbole ou une zone grisée",
                 "Une courbe de niveau",
                 "Une flèche de vent",
                 "Une ligne de marée"
               ],
-              "correctAnswers": [0],
-              "explanation": "Les agglomérations ont des symboles dédiés."
+              "question": "Une ville peut apparaître comme :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Certaines cartes colorient les altitudes.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "Le relief se lit aussi avec :",
               "options": [
                 "Des couleurs ou ombrages",
                 "Des notes de musique",
                 "Des horaires de marée seuls",
                 "Des codes couleur météo sans carte"
               ],
-              "correctAnswers": [0],
-              "explanation": "Certaines cartes colorient les altitudes."
+              "question": "Le relief se lit aussi avec :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Ce sont des cartes précises du territoire.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "Une carte IGN sert surtout à :",
               "options": [
                 "Se repérer sur le terrain",
                 "Prédire les éclipses",
                 "Mesurer la masse de la Lune",
                 "Compter les poissons"
               ],
-              "correctAnswers": [0],
-              "explanation": "Ce sont des cartes précises du territoire."
+              "question": "Une carte IGN sert surtout à :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "L'échelle relie distances carte et réelles.",
               "id": "q10",
-              "type": "single_choice",
-              "question": "Sans échelle, une carte :",
               "options": [
                 "Ne permet pas de mesurer les distances",
                 "Devient toujours plus précise",
                 "Montre toujours le relief",
                 "Remplace la boussole"
               ],
-              "correctAnswers": [0],
-              "explanation": "L'échelle relie distances carte et réelles."
+              "question": "Sans échelle, une carte :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Carte et relief"
         },
         {
           "id": "q07",
-          "order": 7,
-          "title": "L'eau dans le paysage",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "Courants et pluie creusent et déposent des matériaux.",
               "id": "q1",
-              "type": "multiple_choice",
-              "question": "L'eau façonne les paysages en :",
               "options": [
                 "Érodant les roches",
                 "Transportant des sédiments",
                 "Créant toujours des volcans",
                 "Supprimant toute pluie"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Courants et pluie creusent et déposent des matériaux."
+              "question": "L'eau façonne les paysages en :",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "L'eau de surface entraîne des particules.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "La pluie qui ruisselle peut :",
               "options": [
                 "Creuser des rigoles",
                 "Soulever des montagnes",
                 "Stopper la rotation terrestre",
                 "Vider un océan"
               ],
-              "correctAnswers": [0],
-              "explanation": "L'eau de surface entraîne des particules."
+              "question": "La pluie qui ruisselle peut :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "L'eau douce ou salée est retenue dans une cuvette.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "Un lac est :",
               "options": [
                 "Une étendue d'eau entourée de terre",
                 "Un sommet enneigé",
                 "Un vent chaud",
                 "Un type de séisme"
               ],
-              "correctAnswers": [0],
-              "explanation": "L'eau douce ou salée est retenue dans une cuvette."
+              "question": "Un lac est :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Le fleuve naît en montagne ou colline.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "La source d'un fleuve se trouve souvent :",
               "options": [
                 "En amont",
                 "Dans l'océan",
                 "Au sommet de la Lune",
                 "Dans le noyau terrestre"
               ],
-              "correctAnswers": [0],
-              "explanation": "Le fleuve naît en montagne ou colline."
+              "question": "La source d'un fleuve se trouve souvent :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Elle percol dans le sol et les aquifères.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "L'eau souterraine circule dans :",
               "options": [
                 "Les roches poreuses",
                 "Le vide de l'espace",
                 "Les étoiles",
                 "Les satellites"
               ],
-              "correctAnswers": [0],
-              "explanation": "Elle percol dans le sol et les aquifères."
+              "question": "L'eau souterraine circule dans :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "L'eau douce se mélange à l'eau salée.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "Un estuaire est :",
               "options": [
                 "La rencontre fleuve-mer",
                 "Un sommet alpin",
                 "Un cratère",
                 "Un glacier"
               ],
-              "correctAnswers": [0],
-              "explanation": "L'eau douce se mélange à l'eau salée."
+              "question": "Un estuaire est :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Fonte et avancée des glaciers sculptent le relief.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "La glace en montagne :",
               "options": [
                 "Modifie le paysage en fondant",
                 "Disparaît sans effet",
                 "Crée toujours des volcans",
                 "Empêche toute rivière"
               ],
-              "correctAnswers": [0],
-              "explanation": "Fonte et avancée des glaciers sculptent le relief."
+              "question": "La glace en montagne :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Marais et roselières dépendent de l'eau.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "Une zone humide abrite :",
               "options": [
                 "Des espèces adaptées à l'eau",
                 "Uniquement des camélions du désert",
                 "Des poissons d'eau salée en montagne",
                 "Aucune plante"
               ],
-              "correctAnswers": [0],
-              "explanation": "Marais et roselières dépendent de l'eau."
+              "question": "Une zone humide abrite :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La pollution menace écosystèmes et paysages.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "Sécher une rivière avec des déchets :",
               "options": [
                 "Dégrade le paysage et la vie",
                 "Améliore toujours l'eau",
                 "Crée des montagnes",
                 "Augmente la neige"
               ],
-              "correctAnswers": [0],
-              "explanation": "La pollution menace écosystèmes et paysages."
+              "question": "Sécher une rivière avec des déchets :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "L'eau circule entre air, sol et mers.",
               "id": "q10",
-              "type": "single_choice",
-              "question": "Le cycle de l'eau comprend :",
               "options": [
                 "Évaporation et précipitations",
                 "Uniquement des séismes",
                 "La fusion des plaques",
                 "La rotation de Mars"
               ],
-              "correctAnswers": [0],
-              "explanation": "L'eau circule entre air, sol et mers."
+              "question": "Le cycle de l'eau comprend :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "L'eau dans le paysage"
         },
         {
           "id": "q08",
-          "order": 8,
-          "title": "Végétation et paysage",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "Température et eau conditionnent les plantes.",
               "id": "q1",
-              "type": "multiple_choice",
-              "question": "La végétation dépend souvent de :",
               "options": [
                 "Le climat",
                 "La quantité d'eau",
                 "La couleur des voitures",
                 "Le numéro des maisons"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Température et eau conditionnent les plantes."
+              "question": "La végétation dépend souvent de :",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Les arbres dominent ce paysage.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "Une forêt est :",
               "options": [
                 "Un peuplement d'arbres",
                 "Un désert de sable",
                 "Un glacier",
                 "Un récif"
               ],
-              "correctAnswers": [0],
-              "explanation": "Les arbres dominent ce paysage."
+              "question": "Une forêt est :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Herbes couvrent le sol ouvert.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "Une prairie correspond surtout à :",
               "options": ["Herbes et graminées", "Coraux", "Icebergs", "Lave"],
-              "correctAnswers": [0],
-              "explanation": "Herbes couvrent le sol ouvert."
+              "question": "Une prairie correspond surtout à :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Le froid limite la croissance des arbres.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "En montagne, les arbres deviennent rares :",
               "options": [
                 "À haute altitude",
                 "Au fond de l'océan",
                 "Sur les plages",
                 "Dans les ports"
               ],
-              "correctAnswers": [0],
-              "explanation": "Le froid limite la croissance des arbres."
+              "question": "En montagne, les arbres deviennent rares :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Elles forment des corridors de biodiversité.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "Des haies en plaine peuvent :",
               "options": [
                 "Abriter des animaux",
                 "Créer des volcans",
                 "Provoquer des marées",
                 "Stopper la pluie"
               ],
-              "correctAnswers": [0],
-              "explanation": "Elles forment des corridors de biodiversité."
+              "question": "Des haies en plaine peuvent :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La déforestation érode sols et biodiversité.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "Couper massivement les forêts sans replanter :",
               "options": [
                 "Dégrade le paysage",
                 "Améliore toujours le sol",
                 "Crée des océans",
                 "Refroidit instantanément la Terre"
               ],
-              "correctAnswers": [0],
-              "explanation": "La déforestation érode sols et biodiversité."
+              "question": "Couper massivement les forêts sans replanter :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Végétation basse résistant à la sécheresse.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "La garrigue méditerranéenne a :",
               "options": [
                 "Des plantes adaptées au sec",
                 "Des mangroves",
                 "Des icebergs",
                 "Des récifs profonds"
               ],
-              "correctAnswers": [0],
-              "explanation": "Végétation basse résistant à la sécheresse."
+              "question": "La garrigue méditerranéenne a :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Elles limitent l'érosion sur les pentes.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "Les racines des plantes :",
               "options": [
                 "Stabilisent parfois le sol",
                 "Créent des séismes",
                 "Font tourner la Terre",
                 "Vident les fleuves"
               ],
-              "correctAnswers": [0],
-              "explanation": "Elles limitent l'érosion sur les pentes."
+              "question": "Les racines des plantes :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Champs et chemins structurent la campagne.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "Un paysage agricole montre :",
               "options": [
                 "Cultures et parcelles",
                 "Uniquement des coraux",
                 "Des cratères lunaires",
                 "Des fonds marins"
               ],
-              "correctAnswers": [0],
-              "explanation": "Champs et chemins structurent la campagne."
+              "question": "Un paysage agricole montre :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Les arbres améliorent le confort urbain.",
               "id": "q10",
-              "type": "single_choice",
-              "question": "Planter des arbres en ville peut :",
               "options": [
                 "Ombrager et filtrer l'air",
                 "Supprimer toute pluie",
                 "Créer des tsunamis",
                 "Faire disparaître les fleuves"
               ],
-              "correctAnswers": [0],
-              "explanation": "Les arbres améliorent le confort urbain."
+              "question": "Planter des arbres en ville peut :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Végétation et paysage"
         },
         {
           "id": "q09",
-          "order": 9,
-          "title": "Climat et paysage",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "Pluie et chaleur modèlent végétation et relief.",
               "id": "q1",
-              "type": "multiple_choice",
-              "question": "Le climat influence les paysages car il détermine :",
               "options": [
                 "Les précipitations",
                 "Les températures moyennes",
                 "La couleur des numéros de rue",
                 "Le poids des nuages en kilogrammes exacts"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Pluie et chaleur modèlent végétation et relief."
+              "question": "Le climat influence les paysages car il détermine :",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "L'océan adoucit et humidifie le littoral ouest.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "Un climat océanique est souvent :",
               "options": [
                 "Humide avec des hivers doux",
                 "Toujours sec et gelé",
                 "Sans pluie ni nuage",
                 "Identique au Sahara"
               ],
-              "correctAnswers": [0],
-              "explanation": "L'océan adoucit et humidifie le littoral ouest."
+              "question": "Un climat océanique est souvent :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Étés chauds, hivers plus doux près de la mer.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "Un climat méditerranéen a des étés :",
               "options": [
                 "Chauds et secs",
                 "Glacés toute l'année",
                 "Sans soleil",
                 "Avec neige permanente au sol"
               ],
-              "correctAnswers": [0],
-              "explanation": "Étés chauds, hivers plus doux près de la mer."
+              "question": "Un climat méditerranéen a des étés :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Le manteau neigeux change couleurs et activités.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "La neige en montagne modifie le paysage :",
               "options": [
                 "En recouvrant le sol",
                 "En créant des océans",
                 "En faisant disparaître le relief",
                 "En supprimant la gravité"
               ],
-              "correctAnswers": [0],
-              "explanation": "Le manteau neigeux change couleurs et activités."
+              "question": "La neige en montagne modifie le paysage :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Le vent transporte grains de sable et poussières.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "Le vent peut :",
               "options": [
                 "Déplacer le sable des dunes",
                 "Arrêter la rotation de la Terre",
                 "Créer des volcans",
                 "Vider un fleuve instantanément"
               ],
-              "correctAnswers": [0],
-              "explanation": "Le vent transporte grains de sable et poussières."
+              "question": "Le vent peut :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Manque de pluie stresse végétation et eau.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "Une sécheresse prolongée :",
               "options": [
                 "Assèche sols et rivières",
                 "Remplit tous les lacs",
                 "Augmente toujours la neige",
                 "Crée des tsunamis"
               ],
-              "correctAnswers": [0],
-              "explanation": "Manque de pluie stresse végétation et eau."
+              "question": "Une sécheresse prolongée :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "L'angle du Soleil change au cours de l'année.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "Les saisons en France viennent surtout de :",
               "options": [
                 "L'inclinaison de la Terre et la durée d'ensoleillement",
                 "La couleur des océans",
                 "Les volcans uniquement",
                 "La Lune qui chauffe le sol"
               ],
-              "correctAnswers": [0],
-              "explanation": "L'angle du Soleil change au cours de l'année."
+              "question": "Les saisons en France viennent surtout de :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Cumulonimbus produit pluie, éclairs et rafales.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "Un orage apporte souvent :",
               "options": [
                 "Pluie forte et vent",
                 "Un séisme de magnitude 9",
                 "Une éruption volcanique systématique",
                 "Une marée sans Lune"
               ],
-              "correctAnswers": [0],
-              "explanation": "Cumulonimbus produit pluie, éclairs et rafales."
+              "question": "Un orage apporte souvent :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Les températures moyennes augmentent progressivement.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "Le réchauffement climatique peut :",
               "options": [
                 "Modifier végétation et fonte des glaces",
                 "Supprimer la gravité",
                 "Arrêter les saisons instantanément",
                 "Créer une nouvelle Lune"
               ],
-              "correctAnswers": [0],
-              "explanation": "Les températures moyennes augmentent progressivement."
+              "question": "Le réchauffement climatique peut :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Météo = court terme ; climat = moyenne longue.",
               "id": "q10",
-              "type": "single_choice",
-              "question": "La météo décrit :",
               "options": [
                 "Le temps sur quelques jours",
                 "Le climat sur 30 ans",
                 "La structure du noyau terrestre",
                 "Les plaques tectoniques en détail"
               ],
-              "correctAnswers": [0],
-              "explanation": "Météo = court terme ; climat = moyenne longue."
+              "question": "La météo décrit :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Climat et paysage"
         },
         {
           "id": "q10",
-          "order": 10,
-          "title": "Protéger les paysages",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "Propreté et respect des zones fragiles limitent les dégâts.",
               "id": "q1",
-              "type": "multiple_choice",
-              "question": "Pour protéger un paysage on peut :",
               "options": [
                 "Réduire les déchets abandonnés",
                 "Respecter les sentiers balisés",
                 "Couper toutes les forêts",
                 "Jeter le plastique en rivière"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Propreté et respect des zones fragiles limitent les dégâts."
+              "question": "Pour protéger un paysage on peut :",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Des règles protègent faune, flore et sites.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "Un parc national vise à :",
               "options": [
                 "Préserver nature et paysages",
                 "Exploiter sans règle",
                 "Vider les fleuves",
                 "Construire sans limite"
               ],
-              "correctAnswers": [0],
-              "explanation": "Des règles protègent faune, flore et sites."
+              "question": "Un parc national vise à :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Les déchets mettent des années à disparaître.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "Laisser des déchets en randonnée :",
               "options": [
                 "Pollue et abîme le site",
                 "Améliore le sol",
                 "Crée des sources d'eau",
                 "Refroidit la montagne"
               ],
-              "correctAnswers": [0],
-              "explanation": "Les déchets mettent des années à disparaître."
+              "question": "Laisser des déchets en randonnée :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Sol nu part plus facilement avec la pluie.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "L'érosion accélérée par l'homme vient parfois de :",
               "options": [
                 "Surpâturage ou déforestation",
                 "Observer avec une boussole",
                 "Lire une carte",
                 "Photographier le paysage"
               ],
-              "correctAnswers": [0],
-              "explanation": "Sol nu part plus facilement avec la pluie."
+              "question": "L'érosion accélérée par l'homme vient parfois de :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "L'État protège patrimoine naturel ou bâti.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "Un site classé est :",
               "options": [
                 "Reconnu pour sa valeur à protéger",
                 "Toujours une zone industrielle",
                 "Un volcan actif obligatoire",
                 "Un parking sans limite"
               ],
-              "correctAnswers": [0],
-              "explanation": "L'État protège patrimoine naturel ou bâti."
+              "question": "Un site classé est :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Moins de déchets, moins de pollution visuelle.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "Recycler en voyage, c'est :",
               "options": [
                 "Limiter les déchets sur le site",
                 "Salir les rivières",
                 "Brûler les forêts",
                 "Couper les dunes"
               ],
-              "correctAnswers": [0],
-              "explanation": "Moins de déchets, moins de pollution visuelle."
+              "question": "Recycler en voyage, c'est :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Nourrir ou chasser perturbe les équilibres.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "Respecter la faune sauvage, c'est :",
               "options": [
                 "Ne pas la déranger ni nourrir",
                 "La capturer systématiquement",
                 "Couper son habitat",
                 "Faire du bruit pour l'effrayer"
               ],
-              "correctAnswers": [0],
-              "explanation": "Nourrir ou chasser perturbe les équilibres."
+              "question": "Respecter la faune sauvage, c'est :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Racines et ombrage protègent le sol.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "Plantations d'arbres sur sol érodé :",
               "options": [
                 "Stabilisent le terrain",
                 "Créent des tsunamis",
                 "Vident les nappes phréatiques",
                 "Font disparaître les saisons"
               ],
-              "correctAnswers": [0],
-              "explanation": "Racines et ombrage protègent le sol."
+              "question": "Plantations d'arbres sur sol érodé :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "L'eau transporte polluants sur tout le cours.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "Polluer un fleuve en amont :",
               "options": [
                 "Affecte les paysages en aval",
                 "N'affecte personne",
                 "Crée des montagnes",
                 "Stoppe les marées"
               ],
-              "correctAnswers": [0],
-              "explanation": "L'eau transporte polluants sur tout le cours."
+              "question": "Polluer un fleuve en amont :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Petits gestes cumulés protègent l'environnement.",
               "id": "q10",
-              "type": "single_choice",
-              "question": "Chacun peut agir pour les paysages en :",
               "options": [
                 "Adoptant des gestes éco-responsables",
                 "Ignorant les règles",
                 "Abandonnant tous les déchets",
                 "Coupant les haies sans replanter"
               ],
-              "correctAnswers": [0],
-              "explanation": "Petits gestes cumulés protègent l'environnement."
+              "question": "Chacun peut agir pour les paysages en :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Protéger les paysages"
         }
-      ]
+      ],
+      "title": "Paysages"
     },
     {
       "id": "u2",
       "order": 2,
-      "title": "Risques naturels",
       "quizzes": [
         {
           "id": "q01",
-          "order": 1,
-          "title": "Comprendre un risque naturel",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "Risque = phénomène naturel + ce qui peut être endommagé.",
               "id": "q1",
-              "type": "multiple_choice",
-              "question": "Un risque naturel associe :",
               "options": [
                 "Un aléa naturel",
                 "Des éléments exposés (habitations, personnes)",
                 "Uniquement la météo du jour",
                 "Toujours une erreur humaine obligatoire"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Risque = phénomène naturel + ce qui peut être endommagé."
+              "question": "Un risque naturel associe :",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Séisme, inondation ou tempête sont des aléas.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "Un aléa est :",
               "options": [
                 "Un phénomène naturel potentiellement dangereux",
                 "Un type de carte routière",
                 "Un animal domestique",
                 "Un outil de cuisine"
               ],
-              "correctAnswers": [0],
-              "explanation": "Séisme, inondation ou tempête sont des aléas."
+              "question": "Un aléa est :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Dommages humains ou matériels marquent la catastrophe.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "Une catastrophe naturelle survient quand :",
               "options": [
                 "L'aléa cause des dommages importants",
                 "Il fait beau",
                 "Il ne pleut jamais",
                 "Il n'y a pas de vent"
               ],
-              "correctAnswers": [0],
-              "explanation": "Dommages humains ou matériels marquent la catastrophe."
+              "question": "Une catastrophe naturelle survient quand :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Les plans de prévention informent sur les dangers.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "En France, des zones sont cartographiées pour :",
               "options": [
                 "Identifier les risques",
                 "Supprimer la pluie",
                 "Créer des volcans",
                 "Empêcher les saisons"
               ],
-              "correctAnswers": [0],
-              "explanation": "Les plans de prévention informent sur les dangers."
+              "question": "En France, des zones sont cartographiées pour :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Savoir quoi faire réduit la panique.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "Se préparer à un risque, c'est :",
               "options": [
                 "Connaître les consignes",
                 "Ignorer les alertes",
                 "Supprimer les pompiers",
                 "Cacher les kits d'urgence"
               ],
-              "correctAnswers": [0],
-              "explanation": "Savoir quoi faire réduit la panique."
+              "question": "Se préparer à un risque, c'est :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Eau, lumière et radio aident en cas de coupure.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "Un kit d'urgence peut contenir :",
               "options": [
                 "Eau et lampe de poche",
                 "Uniquement des jouets",
                 "De la lave",
                 "Du sable volcanique chaud"
               ],
-              "correctAnswers": [0],
-              "explanation": "Eau, lumière et radio aident en cas de coupure."
+              "question": "Un kit d'urgence peut contenir :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Vigilance orange ou rouge informe la population.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "Les médias et Météo-France diffusent :",
               "options": [
                 "Des alertes météo",
                 "Des recettes",
                 "Des horoscopes",
                 "Des plans lunaires"
               ],
-              "correctAnswers": [0],
-              "explanation": "Vigilance orange ou rouge informe la population."
+              "question": "Les médias et Météo-France diffusent :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Le 112 est le numéro d'urgence européen.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "Après un événement dangereux, on appelle secours au :",
               "options": [
                 "112 en Europe",
                 "0 sans numéro",
                 "Un code postal",
                 "Un numéro au hasard"
               ],
-              "correctAnswers": [0],
-              "explanation": "Le 112 est le numéro d'urgence européen."
+              "question": "Après un événement dangereux, on appelle secours au :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Répéter les gestes les rend automatiques.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "Un exercice d'évacuation à l'école sert à :",
               "options": [
                 "S'entraîner à réagir",
                 "Créer un vrai séisme",
                 "Provoquer une inondation",
                 "Simuler un volcan"
               ],
-              "correctAnswers": [0],
-              "explanation": "Répéter les gestes les rend automatiques."
+              "question": "Un exercice d'évacuation à l'école sert à :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "L'aménagement du territoire limite l'exposition.",
               "id": "q10",
-              "type": "single_choice",
-              "question": "Réduire le risque, c'est aussi :",
               "options": [
                 "Ne pas construire n'importe où",
                 "Construire dans un lit de crue sans protection",
                 "Ignorer les cartes de risque",
                 "Jeter les déchets dans les rivières"
               ],
-              "correctAnswers": [0],
-              "explanation": "L'aménagement du territoire limite l'exposition."
+              "question": "Réduire le risque, c'est aussi :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Comprendre un risque naturel"
         },
         {
           "id": "q02",
-          "order": 2,
-          "title": "Les volcans",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "Éruptions éjectent lave, cendres et gaz chauds.",
               "id": "q1",
-              "type": "multiple_choice",
-              "question": "Un volcan peut produire :",
               "options": [
                 "De la lave",
                 "Des cendres et gaz",
                 "Uniquement de la neige froide",
                 "Des marées sans Lune"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Éruptions éjectent lave, cendres et gaz chauds."
+              "question": "Un volcan peut produire :",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Matériaux et gaz sortent par le cratère.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "Le cratère est :",
               "options": [
                 "L'ouverture au sommet",
                 "Le lit d'un fleuve",
                 "Une dune",
                 "Un glacier"
               ],
-              "correctAnswers": [0],
-              "explanation": "Matériaux et gaz sortent par le cratère."
+              "question": "Le cratère est :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Chaîne des Puys : volcans anciens, aujourd'hui dormants.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "En France métropolitaine, il y a des volcans :",
               "options": [
                 "Dans le Massif central (dormants)",
                 "Actifs en permanence à Paris",
                 "Sous la Manche en éruption daily",
                 "Sur la Lune"
               ],
-              "correctAnswers": [0],
-              "explanation": "Chaîne des Puys : volcans anciens, aujourd'hui dormants."
+              "question": "En France métropolitaine, il y a des volcans :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Cendres, boue et lave touchent le voisinage.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "Une éruption menace surtout :",
               "options": [
                 "Les habitants proches",
                 "Les satellites lointains",
                 "Les étoiles",
                 "La ceinture de Kuiper"
               ],
-              "correctAnswers": [0],
-              "explanation": "Cendres, boue et lave touchent le voisinage."
+              "question": "Une éruption menace surtout :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Magma fondu devient lave à l'air.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "La lave est :",
               "options": [
                 "Du magma arrivé à la surface",
                 "De l'eau glacée",
                 "Du sable de plage froid",
                 "Un type de vent"
               ],
-              "correctAnswers": [0],
-              "explanation": "Magma fondu devient lave à l'air."
+              "question": "La lave est :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Poussières fines sont dangereuses pour respiration et moteurs.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "Les cendres volcaniques peuvent :",
               "options": [
                 "Envoler les avions et irriter les poumons",
                 "Rafraîchir instantanément la Terre",
                 "Stopper la gravité",
                 "Créer des fleuves"
               ],
-              "correctAnswers": [0],
-              "explanation": "Poussières fines sont dangereuses pour respiration et moteurs."
+              "question": "Les cendres volcaniques peuvent :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Activité récente ou signes de magma.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "Un volcan actif :",
               "options": [
                 "Peut entrer en éruption",
                 "N'a jamais existé",
                 "Est toujours sous l'océan profond",
                 "Est un mythe"
               ],
-              "correctAnswers": [0],
-              "explanation": "Activité récente ou signes de magma."
+              "question": "Un volcan actif :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Endormi mais pas éteint à jamais.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "Un volcan dormant :",
               "options": [
                 "Peut se réveiller un jour",
                 "Érupte chaque seconde",
                 "N'est pas un volcan",
                 "Est fait de glace"
               ],
-              "correctAnswers": [0],
-              "explanation": "Endormi mais pas éteint à jamais."
+              "question": "Un volcan dormant :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Évacuation et consignes officielles protègent.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "Face à une éruption, une consigne est :",
               "options": [
                 "Suivre les autorités et s'éloigner",
                 "Courir vers le cratère",
                 "Respirer les cendres",
                 "Ignorer les alertes"
               ],
-              "correctAnswers": [0],
-              "explanation": "Évacuation et consignes officielles protègent."
+              "question": "Face à une éruption, une consigne est :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Éruptions empilent roches et cendres.",
               "id": "q10",
-              "type": "single_choice",
-              "question": "Les volcans modifient le paysage en :",
               "options": [
                 "Créant collines et cratères",
                 "Supprimant toute montagne",
                 "Vidant les océans",
                 "Arrêtant la pluie"
               ],
-              "correctAnswers": [0],
-              "explanation": "Éruptions empilent roches et cendres."
+              "question": "Les volcans modifient le paysage en :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Les volcans"
         },
         {
           "id": "q03",
-          "order": 3,
-          "title": "Les séismes",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "Rupture ou rejet de roches fait vibrer le sol.",
               "id": "q1",
-              "type": "multiple_choice",
-              "question": "Un séisme correspond à :",
               "options": [
                 "Un tremblement du sol",
                 "Des vibrations de la croûte terrestre",
                 "Uniquement un orage",
                 "Une marée haute"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Rupture ou rejet de roches fait vibrer le sol."
+              "question": "Un séisme correspond à :",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La magnitude indique l'énergie libérée.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "L'échelle qui mesure l'énergie d'un séisme s'appelle souvent :",
               "options": [
                 "Richter ou moment magnitud",
                 "Échelle de température",
                 "Échelle de pluie",
                 "Échelle de Beaufort seule"
               ],
-              "correctAnswers": [0],
-              "explanation": "La magnitude indique l'énergie libérée."
+              "question": "L'échelle qui mesure l'énergie d'un séisme s'appelle souvent :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Se protéger la tête et attendre la fin des secousses.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "Pendant un séisme, une consigne est :",
               "options": [
                 "Se mettre à l'abri sous une table solide",
                 "Courir dans les escaliers",
                 "S'approcher des vitres",
                 "Rester sous un échafaudage"
               ],
-              "correctAnswers": [0],
-              "explanation": "Se protéger la tête et attendre la fin des secousses."
+              "question": "Pendant un séisme, une consigne est :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Failles et zones actives concentrent les tremblements.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "Les séismes sont plus fréquents dans certaines zones car :",
               "options": [
                 "La croûte y est instable",
                 "Il n'y a jamais de roches",
                 "Il n'y a pas de gravité",
                 "La Lune disparaît"
               ],
-              "correctAnswers": [0],
-              "explanation": "Failles et zones actives concentrent les tremblements."
+              "question": "Les séismes sont plus fréquents dans certaines zones car :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Déplacement d'eau en masse forme de grosses vagues.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "Un séisme sous la mer peut parfois provoquer :",
               "options": [
                 "Un tsunami",
                 "Une pluie de météorites",
                 "Un hiver sans soleil",
                 "Un volcan à Paris"
               ],
-              "correctAnswers": [0],
-              "explanation": "Déplacement d'eau en masse forme de grosses vagues."
+              "question": "Un séisme sous la mer peut parfois provoquer :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Structures fragiles ne résistent pas aux vibrations.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "Les bâtiments parfois s'effondrent car :",
               "options": [
                 "Les secousses les secouent fort",
                 "Ils deviennent légers",
                 "La gravité s'arrête",
                 "Le vent disparaît"
               ],
-              "correctAnswers": [0],
-              "explanation": "Structures fragiles ne résistent pas aux vibrations."
+              "question": "Les bâtiments parfois s'effondrent car :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Aftershocks et fuites restent dangereux.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "Après un séisme, il faut :",
               "options": [
                 "Vérifier fuites de gaz et stabilité",
                 "Allumer une bougie sans vérifier",
                 "Revenir immédiatement sous ruines",
                 "Ignorer les secours"
               ],
-              "correctAnswers": [0],
-              "explanation": "Aftershocks et fuites restent dangereux."
+              "question": "Après un séisme, il faut :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Certaines régions sont plus sismiques.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "En France, des séismes modérés peuvent survenir :",
               "options": [
                 "Dans les Alpes ou le Sud-Est",
                 "Uniquement au pôle Nord",
                 "Jamais en métropole",
                 "Seulement sous l'eau profonde"
               ],
-              "correctAnswers": [0],
-              "explanation": "Certaines régions sont plus sismiques."
+              "question": "En France, des séismes modérés peuvent survenir :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Appareil qui trace l'amplitude des tremblements.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "Un sismographe sert à :",
               "options": [
                 "Enregistrer les secousses",
                 "Mesurer la pluie",
                 "Prédire la météo du mois",
                 "Compter les poissons"
               ],
-              "correctAnswers": [0],
-              "explanation": "Appareil qui trace l'amplitude des tremblements."
+              "question": "Un sismographe sert à :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Normes et matériaux absorbent mieux les chocs.",
               "id": "q10",
-              "type": "single_choice",
-              "question": "Pour limiter les dégâts, on construit parfois des bâtiments :",
               "options": [
                 "Parasismiques",
                 "Sans fondations",
                 "En papier",
                 "Sur sable mouvant volontaire"
               ],
-              "correctAnswers": [0],
-              "explanation": "Normes et matériaux absorbent mieux les chocs."
+              "question": "Pour limiter les dégâts, on construit parfois des bâtiments :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Les séismes"
         },
         {
           "id": "q04",
-          "order": 4,
-          "title": "Les inondations",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "Crue ou pluie intense submerge terrains et maisons.",
               "id": "q1",
-              "type": "multiple_choice",
-              "question": "Une inondation survient quand :",
               "options": [
                 "L'eau déborde de son lit",
                 "Trop d'eau envahit des zones habitées",
                 "Il n'y a aucune goutte d'eau",
                 "Le soleil chauffe trop"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Crue ou pluie intense submerge terrains et maisons."
+              "question": "Une inondation survient quand :",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Un débordement de fleuve est une :",
-              "options": ["Crue", "Éruption", "Éclipse", "Marée sans Lune"],
               "correctAnswers": [0],
-              "explanation": "Le niveau du cours d'eau dépasse les berges."
+              "explanation": "Le niveau du cours d'eau dépasse les berges.",
+              "id": "q2",
+              "options": ["Crue", "Éruption", "Éclipse", "Marée sans Lune"],
+              "question": "Un débordement de fleuve est une :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Mer agitée et surcote submergent le littoral.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "Une côte inondée peut l'être à cause de :",
               "options": [
                 "Tempête et vagues hautes",
                 "Sécheresse",
                 "Absence de vent",
                 "Gel permanent"
               ],
-              "correctAnswers": [0],
-              "explanation": "Mer agitée et surcote submergent le littoral."
+              "question": "Une côte inondée peut l'être à cause de :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Habitations exposées subissent les débordements.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "Construire dans une zone inondable sans protection :",
               "options": [
                 "Augmente le risque",
                 "Supprime toute crue",
                 "Arrête la pluie",
                 "Crée des montagnes"
               ],
-              "correctAnswers": [0],
-              "explanation": "Habitations exposées subissent les débordements."
+              "question": "Construire dans une zone inondable sans protection :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Préparer l'évacuation et écouter les autorités.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "Avant une crue annoncée, il faut :",
               "options": [
                 "Monter objets de valeur et suivre consignes",
                 "Cacher les alertes",
                 "Ouvrir toutes les fenêtres",
                 "Marcher dans l'eau courante"
               ],
-              "correctAnswers": [0],
-              "explanation": "Préparer l'évacuation et écouter les autorités."
+              "question": "Avant une crue annoncée, il faut :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Courant fort, débris et boue menacent.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "L'eau de crue est dangereuse car :",
               "options": [
                 "Elle emporte et pollue",
                 "Elle est toujours potable",
                 "Elle est immobile",
                 "Elle est toujours chaude"
               ],
-              "correctAnswers": [0],
-              "explanation": "Courant fort, débris et boue menacent."
+              "question": "L'eau de crue est dangereuse car :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Ouvrages protègent les berges et les villes.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "Les digues servent à :",
               "options": [
                 "Retenir ou guider l'eau",
                 "Créer des séismes",
                 "Produire de la lave",
                 "Mesurer le vent stellaire"
               ],
-              "correctAnswers": [0],
-              "explanation": "Ouvrages protègent les berges et les villes."
+              "question": "Les digues servent à :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Cartographie informe sur les crues possibles.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "Une zone bleue sur une carte de risque indique souvent :",
               "options": [
                 "Zone inondable",
                 "Zone volcanique active",
                 "Zone sans eau",
                 "Zone lunaire"
               ],
-              "correctAnswers": [0],
-              "explanation": "Cartographie informe sur les crues possibles."
+              "question": "Une zone bleue sur une carte de risque indique souvent :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Profondeur et courant sont difficiles à juger.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "Après une inondation, on évite :",
               "options": [
                 "Traverser eaux troubles inconnues",
                 "Se laver les mains",
                 "Écouter la radio",
                 "Aider avec prudence"
               ],
-              "correctAnswers": [0],
-              "explanation": "Profondeur et courant sont difficiles à juger."
+              "question": "Après une inondation, on évite :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Végétation retient un peu l'eau de pluie.",
               "id": "q10",
-              "type": "single_choice",
-              "question": "Planter des haies et garder des zones humides peut :",
               "options": [
                 "Ralentir le ruissellement",
                 "Augmenter toujours les crues",
                 "Vider les nappes",
                 "Stopper la pluie"
               ],
-              "correctAnswers": [0],
-              "explanation": "Végétation retient un peu l'eau de pluie."
+              "question": "Planter des haies et garder des zones humides peut :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Les inondations"
         },
         {
           "id": "q05",
-          "order": 5,
-          "title": "Météo et alertes",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "Météo-France alerte sur vents, pluie, neige ou canicule.",
               "id": "q1",
-              "type": "multiple_choice",
-              "question": "Une vigilance météo orange ou rouge informe sur :",
               "options": [
                 "Des phénomènes dangereux à venir",
                 "Des risques pour la population",
                 "Uniquement la température du bureau",
                 "L'horoscope"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Météo-France alerte sur vents, pluie, neige ou canicule."
+              "question": "Une vigilance météo orange ou rouge informe sur :",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Rafales peuvent casser arbres et toitures.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "Une tempête se caractérise par :",
               "options": [
                 "Vents violents",
                 "Absence totale d'air",
                 "Sol immobile",
                 "Mer toujours calme"
               ],
-              "correctAnswers": [0],
-              "explanation": "Rafales peuvent casser arbres et toitures."
+              "question": "Une tempête se caractérise par :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Nuage vertical associé à pluie et éclairs.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "Un cumulonimbus est :",
               "options": [
                 "Un nuage d'orage",
                 "Un type de fleuve",
                 "Un glacier",
                 "Un sommet"
               ],
-              "correctAnswers": [0],
-              "explanation": "Nuage vertical associé à pluie et éclairs."
+              "question": "Un cumulonimbus est :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Températures élevées sur plusieurs jours.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "La canicule, c'est :",
               "options": [
                 "Chaleur excessive durable",
                 "Neige éternelle",
                 "Vent polaire constant",
                 "Pluie de météorites"
               ],
-              "correctAnswers": [0],
-              "explanation": "Températures élevées sur plusieurs jours."
+              "question": "La canicule, c'est :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Sécuriser terrasse et éviter arbres isolés.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "Avant un gros orage, il vaut mieux :",
               "options": [
                 "Ranger ce qui peut s'envoler",
                 "Monter sur un arbre",
                 "Nager en mer",
                 "Toucher les fils électriques"
               ],
-              "correctAnswers": [0],
-              "explanation": "Sécuriser terrasse et éviter arbres isolés."
+              "question": "Avant un gros orage, il vaut mieux :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Chutes importantes perturbent transports.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "La neige abondante en plaine peut :",
               "options": [
                 "Bloquer routes et écoles",
                 "Créer des volcans",
                 "Vider les océans",
                 "Stopper la gravité"
               ],
-              "correctAnswers": [0],
-              "explanation": "Chutes importantes perturbent transports."
+              "question": "La neige abondante en plaine peut :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Appareil compte la vitesse du vent.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "Le vent est mesuré avec :",
               "options": [
                 "Anémomètre",
                 "Thermomètre seul",
                 "Règle de 20 cm",
                 "Compas seul"
               ],
-              "correctAnswers": [0],
-              "explanation": "Appareil compte la vitesse du vent."
+              "question": "Le vent est mesuré avec :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Diffusion rapide des consignes.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "Une alerte SMS ou sirène sert à :",
               "options": [
                 "Prévenir rapidement",
                 "Jouer de la musique",
                 "Annoncer les vacances",
                 "Changer le climat"
               ],
-              "correctAnswers": [0],
-              "explanation": "Diffusion rapide des consignes."
+              "question": "Une alerte SMS ou sirène sert à :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Hydratation limite le coup de chaleur.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "En cas de forte chaleur, on boit :",
               "options": [
                 "Régulièrement de l'eau",
                 "Uniquement des boissons très sucrées",
                 "Rien",
                 "De l'eau de mer"
               ],
-              "correctAnswers": [0],
-              "explanation": "Hydratation limite le coup de chaleur."
+              "question": "En cas de forte chaleur, on boit :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Prévisions guident activités et sécurité.",
               "id": "q10",
-              "type": "single_choice",
-              "question": "La météo du soir aide à :",
               "options": [
                 "Prévoir le lendemain",
                 "Connaître le noyau terrestre",
                 "Mesurer les séismes",
                 "Cartographier la Lune"
               ],
-              "correctAnswers": [0],
-              "explanation": "Prévisions guident activités et sécurité."
+              "question": "La météo du soir aide à :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Météo et alertes"
         },
         {
           "id": "q06",
-          "order": 6,
-          "title": "Se préparer aux risques",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "Organisation et contacts facilitent retrouvailles.",
               "id": "q1",
-              "type": "multiple_choice",
-              "question": "Un plan familial d'urgence comprend :",
               "options": [
                 "Numéros utiles",
                 "Point de rendez-vous",
                 "Uniquement des jeux vidéo",
                 "Ignorer les consignes"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Organisation et contacts facilitent retrouvailles."
+              "question": "Un plan familial d'urgence comprend :",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Fournitures de base pour quelques heures.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "Une trousse d'urgence contient plutôt :",
               "options": [
                 "Eau, lampe, couverture",
                 "Pétards",
                 "Produits inflammables ouverts",
                 "Rien d'utile"
               ],
-              "correctAnswers": [0],
-              "explanation": "Fournitures de base pour quelques heures."
+              "question": "Une trousse d'urgence contient plutôt :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Fuites de gaz sont très dangereuses.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "Couper le gaz après un séisme évite :",
               "options": [
                 "Explosion ou incendie",
                 "La pluie",
                 "Les marées",
                 "Les orages"
               ],
-              "correctAnswers": [0],
-              "explanation": "Fuites de gaz sont très dangereuses."
+              "question": "Couper le gaz après un séisme évite :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Secours protègent personnes et biens.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "Les pompiers et la sécurité civile :",
               "options": [
                 "Interviennent lors de catastrophes",
                 "Créent des séismes",
                 "Empêchent la pluie",
                 "Contrôlent la Lune"
               ],
-              "correctAnswers": [0],
-              "explanation": "Secours protègent personnes et biens."
+              "question": "Les pompiers et la sécurité civile :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Savoir où sortir sauve du temps.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "Connaître les issues de secours à l'école :",
               "options": [
                 "Facilite l'évacuation",
                 "Provoque un incendie",
                 "Crée un tsunami",
                 "Ralentit toujours"
               ],
-              "correctAnswers": [0],
-              "explanation": "Savoir où sortir sauve du temps."
+              "question": "Connaître les issues de secours à l'école :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Réduire déplacements protège des dangers dehors.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "Une alerte « restez chez vous » signifie :",
               "options": [
                 "Ne pas sortir inutilement",
                 "Courir dehors",
                 "Aller sur la plage",
                 "Grimper aux arbres"
               ],
-              "correctAnswers": [0],
-              "explanation": "Réduire déplacements protège des dangers dehors."
+              "question": "Une alerte « restez chez vous » signifie :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Sources fiables donnent consignes exactes.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "Vérifier les infos officielles évite :",
               "options": [
                 "Les rumeurs fausses",
                 "Toute pluie",
                 "Les saisons",
                 "La gravité"
               ],
-              "correctAnswers": [0],
-              "explanation": "Sources fiables donnent consignes exactes."
+              "question": "Vérifier les infos officielles évite :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Entraide renforce la sécurité collective.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "Aider ses voisins vulnérables, c'est :",
               "options": [
                 "Solidarité en crise",
                 "Interdit",
                 "Inutile",
                 "Dangereux systématiquement"
               ],
-              "correctAnswers": [0],
-              "explanation": "Entraide renforce la sécurité collective."
+              "question": "Aider ses voisins vulnérables, c'est :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Copies sèches facilitent démarches.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "Stocker des documents importants à l'abri de l'eau :",
               "options": [
                 "Protège après inondation",
                 "Augmente les crues",
                 "Crée des volcans",
                 "Supprime le vent"
               ],
-              "correctAnswers": [0],
-              "explanation": "Copies sèches facilitent démarches."
+              "question": "Stocker des documents importants à l'abri de l'eau :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Numéros et lieux peuvent changer.",
               "id": "q10",
-              "type": "single_choice",
-              "question": "Réviser le plan d'urgence chaque année :",
               "options": [
                 "Garde les infos à jour",
                 "Est inutile",
                 "Empêche les alertes",
                 "Crée des séismes"
               ],
-              "correctAnswers": [0],
-              "explanation": "Numéros et lieux peuvent changer."
+              "question": "Réviser le plan d'urgence chaque année :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Se préparer aux risques"
         },
         {
           "id": "q07",
-          "order": 7,
-          "title": "Aléas côtiers et montagne",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "Vent fort et houle menacent le littoral.",
               "id": "q1",
-              "type": "multiple_choice",
-              "question": "Sur la côte, des aléas peuvent être :",
               "options": [
                 "Tempêtes marines",
                 "Submersion par grandes vagues",
                 "Uniquement sécheresse du Sahara",
                 "Absence de sel"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Vent fort et houle menacent le littoral."
+              "question": "Sur la côte, des aléas peuvent être :",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Eau salée envahit zones côtières basses.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "Une submersion marine, c'est :",
               "options": [
                 "La mer qui avance sur la terre",
                 "Un fleuve qui monte aux étoiles",
                 "Un séisme sur la Lune",
                 "Un glacier en plaine"
               ],
-              "correctAnswers": [0],
-              "explanation": "Eau salée envahit zones côtières basses."
+              "question": "Une submersion marine, c'est :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Masse de neige glisse sur pentes raides.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "En montagne, la neige instable peut provoquer :",
               "options": [
                 "Avalanche",
                 "Tsunami en plaine",
                 "Éruption à Paris",
                 "Marée sans Lune"
               ],
-              "correctAnswers": [0],
-              "explanation": "Masse de neige glisse sur pentes raides."
+              "question": "En montagne, la neige instable peut provoquer :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Risque de glissement est évalué quotidiennement.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "Avant de skier, on consulte :",
               "options": [
                 "Bulletin avalanche",
                 "Horoscope",
                 "Menu cantine",
                 "Plan lunaire"
               ],
-              "correctAnswers": [0],
-              "explanation": "Risque de glissement est évalué quotidiennement."
+              "question": "Avant de skier, on consulte :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Repères sécurisés évitent accidents.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "Ne pas s'éloigner du sentier balisé en montagne :",
               "options": [
                 "Limite les chutes et égarements",
                 "Crée des volcans",
                 "Stoppe le vent",
                 "Vide les fleuves"
               ],
-              "correctAnswers": [0],
-              "explanation": "Repères sécurisés évitent accidents."
+              "question": "Ne pas s'éloigner du sentier balisé en montagne :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Difficile de s'orienter sans repères.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "Le brouillard en montagne :",
               "options": [
                 "Réduit la visibilité",
                 "Améliore toujours la vue",
                 "Supprime le froid",
                 "Crée de la lave"
               ],
-              "correctAnswers": [0],
-              "explanation": "Difficile de s'orienter sans repères."
+              "question": "Le brouillard en montagne :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Vagues et tempêtes grignotent le rivage.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "Sur un littoral, une érosion forte peut :",
               "options": [
                 "Reculer la falaise ou la dune",
                 "Créer des Alpes",
                 "Geler l'océan",
                 "Stopper les marées"
               ],
-              "correctAnswers": [0],
-              "explanation": "Vagues et tempêtes grignotent le rivage."
+              "question": "Sur un littoral, une érosion forte peut :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Ouvrages protègent ports et côtes.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "Construire des brise-lames vise à :",
               "options": [
                 "Atténuer la force des vagues",
                 "Produire des séismes",
                 "Salir les plages",
                 "Couper les marées"
               ],
-              "correctAnswers": [0],
-              "explanation": "Ouvrages protègent ports et côtes."
+              "question": "Construire des brise-lames vise à :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Dunes absorbent une partie de l'énergie des vagues.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "Un cordon dunaire protège parfois :",
               "options": [
                 "Les terres derrière la plage",
                 "Les sommets alpins",
                 "Le noyau terrestre",
                 "La Lune"
               ],
-              "correctAnswers": [0],
-              "explanation": "Dunes absorbent une partie de l'énergie des vagues."
+              "question": "Un cordon dunaire protège parfois :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Monter ou s'éloigner de la côte sauve des vies.",
               "id": "q10",
-              "type": "single_choice",
-              "question": "En cas d'alerte tsunami, on :",
               "options": [
                 "Gagne les hauteurs ou zones sûres",
                 "Descend à la plage",
                 "Nage vers le large",
                 "Ignore les sirènes"
               ],
-              "correctAnswers": [0],
-              "explanation": "Monter ou s'éloigner de la côte sauve des vies."
+              "question": "En cas d'alerte tsunami, on :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Aléas côtiers et montagne"
         },
         {
           "id": "q08",
-          "order": 8,
-          "title": "Feux et sécheresse",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "Combustible sec et vent alimentent les flammes.",
               "id": "q1",
-              "type": "multiple_choice",
-              "question": "Un feu de forêt se propage vite avec :",
               "options": [
                 "Vent sec",
                 "Végétation sèche",
                 "Neige abondante",
                 "Mer calme"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Combustible sec et vent alimentent les flammes."
+              "question": "Un feu de forêt se propage vite avec :",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Petite braise suffit à enflammer broussailles.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "En période sèche, jeter un mégot en forêt :",
               "options": [
                 "Peut déclencher un incendie",
                 "Refroidit la forêt",
                 "Éteint les flammes",
                 "Crée de la pluie"
               ],
-              "correctAnswers": [0],
-              "explanation": "Petite braise suffit à enflammer broussailles."
+              "question": "En période sèche, jeter un mégot en forêt :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Evaporation et stress hydrique augmentent.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "Une canicule prolongée assèche :",
               "options": [
                 "Sols et plantes",
                 "Les océans entiers",
                 "Le noyau terrestre",
                 "La Lune"
               ],
-              "correctAnswers": [0],
-              "explanation": "Evaporation et stress hydrique augmentent."
+              "question": "Une canicule prolongée assèche :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Réglementation limite sources de chaleur.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "Interdiction de feu en forêt vise à :",
               "options": [
                 "Prévenir les incendies",
                 "Augmenter le risque",
                 "Salir les rivières",
                 "Créer du vent"
               ],
-              "correctAnswers": [0],
-              "explanation": "Réglementation limite sources de chaleur."
+              "question": "Interdiction de feu en forêt vise à :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Spécialistes avec camions et avions bombardiers.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "Les pompiers forestiers :",
               "options": [
                 "Luttent contre feux de végétation",
                 "Provoquent des séismes",
                 "Mesurent les marées",
                 "Cartographient Mars"
               ],
-              "correctAnswers": [0],
-              "explanation": "Spécialistes avec camions et avions bombardiers."
+              "question": "Les pompiers forestiers :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Manque d'eau affaiblit cultures.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "Une sécheresse agricole réduit :",
               "options": [
                 "Les récoltes",
                 "Toujours les incendies",
                 "La température à zé kelvin",
                 "La gravité"
               ],
-              "correctAnswers": [0],
-              "explanation": "Manque d'eau affaiblit cultures."
+              "question": "Une sécheresse agricole réduit :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Espace sans combustible protège l'habitation.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "Créer un débarras sec autour d'une maison en zone boisée :",
               "options": [
                 "Limite la propagation du feu",
                 "Attire la foudre",
                 "Crée des tsunamis",
                 "Gèle la forêt"
               ],
-              "correctAnswers": [0],
-              "explanation": "Espace sans combustible protège l'habitation."
+              "question": "Créer un débarras sec autour d'une maison en zone boisée :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Particules fines sont nocives à respirer.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "La fumée d'incendie :",
               "options": [
                 "Irrite les poumons",
                 "Rafraîchit l'air",
                 "Est toujours inoffensive",
                 "Stoppe le vent"
               ],
-              "correctAnswers": [0],
-              "explanation": "Particules fines sont nocives à respirer."
+              "question": "La fumée d'incendie :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Gestes limitent pénurie potable et agricole.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "Économiser l'eau en sécheresse :",
               "options": [
                 "Préserve la ressource",
                 "Augmente les crues",
                 "Crée des volcans",
                 "Supprime les nuages"
               ],
-              "correctAnswers": [0],
-              "explanation": "Gestes limitent pénurie potable et agricole."
+              "question": "Économiser l'eau en sécheresse :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Végétation protectrice a brûlé, pluie érode.",
               "id": "q10",
-              "type": "single_choice",
-              "question": "Après un feu, le sol peut être :",
               "options": [
                 "Érodé et fragile",
                 "Toujours plus fertile instantanément",
                 "Transformé en océan",
                 "Gelé pour toujours"
               ],
-              "correctAnswers": [0],
-              "explanation": "Végétation protectrice a brûlé, pluie érode."
+              "question": "Après un feu, le sol peut être :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Feux et sécheresse"
         },
         {
           "id": "q09",
-          "order": 9,
-          "title": "Risques et société",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "État et communes préviennent et protègent.",
               "id": "q1",
-              "type": "multiple_choice",
-              "question": "Face à un risque naturel, la collectivité :",
               "options": [
                 "Organise secours et alertes",
                 "Aménage le territoire",
                 "Ignore toujours la population",
                 "Supprime la météo"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "État et communes préviennent et protègent."
+              "question": "Face à un risque naturel, la collectivité :",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Procédure officielle déclenche soutien.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "Une catastrophe naturelle reconnue permet parfois :",
               "options": [
                 "Aides pour reconstruire",
                 "Ignorer les dégâts",
                 "Supprimer les écoles",
                 "Arrêter la pluie"
               ],
-              "correctAnswers": [0],
-              "explanation": "Procédure officielle déclenche soutien."
+              "question": "Une catastrophe naturelle reconnue permet parfois :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Information fiable guide comportements.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "Les médias responsables :",
               "options": [
                 "Diffusent consignes officielles",
                 "Inventent des paniques",
                 "Créent des séismes",
                 "Contrôlent le climat"
               ],
-              "correctAnswers": [0],
-              "explanation": "Information fiable guide comportements."
+              "question": "Les médias responsables :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "On évite d'exposer trop de population.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "Cartographier les zones à risque sert à :",
               "options": [
                 "Planifier urbanisme",
                 "Construire sans règle",
                 "Vider les fleuves",
                 "Bloquer le soleil"
               ],
-              "correctAnswers": [0],
-              "explanation": "On évite d'exposer trop de population."
+              "question": "Cartographier les zones à risque sert à :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Culture du risque commence par l'information.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "Un lycéen peut contribuer en :",
               "options": [
                 "Sensibilisant sa famille",
                 "Ignorant les exercices",
                 "Polluant les rivières",
                 "Diffusant rumeurs"
               ],
-              "correctAnswers": [0],
-              "explanation": "Culture du risque commence par l'information."
+              "question": "Un lycéen peut contribuer en :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Contrats spécifiques couvrent certains dommages.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "Assurer son logement contre catastrophes :",
               "options": [
                 "Aide à financer réparations",
                 "Empêche tout aléa",
                 "Crée des volcans",
                 "Supprime le vent"
               ],
-              "correctAnswers": [0],
-              "explanation": "Contrats spécifiques couvrent certains dommages."
+              "question": "Assurer son logement contre catastrophes :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Reboisement stabilise sols et biodiversité.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "Replanter après incendie ou inondation :",
               "options": [
                 "Aide la nature à revenir",
                 "Est toujours inutile",
                 "Salit les fleuves",
                 "Stoppe les saisons"
               ],
-              "correctAnswers": [0],
-              "explanation": "Reboisement stabilise sols et biodiversité."
+              "question": "Replanter après incendie ou inondation :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Observation précoce améliore prévention.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "Les capteurs et satellites aident à :",
               "options": [
                 "Surveiller météo et feux",
                 "Créer des séismes",
                 "Vider les océans",
                 "Changer la Lune"
               ],
-              "correctAnswers": [0],
-              "explanation": "Observation précoce améliore prévention."
+              "question": "Les capteurs et satellites aident à :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Moins de biens et vies en zone dangereuse.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "Refuser de construire en zone très exposée, c'est :",
               "options": [
                 "Réduire le risque",
                 "Augmenter le danger",
                 "Créer un tsunami",
                 "Geler la mer"
               ],
-              "correctAnswers": [0],
-              "explanation": "Moins de biens et vies en zone dangereuse."
+              "question": "Refuser de construire en zone très exposée, c'est :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Anticiper limite pertes humaines et matérielles.",
               "id": "q10",
-              "type": "single_choice",
-              "question": "La prévention vaut mieux que :",
               "options": [
                 "Subir seulement sans préparer",
                 "Toujours ignorer les alertes",
                 "Couper les secours",
                 "Jeter les kits d'urgence"
               ],
-              "correctAnswers": [0],
-              "explanation": "Anticiper limite pertes humaines et matérielles."
+              "question": "La prévention vaut mieux que :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Risques et société"
         },
         {
           "id": "q10",
-          "order": 10,
-          "title": "Agir au quotidien",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "Propreté et prudence réduisent certains dangers.",
               "id": "q1",
-              "type": "multiple_choice",
-              "question": "Gestes utiles contre les risques naturels :",
               "options": [
                 "Tri des déchets pour limiter incendies",
                 "Respect des consignes météo",
                 "Jeter le plastique dans les rivières",
                 "Construire dans un lit de crue"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Propreté et prudence réduisent certains dangers."
+              "question": "Gestes utiles contre les risques naturels :",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Foudre frappe souvent points isolés.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "En cas d'alerte orage, on évite :",
               "options": [
                 "Les arbres isolés",
                 "Les bâtiments fermés",
                 "La voiture fermée",
                 "La cave sans eau"
               ],
-              "correctAnswers": [0],
-              "explanation": "Foudre frappe souvent points isolés."
+              "question": "En cas d'alerte orage, on évite :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Courant et vagues sont traîtres.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "Ne pas se baigner en crue ou vague forte :",
               "options": [
                 "Évite noyade",
                 "Augmente la sécurité nulle",
                 "Crée des montagnes",
                 "Stoppe la pluie"
               ],
-              "correctAnswers": [0],
-              "explanation": "Courant et vagues sont traîtres."
+              "question": "Ne pas se baigner en crue ou vague forte :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Relayer source fiable informe proches.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "Partager une alerte officielle, c'est :",
               "options": [
                 "Aider entourage à se protéger",
                 "Diffuser une rumeur",
                 "Créer un séisme",
                 "Supprimer la météo"
               ],
-              "correctAnswers": [0],
-              "explanation": "Relayer source fiable informe proches."
+              "question": "Partager une alerte officielle, c'est :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Surfaces perméables limitent ruissellement.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "Limiter béton partout en ville aide à :",
               "options": [
                 "Absorber un peu la pluie",
                 "Provoquer des tsunamis",
                 "Geler les fleuves",
                 "Couper le vent"
               ],
-              "correctAnswers": [0],
-              "explanation": "Surfaces perméables limitent ruissellement."
+              "question": "Limiter béton partout en ville aide à :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Réanimation et hémorragie : minutes comptent.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "Apprendre gestes de premiers secours :",
               "options": [
                 "Sauve des vies avant les secours",
                 "Est inutile",
                 "Crée des volcans",
                 "Empêche les alertes"
               ],
-              "correctAnswers": [0],
-              "explanation": "Réanimation et hémorragie : minutes comptent."
+              "question": "Apprendre gestes de premiers secours :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Petites réparations évitent gros dégâts.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "Vérifier toiture avant tempête :",
               "options": [
                 "Limite tuiles arrachées",
                 "Augmente le vent",
                 "Crée des marées",
                 "Salit la mer"
               ],
-              "correctAnswers": [0],
-              "explanation": "Petites réparations évitent gros dégâts."
+              "question": "Vérifier toiture avant tempête :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "On sait où chercher en cas d'accident.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "En randonnée, signaler sa route :",
               "options": [
                 "Facilite secours si problème",
                 "Provoque avalanche",
                 "Stoppe le GPS mondial",
                 "Crée un séisme"
               ],
-              "correctAnswers": [0],
-              "explanation": "On sait où chercher en cas d'accident."
+              "question": "En randonnée, signaler sa route :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Chaque geste compte pour tous.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "Réduire gaspillage d'eau en sécheresse :",
               "options": [
                 "Préserve ressource commune",
                 "Augmente les crues",
                 "Fait disparaître les nuages",
                 "Crée de la lave"
               ],
-              "correctAnswers": [0],
-              "explanation": "Chaque geste compte pour tous."
+              "question": "Réduire gaspillage d'eau en sécheresse :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Chaque territoire a ses aléas principaux.",
               "id": "q10",
-              "type": "single_choice",
-              "question": "Comprendre les risques de sa région :",
               "options": [
                 "Permet de réagir mieux",
                 "Est inutile à tout âge",
                 "Empêche les saisons",
                 "Supprime les volcans"
               ],
-              "correctAnswers": [0],
-              "explanation": "Chaque territoire a ses aléas principaux."
+              "question": "Comprendre les risques de sa région :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Agir au quotidien"
         }
-      ]
+      ],
+      "title": "Risques naturels"
     }
-  ]
+  ],
+  "year": "6e"
 }

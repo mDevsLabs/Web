@@ -51,11 +51,11 @@ test.each([
 })
 
 test.each<Route>([{ type: "home" }, { type: "session", sessionID: "parent" }])(
-  "toast for a session that is not open gains its title and an Open action (%j)",
+  "toast for a session that is not open gains its title and an Ouvrir action (%j)",
   (route) => {
     const harness = setup(route)
     harness.toast.show({ sessionID: "other", message: "done" })
-    expect(harness.shown[0]).toMatchObject({ title: "Other session", action: { label: "Open" } })
+    expect(harness.shown[0]).toMatchObject({ title: "Other session", action: { label: "Ouvrir" } })
     harness.shown[0].action?.run()
     expect(harness.navigated).toEqual([{ type: "session", sessionID: "other" }])
   },

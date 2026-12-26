@@ -177,7 +177,7 @@ export function MemoryCard({ agentId, allScopes, projectId }: MemoryCardProps) {
       await mutate();
       toast.success("Mémoire enregistrée");
     } catch {
-      toast.error("Impossible de contacter le serveur");
+      toast.error("Le service est momentanément indisponible");
     } finally {
       setIsSaving(false);
     }
@@ -193,9 +193,10 @@ export function MemoryCard({ agentId, allScopes, projectId }: MemoryCardProps) {
         .map((t) => t.replace(/^[#\s]+/, "").trim())
         .filter(Boolean);
 
-      const res = await fetch(`/api/memory/${editingId}`, {
+      const res = await fetch("/api/memory", {
         body: JSON.stringify({
           content: editContent.trim(),
+          id: editingId,
           tags,
         }),
         headers: { "Content-Type": "application/json" },
@@ -210,7 +211,7 @@ export function MemoryCard({ agentId, allScopes, projectId }: MemoryCardProps) {
       await mutate();
       toast.success("Mémoire mise à jour");
     } catch {
-      toast.error("Impossible de contacter le serveur");
+      toast.error("Le service est momentanément indisponible");
     } finally {
       setIsUpdating(false);
     }
@@ -220,8 +221,8 @@ export function MemoryCard({ agentId, allScopes, projectId }: MemoryCardProps) {
   const handleToggleEnabled = async (m: MemoryEntry) => {
     const nextState = m.isEnabled === false;
     try {
-      const res = await fetch(`/api/memory/${m.id}`, {
-        body: JSON.stringify({ isEnabled: nextState }),
+      const res = await fetch("/api/memory", {
+        body: JSON.stringify({ id: m.id, isEnabled: nextState }),
         headers: { "Content-Type": "application/json" },
         method: "PATCH",
       });
@@ -240,8 +241,8 @@ export function MemoryCard({ agentId, allScopes, projectId }: MemoryCardProps) {
   const handleToggleImportant = async (m: MemoryEntry) => {
     const nextState = !m.isImportant;
     try {
-      const res = await fetch(`/api/memory/${m.id}`, {
-        body: JSON.stringify({ isImportant: nextState }),
+      const res = await fetch("/api/memory", {
+        body: JSON.stringify({ id: m.id, isImportant: nextState }),
         headers: { "Content-Type": "application/json" },
         method: "PATCH",
       });
@@ -251,7 +252,7 @@ export function MemoryCard({ agentId, allScopes, projectId }: MemoryCardProps) {
       }
       await mutate();
       toast.success(
-        nextState ? "Marquée comme importante ⭐" : "Importance retirée"
+        nextState ? "Marquée comme importante" : "Importance retirée"
       );
     } catch {
       toast.error("Erreur réseau");
@@ -262,7 +263,9 @@ export function MemoryCard({ agentId, allScopes, projectId }: MemoryCardProps) {
   const handleDelete = async (id: string) => {
     setDeletingId(id);
     try {
-      const res = await fetch(`/api/memory/${id}`, { method: "DELETE" });
+      const res = await fetch(`/api/memory?id=${encodeURIComponent(id)}`, {
+        method: "DELETE",
+      });
       if (!res.ok) {
         toast.error("Erreur de suppression");
         return;
@@ -270,7 +273,7 @@ export function MemoryCard({ agentId, allScopes, projectId }: MemoryCardProps) {
       await mutate();
       toast.success("Mémoire effacée");
     } catch {
-      toast.error("Impossible de contacter le serveur");
+      toast.error("Le service est momentanément indisponible");
     } finally {
       setDeletingId(null);
       setPendingDelete(null);
@@ -510,7 +513,7 @@ export function MemoryCard({ agentId, allScopes, projectId }: MemoryCardProps) {
             aria-label="Rechercher dans les mémoires"
             className="pl-8 h-8 text-xs bg-background/50"
             onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder="Rechercher par contenu, #tag, bot..."
+            placeholder="Rechercher par contenu, #tag, modèle d'agent..."
             value={searchQuery}
           />
           {searchQuery ? (

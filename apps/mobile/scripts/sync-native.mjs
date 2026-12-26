@@ -46,9 +46,31 @@ public class MainActivity extends BridgeActivity {
   private void ouvrirRoute(Intent intent) {
     Uri uri = intent == null ? null : intent.getData();
     if (uri == null || !"mai".equals(uri.getScheme())) return;
-    String route = uri.getPath();
-    if (route == null || route.isEmpty()) route = "/";
-    final String url = "https://mai-officiel.vercel.app" + route;
+    // C-24 : pour mai://may?approval=abc, « may » est l'autorité (host) et le chemin est vide.
+    String path = uri.getPath();
+    String host = uri.getHost();
+    String route = (path == null || path.isEmpty())
+      ? (host != null && !host.isEmpty() ? "/" + host : "/")
+      : path;
+    if (!route.startsWith("/")) route = "/" + route;
+    // Allowlist stricte : évite toute traversée de chemin ou injection d'origine.
+    if (route.contains("..") || route.contains("//") || route.contains("\\\\") || !route.matches("^/[a-zA-Z0-9/_-]*$")) {
+      route = "/";
+    }
+    String query = uri.getEncodedQuery();
+    String safeQuery = "";
+    // C-10 : filtrer strictement la query string et revérifier l'origine finale.
+    if (query != null && !query.isEmpty() && query.length() <= 512 && query.matches("^[a-zA-Z0-9._~=&%-]*$")) {
+      safeQuery = "?" + query;
+    }
+    final String url = "https://mai-officiel.vercel.app" + route + safeQuery;
+    Uri parsed = Uri.parse(url);
+    if (!"https".equals(parsed.getScheme())
+        || !"mai-officiel.vercel.app".equals(parsed.getHost())
+        || parsed.getUserInfo() != null
+        || (parsed.getPort() != -1 && parsed.getPort() != 443)) {
+      return;
+    }
     getBridge().getWebView().post(() -> getBridge().getWebView().loadUrl(url));
   }
   private void publierRaccourcis() {
@@ -77,20 +99,79 @@ ${routes}
 import android.appwidget.AppWidgetManager;
 import android.content.ComponentName;
 import android.content.Context;
+import android.net.Uri;
+import com.getcapacitor.JSObject;
 import com.getcapacitor.Plugin;
 import com.getcapacitor.PluginCall;
 import com.getcapacitor.PluginMethod;
 import com.getcapacitor.annotation.CapacitorPlugin;
+import java.util.Arrays;
+import java.util.HashSet;
+import java.util.Iterator;
+import java.util.Set;
 
 @CapacitorPlugin(name = "QuizzlyWidget")
 public class QuizzlyWidgetPlugin extends Plugin {
+  private static final String ALLOWED_ORIGIN_HOST = "mai-officiel.vercel.app";
+  private static final Set<String> ALLOWED_KEYS = new HashSet<>(
+    Arrays.asList("niveau", "streakCount", "weeklyXp", "xp")
+  );
+
+  private static boolean isTrustedOrigin(String rawUrl) {
+    if (rawUrl == null || rawUrl.isEmpty()) return false;
+    Uri parsed = Uri.parse(rawUrl);
+    return "https".equals(parsed.getScheme())
+      && ALLOWED_ORIGIN_HOST.equals(parsed.getHost())
+      && parsed.getUserInfo() == null
+      && (parsed.getPort() == -1 || parsed.getPort() == 443);
+  }
+
+  private static Integer readStrictInt(JSObject data, String key, int min, int max) {
+    Object raw = data.opt(key);
+    if (!(raw instanceof Number)) return null;
+    double d = ((Number) raw).doubleValue();
+    if (!Double.isFinite(d) || d != Math.rint(d)) return null;
+    if (d < min || d > max) return null;
+    return (int) d;
+  }
+
   @PluginMethod public void updateScore(PluginCall call) {
-    Context context = getContext();
-    context.getSharedPreferences("mai_quizzly", Context.MODE_PRIVATE).edit().putString("score", call.getData().toString()).apply();
-    AppWidgetManager manager = AppWidgetManager.getInstance(context);
-    int[] ids = manager.getAppWidgetIds(new ComponentName(context, QuizzlyWidgetProvider.class));
-    new QuizzlyWidgetProvider().onUpdate(context, manager, ids);
-    call.resolve();
+    // C-10 : n'accepter que les appels issus de l'origine autorisée et rejeter
+    // toute clé inconnue ou valeur hors contrat au lieu de corriger en silence.
+    getBridge().getActivity().runOnUiThread(() -> {
+      String currentUrl = getBridge().getWebView() != null ? getBridge().getWebView().getUrl() : null;
+      if (!isTrustedOrigin(currentUrl)) {
+        call.reject("Origine WebView non autorisée.");
+        return;
+      }
+      JSObject data = call.getData();
+      if (data == null) {
+        call.reject("Paramètres invalides.");
+        return;
+      }
+      Iterator<String> keys = data.keys();
+      while (keys.hasNext()) {
+        if (!ALLOWED_KEYS.contains(keys.next())) {
+          call.reject("Clé non autorisée.");
+          return;
+        }
+      }
+      Integer niveau = readStrictInt(data, "niveau", 1, 999);
+      Integer streakCount = readStrictInt(data, "streakCount", 0, 100000);
+      Integer weeklyXp = readStrictInt(data, "weeklyXp", 0, 10000000);
+      Integer xp = readStrictInt(data, "xp", 0, 100000000);
+      if (niveau == null || streakCount == null || weeklyXp == null || xp == null) {
+        call.reject("Paramètres numériques invalides ou hors bornes.");
+        return;
+      }
+      String safeJson = "{\\"niveau\\":" + niveau + ",\\"streakCount\\":" + streakCount + ",\\"weeklyXp\\":" + weeklyXp + ",\\"xp\\":" + xp + "}";
+      Context context = getContext();
+      context.getSharedPreferences("mai_quizzly", Context.MODE_PRIVATE).edit().putString("score", safeJson).apply();
+      AppWidgetManager manager = AppWidgetManager.getInstance(context);
+      int[] ids = manager.getAppWidgetIds(new ComponentName(context, QuizzlyWidgetProvider.class));
+      new QuizzlyWidgetProvider().onUpdate(context, manager, ids);
+      call.resolve();
+    });
   }
 }
 `
@@ -157,6 +238,12 @@ public class QuizzlyWidgetProvider extends AppWidgetProvider {
 
   const manifestPath = join(androidMain, "AndroidManifest.xml");
   let manifest = readFileSync(manifestPath, "utf8");
+  if (!manifest.includes("android.permission.POST_NOTIFICATIONS")) {
+    manifest = manifest.replace(
+      "<application",
+      `    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />\n\n    <application`
+    );
+  }
   if (!manifest.includes("QuizzlyWidgetProvider")) {
     manifest = manifest.replace(
       "        <activity",
@@ -222,6 +309,7 @@ enum DestinationMAI: String, AppEnum {
     case chat = "/"
     case search = "/search"
     case agents = "/agents"
+    case may = "/may"
     case images = "/images"
     case library = "/library"
     case projects = "/projects"
@@ -241,6 +329,7 @@ enum DestinationMAI: String, AppEnum {
         .chat: "Nouveau chat",
         .search: "Rechercher",
         .agents: "Mode Agent",
+        .may: "May",
         .images: "Créer une image",
         .library: "Bibliothèque",
         .projects: "Projets",
@@ -317,8 +406,28 @@ ${shortcuts}
   const helperMAI = `
 // mAI : charge la route d'un lien mai:// dans la WebView Capacitor.
 func maiOuvrirLien(_ url: URL) -> Bool {
-    guard url.scheme == "mai",
-          let route = URL(string: "https://mai-officiel.vercel.app" + url.path)
+    guard url.scheme == "mai" else { return false }
+    let hote = url.host.flatMap { $0.isEmpty ? nil : "/" + $0 } ?? "/"
+    let cheminBrut = url.path.isEmpty ? hote : url.path
+    let cheminNorm = cheminBrut.hasPrefix("/") ? cheminBrut : "/" + cheminBrut
+    let autorise = !cheminNorm.contains("..")
+        && !cheminNorm.contains("//")
+        && !cheminNorm.contains("\\\\")
+        && cheminNorm.range(of: "^/[a-zA-Z0-9/_-]*$", options: .regularExpression) != nil
+    let chemin = autorise ? cheminNorm : "/"
+    let requete: String = {
+        guard let brute = url.query, !brute.isEmpty, brute.count <= 512,
+              brute.range(of: "^[a-zA-Z0-9._~=&%-]*$", options: .regularExpression) != nil
+        else { return "" }
+        return "?" + brute
+    }()
+    guard let route = URL(string: "https://mai-officiel.vercel.app" + chemin + requete),
+          let composants = URLComponents(url: route, resolvingAgainstBaseURL: false),
+          composants.scheme == "https",
+          composants.host == "mai-officiel.vercel.app",
+          composants.user == nil,
+          composants.password == nil,
+          composants.port == nil || composants.port == 443
     else { return false }
     guard let racine = UIApplication.shared.connectedScenes
         .compactMap({ $0 as? UIWindowScene })
@@ -335,6 +444,17 @@ func maiOuvrirLien(_ url: URL) -> Bool {
     return true
 }
 `;
+
+  function insererDansClasseAppDelegate(contenu, methode) {
+    const marqueurHelper = "\n// mAI : charge la route";
+    const idxHelper = contenu.indexOf(marqueurHelper);
+    const finClasse =
+      idxHelper !== -1
+        ? contenu.lastIndexOf("\n}", idxHelper)
+        : contenu.lastIndexOf("\n}");
+    if (finClasse === -1) return contenu;
+    return `${contenu.slice(0, finClasse)}${methode}${contenu.slice(finClasse)}`;
+  }
 
   const delegatePath = join(iosApp, "AppDelegate.swift");
   if (existsSync(delegatePath)) {
@@ -369,8 +489,20 @@ func maiOuvrirLien(_ url: URL) -> Bool {
         return ApplicationDelegateProxy.shared.application(app, open: url, options: options)
     }
 `;
-        delegate = delegate.replace("\n}", `${method}\n}`);
+        delegate = insererDansClasseAppDelegate(delegate, method);
       }
+    }
+    if (!delegate.includes("didRegisterForRemoteNotificationsWithDeviceToken")) {
+      const apnsMethods = `
+    func application(_ application: UIApplication, didRegisterForRemoteNotificationsWithDeviceToken deviceToken: Data) {
+        NotificationCenter.default.post(name: .capacitorDidRegisterForRemoteNotifications, object: deviceToken)
+    }
+
+    func application(_ application: UIApplication, didFailToRegisterForRemoteNotificationsWithError error: Error) {
+        NotificationCenter.default.post(name: .capacitorDidFailToRegisterForRemoteNotifications, object: error)
+    }
+`;
+      delegate = insererDansClasseAppDelegate(delegate, apnsMethods);
     }
     writeFileSync(delegatePath, delegate);
   }
@@ -390,20 +522,34 @@ func maiOuvrirLien(_ url: URL) -> Bool {
     }
   }
 
+  function insererDansDictRacine(plist, bloc) {
+    // Le dernier `</dict>` ferme toujours le dictionnaire racine de Info.plist
+    // (les sous-dictionnaires comme UIApplicationSceneManifest précèdent).
+    const idx = plist.lastIndexOf("</dict>");
+    if (idx === -1) return plist;
+    return `${plist.slice(0, idx)}${bloc}\n${plist.slice(idx)}`;
+  }
+
   const plistPath = join(iosApp, "Info.plist");
   if (existsSync(plistPath)) {
     let plist = readFileSync(plistPath, "utf8");
+    if (!plist.includes("remote-notification")) {
+      plist = insererDansDictRacine(
+        plist,
+        `\t<key>UIBackgroundModes</key>\n\t<array><string>remote-notification</string></array>`
+      );
+      writeFileSync(plistPath, plist);
+    }
     if (!plist.includes("mai-raccourcis")) {
-      plist = plist.replace(
-        "</dict>",
+      plist = insererDansDictRacine(
+        plist,
         `\t<key>CFBundleURLTypes</key>
 \t<array>
 \t\t<dict>
 \t\t\t<key>CFBundleURLName</key><string>mai-raccourcis</string>
 \t\t\t<key>CFBundleURLSchemes</key><array><string>mai</string></array>
 \t\t</dict>
-\t</array>
-</dict>`
+\t</array>`
       );
       writeFileSync(plistPath, plist);
     }

@@ -1,6 +1,6 @@
-# TUI Experiments
+# Expérimentations de la TUI
 
-- Temporary, opt-in UI experiments belong in the `experiments` registry in `src/component/dialog-experiments.tsx`, with behavior gated by the matching `config.experimental` key.
-- The Experiments framework is permanent infrastructure. Keep the registry, dialog, settings persistence, toggle handling, and UI entry point even when there are no active experiments.
-- Graduating an experiment means removing only its registry entry and feature-specific gate, making that feature's behavior unconditional. Abandoning an experiment means removing its entry, gate, and experimental behavior.
-- Do not remove or simplify away the reusable Experiments infrastructure because the registry is empty. An empty registry is intentional and ready for future experiments, not dead code.
+- Les expérimentations d'interface temporaires et facultatives vont dans le registre `experiments` de `src/component/dialog-experiments.tsx`, avec un comportement conditionné par la clé `config.experimental` correspondante.
+- Le mécanisme des expérimentations est une infrastructure permanente. Conservez le registre, la boîte de dialogue, l'enregistrement des réglages, la gestion de l'activation et le point d'entrée dans l'interface, même lorsqu'aucune expérimentation n'est active.
+- Pérenniser une expérimentation consiste à retirer uniquement son entrée de registre et sa condition propre, afin de rendre le comportement inconditionnel. L'abandonner consiste à retirer son entrée, sa condition et le comportement expérimental.
+- Ne supprimez pas et ne simplifiez pas l'infrastructure réutilisable des expérimentations parce que le registre est vide. Ce registre vide est volontaire et prêt pour de futures expérimentations : ce n'est pas du code mort.

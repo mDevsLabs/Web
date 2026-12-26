@@ -41,17 +41,14 @@
 
 "use client";
 
-import {
-  AlertCircleIcon as AlertCircle,
-  CheckCircleIcon as CheckCircle,
-  InfoIcon as Info,
-  Loader2Icon as Loader2,
-  XIcon as X,
-} from "@mdevs/icons";
+import { Loader2Icon as Loader2 } from "@mdevs/icons";
+import { Dialog } from "@mdevs/ui/primitives/dialog";
+import { ToastProvider, useToast } from "@mdevs/ui/primitives/toast-provider";
 import { Suspense, useCallback, useEffect, useRef, useState } from "react";
 import { OfflineBanner } from "@/components/vibe/common/OfflineBanner";
 import { OnboardingModal } from "@/components/vibe/common/OnboardingModal";
 import { PageSkeleton } from "@/components/vibe/common/PageSkeleton";
+import { useVibePortalContainer } from "@/components/vibe/common/portal-container";
 import { FloatingAudioPlayer } from "@/components/vibe/feed/FloatingAudioPlayer";
 import { PostComposer } from "@/components/vibe/feed/PostComposer";
 import { MAIDrawer } from "@/components/vibe/layout/MAIDrawer";
@@ -136,9 +133,11 @@ export function VibeApp({
     <ThemeProvider>
       <AuthProvider hasSession={hasSession} initialSession={initialSession}>
         <AudioPlayerProvider>
-          <VibeShell initialUnread={initialSession?.unread}>
-            {children}
-          </VibeShell>
+          <ToastProvider>
+            <VibeShell initialUnread={initialSession?.unread}>
+              {children}
+            </VibeShell>
+          </ToastProvider>
         </AudioPlayerProvider>
       </AuthProvider>
     </ThemeProvider>
@@ -171,7 +170,8 @@ function VibeShell({
   const [maiAttachedPostId, setMaiAttachedPostId] = useState<string | null>(
     null
   );
-  const [toasts, setToasts] = useState<InAppToast[]>([]);
+  const { notify } = useToast();
+  const portalContainer = useVibePortalContainer();
   // Badges pré-hydratés par le layout quand il les a lus : le premier appel
   // `refreshUnreadCounts` devient superflu (et n'a plus rien à cacher).
   const [unreadNotifications, setUnreadNotifications] = useState(
@@ -255,10 +255,8 @@ function VibeShell({
   // Le filet ne tourne que sur un onglet VISIBLE : un onglet en arrière-plan
   // ne rend personne, et interroger le serveur toutes les minutes pour
   // personne coûte du temps et de la batterie.
-  // `isVeille` : une activité lourde (Blackline) a la main — le filet et le
-  // flux temps réel s'arrêtent aussi, comme pour un onglet caché. Personne ne
-  // lit les badges d'une page de jeu, et deux boucles concurrentes font
-  // saccader le rendu 3D.
+  // `isVeille` : une activité lourde a la main — le filet et le flux temps
+  // réel s'arrêtent aussi, comme pour un onglet caché.
   const { isTabHidden, isVeille } = useEconomy();
   const isVisible = usePageVisible();
   const isIdle = useIdle(DEFAULT_IDLE_DELAY_MS);
@@ -381,14 +379,21 @@ function VibeShell({
       if (!newToast) {
         return;
       }
-      setToasts((prev) => [...prev, newToast]);
-      setTimeout(() => {
-        setToasts((prev) => prev.filter((t) => t.id !== newToast.id));
-      }, TOAST_DUREE_MS);
+      notify({
+        description: newToast.message,
+        duration: TOAST_DUREE_MS,
+        title: newToast.title,
+        tone:
+          newToast.type === "error"
+            ? "danger"
+            : newToast.type === "info"
+              ? "info"
+              : "success",
+      });
     };
     window.addEventListener("vibe:in_app_toast", handleToast);
     return () => window.removeEventListener("vibe:in_app_toast", handleToast);
-  }, []);
+  }, [notify]);
 
   if (isLoadingSession) {
     return (
@@ -458,94 +463,34 @@ function VibeShell({
         />
 
         {/* Composeur de publication */}
-        {isComposerModalOpen && (
-          <div
-            className="fixed inset-0 z-50 flex h-dvh animate-fadeIn items-end justify-center bg-black/70 p-0 backdrop-blur-sm sm:items-center sm:p-4"
-            onClick={(event) => {
-              if (event.target === event.currentTarget) {
+        <Dialog
+          className="flex h-[94dvh] max-h-[94dvh] w-[min(48rem,calc(100vw-1rem))] flex-col overflow-hidden rounded-t-3xl border border-zinc-800 bg-zinc-950 p-4 text-white sm:h-[86dvh] sm:rounded-3xl"
+          closeLabel="Fermer"
+          container={portalContainer}
+          onOpenChange={(open) => {
+            setIsComposerModalOpen(open);
+            if (!open) {
+              setComposerDraft(null);
+            }
+          }}
+          open={isComposerModalOpen}
+          title={editingPost ? "Modifier la vibe" : "Poster une vibe"}
+        >
+          <div className="flex min-h-0 flex-1 flex-col overflow-y-auto pt-2">
+            <PostComposer
+              editingPost={editingPost}
+              initialContent={composerDraft?.content}
+              initialMediaUrl={composerDraft?.imageUrl}
+              initialQuotedPost={composerDraft?.quotedPost}
+              isModal
+              onPostCreated={() => {
                 setIsComposerModalOpen(false);
-              }
-            }}
-          >
-            <div className="flex h-[94dvh] max-h-[94dvh] w-full max-w-2xl animate-scaleUp flex-col overflow-hidden rounded-t-3xl border border-zinc-800 bg-zinc-950 shadow-2xl sm:h-[86dvh] sm:rounded-3xl lg:max-w-3xl">
-              <div className="flex shrink-0 items-center justify-between border-b border-zinc-800 bg-black/60 p-3.5">
-                <span className="font-mono text-xs font-bold uppercase tracking-wider text-white">
-                  {editingPost ? "Modifier la vibe" : "Poster une vibe"}
-                </span>
-                <button
-                  className="rounded-full p-1 text-zinc-400 transition-colors hover:bg-zinc-900 hover:text-white"
-                  onClick={() => setIsComposerModalOpen(false)}
-                  title="Fermer"
-                  type="button"
-                >
-                  <X className="h-5 w-5" />
-                </button>
-              </div>
-              <div className="flex min-h-0 flex-1 flex-col overflow-y-auto">
-                <PostComposer
-                  editingPost={editingPost}
-                  initialContent={composerDraft?.content}
-                  initialMediaUrl={composerDraft?.imageUrl}
-                  initialQuotedPost={composerDraft?.quotedPost}
-                  isModal
-                  onPostCreated={() => {
-                    setIsComposerModalOpen(false);
-                    setComposerDraft(null);
-                    window.dispatchEvent(new CustomEvent("vibe:feed_refresh"));
-                  }}
-                />
-              </div>
-            </div>
+                setComposerDraft(null);
+                window.dispatchEvent(new CustomEvent("vibe:feed_refresh"));
+              }}
+            />
           </div>
-        )}
-
-        {/* Toasts in-app */}
-        {toasts.length > 0 && (
-          <div className="pointer-events-none fixed top-5 right-5 z-50 flex max-w-sm flex-col gap-2">
-            {toasts.map((toast) => {
-              const toastType = toast.type || "success";
-              const ToastIcon =
-                toastType === "error"
-                  ? AlertCircle
-                  : toastType === "info"
-                    ? Info
-                    : CheckCircle;
-              const iconClass =
-                toastType === "error"
-                  ? "text-red-400"
-                  : toastType === "info"
-                    ? "text-sky-400"
-                    : "text-emerald-400";
-              return (
-                <div
-                  className="pointer-events-auto flex animate-fadeIn items-start gap-3 rounded-2xl border border-zinc-700 bg-zinc-950/95 p-4 text-xs text-white shadow-2xl backdrop-blur-md"
-                  key={toast.id}
-                >
-                  <ToastIcon
-                    className={`mt-0.5 h-4 w-4 shrink-0 ${iconClass}`}
-                  />
-                  <div className="flex-1">
-                    <p className="text-xs font-bold text-white">
-                      {toast.title}
-                    </p>
-                    <p className="mt-0.5 text-[11px] leading-relaxed text-zinc-300">
-                      {toast.message}
-                    </p>
-                  </div>
-                  <button
-                    className="p-0.5 text-zinc-400 hover:text-white"
-                    onClick={() =>
-                      setToasts((prev) => prev.filter((t) => t.id !== toast.id))
-                    }
-                    type="button"
-                  >
-                    <X className="h-3.5 w-3.5" />
-                  </button>
-                </div>
-              );
-            })}
-          </div>
-        )}
+        </Dialog>
 
         {/* Mini-lecteur audio flottant mAI */}
         <FloatingAudioPlayer />

@@ -47,12 +47,12 @@ const cadre = SHOP_ITEMS.find((article) => article.id === "cadre-ardoise");
 const recharge = SHOP_ITEMS.find((article) => article.id === "recharge-coeurs");
 
 describe("cœurs Quizzly", () => {
-  it("rend un cœur toutes les 30 minutes, sans dépasser 5", () => {
+  it("rend un cœur toutes les 20 minutes, sans dépasser 5", () => {
     const debut = new Date("2026-10-30T10:00:00.000Z");
     const tropTot = regeneratedHearts(
       2,
       debut,
-      new Date(debut.getTime() + 29 * 60 * 1000)
+      new Date(debut.getTime() + 19 * 60 * 1000)
     );
     expect(tropTot.changed).toBe(false);
     expect(tropTot.hearts).toBe(2);
@@ -345,12 +345,12 @@ describe("boutique", () => {
 });
 
 describe("nom affiché", () => {
-  it("borne le nom et coupe l'indicatif Blackline à 18 caractères", () => {
+  it("borne le nom affiché et coupe l'indicatif court à 18 caractères", () => {
     expect(normaliserNomAffiche("  Ada   Lovelace ")).toBe("Ada Lovelace");
     expect(normaliserNomAffiche("A")).toBeNull();
-    expect(versIndicatif("Un nom vraiment trop long pour le jeu")).toHaveLength(
-      18
-    );
+    expect(
+      versIndicatif("Un nom vraiment trop long pour le badge")
+    ).toHaveLength(18);
   });
 });
 
@@ -364,7 +364,7 @@ describe("calendrier de Paris", () => {
 
 describe("carte scolaire", () => {
   it("prévoit dix chapitres par matière", () => {
-    expect(cheminsChapitresAttendus()).toHaveLength(1100);
+    expect(cheminsChapitresAttendus()).toHaveLength(1120);
   });
 
   it("traite une sélection vide comme toutes les matières", () => {
@@ -512,7 +512,7 @@ describe("booster, cadeau et record", () => {
       { ...portefeuille, xpBoostUntil: null },
       contexte
     );
-    expect(actif.gems).toBe(320);
+    expect(actif.gems).toBe(360);
     expect(actif.xpBoostUntil?.getTime()).toBe(
       maintenant.getTime() + XP_BOOST_MS
     );
@@ -525,7 +525,7 @@ describe("booster, cadeau et record", () => {
     ).toMatch(/bouclier/i);
     const pose = appliquerAchat(bouclier, portefeuille, contexte);
     expect(pose.leagueShieldWeek).toBe("2026-W44");
-    expect(pose.gems).toBe(50);
+    expect(pose.gems).toBe(280);
 
     const boosterLong = SHOP_ITEMS.find(
       (article) => article.id === "booster-xp-long"

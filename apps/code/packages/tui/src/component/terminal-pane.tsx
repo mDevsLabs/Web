@@ -235,7 +235,7 @@ export function TerminalPane(props: {
       }
       if (message.type !== "attached") return
       if (message.inputProtocol !== 1) {
-        setFailure("Persistent terminal server is out of date; restart mAI Code")
+        setFailure("Persistent terminal server is out of date; restart mAICLI")
         next.close()
         return
       }

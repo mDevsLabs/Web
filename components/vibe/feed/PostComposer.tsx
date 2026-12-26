@@ -9,10 +9,7 @@
 import {
   AlertCircleIcon as AlertCircle,
   FileTextIcon as FileText,
-  Loader2Icon as Loader2,
-  Undo2Icon as Undo2,
   Wand2Icon as Wand2,
-  XIcon as X,
 } from "@mdevs/icons";
 import type React from "react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
@@ -23,6 +20,7 @@ import {
   type RichTextEditorHandle,
 } from "@/components/vibe/common/RichTextEditor";
 import { BookAttachModal } from "@/components/vibe/feed/BookAttachModal";
+import { PostComposerQuotedAndStatus } from "@/components/vibe/feed/PostComposerQuotedAndStatus";
 import { useAuth } from "@/lib/vibe/context/AuthContext";
 import { useMotionPrefs } from "@/lib/vibe/hooks/useMotionPrefs";
 import { useSpeechRecognition } from "@/lib/vibe/hooks/useSpeechRecognition";
@@ -804,7 +802,7 @@ export const PostComposer: React.FC<PostComposerProps> = ({
                 className="flex items-center gap-2 flex-wrap p-2.5 rounded-2xl bg-zinc-950 border border-zinc-800 text-[11px] shrink-0"
                 onClick={(e) => e.stopPropagation()}
               >
-                <FileText className="w-3.5 h-3.5 text-violet-300 shrink-0" />
+                <FileText className="w-3.5 h-3.5 text-zinc-200 shrink-0" />
                 <span className="text-zinc-400 flex-1 min-w-0">
                   Brouillon récupéré{" "}
                   <span className="text-zinc-500">
@@ -876,7 +874,7 @@ export const PostComposer: React.FC<PostComposerProps> = ({
                 title="Cliquer ou appuyer sur Tab pour insérer la suite proposée par mAI"
                 type="button"
               >
-                <Wand2 className="w-3 h-3 text-violet-300 shrink-0" />
+                <Wand2 className="w-3 h-3 text-zinc-200 shrink-0" />
                 <span className="text-zinc-400 truncate">
                   Suite suggérée :{" "}
                   <em className="text-zinc-300 not-italic">
@@ -890,68 +888,16 @@ export const PostComposer: React.FC<PostComposerProps> = ({
             </div>
           )}
 
-          {/* Erreur outil mAI + retour arrière */}
-          {(aiError || aiSnapshot) && (
-            <div
-              className="flex items-center gap-3 text-[11px] shrink-0"
-              onClick={(e) => e.stopPropagation()}
-            >
-              {aiError && <span className="text-amber-400">{aiError}</span>}
-              {aiSnapshot && (
-                <button
-                  className="inline-flex items-center gap-1 text-zinc-400 hover:text-white transition-colors font-bold"
-                  onClick={undoAiAction}
-                  type="button"
-                >
-                  <Undo2 className="w-3 h-3" />
-                  Annuler la transformation mAI
-                </button>
-              )}
-            </div>
-          )}
-
-          {/* Publication citée (quote-post) */}
-          {quotedPost && (
-            <div className="relative rounded-2xl border border-zinc-800 bg-zinc-950 p-3 flex items-start gap-2.5 shrink-0">
-              <ProfileAvatar
-                alt={quotedPost.username}
-                className="border border-zinc-800 shrink-0"
-                fallbackName={quotedPost.username}
-                size="sm"
-                src={quotedPost.avatar_url}
-              />
-              <div className="flex-1 min-w-0">
-                <div className="text-xs font-bold text-white truncate">
-                  {quotedPost.display_name || quotedPost.username}{" "}
-                  <span className="text-zinc-500 font-normal">
-                    @{quotedPost.username}
-                  </span>
-                </div>
-                <p className="text-xs text-zinc-400 line-clamp-3 mt-0.5 leading-relaxed">
-                  {htmlToPlainText(quotedPost.content)}
-                </p>
-              </div>
-              <button
-                className="p-1 rounded-full bg-black/80 text-white hover:bg-black transition-colors shrink-0"
-                onClick={() => setQuotedPost(null)}
-                title="Retirer la citation"
-                type="button"
-              >
-                <X className="w-3.5 h-3.5" />
-              </button>
-            </div>
-          )}
-
-          {/* Upload indicator */}
-          {isUploading && (
-            <div className="p-3 rounded-2xl bg-zinc-900/80 border border-zinc-800 flex items-center justify-center gap-2 text-xs text-zinc-300 shrink-0">
-              <Loader2 className="w-4 h-4 animate-spin text-white" />
-              <span>
-                Téléversement des médias ({imagesCount + videosCount}{" "}
-                fichier(s))...
-              </span>
-            </div>
-          )}
+          <PostComposerQuotedAndStatus
+            aiError={aiError}
+            aiSnapshot={aiSnapshot}
+            imagesCount={imagesCount}
+            isUploading={isUploading}
+            onClearQuoted={() => setQuotedPost(null)}
+            onUndoAi={undoAiAction}
+            quotedPost={quotedPost}
+            videosCount={videosCount}
+          />
 
           <PostComposerPanels
             canSchedule={canSchedule}

@@ -157,7 +157,7 @@ export const ModelSelectorItem = ({
 }: ModelSelectorItemProps) => (
   <CommandItem
     className={cn(
-      "w-full rounded-lg text-[13px] text-slate-700 data-[selected=true]:bg-purple-50 data-[selected=true]:text-slate-900 hover:bg-slate-50",
+      "w-full rounded-lg text-[13px] text-slate-700 data-[selected=true]:bg-zinc-50 data-[selected=true]:text-slate-900 hover:bg-slate-50",
       className
     )}
     {...props}
@@ -210,7 +210,7 @@ export const ModelSelectorDescription = ({
   ...props
 }: ModelSelectorDescriptionProps) => (
   <ModelDescription
-    className={cn("[&_a]:text-purple-600", className)}
+    className={cn("[&_a]:text-zinc-900", className)}
     compact={compact}
     {...props}
   />

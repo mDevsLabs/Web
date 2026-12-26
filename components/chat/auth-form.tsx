@@ -24,7 +24,7 @@ export function AuthForm({
     <Form action={action} className="flex flex-col gap-4">
       <div className="flex flex-col gap-2">
         <Label className="font-normal text-muted-foreground" htmlFor="email">
-          Email
+          E-mail
         </Label>
         <Input
           autoComplete="email"
@@ -33,7 +33,7 @@ export function AuthForm({
           defaultValue={defaultEmail}
           id="email"
           name="email"
-          placeholder="you@someo.ne"
+          placeholder="vous@exemple.com"
           required
           type="email"
         />
@@ -41,7 +41,7 @@ export function AuthForm({
 
       <div className="flex flex-col gap-2">
         <Label className="font-normal text-muted-foreground" htmlFor="password">
-          Password
+          Mot de passe
         </Label>
         <div className="relative">
           <Input

@@ -95,12 +95,6 @@ function verifySignature(token: string, mac: (timestamp: string) => string) {
   return timestamp
 }
 
-// Browsers share cookies across ports on the same host, so the name carries the port to keep local servers apart.
-export function sessionCookieName(host: string | undefined) {
-  const port = URL.parse(`http://${host ?? ""}`)?.port
-  return port ? `mai_session_${port}` : "mai_session"
-}
-
 const SESSION_KEY = "mai-session-v1"
 const FILE_TICKET_KEY = "mai-machine-file-v1"
 

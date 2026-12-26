@@ -19,14 +19,17 @@ import {
   AgentToolsPicker,
 } from "@/components/agent/composer/agent-option-pickers";
 import { AgentPlusMenu } from "@/components/agent/composer/agent-plus-menu";
+import { ExecutionTargetDropdown } from "@/components/agent/execution-target-dropdown";
+import type { SelectedExecutionTarget } from "@/components/agent/execution-target-picker";
 import { AgentSelectorCompact } from "@/components/agents/agent-selector";
 import { CloudFilePickerDialog } from "@/components/chat/cloud-file-picker-dialog";
 import {
   ComposerActionsRow,
   ComposerSendButton,
   ComposerShell,
-  composerTextareaClass,
 } from "@/components/chat/composer-primitives";
+import { ContextMeterPopover } from "@/components/chat/context-meter-popover";
+import { MentionHighlightedTextarea } from "@/components/chat/input/mention-highlighted-textarea";
 import { VoiceRecorderButton } from "@/components/chat/input/voice-recorder-button";
 import {
   MentionMenu,
@@ -42,6 +45,7 @@ import {
   type SlashCommand,
   SlashCommandMenu,
 } from "@/components/chat/slash-commands";
+import { DeepResearchDialogHost } from "@/components/research/deep-research-dialog-host";
 import { useActiveChat } from "@/hooks/use-active-chat";
 import type {
   AgentRequestOptions,
@@ -100,11 +104,11 @@ const ONE_SHOT_CHIP_META: Partial<
   forceWeb: { icon: GlobeIcon, label: "Recherche Web" },
   imageEnabled: { icon: ImageIcon, label: "Créer une image" },
   memoryEnabled: { icon: BrainIcon, label: "Mémoire" },
-  tasksEnabled: { icon: ListChecksIcon, label: "Tâches" },
 };
 
 export function AgentComposer({
   capabilities,
+  chatId,
   className,
   /**
    * Niveau de réflexion enregistré dans les paramètres du compte. Sert de
@@ -112,11 +116,15 @@ export function AgentComposer({
    * c'est la valeur que le serveur appliquera de toute façon.
    */
   defaultReasoningLevel = DEFAULT_REASONING_LEVEL,
+  executionTarget = { kind: "cloud" },
+  executionTargetLocked = false,
   flags,
   isRunning,
+  mode = "agent",
   modelId,
   modelIsCompatible = true,
   models,
+  onExecutionTargetChange,
   onModelChange,
   onOptionsChange,
   onProjectChange,
@@ -128,13 +136,18 @@ export function AgentComposer({
   project,
 }: {
   capabilities: ModelCapabilities;
+  chatId?: string | null;
   className?: string;
   defaultReasoningLevel?: ReasoningLevel;
+  executionTarget?: SelectedExecutionTarget;
+  executionTargetLocked?: boolean;
   flags: AgentFlags;
   isRunning: boolean;
+  mode?: "agent" | "plan";
   modelId: string;
   modelIsCompatible?: boolean;
   models: SharedModel[];
+  onExecutionTargetChange?: (next: SelectedExecutionTarget) => void;
   onModelChange: (modelId: string) => void;
   onOptionsChange: (patch: Partial<AgentRequestOptions>) => void;
   onProjectChange: (project: ProjectLite | null) => void;
@@ -162,6 +175,7 @@ export function AgentComposer({
     AgentComposerActionId | "reasoning" | null
   >(null);
   const [isCloudPickerOpen, setIsCloudPickerOpen] = useState(false);
+  const [deepResearchOpen, setDeepResearchOpen] = useState(false);
   const [skillParamsDialogOpen, setSkillParamsDialogOpen] = useState(false);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
   const router = useRouter();
@@ -372,11 +386,10 @@ export function AgentComposer({
           toast.success("Recherche Web activée pour la prochaine tâche.");
           return;
         case "tasks":
-          onOptionsChange({ tasksEnabled: !options.tasksEnabled });
-          toast.success(
-            options.tasksEnabled
-              ? "Option Tâches désactivée."
-              : "Agent concevra d'abord un plan de tâches."
+          toast.info(
+            mode === "plan"
+              ? "Tâches est activé en permanence en mode Plan."
+              : "Le mode Tâches est désormais dédié au mode Plan."
           );
           return;
         default:
@@ -426,6 +439,45 @@ export function AgentComposer({
         case "export_markdown":
           onSlashSideEffect.exportMarkdown();
           return;
+        case "compact_context": {
+          if (!chatId) {
+            toast.info(
+              "Ouvrez une conversation active pour compacter son contexte."
+            );
+            return;
+          }
+          const loadingId = toast.loading("Compaction du contexte en cours…");
+          void fetch(`/api/chat/${chatId}/compact`, {
+            body: JSON.stringify({ modelId }),
+            headers: { "Content-Type": "application/json" },
+            method: "POST",
+          })
+            .then(async (res) => {
+              const data = (await res.json().catch(() => null)) as {
+                compactedCount?: number;
+                message?: string;
+                savedTokens?: number;
+              } | null;
+              if (!res.ok) {
+                toast.error(data?.message ?? "La compaction a échoué.", {
+                  id: loadingId,
+                });
+                return;
+              }
+              toast.success(
+                (data?.compactedCount ?? 0) > 0
+                  ? `Contexte compacté (${data?.compactedCount} message(s), ~${data?.savedTokens ?? 0} jetons économisés).`
+                  : "Le contexte est déjà suffisamment compact.",
+                { id: loadingId }
+              );
+            })
+            .catch(() => {
+              toast.error("Impossible de compacter le contexte.", {
+                id: loadingId,
+              });
+            });
+          return;
+        }
         case "notice":
           toast.info(outcome.message);
           return;
@@ -440,9 +492,11 @@ export function AgentComposer({
       }
     },
     [
+      chatId,
+      mode,
+      modelId,
       onOptionsChange,
       onSlashSideEffect,
-      options.tasksEnabled,
       resolvedTheme,
       router,
       setTheme,
@@ -595,7 +649,16 @@ export function AgentComposer({
     (id: AgentComposerActionId) => {
       // Entrées one-shot : toggle de l'option correspondante, sans panneau.
       switch (id) {
+        case "deep-research":
+          setDeepResearchOpen(true);
+          return;
         case "audio":
+          if (mode === "plan") {
+            toast.info(
+              "Création audio indisponible en mode Plan (lecture seule)."
+            );
+            return;
+          }
           onOptionsChange({ audioEnabled: !options.audioEnabled });
           toast.success(
             options.audioEnabled
@@ -604,6 +667,12 @@ export function AgentComposer({
           );
           return;
         case "image":
+          if (mode === "plan") {
+            toast.info(
+              "Création d'image indisponible en mode Plan (lecture seule)."
+            );
+            return;
+          }
           onOptionsChange({ imageEnabled: !options.imageEnabled });
           toast.success(
             options.imageEnabled
@@ -612,19 +681,17 @@ export function AgentComposer({
           );
           return;
         case "memory":
+          if (mode === "plan") {
+            toast.info(
+              "Mémoire en écriture indisponible en mode Plan (lecture seule)."
+            );
+            return;
+          }
           onOptionsChange({ memoryEnabled: !options.memoryEnabled });
           toast.success(
             options.memoryEnabled
               ? "Mémoire désactivée."
               : "Mémoire activée pour la prochaine tâche."
-          );
-          return;
-        case "tasks":
-          onOptionsChange({ tasksEnabled: !options.tasksEnabled });
-          toast.success(
-            options.tasksEnabled
-              ? "Option Tâches désactivée."
-              : "Agent concevra d'abord un plan de tâches."
           );
           return;
         case "web":
@@ -665,12 +732,12 @@ export function AgentComposer({
       attachments.length,
       fileInputRef,
       maxFiles,
+      mode,
       onOptionsChange,
       options.audioEnabled,
       options.forceWeb,
       options.imageEnabled,
       options.memoryEnabled,
-      options.tasksEnabled,
       supportsFiles,
     ]
   );
@@ -762,26 +829,44 @@ export function AgentComposer({
           </div>
         ) : null}
 
-        <textarea
+        <MentionHighlightedTextarea
+          agents={agents}
           aria-label="Décrire la tâche à confier à Agent"
-          className={composerTextareaClass}
           data-testid="agent-composer-input"
           disabled={isRunning}
+          mcpServers={userMcpServers}
           {...textareaProps}
           onInput={resize}
           onKeyDown={handleTextareaKeyDown}
           placeholder={placeholder}
-          ref={textareaRef}
-          rows={1}
+          plugins={userPlugins}
+          skills={skills}
+          textareaRef={textareaRef}
+          topPaddingClass={
+            attachments.length > 0 ||
+            uploadQueue.length > 0 ||
+            uploadFailures.length > 0
+              ? "pt-1.5"
+              : "pt-3.5"
+          }
           value={input}
         />
 
         <ComposerActionsRow className="px-1 pb-1">
           <div className="flex min-w-0 items-center gap-1">
             <AgentPlusMenu
+              activeIds={{
+                audio: options.audioEnabled,
+                image: options.imageEnabled,
+                memory: options.memoryEnabled,
+                project: Boolean(project),
+                tools: options.toolMode !== "auto",
+                web: options.forceWeb,
+              }}
               availability={{
                 capabilities,
                 flags,
+                mode,
               }}
               disabled={isRunning}
               onSelect={handleAction}
@@ -800,6 +885,13 @@ export function AgentComposer({
               onModelChange={onModelChange}
               placeholder="Modèle d'IA"
               selectedModelId={modelId}
+            />
+            <ContextMeterPopover
+              chatId={chatId}
+              contextWindow={capabilities.contextWindow}
+              draftText={input}
+              isHome={!chatId}
+              modelId={modelId}
             />
             <VoiceRecorderButton
               input={input}
@@ -828,8 +920,18 @@ export function AgentComposer({
         </ComposerActionsRow>
       </ComposerShell>
 
-      {activeOneShotChips.length > 0 ? (
+      {mode === "plan" || activeOneShotChips.length > 0 ? (
         <div className="flex flex-wrap items-center gap-1.5 px-1">
+          {mode === "plan" ? (
+            <span
+              className="inline-flex items-center gap-1.5 rounded-full border border-primary/30 bg-primary/10 px-2.5 py-1 text-[11px] font-medium text-primary"
+              data-testid="plan-tasks-locked-chip"
+              title="Le mode Tâches est toujours actif et non désactivable en mode Plan."
+            >
+              <ListChecksIcon className="size-3" />
+              Tâches
+            </span>
+          ) : null}
           {activeOneShotChips.map(([key, meta]) => {
             const Icon = meta.icon;
             return (
@@ -858,6 +960,16 @@ export function AgentComposer({
       ) : null}
 
       <div className="flex flex-wrap items-center gap-1.5 px-1">
+        {onExecutionTargetChange ? (
+          <ExecutionTargetDropdown
+            canUseRemote={!isFree}
+            disabled={isRunning}
+            locked={executionTargetLocked}
+            mode={mode}
+            onChange={onExecutionTargetChange}
+            value={executionTarget}
+          />
+        ) : null}
         {flags["agent.projects"] ? (
           <AgentProjectPicker
             onChange={onProjectChange}
@@ -904,6 +1016,13 @@ export function AgentComposer({
         onOpenChange={setIsCloudPickerOpen}
         onSelectAttachments={handleCloudAttachments}
         open={isCloudPickerOpen}
+      />
+
+      <DeepResearchDialogHost
+        initialQuery={input.trim()}
+        mode={mode}
+        onOpenChange={setDeepResearchOpen}
+        open={deepResearchOpen}
       />
 
       <SkillParamsDialog

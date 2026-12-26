@@ -19,6 +19,8 @@
  */
 
 import { SmartphoneIcon as Smartphone } from "@mdevs/icons";
+import { Button } from "@mdevs/ui/primitives/button";
+import { Switch } from "@mdevs/ui/primitives/switch";
 import type React from "react";
 import { useState } from "react";
 import { InstallAppHint } from "@/components/vibe/common/InstallAppHint";
@@ -39,19 +41,19 @@ export const DevicePermissionHint: React.FC = () => {
       <p className="text-[11px] text-zinc-400">
         {state === "denied"
           ? "Les notifications sont bloquées pour ce site. Modifiez les réglages de votre navigateur pour les réactiver."
-          : "Les notifications ne sont pas encore autorisées sur cet appareil."}
+          : "Les notifications ne sont pas encore autorisées."}
       </p>
       {state === "default" && (
-        <button
+        <Button
           className="shrink-0 py-1.5 px-3 rounded-full bg-white text-black text-[11px] font-bold hover:bg-zinc-200"
           onClick={async () => {
             const res = await NotificationService.requestPermission();
             setState(res);
           }}
-          type="button"
+          size="sm"
         >
           Autoriser
-        </button>
+        </Button>
       )}
     </div>
   );
@@ -87,8 +89,8 @@ export const NotificationsHapticsSection: React.FC<
           <span className="text-white font-semibold">
             Paramètres mAI → Notifications
           </span>
-          , avec celles de mAI . Le retour haptique et les animations restent
-          ici: ce sont des réglages de cet appareil.
+          , avec celles de mAI. Le retour haptique et les animations restent
+          ici.
         </p>
 
         <DevicePermissionHint />
@@ -97,78 +99,66 @@ export const NotificationsHapticsSection: React.FC<
 
         {/* Section Retour Haptique & Vibrations Tactiles */}
         <div className="pt-3 border-t border-zinc-900 space-y-3">
-          <div className="flex items-center justify-between">
-            <div>
-              <div className="flex items-center gap-1.5 font-semibold text-white">
-                <Smartphone className="w-3.5 h-3.5 text-zinc-400" />
-                <span>Animations &amp; effets visuels</span>
-              </div>
-              <p className="text-zinc-500 text-[11px] mt-0.5">
-                Burst de likes, particules, spring navigation, transitions.
-                Coupé auto si « Réduire les animations» OS.
-              </p>
-            </div>
-            <input
+          <div className="space-y-1">
+            <Switch
               checked={animationsEnabled}
-              className="w-4 h-4 accent-white cursor-pointer"
-              onChange={(e) => {
-                const val = e.target.checked;
+              label="Animations & effets visuels"
+              onCheckedChange={(val) => {
                 setAnimationsEnabledState(val);
                 setAnimationsEnabled(val);
               }}
-              type="checkbox"
             />
+            <p className="text-zinc-500 text-[11px] pl-11">
+              Explosion de likes, particules, transitions de navigation et
+              effets de ressort. Désactivé automatiquement si « Réduire les
+              animations » est activé sur votre système.
+            </p>
           </div>
 
-          <div className="flex items-center justify-between">
-            <div>
-              <div className="flex items-center gap-1.5 font-semibold text-white">
-                <Smartphone className="w-3.5 h-3.5 text-zinc-400" />
-                <span>Vibrations &amp; retour haptique mobile</span>
-              </div>
-              <p className="text-zinc-500 text-[11px] mt-0.5">
-                {hapticsSupported
-                  ? "Sensations tactiles lors des likes (battement de cœur), publications, signets et navigation"
-                  : "Retour haptique non disponible sur cet appareil."}
-              </p>
-            </div>
-            <input
+          <div className="space-y-1">
+            <Switch
               checked={hapticsEnabled}
-              className="w-4 h-4 accent-white cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
               disabled={!hapticsSupported}
-              onChange={(e) => {
-                const val = e.target.checked;
+              label="Vibrations & retour haptique mobile"
+              onCheckedChange={(val) => {
                 setHapticsEnabled(val);
                 haptics.setEnabled(val);
                 if (val) haptics.like();
               }}
-              type="checkbox"
             />
+            <p className="text-zinc-500 text-[11px] pl-11">
+              {hapticsSupported
+                ? "Sensations tactiles lors des likes (battement de cœur), publications, signets et navigation"
+                : "Retour haptique non disponible."}
+            </p>
           </div>
 
           {hapticsEnabled && hapticsSupported && (
             <div className="flex flex-wrap gap-2 pt-1">
-              <button
+              <Button
                 className="px-3 py-1.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 text-rose-500 vibe-dark:text-rose-400 text-xs font-medium transition-all active:scale-95 flex items-center gap-1.5"
                 onClick={() => haptics.like()}
-                type="button"
+                size="sm"
+                variant="outline"
               >
-                Tester le Like (Heartbeat)
-              </button>
-              <button
-                className="px-3 py-1.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 text-sky-500 vibe-dark:text-sky-400 text-xs font-medium transition-all active:scale-95 flex items-center gap-1.5"
+                Tester le like (battement de cœur)
+              </Button>
+              <Button
+                className="px-3 py-1.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 text-zinc-400 vibe-dark:text-zinc-400 text-xs font-medium transition-all active:scale-95 flex items-center gap-1.5"
                 onClick={() => haptics.selection()}
-                type="button"
+                size="sm"
+                variant="outline"
               >
                 Tester la Sélection
-              </button>
-              <button
+              </Button>
+              <Button
                 className="px-3 py-1.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 text-emerald-600 vibe-dark:text-emerald-400 text-xs font-medium transition-all active:scale-95 flex items-center gap-1.5"
                 onClick={() => haptics.success()}
-                type="button"
+                size="sm"
+                variant="outline"
               >
                 Tester le Succès
-              </button>
+              </Button>
             </div>
           )}
         </div>

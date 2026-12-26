@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { getAgentFlags } from "@/lib/agent/flags";
+import { BODY_LIMITS, readBoundedJsonBody } from "@/lib/api/bounded-body";
 import { errorResponse } from "@/lib/api/error-response";
 import { getMaiUser } from "@/lib/auth/session";
 import { isChatUnlockedForUser } from "@/lib/chat/security";
@@ -26,7 +27,17 @@ export async function PATCH(
   if (!user) return errorResponse("auth_required");
   if (!getAgentFlags()["agent.activity"])
     return errorResponse("service_unavailable");
-  const body = feedbackSchema.safeParse(await request.json().catch(() => null));
+  const bodyResult = await readBoundedJsonBody(
+    request,
+    BODY_LIMITS.SIMPLE_ACTION,
+    {
+      fallbackOnInvalidJson: null,
+    }
+  );
+  if (!bodyResult.ok) {
+    return bodyResult.response;
+  }
+  const body = feedbackSchema.safeParse(bodyResult.data);
   if (!body.success) return errorResponse("invalid_request");
   const { id } = await params;
   const run = await setAgentRunFeedback({

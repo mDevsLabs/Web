@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { BODY_LIMITS, readBoundedJsonBody } from "@/lib/api/bounded-body";
 import { enforceApiRateLimit } from "@/lib/api/rate-limit";
 import { getMaiUser } from "@/lib/auth/session";
 import { getMcpServerById, getUserMcpPrefs } from "@/lib/db/queries";
@@ -66,7 +67,14 @@ export async function POST(request: Request) {
   }
 
   try {
-    const json = await request.json();
+    const bodyResult = await readBoundedJsonBody(
+      request,
+      BODY_LIMITS.STANDARD_CRUD
+    );
+    if (!bodyResult.ok) {
+      return bodyResult.response;
+    }
+    const json = bodyResult.data;
     const parsed = testMcpSchema.parse(json);
     const userId = user.id || user.email;
 
@@ -113,7 +121,7 @@ export async function POST(request: Request) {
         return Response.json(
           {
             message:
-              "Le transport et la commande d'un serveur enregistré sont imposés par la configuration en base.",
+              "Le transport et la commande d'un serveur enregistré ne sont pas modifiables.",
             success: false,
             tools: [],
             toolsCount: 0,
@@ -187,7 +195,7 @@ export async function POST(request: Request) {
         return Response.json(
           {
             message:
-              "Aucun secret du coffre n'est utilisable sans serveur enregistré : saisissez explicitement les identifiants à tester.",
+              "Aucun secret enregistré n'est utilisable sans serveur enregistré : saisissez explicitement les identifiants à tester.",
             success: false,
             tools: [],
             toolsCount: 0,

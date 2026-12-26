@@ -63,7 +63,7 @@ export type SafeFetchOptions = {
   resolver?: (hostname: string) => Promise<string[]>;
   signal?: AbortSignal;
   timeoutMs?: number;
-  method?: "GET" | "POST";
+  method?: "DELETE" | "GET" | "PATCH" | "POST" | "PUT";
   body?: string | Uint8Array;
   /**
    * Origines autorisées à recevoir les en-têtes sensibles (`Authorization` et
@@ -247,9 +247,9 @@ export function isTokenOriginAllowed(
   });
 }
 
-/** Liste blanche d'origines pouvant recevoir un jeton de session mAI. */
+/** Liste blanche d'origines applicatives pouvant recevoir un jeton de session mAI. */
 export function tokenOriginAllowlist(): string[] {
-  const origins = [process.env.MAI_API_URL, process.env.MAI_API_ORIGIN].filter(
+  const origins = [process.env.APP_URL, process.env.NEXT_PUBLIC_APP_URL].filter(
     (value): value is string => Boolean(value?.trim())
   );
   return origins;
@@ -304,7 +304,7 @@ function requestOnce(params: {
   addresses: string[];
   body?: string | Uint8Array;
   headers: Record<string, string>;
-  method?: "GET" | "POST";
+  method?: "DELETE" | "GET" | "PATCH" | "POST" | "PUT";
   signal?: AbortSignal;
   timeoutMs: number;
   url: URL;
@@ -444,11 +444,16 @@ async function fetchCapped(
       // rejouer la requête transmettrait le contenu (jetons MCP inclus) au
       // serveur de destination choisi par un `Location:` tiers. Les en-têtes
       // sensibles sont, eux, déjà retirés par `headersForHop`.
-      if (hop > 0 && options.method === "POST" && options.body !== undefined) {
+      if (
+        hop > 0 &&
+        (options.method ?? "GET") !== "GET" &&
+        options.body !== undefined
+      ) {
         if (originInitial !== null && originInitial !== url.origin) {
           return {
             failure: {
-              error: "Redirection interorigine avec un corps POST refusée.",
+              error:
+                "Redirection interorigine avec un corps de requête refusée.",
               ok: false,
               status: 302,
             },

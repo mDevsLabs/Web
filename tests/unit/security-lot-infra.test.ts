@@ -101,7 +101,6 @@ describe("S-06 — cache mémoire des jetons révoqués borné et zéro appel su
 
   it("10 000 jetons forgés distincts laissent revokedTokens à 0 et déclenchent 0 appel réseau", async () => {
     vi.resetModules();
-    process.env.MAI_API_URL = "https://mai.test";
     process.env.MAI_JWT_SECRET = LOCAL_SECRET;
 
     const cookieState = { current: "" };
@@ -149,19 +148,13 @@ describe("S-06 — cache mémoire des jetons révoqués borné et zéro appel su
     expect(fetchMock).not.toHaveBeenCalled();
   });
 
-  it("plafonne strictement revokedTokens <= 5 000 en mode réplication distante sans secret local", async () => {
+  it("fail-closed sans secret local ni base : 0 appel réseau externe", async () => {
     vi.resetModules();
-    process.env.MAI_API_URL = "https://mai.test";
     delete process.env.MAI_JWT_SECRET;
 
     const cookieState = { current: "" };
-    const fetchMock = vi.fn().mockResolvedValue({
-      json: async () => ({ error: "revoked" }),
-      ok: false,
-      status: 401,
-    });
+    const fetchMock = vi.fn();
     vi.stubGlobal("fetch", fetchMock);
-    vi.spyOn(console, "warn").mockImplementation(() => {});
 
     vi.doMock("next/headers", () => ({
       cookies: vi.fn(async () => ({
@@ -177,7 +170,7 @@ describe("S-06 — cache mémoire des jetons révoqués borné et zéro appel su
       return { ...actual, evaluateSessionAuthority: async () => "ok" };
     });
 
-    const { getMaiUser, getRevokedTokensCacheSize } = await import(
+    const { resolveMaiSession, getRevokedTokensCacheSize } = await import(
       "@/lib/auth/session"
     );
 
@@ -185,13 +178,10 @@ describe("S-06 — cache mémoire des jetons révoqués borné et zéro appel su
     const body = Buffer.from(JSON.stringify({ exp: futureExp })).toString(
       "base64url"
     );
-    for (let i = 0; i < 5050; i++) {
-      cookieState.current = `hdr.${body}.sig_${i}`;
-      await getMaiUser();
-    }
-
-    expect(getRevokedTokensCacheSize()).toBeLessThanOrEqual(5000);
-    expect(getRevokedTokensCacheSize()).toBeGreaterThan(4900);
+    cookieState.current = `hdr.${body}.sig_0`;
+    expect(await resolveMaiSession()).toEqual({ status: "refused" });
+    expect(fetchMock).not.toHaveBeenCalled();
+    expect(getRevokedTokensCacheSize()).toBe(0);
   });
 });
 

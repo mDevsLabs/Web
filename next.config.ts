@@ -1,4 +1,3 @@
-import { randomUUID } from "node:crypto";
 import { withBotId } from "botid/next/config";
 import type { NextConfig } from "next";
 import { buildSecurityHeaders } from "./lib/security/headers";
@@ -6,8 +5,12 @@ import { buildImageRemotePatterns } from "./lib/security/image-hosts";
 
 const basePath = process.env.IS_DEMO === "1" ? "/demo" : "";
 const isProd = process.env.NODE_ENV === "production";
-// Identifiant commun au bundle client et au serveur, même sans numéro de release.
-const webBuildId = process.env.VERCEL_DEPLOYMENT_ID || randomUUID();
+// Identifiant déterministe commun au bundle client et au serveur hors Vercel.
+const webBuildId =
+  process.env.VERCEL_DEPLOYMENT_ID ||
+  process.env.VERCEL_GIT_COMMIT_SHA ||
+  process.env.GITHUB_SHA ||
+  "local-build";
 
 /**
  * HÔTES MÉDIA VIBE EXPOSÉS AU CLIENT.
@@ -150,6 +153,11 @@ const nextConfig: NextConfig = {
       "sonner",
     ],
     prefetchInlining: true,
+    // CSP par hachage (Subresource Integrity) compatible avec le pré-rendu
+    // statique (`cacheComponents: true`) sans `'unsafe-inline'`.
+    sri: {
+      algorithm: "sha256",
+    },
     // Aucun cache .next restauré en CI ; option locale pour les disques contraints.
     turbopackFileSystemCacheForBuild:
       process.env.GITHUB_ACTIONS !== "true" &&
@@ -194,48 +202,6 @@ const nextConfig: NextConfig = {
         ],
         source: "/sw.js",
       },
-      // Artefacts du jeu Blackline. Les chunks À NOM HACHÉ peuvent être mis en
-      // cache indéfiniment. L'entrée `blackline.js` porte un nom FIXE : son
-      // contenu change à chaque build et référence des chunks hachés. La mettre
-      // en cache un an servait l'ancien plan de chargement après un déploiement
-      // et pouvait demander des chunks supprimés. Règle spécifique APRÈS la
-      // règle générique : elle écrase le Cache-Control pour cette entrée.
-      {
-        headers: [
-          {
-            key: "Cache-Control",
-            value: "public, max-age=31536000, immutable",
-          },
-        ],
-        source: "/blackline/assets/:path*",
-      },
-      {
-        headers: [
-          {
-            key: "Cache-Control",
-            value: "no-cache, must-revalidate",
-          },
-        ],
-        source: "/blackline/assets/blackline.js",
-      },
-      {
-        headers: [
-          {
-            key: "Cache-Control",
-            value: "no-cache, must-revalidate",
-          },
-        ],
-        source: "/blackline/manifest.json",
-      },
-      {
-        headers: [
-          {
-            key: "Cache-Control",
-            value: "public, max-age=31536000, immutable",
-          },
-        ],
-        source: "/blackline/fonts/:path*",
-      },
       // Icônes de laboratoires des modèles. Leur nom ne change pas quand le
       // dessin change : un cache immuable serait trompeur. En revanche, ces
       // fichiers sont servis par notre propre CDN et ne changent que lors
@@ -263,9 +229,7 @@ const nextConfig: NextConfig = {
     minimumCacheTTL: 60 * 60 * 24 * 30,
     // Aligné sur l'`img-src` de la CSP : les deux listes sont construites par
     // `lib/security/image-hosts.ts`, avec un `pathname` borné pour chaque hôte.
-    remotePatterns: buildImageRemotePatterns(
-      process.env.NEXT_PUBLIC_MAI_API_URL
-    ),
+    remotePatterns: buildImageRemotePatterns(),
   },
   logging: {
     fetches: {
@@ -277,18 +241,27 @@ const nextConfig: NextConfig = {
   // (`path.join(process.cwd(), …)`) jusqu'à des dossiers entiers. Aucune route
   // ne lit `docs/` racine, les applications natives ni les tests à l'exécution.
   // Les clés sont comparées en « contient » par Next (collect-build-traces.js) :
-  // `/*` vise toutes les routes, `/site` toutes celles du Site (pages et
+  // `/*` vise toutes les routes, `/api/code/**` celles du pont CLI (sans
+  // assets publics ni curriculum), `/site` toutes celles du Site (pages et
   // `/api/site/**`). Le curriculum reste tracé pour les routes Quizzly, seules
   // à le lire (lib/quizzly/load.ts).
   outputFileTracingExcludes: {
     "/*": [
+      "./.freebuff/**",
       "./.github/**",
       "./apps/code/**",
       "./apps/desktop/**",
       "./apps/mobile/**",
+      "./apps/vibe/**",
       "./docs/**",
       "./tests/**",
       "./tools/mai-rename/**",
+    ],
+    "/api/code/**": [
+      "./content/**",
+      "./lib/quizzly/**",
+      "./public/**",
+      "./scripts/**",
     ],
     "/site": ["./lib/quizzly/curriculum/**"],
   },
@@ -298,16 +271,26 @@ const nextConfig: NextConfig = {
   // Sans ces entrées, un build tracé (standalone) les oublierait et les
   // pages seraient vides. Les clés sont triées : Biome l'exige.
   outputFileTracingIncludes: {
+    "/api/agent": ["./scripts/may-computer/browser-daemon.mjs"],
+    "/api/computer/input": ["./scripts/may-computer/browser-daemon.mjs"],
+    "/api/computer/live": ["./scripts/may-computer/browser-daemon.mjs"],
+    "/api/may/computer/input": ["./scripts/may-computer/browser-daemon.mjs"],
+    "/api/may/computer/live": ["./scripts/may-computer/browser-daemon.mjs"],
+    "/api/music/**": ["./public/music/**"],
+    "/api/search/**": ["./public/music/**"],
+    "/api/site/search": ["./content/site-docs/**/*"],
     "/changelog": ["./CHANGELOG.md"],
-    "/site": ["./apps/site/docs/news/**"],
-    "/site/changelog": ["./apps/site/docs/*/changelog/CHANGELOG.md"],
-    "/site/changelog/mai": ["./apps/site/docs/*/changelog/CHANGELOG.md"],
-    "/site/changelog/msearch": ["./apps/site/docs/*/changelog/CHANGELOG.md"],
+    "/music/**": ["./public/music/**"],
+    "/site": ["./content/site-docs/news/**"],
+    "/site/changelog": ["./content/site-docs/*/changelog/CHANGELOG.md"],
+    "/site/changelog/mai": ["./content/site-docs/*/changelog/CHANGELOG.md"],
+    "/site/changelog/msearch": ["./content/site-docs/*/changelog/CHANGELOG.md"],
+    "/site/docs": ["./content/site-docs/documentation/**/*"],
     // Fiches des modèles (lib/site/models.ts), lues à l'exécution.
-    "/site/models": ["./apps/site/docs/*/README.md"],
-    "/site/models/[id]": ["./apps/site/docs/*/README.md"],
-    "/site/news": ["./apps/site/docs/news/**"],
-    "/site/news/[slug]": ["./apps/site/docs/news/**"],
+    "/site/models": ["./content/site-docs/*/README.md"],
+    "/site/models/[id]": ["./content/site-docs/*/README.md"],
+    "/site/news": ["./content/site-docs/news/**"],
+    "/site/news/[slug]": ["./content/site-docs/news/**"],
   },
   partialPrefetching: true,
   poweredByHeader: false,

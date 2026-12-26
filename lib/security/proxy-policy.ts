@@ -26,8 +26,7 @@
 export const PREFIXES_API_AUTONOMES = [
   "/api/cron/",
   // Statut public Instatus et routes `/api/site/v1/` (contrôle de session géré
-  // dans chaque handler). Le relais d'appareils en est EXCEPTÉ plus bas : il
-  // ne sert aucune donnée publique, seulement la session du porteur.
+  // dans chaque handler).
   "/api/site/v1/",
   // Proxys de lecture des widgets du site vitrine (statistiques, versions et
   // activité GitHub). Publiques par conception : elles ne renvoient aucune donnée
@@ -35,9 +34,11 @@ export const PREFIXES_API_AUTONOMES = [
   // des lectures côté serveur précisément pour que le navigateur n'ait pas à
   // déclarer d'origine externe dans la CSP.
   "/api/site/github/",
-  // Recherche publique de contenu du site vitrine et du support
-  "/api/site/search/",
   "/api/skills/share/",
+  // Partages publics et proxy média mAI Music (chaque handler contrôle
+  // en base que la piste/playlist est publiée ou autorisée par jeton).
+  "/api/music/share/",
+  "/api/music/media/",
   // Endpoints dédiés à mAI CLI et mAI Code : authentification par Bearer JWT
   // (ou routes /api/code/auth/* pour la connexion OTP), jamais par cookie.
   "/api/code/",
@@ -55,23 +56,16 @@ export const PREFIXES_API_AUTONOMES = [
 export const CHEMINS_API_AUTONOMES = [
   "/api/maintenance/bypass",
   "/api/notifications/digest/unsubscribe",
+  // Recherche publique de contenu du site vitrine (sans slash final).
+  "/api/site/search",
+  "/api/site/search/",
+  // Assistant IA public du site vitrine (/site).
+  "/api/site/assistant",
+  "/api/site/assistant/",
+  // Cron de purge Support (authentifié par CRON_SECRET / QStash, sans cookie).
+  "/api/site/cron/purge-support",
+  "/api/site/cron/purge-support/",
 ] as const;
-
-/**
- * Sous-chemins de `/api/site/v1/` qui n'ont rien d'autonome.
- *
- * Le relais des appareils ne rend que la session du porteur : il exige le
- * cookie côté handler (`requireUser()`), et le middleware doit donc l'exiger
- * aussi. Sans cette exception, un appel anonyme atteignait le relais alors
- * qu'aucune donnée publique n'y est servie — une couche de moins devant un
- * chemin sensible. La comparaison est exacte ou suivie d'un `/`, jamais un
- * `startsWith` nu (`devicesevil` ne doit pas hériter de l'exclusion).
- */
-export const PREFIXES_EXCLUS_API_SITE_V1 = ["/api/site/v1/devices"] as const;
-
-function estSousCheminDe(pathname: string, prefixe: string): boolean {
-  return pathname === prefixe || pathname.startsWith(`${prefixe}/`);
-}
 
 /**
  * Le chemin porte-t-il l'un des préfixes autonomes ?
@@ -84,13 +78,6 @@ function estSousCheminDe(pathname: string, prefixe: string): boolean {
  */
 export function estPrefixeApiAutonome(pathname: string): boolean {
   if (pathname.includes("..") || pathname.includes("%")) {
-    return false;
-  }
-  if (
-    PREFIXES_EXCLUS_API_SITE_V1.some((prefixe) =>
-      estSousCheminDe(pathname, prefixe)
-    )
-  ) {
     return false;
   }
   if (CHEMINS_API_AUTONOMES.some((chemin) => pathname === chemin)) {
@@ -115,8 +102,6 @@ export const PREFIXES_STATIQUES_PUBLICS = [
   // Catalogue de modèles téléchargés par le client (exclu du matcher avant
   // cette refonte : le retirer casserait leur chargement hors session).
   "/models/",
-  "/blackline/assets/",
-  "/blackline/fonts/",
   "/api/auth/",
 ] as const;
 
@@ -138,6 +123,22 @@ export const CHEMINS_STATIQUES_PUBLICS = [
   "/site/logo.png",
   "/sitemap.xml",
   "/sw.js",
+  "/theme-init.js",
+  // Assets statiques exacts de May (évite d'invoquer le proxy sans jamais
+  // exempter les routes applicatives /may ni /may/s/[token]).
+  "/may/avatar-32.png",
+  "/may/avatar-32.webp",
+  "/may/avatar-64.png",
+  "/may/avatar-64.webp",
+  "/may/avatar-192.png",
+  "/may/avatar-192.webp",
+  "/may/avatar-512.png",
+  "/may/avatar-512.webp",
+  "/may/may-contente.gif",
+  "/may/may-coucou.gif",
+  "/may/may-idee.gif",
+  "/may/may-pc.gif",
+  "/may/may-recherche.gif",
 ] as const;
 
 /**

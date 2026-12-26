@@ -25,6 +25,12 @@ export const run = Effect.fnUntraced(function* (input: {
       /unsupported proxy scheme|not a valid proxy URL/.test(error.message))
   yield* Effect.gen(function* () {
     const client = yield* OpenTunnelClient
+    // Provisionne automatiquement l'identité/certificat OpenTunnel au premier
+    // démarrage (en dev comme en prod) afin que le contrôle à distance soit
+    // opérationnel sans nécessiter d'étape manuelle préalable.
+    if ((yield* client.tunnel.get()) === undefined) {
+      yield* client.tunnel.ensure()
+    }
     const connection = yield* client.tunnel.connect({ routes: { [input.route]: input.target } })
     input.onURL(`https://${input.route}.${connection.tunnel.hostname}`)
     yield* connection.closed

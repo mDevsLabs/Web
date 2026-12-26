@@ -1,5 +1,6 @@
 import { decodeJwt } from "jose";
 import { NextResponse } from "next/server";
+import { invalidateSettingsCache } from "@/lib/account/settings-cache";
 import {
   invalidateMaiUserCache,
   markMaiSessionRevoked,
@@ -40,6 +41,7 @@ export async function POST(request: Request) {
   }
 
   invalidateMaiUserCache(token);
+  invalidateSettingsCache(token);
   markMaiSessionRevoked(token, ttlSeconds * 1000);
 
   await Promise.allSettled([
@@ -66,11 +68,6 @@ export async function POST(request: Request) {
           ON CONFLICT (token) DO NOTHING
         `;
       }
-      await sql`
-        DELETE FROM connected_devices
-        WHERE user_id = ${auth.userId}::text
-          AND (token_hash = ${tokenHashLabel} OR (${jti}::text IS NOT NULL AND token_jti = ${jti}))
-      `;
     }
   } catch {
     // La révocation mémoire/Redis protège déjà ; l'échec SQL reste non bloquant.

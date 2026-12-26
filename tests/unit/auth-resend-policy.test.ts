@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { decideResend, normalizeResendAction } from "../../auth-resend-policy";
+import { decideResend, normalizeResendAction } from "@/lib/auth/resend-policy";
 
 describe("Politique de renvoi des codes de vérification", () => {
   const now = Date.UTC(2026, 9, 28, 12, 0, 0);

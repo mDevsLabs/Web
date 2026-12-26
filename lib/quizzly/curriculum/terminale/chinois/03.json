@@ -1,2513 +1,2534 @@
 {
+  "flashcards": [
+    {
+      "answer": "Interdiction de fumer / Lien avec la sécurité incendie",
+      "hint": "禁止吸烟 interdit de fumer ; ce type d'affiche relève aussi de la prévention incendie.",
+      "id": "terminale-chinois-03-fc-1",
+      "question": "Dans « 禁止吸烟 (jìnzhǐ xīyān) », quelles informations le lecteur obtient-il ?"
+    },
+    {
+      "answer": "Points d'attention / Liste de consignes",
+      "hint": "Ce titre introduit des précautions ou consignes à respecter.",
+      "id": "terminale-chinois-03-fc-2",
+      "question": "注意事项 (zhùyì shìxiàng) désigne :"
+    },
+    {
+      "answer": "Nom complet / Sexe",
+      "hint": "Champs standard : nom et sexe.",
+      "id": "terminale-chinois-03-fc-3",
+      "question": "Sur un formulaire, 姓名 (xìngmíng) et 性别 (xìngbié) demandent :"
+    },
+    {
+      "answer": "Le métro / La ligne 1",
+      "hint": "地铁 = métro ; 一号线 = ligne 1.",
+      "id": "terminale-chinois-03-fc-4",
+      "question": "Dans « 地铁一号线 (dìtiě yī hào xiàn) », on identifie :"
+    }
+  ],
   "id": "terminale-chinois-03",
-  "year": "terminale",
-  "subject": "chinois",
-  "title": "Culture et documents",
   "order": 3,
+  "subject": "chinois",
+  "summarySheet": {
+    "category": "langues",
+    "commonMistakes": [
+      "Confondre les notions de « Lire un document court » et « Un repère de civilisation »."
+    ],
+    "keyPoints": [
+      "Unité 1 — Lire un document court",
+      "Unité 2 — Un repère de civilisation",
+      "禁止吸烟 interdit de fumer ; ce type d'affiche relève aussi de la prévention incendie.",
+      "Ce titre introduit des précautions ou consignes à respecter.",
+      "Champs standard : nom et sexe."
+    ],
+    "summary": "Synthèse de Chinois (terminale) sur « Culture et documents » : Lire un document court et Un repère de civilisation.",
+    "title": "Culture et documents"
+  },
+  "title": "Culture et documents",
   "units": [
     {
       "id": "u1",
       "order": 1,
-      "title": "Lire un document court",
       "quizzes": [
         {
           "id": "q01",
-          "order": 1,
-          "title": "Annonces et affiches",
           "questions": [
             {
-              "id": "q01-01",
-              "type": "multiple_choice",
-              "question": "Dans « 禁止吸烟 (jìnzhǐ xīyān) », quelles informations le lecteur obtient-il ?",
+              "correctAnswers": [0, 3],
+              "explanation": "禁止吸烟 interdit de fumer ; ce type d'affiche relève aussi de la prévention incendie.",
+              "id": "q1",
               "options": [
                 "Interdiction de fumer",
                 "Zone fumeurs",
                 "Vente de tabac",
                 "Lien avec la sécurité incendie"
               ],
-              "correctAnswers": [0, 3],
-              "explanation": "禁止吸烟 interdit de fumer ; ce type d'affiche relève aussi de la prévention incendie."
+              "question": "Dans « 禁止吸烟 (jìnzhǐ xīyān) », quelles informations le lecteur obtient-il ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q01-02",
-              "type": "single_choice",
-              "question": "Que signifie 出口 (chūkǒu) sur un plan ?",
-              "options": ["Entrée", "Sortie", "Cuisine", "Parking"],
               "correctAnswers": [1],
-              "explanation": "出口 indique la sortie ou l'issue."
+              "explanation": "出口 indique la sortie ou l'issue.",
+              "id": "q2",
+              "options": ["Entrée", "Sortie", "Cuisine", "Parking"],
+              "question": "Que signifie 出口 (chūkǒu) sur un plan ?",
+              "type": "single_choice"
             },
             {
-              "id": "q01-03",
-              "type": "single_choice",
-              "question": "« 营业时间 9:00—18:00 » précise :",
+              "correctAnswers": [1],
+              "explanation": "营业时间 = heures d'ouverture.",
+              "id": "q3",
               "options": [
                 "Les prix",
                 "Les horaires d'ouverture",
                 "La date de naissance",
                 "Le chef de service"
               ],
-              "correctAnswers": [1],
-              "explanation": "营业时间 = heures d'ouverture."
+              "question": "« 营业时间 9:00—18:00 » précise :",
+              "type": "single_choice"
             },
             {
-              "id": "q01-04",
-              "type": "single_choice",
-              "question": "Sur « 免费 (miǎnfèi) » :",
+              "correctAnswers": [1],
+              "explanation": "免费 signifie gratuit.",
+              "id": "q4",
               "options": ["Payant", "Gratuit", "Sur réservation", "Complet"],
-              "correctAnswers": [1],
-              "explanation": "免费 signifie gratuit."
+              "question": "Sur « 免费 (miǎnfèi) » :",
+              "type": "single_choice"
             },
             {
-              "id": "q01-05",
-              "type": "single_choice",
-              "question": "请排队 (qǐng páiduì) :",
+              "correctAnswers": [1],
+              "explanation": "Consigne de file d'attente.",
+              "id": "q5",
               "options": [
                 "Parlez fort",
                 "Faites la queue",
                 "Sortez",
                 "Asseyez-vous"
               ],
-              "correctAnswers": [1],
-              "explanation": "Consigne de file d'attente."
+              "question": "请排队 (qǐng páiduì) :",
+              "type": "single_choice"
             },
             {
-              "id": "q01-06",
-              "type": "single_choice",
-              "question": "联系电话 indique :",
+              "correctAnswers": [1],
+              "explanation": "联系电话 = numéro de contact.",
+              "id": "q6",
               "options": [
                 "Un site web",
                 "Un téléphone",
                 "Une adresse",
                 "Un horaire de bus"
               ],
-              "correctAnswers": [1],
-              "explanation": "联系电话 = numéro de contact."
+              "question": "联系电话 indique :",
+              "type": "single_choice"
             },
             {
-              "id": "q01-07",
-              "type": "single_choice",
-              "question": "小心地滑 (xiǎoxīn dì huá) :",
+              "correctAnswers": [0],
+              "explanation": "Avertissement sol glissant.",
+              "id": "q7",
               "options": [
                 "Sol glissant",
                 "Travaux",
                 "Ascenseur en panne",
                 "Animaux"
               ],
-              "correctAnswers": [0],
-              "explanation": "Avertissement sol glissant."
+              "question": "小心地滑 (xiǎoxīn dì huá) :",
+              "type": "single_choice"
             },
             {
-              "id": "q01-08",
-              "type": "single_choice",
-              "question": "暂停营业 (zàntíng yíngyè) :",
+              "correctAnswers": [1],
+              "explanation": "Interruption temporaire de l'activité.",
+              "id": "q8",
               "options": [
                 "Ouvert 24 h",
                 "Fermeture temporaire",
                 "Liquidation totale",
                 "Changement de nom"
               ],
-              "correctAnswers": [1],
-              "explanation": "Interruption temporaire de l'activité."
+              "question": "暂停营业 (zàntíng yíngyè) :",
+              "type": "single_choice"
             },
             {
-              "id": "q01-09",
-              "type": "single_choice",
-              "question": "凭票入场 (píng piào rùchǎng) :",
+              "correctAnswers": [1],
+              "explanation": "Entrée sur présentation du billet.",
+              "id": "q9",
               "options": [
                 "Entrée libre",
                 "Entrée avec billet",
                 "Interdit aux mineurs",
                 "Réservation en ligne seule"
               ],
-              "correctAnswers": [1],
-              "explanation": "Entrée sur présentation du billet."
+              "question": "凭票入场 (píng piào rùchǎng) :",
+              "type": "single_choice"
             },
             {
-              "id": "q01-10",
-              "type": "single_choice",
-              "question": "今日特价 (jīnrì tèjià) :",
-              "options": ["Prix du jour", "Fermeture", "Concours", "Sondage"],
               "correctAnswers": [0],
-              "explanation": "Offre ou tarif promotionnel du jour."
+              "explanation": "Offre ou tarif promotionnel du jour.",
+              "id": "q10",
+              "options": ["Prix du jour", "Fermeture", "Concours", "Sondage"],
+              "question": "今日特价 (jīnrì tèjià) :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Annonces et affiches"
         },
         {
           "id": "q02",
-          "order": 2,
-          "title": "Notices pratiques",
           "questions": [
             {
-              "id": "q02-01",
-              "type": "multiple_choice",
-              "question": "注意事项 (zhùyì shìxiàng) désigne :",
+              "correctAnswers": [0, 1],
+              "explanation": "Ce titre introduit des précautions ou consignes à respecter.",
+              "id": "q1",
               "options": [
                 "Points d'attention",
                 "Liste de consignes",
                 "Menu du jour",
                 "Poème du Tang"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Ce titre introduit des précautions ou consignes à respecter."
+              "question": "注意事项 (zhùyì shìxiàng) désigne :",
+              "type": "multiple_choice"
             },
             {
-              "id": "q02-02",
-              "type": "single_choice",
-              "question": "请勿 (qǐng wù) + verbe :",
-              "options": ["Veuillez", "Ne pas", "Peut-être", "Toujours"],
               "correctAnswers": [1],
-              "explanation": "Formule polie d'interdiction."
+              "explanation": "Formule polie d'interdiction.",
+              "id": "q2",
+              "options": ["Veuillez", "Ne pas", "Peut-être", "Toujours"],
+              "question": "请勿 (qǐng wù) + verbe :",
+              "type": "single_choice"
             },
             {
-              "id": "q02-03",
-              "type": "single_choice",
-              "question": "自备水杯 (zìbèi shuǐbēi) :",
+              "correctAnswers": [0],
+              "explanation": "Apporter soi-même un récipient.",
+              "id": "q3",
               "options": [
                 "Apporter sa gourde",
                 "Jeter la bouteille",
                 "Acheter un ticket",
                 "Se taire"
               ],
-              "correctAnswers": [0],
-              "explanation": "Apporter soi-même un récipient."
+              "question": "自备水杯 (zìbèi shuǐbēi) :",
+              "type": "single_choice"
             },
             {
-              "id": "q02-04",
-              "type": "single_choice",
-              "question": "限一人 (xiàn yī rén) limite :",
+              "correctAnswers": [0],
+              "explanation": "Restriction à une seule personne.",
+              "id": "q4",
               "options": [
                 "Une personne",
                 "Une heure",
                 "Un étage",
                 "Une langue"
               ],
-              "correctAnswers": [0],
-              "explanation": "Restriction à une seule personne."
+              "question": "限一人 (xiàn yī rén) limite :",
+              "type": "single_choice"
             },
             {
-              "id": "q02-05",
-              "type": "single_choice",
-              "question": "逾期无效 (yúqī wúxiào) :",
+              "correctAnswers": [1],
+              "explanation": "Périmé après la date limite.",
+              "id": "q5",
               "options": [
                 "Valable toujours",
                 "Invalide après échéance",
                 "Remboursable",
                 "Transmissible"
               ],
-              "correctAnswers": [1],
-              "explanation": "Périmé après la date limite."
+              "question": "逾期无效 (yúqī wúxiào) :",
+              "type": "single_choice"
             },
             {
-              "id": "q02-06",
-              "type": "single_choice",
-              "question": "扫码支付 (sǎo mǎ zhīfù) :",
+              "correctAnswers": [1],
+              "explanation": "Paiement par scan de code.",
+              "id": "q6",
               "options": ["Espèces", "QR code", "Chèque", "Virement postal"],
-              "correctAnswers": [1],
-              "explanation": "Paiement par scan de code."
+              "question": "扫码支付 (sǎo mǎ zhīfù) :",
+              "type": "single_choice"
             },
             {
-              "id": "q02-07",
-              "type": "single_choice",
-              "question": "凭学生证优惠 :",
-              "options": ["Étudiants", "Retraités", "Bébés", "Personnel"],
               "correctAnswers": [0],
-              "explanation": "Réduction avec carte d'étudiant."
+              "explanation": "Réduction avec carte d'étudiant.",
+              "id": "q7",
+              "options": ["Étudiants", "Retraités", "Bébés", "Personnel"],
+              "question": "凭学生证优惠 :",
+              "type": "single_choice"
             },
             {
-              "id": "q02-08",
-              "type": "single_choice",
-              "question": "先到先得 (xiān dào xiān dé) :",
+              "correctAnswers": [1],
+              "explanation": "Premier arrivé, premier servi.",
+              "id": "q8",
               "options": [
                 "Tirage au sort",
                 "Premier arrivé",
                 "Sur RDV",
                 "Alphabétique"
               ],
-              "correctAnswers": [1],
-              "explanation": "Premier arrivé, premier servi."
+              "question": "先到先得 (xiān dào xiān dé) :",
+              "type": "single_choice"
             },
             {
-              "id": "q02-09",
-              "type": "single_choice",
-              "question": "保持安静 (bǎochí ānjìng) :",
-              "options": ["Rester calme", "Courir", "Manger", "Filmer"],
               "correctAnswers": [0],
-              "explanation": "Maintenir le silence."
+              "explanation": "Maintenir le silence.",
+              "id": "q9",
+              "options": ["Rester calme", "Courir", "Manger", "Filmer"],
+              "question": "保持安静 (bǎochí ānjìng) :",
+              "type": "single_choice"
             },
             {
-              "id": "q02-10",
-              "type": "single_choice",
-              "question": "最终解释权归本公司所有 :",
+              "correctAnswers": [0],
+              "explanation": "Clause d'interprétation commerciale courante.",
+              "id": "q10",
               "options": [
                 "L'entreprise interprète l'offre",
                 "Le client fixe le prix",
                 "Offre illégale",
                 "Sans garantie"
               ],
-              "correctAnswers": [0],
-              "explanation": "Clause d'interprétation commerciale courante."
+              "question": "最终解释权归本公司所有 :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Notices pratiques"
         },
         {
           "id": "q03",
-          "order": 3,
-          "title": "Formulaires simples",
           "questions": [
             {
-              "id": "q03-01",
-              "type": "multiple_choice",
-              "question": "Sur un formulaire, 姓名 (xìngmíng) et 性别 (xìngbié) demandent :",
-              "options": ["Nom complet", "Sexe", "Nationalité", "Salaire"],
               "correctAnswers": [0, 1],
-              "explanation": "Champs standard : nom et sexe."
+              "explanation": "Champs standard : nom et sexe.",
+              "id": "q1",
+              "options": ["Nom complet", "Sexe", "Nationalité", "Salaire"],
+              "question": "Sur un formulaire, 姓名 (xìngmíng) et 性别 (xìngbié) demandent :",
+              "type": "multiple_choice"
             },
             {
-              "id": "q03-02",
-              "type": "single_choice",
-              "question": "出生日期 (chūshēng rìqī) :",
+              "correctAnswers": [0],
+              "explanation": "Date de naissance.",
+              "id": "q2",
               "options": [
                 "Date de naissance",
                 "Date d'embauche",
                 "Date du vol",
                 "Date limite"
               ],
-              "correctAnswers": [0],
-              "explanation": "Date de naissance."
+              "question": "出生日期 (chūshēng rìqī) :",
+              "type": "single_choice"
             },
             {
-              "id": "q03-03",
-              "type": "single_choice",
-              "question": "国籍 (guójí) :",
+              "correctAnswers": [0],
+              "explanation": "Nationalité du demandeur.",
+              "id": "q3",
               "options": ["Nationalité", "Profession", "Adresse", "Signature"],
-              "correctAnswers": [0],
-              "explanation": "Nationalité du demandeur."
+              "question": "国籍 (guójí) :",
+              "type": "single_choice"
             },
             {
-              "id": "q03-04",
-              "type": "single_choice",
-              "question": "请填写 (qǐng tiánxiě) :",
+              "correctAnswers": [0],
+              "explanation": "Invitation à compléter le formulaire.",
+              "id": "q4",
               "options": [
                 "Veuillez remplir",
                 "Veuillez effacer",
                 "Veuillez payer",
                 "Veuillez partir"
               ],
-              "correctAnswers": [0],
-              "explanation": "Invitation à compléter le formulaire."
+              "question": "请填写 (qǐng tiánxiě) :",
+              "type": "single_choice"
             },
             {
-              "id": "q03-05",
-              "type": "single_choice",
-              "question": "必填 (bì tián) :",
-              "options": ["Facultatif", "Obligatoire", "Secret", "Illisible"],
               "correctAnswers": [1],
-              "explanation": "Champ obligatoire."
+              "explanation": "Champ obligatoire.",
+              "id": "q5",
+              "options": ["Facultatif", "Obligatoire", "Secret", "Illisible"],
+              "question": "必填 (bì tián) :",
+              "type": "single_choice"
             },
             {
-              "id": "q03-06",
-              "type": "single_choice",
-              "question": "签字 (qiānzì) :",
-              "options": ["Signature", "Tampon", "Photo", "Cachet fiscal"],
               "correctAnswers": [0],
-              "explanation": "Signer le document."
+              "explanation": "Signer le document.",
+              "id": "q6",
+              "options": ["Signature", "Tampon", "Photo", "Cachet fiscal"],
+              "question": "签字 (qiānzì) :",
+              "type": "single_choice"
             },
             {
-              "id": "q03-07",
-              "type": "single_choice",
-              "question": "联系方式 (liánxì fāngshì) :",
+              "correctAnswers": [0],
+              "explanation": "Téléphone, e-mail, etc.",
+              "id": "q7",
               "options": [
                 "Moyen de contact",
                 "Mode de paiement",
                 "Type de visa",
                 "Heure de cours"
               ],
-              "correctAnswers": [0],
-              "explanation": "Téléphone, e-mail, etc."
+              "question": "联系方式 (liánxì fāngshì) :",
+              "type": "single_choice"
             },
             {
-              "id": "q03-08",
-              "type": "single_choice",
-              "question": "提交 (tíjiāo) :",
+              "correctAnswers": [0],
+              "explanation": "Envoyer le formulaire.",
+              "id": "q8",
               "options": ["Soumettre", "Annuler", "Copier", "Imprimer"],
-              "correctAnswers": [0],
-              "explanation": "Envoyer le formulaire."
+              "question": "提交 (tíjiāo) :",
+              "type": "single_choice"
             },
             {
-              "id": "q03-09",
-              "type": "single_choice",
-              "question": "审核中 (shěnhé zhōng) :",
+              "correctAnswers": [0],
+              "explanation": "Dossier en traitement.",
+              "id": "q9",
               "options": ["En cours d'examen", "Refusé", "Payé", "Expédié"],
-              "correctAnswers": [0],
-              "explanation": "Dossier en traitement."
+              "question": "审核中 (shěnhé zhōng) :",
+              "type": "single_choice"
             },
             {
-              "id": "q03-10",
-              "type": "single_choice",
-              "question": "复印件 (fùyìnjiàn) :",
-              "options": ["Copie", "Original", "Traduction", "Photo"],
               "correctAnswers": [0],
-              "explanation": "Photocopie demandée."
+              "explanation": "Photocopie demandée.",
+              "id": "q10",
+              "options": ["Copie", "Original", "Traduction", "Photo"],
+              "question": "复印件 (fùyìnjiàn) :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Formulaires simples"
         },
         {
           "id": "q04",
-          "order": 4,
-          "title": "Transports",
           "questions": [
             {
-              "id": "q04-01",
-              "type": "multiple_choice",
-              "question": "Dans « 地铁一号线 (dìtiě yī hào xiàn) », on identifie :",
-              "options": ["Le métro", "La ligne 1", "Un taxi", "Un ferry"],
               "correctAnswers": [0, 1],
-              "explanation": "地铁 = métro ; 一号线 = ligne 1."
+              "explanation": "地铁 = métro ; 一号线 = ligne 1.",
+              "id": "q1",
+              "options": ["Le métro", "La ligne 1", "Un taxi", "Un ferry"],
+              "question": "Dans « 地铁一号线 (dìtiě yī hào xiàn) », on identifie :",
+              "type": "multiple_choice"
             },
             {
-              "id": "q04-02",
-              "type": "single_choice",
-              "question": "下一站 (xià yī zhàn) :",
+              "correctAnswers": [0],
+              "explanation": "Annonce de la prochaine station.",
+              "id": "q2",
               "options": [
                 "Prochaine station",
                 "Terminus",
                 "Quai 3",
                 "Sortie B"
               ],
-              "correctAnswers": [0],
-              "explanation": "Annonce de la prochaine station."
+              "question": "下一站 (xià yī zhàn) :",
+              "type": "single_choice"
             },
             {
-              "id": "q04-03",
-              "type": "single_choice",
-              "question": "换乘 (huàn chéng) :",
+              "correctAnswers": [0],
+              "explanation": "Changer de ligne ou de moyen.",
+              "id": "q3",
               "options": ["Correspondance", "Retard", "Grève", "Panne"],
-              "correctAnswers": [0],
-              "explanation": "Changer de ligne ou de moyen."
+              "question": "换乘 (huàn chéng) :",
+              "type": "single_choice"
             },
             {
-              "id": "q04-04",
-              "type": "single_choice",
-              "question": "单程票 (dānchéng piào) :",
+              "correctAnswers": [0],
+              "explanation": "Billet pour un trajet.",
+              "id": "q4",
               "options": [
                 "Aller simple",
                 "Aller-retour",
                 "Abonnement",
                 "Gratuité"
               ],
-              "correctAnswers": [0],
-              "explanation": "Billet pour un trajet."
+              "question": "单程票 (dānchéng piào) :",
+              "type": "single_choice"
             },
             {
-              "id": "q04-05",
-              "type": "single_choice",
-              "question": "末班车 (mò bān chē) :",
+              "correctAnswers": [0],
+              "explanation": "Dernier train ou bus.",
+              "id": "q5",
               "options": [
                 "Dernier départ",
                 "Premier départ",
                 "Bus de nuit",
                 "Navette"
               ],
-              "correctAnswers": [0],
-              "explanation": "Dernier train ou bus."
+              "question": "末班车 (mò bān chē) :",
+              "type": "single_choice"
             },
             {
-              "id": "q04-06",
-              "type": "single_choice",
-              "question": "请刷卡 (qǐng shuā kǎ) :",
+              "correctAnswers": [0],
+              "explanation": "Badger ou scanner la carte.",
+              "id": "q6",
               "options": [
                 "Passer la carte",
                 "Acheter un ticket",
                 "Descendre",
                 "Appeler"
               ],
-              "correctAnswers": [0],
-              "explanation": "Badger ou scanner la carte."
+              "question": "请刷卡 (qǐng shuā kǎ) :",
+              "type": "single_choice"
             },
             {
-              "id": "q04-07",
-              "type": "single_choice",
-              "question": "延误 (yánwù) :",
+              "correctAnswers": [0],
+              "explanation": "Retard du service.",
+              "id": "q7",
               "options": ["Retard", "Avance", "Annulation", "Promotion"],
-              "correctAnswers": [0],
-              "explanation": "Retard du service."
+              "question": "延误 (yánwù) :",
+              "type": "single_choice"
             },
             {
-              "id": "q04-08",
-              "type": "single_choice",
-              "question": "安检 (ānjiǎn) :",
+              "correctAnswers": [0],
+              "explanation": "Passage au contrôle.",
+              "id": "q8",
               "options": [
                 "Contrôle de sécurité",
                 "Billetterie",
                 "Consigne",
                 "Toilettes"
               ],
-              "correctAnswers": [0],
-              "explanation": "Passage au contrôle."
+              "question": "安检 (ānjiǎn) :",
+              "type": "single_choice"
             },
             {
-              "id": "q04-09",
-              "type": "single_choice",
-              "question": "候车室 (hòu chē shì) :",
+              "correctAnswers": [0],
+              "explanation": "Espace d'attente avant embarquement.",
+              "id": "q9",
               "options": [
                 "Salle d'attente",
                 "Quai",
                 "Bureau de change",
                 "Restaurant"
               ],
-              "correctAnswers": [0],
-              "explanation": "Espace d'attente avant embarquement."
+              "question": "候车室 (hòu chē shì) :",
+              "type": "single_choice"
             },
             {
-              "id": "q04-10",
-              "type": "single_choice",
-              "question": "实名制 (shímíngzhì) :",
+              "correctAnswers": [0],
+              "explanation": "Achat au nom réel (trains, etc.).",
+              "id": "q10",
               "options": [
                 "Identité obligatoire",
                 "Anonymat",
                 "Paiement cash",
                 "Sans billet"
               ],
-              "correctAnswers": [0],
-              "explanation": "Achat au nom réel (trains, etc.)."
+              "question": "实名制 (shímíngzhì) :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Transports"
         },
         {
           "id": "q05",
-          "order": 5,
-          "title": "Éducation et examens",
           "questions": [
             {
-              "id": "q05-01",
-              "type": "multiple_choice",
-              "question": "Sur une convocation « 准考证 (zhǔnkǎozhèng) », il s'agit :",
+              "correctAnswers": [0, 1],
+              "explanation": "La carte d'admission est un document officiel d'examen.",
+              "id": "q1",
               "options": [
                 "D'une carte d'entrée à l'examen",
                 "D'un document officiel",
                 "D'un menu",
                 "D'un billet de cinéma"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "La carte d'admission est un document officiel d'examen."
+              "question": "Sur une convocation « 准考证 (zhǔnkǎozhèng) », il s'agit :",
+              "type": "multiple_choice"
             },
             {
-              "id": "q05-02",
-              "type": "single_choice",
-              "question": "考试时间 (kǎoshì shíjiān) :",
+              "correctAnswers": [0],
+              "explanation": "Créneau horaire de l'épreuve.",
+              "id": "q2",
               "options": [
                 "Heure de l'examen",
                 "Heure de la pause",
                 "Heure de sport",
                 "Heure de bus"
               ],
-              "correctAnswers": [0],
-              "explanation": "Créneau horaire de l'épreuve."
+              "question": "考试时间 (kǎoshì shíjiān) :",
+              "type": "single_choice"
             },
             {
-              "id": "q05-03",
-              "type": "single_choice",
-              "question": "迟到不准入场 :",
+              "correctAnswers": [0],
+              "explanation": "Interdiction d'entrer en retard.",
+              "id": "q3",
               "options": [
                 "Retard = pas d'entrée",
                 "Retard autorisé",
                 "Examen annulé",
                 "Gratuit"
               ],
-              "correctAnswers": [0],
-              "explanation": "Interdiction d'entrer en retard."
+              "question": "迟到不准入场 :",
+              "type": "single_choice"
             },
             {
-              "id": "q05-04",
-              "type": "single_choice",
-              "question": "严禁作弊 (yánjìn zuòbì) :",
+              "correctAnswers": [0],
+              "explanation": "Fraude strictement prohibée.",
+              "id": "q4",
               "options": [
                 "Triche interdite",
                 "Triche encouragée",
                 "Oral obligatoire",
                 "Copie autorisée"
               ],
-              "correctAnswers": [0],
-              "explanation": "Fraude strictement prohibée."
+              "question": "严禁作弊 (yánjìn zuòbì) :",
+              "type": "single_choice"
             },
             {
-              "id": "q05-05",
-              "type": "single_choice",
-              "question": "考场 (kǎochǎng) :",
+              "correctAnswers": [0],
+              "explanation": "Lieu où se déroule l'épreuve.",
+              "id": "q5",
               "options": ["Salle d'examen", "Cantine", "Dortoir", "Stade"],
-              "correctAnswers": [0],
-              "explanation": "Lieu où se déroule l'épreuve."
+              "question": "考场 (kǎochǎng) :",
+              "type": "single_choice"
             },
             {
-              "id": "q05-06",
-              "type": "single_choice",
-              "question": "成绩公布 (chéngjì gōngbù) :",
+              "correctAnswers": [0],
+              "explanation": "Annonce officielle des résultats.",
+              "id": "q6",
               "options": [
                 "Publication des notes",
                 "Inscription",
                 "Rentrée",
                 "Vacances"
               ],
-              "correctAnswers": [0],
-              "explanation": "Annonce officielle des résultats."
+              "question": "成绩公布 (chéngjì gōngbù) :",
+              "type": "single_choice"
             },
             {
-              "id": "q05-07",
-              "type": "single_choice",
-              "question": "请假 (qǐngjià) :",
+              "correctAnswers": [0],
+              "explanation": "Absence autorisée (école, travail).",
+              "id": "q7",
               "options": [
                 "Demander un congé",
                 "Demander une augmentation",
                 "Demander un prêt",
                 "Demander un visa"
               ],
-              "correctAnswers": [0],
-              "explanation": "Absence autorisée (école, travail)."
+              "question": "请假 (qǐngjià) :",
+              "type": "single_choice"
             },
             {
-              "id": "q05-08",
-              "type": "single_choice",
-              "question": "图书馆 (túshūguǎn) :",
+              "correctAnswers": [0],
+              "explanation": "Lieu de lecture et prêt de livres.",
+              "id": "q8",
               "options": ["Bibliothèque", "Musée", "Théâtre", "Marché"],
-              "correctAnswers": [0],
-              "explanation": "Lieu de lecture et prêt de livres."
+              "question": "图书馆 (túshūguǎn) :",
+              "type": "single_choice"
             },
             {
-              "id": "q05-09",
-              "type": "single_choice",
-              "question": "还书日期 (huán shū rìqī) :",
+              "correctAnswers": [0],
+              "explanation": "Échéance de restitution.",
+              "id": "q9",
               "options": [
                 "Date de retour des livres",
                 "Date d'achat",
                 "Date de naissance",
                 "Date de fête"
               ],
-              "correctAnswers": [0],
-              "explanation": "Échéance de restitution."
+              "question": "还书日期 (huán shū rìqī) :",
+              "type": "single_choice"
             },
             {
-              "id": "q05-10",
-              "type": "single_choice",
-              "question": "自习室 (zìxí shì) :",
+              "correctAnswers": [0],
+              "explanation": "Espace pour réviser seul.",
+              "id": "q10",
               "options": [
                 "Salle d'étude autonome",
                 "Salle de sport",
                 "Laboratoire",
                 "Infirmerie"
               ],
-              "correctAnswers": [0],
-              "explanation": "Espace pour réviser seul."
+              "question": "自习室 (zìxí shì) :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Éducation et examens"
         },
         {
           "id": "q06",
-          "order": 6,
-          "title": "Santé et hygiène",
           "questions": [
             {
-              "id": "q06-01",
-              "type": "multiple_choice",
-              "question": "Dans « 发热门诊 (fārè ménzhěn) », on lit :",
+              "correctAnswers": [0, 1],
+              "explanation": "门诊 = consultation ; 发热 = fièvre (dépistage, etc.).",
+              "id": "q1",
               "options": [
                 "Consultation fièvre",
                 "Service médical",
                 "Bureau de poste",
                 "Gare routière"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "门诊 = consultation ; 发热 = fièvre (dépistage, etc.)."
+              "question": "Dans « 发热门诊 (fārè ménzhěn) », on lit :",
+              "type": "multiple_choice"
             },
             {
-              "id": "q06-02",
-              "type": "single_choice",
-              "question": "挂号 (guàhào) :",
+              "correctAnswers": [0],
+              "explanation": "Enregistrement à l'accueil hospitalier.",
+              "id": "q2",
               "options": [
                 "Prendre un numéro médical",
                 "Acheter un médicament",
                 "Sortir",
                 "Jeûner"
               ],
-              "correctAnswers": [0],
-              "explanation": "Enregistrement à l'accueil hospitalier."
+              "question": "挂号 (guàhào) :",
+              "type": "single_choice"
             },
             {
-              "id": "q06-03",
-              "type": "single_choice",
-              "question": "处方 (chǔfāng) :",
+              "correctAnswers": [0],
+              "explanation": "Prescription du médecin.",
+              "id": "q3",
               "options": ["Ordonnance", "Radio", "Facture d'hôtel", "Contrat"],
-              "correctAnswers": [0],
-              "explanation": "Prescription du médecin."
+              "question": "处方 (chǔfāng) :",
+              "type": "single_choice"
             },
             {
-              "id": "q06-04",
-              "type": "single_choice",
-              "question": "戴口罩 (dài kǒuzhào) :",
+              "correctAnswers": [0],
+              "explanation": "Consigne sanitaire fréquente.",
+              "id": "q4",
               "options": [
                 "Porter un masque",
                 "Porter un chapeau",
                 "Porter des gants",
                 "Porter des lunettes"
               ],
-              "correctAnswers": [0],
-              "explanation": "Consigne sanitaire fréquente."
+              "question": "戴口罩 (dài kǒuzhào) :",
+              "type": "single_choice"
             },
             {
-              "id": "q06-05",
-              "type": "single_choice",
-              "question": "勤洗手 (qín xí shǒu) :",
+              "correctAnswers": [0],
+              "explanation": "Hygiène des mains.",
+              "id": "q5",
               "options": [
                 "Se laver les mains souvent",
                 "Ne pas manger",
                 "Ne pas parler",
                 "Courir"
               ],
-              "correctAnswers": [0],
-              "explanation": "Hygiène des mains."
+              "question": "勤洗手 (qín xí shǒu) :",
+              "type": "single_choice"
             },
             {
-              "id": "q06-06",
-              "type": "single_choice",
-              "question": "急诊 (jízhěn) :",
+              "correctAnswers": [0],
+              "explanation": "Service des urgences.",
+              "id": "q6",
               "options": [
                 "Urgences",
                 "Consultation planifiée",
                 "Pharmacie",
                 "Cafétéria"
               ],
-              "correctAnswers": [0],
-              "explanation": "Service des urgences."
+              "question": "急诊 (jízhěn) :",
+              "type": "single_choice"
             },
             {
-              "id": "q06-07",
-              "type": "single_choice",
-              "question": "体检 (tǐjiǎn) :",
+              "correctAnswers": [0],
+              "explanation": "Examen médical général.",
+              "id": "q7",
               "options": [
                 "Bilan de santé",
                 "Opération",
                 "Vaccin seul",
                 "Sport"
               ],
-              "correctAnswers": [0],
-              "explanation": "Examen médical général."
+              "question": "体检 (tǐjiǎn) :",
+              "type": "single_choice"
             },
             {
-              "id": "q06-08",
-              "type": "single_choice",
-              "question": "过敏 (guòmǐn) :",
+              "correctAnswers": [0],
+              "explanation": "À mentionner sur un questionnaire.",
+              "id": "q8",
               "options": ["Allergie", "Rhume", "Fracture", "Fatigue"],
-              "correctAnswers": [0],
-              "explanation": "À mentionner sur un questionnaire."
+              "question": "过敏 (guòmǐn) :",
+              "type": "single_choice"
             },
             {
-              "id": "q06-09",
-              "type": "single_choice",
-              "question": "空腹 (kōngfù) :",
+              "correctAnswers": [0],
+              "explanation": "Indication avant prise de sang.",
+              "id": "q9",
               "options": ["À jeun", "Après repas", "En marchant", "En dormant"],
-              "correctAnswers": [0],
-              "explanation": "Indication avant prise de sang."
+              "question": "空腹 (kōngfù) :",
+              "type": "single_choice"
             },
             {
-              "id": "q06-10",
-              "type": "single_choice",
-              "question": "康复 (kāngfù) :",
-              "options": ["Rétablissement", "Infection", "Allergie", "Douleur"],
               "correctAnswers": [0],
-              "explanation": "Phase de convalescence."
+              "explanation": "Phase de convalescence.",
+              "id": "q10",
+              "options": ["Rétablissement", "Infection", "Allergie", "Douleur"],
+              "question": "康复 (kāngfù) :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Santé et hygiène"
         },
         {
           "id": "q07",
-          "order": 7,
-          "title": "Tourisme et sites",
           "questions": [
             {
-              "id": "q07-01",
-              "type": "multiple_choice",
-              "question": "« 文物保护单位 (wénwù bǎohù dānwèi) » indique :",
+              "correctAnswers": [0, 1],
+              "explanation": "Statut officiel de protection du patrimoine.",
+              "id": "q1",
               "options": [
                 "Site patrimonial protégé",
                 "Monument classé",
                 "Supermarché",
                 "Stade"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Statut officiel de protection du patrimoine."
+              "question": "« 文物保护单位 (wénwù bǎohù dānwèi) » indique :",
+              "type": "multiple_choice"
             },
             {
-              "id": "q07-02",
-              "type": "single_choice",
-              "question": "开放时间 (kāifàng shíjiān) :",
+              "correctAnswers": [0],
+              "explanation": "Créneaux d'ouverture au public.",
+              "id": "q2",
               "options": [
                 "Heures de visite",
                 "Heures de fermeture définitive",
                 "Heure de train",
                 "Heure de repas"
               ],
-              "correctAnswers": [0],
-              "explanation": "Créneaux d'ouverture au public."
+              "question": "开放时间 (kāifàng shíjiān) :",
+              "type": "single_choice"
             },
             {
-              "id": "q07-03",
-              "type": "single_choice",
-              "question": "讲解员 (jiǎngjiě yuán) :",
+              "correctAnswers": [0],
+              "explanation": "Personne qui commente la visite.",
+              "id": "q3",
               "options": [
                 "Guide conférencier",
                 "Vendeur",
                 "Gardien",
                 "Cuisinier"
               ],
-              "correctAnswers": [0],
-              "explanation": "Personne qui commente la visite."
+              "question": "讲解员 (jiǎngjiě yuán) :",
+              "type": "single_choice"
             },
             {
-              "id": "q07-04",
-              "type": "single_choice",
-              "question": "请勿触摸 (qǐng wù chùmō) :",
+              "correctAnswers": [0],
+              "explanation": "Consigne en musée ou site.",
+              "id": "q4",
               "options": [
                 "Ne pas toucher",
                 "Toucher librement",
                 "Photographier",
                 "Gravir"
               ],
-              "correctAnswers": [0],
-              "explanation": "Consigne en musée ou site."
+              "question": "请勿触摸 (qǐng wù chùmō) :",
+              "type": "single_choice"
             },
             {
-              "id": "q07-05",
-              "type": "single_choice",
-              "question": "门票 (ménpiào) :",
+              "correctAnswers": [0],
+              "explanation": "Ticket d'accès.",
+              "id": "q5",
               "options": [
                 "Billet d'entrée",
                 "Carte d'étudiant",
                 "Passeport",
                 "Abonnement métro"
               ],
-              "correctAnswers": [0],
-              "explanation": "Ticket d'accès."
+              "question": "门票 (ménpiào) :",
+              "type": "single_choice"
             },
             {
-              "id": "q07-06",
-              "type": "single_choice",
-              "question": "半价 (bànjià) :",
+              "correctAnswers": [0],
+              "explanation": "Réduction de 50 %.",
+              "id": "q6",
               "options": ["Demi-tarif", "Double prix", "Gratuit", "Sur devis"],
-              "correctAnswers": [0],
-              "explanation": "Réduction de 50 %."
+              "question": "半价 (bànjià) :",
+              "type": "single_choice"
             },
             {
-              "id": "q07-07",
-              "type": "single_choice",
-              "question": "闭馆 (bì guǎn) :",
+              "correctAnswers": [0],
+              "explanation": "Le site n'accueille plus de visiteurs.",
+              "id": "q7",
               "options": [
                 "Fermeture du musée",
                 "Ouverture nocturne",
                 "Vente",
                 "Fête"
               ],
-              "correctAnswers": [0],
-              "explanation": "Le site n'accueille plus de visiteurs."
+              "question": "闭馆 (bì guǎn) :",
+              "type": "single_choice"
             },
             {
-              "id": "q07-08",
-              "type": "single_choice",
-              "question": "路线示意图 (lùxiàn shìyìtú) :",
+              "correctAnswers": [0],
+              "explanation": "Schéma des itinéraires de visite.",
+              "id": "q8",
               "options": [
                 "Plan du parcours",
                 "Menu",
                 "Horaire scolaire",
                 "Contrat"
               ],
-              "correctAnswers": [0],
-              "explanation": "Schéma des itinéraires de visite."
+              "question": "路线示意图 (lùxiàn shìyìtú) :",
+              "type": "single_choice"
             },
             {
-              "id": "q07-09",
-              "type": "single_choice",
-              "question": "世界遗产 (shìjiè yíchǎn) :",
+              "correctAnswers": [0],
+              "explanation": "Label UNESCO fréquent sur les panneaux.",
+              "id": "q9",
               "options": [
                 "Patrimoine mondial",
                 "Parc local",
                 "Zone commerciale",
                 "Port"
               ],
-              "correctAnswers": [0],
-              "explanation": "Label UNESCO fréquent sur les panneaux."
+              "question": "世界遗产 (shìjiè yíchǎn) :",
+              "type": "single_choice"
             },
             {
-              "id": "q07-10",
-              "type": "single_choice",
-              "question": "游客中心 (yóukè zhōngxīn) :",
+              "correctAnswers": [0],
+              "explanation": "Point d'information et services.",
+              "id": "q10",
               "options": [
                 "Centre d'accueil touristique",
                 "Gare",
                 "Hôpital",
                 "Banque"
               ],
-              "correctAnswers": [0],
-              "explanation": "Point d'information et services."
+              "question": "游客中心 (yóukè zhōngxīn) :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Tourisme et sites"
         },
         {
           "id": "q08",
-          "order": 8,
-          "title": "Médias courts",
           "questions": [
             {
-              "id": "q08-01",
-              "type": "multiple_choice",
-              "question": "Dans un titre « 新闻摘要 (xīnwén zhāiyào) », le document est :",
+              "correctAnswers": [0, 1],
+              "explanation": "摘要 = résumé ; 新闻 = actualités.",
+              "id": "q1",
               "options": [
                 "Un résumé d'actualité",
                 "Un extrait de presse",
                 "Un roman",
                 "Une recette"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "摘要 = résumé ; 新闻 = actualités."
+              "question": "Dans un titre « 新闻摘要 (xīnwén zhāiyào) », le document est :",
+              "type": "multiple_choice"
             },
             {
-              "id": "q08-02",
-              "type": "single_choice",
-              "question": "据报导 (jù bàodǎo) :",
+              "correctAnswers": [0],
+              "explanation": "Introduit une information médiatique.",
+              "id": "q2",
               "options": [
                 "Selon la presse",
                 "Sans source",
                 "En secret",
                 "En poésie"
               ],
-              "correctAnswers": [0],
-              "explanation": "Introduit une information médiatique."
+              "question": "据报导 (jù bàodǎo) :",
+              "type": "single_choice"
             },
             {
-              "id": "q08-03",
-              "type": "single_choice",
-              "question": "近日 (jìnrì) :",
+              "correctAnswers": [0],
+              "explanation": "Repère temporel récent.",
+              "id": "q3",
               "options": [
                 "Ces derniers jours",
                 "Il y a dix ans",
                 "Demain",
                 "Jamais"
               ],
-              "correctAnswers": [0],
-              "explanation": "Repère temporel récent."
+              "question": "近日 (jìnrì) :",
+              "type": "single_choice"
             },
             {
-              "id": "q08-04",
-              "type": "single_choice",
-              "question": "据悉 (jù xī) :",
+              "correctAnswers": [0],
+              "explanation": "Formule de source indirecte.",
+              "id": "q4",
               "options": ["On apprend que", "On ignore", "On refuse", "On rit"],
-              "correctAnswers": [0],
-              "explanation": "Formule de source indirecte."
+              "question": "据悉 (jù xī) :",
+              "type": "single_choice"
             },
             {
-              "id": "q08-05",
-              "type": "single_choice",
-              "question": "评论 (pínglùn) :",
+              "correctAnswers": [0],
+              "explanation": "Analyse ou opinion dans la presse.",
+              "id": "q5",
               "options": [
                 "Commentaire",
                 "Publicité",
                 "Bande-annonce",
                 "Horoscope"
               ],
-              "correctAnswers": [0],
-              "explanation": "Analyse ou opinion dans la presse."
+              "question": "评论 (pínglùn) :",
+              "type": "single_choice"
             },
             {
-              "id": "q08-06",
-              "type": "single_choice",
-              "question": "头条 (tóutiáo) :",
+              "correctAnswers": [0],
+              "explanation": "Titre principal du journal.",
+              "id": "q6",
               "options": ["À la une", "En page 10", "En annexe", "En marge"],
-              "correctAnswers": [0],
-              "explanation": "Titre principal du journal."
+              "question": "头条 (tóutiáo) :",
+              "type": "single_choice"
             },
             {
-              "id": "q08-07",
-              "type": "single_choice",
-              "question": "转载 (zhuǎnzài) :",
+              "correctAnswers": [0],
+              "explanation": "Republication depuis une autre source.",
+              "id": "q7",
               "options": [
                 "Reprise d'article",
                 "Suppression",
                 "Censure",
                 "Traduction officielle"
               ],
-              "correctAnswers": [0],
-              "explanation": "Republication depuis une autre source."
+              "question": "转载 (zhuǎnzài) :",
+              "type": "single_choice"
             },
             {
-              "id": "q08-08",
-              "type": "single_choice",
-              "question": "辟谣 (pìyáo) :",
+              "correctAnswers": [0],
+              "explanation": "Action de refuter une fausse info.",
+              "id": "q8",
               "options": [
                 "Démentir une rumeur",
                 "Créer une rumeur",
                 "Ignorer",
                 "Voter"
               ],
-              "correctAnswers": [0],
-              "explanation": "Action de refuter une fausse info."
+              "question": "辟谣 (pìyáo) :",
+              "type": "single_choice"
             },
             {
-              "id": "q08-09",
-              "type": "single_choice",
-              "question": "直播 (zhíbō) :",
+              "correctAnswers": [0],
+              "explanation": "Diffusion en temps réel.",
+              "id": "q9",
               "options": [
                 "Direct (streaming)",
                 "Différé",
                 "Radio seule",
                 "Imprimé"
               ],
-              "correctAnswers": [0],
-              "explanation": "Diffusion en temps réel."
+              "question": "直播 (zhíbō) :",
+              "type": "single_choice"
             },
             {
-              "id": "q08-10",
-              "type": "single_choice",
-              "question": "订阅 (dìngyuè) :",
-              "options": ["S'abonner", "Se désabonner", "Pirater", "Effacer"],
               "correctAnswers": [0],
-              "explanation": "Souscrire à un flux ou une revue."
+              "explanation": "Souscrire à un flux ou une revue.",
+              "id": "q10",
+              "options": ["S'abonner", "Se désabonner", "Pirater", "Effacer"],
+              "question": "订阅 (dìngyuè) :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Médias courts"
         },
         {
           "id": "q09",
-          "order": 9,
-          "title": "Contrats et règlements",
           "questions": [
             {
-              "id": "q09-01",
-              "type": "multiple_choice",
-              "question": "« 甲方乙方 (jiǎfāng yǐfāng) » dans un contrat désigne :",
+              "correctAnswers": [0, 1],
+              "explanation": "甲方 et 乙方 nomment les signataires du contrat.",
+              "id": "q1",
               "options": [
                 "Les deux parties contractantes",
                 "Le client et le fournisseur (sens courant)",
                 "Deux villes",
                 "Deux langues"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "甲方 et 乙方 nomment les signataires du contrat."
+              "question": "« 甲方乙方 (jiǎfāng yǐfāng) » dans un contrat désigne :",
+              "type": "multiple_choice"
             },
             {
-              "id": "q09-02",
-              "type": "single_choice",
-              "question": "生效日期 (shēngxiào rìqī) :",
+              "correctAnswers": [0],
+              "explanation": "Moment où le texte s'applique.",
+              "id": "q2",
               "options": [
                 "Date d'effet",
                 "Date de naissance",
                 "Date de fête",
                 "Date de fabrication"
               ],
-              "correctAnswers": [0],
-              "explanation": "Moment où le texte s'applique."
+              "question": "生效日期 (shēngxiào rìqī) :",
+              "type": "single_choice"
             },
             {
-              "id": "q09-03",
-              "type": "single_choice",
-              "question": "违约 (wéiyuē) :",
+              "correctAnswers": [0],
+              "explanation": "Violation des clauses.",
+              "id": "q3",
               "options": [
                 "Manquement au contrat",
                 "Signature",
                 "Renouvellement",
                 "Cadeau"
               ],
-              "correctAnswers": [0],
-              "explanation": "Violation des clauses."
+              "question": "违约 (wéiyuē) :",
+              "type": "single_choice"
             },
             {
-              "id": "q09-04",
-              "type": "single_choice",
-              "question": "押金 (yājīn) :",
+              "correctAnswers": [0],
+              "explanation": "Somme déposée en garantie.",
+              "id": "q4",
               "options": ["Caution", "Salaire", "Pourboire", "Amende"],
-              "correctAnswers": [0],
-              "explanation": "Somme déposée en garantie."
+              "question": "押金 (yājīn) :",
+              "type": "single_choice"
             },
             {
-              "id": "q09-05",
-              "type": "single_choice",
-              "question": "退款 (tuìkuǎn) :",
+              "correctAnswers": [0],
+              "explanation": "Restitution d'une somme payée.",
+              "id": "q5",
               "options": ["Remboursement", "Achat", "Prêt", "Don"],
-              "correctAnswers": [0],
-              "explanation": "Restitution d'une somme payée."
+              "question": "退款 (tuìkuǎn) :",
+              "type": "single_choice"
             },
             {
-              "id": "q09-06",
-              "type": "single_choice",
-              "question": "条款 (tiáokuǎn) :",
+              "correctAnswers": [0],
+              "explanation": "Article du règlement.",
+              "id": "q6",
               "options": ["Clause", "Titre", "Image", "Signature seule"],
-              "correctAnswers": [0],
-              "explanation": "Article du règlement."
+              "question": "条款 (tiáokuǎn) :",
+              "type": "single_choice"
             },
             {
-              "id": "q09-07",
-              "type": "single_choice",
-              "question": "隐私政策 (yǐnsī zhèngcè) :",
+              "correctAnswers": [0],
+              "explanation": "Texte sur les données personnelles.",
+              "id": "q7",
               "options": [
                 "Politique de confidentialité",
                 "Menu",
                 "Plan de métro",
                 "Horaire"
               ],
-              "correctAnswers": [0],
-              "explanation": "Texte sur les données personnelles."
+              "question": "隐私政策 (yǐnsī zhèngcè) :",
+              "type": "single_choice"
             },
             {
-              "id": "q09-08",
-              "type": "single_choice",
-              "question": "同意 (tóngyì) :",
+              "correctAnswers": [0],
+              "explanation": "Case à cocher fréquente en ligne.",
+              "id": "q8",
               "options": ["Accepter", "Refuser", "Reporter", "Oublier"],
-              "correctAnswers": [0],
-              "explanation": "Case à cocher fréquente en ligne."
+              "question": "同意 (tóngyì) :",
+              "type": "single_choice"
             },
             {
-              "id": "q09-09",
-              "type": "single_choice",
-              "question": "禁止转载 (jìnzhǐ zhuǎnzài) :",
+              "correctAnswers": [0],
+              "explanation": "Protection du contenu.",
+              "id": "q9",
               "options": [
                 "Reproduction interdite",
                 "Reproduction libre",
                 "Obligation de partager",
                 "Prix réduit"
               ],
-              "correctAnswers": [0],
-              "explanation": "Protection du contenu."
+              "question": "禁止转载 (jìnzhǐ zhuǎnzài) :",
+              "type": "single_choice"
             },
             {
-              "id": "q09-10",
-              "type": "single_choice",
-              "question": "附则 (fùzé) :",
+              "correctAnswers": [0],
+              "explanation": "Articles complémentaires en fin de texte.",
+              "id": "q10",
               "options": [
                 "Dispositions finales",
                 "Introduction",
                 "Illustration",
                 "Index"
               ],
-              "correctAnswers": [0],
-              "explanation": "Articles complémentaires en fin de texte."
+              "question": "附则 (fùzé) :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Contrats et règlements"
         },
         {
           "id": "q10",
-          "order": 10,
-          "title": "Synthèse de lecture",
           "questions": [
             {
-              "id": "q10-01",
-              "type": "multiple_choice",
-              "question": "Lire un 通知 (tōngzhī) permet surtout de :",
+              "correctAnswers": [0, 1],
+              "explanation": "Une notice informe d'une décision, d'un horaire ou d'un lieu.",
+              "id": "q1",
               "options": [
                 "Comprendre une consigne officielle",
                 "Connaître une date ou un lieu",
                 "Lire un conte",
                 "Apprendre la cuisine"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Une notice informe d'une décision, d'un horaire ou d'un lieu."
+              "question": "Lire un 通知 (tōngzhī) permet surtout de :",
+              "type": "multiple_choice"
             },
             {
-              "id": "q10-02",
-              "type": "single_choice",
-              "question": "标题 (biāotí) :",
+              "correctAnswers": [0],
+              "explanation": "Premier repère de lecture.",
+              "id": "q2",
               "options": [
                 "Titre du document",
                 "Pied de page",
                 "Signature",
                 "Cachet"
               ],
-              "correctAnswers": [0],
-              "explanation": "Premier repère de lecture."
+              "question": "标题 (biāotí) :",
+              "type": "single_choice"
             },
             {
-              "id": "q10-03",
-              "type": "single_choice",
-              "question": "落款 (luòkuǎn) :",
+              "correctAnswers": [0],
+              "explanation": "Fin du texte avec auteur et date.",
+              "id": "q3",
               "options": [
                 "Signature et date en bas",
                 "Illustration",
                 "Sommaire",
                 "Bibliographie"
               ],
-              "correctAnswers": [0],
-              "explanation": "Fin du texte avec auteur et date."
+              "question": "落款 (luòkuǎn) :",
+              "type": "single_choice"
             },
             {
-              "id": "q10-04",
-              "type": "single_choice",
-              "question": "摘要 (zhāiyào) :",
+              "correctAnswers": [0],
+              "explanation": "Synthèse du contenu.",
+              "id": "q4",
               "options": ["Résumé", "Annexe", "Blague", "Question"],
-              "correctAnswers": [0],
-              "explanation": "Synthèse du contenu."
+              "question": "摘要 (zhāiyào) :",
+              "type": "single_choice"
             },
             {
-              "id": "q10-05",
-              "type": "single_choice",
-              "question": "附件 (fùjiàn) :",
+              "correctAnswers": [0],
+              "explanation": "Document complémentaire.",
+              "id": "q5",
               "options": ["Pièce jointe", "Chapitre 1", "Couverture", "Index"],
-              "correctAnswers": [0],
-              "explanation": "Document complémentaire."
+              "question": "附件 (fùjiàn) :",
+              "type": "single_choice"
             },
             {
-              "id": "q10-06",
-              "type": "single_choice",
-              "question": "特此通知 (tècǐ tōngzhī) :",
+              "correctAnswers": [0],
+              "explanation": "« Par la présente, on informe… ».",
+              "id": "q6",
               "options": [
                 "Formule de clôture officielle",
                 "Salutation",
                 "Question",
                 "Citation poétique"
               ],
-              "correctAnswers": [0],
-              "explanation": "« Par la présente, on informe… »."
+              "question": "特此通知 (tècǐ tōngzhī) :",
+              "type": "single_choice"
             },
             {
-              "id": "q10-07",
-              "type": "single_choice",
-              "question": "如有疑问 (rú yǒu yíwèn) :",
+              "correctAnswers": [0],
+              "explanation": "Invite à contacter l'émetteur.",
+              "id": "q7",
               "options": [
                 "En cas de question",
                 "Sans exception",
                 "Définitivement",
                 "Secrètement"
               ],
-              "correctAnswers": [0],
-              "explanation": "Invite à contacter l'émetteur."
+              "question": "如有疑问 (rú yǒu yíwèn) :",
+              "type": "single_choice"
             },
             {
-              "id": "q10-08",
-              "type": "single_choice",
-              "question": "敬请谅解 (jìng qǐng liàngjiě) :",
+              "correctAnswers": [0],
+              "explanation": "Formule polie d'excuse.",
+              "id": "q8",
               "options": [
                 "Merci de votre compréhension",
                 "Félicitations",
                 "Interdiction",
                 "Menace"
               ],
-              "correctAnswers": [0],
-              "explanation": "Formule polie d'excuse."
+              "question": "敬请谅解 (jìng qǐng liàngjiě) :",
+              "type": "single_choice"
             },
             {
-              "id": "q10-09",
-              "type": "single_choice",
-              "question": "详见 (xiáng jiàn) :",
+              "correctAnswers": [0],
+              "explanation": "Renvoi vers une autre section.",
+              "id": "q9",
               "options": [
                 "Voir le détail dans…",
                 "Ne pas lire",
                 "Supprimer",
                 "Rire"
               ],
-              "correctAnswers": [0],
-              "explanation": "Renvoi vers une autre section."
+              "question": "详见 (xiáng jiàn) :",
+              "type": "single_choice"
             },
             {
-              "id": "q10-10",
-              "type": "single_choice",
-              "question": "以上 (yǐshàng) en fin de liste :",
-              "options": ["Ce qui précède", "Demain", "Ailleurs", "Jamais"],
               "correctAnswers": [0],
-              "explanation": "« Les points ci-dessus »."
+              "explanation": "« Les points ci-dessus ».",
+              "id": "q10",
+              "options": ["Ce qui précède", "Demain", "Ailleurs", "Jamais"],
+              "question": "以上 (yǐshàng) en fin de liste :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Synthèse de lecture"
         }
-      ]
+      ],
+      "title": "Lire un document court"
     },
     {
       "id": "u2",
       "order": 2,
-      "title": "Un repère de civilisation",
       "quizzes": [
         {
           "id": "q01",
-          "order": 1,
-          "title": "Confucius et le ru",
           "questions": [
             {
-              "id": "u2-q01-01",
-              "type": "multiple_choice",
-              "question": "孔子 (Kǒngzǐ) est associé à :",
+              "correctAnswers": [0, 1],
+              "explanation": "Confucius fonde la tradition ru, devenue confucianisme.",
+              "id": "q1",
               "options": [
                 "Le confucianisme",
                 "L'éthique du ru",
                 "Le taoïsme exclusif",
                 "Le bouddhisme chan seul"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Confucius fonde la tradition ru, devenue confucianisme."
+              "question": "孔子 (Kǒngzǐ) est associé à :",
+              "type": "multiple_choice"
             },
             {
-              "id": "u2-q01-02",
-              "type": "single_choice",
-              "question": "仁 (rén) désigne surtout :",
+              "correctAnswers": [0],
+              "explanation": "Valeur centrale de la pensée confucéenne.",
+              "id": "q2",
               "options": [
                 "Humanité / bienveillance",
                 "Guerre",
                 "Profit",
                 "Silence"
               ],
-              "correctAnswers": [0],
-              "explanation": "Valeur centrale de la pensée confucéenne."
+              "question": "仁 (rén) désigne surtout :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q01-03",
-              "type": "single_choice",
-              "question": "礼 (lǐ) :",
+              "correctAnswers": [0],
+              "explanation": "Ordre ritualisé de la vie sociale.",
+              "id": "q3",
               "options": [
                 "Rites et normes sociales",
                 "Loi pénale moderne",
                 "Monnaie",
                 "Peinture"
               ],
-              "correctAnswers": [0],
-              "explanation": "Ordre ritualisé de la vie sociale."
+              "question": "礼 (lǐ) :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q01-04",
-              "type": "single_choice",
-              "question": "《论语》(Lúnyǔ) :",
+              "correctAnswers": [0],
+              "explanation": "Texte fondamental des Analectes.",
+              "id": "q4",
               "options": [
                 "Entretiens de Confucius",
                 "Roman des Trois Royaumes",
                 "Classique du Tao",
                 "Chronique du Han"
               ],
-              "correctAnswers": [0],
-              "explanation": "Texte fondamental des Analectes."
+              "question": "《论语》(Lúnyǔ) :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q01-05",
-              "type": "single_choice",
-              "question": "君子 (jūnzǐ) :",
+              "correctAnswers": [0],
+              "explanation": "Idéal moral et social.",
+              "id": "q5",
               "options": [
                 "Homme de vertu",
                 "Marchand",
                 "Paysan seul",
                 "Enfant"
               ],
-              "correctAnswers": [0],
-              "explanation": "Idéal moral et social."
+              "question": "君子 (jūnzǐ) :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q01-06",
-              "type": "single_choice",
-              "question": "孝 (xiào) :",
+              "correctAnswers": [0],
+              "explanation": "Respect envers les parents et aînés.",
+              "id": "q6",
               "options": ["Piété filiale", "Trahison", "Paresse", "Colère"],
-              "correctAnswers": [0],
-              "explanation": "Respect envers les parents et aînés."
+              "question": "孝 (xiào) :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q01-07",
-              "type": "single_choice",
-              "question": "曲阜 (Qūfù) :",
+              "correctAnswers": [0],
+              "explanation": "Lieu de mémoire confucéenne (Shandong).",
+              "id": "q7",
               "options": [
                 "Ville liée à Confucius",
                 "Capitale actuelle",
                 "Port du sud",
                 "Désert"
               ],
-              "correctAnswers": [0],
-              "explanation": "Lieu de mémoire confucéenne (Shandong)."
+              "question": "曲阜 (Qūfù) :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q01-08",
-              "type": "single_choice",
-              "question": "有教无类 (yǒu jiào wú lèi) :",
+              "correctAnswers": [0],
+              "explanation": "Principe pédagogique célèbre.",
+              "id": "q8",
               "options": [
                 "Enseigner sans distinction de origine",
                 "Refuser d'enseigner",
                 "Enseigner seul aux riches",
                 "Interdire l'école"
               ],
-              "correctAnswers": [0],
-              "explanation": "Principe pédagogique célèbre."
+              "question": "有教无类 (yǒu jiào wú lèi) :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q01-09",
-              "type": "single_choice",
-              "question": "师者 (shī zhě) :",
+              "correctAnswers": [0],
+              "explanation": "Rôle respecté dans la tradition.",
+              "id": "q9",
               "options": [
                 "Le maître / enseignant",
                 "Le soldat",
                 "Le fermier",
                 "Le marchand"
               ],
-              "correctAnswers": [0],
-              "explanation": "Rôle respecté dans la tradition."
+              "question": "师者 (shī zhě) :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q01-10",
-              "type": "single_choice",
-              "question": "孔庙 (Kǒngmiào) :",
-              "options": ["Temple de Confucius", "Stade", "Gare", "Aéroport"],
               "correctAnswers": [0],
-              "explanation": "Lieu de culte et de commémoration."
+              "explanation": "Lieu de culte et de commémoration.",
+              "id": "q10",
+              "options": ["Temple de Confucius", "Stade", "Gare", "Aéroport"],
+              "question": "孔庙 (Kǒngmiào) :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Confucius et le ru"
         },
         {
           "id": "q02",
-          "order": 2,
-          "title": "Taoïsme et Lao Zi",
           "questions": [
             {
-              "id": "u2-q02-01",
-              "type": "multiple_choice",
-              "question": "《道德经》(Dàodéjīng) est lié à :",
+              "correctAnswers": [0, 1],
+              "explanation": "Texte fondateur du taoïsme autour du Dao.",
+              "id": "q1",
               "options": [
                 "Lao Zi (tradition)",
                 "La notion de Dao",
                 "Sun Tzu seul",
                 "Mao seul"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Texte fondateur du taoïsme autour du Dao."
+              "question": "《道德经》(Dàodéjīng) est lié à :",
+              "type": "multiple_choice"
             },
             {
-              "id": "u2-q02-02",
-              "type": "single_choice",
-              "question": "道 (Dào) :",
+              "correctAnswers": [0],
+              "explanation": "Concept central taoïste.",
+              "id": "q2",
               "options": [
                 "Voie / principe cosmique",
                 "Route asphaltée seule",
                 "Loi pénale",
                 "Monnaie"
               ],
-              "correctAnswers": [0],
-              "explanation": "Concept central taoïste."
+              "question": "道 (Dào) :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q02-03",
-              "type": "single_choice",
-              "question": "无为 (wúwéi) :",
+              "correctAnswers": [0],
+              "explanation": "Efficacité par la non-contrainte.",
+              "id": "q3",
               "options": [
                 "Agir sans forcer",
                 "Ne rien faire jamais",
                 "Guerre totale",
                 "Accumuler"
               ],
-              "correctAnswers": [0],
-              "explanation": "Efficacité par la non-contrainte."
+              "question": "无为 (wúwéi) :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q02-04",
-              "type": "single_choice",
-              "question": "老子 (Lǎozǐ) :",
+              "correctAnswers": [0],
+              "explanation": "Auteur légendaire du Daodejing.",
+              "id": "q4",
               "options": [
                 "Figure traditionnelle du taoïsme",
                 "Empereur Qin",
                 "Poète Tang",
                 "Général Han"
               ],
-              "correctAnswers": [0],
-              "explanation": "Auteur légendaire du Daodejing."
+              "question": "老子 (Lǎozǐ) :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q02-05",
-              "type": "single_choice",
-              "question": "阴阳 (yīnyáng) :",
+              "correctAnswers": [0],
+              "explanation": "Pensée des opposés complémentaires.",
+              "id": "q5",
               "options": [
                 "Complémentarité des forces",
                 "Deux villes",
                 "Deux monnaies",
                 "Deux examens"
               ],
-              "correctAnswers": [0],
-              "explanation": "Pensée des opposés complémentaires."
+              "question": "阴阳 (yīnyáng) :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q02-06",
-              "type": "single_choice",
-              "question": "庄子 (Zhuāngzǐ) :",
+              "correctAnswers": [0],
+              "explanation": "Auteur du Zhuangzi, texte classique.",
+              "id": "q6",
               "options": [
                 "Penseur taoïste",
                 "Confucius",
                 "Légiste",
                 "Peintre Ming"
               ],
-              "correctAnswers": [0],
-              "explanation": "Auteur du Zhuangzi, texte classique."
+              "question": "庄子 (Zhuāngzǐ) :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q02-07",
-              "type": "single_choice",
-              "question": "自然 (zìrán) :",
+              "correctAnswers": [0],
+              "explanation": "Idéal de laisser être le naturel.",
+              "id": "q7",
               "options": [
                 "Spontanéité de la nature",
                 "Artifice",
                 "Loi moderne",
                 "Guerre"
               ],
-              "correctAnswers": [0],
-              "explanation": "Idéal de laisser être le naturel."
+              "question": "自然 (zìrán) :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q02-08",
-              "type": "single_choice",
-              "question": "太上老君 (Tàishàng Lǎojūn) :",
+              "correctAnswers": [0],
+              "explanation": "Figure religieuse du taoïsme.",
+              "id": "q8",
               "options": [
                 "Divinité taoïste",
                 "Empereur",
                 "Professeur",
                 "Athlète"
               ],
-              "correctAnswers": [0],
-              "explanation": "Figure religieuse du taoïsme."
+              "question": "太上老君 (Tàishàng Lǎojūn) :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q02-09",
-              "type": "single_choice",
-              "question": "道教 (Dàojiào) :",
+              "correctAnswers": [0],
+              "explanation": "Tradition religieuse chinoise.",
+              "id": "q9",
               "options": [
                 "Religion taoïste",
                 "Confucianisme",
                 "Christianisme",
                 "Islam"
               ],
-              "correctAnswers": [0],
-              "explanation": "Tradition religieuse chinoise."
+              "question": "道教 (Dàojiào) :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q02-10",
-              "type": "single_choice",
-              "question": "太极 (tàijí) :",
+              "correctAnswers": [0],
+              "explanation": "Symbole et pratique (Taiji quan).",
+              "id": "q10",
               "options": [
                 "Principe du grand ultimate",
                 "Nom d'un bus",
                 "Examen",
                 "Plat"
               ],
-              "correctAnswers": [0],
-              "explanation": "Symbole et pratique (Taiji quan)."
+              "question": "太极 (tàijí) :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Taoïsme et Lao Zi"
         },
         {
           "id": "q03",
-          "order": 3,
-          "title": "Calligraphie et encres",
           "questions": [
             {
-              "id": "u2-q03-01",
-              "type": "multiple_choice",
-              "question": "文房四宝 (wénfáng sì bǎo) comprend :",
+              "correctAnswers": [0, 1],
+              "explanation": "Les quatre trésors du lettré : pinceau, encre, papier, pierre.",
+              "id": "q1",
               "options": [
                 "Pinceau et encre",
                 "Papier et pierre à encre",
                 "Téléphone",
                 "Ordinateur"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Les quatre trésors du lettré : pinceau, encre, papier, pierre."
+              "question": "文房四宝 (wénfáng sì bǎo) comprend :",
+              "type": "multiple_choice"
             },
             {
-              "id": "u2-q03-02",
-              "type": "single_choice",
-              "question": "书法 (shūfǎ) :",
-              "options": ["Calligraphie", "Cuisine", "Danse", "Natation"],
               "correctAnswers": [0],
-              "explanation": "Art de l'écriture chinoise."
+              "explanation": "Art de l'écriture chinoise.",
+              "id": "q2",
+              "options": ["Calligraphie", "Cuisine", "Danse", "Natation"],
+              "question": "书法 (shūfǎ) :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q03-03",
-              "type": "single_choice",
-              "question": "楷书 (kǎishū) :",
+              "correctAnswers": [0],
+              "explanation": "Écriture standard lisible.",
+              "id": "q3",
               "options": [
                 "Style régulier",
                 "Style cursive seule",
                 "Style seal",
                 "Style latin"
               ],
-              "correctAnswers": [0],
-              "explanation": "Écriture standard lisible."
+              "question": "楷书 (kǎishū) :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q03-04",
-              "type": "single_choice",
-              "question": "王羲之 (Wáng Xīzhī) :",
+              "correctAnswers": [0],
+              "explanation": "Calligraphe célèbre (Jin).",
+              "id": "q4",
               "options": [
                 "Maître calligraphe",
                 "Général",
                 "Cuisinier",
                 "Chanteur pop"
               ],
-              "correctAnswers": [0],
-              "explanation": "Calligraphe célèbre (Jin)."
+              "question": "王羲之 (Wáng Xīzhī) :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q03-05",
-              "type": "single_choice",
-              "question": "宣纸 (xuānzhǐ) :",
+              "correctAnswers": [0],
+              "explanation": "Papier traditionnel pour peinture et calligraphie.",
+              "id": "q5",
               "options": ["Papier de Xuan", "Carton", "Plastique", "Métal"],
-              "correctAnswers": [0],
-              "explanation": "Papier traditionnel pour peinture et calligraphie."
+              "question": "宣纸 (xuānzhǐ) :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q03-06",
-              "type": "single_choice",
-              "question": "墨 (mò) :",
+              "correctAnswers": [0],
+              "explanation": "Encre de calligraphie.",
+              "id": "q6",
               "options": ["Encre", "Eau seule", "Huile", "Sable"],
-              "correctAnswers": [0],
-              "explanation": "Encre de calligraphie."
+              "question": "墨 (mò) :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q03-07",
-              "type": "single_choice",
-              "question": "碑 (bēi) :",
+              "correctAnswers": [0],
+              "explanation": "Support de texte commémoratif.",
+              "id": "q7",
               "options": ["Stèle gravée", "Pont", "Tour", "Train"],
-              "correctAnswers": [0],
-              "explanation": "Support de texte commémoratif."
+              "question": "碑 (bēi) :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q03-08",
-              "type": "single_choice",
-              "question": "临摹 (línmó) :",
+              "correctAnswers": [0],
+              "explanation": "Méthode d'apprentissage.",
+              "id": "q8",
               "options": [
                 "Copier un modèle",
                 "Inventer sans modèle",
                 "Effacer",
                 "Parler"
               ],
-              "correctAnswers": [0],
-              "explanation": "Méthode d'apprentissage."
+              "question": "临摹 (línmó) :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q03-09",
-              "type": "single_choice",
-              "question": "篆刻 (zhuànkè) :",
+              "correctAnswers": [0],
+              "explanation": "Art des cachets.",
+              "id": "q9",
               "options": [
                 "Gravure de sceaux",
                 "Peinture d'huile",
                 "Photo",
                 "Vidéo"
               ],
-              "correctAnswers": [0],
-              "explanation": "Art des cachets."
+              "question": "篆刻 (zhuànkè) :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q03-10",
-              "type": "single_choice",
-              "question": "行草 (xíngcǎo) :",
+              "correctAnswers": [0],
+              "explanation": "Entre régulier et cursive.",
+              "id": "q10",
               "options": [
                 "Style semi-cursif",
                 "Style seal",
                 "Style latin",
                 "Style numérique"
               ],
-              "correctAnswers": [0],
-              "explanation": "Entre régulier et cursive."
+              "question": "行草 (xíngcǎo) :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Calligraphie et encres"
         },
         {
           "id": "q04",
-          "order": 4,
-          "title": "Fêtes traditionnelles",
           "questions": [
             {
-              "id": "u2-q04-01",
-              "type": "multiple_choice",
-              "question": "春节 (Chūnjié) est :",
+              "correctAnswers": [0, 1],
+              "explanation": "Nouvel An chinois, temps de retrouvailles.",
+              "id": "q1",
               "options": [
                 "La fête du Nouvel An lunaire",
                 "Une fête familiale majeure",
                 "Halloween",
                 "Noël occidental"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Nouvel An chinois, temps de retrouvailles."
+              "question": "春节 (Chūnjié) est :",
+              "type": "multiple_choice"
             },
             {
-              "id": "u2-q04-02",
-              "type": "single_choice",
-              "question": "中秋节 (Zhōngqiūjié) :",
+              "correctAnswers": [0],
+              "explanation": "Lune pleine, gâteaux de lune.",
+              "id": "q2",
               "options": [
                 "Fête de la mi-automne",
                 "Fête du printemps",
                 "Fête du travail",
                 "Fête nationale seule"
               ],
-              "correctAnswers": [0],
-              "explanation": "Lune pleine, gâteaux de lune."
+              "question": "中秋节 (Zhōngqiūjié) :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q04-03",
-              "type": "single_choice",
-              "question": "端午节 (Duānwǔjié) :",
+              "correctAnswers": [0],
+              "explanation": "Commémoration de Qu Yuan.",
+              "id": "q3",
               "options": [
                 "Fête des bateaux-dragons",
                 "Fête des lanternes",
                 "Qingming",
                 "Double sept"
               ],
-              "correctAnswers": [0],
-              "explanation": "Commémoration de Qu Yuan."
+              "question": "端午节 (Duānwǔjié) :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q04-04",
-              "type": "single_choice",
-              "question": "清明节 (Qīngmíngjié) :",
+              "correctAnswers": [0],
+              "explanation": "Hommage aux ancêtres, sorties.",
+              "id": "q4",
               "options": [
                 "Fête de la pure clarté",
                 "Fête de la lune",
                 "Fête du feu",
                 "Fête du vent"
               ],
-              "correctAnswers": [0],
-              "explanation": "Hommage aux ancêtres, sorties."
+              "question": "清明节 (Qīngmíngjié) :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q04-05",
-              "type": "single_choice",
-              "question": "元宵节 (Yuánxiāojié) :",
+              "correctAnswers": [0],
+              "explanation": "Fin du cycle du Nouvel An.",
+              "id": "q5",
               "options": [
                 "Fête des lanternes",
                 "Fête du dragon seule",
                 "Fête du riz seule",
                 "Fête du ski"
               ],
-              "correctAnswers": [0],
-              "explanation": "Fin du cycle du Nouvel An."
+              "question": "元宵节 (Yuánxiāojié) :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q04-06",
-              "type": "single_choice",
-              "question": "红包 (hóngbāo) :",
+              "correctAnswers": [0],
+              "explanation": "Cadeau d'argent porte-bonheur.",
+              "id": "q6",
               "options": [
                 "Enveloppe rouge",
                 "Carte bleue",
                 "Ticket de métro",
                 "Passeport"
               ],
-              "correctAnswers": [0],
-              "explanation": "Cadeau d'argent porte-bonheur."
+              "question": "红包 (hóngbāo) :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q04-07",
-              "type": "single_choice",
-              "question": "团圆 (tuányuán) :",
+              "correctAnswers": [0],
+              "explanation": "Idéal des fêtes.",
+              "id": "q7",
               "options": [
                 "Retrouvailles familiales",
                 "Guerre",
                 "Exil",
                 "Commerce"
               ],
-              "correctAnswers": [0],
-              "explanation": "Idéal des fêtes."
+              "question": "团圆 (tuányuán) :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q04-08",
-              "type": "single_choice",
-              "question": "年画 (niánhuà) :",
+              "correctAnswers": [0],
+              "explanation": "Imprimés décoratifs.",
+              "id": "q8",
               "options": [
                 "Estampe du Nouvel An",
                 "Photo d'identité",
                 "Carte métro",
                 "Menu"
               ],
-              "correctAnswers": [0],
-              "explanation": "Imprimés décoratifs."
+              "question": "年画 (niánhuà) :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q04-09",
-              "type": "single_choice",
-              "question": "春联 (chūnlián) :",
+              "correctAnswers": [0],
+              "explanation": "Distiques sur le portail.",
+              "id": "q9",
               "options": [
                 "Couplets du Nouvel An",
                 "Poème du Tang seul",
                 "Contrat",
                 "Facture"
               ],
-              "correctAnswers": [0],
-              "explanation": "Distiques sur le portail."
+              "question": "春联 (chūnlián) :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q04-10",
-              "type": "single_choice",
-              "question": "腊八 (Làbā) :",
+              "correctAnswers": [0],
+              "explanation": "Prélude au Nouvel An.",
+              "id": "q10",
               "options": [
                 "Fête du congee du 8e jour du 12e mois",
                 "Fête du dragon",
                 "Fête du milieu de l'été",
                 "Fête du printemps seule"
               ],
-              "correctAnswers": [0],
-              "explanation": "Prélude au Nouvel An."
+              "question": "腊八 (Làbā) :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Fêtes traditionnelles"
         },
         {
           "id": "q05",
-          "order": 5,
-          "title": "Grande Muraille et patrimoine",
           "questions": [
             {
-              "id": "u2-q05-01",
-              "type": "multiple_choice",
-              "question": "长城 (Chángchéng) évoque :",
+              "correctAnswers": [0, 1],
+              "explanation": "Ouvrage défensif devenu emblème.",
+              "id": "q1",
               "options": [
                 "Muraille de défense",
                 "Symbole national",
                 "Un fleuve",
                 "Un aéroport"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Ouvrage défensif devenu emblème."
+              "question": "长城 (Chángchéng) évoque :",
+              "type": "multiple_choice"
             },
             {
-              "id": "u2-q05-02",
-              "type": "single_choice",
-              "question": "八达岭 (Bādálǐng) :",
+              "correctAnswers": [0],
+              "explanation": "Site fréquent près de Pékin.",
+              "id": "q2",
               "options": [
                 "Section touristique connue",
                 "Mer",
                 "Désert seul",
                 "Île"
               ],
-              "correctAnswers": [0],
-              "explanation": "Site fréquent près de Pékin."
+              "question": "八达岭 (Bādálǐng) :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q05-03",
-              "type": "single_choice",
-              "question": "烽火台 (fēnghuǒtái) :",
+              "correctAnswers": [0],
+              "explanation": "Alerte par feu fumée.",
+              "id": "q3",
               "options": [
                 "Tour de signalisation",
                 "Restaurant",
                 "Théâtre",
                 "Stade"
               ],
-              "correctAnswers": [0],
-              "explanation": "Alerte par feu fumée."
+              "question": "烽火台 (fēnghuǒtái) :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q05-04",
-              "type": "single_choice",
-              "question": "秦始皇 (Qín Shǐhuáng) :",
+              "correctAnswers": [0],
+              "explanation": "Dynastie Qin, unification.",
+              "id": "q4",
               "options": [
                 "Premier empereur unificateur",
                 "Poète Song",
                 "Calligraphe Tang",
                 "Chanteur"
               ],
-              "correctAnswers": [0],
-              "explanation": "Dynastie Qin, unification."
+              "question": "秦始皇 (Qín Shǐhuáng) :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q05-05",
-              "type": "single_choice",
-              "question": "兵马俑 (bīngmǎyǒng) :",
+              "correctAnswers": [0],
+              "explanation": "Tombe près de Xi'an.",
+              "id": "q5",
               "options": [
                 "Armée en terre cuite",
                 "Mur peint",
                 "Pont",
                 "Pagode seule"
               ],
-              "correctAnswers": [0],
-              "explanation": "Tombe près de Xi'an."
+              "question": "兵马俑 (bīngmǎyǒng) :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q05-06",
-              "type": "single_choice",
-              "question": "故宫 (Gùgōng) :",
+              "correctAnswers": [0],
+              "explanation": "Palais impérial à Pékin.",
+              "id": "q6",
               "options": [
                 "Cité interdite",
                 "Grande Muraille",
                 "Temple du Ciel seul",
                 "Port de Shanghai"
               ],
-              "correctAnswers": [0],
-              "explanation": "Palais impérial à Pékin."
+              "question": "故宫 (Gùgōng) :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q05-07",
-              "type": "single_choice",
-              "question": "天坛 (Tiāntán) :",
+              "correctAnswers": [0],
+              "explanation": "Rites impériaux du solstice.",
+              "id": "q7",
               "options": ["Temple du Ciel", "Mur", "Gare", "Usine"],
-              "correctAnswers": [0],
-              "explanation": "Rites impériaux du solstice."
+              "question": "天坛 (Tiāntán) :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q05-08",
-              "type": "single_choice",
-              "question": "世界遗产 (shìjiè yíchǎn) sur un panneau :",
+              "correctAnswers": [0],
+              "explanation": "Reconnaissance internationale.",
+              "id": "q8",
               "options": [
                 "Classement UNESCO",
                 "Publicité",
                 "Menu",
                 "Horaire bus"
               ],
-              "correctAnswers": [0],
-              "explanation": "Reconnaissance internationale."
+              "question": "世界遗产 (shìjiè yíchǎn) sur un panneau :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q05-09",
-              "type": "single_choice",
-              "question": "修复 (xiūfù) :",
+              "correctAnswers": [0],
+              "explanation": "Travaux de conservation.",
+              "id": "q9",
               "options": ["Restauration", "Destruction", "Vente", "Location"],
-              "correctAnswers": [0],
-              "explanation": "Travaux de conservation."
+              "question": "修复 (xiūfù) :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q05-10",
-              "type": "single_choice",
-              "question": "游客请勿攀爬 :",
+              "correctAnswers": [0],
+              "explanation": "Consigne de protection du site.",
+              "id": "q10",
               "options": [
                 "Ne pas escalader",
                 "Escalader librement",
                 "Nager",
                 "Camping"
               ],
-              "correctAnswers": [0],
-              "explanation": "Consigne de protection du site."
+              "question": "游客请勿攀爬 :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Grande Muraille et patrimoine"
         },
         {
           "id": "q06",
-          "order": 6,
-          "title": "Cuisine et civilisation",
           "questions": [
             {
-              "id": "u2-q06-01",
-              "type": "multiple_choice",
-              "question": "八大菜系 (bā dà càixì) renvoie à :",
+              "correctAnswers": [0, 1],
+              "explanation": "Grandes familles de cuisine chinoise.",
+              "id": "q1",
               "options": [
                 "Traditions culinaires régionales",
                 "Diversité gastronomique",
                 "Huit sports",
                 "Huit langues"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Grandes familles de cuisine chinoise."
+              "question": "八大菜系 (bā dà càixì) renvoie à :",
+              "type": "multiple_choice"
             },
             {
-              "id": "u2-q06-02",
-              "type": "single_choice",
-              "question": "饺子 (jiǎozi) :",
+              "correctAnswers": [0],
+              "explanation": "Plat du Nouvel An.",
+              "id": "q2",
               "options": [
                 "Raviolis",
                 "Riz seul",
                 "Soupe seule",
                 "Salade seule"
               ],
-              "correctAnswers": [0],
-              "explanation": "Plat du Nouvel An."
+              "question": "饺子 (jiǎozi) :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q06-03",
-              "type": "single_choice",
-              "question": "筷子 (kuàizi) :",
+              "correctAnswers": [0],
+              "explanation": "Ustensile principal.",
+              "id": "q3",
               "options": [
                 "Baguettes",
                 "Fourchette",
                 "Couteau",
                 "Cuillère seule"
               ],
-              "correctAnswers": [0],
-              "explanation": "Ustensile principal."
+              "question": "筷子 (kuàizi) :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q06-04",
-              "type": "single_choice",
-              "question": "茶文化 (chá wénhuà) :",
+              "correctAnswers": [0],
+              "explanation": "Rituel social et historique.",
+              "id": "q4",
               "options": [
                 "Culture du thé",
                 "Culture du café seule",
                 "Culture du vin seule",
                 "Culture du lait"
               ],
-              "correctAnswers": [0],
-              "explanation": "Rituel social et historique."
+              "question": "茶文化 (chá wénhuà) :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q06-05",
-              "type": "single_choice",
-              "question": "四川菜 (Sìchuān cài) :",
+              "correctAnswers": [0],
+              "explanation": "Réputation de piment et poivre.",
+              "id": "q5",
               "options": [
                 "Cuisine épicée",
                 "Cuisine sans sel",
                 "Cuisine sucrée seule",
                 "Cuisine froide seule"
               ],
-              "correctAnswers": [0],
-              "explanation": "Réputation de piment et poivre."
+              "question": "四川菜 (Sìchuān cài) :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q06-06",
-              "type": "single_choice",
-              "question": "团圆饭 (tuányuán fàn) :",
+              "correctAnswers": [0],
+              "explanation": "Repas du Nouvel An.",
+              "id": "q6",
               "options": [
                 "Repas de retrouvailles",
                 "Petit-déjeuner seul",
                 "Goûter",
                 "Picnic seul"
               ],
-              "correctAnswers": [0],
-              "explanation": "Repas du Nouvel An."
+              "question": "团圆饭 (tuányuán fàn) :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q06-07",
-              "type": "single_choice",
-              "question": "五味 (wǔwèi) :",
+              "correctAnswers": [0],
+              "explanation": "Sucré, acide, amer, salé, piquant.",
+              "id": "q7",
               "options": [
                 "Cinq saveurs",
                 "Cinq couleurs seules",
                 "Cinq villes",
                 "Cinq montagnes"
               ],
-              "correctAnswers": [0],
-              "explanation": "Sucré, acide, amer, salé, piquant."
+              "question": "五味 (wǔwèi) :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q06-08",
-              "type": "single_choice",
-              "question": "火候 (huǒhòu) :",
+              "correctAnswers": [0],
+              "explanation": "Compétence culinaire clé.",
+              "id": "q8",
               "options": [
                 "Maîtrise du feu",
                 "Type de riz",
                 "Nom de restaurant",
                 "Ticket"
               ],
-              "correctAnswers": [0],
-              "explanation": "Compétence culinaire clé."
+              "question": "火候 (huǒhòu) :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q06-09",
-              "type": "single_choice",
-              "question": "点心 (diǎnxin) :",
+              "correctAnswers": [0],
+              "explanation": "Cantonese dim sum connu.",
+              "id": "q9",
               "options": [
                 "Dim sum / collations",
                 "Plat principal unique",
                 "Boisson seule",
                 "Dessert occidental seul"
               ],
-              "correctAnswers": [0],
-              "explanation": "Cantonese dim sum connu."
+              "question": "点心 (diǎnxin) :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q06-10",
-              "type": "single_choice",
-              "question": "满汉全席 (mǎn Hàn quánxí) :",
+              "correctAnswers": [0],
+              "explanation": "Symbole de somptuosité culinaire.",
+              "id": "q10",
               "options": [
                 "Banquet impérial légendaire",
                 "Fast-food",
                 "Menu vegan seul",
                 "Menu enfant"
               ],
-              "correctAnswers": [0],
-              "explanation": "Symbole de somptuosité culinaire."
+              "question": "满汉全席 (mǎn Hàn quánxí) :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Cuisine et civilisation"
         },
         {
           "id": "q07",
-          "order": 7,
-          "title": "Opéra et arts scéniques",
           "questions": [
             {
-              "id": "u2-q07-01",
-              "type": "multiple_choice",
-              "question": "京剧 (Jīngjù) est :",
+              "correctAnswers": [0, 1],
+              "explanation": "Théâtre traditionnel avec codes masqués.",
+              "id": "q1",
               "options": [
                 "Opéra de Pékin",
                 "Art mêlant chant et gestuelle",
                 "Basketball",
                 "Cinéma seul"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Théâtre traditionnel avec codes masqués."
+              "question": "京剧 (Jīngjù) est :",
+              "type": "multiple_choice"
             },
             {
-              "id": "u2-q07-02",
-              "type": "single_choice",
-              "question": "脸谱 (liǎnpǔ) :",
-              "options": ["Masques de rôles", "Menus", "Cartes", "Photos ID"],
               "correctAnswers": [0],
-              "explanation": "Couleurs = caractère du personnage."
+              "explanation": "Couleurs = caractère du personnage.",
+              "id": "q2",
+              "options": ["Masques de rôles", "Menus", "Cartes", "Photos ID"],
+              "question": "脸谱 (liǎnpǔ) :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q07-03",
-              "type": "single_choice",
-              "question": "梅兰芳 (Méi Lánfāng) :",
+              "correctAnswers": [0],
+              "explanation": "Maître du rôle dan (femme).",
+              "id": "q3",
               "options": [
                 "Artiste d'opéra célèbre",
                 "Général",
                 "Calligraphe seul",
                 "Peintre seul"
               ],
-              "correctAnswers": [0],
-              "explanation": "Maître du rôle dan (femme)."
+              "question": "梅兰芳 (Méi Lánfāng) :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q07-04",
-              "type": "single_choice",
-              "question": "武生 (wǔshēng) :",
+              "correctAnswers": [0],
+              "explanation": "Personnage guerrier.",
+              "id": "q4",
               "options": [
                 "Rôle martial masculin",
                 "Rôle comique seul",
                 "Rôle vieillard seul",
                 "Chef d'orchestre"
               ],
-              "correctAnswers": [0],
-              "explanation": "Personnage guerrier."
+              "question": "武生 (wǔshēng) :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q07-05",
-              "type": "single_choice",
-              "question": "二胡 (èrhú) :",
+              "correctAnswers": [0],
+              "explanation": "Viole à deux cordes.",
+              "id": "q5",
               "options": [
                 "Instrument à cordes",
                 "Tambour seul",
                 "Flûte seule",
                 "Piano"
               ],
-              "correctAnswers": [0],
-              "explanation": "Viole à deux cordes."
+              "question": "二胡 (èrhú) :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q07-06",
-              "type": "single_choice",
-              "question": "昆曲 (Kūnqǔ) :",
+              "correctAnswers": [0],
+              "explanation": "Forme ancienne du Jiangsu.",
+              "id": "q6",
               "options": ["Opéra Kun", "Opéra cantonais seul", "Jazz", "Rock"],
-              "correctAnswers": [0],
-              "explanation": "Forme ancienne du Jiangsu."
+              "question": "昆曲 (Kūnqǔ) :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q07-07",
-              "type": "single_choice",
-              "question": "戏台 (xìtái) :",
+              "correctAnswers": [0],
+              "explanation": "Estrade de représentation.",
+              "id": "q7",
               "options": ["Scène de théâtre", "Gare", "Port", "Usine"],
-              "correctAnswers": [0],
-              "explanation": "Estrade de représentation."
+              "question": "戏台 (xìtái) :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q07-08",
-              "type": "single_choice",
-              "question": "亮相 (liàngxiàng) :",
+              "correctAnswers": [0],
+              "explanation": "Moment de présentation du personnage.",
+              "id": "q8",
               "options": [
                 "Pose théâtrale",
                 "Sortie de secours",
                 "Ticket",
                 "Pause"
               ],
-              "correctAnswers": [0],
-              "explanation": "Moment de présentation du personnage."
+              "question": "亮相 (liàngxiàng) :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q07-09",
-              "type": "single_choice",
-              "question": "唱念做打 (chàng niàn zuò dǎ) :",
+              "correctAnswers": [0],
+              "explanation": "Chant, récitatif, gestuelle, combat.",
+              "id": "q9",
               "options": [
                 "Quatre techniques scéniques",
                 "Quatre plats",
                 "Quatre villes",
                 "Quatre examens"
               ],
-              "correctAnswers": [0],
-              "explanation": "Chant, récitatif, gestuelle, combat."
+              "question": "唱念做打 (chàng niàn zuò dǎ) :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q07-10",
-              "type": "single_choice",
-              "question": "非遗 (fēiyí) :",
+              "correctAnswers": [0],
+              "explanation": "Abbreviation de 非物质文化遗产.",
+              "id": "q10",
               "options": [
                 "Patrimoine culturel immatériel",
                 "Brevet industriel",
                 "Billet",
                 "Carte SIM"
               ],
-              "correctAnswers": [0],
-              "explanation": "Abbreviation de 非物质文化遗产."
+              "question": "非遗 (fēiyí) :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Opéra et arts scéniques"
         },
         {
           "id": "q08",
-          "order": 8,
-          "title": "Dynasties et repères",
           "questions": [
             {
-              "id": "u2-q08-01",
-              "type": "multiple_choice",
-              "question": "唐朝 (Tángcháo) est associée à :",
+              "correctAnswers": [0, 1],
+              "explanation": "Dynastie florissante (618–907).",
+              "id": "q1",
               "options": [
                 "Apogée culturel",
                 "Poésie et Chang'an",
                 "Empire romain",
                 "Empire ottoman"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Dynastie florissante (618–907)."
+              "question": "唐朝 (Tángcháo) est associée à :",
+              "type": "multiple_choice"
             },
             {
-              "id": "u2-q08-02",
-              "type": "single_choice",
-              "question": "宋朝 (Sòngcháo) :",
+              "correctAnswers": [0],
+              "explanation": "Innovations et urbanisation.",
+              "id": "q2",
               "options": [
                 "Prospérité économique et arts",
                 "Dynastie Qin",
                 "Dynastie Yuan seule",
                 "Dynastie contemporaine"
               ],
-              "correctAnswers": [0],
-              "explanation": "Innovations et urbanisation."
+              "question": "宋朝 (Sòngcháo) :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q08-03",
-              "type": "single_choice",
-              "question": "李白 (Lǐ Bái) :",
+              "correctAnswers": [0],
+              "explanation": "Figure majeure de la poésie.",
+              "id": "q3",
               "options": ["Poète du Tang", "Général", "Empereur", "Marchand"],
-              "correctAnswers": [0],
-              "explanation": "Figure majeure de la poésie."
+              "question": "李白 (Lǐ Bái) :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q08-04",
-              "type": "single_choice",
-              "question": "杜甫 (Dù Fǔ) :",
+              "correctAnswers": [0],
+              "explanation": "Poète du « royaume poétique ».",
+              "id": "q4",
               "options": [
                 "Poète du Tang",
                 "Calligraphe seul",
                 "Peintre seul",
                 "Philosophe légiste"
               ],
-              "correctAnswers": [0],
-              "explanation": "Poète du « royaume poétique »."
+              "question": "杜甫 (Dù Fǔ) :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q08-05",
-              "type": "single_choice",
-              "question": "丝绸之路 (Sīchóu zhī lù) :",
+              "correctAnswers": [0],
+              "explanation": "Échanges Est-Ouest.",
+              "id": "q5",
               "options": [
                 "Routes commerciales",
                 "Autoroute moderne seule",
                 "Ligne de métro",
                 "Rivière"
               ],
-              "correctAnswers": [0],
-              "explanation": "Échanges Est-Ouest."
+              "question": "丝绸之路 (Sīchóu zhī lù) :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q08-06",
-              "type": "single_choice",
-              "question": "长安 (Cháng'ān) :",
+              "correctAnswers": [0],
+              "explanation": "Capitale Tang.",
+              "id": "q6",
               "options": [
                 "Ancienne capitale (Xi'an)",
                 "Shanghai",
                 "Hong Kong",
                 "Shenzhen"
               ],
-              "correctAnswers": [0],
-              "explanation": "Capitale Tang."
+              "question": "长安 (Cháng'ān) :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q08-07",
-              "type": "single_choice",
-              "question": "明朝 (Míngcháo) :",
+              "correctAnswers": [0],
+              "explanation": "1368–1644, Forbidden City.",
+              "id": "q7",
               "options": [
                 "Dynastie Ming",
                 "Dynastie Han seule",
                 "Dynastie Zhou seule",
                 "République"
               ],
-              "correctAnswers": [0],
-              "explanation": "1368–1644, Forbidden City."
+              "question": "明朝 (Míngcháo) :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q08-08",
-              "type": "single_choice",
-              "question": "郑和 (Zhèng Hé) :",
+              "correctAnswers": [0],
+              "explanation": "Expéditions maritimes Ming.",
+              "id": "q8",
               "options": [
                 "Amiral des voyages",
                 "Poète",
                 "Calligraphe",
                 "Moine seul"
               ],
-              "correctAnswers": [0],
-              "explanation": "Expéditions maritimes Ming."
+              "question": "郑和 (Zhèng Hé) :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q08-09",
-              "type": "single_choice",
-              "question": "辛亥革命 (Xīnhài Gémìng) :",
+              "correctAnswers": [0],
+              "explanation": "Fin de l'empire Qing.",
+              "id": "q9",
               "options": [
                 "Révolution de 1911",
                 "Révolution culturelle seule",
                 "Guerre froide",
                 "Réforme 1978 seule"
               ],
-              "correctAnswers": [0],
-              "explanation": "Fin de l'empire Qing."
+              "question": "辛亥革命 (Xīnhài Gémìng) :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q08-10",
-              "type": "single_choice",
-              "question": "中华人民共和国 (Zhōnghuá Rénmín Gònghéguó) :",
+              "correctAnswers": [0],
+              "explanation": "État fondé en 1949.",
+              "id": "q10",
               "options": [
                 "République populaire de Chine",
                 "Empire Qing",
                 "République de 1912 seule",
                 "Dynastie Tang"
               ],
-              "correctAnswers": [0],
-              "explanation": "État fondé en 1949."
+              "question": "中华人民共和国 (Zhōnghuá Rénmín Gònghéguó) :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Dynasties et repères"
         },
         {
           "id": "q09",
-          "order": 9,
-          "title": "Philosophie et société",
           "questions": [
             {
-              "id": "u2-q09-01",
-              "type": "multiple_choice",
-              "question": "孟子 (Mèngzǐ) défend :",
+              "correctAnswers": [0, 1],
+              "explanation": "Penseur confucéen, héritier de Confucius.",
+              "id": "q1",
               "options": [
                 "La nature humaine bonne",
                 "Le confucianisme développé",
                 "Le nihilisme",
                 "L'isolation totale"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Penseur confucéen, héritier de Confucius."
+              "question": "孟子 (Mèngzǐ) défend :",
+              "type": "multiple_choice"
             },
             {
-              "id": "u2-q09-02",
-              "type": "single_choice",
-              "question": "性善 (xìng shàn) :",
+              "correctAnswers": [0],
+              "explanation": "Thèse de Mencius.",
+              "id": "q2",
               "options": [
                 "Nature humaine bonne",
                 "Nature mauvaise",
                 "Sans nature",
                 "Nature animale seule"
               ],
-              "correctAnswers": [0],
-              "explanation": "Thèse de Mencius."
+              "question": "性善 (xìng shàn) :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q09-03",
-              "type": "single_choice",
-              "question": "荀子 (Xúnzǐ) :",
+              "correctAnswers": [0],
+              "explanation": "Nature humaine à éduquer.",
+              "id": "q3",
               "options": [
                 "Penseur légiste/confucianisant",
                 "Taoïste seul",
                 "Poète",
                 "Général"
               ],
-              "correctAnswers": [0],
-              "explanation": "Nature humaine à éduquer."
+              "question": "荀子 (Xúnzǐ) :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q09-04",
-              "type": "single_choice",
-              "question": "法家 (fǎjiā) :",
+              "correctAnswers": [0],
+              "explanation": "Importance de la loi et de l'État.",
+              "id": "q4",
               "options": [
                 "École légiste",
                 "École taoïste",
                 "École bouddhiste",
                 "École picturale"
               ],
-              "correctAnswers": [0],
-              "explanation": "Importance de la loi et de l'État."
+              "question": "法家 (fǎjiā) :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q09-05",
-              "type": "single_choice",
-              "question": "韩非 (Hán Fēi) :",
+              "correctAnswers": [0],
+              "explanation": "Textes sur le pouvoir et la loi.",
+              "id": "q5",
               "options": ["Penseur légiste", "Confucius", "Lao Zi", "Du Fu"],
-              "correctAnswers": [0],
-              "explanation": "Textes sur le pouvoir et la loi."
+              "question": "韩非 (Hán Fēi) :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q09-06",
-              "type": "single_choice",
-              "question": "和谐 (héxié) :",
+              "correctAnswers": [0],
+              "explanation": "Idéal politique et social moderne.",
+              "id": "q6",
               "options": ["Harmonie sociale", "Guerre", "Chaos", "Profit seul"],
-              "correctAnswers": [0],
-              "explanation": "Idéal politique et social moderne."
+              "question": "和谐 (héxié) :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q09-07",
-              "type": "single_choice",
-              "question": "中庸 (zhōngyōng) :",
+              "correctAnswers": [0],
+              "explanation": "Texte confucéen (Doctrine du mean).",
+              "id": "q7",
               "options": ["Juste milieu", "Extrême", "Révolution", "Anarchie"],
-              "correctAnswers": [0],
-              "explanation": "Texte confucéen (Doctrine du mean)."
+              "question": "中庸 (zhōngyōng) :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q09-08",
-              "type": "single_choice",
-              "question": "民本 (mínběn) :",
+              "correctAnswers": [0],
+              "explanation": "Idée politique traditionnelle.",
+              "id": "q8",
               "options": [
                 "Peuple comme base du pouvoir",
                 "Roi absolu seul",
                 "Marché seul",
                 "Armée seule"
               ],
-              "correctAnswers": [0],
-              "explanation": "Idée politique traditionnelle."
+              "question": "民本 (mínběn) :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q09-09",
-              "type": "single_choice",
-              "question": "选贤与能 (xuǎn xián yǔ néng) :",
+              "correctAnswers": [0],
+              "explanation": "Meritocratie idéalisée.",
+              "id": "q9",
               "options": [
                 "Choisir les capables",
                 "Hérédité seule",
                 "Hasard",
                 "Argent seul"
               ],
-              "correctAnswers": [0],
-              "explanation": "Meritocratie idéalisée."
+              "question": "选贤与能 (xuǎn xián yǔ néng) :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q09-10",
-              "type": "single_choice",
-              "question": "克己复礼 (kè jǐ fù lǐ) :",
+              "correctAnswers": [0],
+              "explanation": "Programme moral confucéen.",
+              "id": "q10",
               "options": [
                 "Se maîtriser pour restaurer les rites",
                 "Abandonner les rites",
                 "Guerre",
                 "Profit"
               ],
-              "correctAnswers": [0],
-              "explanation": "Programme moral confucéen."
+              "question": "克己复礼 (kè jǐ fù lǐ) :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Philosophie et société"
         },
         {
           "id": "q10",
-          "order": 10,
-          "title": "Modernité et identité",
           "questions": [
             {
-              "id": "u2-q10-01",
-              "type": "multiple_choice",
-              "question": "改革开放 (gǎigé kāifàng) renvoie à :",
+              "correctAnswers": [0, 1],
+              "explanation": "Politique lancée en 1978.",
+              "id": "q1",
               "options": [
                 "Réformes économiques",
                 "Ouverture internationale",
                 "Dynastie Tang",
                 "Révolution culturelle seule"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Politique lancée en 1978."
+              "question": "改革开放 (gǎigé kāifàng) renvoie à :",
+              "type": "multiple_choice"
             },
             {
-              "id": "u2-q10-02",
-              "type": "single_choice",
-              "question": "一带一路 (Yīdài Yīlù) :",
+              "correctAnswers": [0],
+              "explanation": "Connectivité et commerce.",
+              "id": "q2",
               "options": [
                 "Initiative des routes de la soie",
                 "Projet sportif seul",
                 "Projet agricole seul",
                 "Fête traditionnelle"
               ],
-              "correctAnswers": [0],
-              "explanation": "Connectivité et commerce."
+              "question": "一带一路 (Yīdài Yīlù) :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q10-03",
-              "type": "single_choice",
-              "question": "普通话 (pǔtōnghuà) :",
+              "correctAnswers": [0],
+              "explanation": "Langue commune enseignée.",
+              "id": "q3",
               "options": [
                 "Chinois standard",
                 "Dialecte cantonais seul",
                 "Anglais",
                 "Japonais"
               ],
-              "correctAnswers": [0],
-              "explanation": "Langue commune enseignée."
+              "question": "普通话 (pǔtōnghuà) :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q10-04",
-              "type": "single_choice",
-              "question": "简体字 (jiǎntǐzì) :",
+              "correctAnswers": [0],
+              "explanation": "Forme utilisée en RPC.",
+              "id": "q4",
               "options": [
                 "Caractères simplifiés",
                 "Caractères traditionnels seuls",
                 "Alphabet latin seul",
                 "Arabe"
               ],
-              "correctAnswers": [0],
-              "explanation": "Forme utilisée en RPC."
+              "question": "简体字 (jiǎntǐzì) :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q10-05",
-              "type": "single_choice",
-              "question": "繁体字 (fántǐzì) :",
+              "correctAnswers": [0],
+              "explanation": "Utilisés à Taiwan, Hong Kong, etc.",
+              "id": "q5",
               "options": [
                 "Caractères traditionnels",
                 "Caractères simplifiés seuls",
                 "Pinyin",
                 "Braille"
               ],
-              "correctAnswers": [0],
-              "explanation": "Utilisés à Taiwan, Hong Kong, etc."
+              "question": "繁体字 (fántǐzì) :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q10-06",
-              "type": "single_choice",
-              "question": "中国梦 (Zhōngguó mèng) :",
+              "correctAnswers": [0],
+              "explanation": "Discours de développement et fierté.",
+              "id": "q6",
               "options": [
                 "Projet de revitalisation nationale",
                 "Conte ancien",
                 "Opéra seul",
                 "Plat"
               ],
-              "correctAnswers": [0],
-              "explanation": "Discours de développement et fierté."
+              "question": "中国梦 (Zhōngguó mèng) :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q10-07",
-              "type": "single_choice",
-              "question": "高铁 (gāotiě) :",
+              "correctAnswers": [0],
+              "explanation": "Symbole de modernisation.",
+              "id": "q7",
               "options": ["Train à grande vitesse", "Bus", "Bateau", "Vélo"],
-              "correctAnswers": [0],
-              "explanation": "Symbole de modernisation."
+              "question": "高铁 (gāotiě) :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q10-08",
-              "type": "single_choice",
-              "question": "移动支付 (yídòng zhīfù) :",
+              "correctAnswers": [0],
+              "explanation": "Usage massif d'Alipay/WeChat Pay.",
+              "id": "q8",
               "options": [
                 "Paiement mobile",
                 "Paiement par chèque seul",
                 "Monnaie de cowrie",
                 "Troc"
               ],
-              "correctAnswers": [0],
-              "explanation": "Usage massif d'Alipay/WeChat Pay."
+              "question": "移动支付 (yídòng zhīfù) :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q10-09",
-              "type": "single_choice",
-              "question": "春节联欢晚会 (Chūnjié liánhuān wǎnhuì) :",
+              "correctAnswers": [0],
+              "explanation": "Émission phare du réveillon.",
+              "id": "q9",
               "options": [
                 "Gala TV du Nouvel An",
                 "Examen gaokao",
                 "Parlement",
                 "Match de foot"
               ],
-              "correctAnswers": [0],
-              "explanation": "Émission phare du réveillon."
+              "question": "春节联欢晚会 (Chūnjié liánhuān wǎnhuì) :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q10-10",
-              "type": "single_choice",
-              "question": "文化自信 (wénhuà zìxìn) :",
+              "correctAnswers": [0],
+              "explanation": "Valorisation du patrimoine et de l'identité.",
+              "id": "q10",
               "options": [
                 "Confiance dans la culture nationale",
                 "Rejet de toute tradition",
                 "Isolation",
                 "Guerre"
               ],
-              "correctAnswers": [0],
-              "explanation": "Valorisation du patrimoine et de l'identité."
+              "question": "文化自信 (wénhuà zìxìn) :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Modernité et identité"
         }
-      ]
+      ],
+      "title": "Un repère de civilisation"
     }
-  ]
+  ],
+  "year": "terminale"
 }

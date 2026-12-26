@@ -25,7 +25,7 @@ export function success(options?: CallbackPageOptions) {
     body: renderCard({
       status: "success",
       headline: "Authorization successful",
-      message: provider ? `mAI Code is now connected to ${escapeHtml(provider)}.` : "mAI Code is now authorized.",
+      message: provider ? `mAICLI is now connected to ${escapeHtml(provider)}.` : "mAICLI is now authorized.",
       footnote: "You can close this window.",
     }),
     script: options?.autoClose === false ? undefined : AUTO_CLOSE_SCRIPT,
@@ -40,10 +40,10 @@ export function error(detail: string, options?: CallbackPageOptions) {
       status: "error",
       headline: "Authorization failed",
       message: provider
-        ? `mAI Code couldn't finish connecting to ${escapeHtml(provider)}.`
-        : "mAI Code couldn't complete authorization.",
+        ? `mAICLI couldn't finish connecting to ${escapeHtml(provider)}.`
+        : "mAICLI couldn't complete authorization.",
       detail,
-      footnote: "Close this window and try again from mAI Code.",
+      footnote: "Close this window and try again from mAICLI.",
     }),
   })
 }
@@ -55,7 +55,7 @@ export function cancelled(options?: CallbackPageOptions) {
     body: renderCard({
       status: "cancelled",
       headline: "Authorization cancelled",
-      message: provider ? `You didn't connect mAI Code to ${escapeHtml(provider)}.` : "mAI Code wasn't connected.",
+      message: provider ? `You didn't connect mAICLI to ${escapeHtml(provider)}.` : "mAICLI wasn't connected.",
       footnote: "You can close this window.",
     }),
   })
@@ -114,7 +114,7 @@ function renderDocument(input: { title: string; body: string; script?: string })
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="noindex" />
-    <title>${escapeHtml(input.title)} · mAI Code</title>
+    <title>${escapeHtml(input.title)} · mAICLI</title>
     <style>${STYLES}</style>
   </head>
   <body>
@@ -130,8 +130,8 @@ function bootstrapScript(options: BootstrapOptions) {
 var TOKEN_URL=new URL(${scriptString(options.tokenPath)},window.location.origin).href;
 (function(){
   var card=document.getElementById("oc-card"),headline=document.getElementById("oc-headline"),message=document.getElementById("oc-message"),detail=document.getElementById("oc-detail"),footnote=document.getElementById("oc-footnote");
-  function fail(text){card.dataset.status="error";headline.textContent="Authorization failed";message.textContent=PROVIDER?("mAI Code couldn't finish connecting to "+PROVIDER+"."):"mAI Code couldn't complete authorization.";if(text){detail.textContent=text;detail.hidden=false}footnote.textContent="Close this window and try again from mAI Code."}
-  function ok(){card.dataset.status="success";headline.textContent="Authorization successful";message.textContent=PROVIDER?("mAI Code is now connected to "+PROVIDER+"."):"mAI Code is now authorized.";detail.hidden=true;footnote.textContent="You can close this window.";setTimeout(function(){try{window.close()}catch(e){}},2500)}
+  function fail(text){card.dataset.status="error";headline.textContent="Authorization failed";message.textContent=PROVIDER?("mAICLI couldn't finish connecting to "+PROVIDER+"."):"mAICLI couldn't complete authorization.";if(text){detail.textContent=text;detail.hidden=false}footnote.textContent="Close this window and try again from mAICLI."}
+  function ok(){card.dataset.status="success";headline.textContent="Authorization successful";message.textContent=PROVIDER?("mAICLI is now connected to "+PROVIDER+"."):"mAICLI is now authorized.";detail.hidden=true;footnote.textContent="You can close this window.";setTimeout(function(){try{window.close()}catch(e){}},2500)}
   try{
     var hash=new URLSearchParams((window.location.hash||"").slice(1));
     var search=new URLSearchParams(window.location.search||"");
@@ -197,8 +197,8 @@ const DARK_VARS = `
 
 const STYLES = `
   :root { color-scheme: light dark;${LIGHT_VARS}
-    --oc-font-sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-    --oc-font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+    --oc-font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --oc-font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
   }
   @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {${DARK_VARS} } }
   :root[data-theme="dark"] {${DARK_VARS} }
@@ -264,24 +264,18 @@ const STYLES = `
   @keyframes oc-spin { to { transform: rotate(360deg); } }
 `
 
-// mAI Code wordmark — same path geometry as packages/ui/src/components/logo.tsx (Logo).
-const WORDMARK = `<svg class="wordmark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 234 42" fill="none" aria-label="mAI Code" role="img">
-        <path d="M18 30H6V18H18V30Z" fill="var(--oc-icon-weak)" />
-        <path d="M18 12H6V30H18V12ZM24 36H0V6H24V36Z" fill="var(--oc-icon-base)" />
-        <path d="M48 30H36V18H48V30Z" fill="var(--oc-icon-weak)" />
-        <path d="M36 30H48V12H36V30ZM54 36H36V42H30V6H54V36Z" fill="var(--oc-icon-base)" />
-        <path d="M84 24V30H66V24H84Z" fill="var(--oc-icon-weak)" />
-        <path d="M84 24H66V30H84V36H60V6H84V24ZM66 18H78V12H66V18Z" fill="var(--oc-icon-base)" />
-        <path d="M108 36H96V18H108V36Z" fill="var(--oc-icon-weak)" />
-        <path d="M108 12H96V36H90V6H108V12ZM114 36H108V12H114V36Z" fill="var(--oc-icon-base)" />
-        <path d="M144 30H126V18H144V30Z" fill="var(--oc-icon-weak)" />
-        <path d="M144 12H126V30H144V36H120V6H144V12Z" fill="var(--oc-icon-strong)" />
-        <path d="M168 30H156V18H168V30Z" fill="var(--oc-icon-weak)" />
-        <path d="M168 12H156V30H168V12ZM174 36H150V6H174V36Z" fill="var(--oc-icon-strong)" />
-        <path d="M198 30H186V18H198V30Z" fill="var(--oc-icon-weak)" />
-        <path d="M198 12H186V30H198V12ZM204 36H180V6H198V0H204V36Z" fill="var(--oc-icon-strong)" />
-        <path d="M234 24V30H216V24H234Z" fill="var(--oc-icon-weak)" />
-        <path d="M216 12V18H228V12H216ZM234 24H216V30H234V36H210V6H234V24Z" fill="var(--oc-icon-strong)" />
+// mAICLI wordmark — 174×42 centré dans 234×42.
+const WORDMARK = `<svg class="wordmark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 174 42" fill="none" aria-label="mAICLI" role="img">
+        <path d="M6 18H12V36H6V18ZM18 18H24V36H18V18Z" fill="var(--oc-icon-weak)" />
+        <path d="M0 6H30V36H24V12H18V36H12V12H6V36H0V6Z" fill="var(--oc-icon-base)" />
+        <path d="M42 24H60V36H42V24Z" fill="var(--oc-icon-weak)" />
+        <path d="M36 6H66V36H60V24H42V36H36V6ZM42 12V18H60V12H42Z" fill="var(--oc-icon-base)" />
+        <path d="M72 6H90V12H84V30H90V36H72V30H78V12H72V6Z" fill="var(--oc-icon-base)" />
+        <path d="M102 12H120V30H102V12Z" fill="var(--oc-icon-weak)" />
+        <path d="M120 12H102V30H120V36H96V6H120V12Z" fill="var(--oc-icon-strong)" />
+        <path d="M132 12H150V30H132V12Z" fill="var(--oc-icon-weak)" />
+        <path d="M126 6H132V30H150V36H126V6Z" fill="var(--oc-icon-strong)" />
+        <path d="M156 6H174V12H168V30H174V36H156V30H162V12H156V6Z" fill="var(--oc-icon-strong)" />
       </svg>`
 
 const ICON_CHECK = `<svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" /><path d="m8.5 12.5 2.4 2.4 4.6-5.4" /></svg>`

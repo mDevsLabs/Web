@@ -115,7 +115,7 @@ export function PodcastCard({
 
   if (output?.error) {
     return (
-      <div className="w-[min(100%,450px)] rounded-xl border border-red-500/30 bg-red-500/10 px-3 py-2 text-xs text-red-600">
+      <div className="w-[min(100%,450px)] rounded-xl border border-destructive/30 bg-destructive/10 px-3 py-2 text-xs text-destructive">
         {output.error}
       </div>
     );
@@ -286,7 +286,7 @@ export function PodcastCard({
             .filter((s) => s.error)
             .map((seg, i) => (
               <p
-                className="rounded-lg bg-red-500/10 px-2 py-1 text-[11px] text-red-600"
+                className="rounded-lg bg-destructive/10 px-2 py-1 text-[11px] text-destructive"
                 key={`err-${i}`}
               >
                 Segment non synthétisé : {seg.error}

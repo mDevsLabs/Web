@@ -6,6 +6,7 @@
       content="width=device-width, initial-scale=1, viewport-fit=cover"
       name="viewport"
     >
+    <meta content="#09090b" name="theme-color">
     <title>mAI</title>
     <style>
     @font-face {
@@ -23,15 +24,19 @@
     html,
     body {
       height: 100%;
+      height: 100dvh;
       overflow: hidden;
-      background: #0a0a0a;
+      background: #09090b;
+      color: #f4f4f5;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      -webkit-tap-highlight-color: transparent;
     }
-    /* Fallback Web : si lancé hors Capacitor, affiche iframe plein écran */
     #app {
       display: block;
       width: 100vw;
-      height: 100vh;
-      background: #0a0a0a;
+      height: 100%;
+      height: 100dvh;
+      background: #09090b;
       border: 0;
     }
     .loader {
@@ -42,25 +47,92 @@
       gap: 16px;
       align-items: center;
       justify-content: center;
-      font-family: 'Inter', system-ui, sans-serif;
-      color: #fff;
-      background: #0a0a0a;
+      text-align: center;
+      padding:
+        calc(env(safe-area-inset-top) + 24px)
+        calc(env(safe-area-inset-right) + 24px)
+        calc(env(safe-area-inset-bottom) + 24px)
+        calc(env(safe-area-inset-left) + 24px);
+      background:
+        radial-gradient(circle at 50% 35%, rgba(255, 255, 255, 0.06), transparent 55%),
+        #09090b;
+      transition: opacity 0.25s ease;
+    }
+    .loader[hidden] {
+      display: none;
     }
     .loader img {
-      width: 96px;
-      height: 96px;
-      border-radius: 22px;
+      width: 84px;
+      height: 84px;
+      border-radius: 20px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
     }
-    .loader p {
-      font-size: 14px;
-      opacity: 0.6;
+    .loader-title {
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      color: #fafafa;
+    }
+    .loader-text {
+      max-width: 290px;
+      font-size: 13px;
+      line-height: 1.5;
+      color: #a1a1aa;
+    }
+    .spinner {
+      width: 22px;
+      height: 22px;
+      border: 2px solid rgba(255, 255, 255, 0.14);
+      border-top-color: #fafafa;
+      border-radius: 50%;
+      animation: mai-spin 0.8s linear infinite;
+    }
+    .retry-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 0 22px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: #fafafa;
+      color: #09090b;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .retry-btn:active {
+      transform: scale(0.98);
+    }
+    .retry-btn[hidden],
+    .spinner[hidden] {
+      display: none;
+    }
+    @keyframes mai-spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .spinner {
+        animation: none;
+      }
+      .loader {
+        transition: none;
+      }
     }
     </style>
   </head>
   <body>
-    <div class="loader" id="loader">
+    <div class="loader" id="loader" role="status" aria-live="polite">
       <img alt="mAI" onerror="this.style.display='none'" src="./icon.png">
-      <p>Chargement de mAI…</p>
+      <p class="loader-title" id="loader-title">mAI</p>
+      <div class="spinner" id="loader-spinner" aria-hidden="true"></div>
+      <p class="loader-text" id="loader-text">Chargement de mAI…</p>
+      <button class="retry-btn" hidden id="retry-btn" type="button">
+        Réessayer
+      </button>
     </div>
     <iframe
       allow="
@@ -78,27 +150,86 @@
     ></iframe>
     <script>
     "use strict";
-    // Hors Capacitor, on cache le loader quand l'iframe charge
+    const APP_URL = "https://mai-officiel.vercel.app";
     const iframe = document.getElementById("app");
     const loader = document.getElementById("loader");
-    iframe.addEventListener("load", () => (loader.style.display = "none"));
-    iframe.addEventListener(
-      "error",
-      () =>
-        (loader.innerHTML =
-          "<p>Impossible de charger mAI. Vérifiez votre connexion.</p>")
-    );
-    // Détection Capacitor : si présent, il chargera server.url directement et cette page ne sera pas utilisée
-    if (window.Capacitor) {
-      // Capacitor natif : les plugins sont dispos, on peut masquer la WebView fallback
-      loader.innerHTML = "<p>Ouverture de mAI…</p>";
+    const loaderTitle = document.getElementById("loader-title");
+    const loaderText = document.getElementById("loader-text");
+    const loaderSpinner = document.getElementById("loader-spinner");
+    const retryBtn = document.getElementById("retry-btn");
+
+    let loaded = false;
+    let timer = null;
+
+    function showLoading(message) {
+      loaded = false;
+      loader.hidden = false;
+      loaderSpinner.hidden = false;
+      retryBtn.hidden = true;
+      loaderTitle.textContent = "mAI";
+      loaderText.textContent = message || "Chargement de mAI…";
+      if (timer) clearTimeout(timer);
+      timer = setTimeout(() => {
+        if (!loaded) {
+          showError(
+            navigator.onLine
+              ? "La connexion met trop de temps à répondre. Vérifiez votre réseau puis réessayez."
+              : "Vous semblez hors ligne. Vérifiez votre connexion Internet puis réessayez."
+          );
+        }
+      }, 12000);
     }
-    // Timeout fallback
-    setTimeout(() => {
-      if (loader) {
-        loader.style.display = "none";
+
+    function showError(message) {
+      loader.hidden = false;
+      loaderSpinner.hidden = true;
+      retryBtn.hidden = false;
+      loaderTitle.textContent = "Connexion impossible";
+      loaderText.textContent = message;
+    }
+
+    function retryLoad() {
+      if (!navigator.onLine) {
+        showError("Vous semblez hors ligne. Activez votre connexion puis réessayez.");
+        return;
       }
-    }, 8000);
+      showLoading("Reconnexion à mAI…");
+      iframe.src = `${APP_URL}?_retry=${Date.now()}`;
+    }
+
+    iframe.addEventListener("load", () => {
+      if (!navigator.onLine) {
+        showError("Vous semblez hors ligne. Vérifiez votre connexion Internet.");
+        return;
+      }
+      loaded = true;
+      if (timer) clearTimeout(timer);
+      loader.hidden = true;
+    });
+
+    iframe.addEventListener("error", () => {
+      if (timer) clearTimeout(timer);
+      showError("Impossible de charger mAI. Vérifiez votre connexion Internet puis réessayez.");
+    });
+
+    retryBtn.addEventListener("click", retryLoad);
+    window.addEventListener("online", () => {
+      if (!loaded) retryLoad();
+    });
+    window.addEventListener("offline", () => {
+      if (!loaded) {
+        if (timer) clearTimeout(timer);
+        showError("Connexion Internet perdue. Rebranchez-vous pour continuer.");
+      }
+    });
+
+    if (!navigator.onLine) {
+      showError("Vous semblez hors ligne. Vérifiez votre connexion Internet puis réessayez.");
+    } else if (window.Capacitor) {
+      showLoading("Ouverture de mAI…");
+    } else {
+      showLoading("Chargement de mAI…");
+    }
     </script>
   </body>
 </html>

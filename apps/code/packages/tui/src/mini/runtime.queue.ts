@@ -10,7 +10,14 @@
 // Resolves when the footer closes and all in-flight work finishes.
 import { SessionMessage } from "@mdevs/mai-schema/session-message"
 import { Locale } from "../util/locale"
-import { isCompactCommand, isExitCommand, isNewCommand } from "./prompt.shared"
+import {
+  isCompactCommand,
+  isExitCommand,
+  isLoginCommand,
+  isLogoutCommand,
+  isNewCommand,
+  isUsageCommand,
+} from "./prompt.shared"
 import type { FooterApi, FooterEvent, RunDelivery, RunPrompt } from "./types"
 
 type Trace = {
@@ -25,6 +32,9 @@ export type QueueInput = {
   onAdmissionError?: (prompt: RunPrompt, error: unknown) => void | Promise<void>
   onNewSession?: () => void | Promise<void>
   onCompact?: () => void | Promise<void>
+  onUsage?: () => void | Promise<void>
+  onLogin?: () => void | Promise<void>
+  onLogout?: () => void | Promise<void>
   admit: (prompt: RunPrompt, delivery: RunDelivery, signal: AbortSignal) => Promise<void>
   settle: () => Promise<void>
   run: (prompt: RunPrompt, signal: AbortSignal, admitted: () => void) => Promise<void>
@@ -250,6 +260,21 @@ export async function runPromptQueue(input: QueueInput): Promise<void> {
 
     if (prompt.mode !== "shell" && isExitCommand(prompt.text)) {
       input.footer.close()
+      return
+    }
+
+    if (prompt.mode !== "shell" && isUsageCommand(prompt.text)) {
+      void input.onUsage?.()
+      return
+    }
+
+    if (prompt.mode !== "shell" && isLoginCommand(prompt.text)) {
+      void input.onLogin?.()
+      return
+    }
+
+    if (prompt.mode !== "shell" && isLogoutCommand(prompt.text)) {
+      void input.onLogout?.()
       return
     }
 

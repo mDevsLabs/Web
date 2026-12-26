@@ -1,6 +1,8 @@
 import { tool } from "ai";
 import { z } from "zod";
 import { getIntegrationProvider } from "@/lib/integrations/providers";
+import { redactMcpText } from "@/lib/mcp/redaction";
+import { wrapUntrustedContent } from "@/lib/security/untrusted-content";
 import type {
   PluginDefinition,
   PluginManifest,
@@ -204,6 +206,21 @@ function vercelGetDeployment(deps: PluginToolDeps) {
       });
       if (!result.ok) return { error: result.error };
       return {
+        connectorCard: {
+          badges: [String(result.data.state ?? result.data.readyState ?? "")],
+          kind: "vercel_deployment" as const,
+          meta: result.data.target ? String(result.data.target) : undefined,
+          provider: "Vercel",
+          subtitle: truncateText(metaMsg(result.data), 140) ?? undefined,
+          title: `${String(result.data.name ?? deploymentId)}`,
+          tone:
+            (result.data.state ?? result.data.readyState) === "ERROR"
+              ? ("destructive" as const)
+              : (result.data.state ?? result.data.readyState) === "READY"
+                ? ("success" as const)
+                : ("warning" as const),
+          url: result.data.url ? `https://${String(result.data.url)}` : null,
+        },
         deployment: {
           ...shapeDeployment(result.data),
           buildingAt: result.data.buildingAt,
@@ -251,7 +268,9 @@ function vercelDeploymentLogs(deps: PluginToolDeps) {
         .filter(Boolean)
         .reverse();
       return {
-        lines: lines.slice(-limit).map((line) => truncateText(line, 500)),
+        lines: lines
+          .slice(-limit)
+          .map((line) => wrapUntrustedContent(redactMcpText(line, 500), 560)),
         source: sourceRef(
           `${VERCEL_BASE}/v3/deployments/${deploymentId}/events`,
           "Journaux Vercel"
@@ -266,13 +285,95 @@ function vercelDeploymentLogs(deps: PluginToolDeps) {
   });
 }
 
+function metaMsg(deployment: Record<string, unknown>): string | undefined {
+  const meta = deployment.meta as { githubCommitMessage?: string } | undefined;
+  return meta?.githubCommitMessage;
+}
+
+function vercelListDomains(deps: PluginToolDeps) {
+  return tool({
+    description:
+      "Liste les domaines configurés sur un projet Vercel (lecture seule).",
+    execute: async ({ projectIdOrName }) => {
+      const token = await bearerFor(deps, "vercel");
+      if (!token.ok) return { error: token.error };
+      const result = await callAuthorized<{
+        domains?: Record<string, unknown>[];
+      }>({
+        accessToken: token.data,
+        base: VERCEL_BASE,
+        descriptor,
+        path: `/v9/projects/${encodeSegment(projectIdOrName)}/domains`,
+        signal: deps.signal,
+      });
+      if (!result.ok) return { error: result.error };
+      return {
+        domains: (result.data.domains ?? []).map((d) => ({
+          name: d.name,
+          redirect: d.redirect ?? null,
+          verified: Boolean(d.verified),
+        })),
+        source: sourceRef(
+          `${VERCEL_BASE}/v9/projects/${encodeSegment(projectIdOrName)}/domains`,
+          "Domaines Vercel"
+        ),
+      };
+    },
+    inputSchema: z.object({
+      projectIdOrName: z.string().min(1).max(120),
+    }),
+  });
+}
+
+function vercelRedeploy(deps: PluginToolDeps) {
+  return tool({
+    description:
+      "Relance un redéploiement Vercel à partir d'un déploiement existant. Approbation obligatoire (jamais de lecture/écriture de variables d'environnement).",
+    execute: async ({ deploymentId, projectName, target }) => {
+      const token = await bearerFor(deps, "vercel");
+      if (!token.ok) return { error: token.error };
+      const result = await callAuthorized<Record<string, unknown>>({
+        accessToken: token.data,
+        base: VERCEL_BASE,
+        body: JSON.stringify({
+          deploymentId,
+          name: projectName,
+          ...(target ? { target } : {}),
+        }),
+        descriptor,
+        method: "POST",
+        path: "/v13/deployments",
+        signal: deps.signal,
+      });
+      if (!result.ok) return { error: result.error };
+      return {
+        deployment: shapeDeployment(result.data),
+        redeployed: true,
+        source: sourceRef(
+          result.data.url
+            ? `https://${String(result.data.url)}`
+            : "https://vercel.com",
+          `Redéploiement ${projectName}`
+        ),
+      };
+    },
+    inputSchema: z.object({
+      deploymentId: z.string().min(3).max(120),
+      projectName: z.string().min(1).max(120),
+      target: z.enum(["production", "preview"]).optional(),
+    }),
+  });
+}
+
 export const vercelPlugin: PluginDefinition = {
   createTools: (deps) => ({
     vercelDeploymentLogs: vercelDeploymentLogs(deps),
     vercelGetDeployment: vercelGetDeployment(deps),
     vercelGetProject: vercelGetProject(deps),
     vercelListDeployments: vercelListDeployments(deps),
+    vercelListDomains: vercelListDomains(deps),
     vercelListProjects: vercelListProjects(deps),
+    vercelRedeploy: vercelRedeploy(deps),
   }),
   manifest: manifest as PluginManifest,
 };

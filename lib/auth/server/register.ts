@@ -1,14 +1,15 @@
 import "server-only";
 
 import bcrypt from "bcryptjs";
-import { checkPasswordPolicy } from "@/auth-password-policy";
-import { decideResend, normalizeResendAction } from "@/auth-resend-policy";
 import { syncAccountState } from "@/lib/auth/account-state";
+import { isStrictSixDigitCode } from "@/lib/auth/code-input";
 import {
   createOtpChallengeToken,
   verifyOtpChallengeToken,
 } from "@/lib/auth/otp-challenge";
 import { BCRYPT_ROUNDS } from "@/lib/auth/password-hashing";
+import { checkPasswordPolicy } from "@/lib/auth/password-policy";
+import { decideResend, normalizeResendAction } from "@/lib/auth/resend-policy";
 import {
   generateVerificationCode,
   regenerateVerificationCode,
@@ -16,7 +17,7 @@ import {
 } from "@/lib/auth/verification";
 import { dbReady, getRawClient } from "@/lib/db/queries/connection";
 import { sendVerificationEmail } from "@/lib/site/email";
-import { recordConnectedDevice, signUserToken } from "./session";
+import { signUserToken } from "./session";
 import type { AuthActionResult } from "./types";
 import { PROFILE_USERNAME_PATTERN } from "./validation";
 
@@ -66,7 +67,7 @@ export async function registerUser(params: {
   if (!sql) {
     return {
       code: "service_unavailable",
-      error: "Base de données indisponible.",
+      error: "Service momentanément indisponible.",
       success: false,
     };
   }
@@ -148,6 +149,14 @@ export async function verifyRegisterUser(params: {
     };
   }
 
+  if (!isStrictSixDigitCode(cleanCode)) {
+    return {
+      code: "invalid_code",
+      error: "Le code de vérification doit contenir exactement 6 chiffres.",
+      success: false,
+    };
+  }
+
   const passwordError = checkPasswordPolicy(password);
   if (passwordError) {
     return {
@@ -175,7 +184,7 @@ export async function verifyRegisterUser(params: {
   if (!sql) {
     return {
       code: "service_unavailable",
-      error: "Base de données indisponible.",
+      error: "Service momentanément indisponible.",
       success: false,
     };
   }
@@ -240,12 +249,6 @@ export async function verifyRegisterUser(params: {
     { tokenVersion: 0 }
   );
 
-  await recordConnectedDevice({
-    ip: params.ip || "Inconnue",
-    token,
-    userAgent: params.userAgent || "",
-    userId: newUserId,
-  });
   await syncAccountState(newUserId, {
     blocked: false,
     tokenVersion: 0,
@@ -296,7 +299,7 @@ export async function resendVerificationCodeUser(params: {
   if (!sql) {
     return {
       code: "service_unavailable",
-      error: "Base de données indisponible.",
+      error: "Service momentanément indisponible.",
       success: false,
     };
   }

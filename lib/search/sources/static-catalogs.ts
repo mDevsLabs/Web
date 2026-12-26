@@ -55,83 +55,125 @@ export const STATIC_AUDIO_MODELS: UpstreamModel[] = [
   },
 ];
 
-export const CODER_STATIC_ENTRIES = [
+/**
+ * Entrées historiques retirées (mAI Code et mAI CLI ne figurent plus dans la
+ * navigation ni dans la recherche globale mAI Web 1.0.0).
+ */
+export const CODER_STATIC_ENTRIES: Array<{
+  description: string;
+  href: string;
+  id: string;
+  meta: string;
+  title: string;
+}> = [];
+
+export const CLI_STATIC_ENTRIES: Array<{
+  description: string;
+  href: string;
+  id: string;
+  meta: string;
+  title: string;
+}> = [];
+
+export const SETTINGS_STATIC_ENTRIES: Array<{
+  description: string;
+  href: string;
+  id: string;
+  keywords: string;
+  meta: string;
+  title: string;
+}> = [
   {
     description:
-      "Atelier de développement natif avec agent de code autonome, terminaux PTY et Git intégré.",
-    href: "/coder",
-    id: "coder-home",
-    meta: "Espace de code",
-    title: "mAI Code (Atelier de code IA)",
+      "Thème clair/sombre, modèle par défaut, niveau de réflexion et menu favori.",
+    href: "/settings?tab=preferences",
+    id: "settings-preferences",
+    keywords: "theme sombre clair dark mode modele reflexion apparence",
+    meta: "Paramètres",
+    title: "Préférences & Apparence",
   },
   {
     description:
-      "Revue de diff multi-fichiers, outils LSP/MCP et exécution locale connectée au compte mAI.",
-    href: "/coder",
-    id: "coder-monaco",
-    meta: "Agent & LSP/MCP",
-    title: "Diff multi-fichiers, LSP & MCP",
+      "Gérer vos préférences de confidentialité, sécurité 2FA, sessions et mot de passe.",
+    href: "/settings?tab=security",
+    id: "settings-security",
+    keywords: "securite 2fa totp session mot de passe compte",
+    meta: "Paramètres",
+    title: "Sécurité & Sessions",
   },
   {
     description:
-      "Agent autonome mAI Code pour le refactoring, les tests et l'assistance logicielle sous quota mAI.",
-    href: "/coder",
-    id: "coder-agent",
-    meta: "Agent mAI Code",
-    title: "Agent autonome mAI Code",
+      "Consulter, modifier ou effacer les souvenirs persistés par mAI.",
+    href: "/settings?tab=memory",
+    id: "settings-memory",
+    keywords: "memoire souvenirs contexte personnalisation",
+    meta: "Paramètres",
+    title: "Mémoire IA",
   },
   {
     description:
-      "Téléchargement de mAI Code et mAI CLI pour macOS, Linux et Windows via mAI Desktop.",
-    href: "/coder",
-    id: "coder-download",
-    meta: "Téléchargement",
-    title: "Télécharger mAI Code & mAI CLI",
+      "Régler les notifications mAI, alertes d'actualités et notifications Vibe.",
+    href: "/settings?tab=notifications",
+    id: "settings-notifications",
+    keywords: "notifications alertes cloche actualites vibe",
+    meta: "Paramètres",
+    title: "Notifications",
+  },
+  {
+    description:
+      "Connecter et superviser vos machines locales mAI CLI / exécution distante.",
+    href: "/settings?tab=devices",
+    id: "settings-devices",
+    keywords: "appareils devices cli machine distante code",
+    meta: "Paramètres",
+    title: "Appareils connectés",
+  },
+  {
+    description:
+      "Consulter votre consommation hebdomadaire de jetons, quotas et statistiques.",
+    href: "/settings/statistiques",
+    id: "settings-stats",
+    keywords: "statistiques usage quotas tokens forfait consommation",
+    meta: "Paramètres",
+    title: "Statistiques & Quotas",
+  },
+  {
+    description:
+      "Configurer les règles, l'autonomie et les modèles du mode Agent.",
+    href: "/settings/agent",
+    id: "settings-agent",
+    keywords: "agent autonome reflexion outils permissions",
+    meta: "Paramètres",
+    title: "Paramètres du mode Agent",
+  },
+  {
+    description:
+      "Écouter les pistes mAI Music, créer des playlists et lancer des mix radio.",
+    href: "/music",
+    id: "app-music",
+    keywords: "music musique pistes playlists mix radio ecouter",
+    meta: "Application",
+    title: "mAI Music",
+  },
+  {
+    description:
+      "Explorer les plugins, connecteurs, serveurs MCP, skills et apps communautaires.",
+    href: "/tools",
+    id: "app-tools",
+    keywords: "outils tools plugins mcp skills extensions",
+    meta: "Application",
+    title: "Catalogue d'Outils",
+  },
+  {
+    description:
+      "Planifier des tâches récurrentes, rappels et automatisations mAI.",
+    href: "/planning",
+    id: "app-planning",
+    keywords: "planning planification taches rappels cron",
+    meta: "Application",
+    title: "Planification & Tâches",
   },
 ];
-
-/**
- * mAI Code : espace de développement et agent terminal.
- */
-
-export const CLI_STATIC_ENTRIES = [
-  {
-    description:
-      "Agent de code terminal `mai` avec connexion OTP mAI unique et quota hebdomadaire partagé.",
-    href: "/coder#cli",
-    id: "cli-intro",
-    meta: "Outil Terminal",
-    title: "mAI CLI (`mai`)",
-  },
-  {
-    description:
-      "Installation via npm install -g @mdevs/cli ou directement depuis le terminal intégré de mAI Desktop.",
-    href: "/coder#cli",
-    id: "cli-install-npm",
-    meta: "Installation",
-    title: "Installer mAI CLI (@mdevs/cli)",
-  },
-  {
-    description:
-      "Authentification unique OTP/2FA via `mai login` ou transmission automatique de session depuis mAI Desktop.",
-    href: "/coder#cli",
-    id: "cli-auth",
-    meta: "Connexion mAI",
-    title: "Connexion OTP & Quota (`mai login` / `mai usage`)",
-  },
-  {
-    description:
-      "Mise à jour intégrée vers les releases GitHub mDevsLabs/Web via `mai update` ou `/update`.",
-    href: "/coder#cli",
-    id: "cli-update",
-    meta: "Mise à jour",
-    title: "Mise à jour mAI CLI (`mai update`)",
-  },
-];
-
-/**
- * mAI CLI : documentation des commandes terminal et scripts.
- */
 
 export const QUIZZLY_STATIC_ENTRIES = [
   {
@@ -155,8 +197,32 @@ export const QUIZZLY_STATIC_ENTRIES = [
       "Votre tuteur personnel d'intelligence artificielle : posez vos questions et analysez vos erreurs.",
     href: "/quizzly/coach",
     id: "quizzly-coach",
-    meta: "Coach Personnel IA",
-    title: "Quizzly — Coach IA",
+    meta: "Assistant IA",
+    title: "Quizzly — May",
+  },
+  {
+    description:
+      "Importez vos cours PDF, DOCX ou notes et générez automatiquement des quiz et fiches de synthèse.",
+    href: "/quizzly/cours",
+    id: "quizzly-cours",
+    meta: "Import de cours",
+    title: "Quizzly — Mes cours",
+  },
+  {
+    description:
+      "Flashcards à répétition espacée (SRS) générées depuis vos fiches de synthèse et cours importés.",
+    href: "/quizzly/revisions",
+    id: "quizzly-revisions",
+    meta: "Révisions SRS",
+    title: "Quizzly — Révisions SRS",
+  },
+  {
+    description:
+      "Simulez un Brevet blanc, Bac blanc ou quiz de rattrapage ciblé sur vos erreurs.",
+    href: "/quizzly/examens",
+    id: "quizzly-examens",
+    meta: "Examens & Rattrapage",
+    title: "Quizzly — Examens blancs",
   },
   {
     description:
@@ -165,6 +231,22 @@ export const QUIZZLY_STATIC_ENTRIES = [
     id: "quizzly-ligues",
     meta: "Ligues & Classement",
     title: "Quizzly — Ligues",
+  },
+  {
+    description:
+      "Ajoutez vos amis, envoyez des cadeaux, relevez des défis 1v1 et rejoignez des ligues privées.",
+    href: "/quizzly/amis",
+    id: "quizzly-amis",
+    meta: "Social & Défis",
+    title: "Quizzly — Amis & Défis",
+  },
+  {
+    description:
+      "Groupes-classes, devoirs assignés et suivi de progression pour enseignants et élèves.",
+    href: "/quizzly/classe",
+    id: "quizzly-classe",
+    meta: "Espace Classe",
+    title: "Quizzly — Classe & Devoirs",
   },
   {
     description:
@@ -189,14 +271,6 @@ export const QUIZZLY_STATIC_ENTRIES = [
     id: "quizzly-profil",
     meta: "Profil & Statistiques",
     title: "Quizzly — Profil",
-  },
-  {
-    description:
-      "Suivez vos camarades, comparez vos séries et partagez vos réussites scolaires.",
-    href: "/quizzly/amis",
-    id: "quizzly-amis",
-    meta: "Amis & Social",
-    title: "Quizzly — Amis",
   },
   {
     description:
@@ -269,56 +343,5 @@ export const QUIZZLY_STATIC_ENTRIES = [
     id: "quizzly-ses",
     meta: "Matière · SES",
     title: "Sciences Économiques et Sociales (SES) — Quizzly",
-  },
-];
-
-export const BLACKLINE_STATIC_ENTRIES = [
-  {
-    description:
-      "FPS tactique 3D solo contre des bots dans l'hôte mAI. 4 arènes, 8 armes, progression locale.",
-    href: "/blackline",
-    id: "blackline-game",
-    meta: "Jeu 3D Tactique",
-    title: "Blackline — Jeu FPS 3D",
-  },
-  {
-    description:
-      "Arène industrielle de conteneurs avec lignes de tir moyennes et longues distances.",
-    href: "/blackline",
-    id: "blackline-arena-cargo",
-    meta: "Arène Blackline",
-    title: "Arène Cargo Yard — Blackline",
-  },
-  {
-    description:
-      "Hangar aéronautique pour affrontements rapprochés et escarmouches verticales.",
-    href: "/blackline",
-    id: "blackline-arena-hangar",
-    meta: "Arène Blackline",
-    title: "Arène Hangar Bravo — Blackline",
-  },
-  {
-    description:
-      "Complexe de recherche futuriste néon et couloirs tactiques étroits.",
-    href: "/blackline",
-    id: "blackline-arena-cyber",
-    meta: "Arène Blackline",
-    title: "Arène Station Cyber — Blackline",
-  },
-  {
-    description:
-      "Fortification souterraine sombre favorisant les réflexes et les tirs réflexes.",
-    href: "/blackline",
-    id: "blackline-arena-bunker",
-    meta: "Arène Blackline",
-    title: "Arène Néo-Bunker — Blackline",
-  },
-  {
-    description:
-      "Sensibilité de la souris, réticule, audio, qualité graphique WebGL et champ de vision.",
-    href: "/blackline",
-    id: "blackline-settings",
-    meta: "Réglages & Options",
-    title: "Options & Commandes — Blackline",
   },
 ];

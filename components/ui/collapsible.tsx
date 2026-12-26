@@ -2,10 +2,16 @@
 
 import { Collapsible as CollapsiblePrimitive } from "radix-ui"
 
+import { MdevsIsland } from "@/components/ui/mdevs-island"
+
 function Collapsible({
   ...props
 }: React.ComponentProps<typeof CollapsiblePrimitive.Root>) {
-  return <CollapsiblePrimitive.Root data-slot="collapsible" {...props} />
+  return (
+    <MdevsIsland>
+      <CollapsiblePrimitive.Root data-slot="collapsible" {...props} />
+    </MdevsIsland>
+  )
 }
 
 function CollapsibleTrigger({

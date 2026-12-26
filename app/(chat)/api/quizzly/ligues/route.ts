@@ -6,6 +6,7 @@ import {
   lireCohorte,
 } from "@/lib/quizzly/league-store";
 import { portraitsPour } from "@/lib/quizzly/portraits";
+import { listerArticlesPersonnalises } from "@/lib/quizzly/queries";
 
 export async function GET() {
   const session = await requireUser();
@@ -21,12 +22,14 @@ export async function GET() {
         message: "La ligue n'a pas de siège pour cette semaine.",
       });
     }
-    const portraits = await portraitsPour(
-      cohorte.lignes.map((ligne) => ligne.userId)
-    );
+    const [portraits, customShopItems] = await Promise.all([
+      portraitsPour(cohorte.lignes.map((ligne) => ligne.userId)),
+      listerArticlesPersonnalises(),
+    ]);
     return Response.json(
       {
         clotureAt: cohorte.clotureAt,
+        customShopItems,
         league: cohorte.league,
         lignes: cohorte.lignes.map((ligne) => {
           const portrait = portraits.get(ligne.userId);

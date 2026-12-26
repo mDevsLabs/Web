@@ -1,10 +1,11 @@
 {
   "upstreamRepo": "https://github.com/anomalyco/opencode",
-  "tag": "v2.5.1",
-  "commit": "d98c6c183c72d0f9aa66108721b2a27c04936df2",
+  "tag": "v2.6.7",
+  "commit": "e78283a2217c8c7501c5b45a4687ab1781f8e8c2",
   "license": "MIT",
-  "importedAt": "2026-12-12T10:25:00Z",
+  "importedAt": "2026-12-23T10:25:00.000Z",
   "mapping": "tools/mai-rename/mapping.json",
   "denylist": "tools/mai-rename/denylist.json",
-  "notes": "Fork interne mAI Code basé sur anomalyco/opencode v2.5.1, renommé et purgé de tout fournisseur tiers et de toute authentification non-mAI."
+  "preservePrefixes": ["patches/electron-updater@6.8.9.patch"],
+  "notes": "Fork interne mAI CLI (interface terminal TUI adaptée appareils/exécutions, serveur interne headless sans commande mai serve, OpenTunnel, protocole ACP) basé sur anomalyco/opencode. Les interfaces Web/GUI locales du fork (app, gui-plugins, session-ui, patchmark, locale, nav-menus, plugin/gui, packages/desktop) sont retirées ; mAI Web est l'interface graphique."
 }

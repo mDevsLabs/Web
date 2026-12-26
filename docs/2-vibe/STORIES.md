@@ -37,10 +37,10 @@ un soft-delete, donc réversible sans toucher au schéma.
 
 | Couche | Emplacement |
 |---|---|
-| DDL (création au chargement) | `vibe-stories.ts` → `ensureStoriesTables()` |
-| DDL (base de l'app mobile) | `apps/vibe/lib/db/migrations/026_vibe_stories.sql` |
-| Routes et logique métier | `vibe-stories.ts` (copie jumelle dans `scripts/`) |
-| Limites par forfait | `TIER_DAILY_STORY_LIMITS` dans `config.ts` |
+| DDL (initialisation) | `lib/vibe/server/api/backend/vibe-stories.ts` → `ensureStoriesTables()` |
+| DDL (migrations historiques) | `apps/vibe/lib/db/migrations/026_vibe_stories.sql` |
+| Routes et logique métier | `lib/vibe/server/api/backend/vibe-stories.ts` |
+| Limites par forfait | `TIER_DAILY_STORY_LIMITS` dans `lib/vibe/server/api/backend/config.ts` |
 | Client (lecteur, rail, anneau, compositeur) | `components/vibe/stories/` |
 | Méthodes API | `ApiService` dans `lib/vibe/services/api.ts` |
 | Miroir d'affichage | `lib/vibe/services/tierLimits.ts` |
@@ -49,15 +49,13 @@ un soft-delete, donc réversible sans toucher au schéma.
 
 ### Deux DDL, un seul contrat
 
-`ensureStoriesTables()` et la migration `026` décrivent **la même structure**. Le
-premier équipe la base au chargement du backend, la seconde équipe celle de l'app
-mobile via `apps/vibe/lib/db/migrator.ts`. Une divergence ne se voit que sur
+`ensureStoriesTables()` et la migration `026` décrivent **la même structure**. Une divergence ne se voit que sur
 l'environnement où un seul des deux a tourné — d'où
 `tests/unit/vibe-stories-schema.test.ts`, qui compare les deux.
 
-> Le migrateur Vibe **vérifie les sommes de contrôle**: une migration déjà
-> appliquée ne doit plus être modifiée. Après déploiement de `026`, un changement
-> de structure passe par une migration `027`, jamais par une retouche de `026`.
+> Une migration SQL déjà appliquée ne doit plus être modifiée. Après
+> déploiement de `026`, un changement de structure passe par une nouvelle
+> migration, jamais par une retouche de `026`.
 
 ---
 
@@ -67,24 +65,24 @@ C'est le point le plus facile à casser. **Ne pas les unifier.**
 
 | Quoi | Valeur | Autorité |
 |---|---|---|
-| Envoi d'un média (`POST /v1/upload-file`) | 50 Mo en Free, **1 Go** en Plus/Pro/Max | `MEDIA_UPLOAD_LIMITS_BYTES` (`config.ts`), appliqué par `handleUploadFile` |
-| Média d'une story | **50 Mo, quel que soit le forfait** | `STORY_MEDIA_MAX_BYTES` (`vibe-stories.ts`) |
+| Envoi d'un média (`POST /v1/upload-file`) | 50 Mo en Free, **1 Go** en Plus/Pro/Max | `MEDIA_UPLOAD_LIMITS_BYTES` (`lib/vibe/server/api/backend/config.ts`), appliqué par `handleUploadFile` |
+| Média d'une story | **50 Mo, quel que soit le forfait** | `STORY_MEDIA_MAX_BYTES` (`lib/vibe/server/api/backend/vibe-stories.ts`) |
 
 Comme l'upload accepte désormais 1 Go pour les payants, **passer par
 `/upload-file` ne garantit plus la borne de la story**. `POST /v1/stories` doit donc
 recontrôler, et le fait de deux manières:
 
-1. **Taille**: un `HEAD` signé (`buildS3Client` + `findStorageNodeForRecord`) lit
-   le `Content-Length` de l'objet. Le `file_size_bytes` fourni par le navigateur est
+1. **Taille**: un `HEAD` signé lit
+   le `Content-Length` de l'objet dans le stockage média. Le `file_size_bytes` fourni par le navigateur est
    falsifiable et n'est jamais l'autorité. Un objet injoignable est **refusé**, pas
    accepté « en confiance».
-2. **Origine**: seules les origines du pool configuré (`getStorageNodes()`) sont
+2. **Origine**: seules les origines du pool de stockage configuré (`getStorageNodes()`) sont
    acceptées, et seulement dans le namespace `uploads/`. Sans cela, un compte
    publierait une URL externe que le navigateur d'un autre chargerait comme
    `<img>`/`<video>` dans son fil — contenu illégitime servi depuis un profil, et
    fuite d'IP du spectateur vers l'hôte choisi. La comparaison porte sur
-   `URL.origin`, jamais sur un préfixe de chaîne (`s3.z1storage.com.evil.tld`
-   passe un `startsWith`).
+   `URL.origin`, jamais sur un préfixe de chaîne (`storage.example.com.evil.tld`
+   passerait un `startsWith`).
 
 ---
 
@@ -186,24 +184,19 @@ feed en changerait la forme pour `useInfiniteFeed`.
 
 ## 8. Avant de déployer
 
-1. `deno check vibe-stories.ts config.ts storage.ts` — un `pnpm build` réussi ne
-   dit **rien** du backend, qui est hors `tsconfig.json`.
-2. Vérifier l'identité byte à byte des copies (`vibe-stories.ts`, `config.ts`,
-   `storage.ts`, `vibe.ts` avec leur pendant dans `scripts/`) —
-   `tests/unit/vibe-stories-routes.test.ts` le verrouille.
-3. Les URLs publiques des buckets doivent être dans `img-src` **et** `media-src` de
-   la CSP (`next.config.ts`), sinon les stories se chargent du CDN mais sont
+1. `pnpm check`, `pnpm typecheck` et `pnpm test:unit` vérifient notamment
+   `lib/vibe/server/api/backend/` et `tests/unit/vibe-stories-*.test.ts`.
+2. Les URLs publiques des buckets doivent être dans `img-src` **et** `media-src` de
+   la CSP (`lib/security/csp.ts`), sinon les stories se chargent du CDN mais sont
    bloquées. Déployer d'abord avec `CSP_REPORT_ONLY=1` et lire les rapports.
-4. `node scripts/audit-backend.mjs` régénère l'inventaire des routes.
 
 ## 9. Ce qui reste ouvert
 
-- **Mémoire de l'isolate**: `handleUploadFile` lit le fichier entier en mémoire
-  (`await file.arrayBuffer()`) avant le `PUT`, et `uploadWithFallback` peut rejouer
-  le même corps sur 10 buckets. Un envoi de 1 Go est donc 1 Go de tampon, revu
-  jusqu'à dix fois. Le refus de taille précède toujours la lecture du corps, et la
-  valeur vit dans une seule table: baisser le plafond payant à 256 Mo est un
-  changement de deux lignes, à faire si l'isolate ne suit pas.
+- **Mémoire d'exécution**: `handleUploadFile` lit le fichier entier en mémoire
+  (`await file.arrayBuffer()`) avant l'envoi, et `uploadWithFallback` peut rejouer
+  le même corps en cas de bascule. Le refus de taille précède toujours la lecture
+  du corps, et la valeur vit dans une seule table : abaisser le plafond payant
+  reste un changement localisé.
 - **Comptabilité**: `/upload-file` n'inscrit rien dans `cloud_storage_usage`. Un
   envoi de 1 Go par un compte payant n'est donc **pas** décompté de son quota de
   stockage. Soit le décompter, soit l'assumer par écrit — pas par omission.

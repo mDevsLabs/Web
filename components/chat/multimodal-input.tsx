@@ -1,7 +1,6 @@
 "use client";
 
 import type { UseChatHelpers } from "@ai-sdk/react";
-import { ArrowUpIcon } from "@mdevs/icons";
 import type { UIMessage } from "ai";
 import equal from "fast-deep-equal";
 import { usePathname, useRouter } from "next/navigation";
@@ -20,20 +19,14 @@ import { toast } from "sonner";
 import useSWR, { useSWRConfig } from "swr";
 import { unstable_serialize } from "swr/infinite";
 import { useWindowSize } from "usehooks-ts";
-import { AgentSelectorCompact } from "@/components/agents/agent-selector";
-import {
-  PromptInput,
-  PromptInputFooter,
-  PromptInputSubmit,
-  PromptInputTextarea,
-  PromptInputTools,
-} from "@/components/ai-elements/prompt-input";
-import { CloudFilePickerDialog } from "@/components/chat/cloud-file-picker-dialog";
+import { PromptInput } from "@/components/ai-elements/prompt-input";
+import { composerShellChildClass } from "@/components/chat/composer-primitives";
 import { AttachmentPreviewItem } from "@/components/chat/input/attachment-preview-item";
 import {
   AgentChip,
   PendingToolsChips,
   ProjectChip,
+  QuotedMessageChip,
   SkillChip,
 } from "@/components/chat/input/context-chips";
 import {
@@ -42,22 +35,20 @@ import {
   NoToolsWarning,
   QuotaBanner,
 } from "@/components/chat/input/input-banners";
-import { renderHighlightedMentions } from "@/components/chat/input/mention-utils";
-import { PlusMenuButton } from "@/components/chat/input/plus-menu";
-import { StopButton } from "@/components/chat/input/stop-button";
+import { MentionHighlightedTextarea } from "@/components/chat/input/mention-highlighted-textarea";
 import { useDrafts } from "@/components/chat/input/use-drafts";
 import { useModelCapabilities } from "@/components/chat/input/use-model-capabilities";
 import { useQuotaMeter } from "@/components/chat/input/use-quota-meter";
-import { VoiceRecorderButton } from "@/components/chat/input/voice-recorder-button";
 import {
   MentionMenu,
   type MentionSelectPayload,
 } from "@/components/chat/mention-menu";
-import { ModelSelectorCompact } from "@/components/chat/model-selector-compact";
+import {
+  MultimodalFooterBar,
+  MultimodalOverlays,
+} from "@/components/chat/multimodal-input-footer";
 import { PreviewAttachment } from "@/components/chat/preview-attachment";
-import { QuizConfigDialog } from "@/components/chat/quiz-config-dialog";
 import { getChatHistoryPaginationKey } from "@/components/chat/sidebar-history";
-import { SkillParamsDialog } from "@/components/chat/skill-params-dialog";
 import {
   type SlashCommand,
   SlashCommandMenu,
@@ -72,10 +63,13 @@ import {
 import { useComposerTriggers } from "@/hooks/use-composer-triggers";
 import { useProjects } from "@/hooks/use-projects";
 import { useTier } from "@/hooks/use-tier";
-import { chatModels } from "@/lib/ai/models";
 import { asArray, jsonArray, jsonObject } from "@/lib/api/client-fetch";
 import { memoryLimitForTier } from "@/lib/auth/plan";
 import { markInFlightChat } from "@/lib/chat/in-flight";
+import {
+  formatQuotedMessagePrompt,
+  type PendingQuotedMessage,
+} from "@/lib/chat/quoted-message";
 import { runSlashCommand } from "@/lib/chat/slash-commands";
 import { executeCustomCommand } from "@/lib/commands/exec";
 import type { Agent, CustomCommand, McpServer, Skill } from "@/lib/db/schema";
@@ -128,7 +122,6 @@ function PureMultimodalInput({
   const isNewChatInput = !pathname?.includes("/chat/");
   const { setTheme, resolvedTheme } = useTheme();
   const textareaRef = useRef<HTMLTextAreaElement>(null);
-  const overlayRef = useRef<HTMLDivElement>(null);
   const { width } = useWindowSize();
   const hasAutoFocused = useRef(false);
   const isMobileWidth = width ? width < 768 : false;
@@ -167,6 +160,8 @@ function PureMultimodalInput({
     resetChat,
     clearPendingCommand,
   } = useActiveChat();
+  const [quotedMessage, setQuotedMessage] =
+    useState<PendingQuotedMessage | null>(null);
   const { clearCurrentDraft } = useDrafts({
     chatId,
     input,
@@ -174,6 +169,7 @@ function PureMultimodalInput({
     setAttachments,
     setInput,
     setPendingTools,
+    setQuotedMessage,
     textareaRef,
   });
 
@@ -324,8 +320,12 @@ function PureMultimodalInput({
   } = useQuotaMeter();
 
   // Capacités du modèle sélectionné (source unique via /api/models)
-  const { hasStrictCaps, hasVisionSupport, supportsTools } =
-    useModelCapabilities(selectedModelId);
+  const {
+    currentCapabilities,
+    hasStrictCaps,
+    hasVisionSupport,
+    supportsTools,
+  } = useModelCapabilities(selectedModelId);
 
   // Vider les outils si le modèle ne supporte pas les tools
   useEffect(() => {
@@ -451,7 +451,7 @@ function PureMultimodalInput({
       } else if (payload.type === "agent") {
         setActiveAgent(payload.agent);
         toast.success(
-          `Bot activé : ${payload.agent.name} — modèle ${(payload.agent as any).defaultModelId}`
+          `Modèle d'agent activé : ${payload.agent.name} — modèle ${(payload.agent as any).defaultModelId}`
         );
       } else if (payload.type === "system") {
         if (payload.action === "web") {
@@ -609,6 +609,10 @@ function PureMultimodalInput({
       );
     }
 
+    const outgoingText = quotedMessage
+      ? formatQuotedMessagePrompt(quotedMessage, input)
+      : input;
+
     sendMessage({
       parts: [
         ...attachments.map((attachment) => ({
@@ -619,7 +623,7 @@ function PureMultimodalInput({
           url: attachment.url,
         })),
         {
-          text: input,
+          text: outgoingText,
           type: "text",
         },
       ],
@@ -628,6 +632,7 @@ function PureMultimodalInput({
 
     setAttachments([]);
     setInput("");
+    setQuotedMessage(null);
     resetUploadedBytes();
     // Le message est parti : le brouillon local n'a plus de raison d'exister.
     // En cas d'échec réseau, le contenu reste dans le dernier message affiché
@@ -639,6 +644,7 @@ function PureMultimodalInput({
     }
   }, [
     input,
+    quotedMessage,
     setInput,
     attachments,
     sendMessage,
@@ -756,7 +762,7 @@ function PureMultimodalInput({
       }
     }
 
-    if (!input.trim() && attachments.length === 0) {
+    if (!input.trim() && attachments.length === 0 && !quotedMessage) {
       return;
     }
     if (attachments.length > 0 && !hasVisionSupport && hasStrictCaps) {
@@ -778,6 +784,7 @@ function PureMultimodalInput({
     hasStrictCaps,
     input,
     mentionOpen,
+    quotedMessage,
     slashOpen,
     status,
     submitForm,
@@ -807,6 +814,7 @@ function PureMultimodalInput({
         status === "submitted" ||
         status === "streaming" ||
         input.trim().length > 0 ||
+        Boolean(quotedMessage) ||
         attachments.length > 0 ||
         uploadQueue.length > 0 ||
         Boolean(editingMessage)
@@ -831,6 +839,13 @@ function PureMultimodalInput({
         <SkillChip
           activeSkill={activeSkill}
           clearActiveSkill={clearActiveSkill}
+        />
+      ) : null}
+
+      {quotedMessage ? (
+        <QuotedMessageChip
+          clearQuotedMessage={() => setQuotedMessage(null)}
+          quotedMessage={quotedMessage}
         />
       ) : null}
 
@@ -913,7 +928,10 @@ function PureMultimodalInput({
       {!supportsTools && <NoToolsWarning />}
 
       <PromptInput
-        className="[&>div]:rounded-[28px] [&>div]:border [&>div]:border-border/60 [&>div]:bg-card/80 [&>div]:backdrop-blur-xl [&>div]:shadow-[inset_0_1px_0_var(--md-highlight),var(--md-shadow)] [&>div]:transition-all [&>div]:duration-200 [&>div]:focus-within:border-border/90 [&>div]:focus-within:shadow-[inset_0_1px_0_var(--md-highlight),0_4px_24px_-4px_oklch(0_0_0/0.14)]"
+        className={cn(
+          composerShellChildClass,
+          "[&>div]:p-2 [&>div]:has-[[data-slot=input-group-control]:focus-visible]:ring-0 [&>div]:has-[[data-slot=input-group-control]:focus-visible]:border-border/70 [&>div]:has-[[data-slot=input-group-control]:focus-visible]:outline-none"
+        )}
         data-onboarding="chat-input"
         onSubmit={handlePromptSubmit}
       >
@@ -970,138 +988,66 @@ function PureMultimodalInput({
           />
         ) : null}
 
-        {/* Détection de mentions pour n'activer le calque transparent que si nécessaire */}
-        {(() => {
-          const hasMention = Boolean(input && /@[\p{L}\p{N}_-]/u.test(input));
-          const topPaddingClass =
+        <MentionHighlightedTextarea
+          agents={userAgents}
+          aria-label={
+            editingMessage ? "Modifier votre message" : "Message à mAI"
+          }
+          data-testid="multimodal-input"
+          mcpServers={userMcpServers}
+          name="message"
+          {...textareaProps}
+          onBlur={handleTextareaBlur}
+          onKeyDown={handleTextareaKeyDown}
+          placeholder={
+            editingMessage ? "Modifier votre message..." : "Poser une question"
+          }
+          plugins={installedPlugins}
+          skills={userSkills}
+          submitFormOnEnter
+          textareaRef={textareaRef}
+          topPaddingClass={
             pendingTools.length > 0 ||
             attachments.length > 0 ||
             uploadQueue.length > 0
               ? "pt-1.5"
-              : "pt-3.5";
-
-          return (
-            <div className="relative w-full">
-              {hasMention ? (
-                <div
-                  aria-hidden="true"
-                  className={cn(
-                    "pointer-events-none absolute inset-0 overflow-hidden min-h-[48px] max-h-36 px-4 pb-1.5 text-[16px] md:text-[13.5px] leading-relaxed tracking-normal whitespace-pre-wrap break-words text-foreground select-none font-sans box-border border-0 m-0",
-                    topPaddingClass
-                  )}
-                  ref={overlayRef}
-                >
-                  {renderHighlightedMentions(
-                    input.endsWith("\n") ? `${input}\u200b` : input,
-                    userMcpServers,
-                    userSkills,
-                    userAgents,
-                    installedPlugins
-                  )}
-                </div>
-              ) : null}
-              <PromptInputTextarea
-                aria-label={
-                  editingMessage ? "Modifier votre message" : "Message à mAI"
-                }
-                className={cn(
-                  "min-h-[48px] max-h-36 text-[16px] md:text-[13.5px] leading-relaxed tracking-normal px-4 pb-1.5 placeholder:text-muted-foreground/45 resize-none relative z-10 font-sans no-scrollbar box-border border-0 m-0",
-                  topPaddingClass,
-                  hasMention
-                    ? "bg-transparent text-transparent caret-foreground selection:bg-blue-500/30 selection:text-transparent"
-                    : "text-foreground caret-foreground"
-                )}
-                data-testid="multimodal-input"
-                {...textareaProps}
-                onBlur={handleTextareaBlur}
-                onKeyDown={handleTextareaKeyDown}
-                onScroll={(e) => {
-                  if (overlayRef.current) {
-                    overlayRef.current.scrollTop = e.currentTarget.scrollTop;
-                  }
-                }}
-                placeholder={
-                  editingMessage
-                    ? "Modifier votre message..."
-                    : "Poser une question"
-                }
-                ref={textareaRef}
-                value={input}
-              />
-            </div>
-          );
-        })()}
-        <PromptInputFooter className="px-3 pb-2.5 pt-0">
-          <PromptInputTools>
-            <PlusMenuButton
-              fileInputRef={fileInputRef}
-              onOpenCloudPicker={() => setCloudPickerOpen(true)}
-              selectedModelId={selectedModelId}
-              status={status}
-              supportsTools={supportsTools}
-            />
-            <VoiceRecorderButton
-              input={input}
-              setInput={setInput}
-              textareaRef={textareaRef}
-            />
-            <ModelSelectorCompact
-              fallbackModels={chatModels}
-              focusInputAfterSelect
-              onModelChange={onModelChange}
-              selectedModelId={selectedModelId}
-            />
-            <AgentSelectorCompact />
-          </PromptInputTools>
-
-          {status === "submitted" || status === "streaming" ? (
-            <StopButton setMessages={setMessages} stop={stop} />
-          ) : (
-            <PromptInputSubmit
-              className={cn(
-                "h-9 w-9 sm:h-8 sm:w-8 rounded-full transition-all duration-200",
-                isQuotaExhausted
-                  ? "bg-destructive/20 text-destructive cursor-not-allowed opacity-70"
-                  : input.trim() || attachments.length > 0
-                    ? "bg-foreground text-background hover:opacity-85 active:scale-95"
-                    : "bg-muted text-muted-foreground/25 cursor-not-allowed"
-              )}
-              data-testid="send-button"
-              disabled={
-                (!input.trim() && attachments.length === 0) ||
-                uploadQueue.length > 0 ||
-                isQuotaExhausted
-              }
-              status={status}
-              title={
-                isQuotaExhausted
-                  ? "Quota hebdomadaire mAI atteint"
-                  : "Envoyer le message"
-              }
-              variant="secondary"
-            >
-              <ArrowUpIcon className="size-4" />
-            </PromptInputSubmit>
-          )}
-        </PromptInputFooter>
+              : "pt-3.5"
+          }
+          value={input}
+        />
+        <MultimodalFooterBar
+          attachmentsCount={attachments.length}
+          chatId={chatId}
+          contextWindow={currentCapabilities?.contextWindow}
+          fileInputRef={fileInputRef}
+          input={input}
+          isNewChatInput={isNewChatInput}
+          isQuotaExhausted={isQuotaExhausted}
+          memoryAtLimit={memoryAtLimit}
+          onModelChange={onModelChange}
+          onOpenCloudPicker={() => setCloudPickerOpen(true)}
+          quotedMessage={quotedMessage}
+          selectedModelId={selectedModelId}
+          setInput={setInput}
+          setMessages={setMessages}
+          status={status}
+          stop={stop}
+          supportsTools={supportsTools}
+          textareaRef={textareaRef}
+          uploadQueueCount={uploadQueue.length}
+        />
       </PromptInput>
 
-      <CloudFilePickerDialog
-        onOpenChange={setCloudPickerOpen}
-        onSelectAttachments={handleCloudAttachments}
-        open={cloudPickerOpen}
-      />
-
-      <SkillParamsDialog
-        onOpenChange={setSkillParamsDialogOpen}
-        onSubmit={handleSkillParamsSubmit}
-        open={skillParamsDialogOpen}
-        skill={activeSkill}
-      />
-
-      <QuizConfigDialog
-        isOpen={quizDialogOpen}
-        onClose={() => setQuizDialogOpen(false)}
+      <MultimodalOverlays
+        activeSkill={activeSkill}
+        cloudPickerOpen={cloudPickerOpen}
+        onCloseQuiz={() => setQuizDialogOpen(false)}
+        onCloudAttachments={handleCloudAttachments}
+        onSkillParamsSubmit={handleSkillParamsSubmit}
+        quizDialogOpen={quizDialogOpen}
+        setCloudPickerOpen={setCloudPickerOpen}
+        setSkillParamsDialogOpen={setSkillParamsDialogOpen}
+        skillParamsDialogOpen={skillParamsDialogOpen}
       />
     </div>
   );

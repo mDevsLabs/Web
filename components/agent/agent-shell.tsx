@@ -1,10 +1,21 @@
 "use client";
 
-import { AlertTriangleIcon, PanelLeftIcon, RefreshCwIcon } from "@mdevs/icons";
+import {
+  AlertTriangleIcon,
+  ArrowRightIcon,
+  EyeIcon,
+  LaptopIcon,
+  Loader2Icon,
+  PanelLeftIcon,
+  RefreshCwIcon,
+  TerminalIcon,
+  XIcon,
+} from "@mdevs/icons";
 import { usePathname, useRouter } from "next/navigation";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { toast } from "sonner";
-import useSWR from "swr";
+import useSWR, { useSWRConfig } from "swr";
+import { unstable_serialize } from "swr/infinite";
 import type { AgentComposerSubmit } from "@/components/agent/agent-composer";
 import { AgentComposer } from "@/components/agent/agent-composer";
 import { AgentHome } from "@/components/agent/agent-home";
@@ -17,9 +28,15 @@ import {
 } from "@/components/agent/agent-stream-provider";
 import { AgentSuggestedActions } from "@/components/agent/agent-suggested-actions";
 import { AgentChannelBadge } from "@/components/agent/alpha-badge";
+import type { SelectedExecutionTarget } from "@/components/agent/execution-target-picker";
+import { RemoteRunPanel } from "@/components/agent/remote-run-panel";
+import { RemoteWorkspaceDrawer } from "@/components/agent/remote-workspace-drawer";
 import { HomeModeSwitcher } from "@/components/chat/home-mode-switcher";
 import { useModelCapabilities } from "@/components/chat/input/use-model-capabilities";
 import { PreviewMessage, ThinkingMessage } from "@/components/chat/message";
+import { getChatHistoryPaginationKey } from "@/components/chat/sidebar-history";
+import { ComputerStatusBadge } from "@/components/computer/computer-status-badge";
+import { ComputerWorkspacePanel } from "@/components/computer/computer-workspace-panel";
 import { Button } from "@/components/ui/button";
 import { useSidebar } from "@/components/ui/sidebar";
 import { useActiveChat } from "@/hooks/use-active-chat";
@@ -29,9 +46,22 @@ import { useAgentFlags } from "@/hooks/use-agent-flags";
 import { extractChatIdFromPath, useAgentMode } from "@/hooks/use-agent-mode";
 import { useAgentModels } from "@/hooks/use-agent-models";
 import { useAgentSettings } from "@/hooks/use-agent-settings";
+import { useComputerLive } from "@/hooks/use-computer-live";
+import { useIsDesktopApp } from "@/hooks/use-is-desktop-app";
 import { type ProjectLite, useProjects } from "@/hooks/use-projects";
+import { useRemoteRunStream } from "@/hooks/use-remote-run-stream";
 import { useSharedDraft } from "@/hooks/use-shared-draft";
-import { AGENT_COMPOSER_ARIA_LABEL } from "@/lib/agent/channel";
+import { useTier } from "@/hooks/use-tier";
+import {
+  AGENT_COMPOSER_ARIA_LABEL,
+  PLAN_COMPOSER_ARIA_LABEL,
+  PLAN_HOME_PLACEHOLDER,
+} from "@/lib/agent/channel";
+import { resolveChatExperience } from "@/lib/agent/mode-gate";
+import {
+  buildLiveRemoteAssistantMessage,
+  remoteStreamToAgentState,
+} from "@/lib/agent/remote-stream-adapter";
 import { shouldShowAgentHome } from "@/lib/agent/timeline-visibility";
 import type {
   AgentRunRecord,
@@ -41,19 +71,38 @@ import type {
   AgentToolActivity,
   ToolExecutionRecord,
 } from "@/lib/agent/types";
-import { normalizeReasoningLevel } from "@/lib/ai/registry/reasoning";
+import {
+  isReasoningLevel,
+  normalizeReasoningLevel,
+  type ReasoningLevel,
+} from "@/lib/ai/registry/reasoning";
 import { MAI_SERVER_DIFFICULTIES_MESSAGE } from "@/lib/ai/server-error-message";
 import { downloadChatAsMarkdown } from "@/lib/chat/export-markdown";
+import {
+  deriveInitialChatTitle,
+  upsertChatInHistoryCache,
+} from "@/lib/chat/optimistic-history";
 import { apiEndpoints, pagePath } from "@/lib/client/api-endpoints";
-import { fetcher } from "@/lib/utils";
+import type { MayComputerLiveStateDTO } from "@/lib/may/computer/constants";
+import type { ChatMessage } from "@/lib/types";
+import { fetcher, generateUUID } from "@/lib/utils";
 
 // Enveloppe de l'expérience Agent : le provider d'état de flux est monté ici,
 // une seule fois, pour que le hook de conversation et la timeline partagent le
 // même état.
-export function AgentShell() {
+export function AgentShell({
+  mode = "agent",
+  onBlockedAgentSelect,
+}: {
+  mode?: "agent" | "plan";
+  onBlockedAgentSelect?: () => void;
+} = {}) {
   return (
     <AgentStreamProvider>
-      <AgentShellInner />
+      <AgentShellInner
+        mode={mode}
+        onBlockedAgentSelect={onBlockedAgentSelect}
+      />
     </AgentStreamProvider>
   );
 }
@@ -89,12 +138,45 @@ function toToolActivity(execution: ToolExecutionRecord): AgentToolActivity {
   };
 }
 
-function AgentShellInner() {
+function AgentShellInner({
+  mode,
+  onBlockedAgentSelect,
+}: {
+  mode: "agent" | "plan";
+  onBlockedAgentSelect?: () => void;
+}) {
+  const isPlanMode = mode === "plan";
   const pathname = usePathname();
   const router = useRouter();
   const isNewChat = !extractChatIdFromPath(pathname);
   const { setMode } = useAgentMode();
+  const { isDesktop } = useIsDesktopApp();
+  const { isFree: isSettingsFree, loaded: isSettingsTierLoaded } = useTier();
   const { requestPreserveDraft } = useSharedDraft();
+  const [executingPlan, setExecutingPlan] = useState(false);
+  const autoRunTriggeredForChatRef = useRef<string | null>(null);
+  const [vmPanelOpen, setVmPanelOpen] = useState(false);
+  const [remoteDrawerOpen, setRemoteDrawerOpen] = useState(false);
+  const vmPanelDismissedRef = useRef(false);
+  const { mutate: globalMutate } = useSWRConfig();
+  const [vmLiveFromPanel, setVmLiveFromPanel] =
+    useState<MayComputerLiveStateDTO | null>(null);
+  const [executionTarget, setExecutionTarget] =
+    useState<SelectedExecutionTarget>({ kind: "cloud" });
+  const [remoteRunState, setRemoteRunState] = useState<{
+    chatId: string;
+    parallelSameFolderWarning?: boolean;
+    runId: string | null;
+    submitting: boolean;
+  } | null>(null);
+  const pendingCreatedRemoteChatIdRef = useRef<string | null>(null);
+  const setMessagesRef = useRef<
+    ((updater: (prev: ChatMessage[]) => ChatMessage[]) => void) | null
+  >(null);
+  const setOptionsRef = useRef<
+    | ((updater: (prev: AgentRequestOptions) => AgentRequestOptions) => void)
+    | null
+  >(null);
 
   const {
     activeAgent,
@@ -105,7 +187,90 @@ function AgentShellInner() {
     setCurrentModelId,
     visibilityType,
   } = useActiveChat();
-  const { flags, channelInfo } = useAgentFlags();
+
+  const effectiveRemoteChatId =
+    remoteRunState?.chatId || (isNewChat ? null : chatId);
+
+  const refreshRemoteMessagesFromDb = useCallback(async () => {
+    if (!effectiveRemoteChatId) return;
+    try {
+      const res = await fetch(
+        apiEndpoints.messagesForChat(effectiveRemoteChatId),
+        { cache: "no-store" }
+      );
+      if (!res.ok) return;
+      const payload = (await res.json()) as { messages?: ChatMessage[] };
+      if (Array.isArray(payload.messages) && payload.messages.length > 0) {
+        setMessagesRef.current?.(() => payload.messages ?? []);
+      }
+      void globalMutate(["agent/messages", effectiveRemoteChatId]);
+      void globalMutate(unstable_serialize(getChatHistoryPaginationKey));
+    } catch {
+      // Ignorer erreur transitoire de rafraîchissement.
+    }
+  }, [effectiveRemoteChatId, globalMutate]);
+
+  const {
+    applySyncedConfig: applyRemoteSyncedConfig,
+    prepareNewTurn: prepareRemoteNewTurn,
+    reconnect: reconnectRemoteStream,
+    resetStream: resetRemoteStream,
+    streamState: remoteLiveStream,
+  } = useRemoteRunStream({
+    chatId: effectiveRemoteChatId,
+    enabled:
+      executionTarget.kind === "device" && Boolean(effectiveRemoteChatId),
+    onCliUserMessage: ({ id, text }) => {
+      setMessagesRef.current?.((prev) => {
+        if (prev.some((m) => m.id === id)) return prev;
+        return [
+          ...prev,
+          {
+            id,
+            parts: [{ text, type: "text" }],
+            role: "user",
+          },
+        ];
+      });
+    },
+    onDiscoveredRunId: (discoveredRunId) => {
+      setRemoteRunState((prev) =>
+        prev?.runId === discoveredRunId
+          ? prev
+          : {
+              chatId: effectiveRemoteChatId ?? chatId,
+              parallelSameFolderWarning: prev?.parallelSameFolderWarning,
+              runId: discoveredRunId,
+              submitting: false,
+            }
+      );
+    },
+    onModeSynced: (syncedMode) => {
+      if (syncedMode !== mode) {
+        setMode(syncedMode);
+      }
+    },
+    onModelSynced: (syncedModelId, syncedReasoningLevel) => {
+      if (syncedModelId && syncedModelId !== currentModelId) {
+        setCurrentModelId(syncedModelId);
+      }
+      if (syncedReasoningLevel && isReasoningLevel(syncedReasoningLevel)) {
+        setOptionsRef.current?.((current) =>
+          current.reasoningLevel === syncedReasoningLevel
+            ? current
+            : { ...current, reasoningLevel: syncedReasoningLevel }
+        );
+      }
+    },
+    onTurnSettled: () => {
+      void refreshRemoteMessagesFromDb();
+      setTimeout(() => {
+        void refreshRemoteMessagesFromDb();
+      }, 900);
+    },
+    runId: remoteRunState?.runId ?? null,
+  });
+  const { flags, channelInfo, tier: flagsTier } = useAgentFlags();
   // Le mode Agent remplace tout le contenu de ChatShell, en-tête compris : il
   // porte donc son propre accès à la navigation. Le bouton unique est assez
   // grand pour le doigt sur mobile et compact sur desktop.
@@ -119,6 +284,45 @@ function AgentShellInner() {
   const { currentCapabilities, currentEntry } =
     useModelCapabilities(currentModelId);
   const { reset, state } = useAgentStream();
+  // Polling très espacé uniquement lorsque le panneau est fermé (zéro double requête).
+  const { live: vmLiveHeader } = useComputerLive({
+    apiBase: "/api/computer",
+    chatId: isNewChat ? undefined : chatId,
+    enabled: !isSettingsFree && isSettingsTierLoaded && !vmPanelOpen,
+    panelOpen: false,
+  });
+  const vmLive = vmPanelOpen ? (vmLiveFromPanel ?? vmLiveHeader) : vmLiveHeader;
+
+  const hasRunningComputerTool = useMemo(
+    () =>
+      state.tools.some(
+        (tool) =>
+          tool.status === "running" && tool.toolId.startsWith("computer")
+      ),
+    [state.tools]
+  );
+
+  // Ouverture automatique non intrusive dès qu'un outil VM démarre,
+  // sauf si l'utilisateur a explicitement refermé le panneau.
+  useEffect(() => {
+    if (
+      hasRunningComputerTool &&
+      !vmPanelDismissedRef.current &&
+      !vmPanelOpen
+    ) {
+      setVmPanelOpen(true);
+    }
+  }, [hasRunningComputerTool, vmPanelOpen]);
+
+  const openVmPanel = () => {
+    vmPanelDismissedRef.current = false;
+    setVmPanelOpen(true);
+  };
+
+  const closeVmPanel = () => {
+    vmPanelDismissedRef.current = true;
+    setVmPanelOpen(false);
+  };
 
   const currentModelIsAgentCompatible = Boolean(
     currentEntry?.capabilities.tools &&
@@ -164,7 +368,8 @@ function AgentShellInner() {
     reasoningLevel: null,
     skillId: null,
     skillParams: null,
-    tasksEnabled: false,
+    // En mode Plan, Tâches est activé de base et non désactivable.
+    tasksEnabled: isPlanMode,
     toolMode: "auto",
   });
 
@@ -237,11 +442,51 @@ function AgentShellInner() {
   // base (chat.projectId), jamais dans un état React initialisé à null. Le
   // premier envoi transmet projectId ; les suivants ne perdent jamais une
   // association déjà enregistrée ni un changement explicite de l'utilisateur.
-  const { data: chatRecord } = useSWR<{ projectId: string | null }>(
-    isNewChat ? null : apiEndpoints.chatById(chatId),
+  const { data: chatRecord } = useSWR<{
+    executionDeviceId?: string | null;
+    executionDirectory?: string | null;
+    executionTarget?: "cloud" | "device";
+    projectId: string | null;
+  }>(isNewChat ? null : apiEndpoints.chatById(chatId), fetcher, {
+    revalidateOnFocus: false,
+    shouldRetryOnError: (error) =>
+      (error as { status?: number } | undefined)?.status !== 404,
+  });
+  const { data: devicesListData } = useSWR<{
+    devices: Array<{ id: string; name: string; status: string }>;
+  }>(
+    executionTarget.kind === "device" ||
+      chatRecord?.executionTarget === "device"
+      ? "/api/code/devices"
+      : null,
     fetcher,
-    { revalidateOnFocus: false }
+    { dedupingInterval: 15_000, revalidateOnFocus: false }
   );
+  useEffect(() => {
+    if (isNewChat) {
+      return;
+    }
+    if (!chatRecord) {
+      return;
+    }
+    if (
+      chatRecord.executionTarget === "device" &&
+      chatRecord.executionDeviceId &&
+      chatRecord.executionDirectory
+    ) {
+      const matched = devicesListData?.devices.find(
+        (d) => d.id === chatRecord.executionDeviceId
+      );
+      setExecutionTarget({
+        deviceId: chatRecord.executionDeviceId,
+        deviceName: matched?.name ?? "Appareil",
+        directory: chatRecord.executionDirectory,
+        kind: "device",
+      });
+    } else {
+      setExecutionTarget({ kind: "cloud" });
+    }
+  }, [chatRecord, devicesListData?.devices, isNewChat]);
   const hydratedProjectIdRef = useRef<string | null | undefined>(undefined);
   const { projects: allProjects } = useProjects();
   useEffect(() => {
@@ -284,10 +529,13 @@ function AgentShellInner() {
   } = useAgentChat({
     chatId,
     isNewChat,
+    mode,
     modelId: currentModelId,
     onModelResolved: setCurrentModelId,
     visibility: visibilityType,
   });
+  setMessagesRef.current = setMessages;
+  setOptionsRef.current = setOptions;
   const [resumeFromRunId, setResumeFromRunId] = useState<string | null>(null);
 
   // Reprise après refresh : la vérité est côté serveur (AgentRun / AgentStep /
@@ -300,6 +548,8 @@ function AgentShellInner() {
     fetcher,
     {
       revalidateOnFocus: false,
+      shouldRetryOnError: (error) =>
+        (error as { status?: number } | undefined)?.status !== 404,
     }
   );
   const suggestedActions = useMemo(() => {
@@ -341,9 +591,9 @@ function AgentShellInner() {
     }
     hydratedRunIdRef.current = lastRun.id;
     const runUsage = (lastRun as { usage?: AgentRunUsage }).usage ?? {};
-    // Après un refresh, l'option « Tâches » est relue depuis AgentRun : sans
-    // elle, un plan resterait invisible même si l'utilisateur l'avait demandée.
-    const tasksEnabled = lastRun.tasksEnabled === true;
+    // Après un refresh, l'option « Tâches » est relue depuis AgentRun : en mode
+    // Plan, elle reste toujours active.
+    const tasksEnabled = isPlanMode || lastRun.tasksEnabled === true;
     reset({
       artifacts: [],
       plan: tasksEnabled ? (lastRun.plan ?? null) : null,
@@ -376,7 +626,7 @@ function AgentShellInner() {
         .filter((execution) => execution.runId === lastRun.id)
         .map(toToolActivity),
     });
-  }, [history, isRunning, reset, state.run]);
+  }, [history, isPlanMode, isRunning, reset, state.run]);
 
   const scrollRef = useRef<HTMLDivElement>(null);
   const scrollKey = `${messages.length}:${state.steps.length}`;
@@ -398,19 +648,452 @@ function AgentShellInner() {
     [currentCapabilities, currentModelId, modelsCapabilities]
   );
 
+  const syncRemoteModelAndEffort = useCallback(
+    async (nextModelId: string, nextReasoningLevel?: ReasoningLevel | null) => {
+      const resolvedEffort =
+        nextReasoningLevel ?? options.reasoningLevel ?? defaultReasoningLevel;
+      applyRemoteSyncedConfig({
+        modelId: nextModelId,
+        reasoningLevel: resolvedEffort,
+      });
+      if (
+        executionTarget.kind !== "device" ||
+        !remoteRunState?.runId ||
+        !effectiveRemoteChatId
+      ) {
+        return;
+      }
+      try {
+        const res = await fetch(
+          `/api/code/remote/runs/${encodeURIComponent(remoteRunState.runId)}/action`,
+          {
+            body: JSON.stringify({
+              action: {
+                modelId: nextModelId,
+                reasoningLevel: resolvedEffort,
+                type: "switch_model",
+              },
+              chatId: effectiveRemoteChatId,
+            }),
+            headers: { "Content-Type": "application/json" },
+            method: "POST",
+          }
+        );
+        const payload = (await res.json().catch(() => ({}))) as {
+          data?: { modelId?: string | null; reasoningLevel?: string | null };
+          message?: string;
+        };
+        if (!res.ok) {
+          toast.error(
+            payload.message ?? "Impossible de synchroniser le modèle."
+          );
+          return;
+        }
+        applyRemoteSyncedConfig({
+          modelId: payload.data?.modelId ?? nextModelId,
+          reasoningLevel: payload.data?.reasoningLevel ?? resolvedEffort,
+        });
+      } catch {
+        // Repli silencieux : le prochain envoi transmettra la configuration choisie.
+      }
+    },
+    [
+      applyRemoteSyncedConfig,
+      defaultReasoningLevel,
+      effectiveRemoteChatId,
+      executionTarget.kind,
+      options.reasoningLevel,
+      remoteRunState?.runId,
+    ]
+  );
+
+  const handleSwitchRemoteMode = useCallback(
+    async (nextMode: "agent" | "plan") => {
+      setMode(nextMode);
+      if (
+        executionTarget.kind !== "device" ||
+        !remoteRunState?.runId ||
+        !effectiveRemoteChatId
+      ) {
+        return;
+      }
+      applyRemoteSyncedConfig({ mode: nextMode });
+      try {
+        const res = await fetch(
+          `/api/code/remote/runs/${encodeURIComponent(remoteRunState.runId)}/action`,
+          {
+            body: JSON.stringify({
+              action: { mode: nextMode, type: "switch_mode" },
+              chatId: effectiveRemoteChatId,
+            }),
+            headers: { "Content-Type": "application/json" },
+            method: "POST",
+          }
+        );
+        const payload = (await res.json().catch(() => ({}))) as {
+          message?: string;
+        };
+        if (!res.ok) {
+          toast.error(
+            payload.message ?? "Impossible de changer de mode sur l'appareil."
+          );
+          return;
+        }
+        toast.success(
+          payload.message ??
+            (nextMode === "plan"
+              ? "Mode Plan (lecture seule) activé sur l'appareil."
+              : "Mode Agent activé sur l'appareil.")
+        );
+      } catch {
+        toast.error("Erreur réseau lors du changement de mode sur l'appareil.");
+      }
+    },
+    [
+      applyRemoteSyncedConfig,
+      effectiveRemoteChatId,
+      executionTarget.kind,
+      remoteRunState?.runId,
+      setMode,
+    ]
+  );
+
+  const handleStopActiveRun = useCallback(async () => {
+    if (
+      executionTarget.kind === "device" &&
+      remoteRunState?.runId &&
+      effectiveRemoteChatId
+    ) {
+      try {
+        await fetch(
+          `/api/code/remote/runs/${encodeURIComponent(remoteRunState.runId)}/action`,
+          {
+            body: JSON.stringify({
+              action: { type: "stop" },
+              chatId: effectiveRemoteChatId,
+            }),
+            headers: { "Content-Type": "application/json" },
+            method: "POST",
+          }
+        );
+      } catch {
+        // Ignoré si déjà terminé.
+      }
+      return;
+    }
+    await stopRun();
+  }, [
+    effectiveRemoteChatId,
+    executionTarget.kind,
+    remoteRunState?.runId,
+    stopRun,
+  ]);
+
   const handleOptionsChange = (patch: Partial<AgentRequestOptions>) => {
-    setOptions((current) => ({ ...current, ...patch }));
+    setOptions((current) => ({
+      ...current,
+      ...patch,
+      ...(isPlanMode
+        ? {
+            audioEnabled: false,
+            imageEnabled: false,
+            memoryEnabled: false,
+            tasksEnabled: true,
+          }
+        : {}),
+    }));
+    if (
+      executionTarget.kind === "device" &&
+      patch.reasoningLevel !== undefined
+    ) {
+      void syncRemoteModelAndEffort(
+        currentModelId,
+        patch.reasoningLevel ?? defaultReasoningLevel
+      );
+    }
+  };
+
+  const sendRemoteCommandOrPrompt = async (params: {
+    command?: { name: string; text: string };
+    prompt: string;
+    reasoningLevel?: string | null;
+  }) => {
+    if (executionTarget.kind !== "device") return;
+    const rawEffort =
+      params.reasoningLevel ?? options.reasoningLevel ?? defaultReasoningLevel;
+    const allowedEffort = isReasoningLevel(rawEffort)
+      ? rawEffort
+      : defaultReasoningLevel;
+
+    const displayPrompt =
+      params.prompt.trim() ||
+      (params.command
+        ? `/${params.command.name}${params.command.text ? ` ${params.command.text}` : ""}`
+        : "");
+    const optimisticMsgId = generateUUID();
+
+    setRemoteRunState((prev) => ({
+      chatId: prev?.chatId || (isNewChat ? "" : chatId),
+      parallelSameFolderWarning: prev?.parallelSameFolderWarning,
+      runId: prev?.runId ?? null,
+      submitting: true,
+    }));
+
+    try {
+      let targetChatId = remoteRunState?.chatId || (isNewChat ? "" : chatId);
+      if (!targetChatId) {
+        const initialTitle = deriveInitialChatTitle(
+          displayPrompt,
+          "Session appareil"
+        );
+        const createRes = await fetch("/api/code/conversations", {
+          body: JSON.stringify({
+            executionDeviceId: executionTarget.deviceId,
+            executionDirectory: executionTarget.directory,
+            executionRootId: executionTarget.rootId ?? null,
+            executionTarget: "device",
+            mode,
+            title: initialTitle,
+          }),
+          headers: { "Content-Type": "application/json" },
+          method: "POST",
+        });
+        const created = (await createRes.json().catch(() => ({}))) as {
+          conversation?: { id?: string; title?: string };
+          message?: string;
+        };
+        if (!createRes.ok || !created.conversation?.id) {
+          toast.error(
+            created.message ??
+              "Impossible de créer la conversation sur cet appareil."
+          );
+          setRemoteRunState(null);
+          return;
+        }
+        targetChatId = created.conversation.id;
+        pendingCreatedRemoteChatIdRef.current = targetChatId;
+        upsertChatInHistoryCache(globalMutate, {
+          executionDeviceId: executionTarget.deviceId,
+          executionDirectory: executionTarget.directory,
+          executionTarget: "device",
+          id: targetChatId,
+          mode,
+          title: created.conversation.title ?? initialTitle,
+        });
+        void globalMutate(unstable_serialize(getChatHistoryPaginationKey));
+        router.push(pagePath(`/chat/${targetChatId}`));
+      }
+
+      if (displayPrompt) {
+        setMessages((prev) => [
+          ...prev,
+          {
+            id: optimisticMsgId,
+            parts: [{ text: displayPrompt, type: "text" }],
+            role: "user",
+          },
+        ]);
+      }
+
+      const existingRunId = remoteRunState?.runId;
+      if (existingRunId) {
+        prepareRemoteNewTurn();
+        const followUpRes = await fetch(
+          `/api/code/remote/runs/${encodeURIComponent(existingRunId)}/action`,
+          {
+            body: JSON.stringify({
+              action: params.command
+                ? {
+                    modelId: currentModelId,
+                    name: params.command.name,
+                    reasoningLevel: allowedEffort,
+                    text: params.command.text,
+                    type: "command",
+                  }
+                : {
+                    modelId: currentModelId,
+                    reasoningLevel: allowedEffort,
+                    text: params.prompt.trim(),
+                    type: "message",
+                  },
+              chatId: targetChatId,
+            }),
+            headers: { "Content-Type": "application/json" },
+            method: "POST",
+          }
+        );
+        if (followUpRes.ok) {
+          const followUpData = (await followUpRes.json().catch(() => ({}))) as {
+            data?: {
+              modelId?: string | null;
+              reasoningLevel?: string | null;
+              turnId?: string | null;
+            };
+            userMessage?: { id?: string };
+          };
+          if (followUpData.userMessage?.id) {
+            const persistedId = followUpData.userMessage.id;
+            setMessages((prev) =>
+              prev.map((m) =>
+                m.id === optimisticMsgId ? { ...m, id: persistedId } : m
+              )
+            );
+          }
+          applyRemoteSyncedConfig({
+            modelId: followUpData.data?.modelId ?? currentModelId,
+            reasoningLevel: followUpData.data?.reasoningLevel ?? allowedEffort,
+            turnId: followUpData.data?.turnId ?? undefined,
+          });
+          setRemoteRunState((prev) =>
+            prev ? { ...prev, submitting: false } : null
+          );
+          return;
+        }
+        // Si le run précédent a expiré côté appareil, on relance un run propre sur la même session.
+      }
+
+      const runRes = await fetch("/api/code/remote/runs", {
+        body: JSON.stringify({
+          chatId: targetChatId,
+          ...(params.command ? { command: params.command } : {}),
+          modelId: currentModelId,
+          prompt: params.prompt.trim(),
+          reasoningLevel: allowedEffort,
+        }),
+        headers: { "Content-Type": "application/json" },
+        method: "POST",
+      });
+      const runData = (await runRes.json().catch(() => ({}))) as {
+        message?: string;
+        modelId?: string | null;
+        parallelSameFolderWarning?: boolean;
+        reasoningLevel?: string | null;
+        runId?: string;
+        userMessage?: { id?: string };
+      };
+      if (!runRes.ok) {
+        setMessages((prev) => prev.filter((m) => m.id !== optimisticMsgId));
+        toast.error(
+          runData.message ??
+            "Impossible de démarrer l'exécution sur cet appareil."
+        );
+        setRemoteRunState({
+          chatId: targetChatId,
+          runId: null,
+          submitting: false,
+        });
+        return;
+      }
+      if (runData.userMessage?.id) {
+        const persistedId = runData.userMessage.id;
+        setMessages((prev) =>
+          prev.map((m) =>
+            m.id === optimisticMsgId ? { ...m, id: persistedId } : m
+          )
+        );
+      }
+      applyRemoteSyncedConfig({
+        modelId: runData.modelId ?? currentModelId,
+        reasoningLevel: runData.reasoningLevel ?? allowedEffort,
+      });
+      setRemoteRunState({
+        chatId: targetChatId,
+        parallelSameFolderWarning: Boolean(runData.parallelSameFolderWarning),
+        runId: runData.runId ?? null,
+        submitting: false,
+      });
+    } catch {
+      setMessages((prev) => prev.filter((m) => m.id !== optimisticMsgId));
+      toast.error("Erreur réseau lors de l'envoi vers l'appareil.");
+      setRemoteRunState((prev) =>
+        prev ? { ...prev, submitting: false } : null
+      );
+    }
   };
 
   const handleSubmit = (payload: AgentComposerSubmit) => {
-    setOptions(payload.options);
+    if (executionTarget.kind === "device") {
+      const trimmed = payload.text.trim();
+      const slashMatch = /^\/([a-zA-Z0-9._-]+)(?:\s+([\s\S]*))?$/.exec(trimmed);
+      void sendRemoteCommandOrPrompt({
+        ...(slashMatch
+          ? {
+              command: {
+                name: slashMatch[1],
+                text: (slashMatch[2] ?? "").trim(),
+              },
+            }
+          : {}),
+        prompt: trimmed,
+        reasoningLevel: payload.options.reasoningLevel,
+      });
+      return;
+    }
+
+    const nextOptions: AgentRequestOptions = isPlanMode
+      ? {
+          ...payload.options,
+          audioEnabled: false,
+          imageEnabled: false,
+          memoryEnabled: false,
+          tasksEnabled: true,
+        }
+      : payload.options;
+    setOptions(nextOptions);
     sendTask({
       attachments: payload.attachments,
-      options: payload.options,
+      options: nextOptions,
       resumeFromRunId: resumeFromRunId ?? undefined,
       text: payload.text,
     });
     setResumeFromRunId(null);
+  };
+
+  const handleExecutePlanInAgent = async () => {
+    if (!isPlanMode || isNewChat || isRunning || executingPlan) {
+      return;
+    }
+    setExecutingPlan(true);
+    try {
+      const res = await fetch(`/api/chats/${chatId}/execute-plan`, {
+        body: JSON.stringify({
+          runtime: isDesktop ? "local" : "cloud",
+        }),
+        headers: { "Content-Type": "application/json" },
+        method: "POST",
+      });
+      if (!res.ok) {
+        const payload = await res.json().catch(() => null);
+        if (payload?.code === "plan_required" && onBlockedAgentSelect) {
+          onBlockedAgentSelect();
+          return;
+        }
+        throw new Error(
+          payload?.message ?? "Impossible de lancer l'exécution dans Agent."
+        );
+      }
+      const data = (await res.json()) as { agentChatId: string };
+      try {
+        sessionStorage.setItem("mai.autoExecutePlanChatId", data.agentChatId);
+      } catch {
+        // Repli par query param si sessionStorage est indisponible.
+      }
+      setMode("agent");
+      hydratedRunIdRef.current = null;
+      reset();
+      clearErrorMessage();
+      setResumeFromRunId(null);
+      toast.success("Exécution du plan lancée dans Agent.");
+      router.push(pagePath(`/chat/${data.agentChatId}?autoRun=1`));
+    } catch (error) {
+      toast.error(
+        error instanceof Error
+          ? error.message
+          : "Impossible de basculer ce plan vers Agent."
+      );
+    } finally {
+      setExecutingPlan(false);
+    }
   };
 
   const handleRetryLastTurn = () => {
@@ -452,18 +1135,192 @@ function AgentShellInner() {
     reset();
     clearErrorMessage();
     setResumeFromRunId(null);
-  }, [clearErrorMessage, isRunning, reset, resetEpoch, stopRun]);
+    setExecutionTarget({ kind: "cloud" });
+    setRemoteRunState(null);
+    resetRemoteStream();
+  }, [
+    clearErrorMessage,
+    isRunning,
+    reset,
+    resetEpoch,
+    resetRemoteStream,
+    stopRun,
+  ]);
+
+  // Si l'utilisateur revient sur `/` ou bascule directement vers une autre
+  // conversation (ex. Plan -> Agent), vider immédiatement l'état résiduel
+  // d'`AgentStreamProvider` — sans jamais effacer un run qui vient de
+  // démarrer sur `/` avant la mise à jour de `usePathname()`.
+  const prevIsNewChatRef = useRef(isNewChat);
+  const prevChatIdRef = useRef(chatId);
+  useEffect(() => {
+    const prevWasNewChat = prevIsNewChatRef.current;
+    const prevChatId = prevChatIdRef.current;
+    prevIsNewChatRef.current = isNewChat;
+    prevChatIdRef.current = chatId;
+    const enteredNewChat = isNewChat && !prevWasNewChat;
+    const switchedExistingChat =
+      !isNewChat && !prevWasNewChat && prevChatId !== chatId;
+    if (enteredNewChat || switchedExistingChat) {
+      const isJustCreatedRemoteChat =
+        !enteredNewChat &&
+        pendingCreatedRemoteChatIdRef.current !== null &&
+        pendingCreatedRemoteChatIdRef.current === chatId;
+      if (isJustCreatedRemoteChat) {
+        pendingCreatedRemoteChatIdRef.current = null;
+        return;
+      }
+      if (isRunning) {
+        void stopRun();
+      }
+      hydratedRunIdRef.current = null;
+      reset();
+      clearErrorMessage();
+      setResumeFromRunId(null);
+      if (enteredNewChat) {
+        setExecutionTarget({ kind: "cloud" });
+      }
+      setRemoteRunState(null);
+      resetRemoteStream();
+    }
+  }, [
+    chatId,
+    clearErrorMessage,
+    isNewChat,
+    isRunning,
+    reset,
+    resetRemoteStream,
+    stopRun,
+  ]);
 
   // Hydratation de la conversation : le fetch /api/messages est-il encore en
-  // cours ET l'agent est-il inerte ? Un run actif prime toujours — pendant une
-  // génération, la conversation est déjà là, et « Chargement » s'affichait
-  // par-dessus, à chaque révalidation, alors que l'agent travaillait.
+  // cours ET l'agent est-il inerte ? Un run actif prime toujours.
   const isHydrating = isLoading && !isRunning;
+  const hasRemoteSession =
+    executionTarget.kind === "device" &&
+    (!isNewChat || Boolean(remoteRunState));
   const showHome = shouldShowAgentHome({
+    hasRemoteSession,
     isHydrating,
     messageCount: messages.length,
     stepCount: state.steps.length,
   });
+
+  // Lancement automatique d'un plan importé depuis le mode Plan vers Agent :
+  // évite que l'utilisateur ait à cliquer une seconde fois sur « Envoyer ».
+  useEffect(() => {
+    if (
+      isPlanMode ||
+      isNewChat ||
+      isHydrating ||
+      isRunning ||
+      messages.length !== 1 ||
+      messages[0]?.role !== "user" ||
+      autoRunTriggeredForChatRef.current === chatId
+    ) {
+      return;
+    }
+    if (typeof window === "undefined") {
+      return;
+    }
+    const url = new URL(window.location.href);
+    const hasAutoRunParam = url.searchParams.get("autoRun") === "1";
+    let hasSessionFlag = false;
+    try {
+      hasSessionFlag =
+        sessionStorage.getItem("mai.autoExecutePlanChatId") === chatId;
+    } catch {
+      hasSessionFlag = false;
+    }
+    if (!hasAutoRunParam && !hasSessionFlag) {
+      return;
+    }
+    autoRunTriggeredForChatRef.current = chatId;
+    try {
+      sessionStorage.removeItem("mai.autoExecutePlanChatId");
+    } catch {
+      // Ignorer erreur de stockage navigateur.
+    }
+    if (hasAutoRunParam) {
+      url.searchParams.delete("autoRun");
+      window.history.replaceState({}, "", url.pathname + url.search + url.hash);
+    }
+    setOptions((current) => ({
+      ...current,
+      enabledCategories: null,
+      tasksEnabled: true,
+      toolMode: "auto",
+    }));
+    // Afficher immédiatement « EN COURS » sans attendre le premier événement
+    // `data-agent-run` du flux (évite d'afficher un ancien « TERMINÉ »).
+    hydratedRunIdRef.current = null;
+    reset({
+      artifacts: [],
+      plan: null,
+      run: {
+        model: currentModelId,
+        reasoningLevel: options.reasoningLevel ?? defaultReasoningLevel,
+        runId: `pending-autorun-${chatId}`,
+        status: "running",
+        stepCount: 0,
+        tasksEnabled: true,
+        toolCallCount: 0,
+      },
+      sources: [],
+      steps: [],
+      tasksEnabled: true,
+      tools: [],
+    });
+    regenerate({
+      body: {
+        enabledCategories: null,
+        mode: "agent",
+        tasksEnabled: true,
+        toolMode: "auto",
+      },
+    });
+  }, [
+    chatId,
+    currentModelId,
+    defaultReasoningLevel,
+    isHydrating,
+    isNewChat,
+    isPlanMode,
+    isRunning,
+    messages,
+    options.reasoningLevel,
+    regenerate,
+    reset,
+  ]);
+
+  const canShowExecutePlanButton =
+    isPlanMode &&
+    !isNewChat &&
+    !isRunning &&
+    messages.some((message) => message.role === "assistant");
+
+  const executePlanButton = canShowExecutePlanButton ? (
+    <div className="flex justify-end">
+      <Button
+        disabled={executingPlan}
+        onClick={handleExecutePlanInAgent}
+        size="sm"
+        type="button"
+      >
+        {executingPlan ? (
+          <>
+            <Loader2Icon className="mr-1.5 size-3.5 animate-spin" />
+            Lancement dans Agent…
+          </>
+        ) : (
+          <>
+            Exécuter ce plan dans Agent
+            <ArrowRightIcon className="ml-1.5 size-3.5" />
+          </>
+        )}
+      </Button>
+    </div>
+  ) : null;
 
   const modelCompatibilityWarning =
     currentEntry && !currentModelIsAgentCompatible ? (
@@ -493,25 +1350,74 @@ function AgentShellInner() {
         downloadChatAsMarkdown(chatId);
       },
       resetConversation: () => {
+        setMode("chat");
         resetChat();
         router.push(pagePath("/"));
       },
     }),
-    [chatId, isNewChat, resetChat, router]
+    [chatId, isNewChat, resetChat, router, setMode]
   );
+
+  const isRemoteRunning =
+    executionTarget.kind === "device" &&
+    (Boolean(remoteRunState?.submitting) ||
+      remoteLiveStream.status === "running" ||
+      remoteLiveStream.status === "connecting");
+
+  const effectiveTimelineState = useMemo(() => {
+    if (executionTarget.kind === "device" && effectiveRemoteChatId) {
+      return remoteStreamToAgentState(remoteLiveStream, {
+        fallbackModelId: currentModelId,
+        fallbackReasoningLevel: options.reasoningLevel ?? defaultReasoningLevel,
+        isPlanMode,
+        runId: remoteRunState?.runId ?? null,
+      });
+    }
+    return state;
+  }, [
+    currentModelId,
+    defaultReasoningLevel,
+    effectiveRemoteChatId,
+    executionTarget.kind,
+    isPlanMode,
+    options.reasoningLevel,
+    remoteLiveStream,
+    remoteRunState?.runId,
+    state,
+  ]);
+
+  const liveRemoteAssistantMessage = useMemo(() => {
+    if (executionTarget.kind !== "device" || !effectiveRemoteChatId) {
+      return null;
+    }
+    return buildLiveRemoteAssistantMessage(remoteLiveStream, messages);
+  }, [effectiveRemoteChatId, executionTarget.kind, messages, remoteLiveStream]);
 
   const composer = (
     <>
       {modelCompatibilityWarning}
       <AgentComposer
         capabilities={capabilities}
+        chatId={isNewChat ? null : chatId}
         defaultReasoningLevel={defaultReasoningLevel}
+        executionTarget={executionTarget}
+        executionTargetLocked={!isNewChat || messages.length > 0}
         flags={flags}
-        isRunning={isRunning}
+        isRunning={isRunning || isRemoteRunning}
+        mode={mode}
         modelId={currentModelId}
         modelIsCompatible={currentModelIsAgentCompatible || !currentEntry}
         models={models}
-        onModelChange={setCurrentModelId}
+        onExecutionTargetChange={setExecutionTarget}
+        onModelChange={(nextModelId) => {
+          setCurrentModelId(nextModelId);
+          if (executionTarget.kind === "device") {
+            void syncRemoteModelAndEffort(
+              nextModelId,
+              options.reasoningLevel ?? defaultReasoningLevel
+            );
+          }
+        }}
         onOptionsChange={handleOptionsChange}
         onProjectChange={(next) => {
           setProject(next);
@@ -536,11 +1442,15 @@ function AgentShellInner() {
           }
         }}
         onSlashSideEffect={slashSideEffects}
-        onStop={stopRun}
+        onStop={handleStopActiveRun}
         onSubmit={handleSubmit}
         options={options}
         placeholder={
-          showHome ? undefined : "Précisez, ajustez ou poursuivez la tâche"
+          showHome
+            ? isPlanMode
+              ? PLAN_HOME_PLACEHOLDER
+              : undefined
+            : "Précisez, ajustez ou poursuivez la tâche"
         }
         project={project}
       />
@@ -548,7 +1458,10 @@ function AgentShellInner() {
   );
 
   return (
-    <div className="flex h-[100dvh] w-full flex-col overflow-hidden bg-background">
+    <div
+      className="flex h-dvh max-h-dvh w-full shrink-0 flex-col overflow-clip bg-background"
+      data-chat-app-shell="true"
+    >
       {/* Le sélecteur Chat | Agent n'est plus dans l'en-tête Agent : il vit
           désormais dans la pile d'accueil (HomeModeSwitcher), au même endroit
           exactement que sur l'accueil Chat. L'en-tête ne porte que
@@ -572,190 +1485,514 @@ function AgentShellInner() {
         </Button>
 
         <div className="flex items-center gap-2">
+          {executionTarget.kind === "device" ? (
+            <>
+              <button
+                aria-label="Afficher ou masquer l'espace appareil"
+                aria-pressed={remoteDrawerOpen}
+                className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-border/60 bg-card/70 px-2.5 py-1 text-xs font-medium text-foreground transition-colors hover:bg-muted/70"
+                onClick={() => setRemoteDrawerOpen((v) => !v)}
+                title="Ouvrir Fichiers, Diffs Git et Commandes CLI"
+                type="button"
+              >
+                <LaptopIcon className="size-3.5 text-muted-foreground" />
+                <span className="max-w-32 truncate">
+                  {executionTarget.deviceName}
+                </span>
+                <span
+                  className={
+                    (devicesListData?.devices.find(
+                      (d) => d.id === executionTarget.deviceId
+                    )?.status ?? "online") === "offline"
+                      ? "size-1.5 rounded-full bg-warning"
+                      : "size-1.5 rounded-full bg-success"
+                  }
+                />
+              </button>
+              {!isNewChat && !isSettingsFree ? (
+                <button
+                  className="inline-flex cursor-pointer items-center gap-1 rounded-full border border-border/60 bg-background px-2.5 py-1 text-xs font-medium text-muted-foreground transition-colors hover:text-foreground"
+                  onClick={() =>
+                    void handleSwitchRemoteMode(isPlanMode ? "agent" : "plan")
+                  }
+                  title="Basculer entre Agent et Plan (lecture seule) sur l'appareil"
+                  type="button"
+                >
+                  {isPlanMode ? "Passer en Agent" : "Passer en Plan"}
+                </button>
+              ) : null}
+            </>
+          ) : (
+            <button
+              aria-label="Afficher ou masquer la machine virtuelle"
+              aria-pressed={vmPanelOpen}
+              className="inline-flex cursor-pointer items-center gap-1.5 rounded-full transition-opacity hover:opacity-85 focus-visible:outline-2 focus-visible:outline-offset-2"
+              data-testid="agent-vm-toggle"
+              onClick={() => (vmPanelOpen ? closeVmPanel() : openVmPanel())}
+              title="Ouvrir le panneau Machine virtuelle"
+              type="button"
+            >
+              <ComputerStatusBadge
+                compact
+                isFree={isSettingsFree}
+                live={vmLive}
+              />
+            </button>
+          )}
+          {isPlanMode ? (
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-info/30 bg-info/10 px-2.5 py-0.5 text-xs font-medium text-info">
+              <EyeIcon className="size-3.5" />
+              Plan · Lecture seule
+            </span>
+          ) : null}
           <AgentChannelBadge channel={channelInfo.channel} />
         </div>
       </header>
 
-      <div className="flex min-h-0 flex-1 flex-col">
-        <div
-          aria-busy={isRunning}
-          aria-label={AGENT_COMPOSER_ARIA_LABEL}
-          className="min-h-0 flex-1 overflow-y-auto"
-          ref={scrollRef}
-        >
-          <div className="mx-auto flex w-full max-w-3xl flex-col gap-4 px-3 py-5 md:px-4">
-            {showHome ? null : (
-              <>
-                {/* La zone d'exécution est la seule partie réellement exposée
-                    (icônes choisies par clé, listes, dialogue). Elle est
-                    encapsulée pour qu'un défaut d'affichage ne jette plus la
-                    conversation, le compositeur et l'historique avec. */}
-                <AgentRunErrorBoundary runId={state.run?.runId ?? null}>
-                  <AgentRunTimeline state={state} />
+      <div className="relative flex min-h-0 flex-1 overflow-clip">
+        <div className="relative flex min-h-0 min-w-0 flex-1 flex-col overflow-clip">
+          {showHome ? null : (
+            <div className="z-20 shrink-0 px-3 pt-3 md:px-4">
+              <div className="mx-auto w-full max-w-3xl">
+                {/* Timeline épinglée au-dessus du défilement : identique pour le
+                    Cloud et pour les appareils locaux. */}
+                <AgentRunErrorBoundary
+                  runId={effectiveTimelineState.run?.runId ?? null}
+                >
+                  <AgentRunTimeline
+                    onOpenVmPanel={
+                      executionTarget.kind === "device"
+                        ? () => setRemoteDrawerOpen(true)
+                        : openVmPanel
+                    }
+                    pinned
+                    state={effectiveTimelineState}
+                  />
                 </AgentRunErrorBoundary>
-                {flags["agent.activity"] &&
-                state.run &&
-                ["completed", "failed", "cancelled", "timed_out"].includes(
-                  state.run.status
-                ) ? (
-                  <AgentRunFeedback
-                    goalReached={
-                      (
-                        (history?.runs ?? []).find(
-                          (run) => run.id === state.run?.runId
-                        ) as { goalReached?: boolean | null } | undefined
-                      )?.goalReached ?? null
-                    }
-                    key={state.run.runId}
-                    runId={state.run.runId}
-                    useful={
-                      (
-                        (history?.runs ?? []).find(
-                          (run) => run.id === state.run?.runId
-                        ) as { useful?: boolean | null } | undefined
-                      )?.useful ?? null
-                    }
-                  />
-                ) : null}
-                {flags["agent.guidedResume"] &&
-                !isRunning &&
-                state.run?.status === "timed_out" ? (
-                  <div className="rounded-xl border border-warning/30 bg-warning/10 p-3 text-sm">
-                    <p>
-                      Le délai est dépassé. Vous pouvez poursuivre dans un
-                      nouveau run lié à celui-ci.
-                    </p>
-                    <button
-                      className="mt-2 rounded-md bg-primary px-3 py-1.5 text-primary-foreground"
-                      onClick={() =>
-                        setResumeFromRunId(state.run?.runId ?? null)
+              </div>
+            </div>
+          )}
+          <div
+            aria-busy={isRunning}
+            aria-label={
+              isPlanMode ? PLAN_COMPOSER_ARIA_LABEL : AGENT_COMPOSER_ARIA_LABEL
+            }
+            className="min-h-0 flex-1 overflow-y-auto overscroll-contain"
+            ref={scrollRef}
+          >
+            <div className="mx-auto flex w-full max-w-3xl flex-col gap-4 px-3 py-5 md:px-4">
+              {showHome ? null : (
+                <>
+                  {flags["agent.activity"] &&
+                  state.run &&
+                  ["completed", "failed", "cancelled", "timed_out"].includes(
+                    state.run.status
+                  ) ? (
+                    <AgentRunFeedback
+                      goalReached={
+                        (
+                          (history?.runs ?? []).find(
+                            (run) => run.id === state.run?.runId
+                          ) as { goalReached?: boolean | null } | undefined
+                        )?.goalReached ?? null
                       }
-                      type="button"
-                    >
-                      Poursuivre
-                    </button>
-                    {resumeFromRunId ? (
-                      <p className="mt-2 text-xs">
-                        Ajoutez votre consigne dans la zone de saisie, puis
-                        envoyez-la.
+                      key={state.run.runId}
+                      runId={state.run.runId}
+                      useful={
+                        (
+                          (history?.runs ?? []).find(
+                            (run) => run.id === state.run?.runId
+                          ) as { useful?: boolean | null } | undefined
+                        )?.useful ?? null
+                      }
+                    />
+                  ) : null}
+                  {flags["agent.guidedResume"] &&
+                  !isRunning &&
+                  state.run?.status === "timed_out" ? (
+                    <div className="rounded-xl border border-warning/30 bg-warning/10 p-3 text-sm">
+                      <p>
+                        Le délai est dépassé. Vous pouvez poursuivre dans un
+                        nouveau run lié à celui-ci.
                       </p>
-                    ) : null}
-                  </div>
-                ) : null}
-                {!isRunning && suggestedActions.length > 0 ? (
-                  <AgentSuggestedActions
-                    actions={suggestedActions}
-                    runId={state.run?.runId ?? ""}
-                  />
-                ) : null}
-                {messages.map((message, index) => (
-                  <PreviewMessage
-                    addToolApprovalResponse={addToolApprovalResponse}
-                    allMessages={messages}
-                    chatId={chatId}
-                    isLoading={
-                      status === "streaming" && index === messages.length - 1
-                    }
-                    isReadonly={false}
-                    key={message.id}
-                    message={message}
-                    onRegenerateTruncated={regenerateTruncated}
-                    regenerate={regenerate}
-                    requiresScrollPadding={false}
-                    setMessages={setMessages}
-                    submitUserInputAnswer={submitUserInputAnswer}
-                    vote={undefined}
-                  />
-                ))}
-                {status === "submitted" &&
-                messages.at(-1)?.role !== "assistant" ? (
-                  <ThinkingMessage />
-                ) : null}
-                {!isRunning &&
-                (errorMessage || state.run?.status === "failed") &&
-                !(messages.at(-1)?.parts ?? []).some(
-                  (part) => (part as { type?: string }).type === "error"
-                ) ? (
-                  <div
-                    className="flex items-center justify-between gap-3 rounded-xl border border-destructive/30 bg-destructive/10 px-3.5 py-2.5 text-[13px] text-destructive"
-                    data-testid="agent-error-banner"
-                    role="alert"
-                  >
-                    <span className="min-w-0 break-words">
-                      {errorMessage ??
-                        state.run?.error ??
-                        MAI_SERVER_DIFFICULTIES_MESSAGE}
-                    </span>
-                    <button
-                      className="inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-lg border border-destructive/30 bg-background/60 px-2.5 py-1 font-medium text-xs text-destructive transition-colors hover:bg-destructive/15"
-                      onClick={handleRetryLastTurn}
-                      type="button"
+                      <button
+                        className="mt-2 rounded-md bg-primary px-3 py-1.5 text-primary-foreground"
+                        onClick={() =>
+                          setResumeFromRunId(state.run?.runId ?? null)
+                        }
+                        type="button"
+                      >
+                        Poursuivre
+                      </button>
+                      {resumeFromRunId ? (
+                        <p className="mt-2 text-xs">
+                          Ajoutez votre consigne dans la zone de saisie, puis
+                          envoyez-la.
+                        </p>
+                      ) : null}
+                    </div>
+                  ) : null}
+                  {!isRunning && suggestedActions.length > 0 ? (
+                    <AgentSuggestedActions
+                      actions={suggestedActions}
+                      runId={state.run?.runId ?? ""}
+                    />
+                  ) : null}
+                  {executionTarget.kind === "device" &&
+                  effectiveRemoteChatId ? (
+                    <RemoteRunPanel
+                      canControlRemote={!isSettingsFree}
+                      chatId={effectiveRemoteChatId}
+                      deviceName={executionTarget.deviceName}
+                      deviceOnline={
+                        (devicesListData?.devices.find(
+                          (d) => d.id === executionTarget.deviceId
+                        )?.status ?? "online") !== "offline"
+                      }
+                      directory={executionTarget.directory}
+                      liveError={remoteLiveStream.error}
+                      liveStatus={remoteLiveStream.status}
+                      onForkedToCloud={(newChatId) => {
+                        setExecutionTarget({ kind: "cloud" });
+                        setRemoteRunState(null);
+                        setRemoteDrawerOpen(false);
+                        resetRemoteStream();
+                        router.push(pagePath(`/chat/${newChatId}`));
+                      }}
+                      onOpenWorkspaceDrawer={() => setRemoteDrawerOpen(true)}
+                      onReconnect={reconnectRemoteStream}
+                      parallelSameFolderWarning={
+                        remoteRunState?.parallelSameFolderWarning
+                      }
+                      pendingApprovals={remoteLiveStream.pendingApprovals}
+                      pendingForms={remoteLiveStream.pendingForms}
+                      reconnectAttempt={remoteLiveStream.reconnectAttempt}
+                      runId={remoteRunState?.runId ?? null}
+                    />
+                  ) : null}
+                  {executePlanButton}
+                  {messages.map((message, index) => (
+                    <PreviewMessage
+                      addToolApprovalResponse={addToolApprovalResponse}
+                      allMessages={messages}
+                      chatId={chatId}
+                      isLoading={
+                        status === "streaming" && index === messages.length - 1
+                      }
+                      isReadonly={false}
+                      key={message.id}
+                      message={message}
+                      onRegenerateTruncated={regenerateTruncated}
+                      regenerate={regenerate}
+                      requiresScrollPadding={false}
+                      setMessages={setMessages}
+                      submitUserInputAnswer={submitUserInputAnswer}
+                      vote={undefined}
+                    />
+                  ))}
+                  {liveRemoteAssistantMessage ? (
+                    <PreviewMessage
+                      addToolApprovalResponse={addToolApprovalResponse}
+                      allMessages={[...messages, liveRemoteAssistantMessage]}
+                      chatId={effectiveRemoteChatId ?? chatId}
+                      isLoading={remoteLiveStream.status === "running"}
+                      isReadonly={false}
+                      key={liveRemoteAssistantMessage.id}
+                      message={liveRemoteAssistantMessage}
+                      onRegenerateTruncated={regenerateTruncated}
+                      regenerate={regenerate}
+                      requiresScrollPadding={false}
+                      setMessages={setMessages}
+                      submitUserInputAnswer={submitUserInputAnswer}
+                      vote={undefined}
+                    />
+                  ) : null}
+                  {(status === "submitted" &&
+                    messages.at(-1)?.role !== "assistant") ||
+                  (isRemoteRunning && !liveRemoteAssistantMessage) ? (
+                    <ThinkingMessage />
+                  ) : null}
+                  {!isRunning &&
+                  (errorMessage || state.run?.status === "failed") &&
+                  !(messages.at(-1)?.parts ?? []).some(
+                    (part) => (part as { type?: string }).type === "error"
+                  ) ? (
+                    <div
+                      className="flex items-center justify-between gap-3 rounded-xl border border-destructive/30 bg-destructive/10 px-3.5 py-2.5 text-[13px] text-destructive"
+                      data-testid="agent-error-banner"
+                      role="alert"
                     >
-                      <RefreshCwIcon className="size-3.5" />
-                      Régénérer
-                    </button>
-                  </div>
-                ) : null}
-                {isHydrating && messages.length === 0 ? (
-                  <p className="text-xs text-muted-foreground">
-                    Chargement de la conversation…
-                  </p>
-                ) : null}
-              </>
-            )}
+                      <span className="min-w-0 break-words">
+                        {errorMessage ??
+                          state.run?.error ??
+                          MAI_SERVER_DIFFICULTIES_MESSAGE}
+                      </span>
+                      <button
+                        className="inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-lg border border-destructive/30 bg-background/60 px-2.5 py-1 font-medium text-xs text-destructive transition-colors hover:bg-destructive/15"
+                        onClick={handleRetryLastTurn}
+                        type="button"
+                      >
+                        <RefreshCwIcon className="size-3.5" />
+                        Régénérer
+                      </button>
+                    </div>
+                  ) : null}
+                  {isHydrating && messages.length === 0 ? (
+                    <p className="text-xs text-muted-foreground">
+                      Chargement de la conversation…
+                    </p>
+                  ) : null}
+                  {executePlanButton}
+                </>
+              )}
+            </div>
+
+            {showHome ? (
+              <div className="flex min-h-full flex-col">
+                <AgentHome
+                  capabilities={capabilities}
+                  executionTarget={executionTarget}
+                  executionTargetLocked={false}
+                  flags={flags}
+                  isRunning={isRunning || Boolean(remoteRunState?.submitting)}
+                  mode={mode}
+                  modelCompatibilityKnown={Boolean(currentEntry)}
+                  modelId={currentModelId}
+                  modelIsCompatible={currentModelIsAgentCompatible}
+                  models={models}
+                  modeSwitcher={
+                    <HomeModeSwitcher
+                      mode={mode}
+                      onBlockedAgentSelect={onBlockedAgentSelect}
+                      onModeChange={(next) => {
+                        const knownTier =
+                          flagsTier ??
+                          (isSettingsTierLoaded
+                            ? isSettingsFree
+                              ? "free"
+                              : "paid"
+                            : null);
+                        const probe = resolveChatExperience({
+                          agentEnabled: flags["agent.enabled"],
+                          isDesktop,
+                          mode: next,
+                          tier: knownTier,
+                        });
+                        if (probe.status === "blocked") {
+                          onBlockedAgentSelect?.();
+                          return;
+                        }
+                        // Le `router.push("/")` ci-dessous change de `chatId`,
+                        // ce qui déclencherait les deux effets de purge du
+                        // brouillon. On le déclare à l'avance : ce changement de
+                        // `chatId` est une bascule de mode, pas un changement de
+                        // conversation, et le prompt saisi doit survivre au
+                        // retour en mode Chat. Voir hooks/use-shared-draft.tsx.
+                        if (!isNewChat && next !== mode) {
+                          requestPreserveDraft();
+                        }
+                        setMode(next);
+                        if (!isNewChat && next !== mode) {
+                          router.push("/");
+                        }
+                      }}
+                    />
+                  }
+                  onExecutionTargetChange={setExecutionTarget}
+                  onModelChange={(nextModelId) => {
+                    setCurrentModelId(nextModelId);
+                    if (executionTarget.kind === "device") {
+                      void syncRemoteModelAndEffort(
+                        nextModelId,
+                        options.reasoningLevel ?? defaultReasoningLevel
+                      );
+                    }
+                  }}
+                  onOptionsChange={handleOptionsChange}
+                  onProjectChange={(next) => {
+                    setProject(next);
+                    handleOptionsChange({ projectId: next?.id ?? null });
+                  }}
+                  onSlashSideEffect={slashSideEffects}
+                  onStop={stopRun}
+                  onSubmit={handleSubmit}
+                  options={options}
+                  project={project}
+                />
+              </div>
+            ) : null}
           </div>
 
-          {showHome ? (
-            <div className="flex min-h-full flex-col">
-              <AgentHome
-                capabilities={capabilities}
-                flags={flags}
-                isRunning={isRunning}
-                modelCompatibilityKnown={Boolean(currentEntry)}
-                modelId={currentModelId}
-                modelIsCompatible={currentModelIsAgentCompatible}
-                models={models}
-                modeSwitcher={
-                  <HomeModeSwitcher
-                    mode="agent"
-                    onModeChange={(next) => {
-                      // Le `router.push("/")` ci-dessous change de `chatId`,
-                      // ce qui déclencherait les deux effets de purge du
-                      // brouillon. On le déclare à l'avance : ce changement de
-                      // `chatId` est une bascule de mode, pas un changement de
-                      // conversation, et le prompt saisi doit survivre au
-                      // retour en mode Chat. Voir hooks/use-shared-draft.tsx.
-                      if (next === "chat" && !isNewChat) {
-                        requestPreserveDraft();
-                      }
-                      setMode(next);
-                      if (next === "chat" && !isNewChat) {
-                        router.push("/");
-                      }
-                    }}
-                  />
-                }
-                onModelChange={setCurrentModelId}
-                onOptionsChange={handleOptionsChange}
-                onProjectChange={(next) => {
-                  setProject(next);
-                  handleOptionsChange({ projectId: next?.id ?? null });
-                }}
-                onSlashSideEffect={slashSideEffects}
-                onStop={stopRun}
-                onSubmit={handleSubmit}
-                options={options}
-                project={project}
-              />
+          {showHome ? null : (
+            <div className="relative z-30 shrink-0 border-t border-border/10 bg-background px-2 pt-2 pb-[calc(env(safe-area-inset-bottom)+0.75rem)] md:px-4">
+              <div className="mx-auto w-full max-w-3xl">{composer}</div>
             </div>
-          ) : null}
+          )}
         </div>
 
-        {showHome ? null : (
-          <div className="sticky bottom-0 z-30 shrink-0 border-t border-border/10 bg-background px-2 pt-2 pb-[calc(env(safe-area-inset-bottom)+0.75rem)] md:px-4">
-            <div className="mx-auto w-full max-w-3xl">{composer}</div>
+        {/* Panneau latéral droit Appareil local (desktop) */}
+        {executionTarget.kind === "device" && remoteDrawerOpen ? (
+          <aside
+            aria-label="Espace de travail appareil local"
+            className="hidden h-full w-[420px] shrink-0 flex-col border-l border-border/50 bg-card/40 lg:flex xl:w-[460px]"
+          >
+            <div className="flex shrink-0 items-center justify-between border-b border-border/50 px-4 py-2.5">
+              <span className="inline-flex items-center gap-2 text-xs font-semibold text-foreground">
+                <LaptopIcon className="size-4 text-muted-foreground" />
+                {executionTarget.deviceName} · Espace local
+              </span>
+              <Button
+                aria-label="Fermer le panneau appareil"
+                onClick={() => setRemoteDrawerOpen(false)}
+                size="icon-sm"
+                type="button"
+                variant="ghost"
+              >
+                <XIcon className="size-4" />
+              </Button>
+            </div>
+            <div className="min-h-0 flex-1 overflow-hidden p-4">
+              <RemoteWorkspaceDrawer
+                artifacts={remoteLiveStream.artifacts}
+                canControlRemote={!isSettingsFree}
+                deviceId={executionTarget.deviceId}
+                deviceName={executionTarget.deviceName}
+                deviceOnline={
+                  (devicesListData?.devices.find(
+                    (d) => d.id === executionTarget.deviceId
+                  )?.status ?? "online") !== "offline"
+                }
+                directory={executionTarget.directory}
+                liveShells={remoteLiveStream.shells}
+                liveTools={remoteLiveStream.tools}
+                onRunCommand={(name, args) =>
+                  sendRemoteCommandOrPrompt({
+                    command: { name, text: args },
+                    prompt: `/${name}${args ? ` ${args}` : ""}`,
+                  })
+                }
+              />
+            </div>
+          </aside>
+        ) : null}
+
+        {/* Tiroir Appareil local superposé (mobile / tablette) */}
+        {executionTarget.kind === "device" && remoteDrawerOpen ? (
+          <div className="fixed inset-0 z-50 flex justify-end bg-background/60 backdrop-blur-xs lg:hidden">
+            <aside
+              aria-label="Espace de travail appareil local"
+              className="flex h-full w-full max-w-md flex-col border-l border-border/60 bg-background shadow-xl"
+            >
+              <div className="flex shrink-0 items-center justify-between border-b border-border/50 px-4 py-3 pt-[calc(env(safe-area-inset-top)+0.75rem)]">
+                <span className="inline-flex items-center gap-2 text-sm font-semibold text-foreground">
+                  <LaptopIcon className="size-4 text-muted-foreground" />
+                  {executionTarget.deviceName} · Espace local
+                </span>
+                <Button
+                  aria-label="Fermer le panneau appareil"
+                  onClick={() => setRemoteDrawerOpen(false)}
+                  size="icon-sm"
+                  type="button"
+                  variant="ghost"
+                >
+                  <XIcon className="size-4" />
+                </Button>
+              </div>
+              <div className="min-h-0 flex-1 overflow-hidden p-4 pb-[calc(env(safe-area-inset-bottom)+1rem)]">
+                <RemoteWorkspaceDrawer
+                  artifacts={remoteLiveStream.artifacts}
+                  canControlRemote={!isSettingsFree}
+                  deviceId={executionTarget.deviceId}
+                  deviceName={executionTarget.deviceName}
+                  deviceOnline={
+                    (devicesListData?.devices.find(
+                      (d) => d.id === executionTarget.deviceId
+                    )?.status ?? "online") !== "offline"
+                  }
+                  directory={executionTarget.directory}
+                  liveShells={remoteLiveStream.shells}
+                  liveTools={remoteLiveStream.tools}
+                  onRunCommand={(name, args) =>
+                    sendRemoteCommandOrPrompt({
+                      command: { name, text: args },
+                      prompt: `/${name}${args ? ` ${args}` : ""}`,
+                    })
+                  }
+                />
+              </div>
+            </aside>
           </div>
-        )}
+        ) : null}
+
+        {/* Panneau latéral droit VM (desktop) */}
+        {vmPanelOpen ? (
+          <aside
+            aria-label="Machine virtuelle cloud"
+            className="hidden h-full w-[420px] shrink-0 flex-col border-l border-border/50 bg-card/40 lg:flex xl:w-[460px]"
+          >
+            <div className="flex shrink-0 items-center justify-between border-b border-border/50 px-4 py-2.5">
+              <span className="inline-flex items-center gap-2 text-xs font-semibold text-foreground">
+                <TerminalIcon className="size-4 text-muted-foreground" />
+                Terminal VM
+              </span>
+              <Button
+                aria-label="Fermer le panneau Machine virtuelle"
+                onClick={closeVmPanel}
+                size="icon-sm"
+                type="button"
+                variant="ghost"
+              >
+                <XIcon className="size-4" />
+              </Button>
+            </div>
+            <div className="min-h-0 flex-1 overflow-hidden p-4">
+              <ComputerWorkspacePanel
+                apiBase="/api/computer"
+                chatId={isNewChat ? undefined : chatId}
+                isFree={isSettingsFree}
+                onLiveChange={setVmLiveFromPanel}
+                readOnly={isPlanMode}
+                variant="sidebar"
+              />
+            </div>
+          </aside>
+        ) : null}
+
+        {/* Tiroir VM superposé (mobile / tablette) */}
+        {vmPanelOpen ? (
+          <div className="fixed inset-0 z-50 flex justify-end bg-background/60 backdrop-blur-xs lg:hidden">
+            <aside
+              aria-label="Machine virtuelle cloud"
+              className="flex h-full w-full max-w-md flex-col border-l border-border/60 bg-background shadow-xl"
+            >
+              <div className="flex shrink-0 items-center justify-between border-b border-border/50 px-4 py-3 pt-[calc(env(safe-area-inset-top)+0.75rem)]">
+                <span className="inline-flex items-center gap-2 text-sm font-semibold text-foreground">
+                  <TerminalIcon className="size-4 text-muted-foreground" />
+                  Terminal VM
+                </span>
+                <Button
+                  aria-label="Fermer le panneau Machine virtuelle"
+                  onClick={closeVmPanel}
+                  size="icon-sm"
+                  type="button"
+                  variant="ghost"
+                >
+                  <XIcon className="size-4" />
+                </Button>
+              </div>
+              <div className="min-h-0 flex-1 overflow-hidden p-4 pb-[calc(env(safe-area-inset-bottom)+1rem)]">
+                <ComputerWorkspacePanel
+                  apiBase="/api/computer"
+                  chatId={isNewChat ? undefined : chatId}
+                  isFree={isSettingsFree}
+                  onLiveChange={setVmLiveFromPanel}
+                  readOnly={isPlanMode}
+                  variant="sidebar"
+                />
+              </div>
+            </aside>
+          </div>
+        ) : null}
       </div>
     </div>
   );

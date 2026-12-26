@@ -4,6 +4,7 @@ import {
   AGENT_PLAN_REQUIRED_MESSAGE,
   agentTierFailureResponse,
   checkAgentAccess,
+  PLAN_PLAN_REQUIRED_MESSAGE,
   resolveAgentReasoning,
 } from "@/lib/agent/gate";
 import type { AgentModelEntry, ModelCapabilities } from "@/lib/ai/registry";
@@ -123,6 +124,23 @@ describe("checkAgentAccess (bug Plus : accès Agent)", () => {
       expect(body.code).toBe("plan_required");
       expect(body.message).toContain(AGENT_PLAN_REQUIRED_MESSAGE);
     }
+  });
+
+  it("refuse Free en mode Plan avec plan_required", async () => {
+    const access = checkAgentAccess(makeAuth("free"), { mode: "plan" });
+    expect(access.allowed).toBe(false);
+    if (!access.allowed) {
+      expect(access.response.status).toBe(403);
+      const body = (await access.response.json()) as {
+        code?: string;
+        message?: string;
+      };
+      expect(body.code).toBe("plan_required");
+      expect(body.message).toContain(PLAN_PLAN_REQUIRED_MESSAGE);
+    }
+    expect(checkAgentAccess(makeAuth("plus"), { mode: "plan" }).allowed).toBe(
+      true
+    );
   });
 
   it("refuse le dépassement de quota avec quota_exceeded", async () => {

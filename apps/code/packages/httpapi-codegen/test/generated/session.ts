@@ -76,7 +76,7 @@ const mapEndpointHealthError = (error: unknown) =>
     : Schema.is(EndpointHealthDeclaredError)(error)
       ? error
       : new ClientError({ cause: error })
-const EndpointHealth = (raw: RawGroup) => () => raw.health({}).pipe(Effect.mapError(mapEndpointHealthError))
+const EndpointHealth = (raw: RawGroup) => () => raw["health"]({}).pipe(Effect.mapError(mapEndpointHealthError))
 
 type EndpointListInput = { readonly archived?: (typeof EndpointListQuery.Type)["archived"] }
 const EndpointListDeclaredError = Schema.Never
@@ -87,7 +87,7 @@ const mapEndpointListError = (error: unknown) =>
       ? error
       : new ClientError({ cause: error })
 const EndpointList = (raw: RawGroup) => (input?: EndpointListInput) =>
-  raw.list({ query: { archived: input?.archived } }).pipe(Effect.mapError(mapEndpointListError))
+  raw["list"]({ query: { archived: input?.["archived"] } }).pipe(Effect.mapError(mapEndpointListError))
 
 type EndpointGetInput = { readonly sessionID: (typeof EndpointGetParams.Type)["sessionID"] }
 const EndpointGetDeclaredError = Schema.Union([EndpointGetError0])
@@ -98,7 +98,7 @@ const mapEndpointGetError = (error: unknown) =>
       ? error
       : new ClientError({ cause: error })
 const EndpointGet = (raw: RawGroup) => (input: EndpointGetInput) =>
-  raw.get({ params: { sessionID: input.sessionID } }).pipe(
+  raw["get"]({ params: { sessionID: input["sessionID"] } }).pipe(
     Effect.mapError(mapEndpointGetError),
     Effect.map((value) => value.data),
   )
@@ -112,7 +112,7 @@ const mapEndpointInterruptError = (error: unknown) =>
       ? error
       : new ClientError({ cause: error })
 const EndpointInterrupt = (raw: RawGroup) => (input: EndpointInterruptInput) =>
-  raw.interrupt({ params: { sessionID: input.sessionID } }).pipe(Effect.mapError(mapEndpointInterruptError))
+  raw["interrupt"]({ params: { sessionID: input["sessionID"] } }).pipe(Effect.mapError(mapEndpointInterruptError))
 
 type EndpointConfigureRequest = Parameters<RawGroup["configure"]>[0] & { readonly responseMode?: "decoded-only" }
 type EndpointConfigureInput = {
@@ -129,14 +129,12 @@ const mapEndpointConfigureError = (error: unknown) =>
       ? error
       : new ClientError({ cause: error })
 const EndpointConfigure = (raw: RawGroup) => (input: EndpointConfigureInput) =>
-  raw
-    .configure({
-      params: { sessionID: input.sessionID },
-      query: { dryRun: input.dryRun },
-      headers: { traceID: input.traceID },
-      payload: input.payload,
-    } as EndpointConfigureRequest)
-    .pipe(Effect.mapError(mapEndpointConfigureError))
+  raw["configure"]({
+    params: { sessionID: input["sessionID"] },
+    query: { dryRun: input["dryRun"] },
+    headers: { traceID: input["traceID"] },
+    payload: input["payload"],
+  } as EndpointConfigureRequest).pipe(Effect.mapError(mapEndpointConfigureError))
 
 export const adaptGroupSession = (raw: RawGroup) => ({
   health: EndpointHealth(raw),

@@ -1,26 +1,27 @@
 "use client";
 
 import {
+  BellIcon,
   BrainIcon,
   CalendarClockIcon,
   ChevronDownIcon,
-  CodeIcon,
   CpuIcon,
-  CrosshairIcon,
   FileIcon,
   FolderKanbanIcon,
   GlobeIcon,
   GraduationCapIcon,
   ImageIcon,
+  LaptopIcon,
   ListChecksIcon,
   Loader2Icon,
   MessageSquareIcon,
+  MusicIcon,
   PuzzleIcon,
   SearchIcon,
   ServerIcon,
+  SettingsIcon,
   SparklesIcon,
   SquarePenIcon,
-  TerminalIcon,
   UsersIcon,
   Volume2Icon,
 } from "@mdevs/icons";
@@ -77,18 +78,17 @@ const SOURCES: Array<{
 }> = [
   { href: pagePath("/"), icon: MessageSquareIcon, key: "chat" },
   { href: pagePath("/"), icon: MessageSquareIcon, key: "message" },
+  { href: pagePath("/music"), icon: MusicIcon, key: "music" },
   { href: pagePath("/quizzly"), icon: GraduationCapIcon, key: "quizzly" },
-  { href: pagePath("/blackline"), icon: CrosshairIcon, key: "blackline" },
   { href: pagePath("/projects"), icon: FolderKanbanIcon, key: "project" },
-  { href: pagePath("/coder"), icon: CodeIcon, key: "coder" },
   { href: pagePath("/projects"), icon: FileIcon, key: "doc" },
+  { href: pagePath("/settings"), icon: SettingsIcon, key: "settings" },
   {
     href: pagePath("/tools?tab=skills"),
     icon: SparklesIcon,
     key: "skill",
   },
   { href: pagePath("/"), icon: SquarePenIcon, key: "command" },
-  { href: pagePath("/site/projects/mai-cli"), icon: TerminalIcon, key: "cli" },
   { href: pagePath("/mcp"), icon: ServerIcon, key: "mcp" },
   { href: pagePath("/agents"), icon: BotGlyph, key: "bot" },
   { href: pagePath("/settings?tab=memory"), icon: BrainIcon, key: "memory" },
@@ -97,6 +97,8 @@ const SOURCES: Array<{
     icon: CalendarClockIcon,
     key: "planning",
   },
+  { href: pagePath("/search"), icon: BellIcon, key: "alert" },
+  { href: pagePath("/settings?tab=devices"), icon: LaptopIcon, key: "device" },
   { href: pagePath("/"), icon: ListChecksIcon, key: "run" },
   { href: pagePath("/images"), icon: ImageIcon, key: "image" },
   { href: pagePath("/audio"), icon: Volume2Icon, key: "audio" },
@@ -292,8 +294,6 @@ const QUICK_FILTERS: Array<{
     label: "Applications",
     sources: [
       "quizzly",
-      "blackline",
-      "coder",
       "vibe",
       "site",
       "skill",
@@ -303,7 +303,6 @@ const QUICK_FILTERS: Array<{
       "planning",
       "memory",
       "command",
-      "cli",
       "model",
       "stats",
       "run",
@@ -454,8 +453,8 @@ export function GlobalSearchClient() {
                 Rechercher dans mon compte
               </h1>
               <p className="text-xs text-muted-foreground">
-                Discussions, messages, projets, fichiers, skills, bots et outils
-                de votre espace mAI
+                Discussions, messages, projets, fichiers, skills, modèles
+                d&apos;agents et outils de votre espace mAI
               </p>
             </div>
           </div>
@@ -534,7 +533,7 @@ export function GlobalSearchClient() {
                   Aucun résultat interne pour « {query} »
                 </p>
                 <p className="max-w-sm text-xs text-muted-foreground">
-                  Essayez un terme plus court, ou cherchez sur le Web avec mAI
+                  Essayez un terme plus court, ou cherchez sur le Web avec
                   Search.
                 </p>
                 <Link
@@ -542,7 +541,7 @@ export function GlobalSearchClient() {
                   href={`/search?q=${encodeURIComponent(query)}`}
                 >
                   <GlobeIcon className="size-3.5" />
-                  <span>Rechercher sur le Web avec mAI Search</span>
+                  <span>Rechercher sur le Web avec Search</span>
                 </Link>
               </div>
             ) : (

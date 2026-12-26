@@ -137,7 +137,7 @@ export function make(input: {
       }
       if (params.clientCapabilities?._meta?.["terminal-auth"] === true) {
         authMethod._meta = {
-          "terminal-auth": { command: "mai", args: ["auth", "login"], label: "Connexion mAI Code" },
+          "terminal-auth": { command: "mai", args: ["auth", "login"], label: "Connexion mAICLI" },
         }
       }
       return {
@@ -151,7 +151,7 @@ export function make(input: {
         },
         authMethods: [authMethod],
         _meta: { steering: { supported: true } },
-        agentInfo: { name: "mAI Code", version: MAI_CODE_VERSION },
+        agentInfo: { name: "mAICLI", version: MAI_CODE_VERSION },
       }
     }),
     authenticate: Effect.fnUntraced(function* (params) {

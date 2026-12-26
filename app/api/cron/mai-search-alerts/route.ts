@@ -69,7 +69,7 @@ export async function POST(request: Request) {
         link: "/search",
         origin: "mai",
         sourceId: `search-alert-paused:${alert.id}:${alertDayKey(now, alert.timezone)}`,
-        title: "Veille mAI Search mise en pause",
+        title: "Veille Search mise en pause",
         type: "quota_warning",
         userId: alert.userId,
       });

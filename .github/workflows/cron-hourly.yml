@@ -1,0 +1,158 @@
+name: CRON horaire unifié mAI
+
+on:
+  schedule:
+    # Un seul réveil par heure : exécute tous les ticks en parallèle dans
+    # POST /api/cron/hourly pour limiter les CU-hours Neon (~15 CU-h/mois),
+    # puis les tâches quotidiennes de minuit UTC (briefing May et notifications
+    # de quotas actualisés) sans réveil supplémentaire.
+    - cron: "0 * * * *"
+  workflow_dispatch:
+    inputs:
+      run_midnight:
+        description: "Forcer le briefing May (Plus/Pro/Max) et les notifications de quotas actualisés"
+        required: false
+        type: boolean
+        default: false
+
+concurrency:
+  group: mai-cron-hourly
+  cancel-in-progress: false
+
+jobs:
+  hourly:
+    name: Exécution groupée des ticks horaires
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Vérifier les secrets requis
+        env:
+          APP_URL: ${{ secrets.APP_URL }}
+          CRON_SECRET: ${{ secrets.CRON_SECRET }}
+        run: |
+          if [ -z "$APP_URL" ] || [ -z "$CRON_SECRET" ]; then
+            echo "::error::APP_URL et CRON_SECRET doivent être configurés dans les secrets GitHub."
+            exit 1
+          fi
+
+      - name: Déterminer si la fenêtre de minuit UTC est active
+        id: midnight
+        env:
+          FORCE_MIDNIGHT: ${{ github.event.inputs.run_midnight || 'false' }}
+        run: |
+          UTC_HOUR="$(date -u +%H)"
+          if [ "$UTC_HOUR" = "00" ] || [ "$FORCE_MIDNIGHT" = "true" ]; then
+            echo "is_midnight=true" >> "$GITHUB_OUTPUT"
+            echo "Fenêtre quotidienne de minuit UTC active (heure UTC=${UTC_HOUR}, forcé=${FORCE_MIDNIGHT})."
+          else
+            echo "is_midnight=false" >> "$GITHUB_OUTPUT"
+            echo "Exécution horaire standard (heure UTC=${UTC_HOUR})."
+          fi
+
+      - name: Déclencher POST /api/cron/hourly
+        env:
+          APP_URL: ${{ secrets.APP_URL }}
+          CRON_SECRET: ${{ secrets.CRON_SECRET }}
+        run: |
+          BASE_URL="${APP_URL%/}"
+          HTTP_STATUS=$(curl -sS -o /tmp/cron-hourly-response.json -w "%{http_code}" \
+            -X POST \
+            --max-time 300 \
+            -H "Accept: application/json" \
+            -H "Content-Type: application/json" \
+            -H "Authorization: Bearer ${CRON_SECRET}" \
+            "${BASE_URL}/api/cron/hourly")
+          echo "HTTP ${HTTP_STATUS}"
+          cat /tmp/cron-hourly-response.json
+          echo ""
+          if [ "$HTTP_STATUS" -lt 200 ] || [ "$HTTP_STATUS" -ge 300 ]; then
+            echo "::error::Échec du CRON horaire unifié (HTTP ${HTTP_STATUS})"
+            exit 1
+          fi
+
+      - name: Déclencher le briefing May quotidien à minuit (Plus, Pro, Max)
+        if: steps.midnight.outputs.is_midnight == 'true' && !cancelled()
+        env:
+          APP_URL: ${{ secrets.APP_URL }}
+          CRON_SECRET: ${{ secrets.CRON_SECRET }}
+        run: |
+          BASE_URL="${APP_URL%/}"
+          HTTP_STATUS=$(curl -sS -o /tmp/cron-may-briefing-response.json -w "%{http_code}" \
+            -X POST \
+            --max-time 120 \
+            -H "Accept: application/json" \
+            -H "Content-Type: application/json" \
+            -H "Authorization: Bearer ${CRON_SECRET}" \
+            -d '{"action":"daily_briefing"}' \
+            "${BASE_URL}/api/cron/may")
+          echo "HTTP ${HTTP_STATUS}"
+          cat /tmp/cron-may-briefing-response.json
+          echo ""
+          if [ "$HTTP_STATUS" -lt 200 ] || [ "$HTTP_STATUS" -ge 300 ]; then
+            echo "::error::Échec du briefing May quotidien (HTTP ${HTTP_STATUS})"
+            exit 1
+          fi
+
+      - name: Déclencher les notifications quotidiennes de quotas actualisés
+        if: steps.midnight.outputs.is_midnight == 'true' && !cancelled()
+        env:
+          APP_URL: ${{ secrets.APP_URL }}
+          CRON_SECRET: ${{ secrets.CRON_SECRET }}
+        run: |
+          BASE_URL="${APP_URL%/}"
+          HTTP_STATUS=$(curl -sS -o /tmp/cron-quota-notif-response.json -w "%{http_code}" \
+            -X POST \
+            --max-time 120 \
+            -H "Accept: application/json" \
+            -H "Content-Type: application/json" \
+            -H "Authorization: Bearer ${CRON_SECRET}" \
+            -d '{"action":"quota_refreshed"}' \
+            "${BASE_URL}/api/cron/notifications")
+          echo "HTTP ${HTTP_STATUS}"
+          cat /tmp/cron-quota-notif-response.json
+          echo ""
+          if [ "$HTTP_STATUS" -lt 200 ] || [ "$HTTP_STATUS" -ge 300 ]; then
+            echo "::error::Échec des notifications de quotas actualisés (HTTP ${HTTP_STATUS})"
+            exit 1
+          fi
+
+  models-update:
+    name: Mise à jour horaire du catalogue des modèles
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Vérifier les secrets requis pour models:update
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          COMET_API_KEY: ${{ secrets.COMET_API_KEY }}
+        run: |
+          if [ -z "$DATABASE_URL" ] || [ -z "$OPENROUTER_API_KEY" ] || [ -z "$COMET_API_KEY" ]; then
+            echo "::error::DATABASE_URL, OPENROUTER_API_KEY et COMET_API_KEY doivent être configurés dans les secrets GitHub."
+            exit 1
+          fi
+
+      - name: Récupérer le dépôt
+        uses: actions/checkout@v4
+
+      - name: Installer pnpm
+        uses: pnpm/action-setup@v4
+
+      - name: Configurer Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: "pnpm"
+
+      - name: Installer les dépendances
+        run: pnpm install --frozen-lockfile
+
+      - name: Exécuter pnpm run models:update
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          COMET_API_KEY: ${{ secrets.COMET_API_KEY }}
+          MAI_API_KEY: ${{ secrets.MAI_API_KEY }}
+          APP_URL: ${{ secrets.APP_URL }}
+          CRON_SECRET: ${{ secrets.CRON_SECRET }}
+        run: pnpm run models:update

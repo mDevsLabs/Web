@@ -1,6 +1,6 @@
 import { Context } from "effect"
 
-const maiOrigin = /^https:\/\/([a-z0-9-]+\.)*mai\.ai$/
+const maiOrigin = /^https:\/\/([a-z0-9-]+\.)*(mai-officiel\.vercel\.app|mai\.ai)$/
 
 export type CorsOptions = { readonly cors?: ReadonlyArray<string> }
 

@@ -10,7 +10,7 @@ export function markdownConversation(
   const lignes = [`# ${titre}`, ""];
   for (const message of messages) {
     lignes.push(
-      message.role === "user" ? "## Moi" : "## Coach",
+      message.role === "user" ? "## Moi" : "## May",
       "",
       message.text,
       ""
@@ -23,7 +23,7 @@ export function markdownMessage(message: {
   role: "assistant" | "user";
   text: string;
 }): string {
-  const auteur = message.role === "user" ? "Moi" : "Coach";
+  const auteur = message.role === "user" ? "Moi" : "May";
   return `# ${auteur}\n\n${message.text}\n`;
 }
 
@@ -35,7 +35,7 @@ export function nomFichierCoach(titre: string): string {
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-+|-+$/g, "")
     .slice(0, 40);
-  return `quizzly-coach-${base || "conversation"}.md`;
+  return `quizzly-may-${base || "conversation"}.md`;
 }
 
 export function telechargerMarkdown(nom: string, contenu: string): void {

@@ -1,7 +1,7 @@
 import { RGBA } from "@opentui/core"
 import { tint } from "../theme/color"
 
-/** Stops chromatiques inspirés du prisme mAI Code pour le reflet du logo TUI. */
+/** Stops chromatiques inspirés du prisme mAICLI pour le reflet du logo TUI. */
 export const PRISM_ACCENT_STOPS = [
   RGBA.fromHex("#38BDF8"),
   RGBA.fromHex("#818CF8"),
@@ -64,4 +64,32 @@ export function computeLogoShimmerColor(input: {
   if (strength < 0.015) return input.base
   const accent = samplePrism(input.phase + coord * 0.35)
   return tint(input.base, accent, strength)
+}
+
+/**
+ * Calcule une onde d’entrée prismatique lors de l’apparition du logo TUI.
+ * Retourne un facteur de révélation progressif [0..1] et une teinte lumineuse sur le front.
+ */
+export function computeLogoRevealColor(input: {
+  base: RGBA
+  backdrop: RGBA
+  col: number
+  row: number
+  totalCols: number
+  revealProgress: number
+  animated: boolean
+}): RGBA {
+  if (!input.animated || input.revealProgress >= 1) return input.base
+  const p = Math.max(0, Math.min(1, input.revealProgress))
+  const eased = 1 - (1 - p) ** 3
+  const width = Math.max(1, input.totalCols)
+  const front = eased * (width + 6)
+  const dist = input.col + input.row * 1.4 - front
+  if (dist > 2) return tint(input.backdrop, input.base, 0.12)
+  if (dist > -4) {
+    const crest = 1 - Math.abs(dist + 1) / 3
+    const accent = samplePrism((input.col / width + eased) % 1)
+    return tint(input.base, accent, Math.max(0.15, Math.min(0.85, crest)))
+  }
+  return input.base
 }

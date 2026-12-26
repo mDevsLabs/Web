@@ -6,6 +6,8 @@
  * ============================================================================
  */
 
+import { ThemeProvider as MdevsThemeProvider } from "@mdevs/ui/primitives/theme-provider";
+import { useTheme as useHostTheme } from "next-themes";
 import type React from "react";
 import { createContext, useContext, useEffect, useRef, useState } from "react";
 import {
@@ -51,6 +53,7 @@ export interface BubbleThemeConfig {
   gradient: string;
   id: MessageBubbleTheme;
   label: string;
+  tailColor?: string;
   textColor: "light" | "dark" | "adaptive";
 }
 
@@ -70,48 +73,56 @@ export const MESSAGE_BUBBLE_THEMES: Record<
     gradient: "var(--vibe-sent-bubble-bg)",
     id: "monochrome",
     label: "Noir & Blanc Vibe",
+    tailColor: "var(--vibe-sent-bubble-bg)",
     textColor: "adaptive",
   },
   "gradient-sunset": {
     gradient: "linear-gradient(135deg, #f43f5e 0%, #fb923c 100%)",
     id: "gradient-sunset",
     label: "Dégradé Sunset",
+    tailColor: "#fb923c",
     textColor: "light",
   },
   "gradient-vibe": {
     gradient: "linear-gradient(135deg, #6366f1 0%, #a855f7 100%)",
     id: "gradient-vibe",
     label: "Dégradé Cosmos",
+    tailColor: "#a855f7",
     textColor: "light",
   },
   "gradient-ocean": {
     gradient: "linear-gradient(135deg, #0284c7 0%, #06b6d4 100%)",
     id: "gradient-ocean",
     label: "Dégradé Océan",
+    tailColor: "#06b6d4",
     textColor: "light",
   },
   "gradient-emerald": {
     gradient: "linear-gradient(135deg, #059669 0%, #10b981 100%)",
     id: "gradient-emerald",
     label: "Dégradé Émeraude",
+    tailColor: "#10b981",
     textColor: "light",
   },
   "gradient-fuchsia": {
     gradient: "linear-gradient(135deg, #d946ef 0%, #f43f5e 100%)",
     id: "gradient-fuchsia",
     label: "Dégradé Fuchsia Neon",
+    tailColor: "#f43f5e",
     textColor: "light",
   },
   "gradient-amber": {
     gradient: "linear-gradient(135deg, #d97706 0%, #f59e0b 100%)",
     id: "gradient-amber",
     label: "Dégradé Ambre & Or",
+    tailColor: "#f59e0b",
     textColor: "light",
   },
   "gradient-carbon": {
     gradient: "linear-gradient(135deg, #3f3f46 0%, #18181b 100%)",
     id: "gradient-carbon",
     label: "Dégradé Carbone Titanium",
+    tailColor: "#18181b",
     textColor: "light",
   },
   "gradient-noir": {
@@ -119,12 +130,14 @@ export const MESSAGE_BUBBLE_THEMES: Record<
     gradient: "linear-gradient(135deg, #18181b 0%, #09090b 100%)",
     id: "gradient-noir",
     label: "Noir Luxueux",
+    tailColor: "#09090b",
     textColor: "light",
   },
   "solid-accent": {
     gradient: "var(--vibe-accent, #ffffff)",
     id: "solid-accent",
     label: "Couleur d’accent",
+    tailColor: "var(--vibe-accent, #ffffff)",
     textColor: "dark",
   },
 };
@@ -323,10 +336,23 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({
   // personnalisation. Tout ce que Vibe modifie au niveau du thème s'arrête ici
   // (voir le commentaire sur le premier effet de thème).
   const rootRef = useRef<HTMLDivElement>(null);
+  const {
+    resolvedTheme: hostResolvedTheme,
+    setTheme: setHostTheme,
+    theme: hostTheme,
+  } = useHostTheme();
+  const [mounted, setMounted] = useState(false);
 
-  // Global default is 'light' as explicitly requested
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  // Vibe suit directement le thème de mAI Web (`next-themes` / `html.dark`).
   const [theme, setThemeState] = useState<ThemeMode>(() => {
     if (typeof window !== "undefined") {
+      if (document.documentElement.classList.contains("dark")) {
+        return "dark";
+      }
       const s = localStorage.getItem(STORAGE_KEY);
       if (s && ["light", "dark", "system"].includes(s)) return s as ThemeMode;
     }
@@ -379,7 +405,7 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({
     useState<MessageBubbleShape>(() =>
       loadStored<MessageBubbleShape>(
         MSG_SHAPE_KEY,
-        ["pill", "modern", "classic"],
+        ["pill", "modern", "classic", "compact"],
         "pill"
       )
     );
@@ -412,8 +438,23 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({
     return () => mediaQuery.removeEventListener("change", handleChange);
   }, []);
 
+  const effectiveTheme: ThemeMode =
+    mounted && hostTheme && isThemeMode(hostTheme) ? hostTheme : theme;
+
   const resolvedTheme: ResolvedTheme =
-    theme === "system" ? (systemIsDark ? "dark" : "light") : theme;
+    mounted && (hostResolvedTheme === "dark" || hostResolvedTheme === "light")
+      ? hostResolvedTheme
+      : theme === "system"
+        ? systemIsDark
+          ? "dark"
+          : "light"
+        : theme;
+
+  // Maintient l'état local aligné dès que l'utilisateur change le thème depuis mAI Web.
+  useEffect(() => {
+    if (!mounted || !hostTheme || !isThemeMode(hostTheme)) return;
+    setThemeState((prev) => (prev === hostTheme ? prev : hostTheme));
+  }, [hostTheme, mounted]);
 
   // Applique le thème sur la RACINE VIBE, pas sur le document.
   //
@@ -443,12 +484,9 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({
       root.classList.remove("dark");
       root.setAttribute("data-theme", "light");
       root.setAttribute("data-md-theme", "light");
-      root.style.setProperty("--vibe-sent-bubble-bg", "#ffffff");
-      root.style.setProperty("--vibe-sent-bubble-color", "#000000");
-      root.style.setProperty(
-        "--vibe-sent-bubble-border",
-        "1.5px solid #000000"
-      );
+      root.style.setProperty("--vibe-sent-bubble-bg", "#f4f4f5");
+      root.style.setProperty("--vibe-sent-bubble-color", "#09090b");
+      root.style.setProperty("--vibe-sent-bubble-border", "1px solid #e4e4e7");
     }
 
     const metaThemeColor = document.querySelector('meta[name="theme-color"]');
@@ -533,21 +571,12 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({
           }
         }
 
-        // Thème : le canal partagé est la source ; à défaut le choix local du
-        // navigateur, puis l'ancien user_settings.theme_preference (base Val
-        // Town, conservé pour le mobile). La valeur retenue est recopiée dans
-        // les canaux serveur pour qu'ils ne divergent plus.
-        const local =
-          typeof window === "undefined"
-            ? null
-            : localStorage.getItem(STORAGE_KEY);
-        const preference = shared
-          ? shared
-          : local && isThemeMode(local)
-            ? local
-            : s?.theme_preference && isThemeMode(s.theme_preference)
-              ? s.theme_preference
-              : null;
+        // Thème : mAI Web (`next-themes` / préférence partagée) est l'unique autorité.
+        const preference =
+          shared ??
+          (s?.theme_preference && isThemeMode(s.theme_preference)
+            ? s.theme_preference
+            : null);
         if (preference) {
           setThemeState(preference);
           localStorage.setItem(STORAGE_KEY, preference);
@@ -563,13 +592,13 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({
 
   const setTheme = (newTheme: ThemeMode) => {
     setThemeState(newTheme);
+    setHostTheme(newTheme);
     if (typeof window !== "undefined") {
       localStorage.setItem(STORAGE_KEY, newTheme);
     }
     ApiService.updateSettings({ theme_preference: newTheme }).catch(() => {});
     // Canal partagé par la suite (mAI, Site) : un choix explicite dans
-    // Vibe doit s'y refléter. La bascule automatique programmée, elle, reste
-    // locale à Vibe : elle ne doit pas retourner mAI au milieu de la journée.
+    // Vibe doit s'y refléter.
     saveThemePreference(newTheme);
   };
 
@@ -675,17 +704,24 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({
         setMessageBubbleTheme,
         setScheduledTheme,
         setTheme,
-        theme,
+        theme: effectiveTheme,
       }}
     >
       <div
-        className="vibe-root md-root"
+        className={`vibe-root md-root ${resolvedTheme === "dark" ? "dark" : "light"}`}
         data-md-theme={resolvedTheme}
+        data-theme={resolvedTheme}
         data-vibe-root=""
         ref={rootRef}
         suppressHydrationWarning
       >
-        {children}
+        <MdevsThemeProvider
+          className="contents"
+          glass={true}
+          theme={resolvedTheme}
+        >
+          {children}
+        </MdevsThemeProvider>
       </div>
     </ThemeContext.Provider>
   );
@@ -694,7 +730,7 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({
 export const useTheme = (): ThemeContextType => {
   const context = useContext(ThemeContext);
   if (!context) {
-    throw new Error("useTheme must be used within a ThemeProvider");
+    throw new Error("useTheme doit être utilisé dans un ThemeProvider");
   }
   return context;
 };

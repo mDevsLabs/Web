@@ -96,7 +96,8 @@ export function ProfilePictureCard({
     const last = messages.at(-1);
     return Boolean(
       last?.parts?.some(
-        (part) => (part as { toolCallId?: string }).toolCallId === toolCallId
+        (part: unknown) =>
+          (part as { toolCallId?: string }).toolCallId === toolCallId
       )
     );
   }, [messages, toolCallId]);
@@ -157,7 +158,7 @@ export function ProfilePictureCard({
       // Échec volontairement local (pas d'addToolOutput) : le flux ne reprend
       // pas, l'utilisateur peut réessayer directement depuis la carte.
       setError(
-        "Impossible de contacter le serveur. Vérifiez votre connexion et réessayez."
+        "Le service est momentanément indisponible. Vérifiez votre connexion et réessayez."
       );
     } finally {
       setIsSubmitting(false);
@@ -245,14 +246,14 @@ export function ProfilePictureCard({
         )}
 
         {status === PHOTO_STATUS.INVALID && (
-          <div className="flex items-center gap-2 rounded-lg border border-red-500/20 bg-red-500/10 px-3 py-2 text-xs text-red-600">
+          <div className="flex items-center gap-2 rounded-lg border border-destructive/20 bg-destructive/10 px-3 py-2 text-xs text-destructive">
             <AlertTriangleIcon className="size-4 shrink-0" />
             <span>{output?.error || "Demande de changement invalide."}</span>
           </div>
         )}
 
         {status === PHOTO_STATUS.FAILED && (
-          <div className="flex items-center gap-2 rounded-lg border border-red-500/20 bg-red-500/10 px-3 py-2 text-xs text-red-600">
+          <div className="flex items-center gap-2 rounded-lg border border-destructive/20 bg-destructive/10 px-3 py-2 text-xs text-destructive">
             <AlertTriangleIcon className="size-4 shrink-0" />
             <span>
               {output?.error ||
@@ -289,7 +290,7 @@ export function ProfilePictureCard({
             </p>
 
             {error && (
-              <div className="flex items-start gap-2 rounded-lg border border-red-500/20 bg-red-500/10 px-3 py-2 text-xs text-red-600">
+              <div className="flex items-start gap-2 rounded-lg border border-destructive/20 bg-destructive/10 px-3 py-2 text-xs text-destructive">
                 <AlertTriangleIcon className="mt-0.5 size-3.5 shrink-0" />
                 <span>{error}</span>
               </div>

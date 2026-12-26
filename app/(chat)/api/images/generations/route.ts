@@ -6,10 +6,12 @@ import {
   generateCometImage,
 } from "@/lib/ai/catalog/comet-image-client";
 import { resolveCometImageModelForRequest } from "@/lib/ai/catalog/media-models";
+import { BODY_LIMITS, readBoundedJsonBody } from "@/lib/api/bounded-body";
 import { errorResponse, logError } from "@/lib/api/error-response";
 import { enforceApiRateLimit } from "@/lib/api/rate-limit";
 import { requireUser } from "@/lib/auth/require-user";
 import { getMaiSessionToken } from "@/lib/auth/session";
+import { resolveEffectiveUserTier } from "@/lib/chat/auth";
 import {
   confirmImageGenerationReservation,
   releaseImageGenerationReservation,
@@ -178,9 +180,17 @@ export async function POST(req: NextRequest) {
       return limited;
     }
 
-    const parsed = imageRequestSchema.safeParse(
-      await req.json().catch(() => null)
+    const bodyResult = await readBoundedJsonBody(
+      req,
+      BODY_LIMITS.STANDARD_CRUD,
+      {
+        fallbackOnInvalidJson: null,
+      }
     );
+    if (!bodyResult.ok) {
+      return bodyResult.response;
+    }
+    const parsed = imageRequestSchema.safeParse(bodyResult.data);
     if (!parsed.success) {
       return errorResponse("invalid_request", {
         message:
@@ -226,10 +236,14 @@ export async function POST(req: NextRequest) {
       });
     }
 
+    const tierResult = await resolveEffectiveUserTier(user);
+    if (!tierResult.ok) {
+      return tierResult.response;
+    }
     // Réservation atomique et verrouillée du quota journalier AVANT l'appel
     // externe (BUG-001 & BUG-003) : protège contre la concurrence et empêche
     // tout contournement si l'écriture post-génération échoue.
-    const dailyLimit = getTierImageDailyLimit(user.tier || "Free");
+    const dailyLimit = getTierImageDailyLimit(tierResult.tier);
     const reservation = await reserveDailyImageQuota({
       dailyLimit,
       height,

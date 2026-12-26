@@ -11,7 +11,7 @@ import type { StepDef } from "./types";
 export const MAIN_STEPS: StepDef[] = [
   {
     description:
-      "Ton compte est prêt. En 90 secondes, découvre les modèles, tes quotas et l'écosystème mAI.",
+      "Votre compte est prêt. En quelques instants, découvrez les modèles, les limites de votre forfait et les applications mAI.",
     icon: Sparkles,
     id: "welcome",
     title: "Bienvenue",
@@ -19,25 +19,25 @@ export const MAIN_STEPS: StepDef[] = [
   },
   {
     description:
-      "Le catalogue /models rassemble nos modèles cloud mAI-2 / mAI-2.5 et nos modèles open-weights exécutables en local via Ollama.",
+      "Le catalogue présente les modèles mAI, ceux qui fonctionnent dans le navigateur et ceux qui s'installent sur votre ordinateur.",
     icon: Layers,
     id: "models-hub",
-    title: "Catalogue Modèles",
-    titleAccent: "Cloud & Local",
+    title: "Catalogue des modèles",
+    titleAccent: "pour tous les usages",
   },
   {
     description:
-      "Tokens hebdomadaires mAI, audio TTS, images par jour et stockage Cloud — tout est détaillé dans /account. Chaque forfait supérieur augmente tes limites.",
+      "Chaque forfait fixe des limites pour les requêtes, les images, l'audio et le stockage. La page Tarifs détaille ces limites.",
     icon: Gauge,
     id: "quotas",
-    title: "Tes quotas",
+    title: "Les limites de votre forfait",
     titleAccent: "en clair",
   },
   {
-    ctaAction: "goAccount",
-    ctaLabel: "Ouvrir mon compte",
+    ctaAction: "goModels",
+    ctaLabel: "Explorer les modèles",
     description:
-      "Consulte ton espace compte ou explore le catalogue des modèles. Le support et les applications sont accessibles à tout moment.",
+      "Parcourez le catalogue des modèles et retrouvez les applications mAI. L'assistance reste accessible à tout moment.",
     icon: Rocket,
     id: "finish",
     title: "Prêt à démarrer",

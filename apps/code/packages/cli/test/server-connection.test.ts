@@ -192,8 +192,6 @@ test("global --server and --standalone flags parse in any position for server-co
   await expect(runArgs(["plugin", "add", "some-plugin", "--server", url])).rejects.toThrow()
   await expect(runArgs(["plugin", "remove", "some-plugin", "--server", url])).rejects.toThrow()
   await expect(runArgs(["mcp", "add", "my-mcp", "--url", "https://example.com/mcp", "--server", url])).rejects.toThrow()
-  await expect(runArgs(["serve", "--server", url])).rejects.toThrow()
-  await expect(runArgs(["--server", url, "serve"])).rejects.toThrow()
   await expect(runArgs(["service", "status", "--server", url])).rejects.toThrow()
   await expect(runArgs(["service", "--server", url, "start"])).rejects.toThrow()
 })

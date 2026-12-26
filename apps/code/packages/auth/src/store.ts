@@ -47,6 +47,8 @@ export interface MaiImagesUsageMetrics {
 export interface MaiSpeechUsageMetrics {
   readonly tokensUsed: number
   readonly limit: number
+  readonly requestsCount?: number
+  readonly transcriptionDailyMinutesLimit?: number
   readonly percent: number
   readonly resetAt?: string | null
 }
@@ -618,19 +620,25 @@ export class MaiAuthClient {
         weekStart: typeof res.data.weekStart === "string" ? res.data.weekStart : undefined,
         usageUrl: typeof res.data.usageUrl === "string" ? res.data.usageUrl : undefined,
         ai: rawAi
-          ? {
-              tokensUsed: typeof rawAi.tokensUsed === "number" ? rawAi.tokensUsed : tokensUsed,
-              limit: typeof rawAi.limit === "number" ? rawAi.limit : limit,
-              percent:
-                typeof rawAi.percent === "number"
-                  ? rawAi.percent
-                  : computePct(
-                      typeof rawAi.tokensUsed === "number" ? rawAi.tokensUsed : tokensUsed,
-                      typeof rawAi.limit === "number" ? rawAi.limit : limit,
-                    ),
-              resetAt: typeof rawAi.resetAt === "string" ? rawAi.resetAt : null,
-              weekStart: typeof rawAi.weekStart === "string" ? rawAi.weekStart : null,
-            }
+          ? (() => {
+              const aiUsed = typeof rawAi.tokensUsed === "number" ? rawAi.tokensUsed : tokensUsed
+              const aiCap = typeof rawAi.limit === "number" ? rawAi.limit : limit
+              // Si tokensUsed et limit sont fournis et valides, recalculer le % pour
+              // garantir la parité exacte avec la barre Web (évite un pourcentage figé ou périmé).
+              const aiPct =
+                aiCap > 0 && Number.isFinite(aiUsed)
+                  ? computePct(aiUsed, aiCap)
+                  : typeof rawAi.percent === "number"
+                    ? rawAi.percent
+                    : 0
+              return {
+                tokensUsed: aiUsed,
+                limit: aiCap,
+                percent: aiPct,
+                resetAt: typeof rawAi.resetAt === "string" ? rawAi.resetAt : null,
+                weekStart: typeof rawAi.weekStart === "string" ? rawAi.weekStart : null,
+              }
+            })()
           : {
               tokensUsed,
               limit,
@@ -656,6 +664,10 @@ export class MaiAuthClient {
           ? {
               tokensUsed: typeof rawSpeech.tokensUsed === "number" ? rawSpeech.tokensUsed : 0,
               limit: typeof rawSpeech.limit === "number" ? rawSpeech.limit : 0,
+              ...(typeof rawSpeech.requestsCount === "number" ? { requestsCount: rawSpeech.requestsCount } : {}),
+              ...(typeof rawSpeech.transcriptionDailyMinutesLimit === "number"
+                ? { transcriptionDailyMinutesLimit: rawSpeech.transcriptionDailyMinutesLimit }
+                : {}),
               percent:
                 typeof rawSpeech.percent === "number"
                   ? rawSpeech.percent

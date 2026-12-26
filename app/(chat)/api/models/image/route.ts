@@ -1,5 +1,5 @@
 /**
  * Alias de compatibilité public maintenu pour `GET /api/models/images`.
- * Documenté dans `docs/1-web/BACKEND_API.md` et vérifié par test de contrat.
+ * Vérifié par test de contrat (`tests/unit/lot6-ticks-notifs-routes-docs.test.ts`).
  */
 export { GET } from "../images/route";

@@ -1,7 +1,6 @@
 import { describe, expect } from "bun:test"
 import { Agent } from "@mdevs/mai-core/agent"
 import { CodeModeApi } from "@mdevs/mai-core/codemode/api"
-import { EnvSecretInstructions } from "@mdevs/mai-core/env-secret/instructions"
 import { FileMutation } from "@mdevs/mai-core/file-mutation"
 import { FileWrite } from "@mdevs/mai-core/file-write"
 import { Flag } from "@mdevs/mai-core/flag"
@@ -38,7 +37,6 @@ let builtinsCalls = 0
 let cwdCalls = 0
 let machineCalls = 0
 let referenceCalls = 0
-let secretCalls = 0
 
 const taggedInstruction = (key: string, text: string) =>
   Instructions.make({
@@ -122,14 +120,6 @@ const makeLayer = () =>
           },
         }),
       ),
-      EnvSecretInstructions.node.replace(
-        Layer.mock(EnvSecretInstructions.Service, {
-          load: () => {
-            secretCalls += 1
-            return Effect.succeed(taggedInstruction("test/secrets", "SECRETS_DO_NOT_LOAD"))
-          },
-        }),
-      ),
       SkillInstructions.node.replace(
         Layer.mock(SkillInstructions.Service, {
           load: () => Effect.succeed(taggedInstruction("test/skills", "SKILLS_AVAILABLE_GUIDE")),
@@ -180,7 +170,6 @@ describe("Agent (ex-Build) et mode Chat", () => {
         cwdCalls = 0
         machineCalls = 0
         referenceCalls = 0
-        secretCalls = 0
 
         const agents = yield* Agent.Service
         const tools = yield* Tool.Service
@@ -288,7 +277,6 @@ describe("Agent (ex-Build) et mode Chat", () => {
         expect(cwdCalls).toBe(0)
         expect(machineCalls).toBe(0)
         expect(referenceCalls).toBe(0)
-        expect(secretCalls).toBe(0)
 
         const observed = yield* Instructions.read(selection.instructions)
         const keys = observed.map((o) => String(o.key))

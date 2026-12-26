@@ -95,8 +95,18 @@
  */
 
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
-import { resolve } from "node:path";
+import { dirname, resolve } from "node:path";
 import postcss from "postcss";
+
+function inlineLocalCssImports(filePath, seen = new Set()) {
+  const canonical = resolve(filePath);
+  if (seen.has(canonical)) return "";
+  seen.add(canonical);
+  const raw = readFileSync(canonical, "utf8");
+  return raw.replace(/^@import\s+["'](\.[^"']+\.css)["']\s*;\s*$/gm, (_, rel) =>
+    inlineLocalCssImports(resolve(dirname(canonical), rel), seen)
+  );
+}
 
 const RACINE = resolve(import.meta.dirname, "..");
 const SOURCE = resolve(RACINE, "apps/vibe/src/index.css");
@@ -330,7 +340,7 @@ if (!existsSync(SOURCE)) {
   ]);
 }
 
-const racine = postcss.parse(readFileSync(SOURCE, "utf8"), { from: SOURCE });
+const racine = postcss.parse(inlineLocalCssImports(SOURCE), { from: SOURCE });
 const echecs = [];
 
 // ── 1. Le socle Tailwind vient de l'hôte ────────────────────────────────────

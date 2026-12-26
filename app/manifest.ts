@@ -11,7 +11,7 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     background_color: "#fafafa",
     description:
-      "Plateforme d'IA multi-fonction : chat, Agent autonome, Pages, mAI Search, Quizzly et Vibe.",
+      "Plateforme d'IA multi-fonction : chat, Agent autonome, Pages, Search, Quizzly et Vibe.",
     display: "standalone",
     icons: [
       {

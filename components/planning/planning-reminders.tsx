@@ -476,7 +476,7 @@ export function PlanningRemindersPanel({
       {reminders.length === 0 && !open && (
         <p className="mt-3 flex items-center gap-1.5 text-[11px] text-muted-foreground">
           <XIcon className="size-3" />
-          Aucun rappel. Les rappels sont propres à cet appareil.
+          Aucun rappel programmé.
         </p>
       )}
     </section>

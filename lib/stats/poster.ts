@@ -781,7 +781,7 @@ function renderFooter(
     // séries image et audio ne sont pas filtrables diffuserait un message
     // trompeur à celui qui la reçoit.
     parts.push(
-      text(PAD + CARD_W, y + 28, ellipsize(`⚠ ${stats.warnings[0]}`, 88), {
+      text(PAD + CARD_W, y + 28, ellipsize(stats.warnings[0], 88), {
         anchor: "end",
         fill: palette.mutedForeground,
         fontSize: 10,

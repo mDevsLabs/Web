@@ -3,17 +3,10 @@ import { describe, expect, it } from "vitest";
 import {
   injectMaiIdentityPrompt,
   resolveMaiIdentityPrompt,
-} from "@/mai-identity";
+} from "@/lib/ai/mai-identity";
 
-// Ce test vivait dans apps/site/tests/, où il vérifiait la copie PÉRIMÉE
-// d'identity que l'application Site autonome possédait alors. Cette copie
-// est un sous-ensemble strict du module de la racine (mêmes fonctions, plus
-// `resolveMaiModelTraits`) : elle a été retirée.
-//
-// Le module fait foi est désormais celui de la racine — le backend Val Town
-// s'y branche par `models.ts`, et l'hôte le lit par `@/mai-identity`. Le test
-// le vérifie donc ici, à côté des autres tests unitaires du module racine
-// (`tests/unit/mai2-model-traits.test.ts`).
+// Ce test vivait dans apps/site/tests/, où il vérifiait une ancienne copie
+// d'identité depuis retirée. Le module fait désormais foi dans `@/lib/ai/mai-identity`.
 
 const MAI_2 = "You are mAI-2, developed by mAI.";
 const MAI_2_MINI = "You are mAI-2 Mini, developed by mAI.";

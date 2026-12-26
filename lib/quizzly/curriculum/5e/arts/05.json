@@ -1,2048 +1,2109 @@
 {
+  "flashcards": [
+    {
+      "answer": "Premier plan / Arrière-plan",
+      "hint": "Le premier plan et l'arrière-plan situent les éléments dans la profondeur de l'œuvre.",
+      "id": "5e-arts-05-fc-1",
+      "question": "Quels termes décrivent bien ce qui est proche ou loin dans une image ?"
+    },
+    {
+      "answer": "Superposer les formes / Agrandir ce qui est proche",
+      "hint": "Superposition et taille différente aident à lire près et loin.",
+      "id": "5e-arts-05-fc-2",
+      "question": "Quels moyens simples suggèrent la profondeur sans perspective savante ?"
+    },
+    {
+      "answer": "Une sculpture / Un modelage",
+      "hint": "Sculpture et modelage occupent l'espace réel.",
+      "id": "5e-arts-05-fc-3",
+      "question": "Quels éléments relèvent du volume en arts plastiques ?"
+    },
+    {
+      "answer": "Modeler / Construire une maquette",
+      "hint": "Modeler et construire en trois dimensions entraînent l'œil et la main.",
+      "id": "5e-arts-05-fc-4",
+      "question": "Quelles pratiques développent le sens du volume en 5e ?"
+    }
+  ],
   "id": "5e-arts-05",
-  "year": "5e",
-  "subject": "arts",
-  "title": "L'espace et le volume",
   "order": 5,
+  "subject": "arts",
+  "summarySheet": {
+    "category": "lettres",
+    "commonMistakes": [
+      "Confondre les notions de « Relief et profondeur » et « Installer dans l'espace »."
+    ],
+    "keyPoints": [
+      "Unité 1 — Relief et profondeur",
+      "Unité 2 — Installer dans l'espace",
+      "Le premier plan et l'arrière-plan situent les éléments dans la profondeur de l'œuvre.",
+      "Superposition et taille différente aident à lire près et loin.",
+      "Sculpture et modelage occupent l'espace réel."
+    ],
+    "summary": "Synthèse de Arts (5e) sur « L'espace et le volume » : Relief et profondeur et Installer dans l'espace.",
+    "title": "L'espace et le volume"
+  },
+  "title": "L'espace et le volume",
   "units": [
     {
       "id": "u1",
       "order": 1,
-      "title": "Relief et profondeur",
       "quizzes": [
         {
           "id": "q01",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quels termes décrivent bien ce qui est proche ou loin dans une image ?",
+              "correctAnswers": [0, 1],
               "explanation": "Le premier plan et l'arrière-plan situent les éléments dans la profondeur de l'œuvre.",
+              "id": "q1",
               "options": ["Premier plan", "Arrière-plan", "Signature", "Cadre"],
-              "correctAnswers": [0, 1]
+              "question": "Quels termes décrivent bien ce qui est proche ou loin dans une image ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Le relief d'une sculpture se perçoit surtout au toucher et à la lumière.",
+              "correctAnswers": [0],
               "explanation": "Le relief désigne les parties qui avancent ou reculent sur la surface.",
+              "id": "q2",
               "options": [
                 "Vrai",
                 "Faux",
                 "Seulement en peinture",
                 "Seulement en photo"
               ],
-              "correctAnswers": [0]
+              "question": "Le relief d'une sculpture se perçoit surtout au toucher et à la lumière.",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Un bas-relief est une sculpture où les formes restent peu saillantes.",
+              "correctAnswers": [0],
               "explanation": "En bas-relief, les volumes dépassent peu du fond.",
+              "id": "q3",
               "options": ["Vrai", "Faux", "Toujours en rond", "Sans volume"],
-              "correctAnswers": [0]
+              "question": "Un bas-relief est une sculpture où les formes restent peu saillantes.",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Pour donner de la profondeur en dessin, on peut superposer des plans.",
+              "correctAnswers": [0],
               "explanation": "Placer un objet devant un autre crée l'impression de distance.",
+              "id": "q4",
               "options": [
                 "Vrai",
                 "Faux",
                 "Interdit en arts",
                 "Réservé au lycée"
               ],
-              "correctAnswers": [0]
+              "question": "Pour donner de la profondeur en dessin, on peut superposer des plans.",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Le premier plan attire souvent le regard en premier.",
+              "correctAnswers": [0],
               "explanation": "Il est visuellement plus proche du spectateur.",
+              "id": "q5",
               "options": [
                 "Vrai",
                 "Faux",
                 "Jamais en sculpture",
                 "Uniquement en noir et blanc"
               ],
-              "correctAnswers": [0]
+              "question": "Le premier plan attire souvent le regard en premier.",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "L'arrière-plan paraît généralement plus petit ou moins net que le premier plan.",
+              "correctAnswers": [0],
               "explanation": "La distance le rend parfois moins détaillé ou plus pâle.",
+              "id": "q6",
               "options": ["Vrai", "Faux", "Toujours identique", "Sans effet"],
-              "correctAnswers": [0]
+              "question": "L'arrière-plan paraît généralement plus petit ou moins net que le premier plan.",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Changer de point de vue modifie ce que l'on voit d'une sculpture.",
+              "correctAnswers": [0],
               "explanation": "Se déplacer autour d'un volume révèle d'autres faces.",
+              "id": "q7",
               "options": [
                 "Vrai",
                 "Faux",
                 "Seulement en peinture",
                 "Jamais en classe"
               ],
-              "correctAnswers": [0]
+              "question": "Changer de point de vue modifie ce que l'on voit d'une sculpture.",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Un volume en arts plastiques occupe de l'espace en hauteur, largeur et profondeur.",
+              "correctAnswers": [0],
               "explanation": "Contrairement au dessin plat, le volume est tangible ou suggéré en trois dimensions.",
+              "id": "q8",
               "options": [
                 "Vrai",
                 "Faux",
                 "Uniquement en musique",
                 "Sans profondeur"
               ],
-              "correctAnswers": [0]
+              "question": "Un volume en arts plastiques occupe de l'espace en hauteur, largeur et profondeur.",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Une ombre portée peut renforcer l'effet de relief sur une composition.",
+              "correctAnswers": [0],
               "explanation": "La lumière et l'ombre modèient la perception des saillies.",
+              "id": "q9",
               "options": [
                 "Vrai",
                 "Faux",
                 "Efface le volume",
                 "Remplace la couleur"
               ],
-              "correctAnswers": [0]
+              "question": "Une ombre portée peut renforcer l'effet de relief sur une composition.",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Un haut-relief présente des formes plus saillantes qu'un bas-relief.",
+              "correctAnswers": [0],
               "explanation": "Les volumes ressortent davantage du support.",
+              "id": "q10",
               "options": ["Vrai", "Faux", "Sans différence", "Toujours plat"],
-              "correctAnswers": [0]
+              "question": "Un haut-relief présente des formes plus saillantes qu'un bas-relief.",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q02",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quels moyens simples suggèrent la profondeur sans perspective savante ?",
+              "correctAnswers": [0, 1],
               "explanation": "Superposition et taille différente aident à lire près et loin.",
+              "id": "q1",
               "options": [
                 "Superposer les formes",
                 "Agrandir ce qui est proche",
                 "Effacer l'arrière-plan",
                 "Ignorer la lumière"
               ],
-              "correctAnswers": [0, 1]
+              "question": "Quels moyens simples suggèrent la profondeur sans perspective savante ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "En observant un paysage, la ligne d'horizon sépare souvent ciel et sol.",
+              "correctAnswers": [0],
               "explanation": "Elle aide à situer la profondeur dans l'image.",
+              "id": "q2",
               "options": [
                 "Vrai",
                 "Faux",
                 "N'existe qu'en sculpture",
                 "Interdit en 5e"
               ],
-              "correctAnswers": [0]
+              "question": "En observant un paysage, la ligne d'horizon sépare souvent ciel et sol.",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Un plan intermédiaire se situe entre le premier plan et l'arrière-plan.",
+              "correctAnswers": [0],
               "explanation": "Il crée une transition dans la profondeur.",
+              "id": "q3",
               "options": [
                 "Vrai",
                 "Faux",
                 "Toujours au premier plan",
                 "Hors image"
               ],
-              "correctAnswers": [0]
+              "question": "Un plan intermédiaire se situe entre le premier plan et l'arrière-plan.",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Modeler avec de l'argile permet de créer du volume.",
+              "correctAnswers": [0],
               "explanation": "La matière se construit dans l'espace.",
+              "id": "q4",
               "options": ["Vrai", "Faux", "Uniquement en 2D", "Sans relief"],
-              "correctAnswers": [0]
+              "question": "Modeler avec de l'argile permet de créer du volume.",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Une sculpture en rond-bosse se regarde de plusieurs côtés.",
+              "correctAnswers": [0],
               "explanation": "Elle n'est pas accrochée à un mur comme un relief.",
+              "id": "q5",
               "options": [
                 "Vrai",
                 "Faux",
                 "Toujours plate",
                 "Sans point de vue"
               ],
-              "correctAnswers": [0]
+              "question": "Une sculpture en rond-bosse se regarde de plusieurs côtés.",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Des valeurs plus claires peuvent reculer visuellement dans un dessin.",
+              "correctAnswers": [0],
               "explanation": "Le contraste aide parfois à lire la distance.",
+              "id": "q6",
               "options": ["Vrai", "Faux", "Interdit", "Sans effet"],
-              "correctAnswers": [0]
+              "question": "Des valeurs plus claires peuvent reculer visuellement dans un dessin.",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Le relief mural reste attaché à un support vertical.",
+              "correctAnswers": [0],
               "explanation": "C'est le cas des bas et hauts-reliefs.",
+              "id": "q7",
               "options": ["Vrai", "Faux", "Toujours au sol", "Sans fond"],
-              "correctAnswers": [0]
+              "question": "Le relief mural reste attaché à un support vertical.",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Photographier une maquette sous un angle change la lecture des volumes.",
+              "correctAnswers": [0],
               "explanation": "Le point de vue influence la perception de la profondeur.",
+              "id": "q8",
               "options": ["Vrai", "Faux", "Ne change rien", "Efface le relief"],
-              "correctAnswers": [0]
+              "question": "Photographier une maquette sous un angle change la lecture des volumes.",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Empiler des matériaux crée parfois des niveaux de profondeur.",
+              "correctAnswers": [0],
               "explanation": "Les couches successives font avancer ou reculer des parties.",
+              "id": "q9",
               "options": ["Vrai", "Faux", "Interdit en collage", "Sans volume"],
-              "correctAnswers": [0]
+              "question": "Empiler des matériaux crée parfois des niveaux de profondeur.",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Observer une œuvre de près puis de loin fait varier les détails visibles.",
+              "correctAnswers": [0],
               "explanation": "La distance du spectateur est un point de vue.",
+              "id": "q10",
               "options": [
                 "Vrai",
                 "Faux",
                 "Identique toujours",
                 "Seulement en musée fermé"
               ],
-              "correctAnswers": [0]
+              "question": "Observer une œuvre de près puis de loin fait varier les détails visibles.",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q03",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quels éléments relèvent du volume en arts plastiques ?",
+              "correctAnswers": [0, 1],
               "explanation": "Sculpture et modelage occupent l'espace réel.",
+              "id": "q1",
               "options": [
                 "Une sculpture",
                 "Un modelage",
                 "Une liste de courses",
                 "Un timbre seul"
               ],
-              "correctAnswers": [0, 1]
+              "question": "Quels éléments relèvent du volume en arts plastiques ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Un collage épais avec matières superposées peut produire du relief.",
+              "correctAnswers": [0],
               "explanation": "L'épaisseur dépasse du support.",
+              "id": "q2",
               "options": ["Vrai", "Faux", "Toujours plat", "Sans effet"],
-              "correctAnswers": [0]
+              "question": "Un collage épais avec matières superposées peut produire du relief.",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "La profondeur de champ en photo peut flouter l'arrière-plan.",
+              "correctAnswers": [0],
               "explanation": "Cela isole le sujet au premier plan.",
+              "id": "q3",
               "options": ["Vrai", "Faux", "Interdit", "Sans lien avec l'image"],
-              "correctAnswers": [0]
+              "question": "La profondeur de champ en photo peut flouter l'arrière-plan.",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Dans une nature morte, le fruit devant la carafe est au premier plan.",
+              "correctAnswers": [0],
               "explanation": "Il masque partiellement l'objet derrière.",
+              "id": "q4",
               "options": [
                 "Vrai",
                 "Faux",
                 "Toujours arrière-plan",
                 "Sans profondeur"
               ],
-              "correctAnswers": [0]
+              "question": "Dans une nature morte, le fruit devant la carafe est au premier plan.",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Gratter ou inciser une surface crée un relief léger.",
+              "correctAnswers": [0],
               "explanation": "La matière est enlevée ou creusée.",
+              "id": "q5",
               "options": [
                 "Vrai",
                 "Faux",
                 "Uniquement numérique",
                 "Sans texture"
               ],
-              "correctAnswers": [0]
+              "question": "Gratter ou inciser une surface crée un relief léger.",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Un croquis rapide peut indiquer trois plans avec des lignes simples.",
+              "correctAnswers": [0],
               "explanation": "On distingue avant, milieu et fond sans perspective complexe.",
+              "id": "q6",
               "options": ["Vrai", "Faux", "Interdit", "Réservé aux experts"],
-              "correctAnswers": [0]
+              "question": "Un croquis rapide peut indiquer trois plans avec des lignes simples.",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "La lumière rasante accentue les reliefs d'une surface.",
+              "correctAnswers": [0],
               "explanation": "Les ombres marquent les saillies.",
+              "id": "q7",
               "options": ["Vrai", "Faux", "Les efface", "Sans intérêt"],
-              "correctAnswers": [0]
+              "question": "La lumière rasante accentue les reliefs d'une surface.",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Une statue de jardin se découvre en tournant autour.",
+              "correctAnswers": [0],
               "explanation": "Le volume se révèle sous plusieurs angles.",
+              "id": "q8",
               "options": ["Vrai", "Faux", "Vue unique", "Toujours murale"],
-              "correctAnswers": [0]
+              "question": "Une statue de jardin se découvre en tournant autour.",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Réduire la taille d'un personnage au fond suggère qu'il est loin.",
+              "correctAnswers": [0],
               "explanation": "C'est un repère spatial courant à l'école.",
+              "id": "q9",
               "options": [
                 "Vrai",
                 "Faux",
                 "Signifie qu'il est proche",
                 "Sans effet"
               ],
-              "correctAnswers": [0]
+              "question": "Réduire la taille d'un personnage au fond suggère qu'il est loin.",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Un embossage fait ressortir des motifs en relief sur papier.",
+              "correctAnswers": [0],
               "explanation": "La forme est moulée ou pressée.",
+              "id": "q10",
               "options": ["Vrai", "Faux", "Toujours creux", "Sans volume"],
-              "correctAnswers": [0]
+              "question": "Un embossage fait ressortir des motifs en relief sur papier.",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q04",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quelles pratiques développent le sens du volume en 5e ?",
+              "correctAnswers": [0, 1],
               "explanation": "Modeler et construire en trois dimensions entraînent l'œil et la main.",
+              "id": "q1",
               "options": [
                 "Modeler",
                 "Construire une maquette",
                 "Copier une recette",
                 "Compter sans dessin"
               ],
-              "correctAnswers": [0, 1]
+              "question": "Quelles pratiques développent le sens du volume en 5e ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Un découpage en papier plié peut devenir une forme en volume.",
+              "correctAnswers": [0],
               "explanation": "Le pliage ouvre la troisième dimension.",
+              "id": "q2",
               "options": ["Vrai", "Faux", "Reste toujours plat", "Interdit"],
-              "correctAnswers": [0]
+              "question": "Un découpage en papier plié peut devenir une forme en volume.",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Le premier plan peut être mis en valeur par des couleurs plus vives.",
+              "correctAnswers": [0],
               "explanation": "Le contraste attire l'attention vers l'avant.",
+              "id": "q3",
               "options": ["Vrai", "Faux", "Interdit", "Efface la profondeur"],
-              "correctAnswers": [0]
+              "question": "Le premier plan peut être mis en valeur par des couleurs plus vives.",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Une frise sculptée sur un mur est un exemple de relief.",
+              "correctAnswers": [0],
               "explanation": "Les figures ressortent du support.",
+              "id": "q4",
               "options": [
                 "Vrai",
                 "Faux",
                 "Toujours en rond",
                 "Sans profondeur"
               ],
-              "correctAnswers": [0]
+              "question": "Une frise sculptée sur un mur est un exemple de relief.",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Observer son propre croquis à bout de bras change l'échelle perçue.",
+              "correctAnswers": [0],
               "explanation": "La distance modifie le point de vue.",
+              "id": "q5",
               "options": ["Vrai", "Faux", "Sans effet", "Interdit"],
-              "correctAnswers": [0]
+              "question": "Observer son propre croquis à bout de bras change l'échelle perçue.",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Les lignes de contour peuvent séparer premier plan et fond.",
+              "correctAnswers": [0],
               "explanation": "Elles clarifient la superposition.",
+              "id": "q6",
               "options": ["Vrai", "Faux", "Toujours inutiles", "Sans lien"],
-              "correctAnswers": [0]
+              "question": "Les lignes de contour peuvent séparer premier plan et fond.",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Un masque sculpté présente souvent un relief marqué.",
+              "correctAnswers": [0],
               "explanation": "Nez et joues avancent sur la surface.",
+              "id": "q7",
               "options": ["Vrai", "Faux", "Toujours plat", "Sans volume"],
-              "correctAnswers": [0]
+              "question": "Un masque sculpté présente souvent un relief marqué.",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "La profondeur peut être suggérée par des détails plus fins au loin.",
+              "correctAnswers": [0],
               "explanation": "Moins de détails évoquent la distance.",
+              "id": "q8",
               "options": ["Vrai", "Faux", "Inverse toujours", "Sans règle"],
-              "correctAnswers": [0]
+              "question": "La profondeur peut être suggérée par des détails plus fins au loin.",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Une empreinte dans l'argile crée une forme creuse ou saillante.",
+              "correctAnswers": [0],
               "explanation": "Le volume naît du contact avec la matière.",
+              "id": "q9",
               "options": ["Vrai", "Faux", "Sans effet", "Uniquement peinture"],
-              "correctAnswers": [0]
+              "question": "Une empreinte dans l'argile crée une forme creuse ou saillante.",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Comparer une photo et une sculpture aide à distinguer image et volume réel.",
+              "correctAnswers": [0],
               "explanation": "La sculpture occupe l'espace physiquement.",
+              "id": "q10",
               "options": ["Vrai", "Faux", "Identiques", "Sans intérêt"],
-              "correctAnswers": [0]
+              "question": "Comparer une photo et une sculpture aide à distinguer image et volume réel.",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q05",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quels repères aident à lire la profondeur dans une composition ?",
+              "correctAnswers": [0, 1],
               "explanation": "Superposition et plans successifs structurent l'espace.",
+              "id": "q1",
               "options": [
                 "Superposition",
                 "Plans successifs",
                 "Numéro de page",
                 "Heure du cours"
               ],
-              "correctAnswers": [0, 1]
+              "question": "Quels repères aident à lire la profondeur dans une composition ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Un paysage avec route qui se rétrécit suggère la profondeur.",
+              "correctAnswers": [0],
               "explanation": "La voie semble s'enfoncer vers l'horizon.",
+              "id": "q2",
               "options": ["Vrai", "Faux", "Sans effet", "Interdit en 5e"],
-              "correctAnswers": [0]
+              "question": "Un paysage avec route qui se rétrécit suggère la profondeur.",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Le volume d'un cube se mesure en longueur, largeur et hauteur.",
+              "correctAnswers": [0],
               "explanation": "Ce sont les trois dimensions.",
+              "id": "q3",
               "options": ["Vrai", "Faux", "Une seule", "Sans hauteur"],
-              "correctAnswers": [0]
+              "question": "Le volume d'un cube se mesure en longueur, largeur et hauteur.",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Une scène de théâtre peinte avec plusieurs plans rappelle la profondeur.",
+              "correctAnswers": [0],
               "explanation": "Décors superposés imitent la distance.",
+              "id": "q4",
               "options": ["Vrai", "Faux", "Toujours plate", "Sans décor"],
-              "correctAnswers": [0]
+              "question": "Une scène de théâtre peinte avec plusieurs plans rappelle la profondeur.",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Toucher une sculpture texturée informe sur le relief.",
+              "correctAnswers": [0],
               "explanation": "Le toucher complète la vue quand c'est autorisé.",
+              "id": "q5",
               "options": ["Vrai", "Faux", "Interdit toujours", "Sans intérêt"],
-              "correctAnswers": [0]
+              "question": "Toucher une sculpture texturée informe sur le relief.",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Un personnage plus grand au premier plan peut paraître proche.",
+              "correctAnswers": [0],
               "explanation": "L'échelle relative guide la lecture.",
+              "id": "q6",
               "options": ["Vrai", "Faux", "Signifie loin", "Sans effet"],
-              "correctAnswers": [0]
+              "question": "Un personnage plus grand au premier plan peut paraître proche.",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Gravure en creux et en relief modifient la surface différemment.",
+              "correctAnswers": [0],
               "explanation": "L'une enfonce, l'autre fait saillir.",
+              "id": "q7",
               "options": ["Vrai", "Faux", "Identiques", "Sans texture"],
-              "correctAnswers": [0]
+              "question": "Gravure en creux et en relief modifient la surface différemment.",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Photographier une sculpture de face montre une seule facette du volume.",
+              "correctAnswers": [0],
               "explanation": "D'autres angles complètent la vision.",
+              "id": "q8",
               "options": ["Vrai", "Faux", "Montre tout", "Efface le volume"],
-              "correctAnswers": [0]
+              "question": "Photographier une sculpture de face montre une seule facette du volume.",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Un arbre devant une montagne illustre premier plan et arrière-plan.",
+              "correctAnswers": [0],
               "explanation": "Le tronc masque partiellement la montagne.",
+              "id": "q9",
               "options": [
                 "Vrai",
                 "Faux",
                 "Inverse obligatoire",
                 "Sans profondeur"
               ],
-              "correctAnswers": [0]
+              "question": "Un arbre devant une montagne illustre premier plan et arrière-plan.",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Assembler des volumes géométriques simples forme une composition 3D.",
+              "correctAnswers": [0],
               "explanation": "Cubes et cylindres s'empilent dans l'espace.",
+              "id": "q10",
               "options": ["Vrai", "Faux", "Reste plat", "Interdit"],
-              "correctAnswers": [0]
+              "question": "Assembler des volumes géométriques simples forme une composition 3D.",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q06",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quels supports peuvent porter un relief en classe ?",
+              "correctAnswers": [0, 1],
               "explanation": "Bois, carton épais ou argile accueillent des volumes.",
+              "id": "q1",
               "options": [
                 "Carton épais",
                 "Argile",
                 "Écran éteint seul",
                 "Feuille vide sans travail"
               ],
-              "correctAnswers": [0, 1]
+              "question": "Quels supports peuvent porter un relief en classe ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Un dessin en fil de fer de boîtes empilées évoque des volumes.",
+              "correctAnswers": [0],
               "explanation": "Les arêtes suggèrent la profondeur.",
+              "id": "q2",
               "options": ["Vrai", "Faux", "Sans effet", "Uniquement couleur"],
-              "correctAnswers": [0]
+              "question": "Un dessin en fil de fer de boîtes empilées évoque des volumes.",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "L'ombre d'un objet posé sur une table renforce son volume.",
+              "correctAnswers": [0],
               "explanation": "Elle ancre l'objet dans l'espace.",
+              "id": "q3",
               "options": ["Vrai", "Faux", "L'aplatit", "Interdit"],
-              "correctAnswers": [0]
+              "question": "L'ombre d'un objet posé sur une table renforce son volume.",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Un paysage avec brouillard au fond peut faire reculer l'arrière-plan.",
+              "correctAnswers": [0],
               "explanation": "La brume adoucit les détails lointains.",
+              "id": "q4",
               "options": ["Vrai", "Faux", "Rapproche tout", "Sans effet"],
-              "correctAnswers": [0]
+              "question": "Un paysage avec brouillard au fond peut faire reculer l'arrière-plan.",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Sculpter un animal en petite taille demande d'observer les volumes du corps.",
+              "correctAnswers": [0],
               "explanation": "Tête, corps et membres avancent différemment.",
+              "id": "q5",
               "options": ["Vrai", "Faux", "Sans observation", "Toujours plat"],
-              "correctAnswers": [0]
+              "question": "Sculpter un animal en petite taille demande d'observer les volumes du corps.",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Un point de vue en hauteur montre le dessus des formes.",
+              "correctAnswers": [0],
               "explanation": "On surplombe la scène.",
+              "id": "q6",
               "options": [
                 "Vrai",
                 "Faux",
                 "Identique au sol",
                 "Sans changement"
               ],
-              "correctAnswers": [0]
+              "question": "Un point de vue en hauteur montre le dessus des formes.",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Relief et texture peuvent se combiner sur une même surface.",
+              "correctAnswers": [0],
               "explanation": "La matière peut être à la fois rugueuse et saillante.",
+              "id": "q7",
               "options": ["Vrai", "Faux", "Exclusifs", "Sans lien"],
-              "correctAnswers": [0]
+              "question": "Relief et texture peuvent se combiner sur une même surface.",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Une silhouette devant un soleil crée un contraste premier plan / fond.",
+              "correctAnswers": [0],
               "explanation": "Le personnage sombre se détache sur la lumière.",
+              "id": "q8",
               "options": ["Vrai", "Faux", "Sans profondeur", "Interdit"],
-              "correctAnswers": [0]
+              "question": "Une silhouette devant un soleil crée un contraste premier plan / fond.",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Construire un personnage en papier mâché développe le sens du volume.",
+              "correctAnswers": [0],
               "explanation": "Les couches forment une masse.",
+              "id": "q9",
               "options": ["Vrai", "Faux", "Reste plat", "Sans intérêt"],
-              "correctAnswers": [0]
+              "question": "Construire un personnage en papier mâché développe le sens du volume.",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Un fond uni peut faire ressortir un sujet au premier plan.",
+              "correctAnswers": [0],
               "explanation": "Moins de détails derrière isolent l'avant.",
+              "id": "q10",
               "options": ["Vrai", "Faux", "Efface le sujet", "Sans effet"],
-              "correctAnswers": [0]
+              "question": "Un fond uni peut faire ressortir un sujet au premier plan.",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q07",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quelles notions sont au cœur du chapitre relief et profondeur ?",
+              "correctAnswers": [0, 1],
               "explanation": "Premier plan, arrière-plan et volume structurent l'espace.",
+              "id": "q1",
               "options": [
                 "Premier plan",
                 "Volume",
                 "Accord grammatical seul",
                 "Division sans image"
               ],
-              "correctAnswers": [0, 1]
+              "question": "Quelles notions sont au cœur du chapitre relief et profondeur ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Une maquette architecturale présente des volumes à l'échelle réduite.",
+              "correctAnswers": [0],
               "explanation": "Elle représente l'espace en miniature.",
+              "id": "q2",
               "options": [
                 "Vrai",
                 "Faux",
                 "Toujours pleine taille",
                 "Sans profondeur"
               ],
-              "correctAnswers": [0]
+              "question": "Une maquette architecturale présente des volumes à l'échelle réduite.",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Un dessin où le bâtiment cache la lune montre une superposition.",
+              "correctAnswers": [0],
               "explanation": "Ce qui masque est devant.",
+              "id": "q3",
               "options": ["Vrai", "Faux", "Sans ordre", "Toujours arrière"],
-              "correctAnswers": [0]
+              "question": "Un dessin où le bâtiment cache la lune montre une superposition.",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Le contraste entre zones sombres et claires peut modeler un volume.",
+              "correctAnswers": [0],
               "explanation": "Les valeurs sculptent visuellement la forme.",
+              "id": "q4",
               "options": ["Vrai", "Faux", "Aplatit", "Interdit"],
-              "correctAnswers": [0]
+              "question": "Le contraste entre zones sombres et claires peut modeler un volume.",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Une frise en classe peut alterner parties plates et parties en relief.",
+              "correctAnswers": [0],
               "explanation": "Le rythme des saillies enrichit la lecture.",
+              "id": "q5",
               "options": [
                 "Vrai",
                 "Faux",
                 "Tout plat obligatoire",
                 "Sans variation"
               ],
-              "correctAnswers": [0]
+              "question": "Une frise en classe peut alterner parties plates et parties en relief.",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Se pencher pour regarder une basse-relief change l'angle de lumière perçu.",
+              "correctAnswers": [0],
               "explanation": "Le point de vue modifie les ombres.",
+              "id": "q6",
               "options": ["Vrai", "Faux", "Sans effet", "Interdit"],
-              "correctAnswers": [0]
+              "question": "Se pencher pour regarder une basse-relief change l'angle de lumière perçu.",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Un personnage au milieu de la feuille peut occuper le plan intermédiaire.",
+              "correctAnswers": [0],
               "explanation": "Il se situe entre avant et fond selon la composition.",
+              "id": "q7",
               "options": [
                 "Vrai",
                 "Faux",
                 "Toujours premier plan",
                 "Hors image"
               ],
-              "correctAnswers": [0]
+              "question": "Un personnage au milieu de la feuille peut occuper le plan intermédiaire.",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Empiler des formes découpées crée une sculpture légère en volume.",
+              "correctAnswers": [0],
               "explanation": "Chaque couche ajoute de la profondeur.",
+              "id": "q8",
               "options": ["Vrai", "Faux", "Reste 2D", "Sans effet"],
-              "correctAnswers": [0]
+              "question": "Empiler des formes découpées crée une sculpture légère en volume.",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Une photo prise de très près accentue le relief d'une texture.",
+              "correctAnswers": [0],
               "explanation": "Le gros plan rapproche les détails.",
+              "id": "q9",
               "options": ["Vrai", "Faux", "Efface tout", "Sans lien"],
-              "correctAnswers": [0]
+              "question": "Une photo prise de très près accentue le relief d'une texture.",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Distinguer bas-relief et sculpture en rond aide à nommer l'œuvre.",
+              "correctAnswers": [0],
               "explanation": "Le rapport au mur ou à l'espace libre diffère.",
+              "id": "q10",
               "options": ["Vrai", "Faux", "Même chose", "Sans vocabulaire"],
-              "correctAnswers": [0]
+              "question": "Distinguer bas-relief et sculpture en rond aide à nommer l'œuvre.",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q08",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quels gestes artistiques travaillent la saillie ou la profondeur ?",
+              "correctAnswers": [0, 1],
               "explanation": "Gratter, coller en épaisseur ou modeler modifient le relief.",
+              "id": "q1",
               "options": [
                 "Coller en épaisseur",
                 "Modeler",
                 "Effacer sans trace",
                 "Laisser feuille vierge"
               ],
-              "correctAnswers": [0, 1]
+              "question": "Quels gestes artistiques travaillent la saillie ou la profondeur ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Un tunnel dessiné avec des arcs qui rétrécissent suggère la profondeur.",
+              "correctAnswers": [0],
               "explanation": "Les formes semblent s'éloigner.",
+              "id": "q2",
               "options": ["Vrai", "Faux", "Sans effet", "Interdit"],
-              "correctAnswers": [0]
+              "question": "Un tunnel dessiné avec des arcs qui rétrécissent suggère la profondeur.",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "La sculpture de plein air se voit sous la lumière naturelle changeante.",
+              "correctAnswers": [0],
               "explanation": "Le soleil révèle différemment les volumes.",
+              "id": "q3",
               "options": ["Vrai", "Faux", "Toujours identique", "Sans volume"],
-              "correctAnswers": [0]
+              "question": "La sculpture de plein air se voit sous la lumière naturelle changeante.",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Un premier plan flou est rare ; on nettoie plutôt le sujet proche.",
+              "correctAnswers": [0],
               "explanation": "La mise au point guide l'attention.",
+              "id": "q4",
               "options": ["Vrai", "Faux", "Toujours flou devant", "Sans règle"],
-              "correctAnswers": [0]
+              "question": "Un premier plan flou est rare ; on nettoie plutôt le sujet proche.",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Observer une œuvre depuis une passerelle modifie le point de vue vertical.",
+              "correctAnswers": [0],
               "explanation": "On voit le haut et le bas différemment.",
+              "id": "q5",
               "options": ["Vrai", "Faux", "Identique", "Sans intérêt"],
-              "correctAnswers": [0]
+              "question": "Observer une œuvre depuis une passerelle modifie le point de vue vertical.",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Un masque africanisé en classe peut montrer des volumes stylisés.",
+              "correctAnswers": [0],
               "explanation": "Les formes sont exagérées pour l'effet.",
+              "id": "q6",
               "options": ["Vrai", "Faux", "Toujours réaliste", "Sans volume"],
-              "correctAnswers": [0]
+              "question": "Un masque africanisé en classe peut montrer des volumes stylisés.",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "La profondeur se lit aussi dans un paysage urbain avec rues et immeubles.",
+              "correctAnswers": [0],
               "explanation": "Les bâtiments se superposent dans l'espace.",
+              "id": "q7",
               "options": ["Vrai", "Faux", "Uniquement nature", "Sans espace"],
-              "correctAnswers": [0]
+              "question": "La profondeur se lit aussi dans un paysage urbain avec rues et immeubles.",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Un volume creux, comme un vase, possède intérieur et extérieur.",
+              "correctAnswers": [0],
               "explanation": "L'espace intérieur fait partie de la forme.",
+              "id": "q8",
               "options": ["Vrai", "Faux", "Toujours plein", "Sans intérieur"],
-              "correctAnswers": [0]
+              "question": "Un volume creux, comme un vase, possède intérieur et extérieur.",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Tracer une ligne de fuite simple vers un point aide parfois au paysage.",
+              "correctAnswers": [0],
               "explanation": "C'est une introduction légère à la profondeur, pas la perspective savante.",
+              "id": "q9",
               "options": [
                 "Vrai",
                 "Faux",
                 "Réservé uniquement au lycée",
                 "Sans effet en 5e"
               ],
-              "correctAnswers": [0]
+              "question": "Tracer une ligne de fuite simple vers un point aide parfois au paysage.",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Comparer deux photos du même relief sous éclairages différents montre l'importance de la lumière.",
+              "correctAnswers": [0],
               "explanation": "Les ombres changent la lecture des saillies.",
+              "id": "q10",
               "options": ["Vrai", "Faux", "Identiques", "Sans lien"],
-              "correctAnswers": [0]
+              "question": "Comparer deux photos du même relief sous éclairages différents montre l'importance de la lumière.",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q09",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quels outils ou matières servent souvent à explorer le volume en 5e ?",
+              "correctAnswers": [0, 1],
               "explanation": "Argile et assemblage de matériaux construisent en 3D.",
+              "id": "q1",
               "options": [
                 "Argile",
                 "Assemblage de cartons",
                 "Silence sans matière",
                 "Texte seul sans forme"
               ],
-              "correctAnswers": [0, 1]
+              "question": "Quels outils ou matières servent souvent à explorer le volume en 5e ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Un personnage de bande dessinée au premier plan dépasse parfois du cadre.",
+              "correctAnswers": [0],
               "explanation": "L'effet rapproche le lecteur.",
+              "id": "q2",
               "options": ["Vrai", "Faux", "Toujours au fond", "Sans effet"],
-              "correctAnswers": [0]
+              "question": "Un personnage de bande dessinée au premier plan dépasse parfois du cadre.",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "La sculpture monumentale impose un rapport différent au point de vue du spectateur.",
+              "correctAnswers": [0],
               "explanation": "La taille change la perception de l'espace.",
+              "id": "q3",
               "options": [
                 "Vrai",
                 "Faux",
                 "Identique à une mini figurine",
                 "Sans échelle"
               ],
-              "correctAnswers": [0]
+              "question": "La sculpture monumentale impose un rapport différent au point de vue du spectateur.",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Un fond détaillé peut parfois concurrencer le premier plan.",
+              "correctAnswers": [0],
               "explanation": "Trop de détails loin distraient du sujet.",
+              "id": "q4",
               "options": ["Vrai", "Faux", "Impossible", "Sans composition"],
-              "correctAnswers": [0]
+              "question": "Un fond détaillé peut parfois concurrencer le premier plan.",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Gratter une couche de cire révèle une couleur et un relief visuel.",
+              "correctAnswers": [0],
               "explanation": "La surface devient irrégulière ou contrastée.",
+              "id": "q5",
               "options": ["Vrai", "Faux", "Toujours plat", "Sans effet"],
-              "correctAnswers": [0]
+              "question": "Gratter une couche de cire révèle une couleur et un relief visuel.",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Une composition avec route, personnage et montagne utilise plusieurs plans.",
+              "correctAnswers": [0],
               "explanation": "Chaque élément occupe une profondeur différente.",
+              "id": "q6",
               "options": ["Vrai", "Faux", "Un seul plan", "Sans profondeur"],
-              "correctAnswers": [0]
+              "question": "Une composition avec route, personnage et montagne utilise plusieurs plans.",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Le volume négatif désigne parfois l'espace vide autour ou dans une forme.",
+              "correctAnswers": [0],
               "explanation": "Le vide compte dans la sculpture.",
+              "id": "q7",
               "options": [
                 "Vrai",
                 "Faux",
                 "N'existe pas",
                 "Uniquement peinture"
               ],
-              "correctAnswers": [0]
+              "question": "Le volume négatif désigne parfois l'espace vide autour ou dans une forme.",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Photographier une œuvre en contre-plongée la fait paraître imposante.",
+              "correctAnswers": [0],
               "explanation": "La caméra est en bas, le sujet domine.",
+              "id": "q8",
               "options": ["Vrai", "Faux", "La réduit", "Sans angle"],
-              "correctAnswers": [0]
+              "question": "Photographier une œuvre en contre-plongée la fait paraître imposante.",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Un relief léger peut être obtenu avec du papier froissé collé.",
+              "correctAnswers": [0],
               "explanation": "Les plis créent des saillies.",
+              "id": "q9",
               "options": ["Vrai", "Faux", "Toujours lisse", "Sans texture"],
-              "correctAnswers": [0]
+              "question": "Un relief léger peut être obtenu avec du papier froissé collé.",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Nommer premier plan et arrière-plan enrichit l'analyse d'une affiche.",
+              "correctAnswers": [0],
               "explanation": "Le vocabulaire spatial clarifie la description.",
+              "id": "q10",
               "options": ["Vrai", "Faux", "Inutile", "Réservé au lycée"],
-              "correctAnswers": [0]
+              "question": "Nommer premier plan et arrière-plan enrichit l'analyse d'une affiche.",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q10",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Pourquoi le point de vue compte-t-il devant une sculpture ?",
+              "correctAnswers": [0, 1],
               "explanation": "Changer d'angle ou de distance transforme ce que l'on perçoit.",
+              "id": "q1",
               "options": [
                 "On voit d'autres faces",
                 "La taille perçue change en s'approchant",
                 "L'œuvre devient invisible",
                 "Le volume disparaît toujours"
               ],
-              "correctAnswers": [0, 1]
+              "question": "Pourquoi le point de vue compte-t-il devant une sculpture ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Réviser relief et profondeur aide à décrire une œuvre avec précision.",
+              "correctAnswers": [0],
               "explanation": "Les termes spatialisent l'analyse.",
+              "id": "q2",
               "options": ["Vrai", "Faux", "Sans intérêt", "Interdit"],
-              "correctAnswers": [0]
+              "question": "Réviser relief et profondeur aide à décrire une œuvre avec précision.",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Un collage avec sable ou grain épais ajoute relief tactile et visuel.",
+              "correctAnswers": [0],
               "explanation": "La matière sort du plan.",
+              "id": "q3",
               "options": ["Vrai", "Faux", "Toujours plat", "Sans effet"],
-              "correctAnswers": [0]
+              "question": "Un collage avec sable ou grain épais ajoute relief tactile et visuel.",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "La profondeur peut être créée en classe sans calculs de perspective complexe.",
+              "correctAnswers": [0],
               "explanation": "Superposition et échelle suffisent souvent en 5e.",
+              "id": "q4",
               "options": [
                 "Vrai",
                 "Faux",
                 "Impossible",
                 "Uniquement avec logiciel pro"
               ],
-              "correctAnswers": [0]
+              "question": "La profondeur peut être créée en classe sans calculs de perspective complexe.",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Une statue sur un piédestal est vue de bas en haut depuis le sol.",
+              "correctAnswers": [0],
               "explanation": "Le spectateur lève les yeux, ce qui est un point de vue.",
+              "id": "q5",
               "options": ["Vrai", "Faux", "Toujours de haut", "Sans piédestal"],
-              "correctAnswers": [0]
+              "question": "Une statue sur un piédestal est vue de bas en haut depuis le sol.",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Distinguer volume réel et volume suggéré en dessin est une compétence de 5e.",
+              "correctAnswers": [0],
               "explanation": "On sépare ce qui est tangible de ce qui est représenté.",
+              "id": "q6",
               "options": [
                 "Vrai",
                 "Faux",
                 "Identiques toujours",
                 "Sans analyse"
               ],
-              "correctAnswers": [0]
+              "question": "Distinguer volume réel et volume suggéré en dessin est une compétence de 5e.",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Un arrière-plan très coloré peut parfois rapprocher visuellement le fond.",
+              "correctAnswers": [0],
               "explanation": "La couleur attire l'œil et modifie la profondeur perçue.",
+              "id": "q7",
               "options": ["Vrai", "Faux", "Sans effet", "Interdit"],
-              "correctAnswers": [0]
+              "question": "Un arrière-plan très coloré peut parfois rapprocher visuellement le fond.",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Assembler des tubes et boîtes recycle des matériaux en volume.",
+              "correctAnswers": [0],
               "explanation": "La construction 3D peut être éco-responsable.",
+              "id": "q8",
               "options": ["Vrai", "Faux", "Interdit", "Sans forme"],
-              "correctAnswers": [0]
+              "question": "Assembler des tubes et boîtes recycle des matériaux en volume.",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Observer une frise historique permet de repérer figures en avant et en retrait.",
+              "correctAnswers": [0],
               "explanation": "Le relief raconte aussi par la profondeur.",
+              "id": "q9",
               "options": ["Vrai", "Faux", "Tout plat", "Sans histoire"],
-              "correctAnswers": [0]
+              "question": "Observer une frise historique permet de repérer figures en avant et en retrait.",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Maîtriser premier plan, arrière-plan et volume prépare à installer une œuvre dans l'espace.",
+              "correctAnswers": [0],
               "explanation": "C'est le lien avec la deuxième unité du chapitre.",
+              "id": "q10",
               "options": ["Vrai", "Faux", "Sans lien", "Uniquement en 6e"],
-              "correctAnswers": [0]
+              "question": "Maîtriser premier plan, arrière-plan et volume prépare à installer une œuvre dans l'espace.",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         }
-      ]
+      ],
+      "title": "Relief et profondeur"
     },
     {
       "id": "u2",
       "order": 2,
-      "title": "Installer dans l'espace",
       "quizzes": [
         {
           "id": "q01",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quels gestes relèvent d'une installation dans l'espace ?",
+              "correctAnswers": [0, 1],
               "explanation": "Disposer et parcourir l'œuvre in situ structure l'expérience.",
+              "id": "q1",
               "options": [
                 "Disposer des éléments dans une salle",
                 "Penser au parcours du visiteur",
                 "Effacer toute trace",
                 "Interdire de entrer"
               ],
-              "correctAnswers": [0, 1]
+              "question": "Quels gestes relèvent d'une installation dans l'espace ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Une installation occupe souvent un lieu entier ou une partie de salle.",
+              "correctAnswers": [0],
               "explanation": "L'espace devient partie de l'œuvre.",
+              "id": "q2",
               "options": [
                 "Vrai",
                 "Faux",
                 "Toujours sur une feuille A4",
                 "Sans lieu"
               ],
-              "correctAnswers": [0]
+              "question": "Une installation occupe souvent un lieu entier ou une partie de salle.",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Le parcours du spectateur influence la découverte de l'installation.",
+              "correctAnswers": [0],
               "explanation": "L'ordre des regards compte.",
+              "id": "q3",
               "options": ["Vrai", "Faux", "Sans effet", "Identique partout"],
-              "correctAnswers": [0]
+              "question": "Le parcours du spectateur influence la découverte de l'installation.",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Accrocher une sculpture au plafond change le rapport au volume.",
+              "correctAnswers": [0],
               "explanation": "Elle flotte au-dessus du sol.",
+              "id": "q4",
               "options": ["Vrai", "Faux", "Toujours au sol", "Sans effet"],
-              "correctAnswers": [0]
+              "question": "Accrocher une sculpture au plafond change le rapport au volume.",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Une installation éphémère peut être démontée après l'exposition.",
+              "correctAnswers": [0],
               "explanation": "Elle n'est pas forcément permanente.",
+              "id": "q5",
               "options": ["Vrai", "Faux", "Toujours éternelle", "Interdit"],
-              "correctAnswers": [0]
+              "question": "Une installation éphémère peut être démontée après l'exposition.",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "L'éclairage d'une salle modifie la perception des volumes installés.",
+              "correctAnswers": [0],
               "explanation": "Lumière et ombre transforment la lecture.",
+              "id": "q6",
               "options": ["Vrai", "Faux", "Sans lien", "Efface tout"],
-              "correctAnswers": [0]
+              "question": "L'éclairage d'une salle modifie la perception des volumes installés.",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Disposer des objets au sol invite à contourner l'œuvre.",
+              "correctAnswers": [0],
               "explanation": "Le visiteur se déplace dans l'espace.",
+              "id": "q7",
               "options": [
                 "Vrai",
                 "Faux",
                 "Interdit de bouger",
                 "Sans parcours"
               ],
-              "correctAnswers": [0]
+              "question": "Disposer des objets au sol invite à contourner l'œuvre.",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Une installation peut mélanger son, lumière et matières.",
+              "correctAnswers": [0],
               "explanation": "Plusieurs médias cohabitent dans le lieu.",
+              "id": "q8",
               "options": ["Vrai", "Faux", "Un seul crayon", "Sans médium"],
-              "correctAnswers": [0]
+              "question": "Une installation peut mélanger son, lumière et matières.",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "L'échelle des éléments doit parfois s'accorder à la taille de la salle.",
+              "correctAnswers": [0],
               "explanation": "Un petit objet se perd dans un grand espace.",
+              "id": "q9",
               "options": ["Vrai", "Faux", "Sans importance", "Toujours géant"],
-              "correctAnswers": [0]
+              "question": "L'échelle des éléments doit parfois s'accorder à la taille de la salle.",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Installer une œuvre, c'est choisir où et comment le public la rencontre.",
+              "correctAnswers": [0],
               "explanation": "Le contexte spatial fait sens.",
+              "id": "q10",
               "options": ["Vrai", "Faux", "Au hasard", "Sans public"],
-              "correctAnswers": [0]
+              "question": "Installer une œuvre, c'est choisir où et comment le public la rencontre.",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q02",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quels critères guident un accrochage réfléchi en classe ou au musée ?",
+              "correctAnswers": [0, 1],
               "explanation": "Hauteur et espacement facilitent la lecture.",
+              "id": "q1",
               "options": [
                 "Hauteur des œuvres",
                 "Espace entre les pièces",
                 "Couleur des chaussures",
                 "Numéro de téléphone"
               ],
-              "correctAnswers": [0, 1]
+              "question": "Quels critères guident un accrochage réfléchi en classe ou au musée ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Un parcours fléché oriente le visiteur dans une exposition.",
+              "correctAnswers": [0],
               "explanation": "Il structure le déplacement.",
+              "id": "q2",
               "options": ["Vrai", "Faux", "Interdit", "Sans effet"],
-              "correctAnswers": [0]
+              "question": "Un parcours fléché oriente le visiteur dans une exposition.",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Une installation dans la cour de l'école utilise un espace extérieur.",
+              "correctAnswers": [0],
               "explanation": "Le dehors devient lieu d'exposition.",
+              "id": "q3",
               "options": [
                 "Vrai",
                 "Faux",
                 "Uniquement intérieur",
                 "Sans espace"
               ],
-              "correctAnswers": [0]
+              "question": "Une installation dans la cour de l'école utilise un espace extérieur.",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Suspendre des fils ou des formes crée un volume aérien.",
+              "correctAnswers": [0],
               "explanation": "L'espace entre le sol et le plafond est activé.",
+              "id": "q4",
               "options": ["Vrai", "Faux", "Toujours au sol", "Sans volume"],
-              "correctAnswers": [0]
+              "question": "Suspendre des fils ou des formes crée un volume aérien.",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Le point de vue depuis l'entrée de la salle compte pour la première impression.",
+              "correctAnswers": [0],
               "explanation": "On voit l'ensemble avant les détails.",
+              "id": "q5",
               "options": ["Vrai", "Faux", "Sans entrée", "Identique partout"],
-              "correctAnswers": [0]
+              "question": "Le point de vue depuis l'entrée de la salle compte pour la première impression.",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Une bande au sol peut guider le parcours sans toucher aux œuvres.",
+              "correctAnswers": [0],
               "explanation": "Le cheminement se lit visuellement.",
+              "id": "q6",
               "options": ["Vrai", "Faux", "Interdit", "Sans guide"],
-              "correctAnswers": [0]
+              "question": "Une bande au sol peut guider le parcours sans toucher aux œuvres.",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Regrouper des sculptures sur un même socle les met en dialogue.",
+              "correctAnswers": [0],
               "explanation": "La proximité crée une composition.",
+              "id": "q7",
               "options": ["Vrai", "Faux", "Les isole", "Sans effet"],
-              "correctAnswers": [0]
+              "question": "Regrouper des sculptures sur un même socle les met en dialogue.",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Une salle sombre avec spots met en scène des volumes choisis.",
+              "correctAnswers": [0],
               "explanation": "La lumière dirige le regard.",
+              "id": "q8",
               "options": ["Vrai", "Faux", "Tout voir pareil", "Sans éclairage"],
-              "correctAnswers": [0]
+              "question": "Une salle sombre avec spots met en scène des volumes choisis.",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "L'installation peut inviter à entrer dans une structure.",
+              "correctAnswers": [0],
               "explanation": "Le spectateur devient au centre de l'espace.",
+              "id": "q9",
               "options": [
                 "Vrai",
                 "Faux",
                 "Toujours interdit",
                 "Sans structure"
               ],
-              "correctAnswers": [0]
+              "question": "L'installation peut inviter à entrer dans une structure.",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Penser à la sécurité du public fait partie de l'installation.",
+              "correctAnswers": [0],
               "explanation": "Stabilité et circulation comptent.",
+              "id": "q10",
               "options": ["Vrai", "Faux", "Sans importance", "Optionnel"],
-              "correctAnswers": [0]
+              "question": "Penser à la sécurité du public fait partie de l'installation.",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q03",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quels espaces peut-on transformer en lieu d'installation en 5e ?",
+              "correctAnswers": [0, 1],
               "explanation": "Couloir, classe ou cour accueillent des dispositifs.",
+              "id": "q1",
               "options": [
                 "Couloir de l'école",
                 "Coin de la classe",
                 "Boîte aux lettres fermée seule",
                 "Rien du tout"
               ],
-              "correctAnswers": [0, 1]
+              "question": "Quels espaces peut-on transformer en lieu d'installation en 5e ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Une cabine ou un tunnel en carton crée un parcours immersif.",
+              "correctAnswers": [0],
               "explanation": "On traverse un espace construit.",
+              "id": "q2",
               "options": ["Vrai", "Faux", "Sans parcours", "Toujours plat"],
-              "correctAnswers": [0]
+              "question": "Une cabine ou un tunnel en carton crée un parcours immersif.",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Placer une œuvre face à une fenêtre joue avec la lumière du jour.",
+              "correctAnswers": [0],
               "explanation": "L'environnement naturel intervient.",
+              "id": "q3",
               "options": ["Vrai", "Faux", "Sans fenêtre", "Interdit"],
-              "correctAnswers": [0]
+              "question": "Placer une œuvre face à une fenêtre joue avec la lumière du jour.",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Un mètre de référence aide parfois à respecter les distances entre œuvres.",
+              "correctAnswers": [0],
               "explanation": "L'espacement évite la foule visuelle.",
+              "id": "q4",
               "options": ["Vrai", "Faux", "Inutile", "Sans mesure"],
-              "correctAnswers": [0]
+              "question": "Un mètre de référence aide parfois à respecter les distances entre œuvres.",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Une installation sonore occupe l'espace avec le son, pas seulement la vue.",
+              "correctAnswers": [0],
               "explanation": "L'oreille parcourt aussi le lieu.",
+              "id": "q5",
               "options": ["Vrai", "Faux", "Uniquement visuel", "Sans espace"],
-              "correctAnswers": [0]
+              "question": "Une installation sonore occupe l'espace avec le son, pas seulement la vue.",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Disposer des miroirs modifie la perception de la profondeur de la salle.",
+              "correctAnswers": [0],
               "explanation": "Les reflets multiplient l'espace.",
+              "id": "q6",
               "options": ["Vrai", "Faux", "Sans effet", "Efface la salle"],
-              "correctAnswers": [0]
+              "question": "Disposer des miroirs modifie la perception de la profondeur de la salle.",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Une exposition collective demande d'harmoniser plusieurs installations.",
+              "correctAnswers": [0],
               "explanation": "Les œuvres coexistent sans se nuire.",
+              "id": "q7",
               "options": [
                 "Vrai",
                 "Faux",
                 "Chacune ignore les autres",
                 "Sans règle"
               ],
-              "correctAnswers": [0]
+              "question": "Une exposition collective demande d'harmoniser plusieurs installations.",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Le sol peut devenir support : dessin au sol ou tapis d'objets.",
+              "correctAnswers": [0],
               "explanation": "On regarde aussi vers le bas.",
+              "id": "q8",
               "options": ["Vrai", "Faux", "Interdit", "Uniquement murs"],
-              "correctAnswers": [0]
+              "question": "Le sol peut devenir support : dessin au sol ou tapis d'objets.",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Photographier l'installation documente le choix spatial.",
+              "correctAnswers": [0],
               "explanation": "La vue fixe un instant du parcours.",
+              "id": "q9",
               "options": ["Vrai", "Faux", "Inutile", "Efface l'œuvre"],
-              "correctAnswers": [0]
+              "question": "Photographier l'installation documente le choix spatial.",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Une œuvre trop près d'une autre peut empêcher de reculer pour la voir.",
+              "correctAnswers": [0],
               "explanation": "Il faut parfois de la distance pour percevoir le volume.",
+              "id": "q10",
               "options": [
                 "Vrai",
                 "Faux",
                 "Sans importance",
                 "Toujours mieux collé"
               ],
-              "correctAnswers": [0]
+              "question": "Une œuvre trop près d'une autre peut empêcher de reculer pour la voir.",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q04",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quels effets recherche-t-on en installant des volumes dans un espace ?",
+              "correctAnswers": [0, 1],
               "explanation": "Surprendre ou guider le regard fait partie du projet.",
+              "id": "q1",
               "options": [
                 "Créer un parcours",
                 "Mettre en valeur un volume",
                 "Cacher toute lumière",
                 "Empêcher toute visite"
               ],
-              "correctAnswers": [0, 1]
+              "question": "Quels effets recherche-t-on en installant des volumes dans un espace ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Un socle élève une sculpture et change le point de vue du public.",
+              "correctAnswers": [0],
               "explanation": "La hauteur modifie la relation.",
+              "id": "q2",
               "options": [
                 "Vrai",
                 "Faux",
                 "Sans effet",
                 "Toujours au sol direct"
               ],
-              "correctAnswers": [0]
+              "question": "Un socle élève une sculpture et change le point de vue du public.",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Une installation peut réutiliser des objets du quotidien.",
+              "correctAnswers": [0],
               "explanation": "Chaises, bouteilles ou cartons deviennent matériaux.",
+              "id": "q3",
               "options": ["Vrai", "Faux", "Interdit", "Uniquement marbre"],
-              "correctAnswers": [0]
+              "question": "Une installation peut réutiliser des objets du quotidien.",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Le plafond peut porter des éléments légers suspendus.",
+              "correctAnswers": [0],
               "explanation": "L'espace aérien est exploité.",
+              "id": "q4",
               "options": ["Vrai", "Faux", "Toujours interdit", "Sans fixation"],
-              "correctAnswers": [0]
+              "question": "Le plafond peut porter des éléments légers suspendus.",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Un parcours en zigzag ralentit la visite et multiplie les angles.",
+              "correctAnswers": [0],
               "explanation": "Le déplacement devient partie de l'expérience.",
+              "id": "q5",
               "options": [
                 "Vrai",
                 "Faux",
                 "Sans effet",
                 "Ligne droite obligatoire"
               ],
-              "correctAnswers": [0]
+              "question": "Un parcours en zigzag ralentit la visite et multiplie les angles.",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "L'ambiance d'une pièce (couleur des murs) influence l'installation.",
+              "correctAnswers": [0],
               "explanation": "Le fond colore la perception.",
+              "id": "q6",
               "options": ["Vrai", "Faux", "Sans lien", "Murs invisibles"],
-              "correctAnswers": [0]
+              "question": "L'ambiance d'une pièce (couleur des murs) influence l'installation.",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Une barrière légère protège une œuvre fragile au sol.",
+              "correctAnswers": [0],
               "explanation": "On préserve tout en permettant la vue.",
+              "id": "q7",
               "options": [
                 "Vrai",
                 "Faux",
                 "Toujours interdit de protéger",
                 "Sans public"
               ],
-              "correctAnswers": [0]
+              "question": "Une barrière légère protège une œuvre fragile au sol.",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Installer, c'est parfois négocier avec les contraintes du lieu.",
+              "correctAnswers": [0],
               "explanation": "Portes, prises et circulation imposent des choix.",
+              "id": "q8",
               "options": ["Vrai", "Faux", "Lieu sans contrainte", "Au hasard"],
-              "correctAnswers": [0]
+              "question": "Installer, c'est parfois négocier avec les contraintes du lieu.",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Une vue d'ensemble depuis un coin de salle aide à vérifier l'équilibre.",
+              "correctAnswers": [0],
               "explanation": "On voit les volumes dans leur ensemble.",
+              "id": "q9",
               "options": ["Vrai", "Faux", "Un détail suffit", "Sans recul"],
-              "correctAnswers": [0]
+              "question": "Une vue d'ensemble depuis un coin de salle aide à vérifier l'équilibre.",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Le public peut être invité à modifier une installation participative.",
+              "correctAnswers": [0],
               "explanation": "L'espace évolue avec les contributions.",
+              "id": "q10",
               "options": ["Vrai", "Faux", "Jamais", "Sans interaction"],
-              "correctAnswers": [0]
+              "question": "Le public peut être invité à modifier une installation participative.",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q05",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quels documents aident à préparer une installation en classe ?",
+              "correctAnswers": [0, 1],
               "explanation": "Plan simple et croquis situent les éléments.",
+              "id": "q1",
               "options": [
                 "Croquis du lieu",
                 "Plan simplifié",
                 "Liste de courses seule",
                 "Rien"
               ],
-              "correctAnswers": [0, 1]
+              "question": "Quels documents aident à préparer une installation en classe ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Une sculpture au centre d'une pièce se voit de tous les côtés.",
+              "correctAnswers": [0],
               "explanation": "Le parcours tourne autour.",
+              "id": "q2",
               "options": ["Vrai", "Faux", "Un seul angle", "Mur obligatoire"],
-              "correctAnswers": [0]
+              "question": "Une sculpture au centre d'une pièce se voit de tous les côtés.",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Des projections sur un mur agrandissent l'espace visuel.",
+              "correctAnswers": [0],
               "explanation": "La surface devient écran.",
+              "id": "q3",
               "options": ["Vrai", "Faux", "Réduit l'espace", "Sans image"],
-              "correctAnswers": [0]
+              "question": "Des projections sur un mur agrandissent l'espace visuel.",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Le choix d'une salle calme ou bruyante fait partie du sens de l'installation.",
+              "correctAnswers": [0],
               "explanation": "Le contexte sonore compte.",
+              "id": "q4",
               "options": [
                 "Vrai",
                 "Faux",
                 "Sans importance",
                 "Toujours identique"
               ],
-              "correctAnswers": [0]
+              "question": "Le choix d'une salle calme ou bruyante fait partie du sens de l'installation.",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Aligner des objets le long d'un mur crée une ligne de lecture.",
+              "correctAnswers": [0],
               "explanation": "Le regard suit la suite.",
+              "id": "q5",
               "options": ["Vrai", "Faux", "Sans ordre", "Interdit"],
-              "correctAnswers": [0]
+              "question": "Aligner des objets le long d'un mur crée une ligne de lecture.",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Une installation trop encombrante peut gêner la circulation.",
+              "correctAnswers": [0],
               "explanation": "Il faut laisser passer les visiteurs.",
+              "id": "q6",
               "options": ["Vrai", "Faux", "Sans effet", "Toujours souhaitable"],
-              "correctAnswers": [0]
+              "question": "Une installation trop encombrante peut gêner la circulation.",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Tester l'installation avant le vernissage permet d'ajuster les positions.",
+              "correctAnswers": [0],
               "explanation": "On corrige hauteur et distance.",
+              "id": "q7",
               "options": ["Vrai", "Faux", "Interdit", "Sans essai"],
-              "correctAnswers": [0]
+              "question": "Tester l'installation avant le vernissage permet d'ajuster les positions.",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Un texte court à l'entrée peut introduire le parcours.",
+              "correctAnswers": [0],
               "explanation": "Il oriente sans remplacer l'expérience.",
+              "id": "q8",
               "options": ["Vrai", "Faux", "Remplace l'œuvre", "Interdit"],
-              "correctAnswers": [0]
+              "question": "Un texte court à l'entrée peut introduire le parcours.",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Des volumes suspendus à hauteurs différentes dynamisent l'espace.",
+              "correctAnswers": [0],
               "explanation": "Le regard monte et descend.",
+              "id": "q9",
               "options": [
                 "Vrai",
                 "Faux",
                 "Tous à la même hauteur obligatoire",
                 "Sans effet"
               ],
-              "correctAnswers": [0]
+              "question": "Des volumes suspendus à hauteurs différentes dynamisent l'espace.",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "L'installation transforme un lieu ordinaire en espace d'attention.",
+              "correctAnswers": [0],
               "explanation": "Le quotidien devient scène.",
+              "id": "q10",
               "options": [
                 "Vrai",
                 "Faux",
                 "Sans changement",
                 "Uniquement musée"
               ],
-              "correctAnswers": [0]
+              "question": "L'installation transforme un lieu ordinaire en espace d'attention.",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q06",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quels sens peuvent être sollicités dans une installation ?",
+              "correctAnswers": [0, 1],
               "explanation": "Vue et ouïe participent souvent au parcours.",
+              "id": "q1",
               "options": ["La vue", "L'ouïe", "Le goût obligatoire", "Rien"],
-              "correctAnswers": [0, 1]
+              "question": "Quels sens peuvent être sollicités dans une installation ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Une arche à franchir marque une entrée dans l'installation.",
+              "correctAnswers": [0],
               "explanation": "Le seuil structure le parcours.",
+              "id": "q2",
               "options": ["Vrai", "Faux", "Sans entrée", "Interdit"],
-              "correctAnswers": [0]
+              "question": "Une arche à franchir marque une entrée dans l'installation.",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Placer une petite sculpture dans un grand hall demande un socle ou un éclairage.",
+              "correctAnswers": [0],
               "explanation": "Sinon elle se perd dans l'espace.",
+              "id": "q3",
               "options": ["Vrai", "Faux", "Toujours visible", "Sans aide"],
-              "correctAnswers": [0]
+              "question": "Placer une petite sculpture dans un grand hall demande un socle ou un éclairage.",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Une installation peut commenter l'histoire du bâtiment qui l'héberge.",
+              "correctAnswers": [0],
               "explanation": "Le lieu apporte du sens.",
+              "id": "q4",
               "options": ["Vrai", "Faux", "Sans contexte", "Interdit"],
-              "correctAnswers": [0]
+              "question": "Une installation peut commenter l'histoire du bâtiment qui l'héberge.",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Des cordes tendues dans l'espace créent des lignes et des obstacles visuels.",
+              "correctAnswers": [0],
               "explanation": "Le volume de l'air est structuré.",
+              "id": "q5",
               "options": ["Vrai", "Faux", "Sans ligne", "Toujours sol"],
-              "correctAnswers": [0]
+              "question": "Des cordes tendues dans l'espace créent des lignes et des obstacles visuels.",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Le démontage fait partie du cycle d'une installation temporaire.",
+              "correctAnswers": [0],
               "explanation": "L'œuvre n'est pas toujours conservée telle quelle.",
+              "id": "q6",
               "options": ["Vrai", "Faux", "Jamais démontée", "Interdit"],
-              "correctAnswers": [0]
+              "question": "Le démontage fait partie du cycle d'une installation temporaire.",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Observer une installation d'en haut d'un escalier change le point de vue.",
+              "correctAnswers": [0],
               "explanation": "La verticalité du lieu compte.",
+              "id": "q7",
               "options": ["Vrai", "Faux", "Identique", "Sans escalier"],
-              "correctAnswers": [0]
+              "question": "Observer une installation d'en haut d'un escalier change le point de vue.",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Une salle trop chargée fatigue le visiteur.",
+              "correctAnswers": [0],
               "explanation": "Il faut des respirations dans le parcours.",
+              "id": "q8",
               "options": ["Vrai", "Faux", "Mieux surchargée", "Sans effet"],
-              "correctAnswers": [0]
+              "question": "Une salle trop chargée fatigue le visiteur.",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Des étiquettes discrètes indiquent parfois le titre sans imposer.",
+              "correctAnswers": [0],
               "explanation": "L'information accompagne l'espace.",
+              "id": "q9",
               "options": ["Vrai", "Faux", "Remplacent l'œuvre", "Interdites"],
-              "correctAnswers": [0]
+              "question": "Des étiquettes discrètes indiquent parfois le titre sans imposer.",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Collaborer en groupe pour installer favorise le dialogue sur l'espace.",
+              "correctAnswers": [0],
               "explanation": "Chacun propose placement et parcours.",
+              "id": "q10",
               "options": ["Vrai", "Faux", "Seul obligatoire", "Sans dialogue"],
-              "correctAnswers": [0]
+              "question": "Collaborer en groupe pour installer favorise le dialogue sur l'espace.",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q07",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quels matériaux légers conviennent à une suspension en classe ?",
+              "correctAnswers": [0, 1],
               "explanation": "Papier, fil ou plastique léger limitent le risque.",
+              "id": "q1",
               "options": [
                 "Papier",
                 "Fil solide",
                 "Blocs de béton lourds",
                 "Enclume"
               ],
-              "correctAnswers": [0, 1]
+              "question": "Quels matériaux légers conviennent à une suspension en classe ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Une installation peut occuper un angle de couloir ouvert au public de l'école.",
+              "correctAnswers": [0],
               "explanation": "Le passage devient exposition.",
+              "id": "q2",
               "options": [
                 "Vrai",
                 "Faux",
                 "Uniquement salle fermée",
                 "Sans public"
               ],
-              "correctAnswers": [0]
+              "question": "Une installation peut occuper un angle de couloir ouvert au public de l'école.",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Le contraste entre une œuvre blanche et un mur sombre la fait ressortir.",
+              "correctAnswers": [0],
               "explanation": "Le fond met en scène le volume.",
+              "id": "q3",
               "options": ["Vrai", "Faux", "L'efface", "Sans contraste"],
-              "correctAnswers": [0]
+              "question": "Le contraste entre une œuvre blanche et un mur sombre la fait ressortir.",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Un parcours circulaire ramène le visiteur au point de départ.",
+              "correctAnswers": [0],
               "explanation": "La boucle structure la visite.",
+              "id": "q4",
               "options": ["Vrai", "Faux", "Interdit", "Ligne unique"],
-              "correctAnswers": [0]
+              "question": "Un parcours circulaire ramène le visiteur au point de départ.",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Installer des mâts ou des tiges verticales rythme l'espace en hauteur.",
+              "correctAnswers": [0],
               "explanation": "La dimension verticale s'active.",
+              "id": "q5",
               "options": ["Vrai", "Faux", "Toujours horizontal", "Sans rythme"],
-              "correctAnswers": [0]
+              "question": "Installer des mâts ou des tiges verticales rythme l'espace en hauteur.",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Une porte entrouverte peut inviter à découvrir une pièce secrète.",
+              "correctAnswers": [0],
               "explanation": "Le parcours crée la curiosité.",
+              "id": "q6",
               "options": ["Vrai", "Faux", "Toujours fermée", "Sans surprise"],
-              "correctAnswers": [0]
+              "question": "Une porte entrouverte peut inviter à découvrir une pièce secrète.",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "La documentation photo ne remplace pas la visite réelle de l'installation.",
+              "correctAnswers": [0],
               "explanation": "Le parcours corporel manque à l'image.",
+              "id": "q7",
               "options": ["Vrai", "Faux", "Identique", "Inutile de visiter"],
-              "correctAnswers": [0]
+              "question": "La documentation photo ne remplace pas la visite réelle de l'installation.",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Des volumes géants en papier mâché transforment l'échelle perçue.",
+              "correctAnswers": [0],
               "explanation": "Le public se sent petit face à l'objet.",
+              "id": "q8",
               "options": [
                 "Vrai",
                 "Faux",
                 "Sans effet d'échelle",
                 "Toujours mini"
               ],
-              "correctAnswers": [0]
+              "question": "Des volumes géants en papier mâché transforment l'échelle perçue.",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Respecter les consignes de sécurité permet de suspendre correctement.",
+              "correctAnswers": [0],
               "explanation": "Fixations adaptées évitent les chutes.",
+              "id": "q9",
               "options": ["Vrai", "Faux", "Au hasard", "Sans fixation"],
-              "correctAnswers": [0]
+              "question": "Respecter les consignes de sécurité permet de suspendre correctement.",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Une installation peut lier intérieur et extérieur par une vitrine ou une fenêtre.",
+              "correctAnswers": [0],
               "explanation": "Deux espaces se regardent.",
+              "id": "q10",
               "options": ["Vrai", "Faux", "Toujours séparés", "Sans lien"],
-              "correctAnswers": [0]
+              "question": "Une installation peut lier intérieur et extérieur par une vitrine ou une fenêtre.",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q08",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quels choix relèvent du « site specific » simplifié en 5e ?",
+              "correctAnswers": [0, 1],
               "explanation": "Adapter l'œuvre au lieu choisi ancre l'installation.",
+              "id": "q1",
               "options": [
                 "Créer pour un couloir précis",
                 "Tenir compte de la lumière du lieu",
                 "Ignorer le lieu",
                 "Travailler sans visite"
               ],
-              "correctAnswers": [0, 1]
+              "question": "Quels choix relèvent du « site specific » simplifié en 5e ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Un banc dans l'installation invite à s'arrêter et observer.",
+              "correctAnswers": [0],
               "explanation": "Le temps de visite s'allonge.",
+              "id": "q2",
               "options": [
                 "Vrai",
                 "Faux",
                 "Interdit de s'asseoir",
                 "Sans pause"
               ],
-              "correctAnswers": [0]
+              "question": "Un banc dans l'installation invite à s'arrêter et observer.",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Des objets identiques répétés dans la salle créent un rythme spatial.",
+              "correctAnswers": [0],
               "explanation": "La répétition structure l'espace.",
+              "id": "q3",
               "options": [
                 "Vrai",
                 "Faux",
                 "Sans rythme",
                 "Un seul objet obligatoire"
               ],
-              "correctAnswers": [0]
+              "question": "Des objets identiques répétés dans la salle créent un rythme spatial.",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Une vitrine dans le couloir protège tout en montrant l'œuvre.",
+              "correctAnswers": [0],
               "explanation": "Le verre interpose un plan transparent.",
+              "id": "q4",
               "options": ["Vrai", "Faux", "Cache tout", "Sans protection"],
-              "correctAnswers": [0]
+              "question": "Une vitrine dans le couloir protège tout en montrant l'œuvre.",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Le parcours peut commencer dehors et continuer dedans.",
+              "correctAnswers": [0],
               "explanation": "L'installation traverse les seuils.",
+              "id": "q5",
               "options": ["Vrai", "Faux", "Un seul espace", "Interdit dehors"],
-              "correctAnswers": [0]
+              "question": "Le parcours peut commencer dehors et continuer dedans.",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Une œuvre posée au sol demande parfois de regarder vers le bas.",
+              "correctAnswers": [0],
               "explanation": "Le point de vue incline le corps.",
+              "id": "q6",
               "options": [
                 "Vrai",
                 "Faux",
                 "Toujours à hauteur des yeux",
                 "Sans regard"
               ],
-              "correctAnswers": [0]
+              "question": "Une œuvre posée au sol demande parfois de regarder vers le bas.",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "L'artiste peut laisser des traces de son geste dans l'espace installé.",
+              "correctAnswers": [0],
               "explanation": "Fil, scotch ou marques racontent le montage.",
+              "id": "q7",
               "options": [
                 "Vrai",
                 "Faux",
                 "Tout effacer obligatoire",
                 "Sans geste"
               ],
-              "correctAnswers": [0]
+              "question": "L'artiste peut laisser des traces de son geste dans l'espace installé.",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Une salle vide avec un seul volume central concentre l'attention.",
+              "correctAnswers": [0],
               "explanation": "Peu d'éléments, fort impact.",
+              "id": "q8",
               "options": ["Vrai", "Faux", "Toujours pleine", "Sans focus"],
-              "correctAnswers": [0]
+              "question": "Une salle vide avec un seul volume central concentre l'attention.",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Changer l'ordre des pièces change le sens du parcours.",
+              "correctAnswers": [0],
               "explanation": "La succession modifie la lecture.",
+              "id": "q9",
               "options": ["Vrai", "Faux", "Ordre sans effet", "Fixe toujours"],
-              "correctAnswers": [0]
+              "question": "Changer l'ordre des pièces change le sens du parcours.",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Une installation école peut être pensée pour durer une semaine ou un mois.",
+              "correctAnswers": [0],
               "explanation": "La durée fait partie du projet.",
+              "id": "q10",
               "options": ["Vrai", "Faux", "Toujours une heure", "Sans durée"],
-              "correctAnswers": [0]
+              "question": "Une installation école peut être pensée pour durer une semaine ou un mois.",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q09",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quels éléments composent souvent une mise en espace réussie ?",
+              "correctAnswers": [0, 1],
               "explanation": "Volumes, lumière et parcours travaillent ensemble.",
+              "id": "q1",
               "options": [
                 "Volumes choisis",
                 "Parcours du visiteur",
                 "Absence totale de lumière",
                 "Porte fermée"
               ],
-              "correctAnswers": [0, 1]
+              "question": "Quels éléments composent souvent une mise en espace réussie ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Un ruban de sol coloré peut relier plusieurs zones de l'installation.",
+              "correctAnswers": [0],
               "explanation": "Il unit visuellement le parcours.",
+              "id": "q2",
               "options": ["Vrai", "Faux", "Sans lien", "Interdit"],
-              "correctAnswers": [0]
+              "question": "Un ruban de sol coloré peut relier plusieurs zones de l'installation.",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Une sculpture trop lourde exige un sol ou un support adapté.",
+              "correctAnswers": [0],
               "explanation": "La stabilité est une contrainte réelle.",
+              "id": "q3",
               "options": ["Vrai", "Faux", "Sans importance", "Toujours légère"],
-              "correctAnswers": [0]
+              "question": "Une sculpture trop lourde exige un sol ou un support adapté.",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Le silence ou le bruit ambiant modifient l'atmosphère de l'installation.",
+              "correctAnswers": [0],
               "explanation": "L'espace n'est pas seulement visuel.",
+              "id": "q4",
               "options": ["Vrai", "Faux", "Sans effet", "Toujours bruyant"],
-              "correctAnswers": [0]
+              "question": "Le silence ou le bruit ambiant modifient l'atmosphère de l'installation.",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Des formes qui dépassent d'un cadre créent un effet de sortie de l'espace.",
+              "correctAnswers": [0],
               "explanation": "Le volume envahit le lieu.",
+              "id": "q5",
               "options": [
                 "Vrai",
                 "Faux",
                 "Toujours dans le cadre",
                 "Sans débord"
               ],
-              "correctAnswers": [0]
+              "question": "Des formes qui dépassent d'un cadre créent un effet de sortie de l'espace.",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Une maquette de salle aide à tester les emplacements avant le montage.",
+              "correctAnswers": [0],
               "explanation": "On prévoit à petite échelle.",
+              "id": "q6",
               "options": ["Vrai", "Faux", "Inutile", "Sans plan"],
-              "correctAnswers": [0]
+              "question": "Une maquette de salle aide à tester les emplacements avant le montage.",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Inviter des camarades à décrire leur parcours enrichit la critique.",
+              "correctAnswers": [0],
               "explanation": "Chaque parcours est subjectif.",
+              "id": "q7",
               "options": ["Vrai", "Faux", "Une seule vue", "Sans échange"],
-              "correctAnswers": [0]
+              "question": "Inviter des camarades à décrire leur parcours enrichit la critique.",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Une installation peut réagir au vent ou à la pluie si elle est dehors.",
+              "correctAnswers": [0],
               "explanation": "Le climat devient partenaire ou contrainte.",
+              "id": "q8",
               "options": ["Vrai", "Faux", "Toujours intérieur", "Sans météo"],
-              "correctAnswers": [0]
+              "question": "Une installation peut réagir au vent ou à la pluie si elle est dehors.",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Le plafond bas rapproche visuellement les suspensions du public.",
+              "correctAnswers": [0],
               "explanation": "L'espace intime change l'échelle.",
+              "id": "q9",
               "options": [
                 "Vrai",
                 "Faux",
                 "Sans effet",
                 "Plafond toujours haut"
               ],
-              "correctAnswers": [0]
+              "question": "Le plafond bas rapproche visuellement les suspensions du public.",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Terminer par une œuvre forte clôt le parcours en mémoire.",
+              "correctAnswers": [0],
               "explanation": "La dernière impression reste.",
+              "id": "q10",
               "options": [
                 "Vrai",
                 "Faux",
                 "Sans fin",
                 "Ordre aléatoire obligatoire"
               ],
-              "correctAnswers": [0]
+              "question": "Terminer par une œuvre forte clôt le parcours en mémoire.",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q10",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quelles compétences du chapitre « espace et volume » servent à installer ?",
+              "correctAnswers": [0, 1],
               "explanation": "Point de vue et volume guident placement et parcours.",
+              "id": "q1",
               "options": [
                 "Choisir un point de vue",
                 "Organiser des volumes",
                 "Ignorer l'espace",
                 "Refuser le public"
               ],
-              "correctAnswers": [0, 1]
+              "question": "Quelles compétences du chapitre « espace et volume » servent à installer ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Une rétrospective de fin d'année peut être une grande installation collective.",
+              "correctAnswers": [0],
               "explanation": "Plusieurs œuvres partagent le lieu.",
+              "id": "q2",
               "options": ["Vrai", "Faux", "Impossible en 5e", "Sans espace"],
-              "correctAnswers": [0]
+              "question": "Une rétrospective de fin d'année peut être une grande installation collective.",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Nettoyer le lieu après démontage fait partie du respect de l'espace.",
+              "correctAnswers": [0],
               "explanation": "L'installation laisse parfois des traces à effacer.",
+              "id": "q3",
               "options": ["Vrai", "Faux", "Optionnel", "Interdit"],
-              "correctAnswers": [0]
+              "question": "Nettoyer le lieu après démontage fait partie du respect de l'espace.",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Une œuvre vue de dos peut être volontaire dans le parcours.",
+              "correctAnswers": [0],
               "explanation": "Le artiste oriente la découverte.",
+              "id": "q4",
               "options": ["Vrai", "Faux", "Toujours de face", "Erreur"],
-              "correctAnswers": [0]
+              "question": "Une œuvre vue de dos peut être volontaire dans le parcours.",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "L'installation relie création plastique et expérience du lieu réel.",
+              "correctAnswers": [0],
               "explanation": "On sort du seul exercice sur feuille.",
+              "id": "q5",
               "options": ["Vrai", "Faux", "Uniquement dessin", "Sans lieu"],
-              "correctAnswers": [0]
+              "question": "L'installation relie création plastique et expérience du lieu réel.",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Des volumes transparents ou ajourés laissent voir à travers l'installation.",
+              "correctAnswers": [0],
               "explanation": "L'espace traverse l'objet.",
+              "id": "q6",
               "options": [
                 "Vrai",
                 "Faux",
                 "Toujours opaques",
                 "Sans transparence"
               ],
-              "correctAnswers": [0]
+              "question": "Des volumes transparents ou ajourés laissent voir à travers l'installation.",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Expliquer son choix d'emplacement à l'oral complète le projet.",
+              "correctAnswers": [0],
               "explanation": "Le discours clarifie l'intention spatiale.",
+              "id": "q7",
               "options": ["Vrai", "Faux", "Inutile", "Interdit"],
-              "correctAnswers": [0]
+              "question": "Expliquer son choix d'emplacement à l'oral complète le projet.",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Une installation modeste peut avoir autant de sens qu'une grande.",
+              "correctAnswers": [0],
               "explanation": "La pertinence prime sur la taille.",
+              "id": "q8",
               "options": ["Vrai", "Faux", "Taille seule compte", "Sans sens"],
-              "correctAnswers": [0]
+              "question": "Une installation modeste peut avoir autant de sens qu'une grande.",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Revenir sur une installation plusieurs fois permet de nouveaux points de vue.",
+              "correctAnswers": [0],
               "explanation": "Chaque visite peut révéler autre chose.",
+              "id": "q9",
               "options": [
                 "Vrai",
                 "Faux",
                 "Une visite suffit toujours",
                 "Sans variation"
               ],
-              "correctAnswers": [0]
+              "question": "Revenir sur une installation plusieurs fois permet de nouveaux points de vue.",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Relief, profondeur et installation forment ensemble la compréhension de l'espace en arts.",
+              "correctAnswers": [0],
               "explanation": "Les deux unités du chapitre se complètent.",
+              "id": "q10",
               "options": ["Vrai", "Faux", "Sans lien", "Uniquement en 6e"],
-              "correctAnswers": [0]
+              "question": "Relief, profondeur et installation forment ensemble la compréhension de l'espace en arts.",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         }
-      ]
+      ],
+      "title": "Installer dans l'espace"
     }
-  ]
+  ],
+  "year": "5e"
 }

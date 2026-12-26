@@ -6,9 +6,16 @@ import path from "node:path";
 import { build } from "esbuild";
 import { buildDesktopHtmlIcons, renderIconsInHtml } from "./icons.mjs";
 const require = createRequire(import.meta.url);
-const distInterFont = path.resolve(import.meta.dirname, "../../../packages/ui/dist/fonts/inter-variable.woff2");
-const srcInterFont = path.resolve(import.meta.dirname, "../../../packages/ui/src/fonts/inter-variable.woff2");
-const interFontPath = existsSync(distInterFont) ? distInterFont : srcInterFont;
+const uiFontsDir = (file) => {
+  const distPath = path.resolve(import.meta.dirname, `../../../packages/ui/dist/fonts/${file}`);
+  const srcPath = path.resolve(import.meta.dirname, `../../../packages/ui/src/fonts/${file}`);
+  return existsSync(distPath) ? distPath : srcPath;
+};
+const bundledFontFiles = [
+  "inter-variable.woff2",
+  "jetbrains-mono-latin-wght-normal.woff2",
+  "jetbrains-mono-latin-ext-wght-normal.woff2",
+];
 await mkdir("dist/terminal", { recursive: true });
 await build({ entryPoints: ["src/terminal/renderer.ts"], outfile: "dist/terminal/terminal.js",
   bundle: true, platform: "browser", format: "iife", target: "chrome130", minify: true });
@@ -21,7 +28,9 @@ await writeFile(
   ),
   "utf8"
 );
-await copyFile(interFontPath, "dist/terminal/inter-variable.woff2");
+for (const fontFile of bundledFontFiles) {
+  await copyFile(uiFontsDir(fontFile), `dist/terminal/${fontFile}`);
+}
 const xtermCss = require.resolve("@xterm/xterm/css/xterm.css");
 await writeFile("dist/terminal/terminal.css",
   await readFile(xtermCss, "utf8") + "\n" + await readFile("src/terminal/style.css", "utf8"));
@@ -35,4 +44,6 @@ await writeFile(
   "utf8"
 );
 await copyFile("src/about/logo.png", "dist/about/logo.png");
-await copyFile(interFontPath, "dist/about/inter-variable.woff2");
+for (const fontFile of bundledFontFiles) {
+  await copyFile(uiFontsDir(fontFile), `dist/about/${fontFile}`);
+}

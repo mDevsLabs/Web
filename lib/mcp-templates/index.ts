@@ -28,7 +28,7 @@ export const MCP_TEMPLATES: McpTemplateDefinition[] = [
         {
           docsUrl: "https://api-dashboard.search.brave.com/api-keys",
           instructions:
-            "Inscrivez-vous sur le tableau de bord Brave Search, choisissez l'offre « Data for Search » (palier gratuit disponible), puis « API Keys » → « Create Key » et copiez la clé. Renseignez-la dans le champ « Clé API Brave Search » de la fiche du serveur : elle est chiffrée côté serveur et injectée uniquement au moment de l'appel.",
+            "Inscrivez-vous sur le tableau de bord Brave Search, choisissez l'offre « Data for Search » (palier gratuit disponible), puis « API Keys » → « Create Key » et copiez la clé. Renseignez-la dans le champ « Clé API Brave Search » de la fiche du serveur : elle est protégée et utilisée uniquement au moment de l'appel.",
           key: "token",
           kind: "auth",
           label: "Clé API Brave Search",
@@ -49,7 +49,7 @@ export const MCP_TEMPLATES: McpTemplateDefinition[] = [
         "2. Menu « API Keys » → « Create Key », nommez la clé (ex : mAI Web).",
         "3. Copiez la valeur affichée : elle ne sera plus visible ensuite.",
         "4. Installez ce modèle, puis renseignez la clé dans la fiche du serveur (champ « Clé API Brave Search »).",
-        "5. La clé est chiffrée côté serveur (AES-256-GCM) et n'est jamais exposée au navigateur.",
+        "5. La clé est protégée et n'est jamais exposée.",
       ],
       tags: ["Recherche", "Web", "Brave"],
       transport: "http",
@@ -67,7 +67,7 @@ export const MCP_TEMPLATES: McpTemplateDefinition[] = [
         {
           docsUrl: "https://gitlab.com/-/user_settings/personal_access_tokens",
           instructions:
-            "GitLab → User settings → Personal access tokens → Create personal access token. Donnez une expiration courte, limitez les projets et les scopes aux opérations nécessaires (notamment read_api et api si vous autorisez des écritures). Copiez le jeton dans le champ « Token d'accès personnel GitLab » de la fiche MCP ; il sera chiffré côté serveur et ne sera pas renvoyé au navigateur.",
+            "GitLab → User settings → Personal access tokens → Create personal access token. Donnez une expiration courte, limitez les projets et les scopes aux opérations nécessaires (notamment read_api et api si vous autorisez des écritures). Copiez le jeton dans le champ « Token d'accès personnel GitLab » de la fiche MCP ; il sera protégé et ne sera jamais réexposé.",
           key: "token",
           kind: "auth",
           label: "Token d'accès personnel GitLab",
@@ -107,7 +107,7 @@ export const MCP_TEMPLATES: McpTemplateDefinition[] = [
         {
           docsUrl: "https://airtable.com/create/tokens",
           instructions:
-            "Créez un Personal Access Token Airtable depuis https://airtable.com/create/tokens, limitez-le aux bases accessibles et aux scopes data.records:read, data.records:write et schema.bases:read (ajoutez les scopes nécessaires aux commentaires ou au schéma). Copiez le jeton Bearer dans le champ « Jeton d'accès Airtable » de la fiche MCP ; il est chiffré côté serveur et n'est jamais renvoyé au navigateur.",
+            "Créez un Personal Access Token Airtable depuis https://airtable.com/create/tokens, limitez-le aux bases accessibles et aux scopes data.records:read, data.records:write et schema.bases:read (ajoutez les scopes nécessaires aux commentaires ou au schéma). Copiez le jeton Bearer dans le champ « Jeton d'accès Airtable » de la fiche MCP ; il est protégé et n'est jamais réexposé.",
           key: "token",
           kind: "auth",
           label: "Jeton d'accès Airtable (Bearer)",
@@ -140,45 +140,6 @@ export const MCP_TEMPLATES: McpTemplateDefinition[] = [
     manifest: {
       activation: "ready",
       author: "mAI",
-      authType: "bearer",
-      category: "collab",
-      credentials: [
-        {
-          docsUrl: "https://api.slack.com/apps",
-          instructions:
-            "Ouvrez https://api.slack.com/apps, sélectionnez ou créez votre application Slack → « OAuth & Permissions », ajoutez les scopes Bot Token nécessaires (channels:read, channels:history, groups:read, groups:history, chat:write), installez l'application sur votre espace de travail et copiez le « Bot User OAuth Token » (xoxb-…) dans le champ ci-dessous.",
-          key: "token",
-          kind: "auth",
-          label: "Jeton Bot OAuth Slack (xoxb-…)",
-          required: true,
-        },
-      ],
-      description:
-        "Rechercher dans Slack, lire les canaux et envoyer des messages via le serveur MCP distant officiel de Slack.",
-      docsUrl: "https://docs.slack.dev/ai/slack-mcp-server",
-      icon: { name: "MessageSquare", type: "lucide" },
-      id: "slack",
-      minTier: "free",
-      name: "Slack",
-      readOnly: false,
-      requireApproval: "write_only",
-      setupInstructions: [
-        "1. Ouvrez https://api.slack.com/apps et créez ou sélectionnez une application pour votre espace de travail.",
-        "2. Dans « OAuth & Permissions », accordez les scopes Bot Token (channels:read, channels:history, groups:read, groups:history, chat:write).",
-        "3. Installez l'application sur votre workspace et copiez le « Bot User OAuth Token » (xoxb-…).",
-        "4. Installez ce modèle MCP puis collez le jeton dans la fiche du serveur (chiffré AES-256-GCM côté serveur).",
-        "5. Les lectures de canaux et fils sont automatiques ; l'envoi de messages demande votre approbation.",
-      ],
-      tags: ["Slack", "Messages", "Équipe"],
-      transport: "http",
-      url: "https://mcp.slack.com/mcp",
-      verifiedAt: "2026-09-25",
-    },
-  },
-  {
-    manifest: {
-      activation: "ready",
-      author: "mAI",
       authType: "oauth2",
       category: "collab",
       credentials: [],
@@ -194,7 +155,7 @@ export const MCP_TEMPLATES: McpTemplateDefinition[] = [
       setupInstructions: [
         "1. Linear expose un serveur MCP distant authentifié (https://mcp.linear.app/mcp), documenté sur https://linear.app/docs/mcp.",
         "2. Cliquez sur « Connecter avec OAuth 2.0 » pour autoriser mAI Web via le flux OAuth 2.0 + PKCE officiel (aucun identifiant client à saisir).",
-        "3. Vos jetons OAuth (accès et rafraîchissement) sont chiffrés côté serveur avec AES-256-GCM et peuvent être révoqués à tout moment.",
+        "3. Vos jetons OAuth (accès et rafraîchissement) sont protégés et peuvent être révoqués à tout moment.",
       ],
       tags: ["Linear", "Projets", "Tickets"],
       transport: "http",
@@ -300,9 +261,9 @@ export const MCP_TEMPLATES: McpTemplateDefinition[] = [
       setupInstructions: [
         "1. Ouvrez https://dashboard.stripe.com/apikeys (mode test de préférence pour commencer).",
         "2. Créez une clé restreinte (« + Create restricted key ») limitée aux ressources utiles (Customers, PaymentIntents, Invoices).",
-        "3. Installez ce modèle, puis renseignez la clé dans la fiche du serveur : la variable STRIPE_SECRET_KEY est injectée côté serveur, chiffrée au repos.",
+        "3. Installez ce modèle, puis renseignez la clé dans la fiche du serveur : la clé est protégée.",
         "4. Toute opération financière demande votre approbation explicite dans la conversation (politique « ask_permission »).",
-        "5. Ne recopiez jamais cette clé ailleurs : elle ne transite jamais par le navigateur après la saisie.",
+        "5. Ne recopiez jamais cette clé ailleurs.",
       ],
       tags: ["Stripe", "Paiements", "Finance"],
       transport: "stdio",

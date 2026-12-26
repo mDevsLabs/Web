@@ -6,13 +6,14 @@ const ORIGINAL_JWT_SECRET = process.env.MAI_JWT_SECRET;
 type StoredTotpRow = {
   backupCodes: string[];
   createdAt: Date;
+  lastUsedStep: number | null;
   secret: string;
   userId: string;
   verified: boolean;
   verifiedAt: Date | null;
 };
 
-describe("Lot A — Routes TOTP, challenge de connexion et gardes de sécurité", () => {
+describe("Routes TOTP, anti-rejeu, ré-enrôlement protégé et codes 10×40", () => {
   let storedRow: StoredTotpRow | null = null;
   let cookieJar = new Map<string, string>();
   let sessionCookieSet: string | null = null;
@@ -164,10 +165,12 @@ describe("Lot A — Routes TOTP, challenge de connexion et gardes de sécurité"
     );
     expect(res.status).toBe(503);
     const json = (await res.json()) as { message: string };
-    expect(json.message).toContain("coffre de secrets");
+    expect(json.message).toContain(
+      "La double authentification est momentanément indisponible"
+    );
   });
 
-  it("exécute le cycle complet : enroll -> status (sans secret) -> verify -> challenge (TOTP + backup unique) -> regenerate -> disable", async () => {
+  it("exécute le cycle complet avec 10 codes de 40 caractères, anti-rejeu, ré-enrôlement protégé et régénération par mot de passe", async () => {
     const { GET: statusGet } = await import(
       "@/app/(auth)/api/auth/totp/status/route"
     );
@@ -186,12 +189,14 @@ describe("Lot A — Routes TOTP, challenge de connexion et gardes de sécurité"
     const { POST: regeneratePost } = await import(
       "@/app/(auth)/api/auth/totp/backup-codes/regenerate/route"
     );
-    const { generateTotpCode } = await import("@/lib/auth/totp");
+    const { generateTotpCode, verifyUserTotp } = await import(
+      "@/lib/auth/totp"
+    );
     const { createTotpChallengeToken, TOTP_CHALLENGE_COOKIE } = await import(
       "@/lib/auth/otp-challenge"
     );
 
-    // 1. Enrôlement
+    // 1. Enrôlement initial : 10 codes de 40 caractères (47 avec tirets)
     const enrollRes = await enrollPost(
       sameOriginPost("https://mai.example/api/auth/totp/enroll")
     );
@@ -202,7 +207,8 @@ describe("Lot A — Routes TOTP, challenge de connexion et gardes de sécurité"
       qrDataUrl: string;
       secret: string;
     };
-    expect(enrollJson.backupCodes).toHaveLength(8);
+    expect(enrollJson.backupCodes).toHaveLength(10);
+    expect(enrollJson.backupCodes[0]).toHaveLength(47);
     expect(enrollJson.qrDataUrl.startsWith("data:image/png;base64,")).toBe(
       true
     );
@@ -212,6 +218,7 @@ describe("Lot A — Routes TOTP, challenge de connexion et gardes de sécurité"
     const statusJson = (await statusRes.json()) as Record<string, unknown>;
     expect(statusJson.enrolled).toBe(true);
     expect(statusJson.verified).toBe(false);
+    expect(statusJson.recoveryCodesTotal).toBe(10);
     expect(statusJson.secret).toBeUndefined();
     expect(statusJson.backupCodes).toBeUndefined();
 
@@ -224,6 +231,32 @@ describe("Lot A — Routes TOTP, challenge de connexion et gardes de sécurité"
     );
     expect(verifyRes.status).toBe(200);
     expect(storedRow?.verified).toBe(true);
+    expect(storedRow?.lastUsedStep).not.toBeNull();
+
+    // 3b. Anti-rejeu : même pas de temps refusé, pas suivant accepté
+    const replayed = await verifyUserTotp({
+      code: validCode,
+      requireVerified: true,
+      userId: "user-alice",
+    });
+    expect(replayed).toBe(false);
+
+    const nextStepMs = Date.now() + 30_000;
+    const nextCode = generateTotpCode(enrollJson.secret, nextStepMs);
+    const nextAccepted = await verifyUserTotp({
+      code: nextCode,
+      requireVerified: true,
+      timestampMs: nextStepMs,
+      userId: "user-alice",
+    });
+    expect(nextAccepted).toBe(true);
+
+    // 3c. Verrouillage enroll : refus 403 sans preuve si la 2FA est déjà vérifiée
+    const blockedEnroll = await enrollPost(
+      sameOriginPost("https://mai.example/api/auth/totp/enroll")
+    );
+    expect(blockedEnroll.status).toBe(403);
+    expect(storedRow?.verified).toBe(true);
 
     // 4. Challenge refusé sans cookie de challenge
     const noCookieRes = await challengePost(
@@ -233,7 +266,7 @@ describe("Lot A — Routes TOTP, challenge de connexion et gardes de sécurité"
     );
     expect(noCookieRes.status).toBe(401);
 
-    // 5. Challenge refusé avec un mauvais code puis accepté avec un code de secours (usage unique)
+    // 5. Challenge refusé avec un mauvais code puis accepté avec un code de récupération 40 car. (usage unique)
     const token = await createTotpChallengeToken({
       email: "alice@exemple.fr",
       userId: "user-alice",
@@ -258,7 +291,7 @@ describe("Lot A — Routes TOTP, challenge de connexion et gardes de sécurité"
     expect(okBackupRes.status).toBe(200);
     expect(sessionCookieSet).toBe("jwt-final-user-alice");
 
-    // Rejeu du même code de secours refusé
+    // Rejeu du même code de récupération refusé
     cookieJar.set(TOTP_CHALLENGE_COOKIE, token!);
     sessionCookieSet = null;
     const replayBackupRes = await challengePost(
@@ -269,26 +302,48 @@ describe("Lot A — Routes TOTP, challenge de connexion et gardes de sécurité"
     expect(replayBackupRes.status).toBe(401);
     expect(sessionCookieSet).toBeNull();
 
-    // 6. Régénération des codes de secours refusée sans preuve valide, acceptée avec TOTP
-    const badRegen = await regeneratePost(
-      sameOriginPost(
-        "https://mai.example/api/auth/totp/backup-codes/regenerate",
-        { code: "999999" }
-      )
-    );
-    expect(badRegen.status).toBe(403);
-
-    const okRegen = await regeneratePost(
+    // 6. Régénération des codes : mot de passe OBLIGATOIRE (code TOTP seul refusé)
+    const totpOnlyRegen = await regeneratePost(
       sameOriginPost(
         "https://mai.example/api/auth/totp/backup-codes/regenerate",
         { code: generateTotpCode(enrollJson.secret) }
       )
     );
+    expect(totpOnlyRegen.status).toBe(400);
+
+    mockPasswordValid = false;
+    const wrongPassRegen = await regeneratePost(
+      sameOriginPost(
+        "https://mai.example/api/auth/totp/backup-codes/regenerate",
+        { password: "bad-password" }
+      )
+    );
+    expect(wrongPassRegen.status).toBe(403);
+
+    mockPasswordValid = true;
+    const okRegen = await regeneratePost(
+      sameOriginPost(
+        "https://mai.example/api/auth/totp/backup-codes/regenerate",
+        { password: "correct-password" }
+      )
+    );
     expect(okRegen.status).toBe(200);
     const regenJson = (await okRegen.json()) as { backupCodes: string[] };
-    expect(regenJson.backupCodes).toHaveLength(8);
+    expect(regenJson.backupCodes).toHaveLength(10);
+    expect(regenJson.backupCodes[0]).toHaveLength(47);
 
-    // 7. Désactivation refusée sans garde (mauvais mot de passe) puis acceptée avec mot de passe valide
+    // 7. Remplacement autorisé avec preuve valide
+    const replaceRes = await enrollPost(
+      sameOriginPost("https://mai.example/api/auth/totp/enroll", {
+        password: "correct-password",
+      })
+    );
+    expect(replaceRes.status).toBe(200);
+    expect(storedRow?.verified).toBe(false);
+    expect(storedRow?.lastUsedStep).toBeNull();
+
+    // 8. Désactivation refusée sans garde (mauvais mot de passe) puis acceptée avec mot de passe valide
+    mockPasswordValid = false;
     const badDisable = await disablePost(
       sameOriginPost("https://mai.example/api/auth/totp/disable", {
         password: "wrong-password",

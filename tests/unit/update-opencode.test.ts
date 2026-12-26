@@ -16,7 +16,7 @@ import {
   parseRemoteTags,
   sortVersions,
 } from "@/scripts/update-opencode/versions.mjs";
-import { runUpstreamSync } from "@/scripts/update-opencode.mjs";
+import { parseCliArgs, runUpstreamSync } from "@/scripts/update-opencode.mjs";
 
 const REPO_ROOT = path.resolve(import.meta.dirname, "../..");
 
@@ -228,7 +228,7 @@ describe("scripts/update-opencode.mjs — non-régression upstream", {
     ).toBe(false);
   });
 
-  it("signale proprement les conflits non résolubles et refuse l'écriture directe sur main/canary", async () => {
+  it("signale proprement les conflits non résolubles et autorise l'écriture directe sur arbre sale", async () => {
     const { upstream, appDir } = createSyntheticUpstreamFixture();
     // Créer un conflit sur la même ligne `label`
     fs.writeFileSync(
@@ -335,6 +335,127 @@ describe("scripts/update-opencode.mjs — non-régression upstream", {
       choice: "theirs",
       source: "cli",
     });
+  });
+
+  function createDirtyCanaryFixture(
+    initialFileContent: string,
+    upstreamFileContent: string,
+    dirtyFileContent: { initial: string; dirty: string }
+  ) {
+    const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "mai-dirty-sync-"));
+    cleanups.push(tmp);
+
+    const upstream = path.join(tmp, "upstream");
+    const repoRoot = path.join(tmp, "repo");
+    const appDir = path.join(repoRoot, "apps", "code");
+    fs.mkdirSync(path.join(upstream, "packages/core/src"), { recursive: true });
+    fs.mkdirSync(path.join(appDir, "packages/core/src"), { recursive: true });
+
+    git(["init"], upstream);
+    fs.writeFileSync(
+      path.join(upstream, "packages/core/src/config.ts"),
+      initialFileContent,
+      "utf8"
+    );
+    git(["add", "."], upstream);
+    git(["commit", "-m", "v2.5.1"], upstream);
+    git(["tag", "v2.5.1"], upstream);
+    const v251Sha = git(["rev-parse", "HEAD"], upstream);
+
+    fs.writeFileSync(
+      path.join(upstream, "packages/core/src/config.ts"),
+      upstreamFileContent,
+      "utf8"
+    );
+    git(["add", "."], upstream);
+    git(["commit", "-m", "v2.6.1"], upstream);
+    git(["tag", "v2.6.1"], upstream);
+
+    git(["init", "-b", "canary"], repoRoot);
+    fs.writeFileSync(
+      path.join(appDir, "UPSTREAM.json"),
+      JSON.stringify(
+        { upstreamRepo: upstream, tag: "v2.5.1", commit: v251Sha },
+        null,
+        2
+      ),
+      "utf8"
+    );
+    fs.writeFileSync(
+      path.join(appDir, "packages/core/src/config.ts"),
+      dirtyFileContent.initial,
+      "utf8"
+    );
+    git(["add", "."], repoRoot);
+    git(["commit", "-m", "init"], repoRoot);
+
+    fs.writeFileSync(
+      path.join(appDir, "packages/core/src/config.ts"),
+      dirtyFileContent.dirty,
+      "utf8"
+    );
+
+    return { upstream, appDir };
+  }
+
+  it("autorise par défaut l'écriture sur arbre sale avec sauvegarde locale", async () => {
+    const { upstream, appDir } = createDirtyCanaryFixture(
+      "export function getVersion() { return '2.5.1'; }\n\nexport const label = 'OpenCode';\n",
+      "export function getVersion() { return '2.6.1'; }\n\nexport const label = 'OpenCode';\n",
+      {
+        initial:
+          "export function getVersion() { return '2.5.1'; }\n\nexport const label = 'mAI Code';\n",
+        dirty:
+          "export function getVersion() { return '2.5.1'; }\n\nexport const label = 'Dirty Local Override';\n",
+      }
+    );
+
+    const parsed = parseCliArgs([
+      "--target",
+      "v2.6.1",
+      "--no-branch",
+      "--skip-checks",
+    ]);
+    expect(parsed.allowDirty).toBe(true);
+    expect(parsed.noBranch).toBe(true);
+    expect(parsed.checks).toBe(false);
+
+    const report = await runUpstreamSync({
+      appDir,
+      source: upstream,
+      target: "v2.6.1",
+      dryRun: false,
+      noBranch: true,
+      interactive: false,
+    });
+
+    expect(report.ok).toBe(true);
+    expect(report.backupPatch).not.toBe("");
+    cleanups.push(path.dirname(report.backupPatch));
+    const merged = fs.readFileSync(
+      path.join(appDir, "packages/core/src/config.ts"),
+      "utf8"
+    );
+    expect(merged).toContain("2.6.1");
+    expect(merged).toContain("Dirty Local Override");
+  });
+
+  it("refuse toujours un arbre sale avec --require-clean", async () => {
+    const { upstream, appDir } = createDirtyCanaryFixture("v1\n", "v2\n", {
+      initial: "v1\n",
+      dirty: "dirty\n",
+    });
+
+    await expect(
+      runUpstreamSync({
+        appDir,
+        source: upstream,
+        target: "v2.6.1",
+        allowDirty: false,
+        dryRun: false,
+        interactive: false,
+      })
+    ).rejects.toThrow("non propre");
   });
 });
 
@@ -479,6 +600,55 @@ describe("scripts/update-opencode/merge.mjs — classifications", () => {
           }),
         ])
       );
+    } finally {
+      fs.rmSync(dir, { recursive: true, force: true });
+    }
+  });
+
+  it("préserve intact les préfixes configurés dans preservePrefixes", () => {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), "mai-preserve-test-"));
+    const base = path.join(dir, "base");
+    const ours = path.join(dir, "ours");
+    const theirs = path.join(dir, "theirs");
+    const stage = path.join(dir, "stage");
+    try {
+      for (const d of [base, ours, theirs]) {
+        fs.mkdirSync(path.join(d, "packages/desktop"), { recursive: true });
+      }
+      fs.writeFileSync(
+        path.join(base, "packages/desktop/old.ts"),
+        "v1\n",
+        "utf8"
+      );
+      fs.writeFileSync(
+        path.join(ours, "packages/desktop/old.ts"),
+        "electron\n",
+        "utf8"
+      );
+      fs.writeFileSync(
+        path.join(theirs, "packages/desktop/Cargo.toml"),
+        "[package]\n",
+        "utf8"
+      );
+
+      const result = mergeThreeWay({
+        baseDir: base,
+        oursDir: ours,
+        theirsDir: theirs,
+        stageOutDir: stage,
+        targetLabel: "v2.6.1",
+        preservePrefixes: ["packages/desktop/"],
+      });
+
+      expect(result.conflicts).toEqual([]);
+      expect(result.added).toEqual([]);
+      expect(result.deleted).toEqual([]);
+      expect(fs.existsSync(path.join(stage, "packages/desktop/old.ts"))).toBe(
+        true
+      );
+      expect(
+        fs.existsSync(path.join(stage, "packages/desktop/Cargo.toml"))
+      ).toBe(false);
     } finally {
       fs.rmSync(dir, { recursive: true, force: true });
     }

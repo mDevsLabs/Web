@@ -20,6 +20,13 @@ const {
   uploadUserCloudFileMock: vi.fn(),
 }));
 
+vi.mock("@/lib/db/users", () => ({
+  getPersistedTier: async () => ({
+    ok: true as const,
+    tier: "free" as const,
+  }),
+}));
+
 vi.mock("@/lib/auth/session", () => ({
   getMaiSessionToken: () => getMaiSessionTokenMock(),
   getMaiUser: (...args: unknown[]) => getMaiUserMock(...args),

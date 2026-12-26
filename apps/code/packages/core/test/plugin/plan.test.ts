@@ -91,6 +91,8 @@ describe("plan plugin instructions", () => {
       const instructions = planAgent.instructions
       if (typeof instructions !== "object") return yield* Effect.die("expected selected and unselected instructions")
       expect(instructions.selected).toContain("You are in Plan mode")
+      expect(instructions.selected).toContain("use the `question` tool when available")
+      expect(instructions.selected).not.toContain("directly in the conversation")
       expect(instructions.selected).toContain(
         "Do not create or update plan files unless the user explicitly asks you to",
       )
@@ -126,7 +128,7 @@ describe("plan plugin mutations", () => {
       expect(
         Permission.evaluate("external_directory", path.join(planDirectory, "*"), planAgent.permissions).effect,
       ).toBe("allow")
-      expect(Permission.evaluate("external_directory", "/outside/*", planAgent.permissions).effect).toBe("allow")
+      expect(Permission.evaluate("external_directory", "/outside/*", planAgent.permissions).effect).toBe("ask")
     }),
   )
 
@@ -146,7 +148,7 @@ describe("plan plugin mutations", () => {
           }),
         )
         yield* toolHook(event)
-        expect(event.error.message).toContain("outside the Plan directory")
+        expect(event.error.message).toContain("hors du dossier Plan")
         expect(event.error.message).toContain(planDirectory)
       }
     }),

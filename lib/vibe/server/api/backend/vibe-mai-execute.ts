@@ -1,10 +1,6 @@
 // @ts-nocheck
 // ---------------------------------------------------------------------------
-// PORTAGE HÔTE — copie fidèle de vibe-mai-execute.ts (backend Val Town).
-// Transformations : imports .ts sans extension, npm:hono -> hono,
-// Deno.env -> process.env, KV SQLite remplacé par un stub (config.ts).
-// Ce code Deno n'était pas dans le périmètre de types du projet ; il est
-// exécuté tel quel par Next, sans réécriture métier.
+// BACKEND VIBE HÔTE — exécuté côté serveur Next.js (`local-app.ts`).
 // ---------------------------------------------------------------------------
 import { fetchOpenRouter } from "./openrouter-fetch";
 /**
@@ -135,12 +131,21 @@ export function registerVibeMAIExecuteRoutes(
       const primaryModel = _resolveOpenRouterModel(effectiveModel);
       const openRouterApiKey = await getOpenRouterKey(sql, userId);
 
+      const rawVariant = body?.regenerate_variant;
+      const variantInstruction =
+        rawVariant === "shorter"
+          ? " CONSIGNE : reformule ta réponse de façon nettement plus courte, concise et directe."
+          : rawVariant === "longer"
+            ? " CONSIGNE : développe davantage ta réponse avec plus de détails et d'exemples."
+            : "";
+
       const systemContent =
         "Tu es mAI, l'intelligence artificielle intégrée au réseau social Vibe. Tu es concis, créatif, pertinent et tu réponds en français avec des émojis." +
         " Tu connais l'historique de la conversation en cours: apporte ta réponse en continuité naturelle avec les échanges précédents, sans redemander des informations déjà données." +
         (postContextBlock
           ? " Une publication Vibe est jointe à la fin du message: base ta réponse sur son contenu, ses statistiques et ses commentaires."
-          : "");
+          : "") +
+        variantInstruction;
 
       let reply = "";
       let capturedReasoning = "";
@@ -173,7 +178,7 @@ export function registerVibeMAIExecuteRoutes(
                 headers: {
                   Authorization: `Bearer ${openRouterApiKey}`,
                   "Content-Type": "application/json",
-                  "HTTP-Referer": "https://mai.val.run",
+                  "HTTP-Referer": "https://mai-officiel.vercel.app",
                   "X-Title": "mAI Social Assistant",
                 },
                 method: "POST",
@@ -202,8 +207,8 @@ export function registerVibeMAIExecuteRoutes(
         return c.json(
           {
             code: "upstream_error",
-            error: "Nos serveurs rencontrent des difficultés",
-            message: "Nos serveurs rencontrent des difficultés",
+            error: "Le service rencontre momentanément des difficultés",
+            message: "Le service rencontre momentanément des difficultés",
           },
           502
         );
@@ -264,8 +269,8 @@ export function registerVibeMAIExecuteRoutes(
       return c.json(
         {
           code: "internal_error",
-          error: "Nos serveurs rencontrent des difficultés",
-          message: "Nos serveurs rencontrent des difficultés",
+          error: "Le service rencontre momentanément des difficultés",
+          message: "Le service rencontre momentanément des difficultés",
         },
         500
       );

@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { BODY_LIMITS, readBoundedJsonBody } from "@/lib/api/bounded-body";
 import { enforceApiRateLimit } from "@/lib/api/rate-limit";
 import { getMaiUser } from "@/lib/auth/session";
 import { bulkUpdateChats, deleteAllChatsByUserId } from "@/lib/db/queries";
@@ -39,7 +40,14 @@ export async function POST(request: Request) {
       return limited;
     }
 
-    const body = await request.json();
+    const bodyResult = await readBoundedJsonBody(
+      request,
+      BODY_LIMITS.SIMPLE_ACTION
+    );
+    if (!bodyResult.ok) {
+      return bodyResult.response;
+    }
+    const body = bodyResult.data;
     const parsed = bulkSchema.parse(body);
 
     const result = await bulkUpdateChats({

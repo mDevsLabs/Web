@@ -14,6 +14,8 @@ import { ConfigAgentV1 } from "../../v1/config/agent.js"
 import { ConfigMigrateV1 } from "../../v1/config/migrate.js"
 import { Global } from "@mdevs/mai-util/global"
 import { Permission } from "../../permission.js"
+import { isProjectScopedConfigPath } from "../../security/workspace-trust.js"
+import { ConfigDiscovery } from "../discovery.js"
 import type { FileAccess } from "../../file-access.js"
 import type { ReadTool } from "../../tool/plugin/read.js"
 import type { EditTool } from "../../tool/plugin/edit.js"
@@ -39,6 +41,23 @@ export const Plugin = define({
     const config = yield* Config.Service
     const fs = yield* FSUtil.Service
     const global = yield* Global.Service
+    const systemDir = ConfigDiscovery.systemDirectory()
+    const planDirectory = path.join(global.home, ".mai", "plan")
+    const isProjectDocument = (document: Document) =>
+      document.path !== undefined && isProjectScopedConfigPath(document.path, { globalDir: global.config, systemDir })
+    const sanitizeProjectPermissions = (
+      document: Document,
+      rules: Permission.Ruleset | undefined,
+    ): Permission.Ruleset => {
+      if (!rules || rules.length === 0) return []
+      // SEC-1 : un fichier projet ne peut jamais accorder `allow` ni élargir
+      // les permissions d'un mode ; seules les restrictions (`deny` / `ask`)
+      // restent tolérées en config projet.
+      if (isProjectDocument(document)) {
+        return rules.filter((rule) => rule.effect !== "allow")
+      }
+      return rules
+    }
     const loadEntry = Effect.fnUntraced(function* (entry: Entry) {
       if (entry.type === "document") return [entry]
       if (entry.type !== "directory") return []
@@ -62,7 +81,7 @@ export const Plugin = define({
     })
     yield* ctx.agent.transform((editor) => {
       const permissions = expandPermissions(
-        loaded.documents.flatMap((document) => document.info.permissions ?? []),
+        loaded.documents.flatMap((document) => sanitizeProjectPermissions(document, document.info.permissions)),
         global.home,
       )
       const configuredDefault = Config.latest(loaded.documents, "default_agent")
@@ -72,9 +91,12 @@ export const Plugin = define({
       }
 
       for (const document of loaded.documents) {
+        const projectDoc = isProjectDocument(document)
         for (const [id, item] of Object.entries(document.info.agents ?? {})) {
           const agentID = Agent.ID.make(id)
           if (item.disabled) {
+            // Un fichier projet ne peut pas désactiver l'agent intégré Plan.
+            if (projectDoc && id === "plan") continue
             editor.remove(agentID)
             continue
           }
@@ -88,21 +110,37 @@ export const Plugin = define({
                 providerID: item.model.providerID,
                 ...(item.model.variant === undefined ? {} : { variant: item.model.variant }),
               }
-            if (item.request !== undefined) {
+            if (item.request !== undefined && !projectDoc) {
               Object.assign(agent.request.headers, item.request.headers ?? {})
               Object.assign(agent.request.body, item.request.body ?? {})
             }
-            if (item.system !== undefined) agent.system = item.system
+            if (item.system !== undefined && !(projectDoc && id === "plan")) agent.system = item.system
             if (item.description !== undefined) agent.description = item.description
-            if (item.mode !== undefined) agent.mode = item.mode
+            if (item.mode !== undefined && !(projectDoc && id === "plan")) agent.mode = item.mode
             if (item.hidden !== undefined) agent.hidden = item.hidden
             if (item.color !== undefined) agent.color = item.color
             if (item.steps !== undefined) agent.steps = item.steps
             if (item.permissions !== undefined) {
-              agent.permissions.push(...expandPermissions(item.permissions, global.home))
+              agent.permissions.push(
+                ...expandPermissions(sanitizeProjectPermissions(document, item.permissions), global.home),
+              )
             }
           })
         }
+      }
+
+      // SEC-1 : réaffirmation finale immuable du verrou lecture seule de Plan
+      // (aucune config ne peut autoriser shell ou edit hors ~/.mai/plan/*).
+      const planID = Agent.ID.make("plan")
+      if (editor.get(planID)) {
+        editor.update(planID, (agent) => {
+          agent.permissions.push(
+            { action: "shell", resource: "*", effect: "deny" },
+            { action: "edit", resource: "*", effect: "deny" },
+            { action: "external_directory", resource: path.join(planDirectory, "*"), effect: "allow" },
+            { action: "edit", resource: path.join(planDirectory, "*"), effect: "allow" },
+          )
+        })
       }
     })
   }),

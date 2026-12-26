@@ -32,11 +32,9 @@
  */
 
 import {
-  ArrowUpIcon as ArrowUp,
   BellRingIcon as BellRing,
   BoldIcon as Bold,
   BookOpenIcon as BookOpen,
-  CheckIcon as Check,
   ClockIcon as Clock,
   DramaIcon as Drama,
   ExpandIcon as Expand,
@@ -46,8 +44,6 @@ import {
   Link2Icon as Link2,
   Loader2Icon as Loader2,
   Maximize2Icon as Maximize2,
-  MicIcon as Mic,
-  MicOffIcon as MicOff,
   Minimize2Icon as Minimize2,
   PencilIcon as Pencil,
   PenLineIcon as PenLine,
@@ -57,23 +53,19 @@ import {
   ScissorsIcon as Scissors,
   SparklesIcon as Sparkles,
   StrikethroughIcon as Strikethrough,
-  TypeIcon as Type,
   UnderlineIcon as Underline,
   Wand2Icon as Wand2,
   XIcon as X,
   ZapIcon as Zap,
 } from "@mdevs/icons";
-import { motion } from "framer-motion";
+import { useToast } from "@mdevs/ui/primitives/toast-provider";
 import type React from "react";
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { toast } from "sonner";
 import { ProfileAvatar } from "@/components/vibe/common/ProfileAvatar";
 import { htmlToPlainText } from "@/components/vibe/common/RichContent";
 import { ToolAutocomplete } from "@/components/vibe/layout/ToolAutocomplete";
-import {
-  MessageRichInput,
-  type MessageRichInputHandle,
-} from "@/components/vibe/messages/MessageRichInput";
+import { MessageComposerInputAndSend } from "@/components/vibe/messages/MessageComposerInput";
+import type { MessageRichInputHandle } from "@/components/vibe/messages/MessageRichInput";
 import {
   addQuickReply,
   QUICK_REPLIES_MAX,
@@ -265,6 +257,7 @@ export const MessageComposer: React.FC<MessageComposerProps> = ({
    * information autant que le contenu : on écrit rarement un message vide.
    */
   const [focused, setFocused] = useState(false);
+  const { notify } = useToast();
   /** Épinglage manuel de la barre de mise en forme (bouton « Aa »). */
   const [formattingPinned, setFormattingPinned] = useState(false);
   /** Mode rédaction : le composeur occupe l'écran. */
@@ -316,9 +309,10 @@ export const MessageComposer: React.FC<MessageComposerProps> = ({
       return;
     }
     if (quickReplies.length >= QUICK_REPLIES_MAX) {
-      toast.warning(
-        `Limite de ${QUICK_REPLIES_MAX} réponses rapides atteinte. Supprimez-en une.`
-      );
+      notify({
+        title: `Limite de ${QUICK_REPLIES_MAX} réponses rapides atteinte. Supprimez-en une.`,
+        tone: "warning",
+      });
       return;
     }
     const next = addQuickReply(quickReplies, {
@@ -326,8 +320,8 @@ export const MessageComposer: React.FC<MessageComposerProps> = ({
       text: messagePlain,
     });
     persistQuickReplies(next);
-    toast.success("Réponse rapide enregistrée.");
-  }, [messagePlain, persistQuickReplies, quickReplies, richInputRef]);
+    notify({ title: "Réponse rapide enregistrée.", tone: "success" });
+  }, [messagePlain, notify, persistQuickReplies, quickReplies, richInputRef]);
 
   const recallLastMessage = useCallback(() => {
     if (!lastSentText?.trim()) {
@@ -982,119 +976,32 @@ export const MessageComposer: React.FC<MessageComposerProps> = ({
             </div>
 
             {/* Bulle de saisie : pastille compacte, mise en forme optionnelle */}
-            <div
-              className={`vibe-chat-input-pill flex-1 flex items-end px-3 py-1.5 min-w-0 ${
-                focusMode ? "items-start" : ""
-              }`}
-            >
-              {!editingMessage && (
-                <button
-                  aria-pressed={formattingPinned}
-                  className={`p-1.5 rounded-full transition-colors shrink-0 ${
-                    formattingPinned
-                      ? "text-black vibe-dark:text-white bg-black/10 vibe-dark:bg-white/10"
-                      : "vibe-chat-icon-btn"
-                  }`}
-                  onClick={() => setFormattingPinned((value) => !value)}
-                  onMouseDown={(e) => e.preventDefault()}
-                  title={
-                    formattingPinned
-                      ? "Masquer la mise en forme"
-                      : "Afficher la mise en forme"
-                  }
-                  type="button"
-                >
-                  <Type className="w-3.5 h-3.5" />
-                </button>
-              )}
-
-              <MessageRichInput
-                className={`flex-1 min-w-0 py-1 text-xs overflow-y-auto whitespace-pre-wrap break-words ${
-                  focusMode ? "max-h-none text-sm leading-relaxed" : "max-h-32"
-                }`}
-                disabled={activePartnerBlocked}
-                maxChars={messageCharLimit}
-                onChange={onRichInputChange}
-                onEmptyArrowUp={recallLastMessage}
-                onEnterSend={() => {
-                  if (!activePartnerBlocked && !isSending) onSendMessage();
-                }}
-                onUserInput={onUserInput}
-                placeholder={
-                  isListening
-                    ? "Parlez, dictée en cours..."
-                    : editingMessage
-                      ? "Modifier votre message..."
-                      : "Écrire un message..."
-                }
-                ref={richInputRef}
-              />
-
-              {isSupported && (
-                <button
-                  className={`p-1.5 rounded-full transition-colors ml-1.5 shrink-0 ${
-                    isListening
-                      ? "bg-red-500 text-white animate-pulse"
-                      : "vibe-chat-icon-btn"
-                  }`}
-                  onClick={isListening ? onStopListening : onStartListening}
-                  title={
-                    isListening ? "Arrêter la dictée" : "Dicter le message"
-                  }
-                  type="button"
-                >
-                  {isListening ? (
-                    <MicOff className="w-4 h-4" />
-                  ) : (
-                    <Mic className="w-4 h-4" />
-                  )}
-                </button>
-              )}
-            </div>
+            <MessageComposerInputAndSend
+              activePartnerBlocked={activePartnerBlocked}
+              animationsEnabled={animationsEnabled}
+              attachedMediaCount={attachedMediaList.length}
+              editingMessage={editingMessage}
+              focusMode={focusMode}
+              formattingPinned={formattingPinned}
+              isListening={isListening}
+              isSending={isSending}
+              isSupported={isSupported}
+              justSent={justSent}
+              messageCharLimit={messageCharLimit}
+              messagePlain={messagePlain}
+              onRichInputChange={onRichInputChange}
+              onSendMessage={onSendMessage}
+              onStartListening={onStartListening}
+              onStopListening={onStopListening}
+              onToggleFormatting={() => setFormattingPinned((value) => !value)}
+              onUserInput={onUserInput}
+              overLimit={overLimit}
+              recallLastMessage={recallLastMessage}
+              richInputRef={richInputRef}
+              words={words}
+            />
           </div>
-
-          {/* Bouton d'envoi */}
-          <motion.button
-            className={`vibe-chat-send-btn w-10 h-10 rounded-full flex items-center justify-center transition-all disabled:opacity-40 shrink-0 shadow cursor-pointer ${
-              justSent ? "just-sent animate-pop" : ""
-            } ${focusMode ? "self-end" : ""}`}
-            disabled={
-              activePartnerBlocked ||
-              (!messagePlain.trim() && attachedMediaList.length === 0) ||
-              isSending ||
-              overLimit
-            }
-            title={
-              editingMessage
-                ? "Enregistrer la modification"
-                : "Envoyer le message"
-            }
-            transition={{ damping: 22, stiffness: 500, type: "spring" }}
-            type="submit"
-            whileTap={animationsEnabled ? { scale: 0.85 } : undefined}
-          >
-            {isSending ? (
-              <Loader2 className="w-4 h-4 animate-spin" />
-            ) : justSent ? (
-              <Check className="w-5 h-5 stroke-[2.5]" />
-            ) : (
-              <ArrowUp className="w-5 h-5 stroke-[2.5]" />
-            )}
-          </motion.button>
         </div>
-
-        {/* Ligne d'aide du mode rédaction : ce que l'on gagne à y être. */}
-        {focusMode && (
-          <div className="flex flex-wrap items-center gap-3 text-[11px] text-zinc-500">
-            <span className="font-mono">
-              {messagePlain.length}/{messageCharLimit.toLocaleString("fr-FR")}{" "}
-              caractères
-            </span>
-            <span>
-              {words} mot{words > 1 ? "s" : ""}
-            </span>
-          </div>
-        )}
       </form>
     </>
   );

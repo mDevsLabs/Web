@@ -9,6 +9,7 @@ import {
   toolFailure,
   toolSuccess,
 } from "@/lib/agent/types";
+import { isOfficialConnectorId } from "@/lib/connectors/registry";
 import { getPluginInstallationsByUserId } from "@/lib/db/queries";
 import { createIntegrationSecretResolver } from "@/lib/integrations/tokens";
 import {
@@ -23,6 +24,11 @@ import {
 import { toolEffect } from "@/lib/plugins/core/tool-effect";
 import type { PluginSecretResolver } from "@/lib/plugins/core/types";
 import { listCustomPluginAgentTools } from "@/lib/plugins/core/user-plugin-tools";
+import { listCommunityAppAgentTools } from "@/lib/tools-platform/agent-adapter";
+import {
+  checkConnectorToolPolicy,
+  recordConnectorAuditEntry,
+} from "@/lib/tools-platform/connector-policy";
 
 type PublicReference = { title?: unknown; url?: unknown };
 
@@ -127,6 +133,43 @@ export function listPluginAgentTools(
           systemHint: manifestTool.systemHint,
         }),
         execute: async (input, context) => {
+          const startedAt = Date.now();
+          const effect = toolEffect(definition.manifest, manifestTool);
+          const connectorId = isOfficialConnectorId(definition.manifest.id)
+            ? definition.manifest.id
+            : null;
+          if (connectorId && deps.userId) {
+            const policy = checkConnectorToolPolicy({
+              appId: definition.manifest.id,
+              connectorId,
+              effects: [effect],
+              mode: "agent",
+              requiredPermissions: effect === "write" ? ["write"] : ["read"],
+              runtime: "cloud",
+              sourceKind: "plugin",
+              toolId: manifestTool.id,
+              userId: deps.userId,
+            });
+            if (!policy.allowed) {
+              await recordConnectorAuditEntry({
+                appId: definition.manifest.id,
+                approvalStatus: "denied",
+                channel: "agent",
+                durationMs: Date.now() - startedAt,
+                effects: [effect],
+                error: policy.message,
+                runId: context.runId ?? null,
+                sourceKind: "plugin",
+                status: "denied",
+                toolId: manifestTool.id,
+                userId: deps.userId,
+              });
+              return toolFailure("permission_denied", policy.message, {
+                category: "permanent",
+                retryable: false,
+              });
+            }
+          }
           const output: unknown = await implementation.execute!(
             input as never,
             {
@@ -137,6 +180,21 @@ export function listPluginAgentTools(
             }
           );
           const failure = legacyPluginFailure(output);
+          if (deps.userId) {
+            await recordConnectorAuditEntry({
+              appId: definition.manifest.id,
+              approvalStatus: effect === "write" ? "approved" : "not_required",
+              channel: "agent",
+              durationMs: Date.now() - startedAt,
+              effects: [effect],
+              error: failure ? failure.error.message : null,
+              runId: context.runId ?? null,
+              sourceKind: "plugin",
+              status: failure ? "failed" : "completed",
+              toolId: manifestTool.id,
+              userId: deps.userId,
+            });
+          }
           if (failure) return failure;
           return toolSuccess(
             output,
@@ -179,6 +237,7 @@ export async function listInstalledPluginAgentTools(params: {
         userId: params.userId,
       }),
       ...(await listCustomPluginAgentTools(params.userId)),
+      ...(await listCommunityAppAgentTools(params.userId).catch(() => [])),
     ],
   };
 }
@@ -554,10 +613,6 @@ const TOOL_INTENT_TERMS: Record<string, string[]> = {
   sentryListIssues: ["erreurs sentry", "issues sentry", "bugs sentry"],
   sentryListOrganizations: ["organisations sentry"],
   sentryListProjects: ["projets sentry"],
-  slackGetThread: ["fil slack", "thread slack", "réponses slack"],
-  slackListChannels: ["salons slack", "canaux slack"],
-  slackReadMessages: ["messages slack", "lire slack"],
-  slackSendMessage: ["envoyer sur slack", "message slack"],
   sonarCommentIssue: ["commenter sonarcloud"],
   sonarListProjects: ["projets sonarcloud", "qualité de code sonar"],
   sonarSearchIssues: ["issues sonarcloud", "vulnérabilités sonar"],

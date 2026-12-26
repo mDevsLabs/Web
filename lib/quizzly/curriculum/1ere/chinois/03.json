@@ -1,2403 +1,2424 @@
 {
+  "flashcards": [
+    {
+      "answer": "Repérer le titre et les dates / Chercher des mots-clés familiers",
+      "hint": "Le titre, les dates et les mots-clés orientent la lecture sans bloquer sur chaque caractère.",
+      "id": "1ere-chinois-03-fc-1",
+      "question": "Avant de lire un texte en chinois, quelles démarches sont utiles en première ?"
+    },
+    {
+      "answer": "Des pictogrammes universels / Le contexte du lieu",
+      "hint": "Pictogrammes et contexte complètent les caractères que tu reconnais déjà.",
+      "id": "1ere-chinois-03-fc-2",
+      "question": "Quels indices aident à comprendre un panneau sans tout déchiffrer ?"
+    },
+    {
+      "answer": "年 pour l'année / 月 pour le mois",
+      "hint": "年, 月 et 日 (ou 号) encadrent année, mois et jour ; 时 concerne l'heure.",
+      "id": "1ere-chinois-03-fc-3",
+      "question": "Pour lire une date comme 2024年3月8日, tu utilises :"
+    },
+    {
+      "answer": "Une demande polie / Une interdiction",
+      "hint": "请 invite poliment ; 不要 exprime « ne pas ».",
+      "id": "1ere-chinois-03-fc-4",
+      "question": "Dans une consigne en classe, 请 et 不要 indiquent :"
+    }
+  ],
   "id": "1ere-chinois-03",
-  "year": "1ere",
-  "subject": "chinois",
-  "title": "Culture et documents",
   "order": 3,
+  "subject": "chinois",
+  "summarySheet": {
+    "category": "langues",
+    "commonMistakes": [
+      "Confondre les notions de « Lire un document court » et « Un repère de civilisation »."
+    ],
+    "keyPoints": [
+      "Unité 1 — Lire un document court",
+      "Unité 2 — Un repère de civilisation",
+      "Le titre, les dates et les mots-clés orientent la lecture sans bloquer sur chaque caractère.",
+      "Pictogrammes et contexte complètent les caractères que tu reconnais déjà.",
+      "年, 月 et 日 (ou 号) encadrent année, mois et jour ; 时 concerne l'heure."
+    ],
+    "summary": "Synthèse de Chinois (1ere) sur « Culture et documents » : Lire un document court et Un repère de civilisation.",
+    "title": "Culture et documents"
+  },
+  "title": "Culture et documents",
   "units": [
     {
       "id": "u1",
       "order": 1,
-      "title": "Lire un document court",
       "quizzes": [
         {
           "id": "q01",
-          "order": 1,
-          "title": "Repérer l'essentiel",
           "questions": [
             {
-              "id": 1,
-              "type": "multiple_choice",
-              "question": "Avant de lire un texte en chinois, quelles démarches sont utiles en première ?",
+              "correctAnswers": [0, 2],
+              "explanation": "Le titre, les dates et les mots-clés orientent la lecture sans bloquer sur chaque caractère.",
+              "id": "q1",
               "options": [
                 "Repérer le titre et les dates",
                 "Traduire mot à mot dès la première ligne",
                 "Chercher des mots-clés familiers",
                 "Ignorer les caractères déjà vus"
               ],
-              "correctAnswers": [0, 2],
-              "explanation": "Le titre, les dates et les mots-clés orientent la lecture sans bloquer sur chaque caractère."
+              "question": "Avant de lire un texte en chinois, quelles démarches sont utiles en première ?",
+              "type": "multiple_choice"
             },
             {
-              "id": 2,
-              "type": "single_choice",
-              "question": "Sur une affiche, 入口 signifie généralement :",
+              "correctAnswers": [1],
+              "explanation": "口 est la bouche ou une ouverture ; 入 signifie entrer : 入口 désigne l'entrée.",
+              "id": "q2",
               "options": ["Sortie", "Entrée", "Interdit", "Accueil"],
-              "correctAnswers": [1],
-              "explanation": "口 est la bouche ou une ouverture ; 入 signifie entrer : 入口 désigne l'entrée."
+              "question": "Sur une affiche, 入口 signifie généralement :",
+              "type": "single_choice"
             },
             {
-              "id": 3,
-              "type": "single_choice",
-              "question": "Dans un horaire, 上午 désigne :",
+              "correctAnswers": [1],
+              "explanation": "上 signifie « avant » ou « supérieur » et 午 le midi : le matin avant midi.",
+              "id": "q3",
               "options": ["L'après-midi", "Le matin", "Le soir", "La nuit"],
-              "correctAnswers": [1],
-              "explanation": "上 signifie « avant » ou « supérieur » et 午 le midi : le matin avant midi."
+              "question": "Dans un horaire, 上午 désigne :",
+              "type": "single_choice"
             },
             {
-              "id": 4,
-              "type": "single_choice",
-              "question": "Le repère 2024年 indique :",
+              "correctAnswers": [1],
+              "explanation": "年 signifie « année » ; le nombre qui le précède est l'année du calendrier.",
+              "id": "q4",
               "options": ["Le mois", "L'année", "L'heure", "Le jour"],
-              "correctAnswers": [1],
-              "explanation": "年 signifie « année » ; le nombre qui le précède est l'année du calendrier."
+              "question": "Le repère 2024年 indique :",
+              "type": "single_choice"
             },
             {
-              "id": 5,
-              "type": "single_choice",
-              "question": "Sur un formulaire, 姓名 demande :",
+              "correctAnswers": [1],
+              "explanation": "姓 est le nom de famille et 名 le prénom : ensemble, le nom complet.",
+              "id": "q5",
               "options": [
                 "L'adresse",
                 "Le nom complet",
                 "Le téléphone",
                 "La nationalité"
               ],
-              "correctAnswers": [1],
-              "explanation": "姓 est le nom de famille et 名 le prénom : ensemble, le nom complet."
+              "question": "Sur un formulaire, 姓名 demande :",
+              "type": "single_choice"
             },
             {
-              "id": 6,
-              "type": "single_choice",
-              "question": "Lire de haut en bas puis de gauche à droite correspond surtout à :",
+              "correctAnswers": [1],
+              "explanation": "Les documents modernes en chinois simplifié se lisent le plus souvent horizontalement.",
+              "id": "q6",
               "options": [
                 "Un texte vertical ancien",
                 "Un texte horizontal moderne",
                 "Un menu illustré",
                 "Une carte routière"
               ],
-              "correctAnswers": [1],
-              "explanation": "Les documents modernes en chinois simplifié se lisent le plus souvent horizontalement."
+              "question": "Lire de haut en bas puis de gauche à droite correspond surtout à :",
+              "type": "single_choice"
             },
             {
-              "id": 7,
-              "type": "single_choice",
-              "question": "Dans une notice, 注意 signifie :",
+              "correctAnswers": [1],
+              "explanation": "注意 est l'avertissement habituel sur les consignes ou la sécurité.",
+              "id": "q7",
               "options": ["Merci", "Attention", "Bienvenue", "Fermé"],
-              "correctAnswers": [1],
-              "explanation": "注意 est l'avertissement habituel sur les consignes ou la sécurité."
+              "question": "Dans une notice, 注意 signifie :",
+              "type": "single_choice"
             },
             {
-              "id": 8,
-              "type": "single_choice",
-              "question": "Le chiffre arabe 3 correspond en caractères chinois à :",
+              "correctAnswers": [1],
+              "explanation": "三 se prononce sān et vaut 3 ; 二 vaut 2, 四 vaut 4.",
+              "id": "q8",
               "options": ["二", "三", "四", "五"],
-              "correctAnswers": [1],
-              "explanation": "三 se prononce sān et vaut 3 ; 二 vaut 2, 四 vaut 4."
+              "question": "Le chiffre arabe 3 correspond en caractères chinois à :",
+              "type": "single_choice"
             },
             {
-              "id": 9,
-              "type": "single_choice",
-              "question": "Sur une porte, 推 indique qu'il faut :",
+              "correctAnswers": [1],
+              "explanation": "推 signifie pousser, souvent affiché sur les portes coulissantes ou battantes.",
+              "id": "q9",
               "options": ["Tirer", "Pousser", "Fermer à clé", "Sonner"],
-              "correctAnswers": [1],
-              "explanation": "推 signifie pousser, souvent affiché sur les portes coulissantes ou battantes."
+              "question": "Sur une porte, 推 indique qu'il faut :",
+              "type": "single_choice"
             },
             {
-              "id": 10,
-              "type": "single_choice",
-              "question": "Un document « court » en classe vise surtout à :",
+              "correctAnswers": [1],
+              "explanation": "En première, l'objectif est la compréhension globale avant la traduction fine.",
+              "id": "q10",
               "options": [
                 "Mémoriser 500 caractères",
                 "Comprendre l'idée générale",
                 "Recopier sans lire",
                 "Traduire avec un dictionnaire ligne par ligne"
               ],
-              "correctAnswers": [1],
-              "explanation": "En première, l'objectif est la compréhension globale avant la traduction fine."
+              "question": "Un document « court » en classe vise surtout à :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Repérer l'essentiel"
         },
         {
           "id": "q02",
-          "order": 2,
-          "title": "Signes et lieux",
           "questions": [
             {
-              "id": 1,
-              "type": "multiple_choice",
-              "question": "Quels indices aident à comprendre un panneau sans tout déchiffrer ?",
+              "correctAnswers": [0, 3],
+              "explanation": "Pictogrammes et contexte complètent les caractères que tu reconnais déjà.",
+              "id": "q1",
               "options": [
                 "Des pictogrammes universels",
                 "La couleur rouge pour interdit ou danger",
                 "Le pinyin sous chaque phrase longue",
                 "Le contexte du lieu"
               ],
-              "correctAnswers": [0, 3],
-              "explanation": "Pictogrammes et contexte complètent les caractères que tu reconnais déjà."
+              "question": "Quels indices aident à comprendre un panneau sans tout déchiffrer ?",
+              "type": "multiple_choice"
             },
             {
-              "id": 2,
-              "type": "single_choice",
-              "question": "厕所 désigne le plus souvent :",
+              "correctAnswers": [1],
+              "explanation": "厕 renvoie aux lieux d'aisance ; 所 indique un endroit.",
+              "id": "q2",
               "options": [
                 "La cuisine",
                 "Les toilettes",
                 "La bibliothèque",
                 "La salle des professeurs"
               ],
-              "correctAnswers": [1],
-              "explanation": "厕 renvoie aux lieux d'aisance ; 所 indique un endroit."
+              "question": "厕所 désigne le plus souvent :",
+              "type": "single_choice"
             },
             {
-              "id": 3,
-              "type": "single_choice",
-              "question": "在学校 signifie :",
+              "correctAnswers": [1],
+              "explanation": "学校 est l'école ; 在 marque la localisation « à ».",
+              "id": "q3",
               "options": [
                 "À la maison",
                 "À l'école",
                 "Au marché",
                 "À l'hôpital"
               ],
-              "correctAnswers": [1],
-              "explanation": "学校 est l'école ; 在 marque la localisation « à »."
+              "question": "在学校 signifie :",
+              "type": "single_choice"
             },
             {
-              "id": 4,
-              "type": "single_choice",
-              "question": "出口 sur un plan de métro signifie :",
+              "correctAnswers": [1],
+              "explanation": "出 signifie sortir ; 口 est l'ouverture : la sortie.",
+              "id": "q4",
               "options": ["Entrée", "Sortie", "Quai", "Billet"],
-              "correctAnswers": [1],
-              "explanation": "出 signifie sortir ; 口 est l'ouverture : la sortie."
+              "question": "出口 sur un plan de métro signifie :",
+              "type": "single_choice"
             },
             {
-              "id": 5,
-              "type": "single_choice",
-              "question": "Le caractère 站 dans 地铁站 signifie :",
+              "correctAnswers": [1],
+              "explanation": "地铁 est le métro et 站 la station.",
+              "id": "q5",
               "options": ["Voiture", "Gare ou station", "Pont", "Route"],
-              "correctAnswers": [1],
-              "explanation": "地铁 est le métro et 站 la station."
+              "question": "Le caractère 站 dans 地铁站 signifie :",
+              "type": "single_choice"
             },
             {
-              "id": 6,
-              "type": "single_choice",
-              "question": "禁止 fum(er) s'écrit souvent 禁止___ :",
-              "options": ["吸烟", "吃饭", "说话", "跑步"],
               "correctAnswers": [0],
-              "explanation": "吸烟 signifie fumer ; 禁止 interdit l'action."
+              "explanation": "吸烟 signifie fumer ; 禁止 interdit l'action.",
+              "id": "q6",
+              "options": ["吸烟", "吃饭", "说话", "跑步"],
+              "question": "禁止 fum(er) s'écrit souvent 禁止___ :",
+              "type": "single_choice"
             },
             {
-              "id": 7,
-              "type": "single_choice",
-              "question": "图书馆 est :",
+              "correctAnswers": [1],
+              "explanation": "图 désigne documents ou cartes, 书 les livres, 馆 un bâtiment public.",
+              "id": "q7",
               "options": [
                 "Un restaurant",
                 "Une bibliothèque",
                 "Un parc",
                 "Une banque"
               ],
-              "correctAnswers": [1],
-              "explanation": "图 désigne documents ou cartes, 书 les livres, 馆 un bâtiment public."
+              "question": "图书馆 est :",
+              "type": "single_choice"
             },
             {
-              "id": 8,
-              "type": "single_choice",
-              "question": "Sur une affiche, 免费 signifie :",
+              "correctAnswers": [1],
+              "explanation": "免 signifie exempté et 费 les frais : sans coût.",
+              "id": "q8",
               "options": ["Payant", "Gratuit", "Réduit", "Réservé"],
-              "correctAnswers": [1],
-              "explanation": "免 signifie exempté et 费 les frais : sans coût."
+              "question": "Sur une affiche, 免费 signifie :",
+              "type": "single_choice"
             },
             {
-              "id": 9,
-              "type": "single_choice",
-              "question": "医院 correspond à :",
+              "correctAnswers": [1],
+              "explanation": "医 renvoie à la médecine et 院 à un établissement.",
+              "id": "q9",
               "options": ["Hôtel", "Hôpital", "Musée", "Stade"],
-              "correctAnswers": [1],
-              "explanation": "医 renvoie à la médecine et 院 à un établissement."
+              "question": "医院 correspond à :",
+              "type": "single_choice"
             },
             {
-              "id": 10,
-              "type": "single_choice",
-              "question": "Lire un plan de métro en chinois, tu commences par :",
+              "correctAnswers": [1],
+              "explanation": "Repérer départ et arrivée structure la lecture du document.",
+              "id": "q10",
               "options": [
                 "Toutes les stations inconnues",
                 "Ta station de départ et d'arrivée",
                 "La publicité",
                 "Les numéros de ligne uniquement en pinyin"
               ],
-              "correctAnswers": [1],
-              "explanation": "Repérer départ et arrivée structure la lecture du document."
+              "question": "Lire un plan de métro en chinois, tu commences par :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Signes et lieux"
         },
         {
           "id": "q03",
-          "order": 3,
-          "title": "Dates et chiffres",
           "questions": [
             {
-              "id": 1,
-              "type": "multiple_choice",
-              "question": "Pour lire une date comme 2024年3月8日, tu utilises :",
+              "correctAnswers": [0, 1],
+              "explanation": "年, 月 et 日 (ou 号) encadrent année, mois et jour ; 时 concerne l'heure.",
+              "id": "q1",
               "options": [
                 "年 pour l'année",
                 "月 pour le mois",
                 "日 ou 号 pour le jour",
                 "时 pour la minute"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "年, 月 et 日 (ou 号) encadrent année, mois et jour ; 时 concerne l'heure."
+              "question": "Pour lire une date comme 2024年3月8日, tu utilises :",
+              "type": "multiple_choice"
             },
             {
-              "id": 2,
-              "type": "single_choice",
-              "question": "星期一 est :",
+              "correctAnswers": [1],
+              "explanation": "星期 introduit le jour de la semaine ; 一 vaut lundi dans l'usage scolaire.",
+              "id": "q2",
               "options": ["Dimanche", "Lundi", "Mardi", "Mercredi"],
-              "correctAnswers": [1],
-              "explanation": "星期 introduit le jour de la semaine ; 一 vaut lundi dans l'usage scolaire."
+              "question": "星期一 est :",
+              "type": "single_choice"
             },
             {
-              "id": 3,
-              "type": "single_choice",
-              "question": "Le nombre 15 s'écrit :",
+              "correctAnswers": [1],
+              "explanation": "十五 combine 十 (dix) et 五 (cinq).",
+              "id": "q3",
               "options": ["十四", "十五", "十六", "五十"],
-              "correctAnswers": [1],
-              "explanation": "十五 combine 十 (dix) et 五 (cinq)."
+              "question": "Le nombre 15 s'écrit :",
+              "type": "single_choice"
             },
             {
-              "id": 4,
-              "type": "single_choice",
-              "question": "今天 signifie :",
+              "correctAnswers": [1],
+              "explanation": "今 est « maintenant » ou « ce » ; 天 le jour.",
+              "id": "q4",
               "options": ["Hier", "Aujourd'hui", "Demain", "Cette semaine"],
-              "correctAnswers": [1],
-              "explanation": "今 est « maintenant » ou « ce » ; 天 le jour."
+              "question": "今天 signifie :",
+              "type": "single_choice"
             },
             {
-              "id": 5,
-              "type": "single_choice",
-              "question": "Dans 三点, 点 indique :",
+              "correctAnswers": [1],
+              "explanation": "点 marque l'heure dans l'expression de l'heure.",
+              "id": "q5",
               "options": [
                 "Un euro",
                 "Une heure (point)",
                 "Un kilomètre",
                 "Une personne"
               ],
-              "correctAnswers": [1],
-              "explanation": "点 marque l'heure dans l'expression de l'heure."
+              "question": "Dans 三点, 点 indique :",
+              "type": "single_choice"
             },
             {
-              "id": 6,
-              "type": "single_choice",
-              "question": "2020年 en français s'écrit :",
+              "correctAnswers": [1],
+              "explanation": "Le nombre suivi de 年 désigne l'année civile.",
+              "id": "q6",
               "options": [
                 "Le 20 février",
                 "L'année 2020",
                 "20 h 20",
                 "20 yuan"
               ],
-              "correctAnswers": [1],
-              "explanation": "Le nombre suivi de 年 désigne l'année civile."
+              "question": "2020年 en français s'écrit :",
+              "type": "single_choice"
             },
             {
-              "id": 7,
-              "type": "single_choice",
-              "question": "半 dans 三点半 signifie :",
+              "correctAnswers": [1],
+              "explanation": "半 est la moitié : trois heures et demie.",
+              "id": "q7",
               "options": [
                 "Et quart",
                 "Et demie",
                 "Moins le quart",
                 "Précisément"
               ],
-              "correctAnswers": [1],
-              "explanation": "半 est la moitié : trois heures et demie."
+              "question": "半 dans 三点半 signifie :",
+              "type": "single_choice"
             },
             {
-              "id": 8,
-              "type": "single_choice",
-              "question": "Le caractère 第 devant 一 sert à :",
+              "correctAnswers": [0],
+              "explanation": "第 marque l'ordre : premier, deuxième, etc.",
+              "id": "q8",
               "options": [
                 "Former un ordinal",
                 "Nier une action",
                 "Demander poliment",
                 "Indiquer le passé"
               ],
-              "correctAnswers": [0],
-              "explanation": "第 marque l'ordre : premier, deuxième, etc."
+              "question": "Le caractère 第 devant 一 sert à :",
+              "type": "single_choice"
             },
             {
-              "id": 9,
-              "type": "single_choice",
-              "question": "明天 signifie :",
+              "correctAnswers": [0],
+              "explanation": "明 évoque le jour suivant avec 天 (jour).",
+              "id": "q9",
               "options": ["Demain", "Matin", "Lune", "Mois prochain"],
-              "correctAnswers": [0],
-              "explanation": "明 évoque le jour suivant avec 天 (jour)."
+              "question": "明天 signifie :",
+              "type": "single_choice"
             },
             {
-              "id": 10,
-              "type": "single_choice",
-              "question": "Lire un calendrier scolaire chinois, l'ordre logique est :",
+              "correctAnswers": [1],
+              "explanation": "L'ordre habituel va du plus large au plus précis : année, mois, jour.",
+              "id": "q10",
               "options": [
                 "Jour, mois, année",
                 "Année, mois, jour",
                 "Heure, minute, seconde",
                 "Semaine, saison, siècle"
               ],
-              "correctAnswers": [1],
-              "explanation": "L'ordre habituel va du plus large au plus précis : année, mois, jour."
+              "question": "Lire un calendrier scolaire chinois, l'ordre logique est :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Dates et chiffres"
         },
         {
           "id": "q04",
-          "order": 4,
-          "title": "Consignes simples",
           "questions": [
             {
-              "id": 1,
-              "type": "multiple_choice",
-              "question": "Dans une consigne en classe, 请 et 不要 indiquent :",
+              "correctAnswers": [0, 1],
+              "explanation": "请 invite poliment ; 不要 exprime « ne pas ».",
+              "id": "q1",
               "options": [
                 "Une demande polie",
                 "Une interdiction",
                 "Une question rhétorique",
                 "Un titre de chapitre"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "请 invite poliment ; 不要 exprime « ne pas »."
+              "question": "Dans une consigne en classe, 请 et 不要 indiquent :",
+              "type": "multiple_choice"
             },
             {
-              "id": 2,
-              "type": "single_choice",
-              "question": "请坐 signifie :",
+              "correctAnswers": [0],
+              "explanation": "请 rend la phrase polie et 坐 signifie s'asseoir.",
+              "id": "q2",
               "options": [
                 "Asseyez-vous, je vous en prie",
                 "Levez-vous",
                 "Sortez",
                 "Parlez fort"
               ],
-              "correctAnswers": [0],
-              "explanation": "请 rend la phrase polie et 坐 signifie s'asseoir."
+              "question": "请坐 signifie :",
+              "type": "single_choice"
             },
             {
-              "id": 3,
-              "type": "single_choice",
-              "question": "不要说话 demande de :",
+              "correctAnswers": [0],
+              "explanation": "说话 est parler ; 不要 le interdit.",
+              "id": "q3",
               "options": [
                 "Ne pas parler",
                 "Parler chinois",
                 "Lire à voix haute",
                 "Écrire"
               ],
-              "correctAnswers": [0],
-              "explanation": "说话 est parler ; 不要 le interdit."
+              "question": "不要说话 demande de :",
+              "type": "single_choice"
             },
             {
-              "id": 4,
-              "type": "single_choice",
-              "question": "打开 signifie souvent :",
+              "correctAnswers": [1],
+              "explanation": "打 est ici un verbe auxiliaire et 开 « ouvert » : ouvrir.",
+              "id": "q4",
               "options": ["Fermer", "Ouvrir", "Couper", "Jeter"],
-              "correctAnswers": [1],
-              "explanation": "打 est ici un verbe auxiliaire et 开 « ouvert » : ouvrir."
+              "question": "打开 signifie souvent :",
+              "type": "single_choice"
             },
             {
-              "id": 5,
-              "type": "single_choice",
-              "question": "写 dans 请写名字 signifie :",
+              "correctAnswers": [1],
+              "explanation": "写 est l'action d'écrire, fréquente sur les formulaires.",
+              "id": "q5",
               "options": ["Lire", "Écrire", "Écouter", "Regarder"],
-              "correctAnswers": [1],
-              "explanation": "写 est l'action d'écrire, fréquente sur les formulaires."
+              "question": "写 dans 请写名字 signifie :",
+              "type": "single_choice"
             },
             {
-              "id": 6,
-              "type": "single_choice",
-              "question": "听录音 signifie :",
+              "correctAnswers": [1],
+              "explanation": "听 écouter et 录音 enregistrement audio.",
+              "id": "q6",
               "options": [
                 "Enregistrer une vidéo",
                 "Écouter l'enregistrement",
                 "Lire le texte",
                 "Corriger la copie"
               ],
-              "correctAnswers": [1],
-              "explanation": "听 écouter et 录音 enregistrement audio."
+              "question": "听录音 signifie :",
+              "type": "single_choice"
             },
             {
-              "id": 7,
-              "type": "single_choice",
-              "question": "一起 signifie :",
+              "correctAnswers": [1],
+              "explanation": "一起 marque la simultanéité ou la coopération.",
+              "id": "q7",
               "options": ["Seul", "Ensemble", "Deux fois", "Encore"],
-              "correctAnswers": [1],
-              "explanation": "一起 marque la simultanéité ou la coopération."
+              "question": "一起 signifie :",
+              "type": "single_choice"
             },
             {
-              "id": 8,
-              "type": "single_choice",
-              "question": "开始 signifie :",
+              "correctAnswers": [1],
+              "explanation": "开 peut signifier ouvrir ou commencer selon le contexte.",
+              "id": "q8",
               "options": ["Finir", "Commencer", "Continuer", "Répéter"],
-              "correctAnswers": [1],
-              "explanation": "开 peut signifier ouvrir ou commencer selon le contexte."
+              "question": "开始 signifie :",
+              "type": "single_choice"
             },
             {
-              "id": 9,
-              "type": "single_choice",
-              "question": "练习 …… 在笔记本上 demande de :",
+              "correctAnswers": [0],
+              "explanation": "练习 est l'exercice ; 笔记本 le cahier.",
+              "id": "q9",
               "options": [
                 "Faire l'exercice sur le cahier",
                 "Jeter le cahier",
                 "Lire sans écrire",
                 "Travailler en groupe obligatoire"
               ],
-              "correctAnswers": [0],
-              "explanation": "练习 est l'exercice ; 笔记本 le cahier."
+              "question": "练习 …… 在笔记本上 demande de :",
+              "type": "single_choice"
             },
             {
-              "id": 10,
-              "type": "single_choice",
-              "question": "Lire une consigne, le verbe principal se trouve souvent :",
+              "correctAnswers": [1],
+              "explanation": "En mandarin, l'ordre sujet–verbe–complément aide à repérer l'action demandée.",
+              "id": "q10",
               "options": [
                 "À la fin de la phrase",
                 "Au milieu ou en fin, après le sujet",
                 "Uniquement en pinyin",
                 "Jamais en caractères"
               ],
-              "correctAnswers": [1],
-              "explanation": "En mandarin, l'ordre sujet–verbe–complément aide à repérer l'action demandée."
+              "question": "Lire une consigne, le verbe principal se trouve souvent :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Consignes simples"
         },
         {
           "id": "q05",
-          "order": 5,
-          "title": "Textes du quotidien",
           "questions": [
             {
-              "id": 1,
-              "type": "multiple_choice",
-              "question": "Un SMS ou message court en chinois peut contenir :",
+              "correctAnswers": [0, 1],
+              "explanation": "Les messages quotidiens mélangent caractères simplifiés et ponctuation familière.",
+              "id": "q1",
               "options": [
                 "Des caractères simplifiés",
                 "Des emojis ou ponctuation",
                 "Un roman entier",
                 "Uniquement du classique sans ponctuation moderne"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Les messages quotidiens mélangent caractères simplifiés et ponctuation familière."
+              "question": "Un SMS ou message court en chinois peut contenir :",
+              "type": "multiple_choice"
             },
             {
-              "id": 2,
-              "type": "single_choice",
-              "question": "你好 dans un message signifie :",
+              "correctAnswers": [1],
+              "explanation": "你好 est la salutation standard « bonjour ».",
+              "id": "q2",
               "options": ["Au revoir", "Bonjour", "Merci", "Pardon"],
-              "correctAnswers": [1],
-              "explanation": "你好 est la salutation standard « bonjour »."
+              "question": "你好 dans un message signifie :",
+              "type": "single_choice"
             },
             {
-              "id": 3,
-              "type": "single_choice",
-              "question": "谢谢 correspond à :",
+              "correctAnswers": [1],
+              "explanation": "谢谢 remercie ; 不客气 répond « de rien ».",
+              "id": "q3",
               "options": ["Désolé", "Merci", "De rien", "S'il vous plaît"],
-              "correctAnswers": [1],
-              "explanation": "谢谢 remercie ; 不客气 répond « de rien »."
+              "question": "谢谢 correspond à :",
+              "type": "single_choice"
             },
             {
-              "id": 4,
-              "type": "single_choice",
-              "question": "对不起 exprime :",
+              "correctAnswers": [1],
+              "explanation": "对不起 sert à s'excuser poliment.",
+              "id": "q4",
               "options": ["Félicitations", "Excuses", "Colère", "Surprise"],
-              "correctAnswers": [1],
-              "explanation": "对不起 sert à s'excuser poliment."
+              "question": "对不起 exprime :",
+              "type": "single_choice"
             },
             {
-              "id": 5,
-              "type": "single_choice",
-              "question": "在吗 ? dans un chat demande :",
+              "correctAnswers": [0],
+              "explanation": "在 indique la présence ; 吗 transforme en question oui/non.",
+              "id": "q5",
               "options": [
                 "Tu es là ?",
                 "Tu pars ?",
                 "Tu manges ?",
                 "Tu dors ?"
               ],
-              "correctAnswers": [0],
-              "explanation": "在 indique la présence ; 吗 transforme en question oui/non."
+              "question": "在吗 ? dans un chat demande :",
+              "type": "single_choice"
             },
             {
-              "id": 6,
-              "type": "single_choice",
-              "question": "没问题 signifie :",
+              "correctAnswers": [1],
+              "explanation": "没 négation et 问题 problème : tout va bien.",
+              "id": "q6",
               "options": [
                 "Impossible",
                 "Pas de problème",
                 "Je ne sais pas",
                 "Refus"
               ],
-              "correctAnswers": [1],
-              "explanation": "没 négation et 问题 problème : tout va bien."
+              "question": "没问题 signifie :",
+              "type": "single_choice"
             },
             {
-              "id": 7,
-              "type": "single_choice",
-              "question": "一会儿见 signifie :",
+              "correctAnswers": [0],
+              "explanation": "一会儿 est « dans un moment » ; 见 revoir quelqu'un.",
+              "id": "q7",
               "options": [
                 "À tout de suite / à bientôt",
                 "À jamais",
                 "Hier soir",
                 "Bonne nuit"
               ],
-              "correctAnswers": [0],
-              "explanation": "一会儿 est « dans un moment » ; 见 revoir quelqu'un."
+              "question": "一会儿见 signifie :",
+              "type": "single_choice"
             },
             {
-              "id": 8,
-              "type": "single_choice",
-              "question": "电话 est :",
+              "correctAnswers": [0],
+              "explanation": "电 électricité et 话 parole : téléphone.",
+              "id": "q8",
               "options": ["Téléphone", "Télévision", "Ordinateur", "Courrier"],
-              "correctAnswers": [0],
-              "explanation": "电 électricité et 话 parole : téléphone."
+              "question": "电话 est :",
+              "type": "single_choice"
             },
             {
-              "id": 9,
-              "type": "single_choice",
-              "question": "Lire un menu, 饭 désigne souvent :",
+              "correctAnswers": [0],
+              "explanation": "饭 renvoie au riz cuit ou au repas en général.",
+              "id": "q9",
               "options": [
                 "Le riz ou le repas",
                 "L'eau",
                 "Le dessert uniquement",
                 "La serviette"
               ],
-              "correctAnswers": [0],
-              "explanation": "饭 renvoie au riz cuit ou au repas en général."
+              "question": "Lire un menu, 饭 désigne souvent :",
+              "type": "single_choice"
             },
             {
-              "id": 10,
-              "type": "single_choice",
-              "question": "Pour un document court du quotidien, le pinyin sert surtout à :",
+              "correctAnswers": [1],
+              "explanation": "Le pinyin aide à la prononciation pendant que tu consolides les caractères.",
+              "id": "q10",
               "options": [
                 "Remplacer toute lecture des caractères",
                 "Aider à prononcer des mots nouveaux",
                 "Changer le sens du texte",
                 "Indiquer la traduction anglaise"
               ],
-              "correctAnswers": [1],
-              "explanation": "Le pinyin aide à la prononciation pendant que tu consolides les caractères."
+              "question": "Pour un document court du quotidien, le pinyin sert surtout à :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Textes du quotidien"
         },
         {
           "id": "q06",
-          "order": 6,
-          "title": "Annonces et affiches",
           "questions": [
             {
-              "id": 1,
-              "type": "multiple_choice",
-              "question": "Sur une affiche culturelle en première, tu peux repérer :",
+              "correctAnswers": [0, 1],
+              "explanation": "Lieu et horaire sont des repères fréquents sur les affiches d'événements.",
+              "id": "q1",
               "options": [
                 "Le lieu 地点",
                 "L'heure 时间",
                 "Le nombre de syllabes du français",
                 "Le public visé"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Lieu et horaire sont des repères fréquents sur les affiches d'événements."
+              "question": "Sur une affiche culturelle en première, tu peux repérer :",
+              "type": "multiple_choice"
             },
             {
-              "id": 2,
-              "type": "single_choice",
-              "question": "活动 signifie souvent :",
+              "correctAnswers": [0],
+              "explanation": "活动 désigne une activité organisée.",
+              "id": "q2",
               "options": [
                 "Activité ou événement",
                 "Examen final",
                 "Vacances forcées",
                 "Transport"
               ],
-              "correctAnswers": [0],
-              "explanation": "活动 désigne une activité organisée."
+              "question": "活动 signifie souvent :",
+              "type": "single_choice"
             },
             {
-              "id": 3,
-              "type": "single_choice",
-              "question": "欢迎参加 signifie :",
+              "correctAnswers": [1],
+              "explanation": "欢迎 accueille et 参加 inviter à participer.",
+              "id": "q3",
               "options": [
                 "Interdit d'entrer",
                 "Bienvenue, participez",
                 "Annulé",
                 "Complet"
               ],
-              "correctAnswers": [1],
-              "explanation": "欢迎 accueille et 参加 inviter à participer."
+              "question": "欢迎参加 signifie :",
+              "type": "single_choice"
             },
             {
-              "id": 4,
-              "type": "single_choice",
-              "question": "展览 est :",
+              "correctAnswers": [0],
+              "explanation": "展 exposer et 览 voir : exposition.",
+              "id": "q4",
               "options": [
                 "Une exposition",
                 "Un concert de rock uniquement",
                 "Un match",
                 "Une grève"
               ],
-              "correctAnswers": [0],
-              "explanation": "展 exposer et 览 voir : exposition."
+              "question": "展览 est :",
+              "type": "single_choice"
             },
             {
-              "id": 5,
-              "type": "single_choice",
-              "question": "门票 signifie :",
+              "correctAnswers": [0],
+              "explanation": "门 porte ou entrée et 票 ticket.",
+              "id": "q5",
               "options": [
                 "Billet d'entrée",
                 "Carte d'identité",
                 "Badge professeur",
                 "Plan de ville"
               ],
-              "correctAnswers": [0],
-              "explanation": "门 porte ou entrée et 票 ticket."
+              "question": "门票 signifie :",
+              "type": "single_choice"
             },
             {
-              "id": 6,
-              "type": "single_choice",
-              "question": "文化 dans 中国文化 signifie :",
+              "correctAnswers": [0],
+              "explanation": "文化 est le mot standard pour la culture.",
+              "id": "q6",
               "options": ["Culture", "Nature", "Sport", "Politique"],
-              "correctAnswers": [0],
-              "explanation": "文化 est le mot standard pour la culture."
+              "question": "文化 dans 中国文化 signifie :",
+              "type": "single_choice"
             },
             {
-              "id": 7,
-              "type": "single_choice",
-              "question": "学生票 indique :",
+              "correctAnswers": [0],
+              "explanation": "学生 est l'étudiant ; le billet lui est réservé.",
+              "id": "q7",
               "options": [
                 "Tarif étudiant",
                 "Billet perdu",
                 "Place VIP",
                 "Entrée interdite aux mineurs"
               ],
-              "correctAnswers": [0],
-              "explanation": "学生 est l'étudiant ; le billet lui est réservé."
+              "question": "学生票 indique :",
+              "type": "single_choice"
             },
             {
-              "id": 8,
-              "type": "single_choice",
-              "question": "结束 signifie :",
-              "options": ["Commencer", "Terminer", "Reporter", "Ouvrir"],
               "correctAnswers": [1],
-              "explanation": "结 et 束 marquent la fin d'une action."
+              "explanation": "结 et 束 marquent la fin d'une action.",
+              "id": "q8",
+              "options": ["Commencer", "Terminer", "Reporter", "Ouvrir"],
+              "question": "结束 signifie :",
+              "type": "single_choice"
             },
             {
-              "id": 9,
-              "type": "single_choice",
-              "question": "联系 signifie souvent :",
-              "options": ["Contacter", "Couper", "Oublier", "Vendre"],
               "correctAnswers": [0],
-              "explanation": "联系 s'emploie pour les coordonnées ou prendre contact."
+              "explanation": "联系 s'emploie pour les coordonnées ou prendre contact.",
+              "id": "q9",
+              "options": ["Contacter", "Couper", "Oublier", "Vendre"],
+              "question": "联系 signifie souvent :",
+              "type": "single_choice"
             },
             {
-              "id": 10,
-              "type": "single_choice",
-              "question": "Lire une affiche, la taille des caractères suggère :",
+              "correctAnswers": [0],
+              "explanation": "Le titre est en gros ; les détails pratiques en plus petit.",
+              "id": "q10",
               "options": [
                 "L'importance relative des informations",
                 "L'âge de l'imprimeur",
                 "La difficulté grammaticale uniquement",
                 "Rien du tout"
               ],
-              "correctAnswers": [0],
-              "explanation": "Le titre est en gros ; les détails pratiques en plus petit."
+              "question": "Lire une affiche, la taille des caractères suggère :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Annonces et affiches"
         },
         {
           "id": "q07",
-          "order": 7,
-          "title": "Mots outils",
           "questions": [
             {
-              "id": 1,
-              "type": "multiple_choice",
-              "question": "Quels mots outils aident à comprendre un paragraphe court ?",
+              "correctAnswers": [0, 3],
+              "explanation": "和 relie des éléments ; 的 structure la possession ou l'attribution.",
+              "id": "q1",
               "options": [
                 "和 (et)",
                 "很 (très)",
                 "因为 … 所以 …",
                 "的 (marque du possessif)"
               ],
-              "correctAnswers": [0, 3],
-              "explanation": "和 relie des éléments ; 的 structure la possession ou l'attribution."
+              "question": "Quels mots outils aident à comprendre un paragraphe court ?",
+              "type": "multiple_choice"
             },
             {
-              "id": 2,
-              "type": "single_choice",
-              "question": "我 signifie :",
+              "correctAnswers": [0],
+              "explanation": "我 est le pronom de première personne.",
+              "id": "q2",
               "options": ["Je, moi", "Tu", "Il", "Nous"],
-              "correctAnswers": [0],
-              "explanation": "我 est le pronom de première personne."
+              "question": "我 signifie :",
+              "type": "single_choice"
             },
             {
-              "id": 3,
-              "type": "single_choice",
-              "question": "也 signifie :",
+              "correctAnswers": [0],
+              "explanation": "也 place une information en parallèle.",
+              "id": "q3",
               "options": ["Aussi", "Jamais", "Toujours", "Peut-être"],
-              "correctAnswers": [0],
-              "explanation": "也 place une information en parallèle."
+              "question": "也 signifie :",
+              "type": "single_choice"
             },
             {
-              "id": 4,
-              "type": "single_choice",
-              "question": "在 … 学习 signifie :",
+              "correctAnswers": [0],
+              "explanation": "在 localise ; 学习 étudier.",
+              "id": "q4",
               "options": [
                 "Étudier à (lieu)",
                 "Finir d'étudier",
                 "Refuser d'étudier",
                 "Étudier hier seulement"
               ],
-              "correctAnswers": [0],
-              "explanation": "在 localise ; 学习 étudier."
+              "question": "在 … 学习 signifie :",
+              "type": "single_choice"
             },
             {
-              "id": 5,
-              "type": "single_choice",
-              "question": "有 signifie :",
+              "correctAnswers": [0],
+              "explanation": "有 exprime la possession ou l'existence.",
+              "id": "q5",
               "options": ["Avoir", "Être sans", "Venir", "Partir"],
-              "correctAnswers": [0],
-              "explanation": "有 exprime la possession ou l'existence."
+              "question": "有 signifie :",
+              "type": "single_choice"
             },
             {
-              "id": 6,
-              "type": "single_choice",
-              "question": "没有 signifie :",
+              "correctAnswers": [0],
+              "explanation": "没 nie et 有 avoir : absence.",
+              "id": "q6",
               "options": [
                 "Ne pas avoir",
                 "Avoir beaucoup",
                 "Avoir faim",
                 "Avoir sommeil"
               ],
-              "correctAnswers": [0],
-              "explanation": "没 nie et 有 avoir : absence."
+              "question": "没有 signifie :",
+              "type": "single_choice"
             },
             {
-              "id": 7,
-              "type": "single_choice",
-              "question": "什么 est :",
+              "correctAnswers": [0],
+              "explanation": "什么 interroge sur la chose ou la nature.",
+              "id": "q7",
               "options": ["Quoi / quel", "Pourquoi", "Combien", "Où"],
-              "correctAnswers": [0],
-              "explanation": "什么 interroge sur la chose ou la nature."
+              "question": "什么 est :",
+              "type": "single_choice"
             },
             {
-              "id": 8,
-              "type": "single_choice",
-              "question": "谁 signifie :",
+              "correctAnswers": [0],
+              "explanation": "谁 est le pronom interrogatif « qui ».",
+              "id": "q8",
               "options": ["Qui", "Quand", "Comment", "Lequel"],
-              "correctAnswers": [0],
-              "explanation": "谁 est le pronom interrogatif « qui »."
+              "question": "谁 signifie :",
+              "type": "single_choice"
             },
             {
-              "id": 9,
-              "type": "single_choice",
-              "question": "因为 … 所以 … exprime :",
+              "correctAnswers": [0],
+              "explanation": "因为 introduit la cause, 所以 le résultat.",
+              "id": "q9",
               "options": [
                 "La cause et la conséquence",
                 "Le contraste",
                 "Le temps passé",
                 "Le futur proche"
               ],
-              "correctAnswers": [0],
-              "explanation": "因为 introduit la cause, 所以 le résultat."
+              "question": "因为 … 所以 … exprime :",
+              "type": "single_choice"
             },
             {
-              "id": 10,
-              "type": "single_choice",
-              "question": "Repérer 的 dans un nom de document indique souvent :",
+              "correctAnswers": [0],
+              "explanation": "的 lie un déterminant à un nom, comme « de » en français.",
+              "id": "q10",
               "options": [
                 "Une relation d'appartenance ou d'attribution",
                 "Une question",
                 "Une interjection",
                 "Un nombre cardinal"
               ],
-              "correctAnswers": [0],
-              "explanation": "的 lie un déterminant à un nom, comme « de » en français."
+              "question": "Repérer 的 dans un nom de document indique souvent :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Mots outils"
         },
         {
           "id": "q08",
-          "order": 8,
-          "title": "Compréhension globale",
           "questions": [
             {
-              "id": 1,
-              "type": "multiple_choice",
-              "question": "Après une première lecture, il est pertinent de :",
+              "correctAnswers": [0, 1],
+              "explanation": "Comprendre l'idée et cibler quelques mots suffit en première.",
+              "id": "q1",
               "options": [
                 "Reformuler l'idée principale en français",
                 "Noter deux mots inconnus à chercher",
                 "Recopier le texte en calligraphie",
                 "Ignorer le titre"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Comprendre l'idée et cibler quelques mots suffit en première."
+              "question": "Après une première lecture, il est pertinent de :",
+              "type": "multiple_choice"
             },
             {
-              "id": 2,
-              "type": "single_choice",
-              "question": "文章 signifie :",
+              "correctAnswers": [0],
+              "explanation": "文 écrit et 章 section : un texte.",
+              "id": "q2",
               "options": [
                 "Texte ou article",
                 "Image seule",
                 "Chanson",
                 "Carte"
               ],
-              "correctAnswers": [0],
-              "explanation": "文 écrit et 章 section : un texte."
+              "question": "文章 signifie :",
+              "type": "single_choice"
             },
             {
-              "id": 3,
-              "type": "single_choice",
-              "question": "主要 signifie :",
+              "correctAnswers": [0],
+              "explanation": "主要 met l'accent sur l'essentiel.",
+              "id": "q3",
               "options": ["Principal", "Secondaire", "Secret", "Ancien"],
-              "correctAnswers": [0],
-              "explanation": "主要 met l'accent sur l'essentiel."
+              "question": "主要 signifie :",
+              "type": "single_choice"
             },
             {
-              "id": 4,
-              "type": "single_choice",
-              "question": "介绍 signifie :",
+              "correctAnswers": [0],
+              "explanation": "介绍 présente une personne, un lieu ou un sujet.",
+              "id": "q4",
               "options": [
                 "Présenter / introduire",
                 "Effacer",
                 "Vendre",
                 "Cacher"
               ],
-              "correctAnswers": [0],
-              "explanation": "介绍 présente une personne, un lieu ou un sujet."
+              "question": "介绍 signifie :",
+              "type": "single_choice"
             },
             {
-              "id": 5,
-              "type": "single_choice",
-              "question": "关于 signifie :",
+              "correctAnswers": [0],
+              "explanation": "关于 introduit le thème du document.",
+              "id": "q5",
               "options": ["À propos de", "Contre", "Sans", "Avant"],
-              "correctAnswers": [0],
-              "explanation": "关于 introduit le thème du document."
+              "question": "关于 signifie :",
+              "type": "single_choice"
             },
             {
-              "id": 6,
-              "type": "single_choice",
-              "question": "第一段落 désigne :",
+              "correctAnswers": [0],
+              "explanation": "第 forme l'ordinal et 段落 paragraphe.",
+              "id": "q6",
               "options": [
                 "Le premier paragraphe",
                 "La dernière phrase",
                 "Le titre",
                 "La bibliographie"
               ],
-              "correctAnswers": [0],
-              "explanation": "第 forme l'ordinal et 段落 paragraphe."
+              "question": "第一段落 désigne :",
+              "type": "single_choice"
             },
             {
-              "id": 7,
-              "type": "single_choice",
-              "question": "总结 signifie :",
+              "correctAnswers": [0],
+              "explanation": "总 regrouper et 结 finir : faire la synthèse.",
+              "id": "q7",
               "options": [
                 "Résumer",
                 "Inventer",
                 "Débattre",
                 "Traduire mot à mot"
               ],
-              "correctAnswers": [0],
-              "explanation": "总 regrouper et 结 finir : faire la synthèse."
+              "question": "总结 signifie :",
+              "type": "single_choice"
             },
             {
-              "id": 8,
-              "type": "single_choice",
-              "question": "意思 signifie :",
+              "correctAnswers": [0],
+              "explanation": "意思 est le sens d'un mot ou d'une phrase.",
+              "id": "q8",
               "options": ["Sens / signification", "Couleur", "Taille", "Prix"],
-              "correctAnswers": [0],
-              "explanation": "意思 est le sens d'un mot ou d'une phrase."
+              "question": "意思 signifie :",
+              "type": "single_choice"
             },
             {
-              "id": 9,
-              "type": "single_choice",
-              "question": "生词 désigne :",
+              "correctAnswers": [0],
+              "explanation": "生 neuf et 词 mot : vocabulaire inconnu.",
+              "id": "q9",
               "options": [
                 "Un mot nouveau",
                 "Un verbe régulier",
                 "Une ponctuation",
                 "Un nom propre français"
               ],
-              "correctAnswers": [0],
-              "explanation": "生 neuf et 词 mot : vocabulaire inconnu."
+              "question": "生词 désigne :",
+              "type": "single_choice"
             },
             {
-              "id": 10,
-              "type": "single_choice",
-              "question": "Une lecture efficace en première évite :",
+              "correctAnswers": [0],
+              "explanation": "Il faut d'abord saisir le fil général, puis approfondir le vocabulaire.",
+              "id": "q10",
               "options": [
                 "S'arrêter sur chaque caractère inconnu dès la première ligne",
                 "Utiliser le contexte",
                 "Relire une phrase clé",
                 "Comparer au titre"
               ],
-              "correctAnswers": [0],
-              "explanation": "Il faut d'abord saisir le fil général, puis approfondir le vocabulaire."
+              "question": "Une lecture efficace en première évite :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Compréhension globale"
         },
         {
           "id": "q09",
-          "order": 9,
-          "title": "Documents scolaires",
           "questions": [
             {
-              "id": 1,
-              "type": "multiple_choice",
-              "question": "Sur une feuille d'exercices, tu peux voir :",
+              "correctAnswers": [0, 2],
+              "explanation": "题 marque les questions ; 姓名 le nom de l'élève.",
+              "id": "q1",
               "options": [
                 "题 (question)",
                 "答案 (réponses, parfois séparées)",
                 "姓名 (nom)",
                 "Uniquement des idéogrammes du Japon"
               ],
-              "correctAnswers": [0, 2],
-              "explanation": "题 marque les questions ; 姓名 le nom de l'élève."
+              "question": "Sur une feuille d'exercices, tu peux voir :",
+              "type": "multiple_choice"
             },
             {
-              "id": 2,
-              "type": "single_choice",
-              "question": "考试 signifie :",
-              "options": ["Examen", "Récréation", "Cantine", "Sortie scolaire"],
               "correctAnswers": [0],
-              "explanation": "考 tester et 试 essai : examen."
+              "explanation": "考 tester et 试 essai : examen.",
+              "id": "q2",
+              "options": ["Examen", "Récréation", "Cantine", "Sortie scolaire"],
+              "question": "考试 signifie :",
+              "type": "single_choice"
             },
             {
-              "id": 3,
-              "type": "single_choice",
-              "question": "作业 est :",
+              "correctAnswers": [0],
+              "explanation": "作 faire et 业 travail : travail à la maison.",
+              "id": "q3",
               "options": [
                 "Les devoirs",
                 "Le tableau",
                 "La cloche",
                 "Le directeur"
               ],
-              "correctAnswers": [0],
-              "explanation": "作 faire et 业 travail : travail à la maison."
+              "question": "作业 est :",
+              "type": "single_choice"
             },
             {
-              "id": 4,
-              "type": "single_choice",
-              "question": "班级 signifie :",
+              "correctAnswers": [0],
+              "explanation": "班 groupe et 级 niveau : la classe scolaire.",
+              "id": "q4",
               "options": [
                 "La classe (groupe)",
                 "Le couloir",
                 "La cour de récréation",
                 "Le gymnase"
               ],
-              "correctAnswers": [0],
-              "explanation": "班 groupe et 级 niveau : la classe scolaire."
+              "question": "班级 signifie :",
+              "type": "single_choice"
             },
             {
-              "id": 5,
-              "type": "single_choice",
-              "question": "汉语 désigne :",
+              "correctAnswers": [0],
+              "explanation": "汉语 nomme le chinois mandarin dans un contexte scolaire.",
+              "id": "q5",
               "options": [
                 "La langue chinoise",
                 "Le japonais",
                 "L'anglais",
                 "Le cantonais uniquement"
               ],
-              "correctAnswers": [0],
-              "explanation": "汉语 nomme le chinois mandarin dans un contexte scolaire."
+              "question": "汉语 désigne :",
+              "type": "single_choice"
             },
             {
-              "id": 6,
-              "type": "single_choice",
-              "question": "课文 est :",
+              "correctAnswers": [0],
+              "explanation": "课 leçon et 文 texte : passage étudié en classe.",
+              "id": "q6",
               "options": [
                 "Le texte de la leçon",
                 "Le cahier de brouillon",
                 "L'emploi du temps",
                 "Le règlement intérieur"
               ],
-              "correctAnswers": [0],
-              "explanation": "课 leçon et 文 texte : passage étudié en classe."
+              "question": "课文 est :",
+              "type": "single_choice"
             },
             {
-              "id": 7,
-              "type": "single_choice",
-              "question": "朗读 signifie :",
+              "correctAnswers": [0],
+              "explanation": "朗 clair et 读 lire : lecture oralisée.",
+              "id": "q7",
               "options": [
                 "Lire à voix haute",
                 "Écrire en silence",
                 "Écouter sans livre",
                 "Dessiner"
               ],
-              "correctAnswers": [0],
-              "explanation": "朗 clair et 读 lire : lecture oralisée."
+              "question": "朗读 signifie :",
+              "type": "single_choice"
             },
             {
-              "id": 8,
-              "type": "single_choice",
-              "question": "正确 signifie :",
+              "correctAnswers": [0],
+              "explanation": "正 juste et 确 certain : réponse correcte.",
+              "id": "q8",
               "options": ["Correct", "Faux", "Incomplete", "Illisible"],
-              "correctAnswers": [0],
-              "explanation": "正 juste et 确 certain : réponse correcte."
+              "question": "正确 signifie :",
+              "type": "single_choice"
             },
             {
-              "id": 9,
-              "type": "single_choice",
-              "question": "错误 signifie :",
+              "correctAnswers": [0],
+              "explanation": "错 faux et 误 tromper : ce qui est faux.",
+              "id": "q9",
               "options": ["Erreur / incorrect", "Parfait", "Facile", "Rapide"],
-              "correctAnswers": [0],
-              "explanation": "错 faux et 误 tromper : ce qui est faux."
+              "question": "错误 signifie :",
+              "type": "single_choice"
             },
             {
-              "id": 10,
-              "type": "single_choice",
-              "question": "Lire consignes d'examen en chinois, 分钟 indique :",
+              "correctAnswers": [0],
+              "explanation": "分 minute et 钟 horloge : durée en minutes.",
+              "id": "q10",
               "options": [
                 "Les minutes (durée)",
                 "Les mètres",
                 "Les pages",
                 "Les points"
               ],
-              "correctAnswers": [0],
-              "explanation": "分 minute et 钟 horloge : durée en minutes."
+              "question": "Lire consignes d'examen en chinois, 分钟 indique :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Documents scolaires"
         },
         {
           "id": "q10",
-          "order": 10,
-          "title": "Synthèse lecture",
           "questions": [
             {
-              "id": 1,
-              "type": "multiple_choice",
-              "question": "Pour préparer un oral sur un document chinois court, tu peux :",
+              "correctAnswers": [0, 1],
+              "explanation": "Type de document et faits précis structurent une présentation claire.",
+              "id": "q1",
               "options": [
                 "Identifier le type de document",
                 "Nommer deux informations concrètes (lieu, date…)",
                 "Apprendre par cœur sans comprendre",
                 "Oublier le public visé"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Type de document et faits précis structurent une présentation claire."
+              "question": "Pour préparer un oral sur un document chinois court, tu peux :",
+              "type": "multiple_choice"
             },
             {
-              "id": 2,
-              "type": "single_choice",
-              "question": "作者 signifie :",
+              "correctAnswers": [0],
+              "explanation": "作 créer et 者 personne : l'auteur.",
+              "id": "q2",
               "options": [
                 "Auteur",
                 "Lecteur",
                 "Éditeur de mode",
                 "Traducteur automatique"
               ],
-              "correctAnswers": [0],
-              "explanation": "作 créer et 者 personne : l'auteur."
+              "question": "作者 signifie :",
+              "type": "single_choice"
             },
             {
-              "id": 3,
-              "type": "single_choice",
-              "question": "标题 est :",
+              "correctAnswers": [0],
+              "explanation": "标 marquer et 题 thème : titre du texte.",
+              "id": "q3",
               "options": [
                 "Le titre",
                 "La footnote",
                 "La marge",
                 "La couverture"
               ],
-              "correctAnswers": [0],
-              "explanation": "标 marquer et 题 thème : titre du texte."
+              "question": "标题 est :",
+              "type": "single_choice"
             },
             {
-              "id": 4,
-              "type": "single_choice",
-              "question": "内容 signifie :",
+              "correctAnswers": [0],
+              "explanation": "内 intérieur et 容 contenir : le contenu.",
+              "id": "q4",
               "options": ["Contenu", "Forme", "Couleur", "Prix"],
-              "correctAnswers": [0],
-              "explanation": "内 intérieur et 容 contenir : le contenu."
+              "question": "内容 signifie :",
+              "type": "single_choice"
             },
             {
-              "id": 5,
-              "type": "single_choice",
-              "question": "简单 signifie :",
+              "correctAnswers": [0],
+              "explanation": "简 simple et 单 seul : facile à comprendre.",
+              "id": "q5",
               "options": ["Simple", "Compliqué", "Long", "Dangereux"],
-              "correctAnswers": [0],
-              "explanation": "简 simple et 单 seul : facile à comprendre."
+              "question": "简单 signifie :",
+              "type": "single_choice"
             },
             {
-              "id": 6,
-              "type": "single_choice",
-              "question": "重要 signifie :",
+              "correctAnswers": [0],
+              "explanation": "重 lourd et 要 nécessaire : important.",
+              "id": "q6",
               "options": ["Important", "Rare", "Gratuit", "Privé"],
-              "correctAnswers": [0],
-              "explanation": "重 lourd et 要 nécessaire : important."
+              "question": "重要 signifie :",
+              "type": "single_choice"
             },
             {
-              "id": 7,
-              "type": "single_choice",
-              "question": "根据课文 signifie :",
+              "correctAnswers": [0],
+              "explanation": "根据 signifie « selon, d'après ».",
+              "id": "q7",
               "options": [
                 "Selon le texte",
                 "Contre le texte",
                 "Sans texte",
                 "Avant le texte"
               ],
-              "correctAnswers": [0],
-              "explanation": "根据 signifie « selon, d'après »."
+              "question": "根据课文 signifie :",
+              "type": "single_choice"
             },
             {
-              "id": 8,
-              "type": "single_choice",
-              "question": "回答 signifie :",
+              "correctAnswers": [0],
+              "explanation": "回 retourner et 答 répondre : réponse.",
+              "id": "q8",
               "options": ["Répondre", "Questionner", "Silence", "Couper"],
-              "correctAnswers": [0],
-              "explanation": "回 retourner et 答 répondre : réponse."
+              "question": "回答 signifie :",
+              "type": "single_choice"
             },
             {
-              "id": 9,
-              "type": "single_choice",
-              "question": "最后 signifie :",
+              "correctAnswers": [0],
+              "explanation": "最 le plus et 后 après : en dernier lieu.",
+              "id": "q9",
               "options": [
                 "Enfin / à la fin",
                 "Au début",
                 "Deux fois",
                 "Jamais"
               ],
-              "correctAnswers": [0],
-              "explanation": "最 le plus et 后 après : en dernier lieu."
+              "question": "最后 signifie :",
+              "type": "single_choice"
             },
             {
-              "id": 10,
-              "type": "single_choice",
-              "question": "Objectif « lire un document court » en première :",
+              "correctAnswers": [0],
+              "explanation": "La lecture documentaire combine langue et repères culturels simples.",
+              "id": "q10",
               "options": [
                 "Extraire des informations utiles avec des repères culturels",
                 "Traduire intégralement un roman",
                 "Ignorer le contexte chinois",
                 "Ne lire que le pinyin"
               ],
-              "correctAnswers": [0],
-              "explanation": "La lecture documentaire combine langue et repères culturels simples."
+              "question": "Objectif « lire un document court » en première :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Synthèse lecture"
         }
-      ]
+      ],
+      "title": "Lire un document court"
     },
     {
       "id": "u2",
       "order": 2,
-      "title": "Un repère de civilisation",
       "quizzes": [
         {
           "id": "q01",
-          "order": 1,
-          "title": "Géographie et symboles",
           "questions": [
             {
-              "id": 1,
-              "type": "multiple_choice",
-              "question": "La Chine est souvent associée en classe aux repères :",
+              "correctAnswers": [0, 1],
+              "explanation": "黄河 et 长城 sont des symboles géographiques et historiques majeurs.",
+              "id": "q1",
               "options": [
                 "Le fleuve Jaune 黄河",
                 "La Grande Muraille 长城",
                 "Les Alpes",
                 "Le Sahara"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "黄河 et 长城 sont des symboles géographiques et historiques majeurs."
+              "question": "La Chine est souvent associée en classe aux repères :",
+              "type": "multiple_choice"
             },
             {
-              "id": 2,
-              "type": "single_choice",
-              "question": "中国 signifie :",
-              "options": ["Le Japon", "La Chine", "La Corée", "Le Vietnam"],
               "correctAnswers": [1],
-              "explanation": "中 centre et 国 pays : le Pays du Milieu."
+              "explanation": "中 centre et 国 pays : le Pays du Milieu.",
+              "id": "q2",
+              "options": ["Le Japon", "La Chine", "La Corée", "Le Vietnam"],
+              "question": "中国 signifie :",
+              "type": "single_choice"
             },
             {
-              "id": 3,
-              "type": "single_choice",
-              "question": "北京 est la capitale :",
+              "correctAnswers": [1],
+              "explanation": "北京 Pékin est la capitale politique de la Chine.",
+              "id": "q3",
               "options": [
                 "De la France",
                 "De la Chine",
                 "Du Canada",
                 "De l'Inde"
               ],
-              "correctAnswers": [1],
-              "explanation": "北京 Pékin est la capitale politique de la Chine."
+              "question": "北京 est la capitale :",
+              "type": "single_choice"
             },
             {
-              "id": 4,
-              "type": "single_choice",
-              "question": "上海 est connue comme :",
+              "correctAnswers": [0],
+              "explanation": "Shanghai est une métropole portuaire et financière.",
+              "id": "q4",
               "options": [
                 "Un grand centre économique côtier",
                 "Un désert",
                 "Une île polaire",
                 "Un village montagnard isolé"
               ],
-              "correctAnswers": [0],
-              "explanation": "Shanghai est une métropole portuaire et financière."
+              "question": "上海 est connue comme :",
+              "type": "single_choice"
             },
             {
-              "id": 5,
-              "type": "single_choice",
-              "question": "长江 est :",
+              "correctAnswers": [0],
+              "explanation": "长江, le Yangtsé, est le plus long fleuve de Chine.",
+              "id": "q5",
               "options": [
                 "Le fleuve Bleu (Yangtsé)",
                 "Le Nil",
                 "La Seine",
                 "Le Danube"
               ],
-              "correctAnswers": [0],
-              "explanation": "长江, le Yangtsé, est le plus long fleuve de Chine."
+              "question": "长江 est :",
+              "type": "single_choice"
             },
             {
-              "id": 6,
-              "type": "single_choice",
-              "question": "熊猫 est :",
+              "correctAnswers": [0],
+              "explanation": "熊猫 désigne le panda, emblème animalier connu.",
+              "id": "q6",
               "options": [
                 "Le panda géant",
                 "Le tigre",
                 "Le dragon uniquement mythique",
                 "Le lapin de Pâques"
               ],
-              "correctAnswers": [0],
-              "explanation": "熊猫 désigne le panda, emblème animalier connu."
+              "question": "熊猫 est :",
+              "type": "single_choice"
             },
             {
-              "id": 7,
-              "type": "single_choice",
-              "question": "龙 dans la culture chinoise évoque surtout :",
+              "correctAnswers": [0],
+              "explanation": "Le dragon est une figure positive, unlike certaines cultures européennes.",
+              "id": "q7",
               "options": [
                 "Un symbole de puissance et de chance",
                 "Un animal réel domestique",
                 "Un signe de malheur absolu",
                 "Un mot français"
               ],
-              "correctAnswers": [0],
-              "explanation": "Le dragon est une figure positive, unlike certaines cultures européennes."
+              "question": "龙 dans la culture chinoise évoque surtout :",
+              "type": "single_choice"
             },
             {
-              "id": 8,
-              "type": "single_choice",
-              "question": "汉字 désigne :",
+              "correctAnswers": [0],
+              "explanation": "汉 Chine han et 字 caractère : l'écriture chinoise.",
+              "id": "q8",
               "options": [
                 "Les caractères chinois",
                 "L'alphabet latin",
                 "Le braille",
                 "Le morse"
               ],
-              "correctAnswers": [0],
-              "explanation": "汉 Chine han et 字 caractère : l'écriture chinoise."
+              "question": "汉字 désigne :",
+              "type": "single_choice"
             },
             {
-              "id": 9,
-              "type": "single_choice",
-              "question": "普通话 correspond au :",
+              "correctAnswers": [0],
+              "explanation": "普通话 est la langue commune enseignée à l'école.",
+              "id": "q9",
               "options": [
                 "Mandarin standard",
                 "Cantonais obligatoire partout",
                 "Français officiel",
                 "Japonais parlé"
               ],
-              "correctAnswers": [0],
-              "explanation": "普通话 est la langue commune enseignée à l'école."
+              "question": "普通话 correspond au :",
+              "type": "single_choice"
             },
             {
-              "id": 10,
-              "type": "single_choice",
-              "question": "La superficie de la Chine est :",
+              "correctAnswers": [0],
+              "explanation": "La Chine couvre une immense diversité de paysages et de climats.",
+              "id": "q10",
               "options": [
                 "Très vaste, comparable à un continent",
                 "Plus petite que la Belgique",
                 "Identique à l'Islande",
                 "Limitée à une seule ville"
               ],
-              "correctAnswers": [0],
-              "explanation": "La Chine couvre une immense diversité de paysages et de climats."
+              "question": "La superficie de la Chine est :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Géographie et symboles"
         },
         {
           "id": "q02",
-          "order": 2,
-          "title": "Histoire en bref",
           "questions": [
             {
-              "id": 1,
-              "type": "multiple_choice",
-              "question": "Les dynasties sont des repères parce qu'elles :",
+              "correctAnswers": [0, 1],
+              "explanation": "Dynastie signifie succession de familles au pouvoir sur des périodes longues.",
+              "id": "q1",
               "options": [
                 "Structurent le récit historique",
                 "Nomment des périodes politiques",
                 "Remplacent le calendrier grégorien en France",
                 "N'existent que dans la mythologie grecque"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Dynastie signifie succession de familles au pouvoir sur des périodes longues."
+              "question": "Les dynasties sont des repères parce qu'elles :",
+              "type": "multiple_choice"
             },
             {
-              "id": 2,
-              "type": "single_choice",
-              "question": "朝代 signifie :",
-              "options": ["Dynastie", "Semaine", "Minute", "Couleur"],
               "correctAnswers": [0],
-              "explanation": "朝 cour et 代 génération : dynastie."
+              "explanation": "朝 cour et 代 génération : dynastie.",
+              "id": "q2",
+              "options": ["Dynastie", "Semaine", "Minute", "Couleur"],
+              "question": "朝代 signifie :",
+              "type": "single_choice"
             },
             {
-              "id": 3,
-              "type": "single_choice",
-              "question": "秦始皇 est associé à :",
+              "correctAnswers": [0],
+              "explanation": "Qin Shi Huang fonde l'empire unifié et renforce les défenses.",
+              "id": "q3",
               "options": [
                 "Unification impériale et Grande Muraille",
                 "Invention du croissant parisien",
                 "Découverte de l'Amérique",
                 "Renaissance italienne"
               ],
-              "correctAnswers": [0],
-              "explanation": "Qin Shi Huang fonde l'empire unifié et renforce les défenses."
+              "question": "秦始皇 est associé à :",
+              "type": "single_choice"
             },
             {
-              "id": 4,
-              "type": "single_choice",
-              "question": "丝绸之路 évoque :",
+              "correctAnswers": [0],
+              "explanation": "丝 soie et 路 chemin : échanges Est-Ouest anciens.",
+              "id": "q4",
               "options": [
                 "La Route de la soie",
                 "La route de la soja uniquement",
                 "Un métro parisien",
                 "Un fleuve"
               ],
-              "correctAnswers": [0],
-              "explanation": "丝 soie et 路 chemin : échanges Est-Ouest anciens."
+              "question": "丝绸之路 évoque :",
+              "type": "single_choice"
             },
             {
-              "id": 5,
-              "type": "single_choice",
-              "question": "故宫 à Pékin est :",
+              "correctAnswers": [0],
+              "explanation": "故 ancien et 宫 palais : résidence impériale.",
+              "id": "q5",
               "options": [
                 "La Cité interdite",
                 "Un stade olympique récent",
                 "Une usine",
                 "Un aéroport"
               ],
-              "correctAnswers": [0],
-              "explanation": "故 ancien et 宫 palais : résidence impériale."
+              "question": "故宫 à Pékin est :",
+              "type": "single_choice"
             },
             {
-              "id": 6,
-              "type": "single_choice",
-              "question": "兵马俑 se trouve près de :",
+              "correctAnswers": [0],
+              "explanation": "L'armée de terre cuite garde le mausolée près de Xi'an.",
+              "id": "q6",
               "options": ["Xi'an", "Paris", "Rome", "Le Caire"],
-              "correctAnswers": [0],
-              "explanation": "L'armée de terre cuite garde le mausolée près de Xi'an."
+              "question": "兵马俑 se trouve près de :",
+              "type": "single_choice"
             },
             {
-              "id": 7,
-              "type": "single_choice",
-              "question": "发明 désigne souvent :",
+              "correctAnswers": [0],
+              "explanation": "发 lancer et 明 clair : création technique ou scientifique.",
+              "id": "q7",
               "options": [
                 "Une invention",
                 "Une destruction",
                 "Un voyage",
                 "Un refus"
               ],
-              "correctAnswers": [0],
-              "explanation": "发 lancer et 明 clair : création technique ou scientifique."
+              "question": "发明 désigne souvent :",
+              "type": "single_choice"
             },
             {
-              "id": 8,
-              "type": "single_choice",
-              "question": "四大发明 inclut traditionnellement :",
+              "correctAnswers": [0],
+              "explanation": "Ces quatre innovations sont un repère culturel classique au lycée.",
+              "id": "q8",
               "options": [
                 "La poudre, le papier, la boussole, l'imprimerie",
                 "Le téléphone, Internet, la radio, la TV",
                 "Le vélo, la voiture, l'avion, le bateau",
                 "Uniquement la soie"
               ],
-              "correctAnswers": [0],
-              "explanation": "Ces quatre innovations sont un repère culturel classique au lycée."
+              "question": "四大发明 inclut traditionnellement :",
+              "type": "single_choice"
             },
             {
-              "id": 9,
-              "type": "single_choice",
-              "question": "历史 signifie :",
+              "correctAnswers": [0],
+              "explanation": "历 parcours et 史 registre : l'histoire.",
+              "id": "q9",
               "options": ["Histoire", "Géographie", "Musique", "Sport"],
-              "correctAnswers": [0],
-              "explanation": "历 parcours et 史 registre : l'histoire."
+              "question": "历史 signifie :",
+              "type": "single_choice"
             },
             {
-              "id": 10,
-              "type": "single_choice",
-              "question": "古代 signifie :",
+              "correctAnswers": [0],
+              "explanation": "古 ancien et 代 époque : les temps anciens.",
+              "id": "q10",
               "options": [
                 "Antiquité / temps ancien",
                 "Futur",
                 "Midi",
                 "Hier seulement"
               ],
-              "correctAnswers": [0],
-              "explanation": "古 ancien et 代 époque : les temps anciens."
+              "question": "古代 signifie :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Histoire en bref"
         },
         {
           "id": "q03",
-          "order": 3,
-          "title": "Pensée et valeurs",
           "questions": [
             {
-              "id": 1,
-              "type": "multiple_choice",
-              "question": "Confucius est lié à des idées de :",
+              "correctAnswers": [0, 1],
+              "explanation": "Confucius valorise les rites, la famille et l'étude.",
+              "id": "q1",
               "options": [
                 "Respect des aînés",
                 "Importance de l'éducation",
                 "Rejet total de la famille",
                 "Interdiction d'étudier"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Confucius valorise les rites, la famille et l'étude."
+              "question": "Confucius est lié à des idées de :",
+              "type": "multiple_choice"
             },
             {
-              "id": 2,
-              "type": "single_choice",
-              "question": "孔子 est :",
+              "correctAnswers": [0],
+              "explanation": "孔 est le nom de famille et 子 maître : Confucius.",
+              "id": "q2",
               "options": [
                 "Confucius",
                 "Mencius uniquement français",
                 "Un empereur du XXe siècle",
                 "Un dieu grec"
               ],
-              "correctAnswers": [0],
-              "explanation": "孔 est le nom de famille et 子 maître : Confucius."
+              "question": "孔子 est :",
+              "type": "single_choice"
             },
             {
-              "id": 3,
-              "type": "single_choice",
-              "question": "家庭 signifie :",
+              "correctAnswers": [0],
+              "explanation": "家 maison et 庭 cour : la famille.",
+              "id": "q3",
               "options": ["Famille", "École", "Gouvernement", "Armée"],
-              "correctAnswers": [0],
-              "explanation": "家 maison et 庭 cour : la famille."
+              "question": "家庭 signifie :",
+              "type": "single_choice"
             },
             {
-              "id": 4,
-              "type": "single_choice",
-              "question": "老师 est :",
+              "correctAnswers": [0],
+              "explanation": "老 vénérable et 师 maître : enseignant respecté.",
+              "id": "q4",
               "options": [
                 "Le professeur / maître",
                 "L'élève",
                 "Le directeur uniquement",
                 "Le médecin"
               ],
-              "correctAnswers": [0],
-              "explanation": "老 vénérable et 师 maître : enseignant respecté."
+              "question": "老师 est :",
+              "type": "single_choice"
             },
             {
-              "id": 5,
-              "type": "single_choice",
-              "question": "礼貌 renvoie à :",
+              "correctAnswers": [0],
+              "explanation": "礼 rite et 貌 apparence : comportement courtois.",
+              "id": "q5",
               "options": ["Politesse", "Violence", "Paresse", "Peur"],
-              "correctAnswers": [0],
-              "explanation": "礼 rite et 貌 apparence : comportement courtois."
+              "question": "礼貌 renvoie à :",
+              "type": "single_choice"
             },
             {
-              "id": 6,
-              "type": "single_choice",
-              "question": "和谐 signifie :",
+              "correctAnswers": [0],
+              "explanation": "和 harmonie et 谐 accord : équilibre social.",
+              "id": "q6",
               "options": ["Harmonie", "Guerre", "Bruit", "Solitude"],
-              "correctAnswers": [0],
-              "explanation": "和 harmonie et 谐 accord : équilibre social."
+              "question": "和谐 signifie :",
+              "type": "single_choice"
             },
             {
-              "id": 7,
-              "type": "single_choice",
-              "question": "传统 signifie :",
+              "correctAnswers": [0],
+              "explanation": "传 transmettre et 统 système : héritage culturel.",
+              "id": "q7",
               "options": ["Tradition", "Mode passagère", "Erreur", "Secret"],
-              "correctAnswers": [0],
-              "explanation": "传 transmettre et 统 système : héritage culturel."
+              "question": "传统 signifie :",
+              "type": "single_choice"
             },
             {
-              "id": 8,
-              "type": "single_choice",
-              "question": "现代 signifie :",
+              "correctAnswers": [0],
+              "explanation": "现 présent et 代 époque : époque moderne.",
+              "id": "q8",
               "options": ["Moderne", "Médiéval", "Préhistorique", "Imaginaire"],
-              "correctAnswers": [0],
-              "explanation": "现 présent et 代 époque : époque moderne."
+              "question": "现代 signifie :",
+              "type": "single_choice"
             },
             {
-              "id": 9,
-              "type": "single_choice",
-              "question": "思想 signifie :",
+              "correctAnswers": [0],
+              "explanation": "思 réfléchir et 想 imaginer : la pensée.",
+              "id": "q9",
               "options": ["Pensée / idée", "Couleur", "Vitesse", "Poids"],
-              "correctAnswers": [0],
-              "explanation": "思 réfléchir et 想 imaginer : la pensée."
+              "question": "思想 signifie :",
+              "type": "single_choice"
             },
             {
-              "id": 10,
-              "type": "single_choice",
-              "question": "En première, étudier Confucius sert surtout à :",
+              "correctAnswers": [0],
+              "explanation": "Confucius éclaire familles, école et rites encore présents.",
+              "id": "q10",
               "options": [
                 "Comprendre des valeurs qui structurent la société chinoise",
                 "Apprendre uniquement des dates sans contexte",
                 "Remplacer l'étude de la langue",
                 "Nier la diversité régionale"
               ],
-              "correctAnswers": [0],
-              "explanation": "Confucius éclaire familles, école et rites encore présents."
+              "question": "En première, étudier Confucius sert surtout à :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Pensée et valeurs"
         },
         {
           "id": "q04",
-          "order": 4,
-          "title": "Fêtes et calendrier",
           "questions": [
             {
-              "id": 1,
-              "type": "multiple_choice",
-              "question": "Le Nouvel An chinois (春节) implique souvent :",
+              "correctAnswers": [0, 1],
+              "explanation": "春节 mêle retrouvailles familiales et symboles de chance.",
+              "id": "q1",
               "options": [
                 "Retour en famille",
                 "Couleurs rouges et lumières",
                 "Ignorer les ancêtres",
                 "Un calendrier uniquement grégorien fixe"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "春节 mêle retrouvailles familiales et symboles de chance."
+              "question": "Le Nouvel An chinois (春节) implique souvent :",
+              "type": "multiple_choice"
             },
             {
-              "id": 2,
-              "type": "single_choice",
-              "question": "春节 est :",
+              "correctAnswers": [0],
+              "explanation": "春 printemps et 节 fête : début de l'année lunaire.",
+              "id": "q2",
               "options": [
                 "La fête du Nouvel An lunaire",
                 "Noël",
                 "Halloween",
                 "Pâques"
               ],
-              "correctAnswers": [0],
-              "explanation": "春 printemps et 节 fête : début de l'année lunaire."
+              "question": "春节 est :",
+              "type": "single_choice"
             },
             {
-              "id": 3,
-              "type": "single_choice",
-              "question": "红包 est :",
+              "correctAnswers": [0],
+              "explanation": "红 rouge et 包 enveloppe : cadeau monétaire de bon augure.",
+              "id": "q3",
               "options": [
                 "Une enveloppe rouge avec de l'argent",
                 "Un chapeau vert",
                 "Un billet de train",
                 "Un devoir"
               ],
-              "correctAnswers": [0],
-              "explanation": "红 rouge et 包 enveloppe : cadeau monétaire de bon augure."
+              "question": "红包 est :",
+              "type": "single_choice"
             },
             {
-              "id": 4,
-              "type": "single_choice",
-              "question": "中秋节 concerne :",
+              "correctAnswers": [0],
+              "explanation": "中秋 est au milieu de l'automne, liée à la pleine lune.",
+              "id": "q4",
               "options": [
                 "La fête de la Lune / mi-automne",
                 "Le premier jour d'été",
                 "Un examen scolaire",
                 "Le carnaval brésilien"
               ],
-              "correctAnswers": [0],
-              "explanation": "中秋 est au milieu de l'automne, liée à la pleine lune."
+              "question": "中秋节 concerne :",
+              "type": "single_choice"
             },
             {
-              "id": 5,
-              "type": "single_choice",
-              "question": "月饼 est :",
+              "correctAnswers": [0],
+              "explanation": "月 lune et 饼 galette : pâtisserie traditionnelle.",
+              "id": "q5",
               "options": [
                 "Gâteau de lune",
                 "Soupe de nouilles",
                 "Thé vert seul",
                 "Riz frit"
               ],
-              "correctAnswers": [0],
-              "explanation": "月 lune et 饼 galette : pâtisserie traditionnelle."
+              "question": "月饼 est :",
+              "type": "single_choice"
             },
             {
-              "id": 6,
-              "type": "single_choice",
-              "question": "端午节 évoque :",
+              "correctAnswers": [0],
+              "explanation": "端午 commémore Qu Yuan avec courses de bateaux-dragons.",
+              "id": "q6",
               "options": [
                 "La fête des bateaux-dragons",
                 "La Saint-Valentin",
                 "Le jour de l'an grégorien",
                 "La rentrée scolaire française"
               ],
-              "correctAnswers": [0],
-              "explanation": "端午 commémore Qu Yuan avec courses de bateaux-dragons."
+              "question": "端午节 évoque :",
+              "type": "single_choice"
             },
             {
-              "id": 7,
-              "type": "single_choice",
-              "question": "农历 désigne :",
+              "correctAnswers": [0],
+              "explanation": "农 agricole et 历 calendrier : calendrier luni-solaire.",
+              "id": "q7",
               "options": [
                 "Le calendrier lunaire traditionnel",
                 "Le calendrier républicain",
                 "L'heure d'été",
                 "Le fuseau UTC"
               ],
-              "correctAnswers": [0],
-              "explanation": "农 agricole et 历 calendrier : calendrier luni-solaire."
+              "question": "农历 désigne :",
+              "type": "single_choice"
             },
             {
-              "id": 8,
-              "type": "single_choice",
-              "question": "过年 signifie :",
+              "correctAnswers": [0],
+              "explanation": "过 traverser et 年 année : célébrer le Nouvel An.",
+              "id": "q8",
               "options": [
                 "Passer le Nouvel An",
                 "Passer un examen",
                 "Voyager seul",
                 "Déménager"
               ],
-              "correctAnswers": [0],
-              "explanation": "过 traverser et 年 année : célébrer le Nouvel An."
+              "question": "过年 signifie :",
+              "type": "single_choice"
             },
             {
-              "id": 9,
-              "type": "single_choice",
-              "question": "祝福 signifie :",
+              "correctAnswers": [0],
+              "explanation": "祝 prier pour et 福 bonheur : formule de vœux.",
+              "id": "q9",
               "options": [
                 "Souhaiter bonheur / bénédiction",
                 "Interdire",
                 "Mentir",
                 "Oublier"
               ],
-              "correctAnswers": [0],
-              "explanation": "祝 prier pour et 福 bonheur : formule de vœux."
+              "question": "祝福 signifie :",
+              "type": "single_choice"
             },
             {
-              "id": 10,
-              "type": "single_choice",
-              "question": "En classe, comparer 春节 et Noël permet de :",
+              "correctAnswers": [0],
+              "explanation": "Comparer les fêtes développe la compétence culturelle.",
+              "id": "q10",
               "options": [
                 "Voir des rituels familiaux et symboliques communs et différents",
                 "Prouver que les cultures sont identiques",
                 "Éviter toute réflexion interculturelle",
                 "Supprimer le calendrier lunaire"
               ],
-              "correctAnswers": [0],
-              "explanation": "Comparer les fêtes développe la compétence culturelle."
+              "question": "En classe, comparer 春节 et Noël permet de :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Fêtes et calendrier"
         },
         {
           "id": "q05",
-          "order": 5,
-          "title": "Art et patrimoine",
           "questions": [
             {
-              "id": 1,
-              "type": "multiple_choice",
-              "question": "La calligraphie chinoise est :",
+              "correctAnswers": [0, 1],
+              "explanation": "书法 allie discipline, esthétique et culture littéraire.",
+              "id": "q1",
               "options": [
                 "Art de l'écriture au pinceau",
                 "Patrimoine esthétique majeur",
                 "Uniquement de l'imprimerie numérique",
                 "Interdite au lycée"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "书法 allie discipline, esthétique et culture littéraire."
+              "question": "La calligraphie chinoise est :",
+              "type": "multiple_choice"
             },
             {
-              "id": 2,
-              "type": "single_choice",
-              "question": "书法 signifie :",
+              "correctAnswers": [0],
+              "explanation": "书 écrire et 法 méthode : art calligraphique.",
+              "id": "q2",
               "options": [
                 "Calligraphie",
                 "Cuisine",
                 "Architecture",
                 "Natation"
               ],
-              "correctAnswers": [0],
-              "explanation": "书 écrire et 法 méthode : art calligraphique."
+              "question": "书法 signifie :",
+              "type": "single_choice"
             },
             {
-              "id": 3,
-              "type": "single_choice",
-              "question": "中国画 désigne :",
+              "correctAnswers": [0],
+              "explanation": "中国 Chine et 画 peinture : arts picturaux classiques.",
+              "id": "q3",
               "options": [
                 "La peinture chinoise traditionnelle",
                 "La photo numérique",
                 "La bande dessinée franco-belge",
                 "La sculpture grecque"
               ],
-              "correctAnswers": [0],
-              "explanation": "中国 Chine et 画 peinture : arts picturaux classiques."
+              "question": "中国画 désigne :",
+              "type": "single_choice"
             },
             {
-              "id": 4,
-              "type": "single_choice",
-              "question": "京剧 est :",
+              "correctAnswers": [0],
+              "explanation": "京 Pékin et 剧 théâtre : opéra traditionnel.",
+              "id": "q4",
               "options": [
                 "L'opéra de Pékin",
                 "Un jeu vidéo",
                 "Un sport de ballon",
                 "Une marque de voiture"
               ],
-              "correctAnswers": [0],
-              "explanation": "京 Pékin et 剧 théâtre : opéra traditionnel."
+              "question": "京剧 est :",
+              "type": "single_choice"
             },
             {
-              "id": 5,
-              "type": "single_choice",
-              "question": "音乐 signifie :",
+              "correctAnswers": [0],
+              "explanation": "音 son et 乐 plaisir : musique.",
+              "id": "q5",
               "options": ["Musique", "Peinture", "Sculpture", "Jardinage"],
-              "correctAnswers": [0],
-              "explanation": "音 son et 乐 plaisir : musique."
+              "question": "音乐 signifie :",
+              "type": "single_choice"
             },
             {
-              "id": 6,
-              "type": "single_choice",
-              "question": "功夫 évoque souvent :",
+              "correctAnswers": [0],
+              "explanation": "功夫 désigne le travail martial et la discipline.",
+              "id": "q6",
               "options": [
                 "Arts martiaux chinois",
                 "Pâtisserie",
                 "Poésie uniquement",
                 "Astronomie"
               ],
-              "correctAnswers": [0],
-              "explanation": "功夫 désigne le travail martial et la discipline."
+              "question": "功夫 évoque souvent :",
+              "type": "single_choice"
             },
             {
-              "id": 7,
-              "type": "single_choice",
-              "question": "遗产 dans 文化遗产 signifie :",
+              "correctAnswers": [0],
+              "explanation": "文化 culture et 遗产 héritage : patrimoine culturel.",
+              "id": "q7",
               "options": ["Patrimoine", "Dette", "Frontière", "Usine"],
-              "correctAnswers": [0],
-              "explanation": "文化 culture et 遗产 héritage : patrimoine culturel."
+              "question": "遗产 dans 文化遗产 signifie :",
+              "type": "single_choice"
             },
             {
-              "id": 8,
-              "type": "single_choice",
-              "question": "博物馆 est :",
+              "correctAnswers": [0],
+              "explanation": "博 vaste et 物 objet : lieu de conservation.",
+              "id": "q8",
               "options": ["Musée", "Maison", "Marché", "Gare"],
-              "correctAnswers": [0],
-              "explanation": "博 vaste et 物 objet : lieu de conservation."
+              "question": "博物馆 est :",
+              "type": "single_choice"
             },
             {
-              "id": 9,
-              "type": "single_choice",
-              "question": "古代建筑 renvoie à :",
+              "correctAnswers": [0],
+              "explanation": "建筑 construction : temples, palais, ponts historiques.",
+              "id": "q9",
               "options": [
                 "Architecture ancienne",
                 "Mode contemporaine",
                 "Publicité",
                 "Météo"
               ],
-              "correctAnswers": [0],
-              "explanation": "建筑 construction : temples, palais, ponts historiques."
+              "question": "古代建筑 renvoie à :",
+              "type": "single_choice"
             },
             {
-              "id": 10,
-              "type": "single_choice",
-              "question": "Protéger le patrimoine, c'est :",
+              "correctAnswers": [0],
+              "explanation": "Le patrimoine relie passé et présent pour les générations futures.",
+              "id": "q10",
               "options": [
                 "Préserver mémoire et identité culturelle",
                 "Détruire les vieux objets",
                 "Interdire les musées",
                 "Oublier l'histoire"
               ],
-              "correctAnswers": [0],
-              "explanation": "Le patrimoine relie passé et présent pour les générations futures."
+              "question": "Protéger le patrimoine, c'est :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Art et patrimoine"
         },
         {
           "id": "q06",
-          "order": 6,
-          "title": "Gastronomie et quotidien",
           "questions": [
             {
-              "id": 1,
-              "type": "multiple_choice",
-              "question": "La cuisine chinoise se caractérise par :",
+              "correctAnswers": [0, 1],
+              "explanation": "North-south et provinces offrent des styles très variés.",
+              "id": "q1",
               "options": [
                 "Grande diversité régionale",
                 "Usage du riz ou des nouilles selon les zones",
                 "Un seul plat identique partout",
                 "Absence de légumes"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "North-south et provinces offrent des styles très variés."
+              "question": "La cuisine chinoise se caractérise par :",
+              "type": "multiple_choice"
             },
             {
-              "id": 2,
-              "type": "single_choice",
-              "question": "茶 signifie :",
+              "correctAnswers": [0],
+              "explanation": "茶 désigne le thé, boisson centrale dans la société.",
+              "id": "q2",
               "options": ["Thé", "Café", "Lait", "Jus d'orange"],
-              "correctAnswers": [0],
-              "explanation": "茶 désigne le thé, boisson centrale dans la société."
+              "question": "茶 signifie :",
+              "type": "single_choice"
             },
             {
-              "id": 3,
-              "type": "single_choice",
-              "question": "筷子 sont :",
+              "correctAnswers": [0],
+              "explanation": "筷子 sont les baguettes pour manger.",
+              "id": "q3",
               "options": ["Baguettes", "Fourchettes", "Couteaux", "Cuillères"],
-              "correctAnswers": [0],
-              "explanation": "筷子 sont les baguettes pour manger."
+              "question": "筷子 sont :",
+              "type": "single_choice"
             },
             {
-              "id": 4,
-              "type": "single_choice",
-              "question": "饺子 sont :",
+              "correctAnswers": [0],
+              "explanation": "饺子, jiaozi, sont des raviolis, symboles du Nouvel An.",
+              "id": "q4",
               "options": [
                 "Raviolis bouillis ou vapeur",
                 "Crêpes sucrées",
                 "Pizza",
                 "Sushi"
               ],
-              "correctAnswers": [0],
-              "explanation": "饺子, jiaozi, sont des raviolis, symboles du Nouvel An."
+              "question": "饺子 sont :",
+              "type": "single_choice"
             },
             {
-              "id": 5,
-              "type": "single_choice",
-              "question": "北京烤鸭 est :",
+              "correctAnswers": [0],
+              "explanation": "Plat emblématique de la cuisine du Nord.",
+              "id": "q5",
               "options": [
                 "Canard laqué de Pékin",
                 "Soupe de tomates",
                 "Salade",
                 "Glace"
               ],
-              "correctAnswers": [0],
-              "explanation": "Plat emblématique de la cuisine du Nord."
+              "question": "北京烤鸭 est :",
+              "type": "single_choice"
             },
             {
-              "id": 6,
-              "type": "single_choice",
-              "question": "味道 signifie :",
+              "correctAnswers": [0],
+              "explanation": "味 saveur et 道 voie : sensation gustative.",
+              "id": "q6",
               "options": ["Goût", "Couleur", "Forme", "Prix"],
-              "correctAnswers": [0],
-              "explanation": "味 saveur et 道 voie : sensation gustative."
+              "question": "味道 signifie :",
+              "type": "single_choice"
             },
             {
-              "id": 7,
-              "type": "single_choice",
-              "question": "餐厅 est :",
+              "correctAnswers": [0],
+              "explanation": "餐 repas et 厅 salle : lieu pour manger.",
+              "id": "q7",
               "options": ["Restaurant", "Bibliothèque", "Parc", "Banque"],
-              "correctAnswers": [0],
-              "explanation": "餐 repas et 厅 salle : lieu pour manger."
+              "question": "餐厅 est :",
+              "type": "single_choice"
             },
             {
-              "id": 8,
-              "type": "single_choice",
-              "question": "请客 signifie :",
+              "correctAnswers": [0],
+              "explanation": "请客 exprime l'hospitalité en offrant un repas.",
+              "id": "q8",
               "options": [
                 "Inviter à manger / offrir le repas",
                 "Refuser de payer",
                 "Cuisiner seul sans partager",
                 "Fermer le restaurant"
               ],
-              "correctAnswers": [0],
-              "explanation": "请客 exprime l'hospitalité en offrant un repas."
+              "question": "请客 signifie :",
+              "type": "single_choice"
             },
             {
-              "id": 9,
-              "type": "single_choice",
-              "question": "南北差异 évoque :",
+              "correctAnswers": [0],
+              "explanation": "南 sud et 北 nord : contrastes culturels et culinaires.",
+              "id": "q9",
               "options": [
                 "Différences entre Nord et Sud",
                 "Identité strictement identique partout",
                 "Uniquement la météo en Europe",
                 "La frontière franco-allemande"
               ],
-              "correctAnswers": [0],
-              "explanation": "南 sud et 北 nord : contrastes culturels et culinaires."
+              "question": "南北差异 évoque :",
+              "type": "single_choice"
             },
             {
-              "id": 10,
-              "type": "single_choice",
-              "question": "Parler cuisine en cours de chinois permet :",
+              "correctAnswers": [0],
+              "explanation": "La gastronomie est un vecteur concret de civilisation.",
+              "id": "q10",
               "options": [
                 "Relier langue, culture et vécu quotidien",
                 "Éviter tout vocabulaire",
                 "Remplacer la grammaire",
                 "Ignorer les régions"
               ],
-              "correctAnswers": [0],
-              "explanation": "La gastronomie est un vecteur concret de civilisation."
+              "question": "Parler cuisine en cours de chinois permet :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Gastronomie et quotidien"
         },
         {
           "id": "q07",
-          "order": 7,
-          "title": "Société contemporaine",
           "questions": [
             {
-              "id": 1,
-              "type": "multiple_choice",
-              "question": "La Chine contemporaine combine :",
+              "correctAnswers": [0, 1],
+              "explanation": "Métropoles dynamiques coexistent avec traditions et campagnes.",
+              "id": "q1",
               "options": [
                 "Héritage traditionnel",
                 "Modernisation urbaine et technologique",
                 "Absence totale de villes",
                 "Uniquement la vie agricole sans changement"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Métropoles dynamiques coexistent avec traditions et campagnes."
+              "question": "La Chine contemporaine combine :",
+              "type": "multiple_choice"
             },
             {
-              "id": 2,
-              "type": "single_choice",
-              "question": "人口 signifie :",
-              "options": ["Population", "Climat", "Monnaie", "Religion unique"],
               "correctAnswers": [0],
-              "explanation": "人 personnes et 口 bouches : population."
+              "explanation": "人 personnes et 口 bouches : population.",
+              "id": "q2",
+              "options": ["Population", "Climat", "Monnaie", "Religion unique"],
+              "question": "人口 signifie :",
+              "type": "single_choice"
             },
             {
-              "id": 3,
-              "type": "single_choice",
-              "question": "发展 signifie :",
+              "correctAnswers": [0],
+              "explanation": "发 lancer et 展 déployer : croissance.",
+              "id": "q3",
               "options": [
                 "Développement",
                 "Régression",
                 "Silence",
                 "Fermeture"
               ],
-              "correctAnswers": [0],
-              "explanation": "发 lancer et 展 déployer : croissance."
+              "question": "发展 signifie :",
+              "type": "single_choice"
             },
             {
-              "id": 4,
-              "type": "single_choice",
-              "question": "经济 est :",
+              "correctAnswers": [0],
+              "explanation": "经 gérer et 济 traverser : activité économique.",
+              "id": "q4",
               "options": ["Économie", "Poésie", "Sport", "Musée"],
-              "correctAnswers": [0],
-              "explanation": "经 gérer et 济 traverser : activité économique."
+              "question": "经济 est :",
+              "type": "single_choice"
             },
             {
-              "id": 5,
-              "type": "single_choice",
-              "question": "科技 signifie :",
+              "correctAnswers": [0],
+              "explanation": "科 science et 技 technique : innovation.",
+              "id": "q5",
               "options": [
                 "Science et technologie",
                 "Agriculture seule",
                 "Artisanat du Moyen Âge",
                 "Théâtre"
               ],
-              "correctAnswers": [0],
-              "explanation": "科 science et 技 technique : innovation."
+              "question": "科技 signifie :",
+              "type": "single_choice"
             },
             {
-              "id": 6,
-              "type": "single_choice",
-              "question": "互联网 désigne :",
+              "correctAnswers": [0],
+              "explanation": "互 mutuel et 联网 réseau : internet.",
+              "id": "q6",
               "options": [
                 "Internet",
                 "Chemin de fer uniquement",
                 "Télégramme",
                 "Carte papier"
               ],
-              "correctAnswers": [0],
-              "explanation": "互 mutuel et 联网 réseau : internet."
+              "question": "互联网 désigne :",
+              "type": "single_choice"
             },
             {
-              "id": 7,
-              "type": "single_choice",
-              "question": "手机 est :",
+              "correctAnswers": [0],
+              "explanation": "手 main et 机 appareil : mobile.",
+              "id": "q7",
               "options": [
                 "Téléphone portable",
                 "Télévision",
                 "Radio",
                 "Horloge solaire"
               ],
-              "correctAnswers": [0],
-              "explanation": "手 main et 机 appareil : mobile."
+              "question": "手机 est :",
+              "type": "single_choice"
             },
             {
-              "id": 8,
-              "type": "single_choice",
-              "question": "环境 signifie :",
+              "correctAnswers": [0],
+              "explanation": "环 entourer et 境 limite : milieu naturel.",
+              "id": "q8",
               "options": [
                 "Environnement",
                 "Histoire",
                 "Grammaire",
                 "Calligraphie"
               ],
-              "correctAnswers": [0],
-              "explanation": "环 entourer et 境 limite : milieu naturel."
+              "question": "环境 signifie :",
+              "type": "single_choice"
             },
             {
-              "id": 9,
-              "type": "single_choice",
-              "question": "变化 signifie :",
+              "correctAnswers": [0],
+              "explanation": "变 transformer et 化 devenir : évolution.",
+              "id": "q9",
               "options": ["Changement", "Immobilité", "Copie", "Erreur"],
-              "correctAnswers": [0],
-              "explanation": "变 transformer et 化 devenir : évolution."
+              "question": "变化 signifie :",
+              "type": "single_choice"
             },
             {
-              "id": 10,
-              "type": "single_choice",
-              "question": "Comprendre la Chine d'aujourd'hui implique :",
+              "correctAnswers": [0],
+              "explanation": "Une approche équilibrée évite les stéréotypes.",
+              "id": "q10",
               "options": [
                 "Relier modernité et traditions",
                 "Réduire le pays à un cliché",
                 "Ignorer la diversité interne",
                 "Ne regarder que les statistiques"
               ],
-              "correctAnswers": [0],
-              "explanation": "Une approche équilibrée évite les stéréotypes."
+              "question": "Comprendre la Chine d'aujourd'hui implique :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Société contemporaine"
         },
         {
           "id": "q08",
-          "order": 8,
-          "title": "Langue et écriture",
           "questions": [
             {
-              "id": 1,
-              "type": "multiple_choice",
-              "question": "L'écriture chinoise se repère par :",
+              "correctAnswers": [0, 1],
+              "explanation": "Chaque caractère porte du sens ; le pinyin aide à parler.",
+              "id": "q1",
               "options": [
                 "Des caractères logographiques",
                 "Le pinyin pour la prononciation",
                 "Un alphabet de 26 lettres obligatoire pour écrire",
                 "L'absence de tons"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Chaque caractère porte du sens ; le pinyin aide à parler."
+              "question": "L'écriture chinoise se repère par :",
+              "type": "multiple_choice"
             },
             {
-              "id": 2,
-              "type": "single_choice",
-              "question": "简体字 désigne :",
+              "correctAnswers": [0],
+              "explanation": "简体 est la forme simplifiée en usage continental.",
+              "id": "q2",
               "options": [
                 "Caractères simplifiés",
                 "Caractères égyptiens",
                 "Chiffres romains",
                 "Cyrillique"
               ],
-              "correctAnswers": [0],
-              "explanation": "简体 est la forme simplifiée en usage continental."
+              "question": "简体字 désigne :",
+              "type": "single_choice"
             },
             {
-              "id": 3,
-              "type": "single_choice",
-              "question": "繁体字 sont :",
+              "correctAnswers": [0],
+              "explanation": "繁 complexe : formes utilisées à Taiwan, Hong Kong, etc.",
+              "id": "q3",
               "options": [
                 "Caractères traditionnels",
                 "Emojis",
                 "Notes de musique",
                 "Signes mathématiques"
               ],
-              "correctAnswers": [0],
-              "explanation": "繁 complexe : formes utilisées à Taiwan, Hong Kong, etc."
+              "question": "繁体字 sont :",
+              "type": "single_choice"
             },
             {
-              "id": 4,
-              "type": "single_choice",
-              "question": "拼音 est :",
+              "correctAnswers": [0],
+              "explanation": "拼 assembler et 音 son : romanisation officielle.",
+              "id": "q4",
               "options": [
                 "Transcription phonétique latine",
                 "Un dialecte",
                 "Une monnaie",
                 "Un plat"
               ],
-              "correctAnswers": [0],
-              "explanation": "拼 assembler et 音 son : romanisation officielle."
+              "question": "拼音 est :",
+              "type": "single_choice"
             },
             {
-              "id": 5,
-              "type": "single_choice",
-              "question": "声调 en mandarin :",
+              "correctAnswers": [0],
+              "explanation": "Quatre tons principaux distinguent des mots homophones.",
+              "id": "q5",
               "options": [
                 "Modifient le sens des syllabes",
                 "Sont décoratifs sans effet",
                 "N'existent qu'en français",
                 "Remplacent les caractères"
               ],
-              "correctAnswers": [0],
-              "explanation": "Quatre tons principaux distinguent des mots homophones."
+              "question": "声调 en mandarin :",
+              "type": "single_choice"
             },
             {
-              "id": 6,
-              "type": "single_choice",
-              "question": "部首 aide à :",
+              "correctAnswers": [0],
+              "explanation": "Le radical est un repère pour retrouver un caractère.",
+              "id": "q6",
               "options": [
                 "Classer les caractères dans le dictionnaire",
                 "Compter en euros",
                 "Lire le latin",
                 "Choisir un métro"
               ],
-              "correctAnswers": [0],
-              "explanation": "Le radical est un repère pour retrouver un caractère."
+              "question": "部首 aide à :",
+              "type": "single_choice"
             },
             {
-              "id": 7,
-              "type": "single_choice",
-              "question": "笔画 signifie :",
+              "correctAnswers": [0],
+              "explanation": "笔 pinceau et 画 trait : ordre et nombre de traits.",
+              "id": "q7",
               "options": [
                 "Traits du caractère",
                 "Paragraphes",
                 "Pages",
                 "Chapitres"
               ],
-              "correctAnswers": [0],
-              "explanation": "笔 pinceau et 画 trait : ordre et nombre de traits."
+              "question": "笔画 signifie :",
+              "type": "single_choice"
             },
             {
-              "id": 8,
-              "type": "single_choice",
-              "question": "中文 signifie :",
+              "correctAnswers": [0],
+              "explanation": "中 Chine et 文 langue écrite : le chinois.",
+              "id": "q8",
               "options": [
                 "Langue chinoise",
                 "Langue anglaise",
                 "Langue arabe",
                 "Langue russe"
               ],
-              "correctAnswers": [0],
-              "explanation": "中 Chine et 文 langue écrite : le chinois."
+              "question": "中文 signifie :",
+              "type": "single_choice"
             },
             {
-              "id": 9,
-              "type": "single_choice",
-              "question": "翻译 signifie :",
+              "correctAnswers": [0],
+              "explanation": "翻 retourner et 译 interpréter : traduction.",
+              "id": "q9",
               "options": ["Traduire", "Effacer", "Chanter", "Peindre"],
-              "correctAnswers": [0],
-              "explanation": "翻 retourner et 译 interpréter : traduction."
+              "question": "翻译 signifie :",
+              "type": "single_choice"
             },
             {
-              "id": 10,
-              "type": "single_choice",
-              "question": "En première, lier caractère et culture, c'est :",
+              "correctAnswers": [0],
+              "explanation": "Les caractères relient langue et civilisation.",
+              "id": "q10",
               "options": [
                 "Voir comment l'écriture porte histoire et sens",
                 "Apprendre sans contexte",
                 "Refuser le pinyin",
                 "Copier sans lire"
               ],
-              "correctAnswers": [0],
-              "explanation": "Les caractères relient langue et civilisation."
+              "question": "En première, lier caractère et culture, c'est :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Langue et écriture"
         },
         {
           "id": "q09",
-          "order": 9,
-          "title": "Échanges France-Chine",
           "questions": [
             {
-              "id": 1,
-              "type": "multiple_choice",
-              "question": "Les relations France-Chine au lycée peuvent passer par :",
+              "correctAnswers": [0, 1],
+              "explanation": "Échanges et lectures traduites enrichissent la compétence culturelle.",
+              "id": "q1",
               "options": [
                 "Échanges scolaires ou projets",
                 "Découverte d'œuvres traduites",
                 "Négation de toute différence culturelle",
                 "Interdiction de parler chinois"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Échanges et lectures traduites enrichissent la compétence culturelle."
+              "question": "Les relations France-Chine au lycée peuvent passer par :",
+              "type": "multiple_choice"
             },
             {
-              "id": 2,
-              "type": "single_choice",
-              "question": "法国 est :",
+              "correctAnswers": [0],
+              "explanation": "法 loi/civilisation et 国 pays : France.",
+              "id": "q2",
               "options": ["La France", "La Chine", "L'Italie", "L'Espagne"],
-              "correctAnswers": [0],
-              "explanation": "法 loi/civilisation et 国 pays : France."
+              "question": "法国 est :",
+              "type": "single_choice"
             },
             {
-              "id": 3,
-              "type": "single_choice",
-              "question": "朋友 signifie :",
+              "correctAnswers": [0],
+              "explanation": "朋 et 友 ensemble désignent l'amitié.",
+              "id": "q3",
               "options": ["Ami", "Ennemi", "Professeur", "Vendeur"],
-              "correctAnswers": [0],
-              "explanation": "朋 et 友 ensemble désignent l'amitié."
+              "question": "朋友 signifie :",
+              "type": "single_choice"
             },
             {
-              "id": 4,
-              "type": "single_choice",
-              "question": "交流 signifie :",
+              "correctAnswers": [0],
+              "explanation": "交 croiser et 流 couler : interaction.",
+              "id": "q4",
               "options": [
                 "Échange / communication",
                 "Guerre",
                 "Silence",
                 "Fuite"
               ],
-              "correctAnswers": [0],
-              "explanation": "交 croiser et 流 couler : interaction."
+              "question": "交流 signifie :",
+              "type": "single_choice"
             },
             {
-              "id": 5,
-              "type": "single_choice",
-              "question": "合作 signifie :",
+              "correctAnswers": [0],
+              "explanation": "合 réunir et 作 agir : travailler ensemble.",
+              "id": "q5",
               "options": [
                 "Coopération",
                 "Concurrence seule",
                 "Isolement",
                 "Refus"
               ],
-              "correctAnswers": [0],
-              "explanation": "合 réunir et 作 agir : travailler ensemble."
+              "question": "合作 signifie :",
+              "type": "single_choice"
             },
             {
-              "id": 6,
-              "type": "single_choice",
-              "question": "留学 signifie :",
+              "correctAnswers": [0],
+              "explanation": "留 rester et 学 étudier : séjour d'études.",
+              "id": "q6",
               "options": [
                 "Étudier à l'étranger",
                 "Dormir en classe",
                 "Quitter l'école définitivement",
                 "Refuser les langues"
               ],
-              "correctAnswers": [0],
-              "explanation": "留 rester et 学 étudier : séjour d'études."
+              "question": "留学 signifie :",
+              "type": "single_choice"
             },
             {
-              "id": 7,
-              "type": "single_choice",
-              "question": "签证 est :",
+              "correctAnswers": [0],
+              "explanation": "签 signer et 证 certificat : autorisation de voyage.",
+              "id": "q7",
               "options": [
                 "Visa",
                 "Billet de métro",
                 "Carte bibliothèque",
                 "Diplôme"
               ],
-              "correctAnswers": [0],
-              "explanation": "签 signer et 证 certificat : autorisation de voyage."
+              "question": "签证 est :",
+              "type": "single_choice"
             },
             {
-              "id": 8,
-              "type": "single_choice",
-              "question": "参观 signifie :",
+              "correctAnswers": [0],
+              "explanation": "参 joindre et 观 regarder : visite guidée ou libre.",
+              "id": "q8",
               "options": ["Visiter", "Cacher", "Vendre", "Détruire"],
-              "correctAnswers": [0],
-              "explanation": "参 joindre et 观 regarder : visite guidée ou libre."
+              "question": "参观 signifie :",
+              "type": "single_choice"
             },
             {
-              "id": 9,
-              "type": "single_choice",
-              "question": "了解 signifie :",
+              "correctAnswers": [0],
+              "explanation": "了 achever et 解 dénouer : saisir un sujet.",
+              "id": "q9",
               "options": [
                 "Comprendre / connaître",
                 "Oublier",
                 "Critiquer sans lire",
                 "Refuser"
               ],
-              "correctAnswers": [0],
-              "explanation": "了 achever et 解 dénouer : saisir un sujet."
+              "question": "了解 signifie :",
+              "type": "single_choice"
             },
             {
-              "id": 10,
-              "type": "single_choice",
-              "question": "Un repère de civilisation en échange scolaire sert à :",
+              "correctAnswers": [0],
+              "explanation": "Connaître des repères facilite le respect mutuel.",
+              "id": "q10",
               "options": [
                 "Éviter les malentendus et respecter l'autre",
                 "Imposer une seule culture",
                 "Ignorer les règles locales",
                 "Refuser le dialogue"
               ],
-              "correctAnswers": [0],
-              "explanation": "Connaître des repères facilite le respect mutuel."
+              "question": "Un repère de civilisation en échange scolaire sert à :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Échanges France-Chine"
         },
         {
           "id": "q10",
-          "order": 10,
-          "title": "Synthèse civilisation",
           "questions": [
             {
-              "id": 1,
-              "type": "multiple_choice",
-              "question": "Pour présenter un repère de civilisation en oral, tu peux :",
+              "correctAnswers": [0, 1],
+              "explanation": "Nom bilingue et pertinence culturelle structurent l'exposé.",
+              "id": "q1",
               "options": [
                 "Nommer le repère en chinois et en français",
                 "Expliquer pourquoi il est significatif",
                 "Réciter sans lien avec la culture",
                 "Oublier toute illustration concrète"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Nom bilingue et pertinence culturelle structurent l'exposé."
+              "question": "Pour présenter un repère de civilisation en oral, tu peux :",
+              "type": "multiple_choice"
             },
             {
-              "id": 2,
-              "type": "single_choice",
-              "question": "世界 signifie :",
+              "correctAnswers": [0],
+              "explanation": "世 génération et 界 limite : le monde.",
+              "id": "q2",
               "options": ["Monde", "Ville", "Quartier", "Maison"],
-              "correctAnswers": [0],
-              "explanation": "世 génération et 界 limite : le monde."
+              "question": "世界 signifie :",
+              "type": "single_choice"
             },
             {
-              "id": 3,
-              "type": "single_choice",
-              "question": "不同 signifie :",
+              "correctAnswers": [0],
+              "explanation": "不 pas et 同 même : différence.",
+              "id": "q3",
               "options": ["Différent", "Identique", "Proche", "Facile"],
-              "correctAnswers": [0],
-              "explanation": "不 pas et 同 même : différence."
+              "question": "不同 signifie :",
+              "type": "single_choice"
             },
             {
-              "id": 4,
-              "type": "single_choice",
-              "question": "相同 signifie :",
+              "correctAnswers": [0],
+              "explanation": "相 mutuel et 同 même : points communs.",
+              "id": "q4",
               "options": ["Identique / similaire", "Opposé", "Rare", "Cher"],
-              "correctAnswers": [0],
-              "explanation": "相 mutuel et 同 même : points communs."
+              "question": "相同 signifie :",
+              "type": "single_choice"
             },
             {
-              "id": 5,
-              "type": "single_choice",
-              "question": "尊重 signifie :",
+              "correctAnswers": [0],
+              "explanation": "尊 honorer et 重 prendre au sérieux : respect.",
+              "id": "q5",
               "options": ["Respecter", "Moquer", "Ignorer", "Copier"],
-              "correctAnswers": [0],
-              "explanation": "尊 honorer et 重 prendre au sérieux : respect."
+              "question": "尊重 signifie :",
+              "type": "single_choice"
             },
             {
-              "id": 6,
-              "type": "single_choice",
-              "question": "多元 signifie :",
+              "correctAnswers": [0],
+              "explanation": "多 multiple et 元 élément : diversité.",
+              "id": "q6",
               "options": ["Divers / pluralité", "Uniforme", "Unique", "Fermé"],
-              "correctAnswers": [0],
-              "explanation": "多 multiple et 元 élément : diversité."
+              "question": "多元 signifie :",
+              "type": "single_choice"
             },
             {
-              "id": 7,
-              "type": "single_choice",
-              "question": "全球 signifie :",
+              "correctAnswers": [0],
+              "explanation": "全 entier et 球 globe : échelle planétaire.",
+              "id": "q7",
               "options": [
                 "Global / mondial",
                 "Local uniquement",
                 "Secret",
                 "Privé"
               ],
-              "correctAnswers": [0],
-              "explanation": "全 entier et 球 globe : échelle planétaire."
+              "question": "全球 signifie :",
+              "type": "single_choice"
             },
             {
-              "id": 8,
-              "type": "single_choice",
-              "question": "未来 signifie :",
+              "correctAnswers": [0],
+              "explanation": "未 pas encore et 来 venir : ce qui vient.",
+              "id": "q8",
               "options": ["Avenir / futur", "Passé lointain", "Hier", "Midi"],
-              "correctAnswers": [0],
-              "explanation": "未 pas encore et 来 venir : ce qui vient."
+              "question": "未来 signifie :",
+              "type": "single_choice"
             },
             {
-              "id": 9,
-              "type": "single_choice",
-              "question": "希望 signifie :",
+              "correctAnswers": [0],
+              "explanation": "希 rare/précieux et 望 regarder : espérer.",
+              "id": "q9",
               "options": ["Espoir / souhaiter", "Peur", "Colère", "Honte"],
-              "correctAnswers": [0],
-              "explanation": "希 rare/précieux et 望 regarder : espérer."
+              "question": "希望 signifie :",
+              "type": "single_choice"
             },
             {
-              "id": 10,
-              "type": "single_choice",
-              "question": "L'unité « Culture et documents » en première vise à :",
+              "correctAnswers": [0],
+              "explanation": "Lecture documentaire et repères culturels se renforcent mutuellement.",
+              "id": "q10",
               "options": [
                 "Lire des documents simples et situer des repères de civilisation chinoise",
                 "Devenir sinologue en une semaine",
                 "N'étudier que la grammaire sans culture",
                 "Remplacer le français par le chinois"
               ],
-              "correctAnswers": [0],
-              "explanation": "Lecture documentaire et repères culturels se renforcent mutuellement."
+              "question": "L'unité « Culture et documents » en première vise à :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Synthèse civilisation"
         }
-      ]
+      ],
+      "title": "Un repère de civilisation"
     }
-  ]
+  ],
+  "year": "1ere"
 }

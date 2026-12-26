@@ -1,5 +1,4 @@
 import { NextResponse } from "next/server";
-import { z } from "zod";
 import { readBoundedBody } from "@/lib/api/bounded-body";
 import { errorResponse, zodIssuesMessage } from "@/lib/api/error-response";
 import { enforceApiRateLimit } from "@/lib/api/rate-limit";
@@ -8,23 +7,14 @@ import {
   unauthorizedResponse,
 } from "@/lib/auth/require-user";
 import { verifyUserPasswordById } from "@/lib/auth/server-auth";
-import { regenerateUserBackupCodes, verifyUserTotp } from "@/lib/auth/totp";
+import { regenerateUserBackupCodes } from "@/lib/auth/totp";
+import { totpRegenerateSchema } from "@/lib/auth/totp/validation";
 import { refuserMutationCrossOrigin } from "@/lib/security/origine-confiance";
 
-const regenerateSchema = z
-  .object({
-    code: z.string().trim().min(6).max(16).optional(),
-    password: z.string().min(1).max(200).optional(),
-  })
-  .strict()
-  .refine((data) => Boolean(data.code || data.password), {
-    message:
-      "Un code TOTP valide ou votre mot de passe actuel est requis pour régénérer les codes de secours.",
-  });
-
 /**
- * Régénère le jeu de 8 codes de secours à usage unique (retournés une seule
- * fois) après contrôle d'une session stricte et d'un code TOTP ou mot de passe.
+ * Régénère le jeu de 10 codes de récupération de 40 caractères à usage unique
+ * (retournés une seule fois) après contrôle d'une session stricte et
+ * confirmation OBLIGATOIRE par le mot de passe actuel.
  */
 export async function POST(request: Request) {
   const crossOrigin = refuserMutationCrossOrigin(request);
@@ -66,32 +56,20 @@ export async function POST(request: Request) {
     });
   }
 
-  const parsed = regenerateSchema.safeParse(parsedJson);
+  const parsed = totpRegenerateSchema.safeParse(parsedJson);
   if (!parsed.success) {
     return errorResponse("invalid_request", {
       message: zodIssuesMessage(parsed.error),
     });
   }
 
-  let authorized = false;
-  if (parsed.data.code) {
-    authorized = await verifyUserTotp({
-      code: parsed.data.code,
-      requireVerified: true,
-      userId: session.userId,
-    });
-  }
-  if (!authorized && parsed.data.password) {
-    authorized = await verifyUserPasswordById(
-      session.userId,
-      parsed.data.password
-    );
-  }
-
-  if (!authorized) {
+  const passwordValid = await verifyUserPasswordById(
+    session.userId,
+    parsed.data.password
+  );
+  if (!passwordValid) {
     return errorResponse("access_denied", {
-      message:
-        "Vérification refusée : code TOTP ou mot de passe actuel invalide.",
+      message: "Vérification refusée : mot de passe actuel invalide.",
       status: 403,
     });
   }

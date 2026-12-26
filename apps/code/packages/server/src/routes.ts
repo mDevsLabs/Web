@@ -12,7 +12,6 @@ import { Bus } from "@mdevs/mai-core/bus"
 import { EventLogger } from "@mdevs/mai-core/event-logger"
 import { FileSystemSearch } from "@mdevs/mai-core/filesystem/search"
 import { Credential } from "@mdevs/mai-core/credential"
-import { EnvSecret } from "@mdevs/mai-core/env-secret"
 import { Config } from "@mdevs/mai-core/config"
 import { PermissionSaved } from "@mdevs/mai-core/permission/saved"
 import { BrowserTunnelGateway } from "@mdevs/mai-core/experimental/browser-tunnel"
@@ -24,6 +23,7 @@ import { VideoGeneration } from "@mdevs/mai-core/video-generation"
 import { Worktree } from "@mdevs/mai-core/worktree"
 import { Session } from "@mdevs/mai-core/session"
 import { Instance } from "@mdevs/mai-core/instance/service"
+import { SessionAsset } from "@mdevs/mai-core/session/asset"
 import { SessionTransfer } from "@mdevs/mai-core/session/transfer"
 import { InstructionEntry } from "@mdevs/mai-core/session/instruction-entry"
 import { ShellSelect } from "@mdevs/mai-core/shell/select"
@@ -73,6 +73,7 @@ import { formLocationLayer } from "./middleware/form-location"
 import { sessionLocationLayer } from "./middleware/session-location"
 import { ServerInfo } from "./server-info"
 import { MaiAuthRoutes } from "./mai-auth-routes"
+import { RemoteRoutes } from "./remote-routes"
 import { REDACTED_URL_PARAMS } from "./request-tracing"
 import type { EmbeddedRoutesOptions, ServerOptions } from "./options"
 
@@ -101,6 +102,7 @@ const applicationServiceNodes = [
   Session.node,
   Instance.node,
   SessionTransfer.node,
+  SessionAsset.node,
   InstructionEntry.node,
   SdkPlugins.node,
   PluginUpdate.node,
@@ -108,7 +110,6 @@ const applicationServiceNodes = [
   PtyTicket.node,
   BrowserTunnelGateway.node,
   Credential.node,
-  EnvSecret.node,
   WellKnown.node,
   ServerPairing.node,
   SpaceStore.node,
@@ -268,6 +269,7 @@ function makeRoutes(
         Layer.merge(defectResponseLayer),
         Layer.merge(RemoteAccess.layer.pipe(Layer.provide(auth))),
         Layer.merge(MaiAuthRoutes.layer.pipe(Layer.provide(auth))),
+        Layer.merge(RemoteRoutes.layer.pipe(Layer.provide(services))),
         Layer.provideMerge(services),
         // MCP server names are path parameters, and clients name servers longer than find-my-way's default 100 characters.
         Layer.provideMerge(

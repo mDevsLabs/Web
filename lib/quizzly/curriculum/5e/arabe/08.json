@@ -1,2223 +1,2284 @@
 {
+  "flashcards": [
+    {
+      "answer": "حافلة ḥāfila / قطار qiṭār",
+      "hint": "حافلة (ḥāfila) est un bus et قطار (qiṭār) est un train ; يسار et أين ne sont pas des véhicules.",
+      "id": "5e-arabe-08-fc-1",
+      "question": "Quels mots arabes désignent un moyen de transport routier ou ferroviaire ?"
+    },
+    {
+      "answer": "حافلة ḥāfila / قطار qiṭār",
+      "hint": "حافلة et قطار sont des transports ; يسار (gauche) et يمين (droite) indiquent une direction.",
+      "id": "5e-arabe-08-fc-2",
+      "question": "Parmi ces mots, lesquels nomment un véhicule ou un transport ?"
+    },
+    {
+      "answer": "حافلة ḥāfila / قطار qiṭār",
+      "hint": "Bus (حافلة) et train (قطار) transportent plusieurs personnes ; gauche et droite ne sont pas des transports.",
+      "id": "5e-arabe-08-fc-3",
+      "question": "Quels termes peuvent désigner un transport collectif ?"
+    },
+    {
+      "answer": "سيارة sayyāra / حافلة ḥāfila",
+      "hint": "Voiture (سيارة) et bus (حافلة) sont des moyens mécaniques ; أين et يسار ne le sont pas.",
+      "id": "5e-arabe-08-fc-4",
+      "question": "Choisis les deux mots qui nomment un moyen de locomotion mécanique courant :"
+    }
+  ],
   "id": "5e-arabe-08",
-  "year": "5e",
-  "subject": "arabe",
-  "title": "Voyage et ville en l'arabe",
   "order": 8,
+  "subject": "arabe",
+  "summarySheet": {
+    "category": "langues",
+    "commonMistakes": [
+      "Confondre les notions de « Se déplacer » et « Demander son chemin »."
+    ],
+    "keyPoints": [
+      "Unité 1 — Se déplacer",
+      "Unité 2 — Demander son chemin",
+      "حافلة (ḥāfila) est un bus et قطار (qiṭār) est un train ; يسار et أين ne sont pas des véhicules.",
+      "حافلة et قطار sont des transports ; يسار (gauche) et يمين (droite) indiquent une direction.",
+      "Bus (حافلة) et train (قطار) transportent plusieurs personnes ; gauche et droite ne sont pas des transports."
+    ],
+    "summary": "Synthèse de Arabe (5e) sur « Voyage et ville en l'arabe » : Se déplacer et Demander son chemin.",
+    "title": "Voyage et ville en l'arabe"
+  },
+  "title": "Voyage et ville en l'arabe",
   "units": [
     {
       "id": "u1",
       "order": 1,
-      "title": "Se déplacer",
       "quizzes": [
         {
           "id": "q01",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quels mots arabes désignent un moyen de transport routier ou ferroviaire ?",
+              "correctAnswers": [0, 2],
               "explanation": "حافلة (ḥāfila) est un bus et قطار (qiṭār) est un train ; يسار et أين ne sont pas des véhicules.",
+              "id": "q1",
               "options": [
                 "حافلة ḥāfila",
                 "يسار yasār",
                 "قطار qiṭār",
                 "أين ayna"
               ],
-              "correctAnswers": [0, 2]
+              "question": "Quels mots arabes désignent un moyen de transport routier ou ferroviaire ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Que signifie le mot arabe حافلة (ḥāfila) ?",
+              "correctAnswers": [1],
               "explanation": "حافلة (ḥāfila) désigne un bus, un autobus.",
+              "id": "q2",
               "options": ["Un train", "Un bus", "Une rue", "Une gare"],
-              "correctAnswers": [1]
+              "question": "Que signifie le mot arabe حافلة (ḥāfila) ?",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Comment dit-on « train » en arabe ?",
+              "correctAnswers": [2],
               "explanation": "Le train se dit قطار (qiṭār) en arabe.",
+              "id": "q3",
               "options": [
                 "حافلة ḥāfila",
                 "يمين yamīn",
                 "قطار qiṭār",
                 "يسار yasār"
               ],
-              "correctAnswers": [2]
+              "question": "Comment dit-on « train » en arabe ?",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Tu vois l’inscription « محطة » (maḥaṭṭa) : de quel lieu s’agit-il ?",
+              "correctAnswers": [1],
               "explanation": "محطة (maḥaṭṭa) signifie une gare ou une station.",
+              "id": "q4",
               "options": ["Une école", "Une gare", "Un marché", "Un hôpital"],
-              "correctAnswers": [1]
+              "question": "Tu vois l’inscription « محطة » (maḥaṭṭa) : de quel lieu s’agit-il ?",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Le mot arabe سيارة (sayyāra) correspond à :",
+              "correctAnswers": [1],
               "explanation": "سيارة (sayyāra) veut dire voiture ou automobile.",
+              "id": "q5",
               "options": ["Un vélo", "Une voiture", "Un avion", "Un bateau"],
-              "correctAnswers": [1]
+              "question": "Le mot arabe سيارة (sayyāra) correspond à :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Pour parler d’un avion, on utilise souvent :",
+              "correctAnswers": [0],
               "explanation": "طائرة (ṭā'ira) désigne un avion.",
+              "id": "q6",
               "options": [
                 "طائرة ṭā'ira",
                 "حافلة ḥāfila",
                 "يمين yamīn",
                 "أين ayna"
               ],
-              "correctAnswers": [0]
+              "question": "Pour parler d’un avion, on utilise souvent :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "« Je prends le bus » : quel mot arabe correspond au bus ?",
+              "correctAnswers": [1],
               "explanation": "Dans cette phrase, le bus est حافلة (ḥāfila).",
+              "id": "q7",
               "options": [
                 "قطار qiṭār",
                 "حافلة ḥāfila",
                 "يسار yasār",
                 "يمين yamīn"
               ],
-              "correctAnswers": [1]
+              "question": "« Je prends le bus » : quel mot arabe correspond au bus ?",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Le mot مشي (mashy) indique un déplacement :",
+              "correctAnswers": [1],
               "explanation": "مشي (mashy) signifie marcher, se déplacer à pied.",
+              "id": "q8",
               "options": [
                 "En avion",
                 "À pied",
                 "En train uniquement",
                 "En bateau"
               ],
-              "correctAnswers": [1]
+              "question": "Le mot مشي (mashy) indique un déplacement :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "تذكرة (tadhkira) est utile quand tu :",
+              "correctAnswers": [0],
               "explanation": "تذكرة (tadhkira) est un billet ou un ticket de transport.",
+              "id": "q9",
               "options": [
                 "Achètes un billet",
                 "Demandes ton chemin",
                 "Dors",
                 "Manges"
               ],
-              "correctAnswers": [0]
+              "question": "تذكرة (tadhkira) est utile quand tu :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "سفر (safar) signifie en français :",
+              "correctAnswers": [0],
               "explanation": "سفر (safar) désigne le voyage ou le déplacement lointain.",
+              "id": "q10",
               "options": ["Le voyage", "La maison", "La nuit", "Le repas"],
-              "correctAnswers": [0]
+              "question": "سفر (safar) signifie en français :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q02",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Parmi ces mots, lesquels nomment un véhicule ou un transport ?",
+              "correctAnswers": [0, 2],
               "explanation": "حافلة et قطار sont des transports ; يسار (gauche) et يمين (droite) indiquent une direction.",
+              "id": "q1",
               "options": [
                 "حافلة ḥāfila",
                 "يسار yasār",
                 "قطار qiṭār",
                 "يمين yamīn"
               ],
-              "correctAnswers": [0, 2]
+              "question": "Parmi ces mots, lesquels nomment un véhicule ou un transport ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "À la gare, tu cherches le « qiṭār » : que montes-tu ?",
+              "correctAnswers": [1],
               "explanation": "Qiṭār (قطار) est le train.",
+              "id": "q2",
               "options": ["Un bus", "Un train", "Un taxi", "Un camion"],
-              "correctAnswers": [1]
+              "question": "À la gare, tu cherches le « qiṭār » : que montes-tu ?",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Le mot taxi en arabe courant est souvent :",
+              "correctAnswers": [0],
               "explanation": "On emprunte taxi (تاكسي) ou سيارة أجرة pour un taxi.",
+              "id": "q3",
               "options": ["تاكسي taxi", "مسجد masjid", "كتاب kitāb", "ماء mā'"],
-              "correctAnswers": [0]
+              "question": "Le mot taxi en arabe courant est souvent :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "« محطة حافلات » désigne :",
+              "correctAnswers": [1],
               "explanation": "C’est la gare routière, la station de bus.",
+              "id": "q4",
               "options": [
                 "Une piscine",
                 "Une station de bus",
                 "Une bibliothèque",
                 "Un stade"
               ],
-              "correctAnswers": [1]
+              "question": "« محطة حافلات » désigne :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "ركوب (rukūb) évoque surtout l’action de :",
+              "correctAnswers": [0],
               "explanation": "ركوب (rukūb) signifie monter (dans un véhicule).",
+              "id": "q5",
               "options": [
                 "Monter dans un véhicule",
                 "Descendre",
                 "Courir",
                 "Nager"
               ],
-              "correctAnswers": [0]
+              "question": "ركوب (rukūb) évoque surtout l’action de :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Pour aller loin très vite dans les airs, on prend une :",
+              "correctAnswers": [1],
               "explanation": "L’avion طائرة (ṭā'ira) sert aux longs trajets aériens.",
+              "id": "q6",
               "options": [
                 "حافلة ḥāfila",
                 "طائرة ṭā'ira",
                 "دراجة darāja",
                 "قارب qārib"
               ],
-              "correctAnswers": [1]
+              "question": "Pour aller loin très vite dans les airs, on prend une :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "دراجة (darāja) correspond à :",
+              "correctAnswers": [0],
               "explanation": "دراجة (darāja) est un vélo ou une bicyclette.",
+              "id": "q7",
               "options": ["Un vélo", "Un train", "Un métro", "Un hélicoptère"],
-              "correctAnswers": [0]
+              "question": "دراجة (darāja) correspond à :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Le mot مطار (maṭār) se trouve près des :",
+              "correctAnswers": [0],
               "explanation": "مطار (maṭār) est l’aéroport.",
+              "id": "q8",
               "options": ["Avions", "Poissons", "Livres", "Chaussures"],
-              "correctAnswers": [0]
+              "question": "Le mot مطار (maṭār) se trouve près des :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "غادر (ghādar) signifie souvent :",
+              "correctAnswers": [0],
               "explanation": "غادر (ghādar) veut dire partir, quitter un lieu.",
+              "id": "q9",
               "options": ["Partir", "Arriver", "Manger", "Lire"],
-              "correctAnswers": [0]
+              "question": "غادر (ghādar) signifie souvent :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "وصل (waṣala) indique que quelqu’un :",
+              "correctAnswers": [0],
               "explanation": "وصل (waṣala) signifie arriver à destination.",
+              "id": "q10",
               "options": ["Est arrivé", "Est perdu", "Dort", "Pleure"],
-              "correctAnswers": [0]
+              "question": "وصل (waṣala) indique que quelqu’un :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q03",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quels termes peuvent désigner un transport collectif ?",
+              "correctAnswers": [0, 2],
               "explanation": "Bus (حافلة) et train (قطار) transportent plusieurs personnes ; gauche et droite ne sont pas des transports.",
+              "id": "q1",
               "options": [
                 "حافلة ḥāfila",
                 "أين ayna",
                 "قطار qiṭār",
                 "يمين yamīn"
               ],
-              "correctAnswers": [0, 2]
+              "question": "Quels termes peuvent désigner un transport collectif ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "En ville, la حافلة (ḥāfila) circule surtout :",
+              "correctAnswers": [0],
               "explanation": "Le bus roule dans les rues de la ville.",
+              "id": "q2",
               "options": [
                 "Dans la rue",
                 "Sous l’eau",
                 "Dans le ciel sans ailes",
                 "Dans un livre"
               ],
-              "correctAnswers": [0]
+              "question": "En ville, la حافلة (ḥāfila) circule surtout :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Le قطار (qiṭār) roule le plus souvent sur :",
+              "correctAnswers": [0],
               "explanation": "Le train circule sur des rails.",
+              "id": "q3",
               "options": [
                 "Des rails",
                 "Des nuages",
                 "Une piste de ski",
                 "Une corde"
               ],
-              "correctAnswers": [0]
+              "question": "Le قطار (qiṭār) roule le plus souvent sur :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "سائق (sā'iq) est la personne qui :",
+              "correctAnswers": [0],
               "explanation": "سائق (sā'iq) est le conducteur ou le chauffeur.",
+              "id": "q4",
               "options": ["Conduit", "Cuisine", "Peint", "Chante seulement"],
-              "correctAnswers": [0]
+              "question": "سائق (sā'iq) est la personne qui :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "راكب (rākib) désigne :",
+              "correctAnswers": [0],
               "explanation": "راكب (rākib) est un passager, une personne qui voyage.",
+              "id": "q5",
               "options": [
                 "Un passager",
                 "Un bâtiment",
                 "Un fruit",
                 "Une couleur"
               ],
-              "correctAnswers": [0]
+              "question": "راكب (rākib) désigne :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Pour acheter une تذكرة (tadhkira), tu vas :",
+              "correctAnswers": [0],
               "explanation": "On achète un billet à la billetterie ou dans le véhicule selon le pays.",
+              "id": "q6",
               "options": [
                 "À la billetterie ou au guichet",
                 "Au sommet d’une montagne sans chemin",
                 "Dans le frigo",
                 "Sous la table uniquement"
               ],
-              "correctAnswers": [0]
+              "question": "Pour acheter une تذكرة (tadhkira), tu vas :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "بحر (baḥr) est lié au transport :",
+              "correctAnswers": [0],
               "explanation": "بحر (baḥr) signifie mer ; on y navigue en bateau.",
+              "id": "q7",
               "options": [
                 "Par bateau",
                 "Par télépathie",
                 "Par escalier seul",
                 "Par radio"
               ],
-              "correctAnswers": [0]
+              "question": "بحر (baḥr) est lié au transport :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "قارب (qārib) permet de se déplacer :",
+              "correctAnswers": [0],
               "explanation": "قارب (qārib) est un bateau.",
+              "id": "q8",
               "options": [
                 "Sur l’eau",
                 "Dans le sable sec",
                 "Dans un tunnel sans eau obligatoire",
                 "Dans une armoire"
               ],
-              "correctAnswers": [0]
+              "question": "قارب (qārib) permet de se déplacer :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "سريع (sarī') décrit un déplacement :",
+              "correctAnswers": [0],
               "explanation": "سريع (sarī') veut dire rapide.",
+              "id": "q9",
               "options": [
                 "Rapide",
                 "Très lent uniquement",
                 "Invisible",
                 "Silencieux comme une pierre immobile"
               ],
-              "correctAnswers": [0]
+              "question": "سريع (sarī') décrit un déplacement :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "بطيء (baṭī') signifie :",
+              "correctAnswers": [0],
               "explanation": "بطيء (baṭī') correspond à lent.",
+              "id": "q10",
               "options": ["Lent", "Cher", "Froid", "Vert"],
-              "correctAnswers": [0]
+              "question": "بطيء (baṭī') signifie :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q04",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Choisis les deux mots qui nomment un moyen de locomotion mécanique courant :",
+              "correctAnswers": [0, 2],
               "explanation": "Voiture (سيارة) et bus (حافلة) sont des moyens mécaniques ; أين et يسار ne le sont pas.",
+              "id": "q1",
               "options": [
                 "سيارة sayyāra",
                 "أين ayna",
                 "حافلة ḥāfila",
                 "يسار yasār"
               ],
-              "correctAnswers": [0, 2]
+              "question": "Choisis les deux mots qui nomment un moyen de locomotion mécanique courant :",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "مترو (mitrū) est souvent un train :",
+              "correctAnswers": [0],
               "explanation": "Le métro est un train souterrain ou urbain.",
+              "id": "q2",
               "options": [
                 "Souterrain ou urbain",
                 "Uniquement dans le désert sans rails",
                 "Un oiseau",
                 "Une fleur"
               ],
-              "correctAnswers": [0]
+              "question": "مترو (mitrū) est souvent un train :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Le mot طريق (ṭarīq) signifie :",
+              "correctAnswers": [0],
               "explanation": "طريق (ṭarīq) veut dire route ou chemin emprunté.",
+              "id": "q3",
               "options": ["Route", "Chanson", "Gâteau", "Lune"],
-              "correctAnswers": [0]
+              "question": "Le mot طريق (ṭarīq) signifie :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "On monte dans une حافلة (ḥāfila) à un :",
+              "correctAnswers": [0],
               "explanation": "On attend souvent le bus à un arrêt de bus.",
+              "id": "q4",
               "options": ["Arrêt de bus", "Lit", "Four", "Table de ping-pong"],
-              "correctAnswers": [0]
+              "question": "On monte dans une حافلة (ḥāfila) à un :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "محطة قطار (maḥaṭṭat qiṭār) est un lieu pour :",
+              "correctAnswers": [0],
               "explanation": "C’est la gare ferroviaire.",
+              "id": "q5",
               "options": [
                 "Prendre le train",
                 "Nager",
                 "Coudre",
                 "Peindre un tableau"
               ],
-              "correctAnswers": [0]
+              "question": "محطة قطار (maḥaṭṭat qiṭār) est un lieu pour :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "سفر بالقطار signifie voyager :",
+              "correctAnswers": [0],
               "explanation": "بالقطار signifie « en train ».",
+              "id": "q6",
               "options": [
                 "En train",
                 "En rêve seulement",
                 "Sans bouger",
                 "En marchant sur les mains"
               ],
-              "correctAnswers": [0]
+              "question": "سفر بالقطار signifie voyager :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Le mot بعيد (ba'īd) décrit une destination :",
+              "correctAnswers": [0],
               "explanation": "بعيد (ba'īd) signifie loin.",
+              "id": "q7",
               "options": ["Loin", "Proche", "Gratuite", "Bleue"],
-              "correctAnswers": [0]
+              "question": "Le mot بعيد (ba'īd) décrit une destination :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "قريب (qarīb) est le contraire de بعيد :",
+              "correctAnswers": [0],
               "explanation": "قريب (qarīb) veut dire proche, près.",
+              "id": "q8",
               "options": ["Proche", "Lourd", "Sale", "Ancien"],
-              "correctAnswers": [0]
+              "question": "قريب (qarīb) est le contraire de بعيد :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "حجز (ḥajz) peut signifier :",
+              "correctAnswers": [0],
               "explanation": "حجز (ḥajz) désigne une réservation (billet, place).",
+              "id": "q9",
               "options": [
                 "Une réservation",
                 "Une fenêtre cassée",
                 "Un chien",
                 "Une pluie"
               ],
-              "correctAnswers": [0]
+              "question": "حجز (ḥajz) peut signifier :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "رحلة (riḥla) correspond à :",
+              "correctAnswers": [0],
               "explanation": "رحلة (riḥla) est un trajet ou un voyage (étape).",
+              "id": "q10",
               "options": [
                 "Un trajet",
                 "Une règle de grammaire seule",
                 "Un légume",
                 "Un chiffre"
               ],
-              "correctAnswers": [0]
+              "question": "رحلة (riḥla) correspond à :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q05",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Lesquels sont des noms de transport en arabe ?",
+              "correctAnswers": [0, 2],
               "explanation": "طائرة (avion) et حافلة (bus) sont des transports ; يمين et يسار indiquent un côté.",
+              "id": "q1",
               "options": [
                 "طائرة ṭā'ira",
                 "يمين yamīn",
                 "حافلة ḥāfila",
                 "يسار yasār"
               ],
-              "correctAnswers": [0, 2]
+              "question": "Lesquels sont des noms de transport en arabe ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Dans l’aéroport (مطار), tu embarques dans une :",
+              "correctAnswers": [0],
               "explanation": "L’embarquement se fait dans une طائرة (avion).",
+              "id": "q2",
               "options": [
                 "طائرة ṭā'ira",
                 "حافلة ḥāfila seulement",
                 "Chaise",
                 "Pomme"
               ],
-              "correctAnswers": [0]
+              "question": "Dans l’aéroport (مطار), tu embarques dans une :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Le mot سفينة (safīna) désigne :",
+              "correctAnswers": [0],
               "explanation": "سفينة (safīna) est un navire ou un bateau grand.",
+              "id": "q3",
               "options": ["Un navire", "Un stylo", "Un chat", "Une montre"],
-              "correctAnswers": [0]
+              "question": "Le mot سفينة (safīna) désigne :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Pour aller au college en ville, beaucoup d’élèves prennent la :",
+              "correctAnswers": [0],
               "explanation": "La حافلة (bus) est fréquente pour l’école.",
+              "id": "q4",
               "options": [
                 "حافلة ḥāfila",
                 "Lune",
                 "Montagne sans route",
                 "Nuage"
               ],
-              "correctAnswers": [0]
+              "question": "Pour aller au college en ville, beaucoup d’élèves prennent la :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "قطار سريع évoque un train :",
+              "correctAnswers": [0],
               "explanation": "سريع signifie rapide, comme un train à grande vitesse.",
+              "id": "q5",
               "options": [
                 "Rapide",
                 "Sans moteur",
                 "Miniature jouet seulement",
                 "Aquatique"
               ],
-              "correctAnswers": [0]
+              "question": "قطار سريع évoque un train :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "موقف (mawqif) peut être un :",
+              "correctAnswers": [0],
               "explanation": "موقف (mawqif) est un arrêt ou une station (bus).",
+              "id": "q6",
               "options": ["Arrêt", "Poème", "Doigt", "Soleil"],
-              "correctAnswers": [0]
+              "question": "موقف (mawqif) peut être un :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "نزول (nuzūl) indique l’action de :",
+              "correctAnswers": [0],
               "explanation": "نزول (nuzūl) signifie descendre (du véhicule).",
+              "id": "q7",
               "options": [
                 "Descendre",
                 "Monter",
                 "Voler comme un oiseau",
                 "Grandir en taille"
               ],
-              "correctAnswers": [0]
+              "question": "نزول (nuzūl) indique l’action de :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "صعود (ṣu'ūd) est l’action inverse de نزول :",
+              "correctAnswers": [0],
               "explanation": "صعود (ṣu'ūd) veut dire monter.",
+              "id": "q8",
               "options": ["Monter", "Dormir", "Manger", "Pleuvoir"],
-              "correctAnswers": [0]
+              "question": "صعود (ṣu'ūd) est l’action inverse de نزول :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Le mot مدينة (madīna) est lié au voyage car on :",
+              "correctAnswers": [0],
               "explanation": "On se déplace vers ou dans une ville (مدينة).",
+              "id": "q9",
               "options": [
                 "Va en ville",
                 "Reste toujours au même mètre carré",
                 "Oublie la carte",
                 "Ne parle pas"
               ],
-              "correctAnswers": [0]
+              "question": "Le mot مدينة (madīna) est lié au voyage car on :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "قرية (qarya) est plus petite qu’une :",
+              "correctAnswers": [0],
               "explanation": "قرية (qarya) est un village, plus petit qu’une مدينة (ville).",
+              "id": "q10",
               "options": ["Ville", "Galaxie", "Océan entier", "Planète"],
-              "correctAnswers": [0]
+              "question": "قرية (qarya) est plus petite qu’une :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q06",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Identifie deux mots utiles pour parler de déplacement en train ou en bus :",
+              "correctAnswers": [0, 2],
               "explanation": "قطار et حافلة nomment train et bus ; أين sert à localiser, pas à nommer le véhicule.",
+              "id": "q1",
               "options": [
                 "قطار qiṭār",
                 "أين ayna",
                 "حافلة ḥāfila",
                 "كتاب kitāb"
               ],
-              "correctAnswers": [0, 2]
+              "question": "Identifie deux mots utiles pour parler de déplacement en train ou en bus :",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Le conducteur de bus est un :",
+              "correctAnswers": [0],
               "explanation": "سائق الحافلة est le chauffeur de bus.",
+              "id": "q2",
               "options": [
                 "سائق sā'iq",
                 "طبيب ṭabīb",
                 "نجار najjār",
                 "خباز khabbāz"
               ],
-              "correctAnswers": [0]
+              "question": "Le conducteur de bus est un :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "وقت (waqt) est important pour :",
+              "correctAnswers": [0],
               "explanation": "Il faut connaître l’heure du départ (وقت).",
+              "id": "q3",
               "options": [
                 "Ne pas rater le transport",
                 "Changer la couleur du ciel",
                 "Effacer la route",
                 "Oublier le billet"
               ],
-              "correctAnswers": [0]
+              "question": "وقت (waqt) est important pour :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "موعد (maw'id) signifie souvent :",
+              "correctAnswers": [0],
               "explanation": "موعد (maw'id) est un rendez-vous ou un horaire prévu.",
+              "id": "q4",
               "options": [
                 "Un horaire",
                 "Une chanson",
                 "Un animal",
                 "Une écharpe"
               ],
-              "correctAnswers": [0]
+              "question": "موعد (maw'id) signifie souvent :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "تأخر (ta'akhkhara) veut dire que le train ou le bus :",
+              "correctAnswers": [0],
               "explanation": "تأخر (ta'akhkhara) signifie être en retard.",
+              "id": "q5",
               "options": [
                 "Est en retard",
                 "Est invisible",
                 "Est un poisson",
                 "Est une porte"
               ],
-              "correctAnswers": [0]
+              "question": "تأخر (ta'akhkhara) veut dire que le train ou le bus :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "مبكر (mubakkir) décrit un départ :",
+              "correctAnswers": [0],
               "explanation": "مبكر (mubakkir) signifie tôt, en avance.",
+              "id": "q6",
               "options": [
                 "Tôt ou en avance",
                 "Trop tard toujours",
                 "Sans passagers",
                 "Sans roues"
               ],
-              "correctAnswers": [0]
+              "question": "مبكر (mubakkir) décrit un départ :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "حقيبة (ḥaqība) est utile quand tu :",
+              "correctAnswers": [0],
               "explanation": "حقيبة (ḥaqība) est un sac ou une valise pour voyager.",
+              "id": "q7",
               "options": [
                 "Voyages avec tes affaires",
                 "Dors sans bouger",
                 "Manges la route",
                 "Lis sans partir"
               ],
-              "correctAnswers": [0]
+              "question": "حقيبة (ḥaqība) est utile quand tu :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "جواز سفر (jawāz safar) sert à :",
+              "correctAnswers": [0],
               "explanation": "C’est le passeport pour voyager à l’étranger.",
+              "id": "q8",
               "options": [
                 "Voyager à l’étranger",
                 "Cuisiner",
                 "Jouer au foot sur place",
                 "Peindre un mur"
               ],
-              "correctAnswers": [0]
+              "question": "جواز سفر (jawāz safar) sert à :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "حدود (ḥudūd) peut désigner les :",
+              "correctAnswers": [0],
               "explanation": "حدود (ḥudūd) sont les frontières entre pays.",
+              "id": "q9",
               "options": ["Frontières", "Chaises", "Stylos", "Nuages"],
-              "correctAnswers": [0]
+              "question": "حدود (ḥudūd) peut désigner les :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "بلد (balad) signifie :",
+              "correctAnswers": [0],
               "explanation": "بلد (balad) veut dire pays ou patrie.",
+              "id": "q10",
               "options": ["Pays", "Minute", "Couleur", "Bruit"],
-              "correctAnswers": [0]
+              "question": "بلد (balad) signifie :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q07",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quels mots arabes de cette liste sont des véhicules ?",
+              "correctAnswers": [0, 2],
               "explanation": "سيارة (voiture) et قطار (train) sont des véhicules ; يسار et أين ne le sont pas.",
+              "id": "q1",
               "options": [
                 "سيارة sayyāra",
                 "يسار yasār",
                 "قطار qiṭār",
                 "أين ayna"
               ],
-              "correctAnswers": [0, 2]
+              "question": "Quels mots arabes de cette liste sont des véhicules ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "La حافلة (ḥāfila) transporte des :",
+              "correctAnswers": [0],
               "explanation": "Le bus transporte des passagers (ركاب).",
+              "id": "q2",
               "options": [
                 "Passagers",
                 "Nuages solides",
                 "Livres vivants",
                 "Montagnes"
               ],
-              "correctAnswers": [0]
+              "question": "La حافلة (ḥāfila) transporte des :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "سكة (sikka) ou سكك الحديد sont liées au :",
+              "correctAnswers": [0],
               "explanation": "Les rails (سكك) servent au train.",
+              "id": "q3",
               "options": ["Train", "Poisson", "Pain", "Radio"],
-              "correctAnswers": [0]
+              "question": "سكة (sikka) ou سكك الحديد sont liées au :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Le mot وقود (waqūd) concerne l’énergie pour :",
+              "correctAnswers": [0],
               "explanation": "وقود (waqūd) est le carburant des moteurs.",
+              "id": "q4",
               "options": [
                 "Faire rouler un véhicule",
                 "Arroser les fleurs",
                 "Écrire une lettre",
                 "Danser"
               ],
-              "correctAnswers": [0]
+              "question": "Le mot وقود (waqūd) concerne l’énergie pour :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "كهربائي (kahrabā'ī) peut décrire un train ou un métro :",
+              "correctAnswers": [0],
               "explanation": "كهربائي signifie électrique.",
+              "id": "q5",
               "options": [
                 "Électrique",
                 "En bois seulement",
                 "Sans énergie",
                 "Volant"
               ],
-              "correctAnswers": [0]
+              "question": "كهربائي (kahrabā'ī) peut décrire un train ou un métro :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "ميناء (mīnā') est le port pour les :",
+              "correctAnswers": [0],
               "explanation": "ميناء (mīnā') est le port maritime.",
+              "id": "q6",
               "options": [
                 "Bateaux",
                 "Avions sans eau",
                 "Trains sur mer sans bateau",
                 "Vélos"
               ],
-              "correctAnswers": [0]
+              "question": "ميناء (mīnā') est le port pour les :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "عبارة ('abāra) est un bateau pour :",
+              "correctAnswers": [0],
               "explanation": "Une عبارة est souvent un ferry pour traverser.",
+              "id": "q7",
               "options": [
                 "Traverser l’eau",
                 "Grimper un arbre",
                 "Entrer dans un livre",
                 "Couper le vent"
               ],
-              "correctAnswers": [0]
+              "question": "عبارة ('abāra) est un bateau pour :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "سائح (sā'iḥ) est une personne qui :",
+              "correctAnswers": [0],
               "explanation": "سائح (sā'iḥ) est un touriste qui voyage.",
+              "id": "q8",
               "options": [
                 "Voyage pour visiter",
                 "Reste enfermée sans sortir",
                 "Ne quitte jamais sa chambre",
                 "Oublie son nom"
               ],
-              "correctAnswers": [0]
+              "question": "سائح (sā'iḥ) est une personne qui :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "زيارة (ziyāra) signifie :",
+              "correctAnswers": [0],
               "explanation": "زيارة (ziyāra) est une visite (souvent en se déplaçant).",
+              "id": "q9",
               "options": [
                 "Une visite",
                 "Un tonnerre",
                 "Une gomme",
                 "Un miroir"
               ],
-              "correctAnswers": [0]
+              "question": "زيارة (ziyāra) signifie :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "عودة ('awda) indique le :",
+              "correctAnswers": [0],
               "explanation": "عودة ('awda) signifie retour.",
+              "id": "q10",
               "options": [
                 "Retour",
                 "Départ sans revenir",
                 "Sommeil éternel",
                 "Pluie de stylos"
               ],
-              "correctAnswers": [0]
+              "question": "عودة ('awda) indique le :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q08",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Sélectionne les deux mots qui désignent un transport sur route ou rail :",
+              "correctAnswers": [0, 2],
               "explanation": "حافلة et قطار sont bus et train ; يمين et يسار sont des directions.",
+              "id": "q1",
               "options": [
                 "حافلة ḥāfila",
                 "يمين yamīn",
                 "قطار qiṭār",
                 "يسار yasār"
               ],
-              "correctAnswers": [0, 2]
+              "question": "Sélectionne les deux mots qui désignent un transport sur route ou rail :",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Autoroute ou grande route : on parle de :",
+              "correctAnswers": [0],
               "explanation": "طريق سريع ou طريق désigne une route.",
+              "id": "q2",
               "options": ["طريق ṭarīq", "سمك samak", "ثلج thalj", "وردة warda"],
-              "correctAnswers": [0]
+              "question": "Autoroute ou grande route : on parle de :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "جسر (jisr) aide à :",
+              "correctAnswers": [0],
               "explanation": "جسر (jisr) est un pont pour franchir un obstacle.",
+              "id": "q3",
               "options": [
                 "Franchir une rivière ou une route",
                 "Manger plus vite",
                 "Dormir debout",
                 "Lire à l’envers"
               ],
-              "correctAnswers": [0]
+              "question": "جسر (jisr) aide à :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "نفق (nafaq) est un passage :",
+              "correctAnswers": [0],
               "explanation": "نفق (nafq) est un tunnel.",
+              "id": "q4",
               "options": [
                 "Souterrain",
                 "Dans le ciel ouvert",
                 "Dans une soupe",
                 "Sur une affiche"
               ],
-              "correctAnswers": [0]
+              "question": "نفق (nafaq) est un passage :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "إشارة (ishāra) sur la route indique souvent :",
+              "correctAnswers": [0],
               "explanation": "إشارة peut être un feu ou un panneau de signalisation.",
+              "id": "q5",
               "options": [
                 "Un feu ou un panneau",
                 "Un dessert",
                 "Un chapeau",
                 "Une chanson"
               ],
-              "correctAnswers": [0]
+              "question": "إشارة (ishāra) sur la route indique souvent :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "توقف (tawaqquf) signifie :",
+              "correctAnswers": [0],
               "explanation": "توقف (tawaqquf) veut dire s’arrêter.",
+              "id": "q6",
               "options": [
                 "S’arrêter",
                 "Accélérer sans fin",
                 "Disparaître",
                 "Peindre"
               ],
-              "correctAnswers": [0]
+              "question": "توقف (tawaqquf) signifie :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "انطلاق (inṭilāq) correspond au :",
+              "correctAnswers": [0],
               "explanation": "انطلاق (inṭilāq) est le départ.",
+              "id": "q7",
               "options": ["Départ", "Sommeil", "Repas", "Devoir de maths"],
-              "correctAnswers": [0]
+              "question": "انطلاق (inṭilāq) correspond au :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "محطة وقود (maḥaṭṭat waqūd) sert à :",
+              "correctAnswers": [0],
               "explanation": "C’est la station-service.",
+              "id": "q8",
               "options": [
                 "Faire le plein de carburant",
                 "Acheter des chaussures",
                 "Nager",
                 "Couper les cheveux"
               ],
-              "correctAnswers": [0]
+              "question": "محطة وقود (maḥaṭṭat waqūd) sert à :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Le mot ركوب الحافلة signifie :",
+              "correctAnswers": [0],
               "explanation": "Monter dans le bus.",
+              "id": "q9",
               "options": [
                 "Monter dans le bus",
                 "Descendre du train",
                 "Manger le billet",
                 "Perdre la carte"
               ],
-              "correctAnswers": [0]
+              "question": "Le mot ركوب الحافلة signifie :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "سفر بالحافلة veut dire voyager :",
+              "correctAnswers": [0],
               "explanation": "بالحافلة signifie « en bus ».",
+              "id": "q10",
               "options": ["En bus", "En dormant", "Sans bouger", "En nageant"],
-              "correctAnswers": [0]
+              "question": "سفر بالحافلة veut dire voyager :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q09",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Parmi ces mots, lesquels nomment un moyen de transport ?",
+              "correctAnswers": [0, 2],
               "explanation": "دراجة (vélo) et طائرة (avion) transportent ; أين et يمين orientent.",
+              "id": "q1",
               "options": [
                 "دراجة darāja",
                 "أين ayna",
                 "طائرة ṭā'ira",
                 "يمين yamīn"
               ],
-              "correctAnswers": [0, 2]
+              "question": "Parmi ces mots, lesquels nomment un moyen de transport ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Le vélo darāja (دراجة) a généralement :",
+              "correctAnswers": [0],
               "explanation": "Une دراجة a deux roues.",
+              "id": "q2",
               "options": [
                 "Deux roues",
                 "Des ailes d’avion",
                 "Des rails",
                 "Une voile uniquement"
               ],
-              "correctAnswers": [0]
+              "question": "Le vélo darāja (دراجة) a généralement :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "مشي إلى المدرسة signifie aller à l’école :",
+              "correctAnswers": [0],
               "explanation": "مشي signifie à pied.",
+              "id": "q3",
               "options": [
                 "À pied",
                 "En avion depuis la classe",
                 "En bateau sans eau",
                 "En téléportation"
               ],
-              "correctAnswers": [0]
+              "question": "مشي إلى المدرسة signifie aller à l’école :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Le mot وسيلة (wasīla) dans وسيلة نقل veut dire :",
+              "correctAnswers": [0],
               "explanation": "وسيلة (wasīla) est un moyen ; وسيلة نقل est un moyen de transport.",
+              "id": "q4",
               "options": ["Moyen", "Couleur", "Animal", "Heure"],
-              "correctAnswers": [0]
+              "question": "Le mot وسيلة (wasīla) dans وسيلة نقل veut dire :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "نقل (naql) signifie :",
+              "correctAnswers": [0],
               "explanation": "نقل (naql) veut dire transport ou déplacement de personnes/choses.",
+              "id": "q5",
               "options": ["Transport", "Silence", "Peinture", "Neige"],
-              "correctAnswers": [0]
+              "question": "نقل (naql) signifie :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "حافلة مدرسية transporte surtout des :",
+              "correctAnswers": [0],
               "explanation": "C’est le bus scolaire pour les élèves.",
+              "id": "q6",
               "options": ["Élèves", "Poissons", "Meubles seuls", "Nuages"],
-              "correctAnswers": [0]
+              "question": "حافلة مدرسية transporte surtout des :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "قطار ليلي (qiṭār laylī) circule :",
+              "correctAnswers": [0],
               "explanation": "Laylī signifie nocturne, la nuit.",
+              "id": "q7",
               "options": [
                 "La nuit",
                 "Uniquement à midi fixe",
                 "Jamais",
                 "Dans l’espace"
               ],
-              "correctAnswers": [0]
+              "question": "قطار ليلي (qiṭār laylī) circule :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "مقعد (maq'ad) dans le bus est :",
+              "correctAnswers": [0],
               "explanation": "مقعد (maq'ad) est un siège.",
+              "id": "q8",
               "options": ["Un siège", "Un moteur", "Un ticket", "Un pont"],
-              "correctAnswers": [0]
+              "question": "مقعد (maq'ad) dans le bus est :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "نافذة (nāfidha) dans la حافلة permet de :",
+              "correctAnswers": [0],
               "explanation": "نافذة (nāfidha) est la fenêtre pour voir dehors.",
+              "id": "q9",
               "options": [
                 "Regarder dehors",
                 "Manger le verre",
                 "Conduire",
                 "Payer sans billet"
               ],
-              "correctAnswers": [0]
+              "question": "نافذة (nāfidha) dans la حافلة permet de :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "باب (bāb) du train s’ouvre pour :",
+              "correctAnswers": [0],
               "explanation": "باب (bāb) est la porte pour monter ou descendre.",
+              "id": "q10",
               "options": [
                 "Entrer ou sortir",
                 "Changer la météo",
                 "Écrire un poème",
                 "Couper la route"
               ],
-              "correctAnswers": [0]
+              "question": "باب (bāb) du train s’ouvre pour :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q10",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quels termes désignent un transport collectif ferroviaire ou routier ?",
+              "correctAnswers": [0, 2],
               "explanation": "قطار et حافلة sont train et bus ; يسار et أين ne nomment pas un transport.",
+              "id": "q1",
               "options": [
                 "قطار qiṭār",
                 "يسار yasār",
                 "حافلة ḥāfila",
                 "أين ayna"
               ],
-              "correctAnswers": [0, 2]
+              "question": "Quels termes désignent un transport collectif ferroviaire ou routier ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Révision : حافلة (ḥāfila) =",
+              "correctAnswers": [0],
               "explanation": "Rappel : حافلة est le bus.",
+              "id": "q2",
               "options": ["Bus", "Train", "Gauche", "Où"],
-              "correctAnswers": [0]
+              "question": "Révision : حافلة (ḥāfila) =",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Révision : قطار (qiṭār) =",
+              "correctAnswers": [0],
               "explanation": "Rappel : قطار est le train.",
+              "id": "q3",
               "options": ["Train", "Droite", "Ville", "Carte"],
-              "correctAnswers": [0]
+              "question": "Révision : قطار (qiṭār) =",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Tu entends « al-qiṭār » à la gare : tu attends un :",
+              "correctAnswers": [0],
               "explanation": "Al-qiṭār désigne le train.",
+              "id": "q4",
               "options": ["Train", "Oiseau", "Gâteau", "Stylo"],
-              "correctAnswers": [0]
+              "question": "Tu entends « al-qiṭār » à la gare : tu attends un :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Tu entends « al-ḥāfila » à l’arrêt : tu attends un :",
+              "correctAnswers": [0],
               "explanation": "Al-ḥāfila désigne le bus.",
+              "id": "q5",
               "options": ["Bus", "Bateau", "Chien", "Livre"],
-              "correctAnswers": [0]
+              "question": "Tu entends « al-ḥāfila » à l’arrêt : tu attends un :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "سفر (safar) et رحلة (riḥla) concernent :",
+              "correctAnswers": [0],
               "explanation": "Les deux évoquent le voyage ou le trajet.",
+              "id": "q6",
               "options": [
                 "Le voyage",
                 "La cuisine",
                 "Le sport seul",
                 "La météo seule"
               ],
-              "correctAnswers": [0]
+              "question": "سفر (safar) et رحلة (riḥla) concernent :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Pour voyager, il faut souvent une :",
+              "correctAnswers": [0],
               "explanation": "تذكرة (tadhkira) est le billet.",
+              "id": "q7",
               "options": [
                 "تذكرة tadhkira",
                 "Cuillère",
                 "Serviette de plage seule",
                 "Pierre"
               ],
-              "correctAnswers": [0]
+              "question": "Pour voyager, il faut souvent une :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "محطة (maḥaṭṭa) est un lieu de :",
+              "correctAnswers": [0],
               "explanation": "Gare ou station de transport.",
+              "id": "q8",
               "options": [
                 "Correspondance ou embarquement",
                 "Cuisine familiale",
                 "Cours de natation",
                 "Concert sans public"
               ],
-              "correctAnswers": [0]
+              "question": "محطة (maḥaṭṭa) est un lieu de :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Le déplacement à pied se dit :",
+              "correctAnswers": [0],
               "explanation": "مشي (mashy) signifie marcher.",
+              "id": "q9",
               "options": ["مشي mashy", "يمين yamīn", "أين ayna", "قطار qiṭār"],
-              "correctAnswers": [0]
+              "question": "Le déplacement à pied se dit :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Choisis la phrase cohéente : je vais en ville en :",
+              "correctAnswers": [0],
               "explanation": "On peut dire « en bus » : بالحافلة.",
+              "id": "q10",
               "options": [
                 "حافلة ḥāfila",
                 "يسار yasār",
                 "أين ayna",
                 "يمين yamīn seul"
               ],
-              "correctAnswers": [0]
+              "question": "Choisis la phrase cohéente : je vais en ville en :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         }
-      ]
+      ],
+      "title": "Se déplacer"
     },
     {
       "id": "u2",
       "order": 2,
-      "title": "Demander son chemin",
       "quizzes": [
         {
           "id": "q01",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quels mots servent à orienter ou à demander un lieu ?",
+              "correctAnswers": [0, 2],
               "explanation": "أين (où) sert à localiser ; يسار et يمين indiquent gauche et droite ; قطار est un train.",
+              "id": "q1",
               "options": ["أين ayna", "قطار qiṭār", "يسار yasār", "يمين yamīn"],
-              "correctAnswers": [0, 2]
+              "question": "Quels mots servent à orienter ou à demander un lieu ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Pour demander « Où est… ? », on commence souvent par :",
+              "correctAnswers": [0],
               "explanation": "أين (ayna) signifie « où ».",
+              "id": "q2",
               "options": [
                 "أين ayna",
                 "حافلة ḥāfila",
                 "قطار qiṭār",
                 "كتاب kitāb"
               ],
-              "correctAnswers": [0]
+              "question": "Pour demander « Où est… ? », on commence souvent par :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Que signifie يسار (yasār) ?",
+              "correctAnswers": [0],
               "explanation": "يسار (yasār) veut dire à gauche.",
+              "id": "q3",
               "options": ["À gauche", "À droite", "Tout droit", "Derrière"],
-              "correctAnswers": [0]
+              "question": "Que signifie يسار (yasār) ?",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Que signifie يمين (yamīn) ?",
+              "correctAnswers": [0],
               "explanation": "يمين (yamīn) veut dire à droite.",
+              "id": "q4",
               "options": ["À droite", "À gauche", "En haut", "Devant"],
-              "correctAnswers": [0]
+              "question": "Que signifie يمين (yamīn) ?",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "« Tourne à droite » utilise le mot :",
+              "correctAnswers": [0],
               "explanation": "يمين (yamīn) correspond à droite.",
+              "id": "q5",
               "options": ["يمين yamīn", "يسار yasār", "أين ayna", "بحر baḥr"],
-              "correctAnswers": [0]
+              "question": "« Tourne à droite » utilise le mot :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "« Tourne à gauche » utilise le mot :",
+              "correctAnswers": [0],
               "explanation": "يسار (yasār) correspond à gauche.",
+              "id": "q6",
               "options": [
                 "يسار yasār",
                 "يمين yamīn",
                 "طائرة ṭā'ira",
                 "سفر safar"
               ],
-              "correctAnswers": [0]
+              "question": "« Tourne à gauche » utilise le mot :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "مستقيم (mustaqīm) indique d’aller :",
+              "correctAnswers": [0],
               "explanation": "مستقيم (mustaqīm) signifie tout droit.",
+              "id": "q7",
               "options": [
                 "Tout droit",
                 "En cercle fermé",
                 "En arrière seulement",
                 "Sans bouger"
               ],
-              "correctAnswers": [0]
+              "question": "مستقيم (mustaqīm) indique d’aller :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "شارع (shāri') signifie :",
+              "correctAnswers": [0],
               "explanation": "شارع (shāri') est une rue.",
+              "id": "q8",
               "options": ["Rue", "Mer", "Train", "Nuage"],
-              "correctAnswers": [0]
+              "question": "شارع (shāri') signifie :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "زاوية (zāwiya) est souvent un :",
+              "correctAnswers": [0],
               "explanation": "زاوية (zāwiya) est un angle ou un coin de rue.",
+              "id": "q9",
               "options": ["Coin de rue", "Avion", "Billet", "Horloge"],
-              "correctAnswers": [0]
+              "question": "زاوية (zāwiya) est souvent un :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "قريب (qarīb) dans « المحطة قريبة » veut dire :",
+              "correctAnswers": [0],
               "explanation": "قريب signifie proche, la gare est near.",
+              "id": "q10",
               "options": ["Proche", "Loin", "Fermée", "Bleue"],
-              "correctAnswers": [0]
+              "question": "قريب (qarīb) dans « المحطة قريبة » veut dire :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q02",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Lesquels sont des indications de direction ?",
+              "correctAnswers": [0, 2],
               "explanation": "يمين (droite) et يسار (gauche) orientent ; حافلة et قطار nomment des transports.",
+              "id": "q1",
               "options": [
                 "يمين yamīn",
                 "حافلة ḥāfila",
                 "يسار yasār",
                 "قطار qiṭār"
               ],
-              "correctAnswers": [0, 2]
+              "question": "Lesquels sont des indications de direction ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "أين المكتبة ? demande :",
+              "correctAnswers": [0],
               "explanation": "Ayna = où ; on cherche l’emplacement de la bibliothèque.",
+              "id": "q2",
               "options": [
                 "Où est la bibliothèque ?",
                 "Quelle heure est-il ?",
                 "Combien coûte le pain ?",
                 "Quel est ton nom ?"
               ],
-              "correctAnswers": [0]
+              "question": "أين المكتبة ? demande :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "بعيد (ba'īd) dans les directions signifie :",
+              "correctAnswers": [0],
               "explanation": "بعيد (ba'īd) veut dire loin.",
+              "id": "q3",
               "options": ["Loin", "Proche", "Ici", "Dehors"],
-              "correctAnswers": [0]
+              "question": "بعيد (ba'īd) dans les directions signifie :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "هنا (hunā) indique :",
+              "correctAnswers": [0],
               "explanation": "هنا (hunā) signifie ici.",
+              "id": "q4",
               "options": ["Ici", "Là-bas", "Jamais", "Demain"],
-              "correctAnswers": [0]
+              "question": "هنا (hunā) indique :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "هناك (hunāk) indique :",
+              "correctAnswers": [0],
               "explanation": "هناك (hunāk) signifie là-bas.",
+              "id": "q5",
               "options": [
                 "Là-bas",
                 "Ici",
                 "Devant moi seulement",
                 "Sous terre"
               ],
-              "correctAnswers": [0]
+              "question": "هناك (hunāk) indique :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "أمام (amām) signifie :",
+              "correctAnswers": [0],
               "explanation": "أمام (amām) veut dire devant.",
+              "id": "q6",
               "options": ["Devant", "Derrière", "À gauche", "À droite"],
-              "correctAnswers": [0]
+              "question": "أمام (amām) signifie :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "خلف (khalf) signifie :",
+              "correctAnswers": [0],
               "explanation": "خلف (khalf) veut dire derrière.",
+              "id": "q7",
               "options": ["Derrière", "Devant", "À droite", "En haut"],
-              "correctAnswers": [0]
+              "question": "خلف (khalf) signifie :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "فوق (fawq) indique :",
+              "correctAnswers": [0],
               "explanation": "فوق (fawq) signifie au-dessus, en haut.",
+              "id": "q8",
               "options": ["Au-dessus", "Sous", "À côté", "Dans"],
-              "correctAnswers": [0]
+              "question": "فوق (fawq) indique :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "تحت (taḥt) indique :",
+              "correctAnswers": [0],
               "explanation": "تحت (taḥt) signifie sous, en bas.",
+              "id": "q9",
               "options": ["Sous", "Sur", "Devant", "Loin"],
-              "correctAnswers": [0]
+              "question": "تحت (taḥt) indique :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "بجانب (bijānib) veut dire :",
+              "correctAnswers": [0],
               "explanation": "بجانب (bijānib) signifie à côté de.",
+              "id": "q10",
               "options": ["À côté de", "Très loin", "Sans chemin", "Sans nom"],
-              "correctAnswers": [0]
+              "question": "بجانب (bijānib) veut dire :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q03",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Choisis deux mots pour situer ou demander un endroit :",
+              "correctAnswers": [0, 2],
               "explanation": "أين (où) et قريب (proche) aident à se repérer ; يمين seule est une direction, pas une question.",
+              "id": "q1",
               "options": [
                 "أين ayna",
                 "يمين yamīn",
                 "قريب qarīb",
                 "حافلة ḥāfila"
               ],
-              "correctAnswers": [0, 2]
+              "question": "Choisis deux mots pour situer ou demander un endroit :",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "خريطة (khāriṭa) sert à :",
+              "correctAnswers": [0],
               "explanation": "خريطة (khāriṭa) est une carte pour se repérer.",
+              "id": "q2",
               "options": ["Se repérer", "Manger", "Dormir", "Chanter"],
-              "correctAnswers": [0]
+              "question": "خريطة (khāriṭa) sert à :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "مكان (makān) signifie :",
+              "correctAnswers": [0],
               "explanation": "مكان (makān) veut dire lieu, endroit.",
+              "id": "q3",
               "options": ["Lieu", "Heure", "Couleur", "Animal"],
-              "correctAnswers": [0]
+              "question": "مكان (makān) signifie :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "مدخل (madkhal) est :",
+              "correctAnswers": [0],
               "explanation": "مدخل (madkhal) est l’entrée.",
+              "id": "q4",
               "options": [
                 "L’entrée",
                 "La sortie",
                 "Le toit",
                 "Le sous-sol seul"
               ],
-              "correctAnswers": [0]
+              "question": "مدخل (madkhal) est :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "مخرج (makhraj) est :",
+              "correctAnswers": [0],
               "explanation": "مخرج (makhraj) est la sortie.",
+              "id": "q5",
               "options": ["La sortie", "La fenêtre", "La mer", "Le train"],
-              "correctAnswers": [0]
+              "question": "مخرج (makhraj) est :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "لافتة (lāfata) sur la route est un :",
+              "correctAnswers": [0],
               "explanation": "لافتة (lāfeta) est un panneau.",
+              "id": "q6",
               "options": ["Panneau", "Poisson", "Chapeau", "Stylo"],
-              "correctAnswers": [0]
+              "question": "لافتة (lāfata) sur la route est un :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "تقاطع (taqāṭu') est un :",
+              "correctAnswers": [0],
               "explanation": "تقاطع (taqāṭu') est un carrefour.",
+              "id": "q7",
               "options": ["Carrefour", "Lit", "Bol", "Nuage"],
-              "correctAnswers": [0]
+              "question": "تقاطع (taqāṭu') est un :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "دور (dawr) dans « عند الدور » peut indiquer :",
+              "correctAnswers": [0],
               "explanation": "Dawr peut signifier tour, virage ou rond-point selon le contexte.",
+              "id": "q8",
               "options": [
                 "Un virage ou un rond-point",
                 "Un avion",
                 "Une chanson",
                 "Une couleur"
               ],
-              "correctAnswers": [0]
+              "question": "دور (dawr) dans « عند الدور » peut indiquer :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "الى (ilā) avec un lieu veut dire :",
+              "correctAnswers": [0],
               "explanation": "إلى (ilā) signifie vers, jusqu’à.",
+              "id": "q9",
               "options": ["Vers", "Depuis", "Sans", "Contre"],
-              "correctAnswers": [0]
+              "question": "الى (ilā) avec un lieu veut dire :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "من (min) indique souvent le point de :",
+              "correctAnswers": [0],
               "explanation": "من (min) signifie de, depuis.",
+              "id": "q10",
               "options": ["Départ", "Arrivée seule", "Couleur", "Goût"],
-              "correctAnswers": [0]
+              "question": "من (min) indique souvent le point de :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q04",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quels mots indiquent gauche et droite ?",
+              "correctAnswers": [0, 2],
               "explanation": "يسار = gauche et يمين = droite ; أين = où ; قطار = train.",
+              "id": "q1",
               "options": ["يسار yasār", "أين ayna", "يمين yamīn", "قطار qiṭār"],
-              "correctAnswers": [0, 2]
+              "question": "Quels mots indiquent gauche et droite ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Si on te dit « ila al-yasār », tu vas :",
+              "correctAnswers": [0],
               "explanation": "Ila al-yasār = vers la gauche.",
+              "id": "q2",
               "options": ["À gauche", "À droite", "Tout droit", "En arrière"],
-              "correctAnswers": [0]
+              "question": "Si on te dit « ila al-yasār », tu vas :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Si on te dit « ila al-yamīn », tu vas :",
+              "correctAnswers": [0],
               "explanation": "Ila al-yamīn = vers la droite.",
+              "id": "q3",
               "options": ["À droite", "À gauche", "En haut", "Sous l’eau"],
-              "correctAnswers": [0]
+              "question": "Si on te dit « ila al-yamīn », tu vas :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "أين الحافلة ? cherche :",
+              "correctAnswers": [0],
               "explanation": "On demande où se trouve le bus.",
+              "id": "q4",
               "options": [
                 "Où est le bus ?",
                 "Quelle est la couleur du ciel ?",
                 "Combien de livres ?",
                 "Quel sport ?"
               ],
-              "correctAnswers": [0]
+              "question": "أين الحافلة ? cherche :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "أين المحطة ? cherche :",
+              "correctAnswers": [0],
               "explanation": "On demande où est la gare.",
+              "id": "q5",
               "options": [
                 "Où est la gare ?",
                 "Quelle heure ?",
                 "Quel prénom ?",
                 "Quel dessert ?"
               ],
-              "correctAnswers": [0]
+              "question": "أين المحطة ? cherche :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "سوق (sūq) est un lieu où l’on :",
+              "correctAnswers": [0],
               "explanation": "سوق (sūq) est le marché.",
+              "id": "q6",
               "options": ["Achète ou vend", "Dort", "Nage", "Vole un avion"],
-              "correctAnswers": [0]
+              "question": "سوق (sūq) est un lieu où l’on :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "مسجد (masjid) est un bâtiment :",
+              "correctAnswers": [0],
               "explanation": "مسجد (masjid) est une mosquée.",
+              "id": "q7",
               "options": ["Religieux", "Aquatique", "Volant", "Gonflable"],
-              "correctAnswers": [0]
+              "question": "مسجد (masjid) est un bâtiment :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "مستشفى (mustashfā) est un :",
+              "correctAnswers": [0],
               "explanation": "مستشفى (mustashfā) est un hôpital.",
+              "id": "q8",
               "options": ["Hôpital", "Stade", "Bus", "Pont"],
-              "correctAnswers": [0]
+              "question": "مستشفى (mustashfā) est un :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "مدرسة (madrasa) est une :",
+              "correctAnswers": [0],
               "explanation": "مدرسة (madrasa) est une école.",
+              "id": "q9",
               "options": ["École", "Gare", "Mer", "Montagne"],
-              "correctAnswers": [0]
+              "question": "مدرسة (madrasa) est une :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "بنك (bank) est un lieu pour :",
+              "correctAnswers": [0],
               "explanation": "بنك (bank) est une banque.",
+              "id": "q10",
               "options": ["L’argent", "Le ski", "La pluie", "Les oiseaux"],
-              "correctAnswers": [0]
+              "question": "بنك (bank) est un lieu pour :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q05",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Lesquels aident à poser une question de localisation ?",
+              "correctAnswers": [0, 2],
               "explanation": "أين (où) et مكان (lieu) servent à situer ; يسار et يمين indiquent un côté.",
+              "id": "q1",
               "options": ["أين ayna", "يسار yasār", "مكان makān", "يمين yamīn"],
-              "correctAnswers": [0, 2]
+              "question": "Lesquels aident à poser une question de localisation ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "فندق (funduq) est un :",
+              "correctAnswers": [0],
               "explanation": "فندق (funduq) est un hôtel.",
+              "id": "q2",
               "options": ["Hôtel", "Train", "Rue", "Angle"],
-              "correctAnswers": [0]
+              "question": "فندق (funduq) est un :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "مطعم (maṭ'am) est un lieu pour :",
+              "correctAnswers": [0],
               "explanation": "مطعم (maṭ'am) est un restaurant.",
+              "id": "q3",
               "options": ["Manger", "Dormir", "Conduire", "Peindre"],
-              "correctAnswers": [0]
+              "question": "مطعم (maṭ'am) est un lieu pour :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "حديقة (ḥadīqa) est un :",
+              "correctAnswers": [0],
               "explanation": "حديقة (ḥadīqa) est un jardin ou un parc.",
+              "id": "q4",
               "options": ["Parc", "Océan", "Tunnel", "Billet"],
-              "correctAnswers": [0]
+              "question": "حديقة (ḥadīqa) est un :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "مكتبة (maktaba) peut être une :",
+              "correctAnswers": [0],
               "explanation": "مكتبة (maktaba) est une bibliothèque (ou librairie selon le pays).",
+              "id": "q5",
               "options": [
                 "Bibliothèque",
                 "Piscine",
                 "Gare routière",
                 "Chaussure"
               ],
-              "correctAnswers": [0]
+              "question": "مكتبة (maktaba) peut être une :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "بريد (barīd) ou مكتب البريد indique :",
+              "correctAnswers": [0],
               "explanation": "Le bureau de poste.",
+              "id": "q6",
               "options": ["La poste", "La plage", "Le bus", "La lune"],
-              "correctAnswers": [0]
+              "question": "بريد (barīd) ou مكتب البريد indique :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "شرطة (shurṭa) peut orienter vers le commissariat :",
+              "correctAnswers": [0],
               "explanation": "شرطة (shurṭa) désigne la police.",
+              "id": "q7",
               "options": ["Police", "Boulangerie", "Bibliothèque", "Jardin"],
-              "correctAnswers": [0]
+              "question": "شرطة (shurṭa) peut orienter vers le commissariat :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "صيدلية (ṣaidaliyya) vend des :",
+              "correctAnswers": [0],
               "explanation": "صيدلية (ṣaidaliyya) est une pharmacie.",
+              "id": "q8",
               "options": [
                 "Médicaments",
                 "Billets de train",
                 "Chaussures",
                 "Nuages"
               ],
-              "correctAnswers": [0]
+              "question": "صيدلية (ṣaidaliyya) vend des :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "كيف (kayfa) dans « كيف أذهب… ? » demande :",
+              "correctAnswers": [0],
               "explanation": "Kayfa = comment ; on demande comment aller quelque part.",
+              "id": "q9",
               "options": [
                 "Comment y aller",
                 "Quelle couleur",
                 "Quel âge",
                 "Quelle matière"
               ],
-              "correctAnswers": [0]
+              "question": "كيف (kayfa) dans « كيف أذهب… ? » demande :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "طريق إلى (ṭarīq ilā) signifie :",
+              "correctAnswers": [0],
               "explanation": "Route vers…",
+              "id": "q10",
               "options": [
                 "Route vers",
                 "Route sans destination",
                 "Route invisible",
                 "Route dans l’eau"
               ],
-              "correctAnswers": [0]
+              "question": "طريق إلى (ṭarīq ilā) signifie :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q06",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Sélectionne deux mots de direction opposés :",
+              "correctAnswers": [0, 2],
               "explanation": "يسار (gauche) et يمين (droite) sont opposés ; أين et حافلة ne forment pas une paire de directions.",
+              "id": "q1",
               "options": [
                 "يسار yasār",
                 "أين ayna",
                 "يمين yamīn",
                 "حافلة ḥāfila"
               ],
-              "correctAnswers": [0, 2]
+              "question": "Sélectionne deux mots de direction opposés :",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "شمال (shamāl) correspond au nord ; جنوب (janūb) au :",
+              "correctAnswers": [0],
               "explanation": "Janūb signifie sud.",
+              "id": "q2",
               "options": ["Sud", "Est", "Ouest", "Centre"],
-              "correctAnswers": [0]
+              "question": "شمال (shamāl) correspond au nord ; جنوب (janūb) au :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "شرق (sharq) est :",
+              "correctAnswers": [0],
               "explanation": "شرق (sharq) signifie est.",
+              "id": "q3",
               "options": ["Est", "Ouest", "Nord", "Sud"],
-              "correctAnswers": [0]
+              "question": "شرق (sharq) est :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "غرب (gharb) est :",
+              "correctAnswers": [0],
               "explanation": "غرب (gharb) signifie ouest.",
+              "id": "q4",
               "options": ["Ouest", "Est", "Nord", "Sud"],
-              "correctAnswers": [0]
+              "question": "غرب (gharb) est :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "وسط (wasṭ) signifie :",
+              "correctAnswers": [0],
               "explanation": "وسط (wasṭ) veut dire centre.",
+              "id": "q5",
               "options": ["Centre", "Bord", "Coin", "Ciel"],
-              "correctAnswers": [0]
+              "question": "وسط (wasṭ) signifie :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "نهاية (nihāya) de la rue est :",
+              "correctAnswers": [0],
               "explanation": "نهاية (nihāya) signifie fin.",
+              "id": "q6",
               "options": ["La fin", "Le début", "Le milieu", "Le plafond"],
-              "correctAnswers": [0]
+              "question": "نهاية (nihāya) de la rue est :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "بداية (bidāya) de la rue est :",
+              "correctAnswers": [0],
               "explanation": "بداية (bidāya) signifie début.",
+              "id": "q7",
               "options": ["Le début", "La fin", "La mer", "Le train"],
-              "correctAnswers": [0]
+              "question": "بداية (bidāya) de la rue est :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "على يمينك signifie :",
+              "correctAnswers": [0],
               "explanation": "Sur ta droite.",
+              "id": "q8",
               "options": [
                 "Sur ta droite",
                 "Sur ta gauche",
                 "Derrière toi",
                 "Sous tes pieds"
               ],
-              "correctAnswers": [0]
+              "question": "على يمينك signifie :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "على يسارك signifie :",
+              "correctAnswers": [0],
               "explanation": "Sur ta gauche.",
+              "id": "q9",
               "options": [
                 "Sur ta gauche",
                 "Sur ta droite",
                 "Au-dessus de toi",
                 "Loin de toi"
               ],
-              "correctAnswers": [0]
+              "question": "على يسارك signifie :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "أمامك (amāmaka) signifie :",
+              "correctAnswers": [0],
               "explanation": "Devant toi.",
+              "id": "q10",
               "options": [
                 "Devant toi",
                 "Derrière toi",
                 "À côté",
                 "Sans direction"
               ],
-              "correctAnswers": [0]
+              "question": "أمامك (amāmaka) signifie :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q07",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quels mots permettent de demander où se trouve quelque chose ?",
+              "correctAnswers": [0, 2],
               "explanation": "أين (où) et هنا (ici) situent ; قطار et يسار ne posent pas la question « où ».",
+              "id": "q1",
               "options": ["أين ayna", "قطار qiṭār", "هنا hunā", "يسار yasār"],
-              "correctAnswers": [0, 2]
+              "question": "Quels mots permettent de demander où se trouve quelque chose ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "ساحة (sāḥa) est souvent une :",
+              "correctAnswers": [0],
               "explanation": "ساحة (sāḥa) est une place publique.",
+              "id": "q2",
               "options": ["Place", "Grotte", "Boîte", "Feuille"],
-              "correctAnswers": [0]
+              "question": "ساحة (sāḥa) est souvent une :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "ميدان (maydān) peut aussi désigner une :",
+              "correctAnswers": [0],
               "explanation": "ميدان (maydān) est une place ou un terrain ouvert.",
+              "id": "q3",
               "options": ["Place", "Train", "Chaussure", "Stylo"],
-              "correctAnswers": [0]
+              "question": "ميدان (maydān) peut aussi désigner une :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "رقم (raqm) sur une maison aide à :",
+              "correctAnswers": [0],
               "explanation": "رقم (raqm) est un numéro pour repérer l’adresse.",
+              "id": "q4",
               "options": [
                 "Trouver l’adresse",
                 "Changer la météo",
                 "Manger",
                 "Dormir"
               ],
-              "correctAnswers": [0]
+              "question": "رقم (raqm) sur une maison aide à :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "عنوان ('unwān) signifie :",
+              "correctAnswers": [0],
               "explanation": "عنوان ('unwān) est l’adresse.",
+              "id": "q5",
               "options": ["Adresse", "Couleur", "Animal", "Musique"],
-              "correctAnswers": [0]
+              "question": "عنوان ('unwān) signifie :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "حي (ḥayy) est un :",
+              "correctAnswers": [0],
               "explanation": "حي (ḥayy) est un quartier.",
+              "id": "q6",
               "options": ["Quartier", "Océan", "Avion", "Ticket"],
-              "correctAnswers": [0]
+              "question": "حي (ḥayy) est un :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "مبنى (mabnā) est un :",
+              "correctAnswers": [0],
               "explanation": "مبنى (mabnā) est un bâtiment.",
+              "id": "q7",
               "options": ["Bâtiment", "Rivière", "Nuage", "Chanson"],
-              "correctAnswers": [0]
+              "question": "مبنى (mabnā) est un :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "طابق (ṭābiq) dans un immeuble est un :",
+              "correctAnswers": [0],
               "explanation": "طابق (ṭābiq) est un étage.",
+              "id": "q8",
               "options": ["Étage", "Bus", "Pont", "Pain"],
-              "correctAnswers": [0]
+              "question": "طابق (ṭābiq) dans un immeuble est un :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "سلم (sullam) ou درج (daraj) permet de :",
+              "correctAnswers": [0],
               "explanation": "Escalier pour monter ou descendre.",
+              "id": "q9",
               "options": ["Monter ou descendre", "Voler", "Nager", "Peindre"],
-              "correctAnswers": [0]
+              "question": "سلم (sullam) ou درج (daraj) permet de :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "مصعد (miṣ'ad) est un :",
+              "correctAnswers": [0],
               "explanation": "مصعد (miṣ'ad) est un ascenseur.",
+              "id": "q10",
               "options": ["Ascenseur", "Train", "Rue", "Carte"],
-              "correctAnswers": [0]
+              "question": "مصعد (miṣ'ad) est un :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q08",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Identifie deux indications « tourner » ou « côté » :",
+              "correctAnswers": [0, 2],
               "explanation": "يمين et يسار indiquent droite et gauche ; أين et حافلة ne sont pas des côtés.",
+              "id": "q1",
               "options": [
                 "يمين yamīn",
                 "أين ayna",
                 "يسار yasār",
                 "حافلة ḥāfila"
               ],
-              "correctAnswers": [0, 2]
+              "question": "Identifie deux indications « tourner » ou « côté » :",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "اتجه (ittajih) signifie :",
+              "correctAnswers": [0],
               "explanation": "اتجه (ittajih) veut dire se diriger vers.",
+              "id": "q2",
               "options": ["Se diriger vers", "Manger", "Dormir", "Oublier"],
-              "correctAnswers": [0]
+              "question": "اتجه (ittajih) signifie :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "اعبر (i'bur) peut signifier :",
+              "correctAnswers": [0],
               "explanation": "اعبر (i'bur) signifie traverser (la rue).",
+              "id": "q3",
               "options": [
                 "Traverser",
                 "Rester immobile",
                 "Monter au ciel",
                 "Descendre sous terre sans sens"
               ],
-              "correctAnswers": [0]
+              "question": "اعبر (i'bur) peut signifier :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "ممر (mamar) ou ممر مشاة est pour les :",
+              "correctAnswers": [0],
               "explanation": "Passage pour piétons.",
+              "id": "q4",
               "options": ["Piétons", "Poissons", "Trains", "Avions"],
-              "correctAnswers": [0]
+              "question": "ممر (mamar) ou ممر مشاة est pour les :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "إشارة مرور (ishārat murūr) régule :",
+              "correctAnswers": [0],
               "explanation": "Feux de circulation.",
+              "id": "q5",
               "options": [
                 "La circulation",
                 "La cuisine",
                 "Le dessin",
                 "La lecture"
               ],
-              "correctAnswers": [0]
+              "question": "إشارة مرور (ishārat murūr) régule :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "أحمر (aḥmar) au feu signifie souvent :",
+              "correctAnswers": [0],
               "explanation": "Rouge = stop.",
+              "id": "q6",
               "options": ["Stop", "Accélère", "Danse", "Saute"],
-              "correctAnswers": [0]
+              "question": "أحمر (aḥmar) au feu signifie souvent :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "أخضر (akhḍar) au feu signifie souvent :",
+              "correctAnswers": [0],
               "explanation": "Vert = tu peux avancer.",
+              "id": "q7",
               "options": ["Avancer", "Stop", "Reculer", "Dormir"],
-              "correctAnswers": [0]
+              "question": "أخضر (akhḍar) au feu signifie souvent :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "مسافة (masāfa) entre deux lieux est une :",
+              "correctAnswers": [0],
               "explanation": "مسافة (masāfa) est une distance.",
+              "id": "q8",
               "options": ["Distance", "Couleur", "Saveur", "Chanson"],
-              "correctAnswers": [0]
+              "question": "مسافة (masāfa) entre deux lieux est une :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "دقيقة (daqīqa) ou ساعة (sā'a) mesurent le :",
+              "correctAnswers": [0],
               "explanation": "Temps du trajet.",
+              "id": "q9",
               "options": ["Temps", "Poids", "Volume d’eau", "Couleur"],
-              "correctAnswers": [0]
+              "question": "دقيقة (daqīqa) ou ساعة (sā'a) mesurent le :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "سهل (sahl) décrit un chemin :",
+              "correctAnswers": [0],
               "explanation": "سهل (sahl) signifie facile.",
+              "id": "q10",
               "options": ["Facile", "Impossible", "Invisible", "Sans sol"],
-              "correctAnswers": [0]
+              "question": "سهل (sahl) décrit un chemin :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q09",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Lesquels sont utiles pour demander son chemin en ville ?",
+              "correctAnswers": [0, 2],
               "explanation": "أين (où) et شارع (rue) aident ; قطار et يمين seuls ne forment pas la question de chemin.",
+              "id": "q1",
               "options": [
                 "أين ayna",
                 "قطار qiṭār",
                 "شارع shāri'",
                 "يمين yamīn"
               ],
-              "correctAnswers": [0, 2]
+              "question": "Lesquels sont utiles pour demander son chemin en ville ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "أين دورة المياه ? cherche :",
+              "correctAnswers": [0],
               "explanation": "Où sont les toilettes ?",
+              "id": "q2",
               "options": [
                 "Où sont les toilettes ?",
                 "Quelle heure ?",
                 "Quel train ?",
                 "Quel bus ?"
               ],
-              "correctAnswers": [0]
+              "question": "أين دورة المياه ? cherche :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "عفوا ('afwan) ou من فضلك (min faḍlik) polissent une :",
+              "correctAnswers": [0],
               "explanation": "Formules de politesse pour demander.",
+              "id": "q3",
               "options": [
                 "Demande de renseignement",
                 "Insulte",
                 "Commande militaire",
                 "Blague"
               ],
-              "correctAnswers": [0]
+              "question": "عفوا ('afwan) ou من فضلك (min faḍlik) polissent une :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "شكرا (shukran) répond à une :",
+              "correctAnswers": [0],
               "explanation": "Merci après une aide.",
+              "id": "q4",
               "options": ["Aide reçue", "Colère", "Peur", "Faim"],
-              "correctAnswers": [0]
+              "question": "شكرا (shukran) répond à une :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "لا أعرف (lā a'rif) signifie :",
+              "correctAnswers": [0],
               "explanation": "Je ne sais pas.",
+              "id": "q5",
               "options": [
                 "Je ne sais pas",
                 "Je sais tout",
                 "Je cours",
                 "Je mange"
               ],
-              "correctAnswers": [0]
+              "question": "لا أعرف (lā a'rif) signifie :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "افهم (afham) ou فهمت (fahimtu) concernent :",
+              "correctAnswers": [0],
               "explanation": "Comprendre les indications.",
+              "id": "q6",
               "options": ["Comprendre", "Oublier", "Peindre", "Nager"],
-              "correctAnswers": [0]
+              "question": "افهم (afham) ou فهمت (fahimtu) concernent :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "كرر (karrir) demande de :",
+              "correctAnswers": [0],
               "explanation": "Répéter l’indication.",
+              "id": "q7",
               "options": ["Répéter", "Courir", "Manger", "Dormir"],
-              "correctAnswers": [0]
+              "question": "كرر (karrir) demande de :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "بطيء (baṭī') en marchant signifie :",
+              "correctAnswers": [0],
               "explanation": "Marche lentement.",
+              "id": "q8",
               "options": ["Lentement", "Très vite", "En sautant", "En volant"],
-              "correctAnswers": [0]
+              "question": "بطيء (baṭī') en marchant signifie :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "سريع (sarī') en marchant signifie :",
+              "correctAnswers": [0],
               "explanation": "Marche rapidement.",
+              "id": "q9",
               "options": [
                 "Rapidement",
                 "Sans bouger",
                 "En arrière",
                 "Sans pieds"
               ],
-              "correctAnswers": [0]
+              "question": "سريع (sarī') en marchant signifie :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "وصلت (waṣaltu) indique :",
+              "correctAnswers": [0],
               "explanation": "Je suis arrivé(e).",
+              "id": "q10",
               "options": [
                 "Je suis arrivé",
                 "Je suis perdu",
                 "Je pars",
                 "Je dors"
               ],
-              "correctAnswers": [0]
+              "question": "وصلت (waṣaltu) indique :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q10",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Révision : quels mots sont des repères directionnels essentiels en 5e ?",
+              "correctAnswers": [0, 2],
               "explanation": "يسار, يمين et أين sont au programme ; حافلة est un transport.",
+              "id": "q1",
               "options": [
                 "يسار yasār",
                 "حافلة ḥāfila",
                 "يمين yamīn",
                 "أين ayna"
               ],
-              "correctAnswers": [0, 2]
+              "question": "Révision : quels mots sont des repères directionnels essentiels en 5e ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Révision : أين (ayna) =",
+              "correctAnswers": [0],
               "explanation": "Ayna signifie où.",
+              "id": "q2",
               "options": ["Où", "Gauche", "Droite", "Bus"],
-              "correctAnswers": [0]
+              "question": "Révision : أين (ayna) =",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Révision : يسار (yasār) =",
+              "correctAnswers": [0],
               "explanation": "Yasār signifie gauche.",
+              "id": "q3",
               "options": ["Gauche", "Droite", "Train", "Rue"],
-              "correctAnswers": [0]
+              "question": "Révision : يسار (yasār) =",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Révision : يمين (yamīn) =",
+              "correctAnswers": [0],
               "explanation": "Yamīn signifie droite.",
+              "id": "q4",
               "options": ["Droite", "Gauche", "Où", "Carte"],
-              "correctAnswers": [0]
+              "question": "Révision : يمين (yamīn) =",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Pour aller à la mosquée, on peut demander : أين … ?",
+              "correctAnswers": [0],
               "explanation": "On utilise ayna pour localiser la mosquée.",
+              "id": "q5",
               "options": [
                 "أين ayna المسجد",
                 "قطار qiṭār",
                 "حافلة ḥāfila seule",
                 "يمين yamīn seul"
               ],
-              "correctAnswers": [0]
+              "question": "Pour aller à la mosquée, on peut demander : أين … ?",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Au carrefour, « à droite » se dit :",
+              "correctAnswers": [0],
               "explanation": "يمين (yamīn).",
+              "id": "q6",
               "options": ["يمين yamīn", "يسار yasār", "أين ayna", "بحر baḥr"],
-              "correctAnswers": [0]
+              "question": "Au carrefour, « à droite » se dit :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Au carrefour, « à gauche » se dit :",
+              "correctAnswers": [0],
               "explanation": "يسار (yasār).",
+              "id": "q7",
               "options": [
                 "يسار yasār",
                 "يمين yamīn",
                 "قطار qiṭār",
                 "سفر safar"
               ],
-              "correctAnswers": [0]
+              "question": "Au carrefour, « à gauche » se dit :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "« Tout droit » se dit souvent :",
+              "correctAnswers": [0],
               "explanation": "مستقيم (mustaqīm) ou tout droit.",
+              "id": "q8",
               "options": [
                 "مستقيم mustaqīm",
                 "أين ayna",
                 "حافلة ḥāfila",
                 "قطار qiṭār"
               ],
-              "correctAnswers": [0]
+              "question": "« Tout droit » se dit souvent :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "La carte en arabe est :",
+              "correctAnswers": [0],
               "explanation": "خريطة (khāriṭa).",
+              "id": "q9",
               "options": [
                 "خريطة khāriṭa",
                 "يمين yamīn",
                 "يسار yasār",
                 "أين ayna"
               ],
-              "correctAnswers": [0]
+              "question": "La carte en arabe est :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Phrase utile : « Excusez-moi, où est la gare ? » contient l’idée de :",
+              "correctAnswers": [0],
               "explanation": "Demander poliment avec ayna + gare (محطة).",
+              "id": "q10",
               "options": [
                 "أين ayna + محطة maḥaṭṭa",
                 "قطار qiṭār seul",
                 "يسار yasār seul",
                 "يمين yamīn seul"
               ],
-              "correctAnswers": [0]
+              "question": "Phrase utile : « Excusez-moi, où est la gare ? » contient l’idée de :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         }
-      ]
+      ],
+      "title": "Demander son chemin"
     }
-  ]
+  ],
+  "year": "5e"
 }

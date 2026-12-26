@@ -19,8 +19,8 @@ import {
 import { isDevPreviewRequestAllowed } from "@/lib/dev/preview-request";
 
 /**
- * Vérification serveur de la session mAI (JWT HS256 signé par le backend Val Town).
- * L'identité provient exclusivement du token signé ou validé par le backend — jamais d'un en-tête ou d'un champ non vérifié.
+ * Vérification serveur de la session mAI (JWT HS256).
+ * L'identité provient exclusivement du token signé ou validé côté serveur — jamais d'un en-tête ou d'un champ non vérifié.
  */
 
 export type SessionIdentity = {

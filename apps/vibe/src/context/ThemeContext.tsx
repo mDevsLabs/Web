@@ -7,6 +7,7 @@
  */
 
 import React, { createContext, useContext, useEffect, useState, useRef } from 'react';
+import { ThemeProvider as MdevsThemeProvider } from '@mdevs/ui/primitives/theme-provider';
 import { ApiService } from '../services/api';
 
 export type ThemeMode = 'light' | 'dark' | 'system';
@@ -45,6 +46,7 @@ export interface BubbleThemeConfig {
   gradient: string;
   textColor: 'light' | 'dark' | 'adaptive';
   border?: string;
+  tailColor?: string;
 }
 
 export interface ChatBgConfig {
@@ -67,42 +69,49 @@ export const MESSAGE_BUBBLE_THEMES: Record<MessageBubbleTheme, BubbleThemeConfig
     label: 'Dégradé Sunset',
     gradient: 'linear-gradient(135deg, #f43f5e 0%, #fb923c 100%)',
     textColor: 'light',
+    tailColor: '#fb923c',
   },
   'gradient-vibe': {
     id: 'gradient-vibe',
     label: 'Dégradé Cosmos',
     gradient: 'linear-gradient(135deg, #6366f1 0%, #a855f7 100%)',
     textColor: 'light',
+    tailColor: '#a855f7',
   },
   'gradient-ocean': {
     id: 'gradient-ocean',
     label: 'Dégradé Océan',
     gradient: 'linear-gradient(135deg, #0284c7 0%, #06b6d4 100%)',
     textColor: 'light',
+    tailColor: '#06b6d4',
   },
   'gradient-emerald': {
     id: 'gradient-emerald',
     label: 'Dégradé Émeraude',
     gradient: 'linear-gradient(135deg, #059669 0%, #10b981 100%)',
     textColor: 'light',
+    tailColor: '#10b981',
   },
   'gradient-fuchsia': {
     id: 'gradient-fuchsia',
     label: 'Dégradé Fuchsia Neon',
     gradient: 'linear-gradient(135deg, #d946ef 0%, #f43f5e 100%)',
     textColor: 'light',
+    tailColor: '#f43f5e',
   },
   'gradient-amber': {
     id: 'gradient-amber',
     label: 'Dégradé Ambre & Or',
     gradient: 'linear-gradient(135deg, #d97706 0%, #f59e0b 100%)',
     textColor: 'light',
+    tailColor: '#f59e0b',
   },
   'gradient-carbon': {
     id: 'gradient-carbon',
     label: 'Dégradé Carbone Titanium',
     gradient: 'linear-gradient(135deg, #3f3f46 0%, #18181b 100%)',
     textColor: 'light',
+    tailColor: '#18181b',
   },
   'gradient-noir': {
     id: 'gradient-noir',
@@ -110,12 +119,14 @@ export const MESSAGE_BUBBLE_THEMES: Record<MessageBubbleTheme, BubbleThemeConfig
     gradient: 'linear-gradient(135deg, #18181b 0%, #09090b 100%)',
     border: '1px solid rgba(255,255,255,0.18)',
     textColor: 'light',
+    tailColor: '#09090b',
   },
   'solid-accent': {
     id: 'solid-accent',
     label: 'Couleur d’accent',
     gradient: 'var(--vibe-accent, #ffffff)',
     textColor: 'dark',
+    tailColor: 'var(--vibe-accent, #ffffff)',
   },
 };
 
@@ -538,7 +549,20 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ childre
         setScheduledTheme,
       }}
     >
-      {children}
+      <div
+        className="vibe-root md-root"
+        data-md-theme={resolvedTheme}
+        data-theme={resolvedTheme}
+        data-vibe-root=""
+      >
+        <MdevsThemeProvider
+          className="contents"
+          glass={true}
+          theme={resolvedTheme}
+        >
+          {children}
+        </MdevsThemeProvider>
+      </div>
     </ThemeContext.Provider>
   );
 };

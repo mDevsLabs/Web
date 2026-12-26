@@ -1,10 +1,11 @@
 import { z } from "zod";
 import { getAgentFlags } from "@/lib/agent/flags";
 import { loadAgentSettings, saveAgentSettings } from "@/lib/agent/settings";
+import { BODY_LIMITS, readBoundedJsonBody } from "@/lib/api/bounded-body";
 import { errorResponse, zodIssuesMessage } from "@/lib/api/error-response";
-import { isPaidTier, normalizeTier } from "@/lib/auth/plan";
+import { isPaidTier } from "@/lib/auth/plan";
 import { requireUser, unauthorizedResponse } from "@/lib/auth/require-user";
-import { getPersistedTier } from "@/lib/db/users";
+import { resolveEffectiveUserTier } from "@/lib/chat/auth";
 
 // Préférence d'écran d'accueil : Chat ou Agent.
 //
@@ -19,17 +20,22 @@ import { getPersistedTier } from "@/lib/db/users";
 // calcul côté client.
 
 const patchSchema = z.object({
-  defaultMode: z.enum(["chat", "agent"]),
+  defaultMode: z.enum(["chat", "agent", "plan"]),
 });
 
-async function resolveCanUseAgent(userId: string, fallbackTier: string) {
+async function resolveCanUseAgent(
+  user: Parameters<typeof resolveEffectiveUserTier>[0]
+): Promise<
+  { ok: true; canUseAgent: boolean } | { ok: false; response: Response }
+> {
   if (!getAgentFlags()["agent.enabled"]) {
-    return false;
+    return { canUseAgent: false, ok: true };
   }
-  const persisted = await getPersistedTier({ userId }).catch(() => null);
-  return isPaidTier(
-    normalizeTier(persisted?.ok ? persisted.tier : fallbackTier)
-  );
+  const tierResult = await resolveEffectiveUserTier(user);
+  if (!tierResult.ok) {
+    return tierResult;
+  }
+  return { canUseAgent: isPaidTier(tierResult.tier), ok: true };
 }
 
 export async function GET() {
@@ -39,8 +45,14 @@ export async function GET() {
   }
   const { userId, user } = session;
 
-  const settings = await loadAgentSettings({ userId });
-  const canUseAgent = await resolveCanUseAgent(userId, user.tier);
+  const [settings, agentAccess] = await Promise.all([
+    loadAgentSettings({ userId }),
+    resolveCanUseAgent(user),
+  ]);
+  if (!agentAccess.ok) {
+    return agentAccess.response;
+  }
+  const { canUseAgent } = agentAccess;
 
   return Response.json(
     {
@@ -63,7 +75,14 @@ export async function PATCH(request: Request) {
 
   let patch: z.infer<typeof patchSchema>;
   try {
-    patch = patchSchema.parse(await request.json());
+    const bodyResult = await readBoundedJsonBody(
+      request,
+      BODY_LIMITS.SIMPLE_ACTION
+    );
+    if (!bodyResult.ok) {
+      return bodyResult.response;
+    }
+    patch = patchSchema.parse(bodyResult.data);
   } catch (error) {
     if (error instanceof z.ZodError) {
       return errorResponse("invalid_request", {
@@ -75,15 +94,18 @@ export async function PATCH(request: Request) {
     });
   }
 
-  // Même garde que /api/agent/settings : enregistrer « agent » pour un compte
-  // qui ne peut pas l'utiliser produirait une préférence muette, puis un écran
-  // qui ne correspond jamais au réglage.
-  if (patch.defaultMode === "agent") {
-    const canUseAgent = await resolveCanUseAgent(userId, user.tier);
-    if (!canUseAgent) {
+  // Même garde que /api/agent/settings : enregistrer « agent » ou « plan » pour
+  // un compte qui ne peut pas les utiliser produirait une préférence muette,
+  // puis un écran qui ne correspond jamais au réglage.
+  if (patch.defaultMode === "agent" || patch.defaultMode === "plan") {
+    const agentAccess = await resolveCanUseAgent(user);
+    if (!agentAccess.ok) {
+      return agentAccess.response;
+    }
+    if (!agentAccess.canUseAgent) {
       return errorResponse("plan_required", {
         message:
-          "Le mode Agent nécessite un forfait payant et n'est pas disponible sur ce compte.",
+          "Les modes Agent et Plan nécessitent un forfait payant et ne sont pas disponibles sur ce compte.",
       });
     }
   }

@@ -72,6 +72,14 @@ vi.mock("@/lib/auth/require-user", () => ({
   ),
 }));
 
+vi.mock("@/lib/db/users", () => ({
+  getPersistedTier: vi.fn(async () =>
+    state.currentUser
+      ? { ok: true as const, tier: state.currentUser.tier }
+      : { ok: false as const, reason: "missing" as const }
+  ),
+}));
+
 vi.mock("@/lib/security/origine-confiance", () => ({
   origineConfiance: vi.fn((req: Request) => {
     const origin = req.headers.get("origin");
@@ -779,7 +787,9 @@ describe("Flux OAuth 2.0 interactif pour templates MCP (F-07)", () => {
     );
     expect(res.status).toBe(503);
     const body = (await res.json()) as { message: string };
-    expect(body.message).toContain("MCP_ENCRYPTION_KEY");
+    expect(body.message).toContain(
+      "La connexion sécurisée est momentanément indisponible"
+    );
   });
 
   it("désactive le serveur et purge les jetons si le rafraîchissement OAuth échoue (invalid_grant)", async () => {

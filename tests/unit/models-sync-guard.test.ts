@@ -1,13 +1,24 @@
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import type { SqlClient } from "../../scripts/openrouter-models";
+import {
+  hasTextOnlyOutput,
+  isExcludedOpenRouterSyncModelId,
+  isHiddenBackingModelId,
+  isPublicChatModel,
+  type SqlClient,
+  type StoredModel,
+} from "@/lib/ai/openrouter-models";
 
 interface UpdateModelsModule {
   fetchCometImageModels: (
     apiKey?: string,
     fetcher?: typeof fetch
   ) => Promise<unknown[]>;
+  normalizeOpenRouterModels: (
+    data: unknown,
+    options?: { allowSpeech?: boolean }
+  ) => Array<{ id: string; type: string }>;
   updateModels: (
     sql?: SqlClient,
     options?: {
@@ -18,14 +29,9 @@ interface UpdateModelsModule {
 }
 
 // Import dynamique par variable : `scripts/updateModels.ts` est exclu de
-// `tsconfig.json` car il reste compatible Deno/Val Town (`Deno.env`, `npm:`).
+// `tsconfig.json`.
 async function loadUpdateModels(): Promise<UpdateModelsModule> {
   const modulePath = ["..", "..", "scripts", "updateModels"].join("/");
-  return (await import(modulePath)) as UpdateModelsModule;
-}
-
-async function loadRootUpdateModels(): Promise<UpdateModelsModule> {
-  const modulePath = ["..", "..", "updateModels"].join("/");
   return (await import(modulePath)) as UpdateModelsModule;
 }
 
@@ -123,19 +129,19 @@ describe("Garde-fous de synchronisation des modèles (updateModels)", () => {
     ).toBe(false);
   });
 
-  it("expose updateModels.ts à la racine sans top-level await et via package.json", async () => {
+  it("expose scripts/updateModels.ts sans top-level await et via package.json", async () => {
     const pkg = JSON.parse(
       readFileSync(join(process.cwd(), "package.json"), "utf8")
     ) as { scripts?: Record<string, string> };
-    expect(pkg.scripts?.["models:update"]).toBe("tsx updateModels.ts");
+    expect(pkg.scripts?.["models:update"]).toBe("tsx scripts/updateModels.ts");
 
-    const rootMod = await loadRootUpdateModels();
-    expect(typeof rootMod.updateModels).toBe("function");
-    expect(typeof rootMod.fetchCometImageModels).toBe("function");
+    const scriptMod = await loadUpdateModels();
+    expect(typeof scriptMod.updateModels).toBe("function");
+    expect(typeof scriptMod.fetchCometImageModels).toBe("function");
   });
 
   it("attribue le fournisseur black-forest-labs aux modèles d'images Flux même via canaux tiers", async () => {
-    const { fetchCometImageModels } = await loadRootUpdateModels();
+    const { fetchCometImageModels } = await loadUpdateModels();
     const fetcher = vi.fn(
       async () =>
         new Response(
@@ -168,5 +174,112 @@ describe("Garde-fous de synchronisation des modèles (updateModels)", () => {
     expect(models.find((m) => m.id === "openai/dall-e-3")?.provider).toBe(
       "openai"
     );
+  });
+
+  it("exclut les identifiants OpenRouter débutant par ~, contenant :latest ou débutant par openrouter/", () => {
+    expect(isExcludedOpenRouterSyncModelId("~openai/gpt-5")).toBe(true);
+    expect(isExcludedOpenRouterSyncModelId("openai/gpt-5:latest")).toBe(true);
+    expect(isExcludedOpenRouterSyncModelId("meta-llama/llama-4:LATEST")).toBe(
+      true
+    );
+    expect(isExcludedOpenRouterSyncModelId("openrouter/auto")).toBe(true);
+    expect(isExcludedOpenRouterSyncModelId("OpenRouter/free")).toBe(true);
+    expect(isExcludedOpenRouterSyncModelId("openai/gpt-5:batch")).toBe(true);
+    expect(isExcludedOpenRouterSyncModelId("openai/gpt-5")).toBe(false);
+    expect(isExcludedOpenRouterSyncModelId("anthropic/claude-sonnet-4")).toBe(
+      false
+    );
+    expect(isHiddenBackingModelId("anthropic/claude-opus-5.6")).toBe(true);
+    expect(isHiddenBackingModelId("anthropic/claude-sonnet-5.6")).toBe(true);
+    expect(isHiddenBackingModelId("anthropic/claude-haiku-5.5")).toBe(true);
+    expect(isExcludedOpenRouterSyncModelId("anthropic/claude-opus-5.6")).toBe(
+      true
+    );
+    expect(isExcludedOpenRouterSyncModelId("anthropic/claude-sonnet-5.6")).toBe(
+      true
+    );
+    expect(isExcludedOpenRouterSyncModelId("anthropic/claude-haiku-5.5")).toBe(
+      true
+    );
+  });
+
+  it("exclut strictement les modèles OpenRouter chat à sortie autre que texte (ex. Lyria 4 text+audio, text+image)", async () => {
+    const { normalizeOpenRouterModels } = await loadUpdateModels();
+
+    const lyria4 = {
+      architecture: {
+        input_modalities: ["text", "audio"],
+        modality: "text+audio->text+audio",
+        output_modalities: ["text", "audio"],
+      },
+      context_length: 1_000_000,
+      created: 1_797_300_000,
+      description: "Google music generation model",
+      id: "google/lyria-4",
+      name: "Google: Lyria 4",
+      pricing: { completion: "0", prompt: "0" },
+      supported_parameters: ["temperature"],
+    };
+
+    const textImageOut = {
+      architecture: {
+        input_modalities: ["text", "image"],
+        modality: "text+image->text+image",
+        output_modalities: ["text", "image"],
+      },
+      context_length: 128_000,
+      created: 1_797_300_000,
+      description: "Multimodal output model",
+      id: "google/gemini-image-out",
+      name: "Google: Gemini Image Out",
+      pricing: {},
+      supported_parameters: ["temperature"],
+    };
+
+    const textOnlyChat = {
+      architecture: {
+        input_modalities: ["text", "image", "audio"],
+        modality: "text+image+audio->text",
+        output_modalities: ["text"],
+      },
+      context_length: 256_000,
+      created: 1_797_300_000,
+      description: "Multimodal input, text-only output",
+      id: "openai/gpt-5-text",
+      name: "OpenAI: GPT-5 Text",
+      pricing: {},
+      supported_parameters: ["temperature"],
+    };
+
+    expect(hasTextOnlyOutput(lyria4)).toBe(false);
+    expect(hasTextOnlyOutput(textImageOut)).toBe(false);
+    expect(hasTextOnlyOutput(textOnlyChat)).toBe(true);
+
+    const normalized = normalizeOpenRouterModels(
+      [lyria4, textImageOut, textOnlyChat],
+      { allowSpeech: false }
+    );
+    expect(normalized.map((m) => m.id)).toEqual(["openai/gpt-5-text"]);
+
+    const storedLyria: StoredModel = {
+      architecture: lyria4.architecture,
+      context_length: 1_000_000,
+      created: 1_797_300_000,
+      description: "",
+      fournisseur: "openrouter",
+      id: "google/lyria-4",
+      is_available: true,
+      isActive: true,
+      max_output_tokens: 4096,
+      model_number: 1,
+      name: "Lyria 4",
+      overrides: {},
+      pricing: {},
+      provider: "google",
+      supported_parameters: [],
+      type: "chat",
+      upstream: lyria4,
+    };
+    expect(isPublicChatModel(storedLyria)).toBe(false);
   });
 });

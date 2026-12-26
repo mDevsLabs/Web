@@ -109,7 +109,7 @@ describe("dev-mode upstream sync & saved commands", () => {
       expect(syncResult.state.conflicts[0]!.path).toBe("brand.ts")
       expect(syncResult.state.conflicts[0]!.ours).toContain("mAI Code")
       expect(syncResult.state.conflicts[0]!.theirs).toContain("UpstreamBrand")
-      expect(syncResult.prompt).toContain("Synchronisation upstream → mAI Code")
+      expect(syncResult.prompt).toContain("Synchronisation upstream → mAICLI")
       expect(syncResult.prompt).toContain("brand.ts")
 
       const customPrompt = buildUpstreamConflictPrompt({
@@ -119,7 +119,7 @@ describe("dev-mode upstream sync & saved commands", () => {
         targetRef: "upstream/dev",
         conflicts: syncResult.state.conflicts,
       })
-      expect(customPrompt).toContain("Invariants obligatoires de mAI Code")
+      expect(customPrompt).toContain("Invariants obligatoires de mAICLI")
 
       // Résoudre avec stratégie personnalisée combinant les deux
       const afterResolve = await resolveUpstreamConflict(forkWork, {
@@ -159,7 +159,7 @@ describe("dev-mode upstream sync & saved commands", () => {
 
       const added = await upsertSavedCommand(storeFile, root, {
         label: "Echo Dev",
-        command: "printf 'mai-dev-ok'",
+        command: "echo mai-dev-ok",
         pinned: true,
       })
       const created = added.find((item) => item.label === "Echo Dev")
@@ -171,7 +171,7 @@ describe("dev-mode upstream sync & saved commands", () => {
         cwd: root,
       })
       expect(run.exitCode).toBe(0)
-      expect(run.stdout).toBe("mai-dev-ok")
+      expect(run.stdout.trim()).toBe("mai-dev-ok")
 
       const remaining = await removeSavedCommand(storeFile, root, created!.id)
       expect(remaining.some((item) => item.id === created!.id)).toBe(false)

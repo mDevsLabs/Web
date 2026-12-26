@@ -6,33 +6,31 @@
  * POURQUOI CE MODULE EXISTE
  *
  * L'hôte mAI fait tourner plusieurs applications dans la même page : le
- * chat, le Site, Vibe, Blackline. Elles ne sont pas mountées ensemble —
+ * chat, le Site, Vibe et Quizzly. Elles ne sont pas montées ensemble —
  * mais leurs RESSOURCES restent, elles : animations, lecteurs audio, sockets
- * temps réel, rafraîchissements périodiques, boucle de rendu 3D.
+ * temps réel et rafraîchissements périodiques.
  *
- * Sur un poste modeste, un jeu 3D lancé depuis la barre latérale pendant
- * qu'une conversation streamed se met à saccader n'a rien d'unbug : c'est la
- * concurrence entre deux boucle de rendu et deux fils d'exécution.
+ * Sur un poste modeste, une activité lourde lancée pendant qu'une
+ * conversation est diffusée peut provoquer des saccades dues à la concurrence
+ * entre plusieurs boucles de rendu et fils d'exécution.
  *
  * CE QUE CE MODULE FAIT
  *
- * Il expose un seul signal — « l'économie est-elle active ? » — et trois
+ * Il expose un seul signal — « l'économie est-elle active ? » — et quatre
  * raisons de l'être :
  *
  * 1. l'utilisateur l'a demandé (réglage « Mode économie ») ;
  * 2. l'onglet est caché (personne ne regarde, rien ne tourne pour personne) ;
  * 3. l'appareil est sur batterie faible (API Battery Status, si présente) ;
- * 4. une activité lourde est en cours (Blackline, un traitement de fond).
+ * 4. une activité lourde est en cours (un traitement de fond exigeant).
  *
  * VEILLE ≠ ÉCONOMIE
  *
  * L'économie coupe les ANIMATIONS. La veille (`isVeille`), qui n'existe que
  * lorsqu'une activité lourde tourne, coupe en plus les RÉSEAUX périodiques :
  * rafraîchissement des notifications, flux temps réel de Vibe, filet de
- * sécurité des compteurs. Pendant une partie de Blackline, deux boucles
- * concurrentes ne font pas qu'économiser de l'énergie : elles font saccader
- * le rendu 3D. La veille est donc un signal plus fort, et les consommateurs
- * qui savent s'en passer la consultent.
+ * sécurité des compteurs. La veille est donc un signal plus fort, et les
+ * consommateurs qui savent s'en passer la consultent.
  *
  * L'attribut `data-veille` est posé sur `<html>` en même temps que
  * `data-economy` : les feuilles de style et les scripts peuvent le lire sans
@@ -64,6 +62,9 @@ import {
 /** Clé de stockage du réglage d'appareil. */
 export const ECONOMY_MODE_STORAGE_KEY = "mai.economy-mode";
 
+/** Événement fenêtre émis lors d'une mise à jour locale du réglage d'appareil. */
+export const ECONOMY_PREFERENCE_CHANGE_EVENT = "mai:economy-preference-change";
+
 export type EconomyContextValue = {
   /**
    * L'économie est-elle active ?
@@ -77,9 +78,9 @@ export type EconomyContextValue = {
   /** L'onglet est-il caché ? */
   isTabHidden: boolean;
   /**
-   * VEILLE : une activité lourde (Blackline) tourne, les autres composants
+   * VEILLE : une activité lourde tourne, les autres composants
    * d'mAI doivent cesser de travailler — rafraîchissements, temps réel,
-   * notifications. C'est plus fort que « économie» : l'économie coupe les
+   * notifications. C'est plus fort que « économie » : l'économie coupe les
    * animations, la veille coupe les RÉSEAUX périodiques.
    */
   isVeille: boolean;
@@ -130,18 +131,31 @@ export function readEconomyPreference(): boolean {
   }
 }
 
-/** Écrit le réglage d'appareil. */
+/** Écrit le réglage d'appareil et notifie les autres fournisseurs montés. */
 export function writeEconomyPreference(value: boolean): void {
   if (typeof window === "undefined") {
     return;
   }
   try {
-    window.localStorage.setItem(
+    window.localStorage?.setItem(
       ECONOMY_MODE_STORAGE_KEY,
       value ? "true" : "false"
     );
   } catch {
     // Idem : l'échec d'écriture ne doit pas casser l'interface.
+  }
+  // `storage` ne se déclenche pas dans le même onglet (et deux fournisseurs ou
+  // iframes peuvent coexister) : on émet aussi un événement local protégé pour
+  // que les environnements de test minimaux sans `Event` restent compatibles.
+  try {
+    if (
+      typeof window.dispatchEvent === "function" &&
+      typeof Event === "function"
+    ) {
+      window.dispatchEvent(new Event(ECONOMY_PREFERENCE_CHANGE_EVENT));
+    }
+  } catch {
+    // Ignorer si l'environnement global ne supporte pas les événements DOM.
   }
 }
 
@@ -154,21 +168,49 @@ export function EconomyProvider({ children }: { children: ReactNode }) {
     level: number;
   } | null>(null);
 
-  // Le réglage est relu au montage : il peut avoir été changé depuis un
-  // autre onglet, ou sur un autre poste (même origine, même navigateur).
+  // Le réglage est relu au montage et resynchronisé dès qu'un autre onglet,
+  // une navigation bfcache ou un changement de focus le modifie : sans cela,
+  // la pastille d'état d'un onglet ouvert conservait l'ancien libellé après
+  // désactivation du mode économie dans les paramètres.
   useEffect(() => {
-    setIsEconomyRequested(readEconomyPreference());
+    const syncPreference = () => {
+      setIsEconomyRequested(readEconomyPreference());
+    };
+    const onStorage = (event: StorageEvent) => {
+      if (event.key === null || event.key === ECONOMY_MODE_STORAGE_KEY) {
+        syncPreference();
+      }
+    };
+    syncPreference();
+    window.addEventListener("storage", onStorage);
+    window.addEventListener(ECONOMY_PREFERENCE_CHANGE_EVENT, syncPreference);
+    window.addEventListener("focus", syncPreference);
+    window.addEventListener("pageshow", syncPreference);
+    return () => {
+      window.removeEventListener("storage", onStorage);
+      window.removeEventListener(
+        ECONOMY_PREFERENCE_CHANGE_EVENT,
+        syncPreference
+      );
+      window.removeEventListener("focus", syncPreference);
+      window.removeEventListener("pageshow", syncPreference);
+    };
   }, []);
 
   // L'onglet caché : plus personne ne regarde, donc plus rien ne tourne
   // pour personne. C'est le signal le plus rentable — un onglet en arrière-plan
-  // qui anime et rafraîchit coûte pour rien.
+  // qui anime et rafraîchit coûte pour rien. On resynchronise aussi au focus
+  // et au retour bfcache (`pageshow`) pour ne jamais rester bloqué sur caché.
   useEffect(() => {
     const onVisibilityChange = () => setIsTabHidden(document.hidden);
     onVisibilityChange();
     document.addEventListener("visibilitychange", onVisibilityChange);
+    window.addEventListener("focus", onVisibilityChange);
+    window.addEventListener("pageshow", onVisibilityChange);
     return () => {
       document.removeEventListener("visibilitychange", onVisibilityChange);
+      window.removeEventListener("focus", onVisibilityChange);
+      window.removeEventListener("pageshow", onVisibilityChange);
     };
   }, []);
 

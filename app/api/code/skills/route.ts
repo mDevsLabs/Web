@@ -1,4 +1,5 @@
 import { errorResponse, logError } from "@/lib/api/error-response";
+import { resolveEffectiveUserTier } from "@/lib/chat/auth";
 import { requireCodeBearerUser } from "@/lib/code/auth-bearer";
 import { buildCodeSkillsSnapshot } from "@/lib/code/skills";
 
@@ -11,9 +12,14 @@ export async function GET(request: Request) {
     return auth.response;
   }
 
+  const tierResult = await resolveEffectiveUserTier(auth.user);
+  if (!tierResult.ok) {
+    return tierResult.response;
+  }
+
   try {
     const snapshot = await buildCodeSkillsSnapshot({
-      tier: auth.user.tier,
+      tier: tierResult.tier,
       userId: auth.userId,
     });
     return Response.json(snapshot, {

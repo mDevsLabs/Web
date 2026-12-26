@@ -8,13 +8,14 @@ on:
 
 permissions:
   contents: read
-  issues: write
 
 jobs:
   weekly-deps-audit:
     name: Audit hebdomadaire de sécurité & dépendances
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    permissions:
+      contents: read
     steps:
       - name: Checkout du code
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
@@ -48,12 +49,20 @@ jobs:
       - name: Rapport d'obsolescence des dépendances
         run: pnpm outdated || true
 
-      # Un audit qui échoue dans un onglet Actions que personne ne regarde ne
-      # protège rien. L'issue est créée une seule fois : une exécution suivante
-      # retrouve l'issue ouverte et la complète au lieu d'en empiler une par
-      # semaine.
+  # C-18 : job minimal dédié uniquement à la création/commentaire d'issue,
+  # séparé de `pnpm install` et `pnpm audit` pour ne jamais exposer
+  # `issues: write` pendant l'installation ou l'analyse de paquets tiers.
+  notify-audit-failure:
+    name: Notifier l'échec d'audit
+    needs: [weekly-deps-audit]
+    if: failure()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      issues: write
+    steps:
       - name: Ouvrir une issue en cas d'échec
-        if: failure()
         uses: actions/github-script@f28e40c7f34bde8b3046d885e986cb6290c5673b # v7
         with:
           script: |

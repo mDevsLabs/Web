@@ -1,12 +1,14 @@
 "use client";
 
 import { CheckIcon, Loader2Icon, PlusIcon, Trash2Icon } from "@mdevs/icons";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
 import { createPortal } from "react-dom";
 import { toast } from "sonner";
 import useSWR from "swr";
 import { Button } from "@/components/ui/button";
+import { IntegrationLogo } from "@/lib/integrations/logo";
 import { getIntegrationByPluginId } from "@/lib/integrations/providers";
 import type { IntegrationStatus } from "@/lib/integrations/status";
 import { PLUGIN_CATEGORIES } from "@/lib/plugins/core/catalog";
@@ -16,6 +18,7 @@ import { matchesQuery, sortByRelevance } from "@/lib/tools/search";
 import { TOOLS_ACTIONS_ID } from "@/lib/tools/tabs";
 import { confirmInApp } from "@/lib/ui/app-dialog";
 import { cn, fetcher } from "@/lib/utils";
+import McpPanel from "./mcp-panel";
 import { PersonalPlugins } from "./personal-plugins";
 
 type PluginsResponse = { plugins: PluginCatalogEntry[] };
@@ -102,7 +105,7 @@ export default function PluginsPanel({
   const handleUninstall = async (plugin: PluginCatalogEntry) => {
     if (
       !(await confirmInApp(
-        `Désinstaller ${plugin.name} ? Cette action est définitive sur cet appareil.`
+        `Désinstaller ${plugin.name} ? Cette action est définitive.`
       ))
     ) {
       return;
@@ -180,6 +183,15 @@ export default function PluginsPanel({
       {actionsAnchor
         ? createPortal(
             <div className="flex flex-wrap items-center gap-2">
+              <Button asChild className="h-8 gap-1.5 text-xs" variant="outline">
+                <Link href="/mcp">Mes serveurs MCP</Link>
+              </Button>
+              <Button asChild className="h-8 gap-1.5 text-xs" variant="outline">
+                <Link href="/mcp?create=1">
+                  <PlusIcon className="size-3.5" />
+                  Créer un serveur MCP
+                </Link>
+              </Button>
               <Button
                 className="h-11 gap-1.5 text-xs font-medium sm:h-8"
                 onClick={() => router.push("/tools/plugins/custom/new")}
@@ -219,7 +231,14 @@ export default function PluginsPanel({
                     title={`${plugin.name} — voir la page du plugin`}
                     type="button"
                   >
-                    <PluginIcon className="size-6" icon={plugin.icon} />
+                    {(() => {
+                      const desc = getIntegrationByPluginId(plugin.id);
+                      return desc ? (
+                        <IntegrationLogo className="size-6" descriptor={desc} />
+                      ) : (
+                        <PluginIcon className="size-6" icon={plugin.icon} />
+                      );
+                    })()}
                   </button>
                   <button
                     aria-label={`Désinstaller ${plugin.name}`}
@@ -260,12 +279,8 @@ export default function PluginsPanel({
           ).map((mode) => (
             <button
               aria-pressed={accessFilter === mode.id}
-              className={cn(
-                "min-h-9 shrink-0 rounded-full border px-3 py-1 text-xs font-medium transition-colors cursor-pointer",
-                accessFilter === mode.id
-                  ? "border-foreground/30 bg-foreground/10 text-foreground"
-                  : "border-border/60 text-muted-foreground hover:text-foreground"
-              )}
+              className="chip min-h-9 shrink-0 px-3 py-1 text-xs"
+              data-active={accessFilter === mode.id ? "true" : undefined}
               key={mode.id}
               onClick={() => setAccessFilter(mode.id)}
               type="button"
@@ -281,12 +296,8 @@ export default function PluginsPanel({
         >
           <button
             aria-pressed={category === null}
-            className={cn(
-              "min-h-11 shrink-0 whitespace-nowrap rounded-full border px-3 py-1.5 text-xs font-medium transition-colors cursor-pointer",
-              category === null
-                ? "border-primary/40 bg-primary/10 text-primary"
-                : "border-border/60 text-muted-foreground hover:text-foreground"
-            )}
+            className="chip min-h-11 shrink-0 whitespace-nowrap px-3 py-1.5 text-xs sm:min-h-0"
+            data-active={category === null ? "true" : undefined}
             onClick={() => setCategory(null)}
             type="button"
           >
@@ -295,12 +306,8 @@ export default function PluginsPanel({
           {PLUGIN_CATEGORIES.map((cat) => (
             <button
               aria-pressed={category === cat.id}
-              className={cn(
-                "flex shrink-0 items-center gap-1.5 whitespace-nowrap min-h-11 rounded-full border px-3 py-1.5 text-xs font-medium transition-colors cursor-pointer",
-                category === cat.id
-                  ? "border-primary/40 bg-primary/10 text-primary"
-                  : "border-border/60 text-muted-foreground hover:text-foreground"
-              )}
+              className="chip min-h-11 shrink-0 whitespace-nowrap px-3 py-1.5 text-xs sm:min-h-0"
+              data-active={category === cat.id ? "true" : undefined}
               key={cat.id}
               onClick={() => setCategory(cat.id)}
               type="button"
@@ -337,7 +344,7 @@ export default function PluginsPanel({
               const connectorDescriptor = getIntegrationByPluginId(plugin.id);
               return (
                 <div
-                  className="group flex items-center gap-3 rounded-2xl border border-transparent p-3 transition-colors hover:border-border/50 hover:bg-muted/30"
+                  className="surface-card group flex items-center gap-3 p-3 transition-colors hover:border-border"
                   key={plugin.id}
                 >
                   <button
@@ -346,8 +353,15 @@ export default function PluginsPanel({
                     title={`${plugin.name} — voir la page du plugin`}
                     type="button"
                   >
-                    <span className="flex size-11 shrink-0 items-center justify-center rounded-2xl border border-border/50 bg-card shadow-sm">
-                      <PluginIcon className="size-5" icon={plugin.icon} />
+                    <span className="flex size-11 shrink-0 items-center justify-center rounded-2xl border border-border/60 bg-background">
+                      {connectorDescriptor ? (
+                        <IntegrationLogo
+                          className="size-5"
+                          descriptor={connectorDescriptor}
+                        />
+                      ) : (
+                        <PluginIcon className="size-5" icon={plugin.icon} />
+                      )}
                     </span>
                     <span className="flex min-w-0 flex-1 flex-col">
                       <span className="truncate text-sm font-semibold text-foreground">
@@ -356,19 +370,34 @@ export default function PluginsPanel({
                       <span className="truncate text-xs text-muted-foreground">
                         {plugin.description}
                       </span>
-                      {connector ? (
+                      {connectorDescriptor ? (
                         <span className="mt-1 inline-flex items-center gap-1.5 text-[11px] text-muted-foreground">
                           <span
                             className={cn(
                               "size-1.5 rounded-full",
-                              connector.connected
-                                ? "bg-success"
+                              connector?.connected
+                                ? connector.needsReconnect
+                                  ? "bg-warning"
+                                  : "bg-success"
                                 : "bg-muted-foreground/40"
                             )}
                           />
-                          {connector.connected
-                            ? `Connecté${connector.accountLabel ? ` — ${connector.accountLabel}` : ""}`
-                            : "Jeton personnel requis"}
+                          {isIntegrationLoading && !connector
+                            ? "Vérification…"
+                            : connector?.connected
+                              ? connector.needsReconnect
+                                ? "Reconnexion requise"
+                                : (connector.accounts?.length ?? 0) > 1
+                                  ? `${connector.accounts.length} comptes connectés${connector.accountLabel ? ` · ${connector.accountLabel} par défaut` : ""}`
+                                  : `Connecté${connector.accountLabel ? ` — ${connector.accountLabel}` : ""}`
+                              : connector?.supportsOAuth &&
+                                  connector.fallbackTokenAvailable
+                                ? connectorDescriptor.id === "github"
+                                  ? "GitHub App ou jeton"
+                                  : "OAuth ou jeton"
+                                : connector?.supportsOAuth
+                                  ? "Connexion OAuth requise"
+                                  : "Jeton personnel requis"}
                         </span>
                       ) : (
                         <span className="mt-1 inline-flex items-center gap-1.5 text-[11px] text-muted-foreground">
@@ -410,7 +439,7 @@ export default function PluginsPanel({
                       onClick={() => handleInstall(plugin)}
                       title={
                         connectorDescriptor && !connector?.connected
-                          ? `Configurer le jeton ${connectorDescriptor.label}`
+                          ? `Connecter ${connectorDescriptor.label}`
                           : "Installer"
                       }
                       variant="ghost"
@@ -428,6 +457,8 @@ export default function PluginsPanel({
           </div>
         )}
       </section>
+
+      <McpPanel embedded searchQuery={searchQuery} />
     </div>
   );
 }

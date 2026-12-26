@@ -1,13 +1,18 @@
 import { z } from "zod";
+import { BODY_LIMITS, readBoundedJsonBody } from "@/lib/api/bounded-body";
 import {
   errorResponse,
   logError,
   zodIssuesMessage,
 } from "@/lib/api/error-response";
-import { enforceChatRateLimit } from "@/lib/chat/auth";
+import {
+  enforceChatRateLimit,
+  resolveEffectiveUserTier,
+} from "@/lib/chat/auth";
 import { requireCodeBearerUser } from "@/lib/code/auth-bearer";
 import { buildCodeSkillsSnapshot } from "@/lib/code/skills";
 import { setSkillEnabled } from "@/lib/db/queries";
+import { ChatbotError } from "@/lib/errors";
 import { installSkillTemplate } from "@/lib/skill-templates/install";
 
 const installTemplateSchema = z.object({
@@ -24,9 +29,14 @@ export async function GET(request: Request) {
     return auth.response;
   }
 
+  const tierResult = await resolveEffectiveUserTier(auth.user);
+  if (!tierResult.ok) {
+    return tierResult.response;
+  }
+
   try {
     const snapshot = await buildCodeSkillsSnapshot({
-      tier: auth.user.tier,
+      tier: tierResult.tier,
       userId: auth.userId,
     });
     return Response.json(snapshot, {
@@ -47,13 +57,38 @@ export async function POST(request: Request) {
   }
 
   try {
-    await enforceChatRateLimit(request, auth.userId);
-    const json = await request.json();
+    try {
+      await enforceChatRateLimit(request, auth.userId);
+    } catch (rateError) {
+      if (
+        !(rateError instanceof ChatbotError && rateError.type === "offline")
+      ) {
+        throw rateError;
+      }
+      // L'indisponibilité de Redis ne doit pas bloquer l'installation d'un modèle
+      // de skill (notamment en environnement local ou incident de limitation).
+      console.warn("[POST /api/code/skill-templates] Limitation ignorée :", {
+        message: rateError.message,
+      });
+    }
+    const bodyResult = await readBoundedJsonBody(
+      request,
+      BODY_LIMITS.STANDARD_CRUD
+    );
+    if (!bodyResult.ok) {
+      return bodyResult.response;
+    }
+    const json = bodyResult.data;
     const parsed = installTemplateSchema.parse(json);
+
+    const tierResult = await resolveEffectiveUserTier(auth.user);
+    if (!tierResult.ok) {
+      return tierResult.response;
+    }
 
     const result = await installSkillTemplate({
       templateId: parsed.templateId,
-      tier: auth.user.tier,
+      tier: tierResult.tier,
       userId: auth.userId,
     });
     if (!result.ok) {
@@ -69,7 +104,7 @@ export async function POST(request: Request) {
     }
 
     const snapshot = await buildCodeSkillsSnapshot({
-      tier: auth.user.tier,
+      tier: tierResult.tier,
       userId: auth.userId,
     });
     return Response.json(
@@ -85,6 +120,9 @@ export async function POST(request: Request) {
       { headers: { "Cache-Control": "no-store" }, status: 200 }
     );
   } catch (error) {
+    if (error instanceof ChatbotError) {
+      return error.toResponse();
+    }
     if (error instanceof z.ZodError) {
       return errorResponse("invalid_request", {
         message: zodIssuesMessage(error),

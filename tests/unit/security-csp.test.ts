@@ -1,7 +1,9 @@
+import { createHash } from "node:crypto";
 import { describe, expect, it } from "vitest";
 import {
   buildContentSecurityPolicy,
   generateCspNonce,
+  REACT_STREAMING_SHELL_TIMER_HASH,
 } from "@/lib/security/csp";
 
 /** Isole une directive de la politique, pour ne juger que SES sources. */
@@ -18,11 +20,17 @@ function sources(csp: string, name: string): string[] {
 }
 
 describe("CSP — script-src durci", () => {
-  it("n'autorise aucun script inline : le nonce remplace 'unsafe-inline'", () => {
+  it("n'autorise aucun script inline arbitraire : le nonce remplace 'unsafe-inline' avec le seul hash du timer React", () => {
     const csp = buildContentSecurityPolicy({ nonce: "nonce-de-test" });
+    const scriptSources = sources(csp, "script-src");
+    const expectedReactTimerHash = `'sha256-${createHash("sha256")
+      .update("requestAnimationFrame(function(){$RT=performance.now()});")
+      .digest("base64")}'`;
 
-    expect(sources(csp, "script-src")).toContain("'nonce-nonce-de-test'");
-    expect(sources(csp, "script-src")).not.toContain("'unsafe-inline'");
+    expect(REACT_STREAMING_SHELL_TIMER_HASH).toBe(expectedReactTimerHash);
+    expect(scriptSources).toContain("'nonce-nonce-de-test'");
+    expect(scriptSources).toContain(expectedReactTimerHash);
+    expect(scriptSources).not.toContain("'unsafe-inline'");
     // `style-src` conserve `'unsafe-inline'` (styles inline de Next/Tailwind) :
     // la restriction ne porte que sur les scripts.
     expect(sources(csp, "style-src")).toContain("'unsafe-inline'");
@@ -41,7 +49,7 @@ describe("CSP — script-src durci", () => {
     expect(scriptSources).toContain("https://cdn.jsdelivr.net/pyodide/");
   });
 
-  it("conserve la compilation Wasm exigée par Blackline et Pyodide", () => {
+  it("conserve la compilation Wasm exigée par Pyodide", () => {
     const scriptSources = sources(
       buildContentSecurityPolicy({ nonce: "n" }),
       "script-src"

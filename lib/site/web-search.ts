@@ -1,4 +1,5 @@
 import { sanitizeExternalHttpUrl } from "@/lib/search/url-safety";
+import { isYouKeyCoolingDown, recordYouHttpError } from "@/lib/search/you/race";
 
 export interface YouSearchHit {
   description?: string;
@@ -31,6 +32,8 @@ export function getYouApiKeys(): string[] {
     getEnv("YOU_API_KEY_1"),
     getEnv("YOU_API_KEY_2"),
     getEnv("YOU_API_KEY_3"),
+    getEnv("YOU_API_KEY_4"),
+    getEnv("YOU_API_KEY_5"),
     getEnv("YDC_API_KEY"),
   ];
 
@@ -301,6 +304,9 @@ export async function executeWebSearch(
       const key = keys[i];
 
       for (const endpointUrl of endpoints) {
+        if (isYouKeyCoolingDown(key, endpointUrl)) {
+          continue;
+        }
         try {
           const res = await fetch(endpointUrl, {
             body: JSON.stringify({
@@ -378,6 +384,11 @@ export async function executeWebSearch(
           }
 
           if (!res.ok) {
+            recordYouHttpError({
+              endpoint: endpointUrl,
+              key,
+              status: res.status,
+            });
             // Corps lisible uniquement en cas d'erreur (sinon déjà consommé par json())
             const errBody = await res.text().catch(() => "");
             lastError = new Error(

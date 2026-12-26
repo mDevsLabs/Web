@@ -39,7 +39,7 @@ export function getChangelogs(): ChangelogsByProject {
   const readRaw = (folder: string): string => {
     const filePath = path.join(
       process.cwd(),
-      `apps/site/docs/${folder}/changelog/CHANGELOG.md`
+      `content/site-docs/${folder}/changelog/CHANGELOG.md`
     );
     return fs.existsSync(filePath) ? fs.readFileSync(filePath, "utf8") : "";
   };

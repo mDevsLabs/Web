@@ -13,10 +13,10 @@ import { buildPrivateFileDownloadUrl } from "@/lib/storage/private-urls";
 import { vibeSql } from "@/lib/vibe/server/db";
 import { EMPTY, type SourceResolver } from "./helpers";
 import {
-  BLACKLINE_STATIC_ENTRIES,
   CLI_STATIC_ENTRIES,
   CODER_STATIC_ENTRIES,
   QUIZZLY_STATIC_ENTRIES,
+  SETTINGS_STATIC_ENTRIES,
   STATIC_AUDIO_MODELS,
   STATIC_IMAGE_MODELS,
   type UpstreamModel,
@@ -305,8 +305,8 @@ const vibeSource: SourceResolver = {
         href: `/vibe/p/${r.id}`,
         id: String(r.id),
         meta: `@${r.author_username || "utilisateur"}`,
-        snippet: typeof r.content === "string" ? r.content.slice(0, 160) : "",
         source: "vibe" as const,
+        subtitle: typeof r.content === "string" ? r.content.slice(0, 160) : "",
         title: `Post de @${r.author_username || "utilisateur"}`,
       }));
 
@@ -341,8 +341,8 @@ const quizzlySource: SourceResolver = {
       href: entry.href,
       id: entry.id,
       meta: entry.meta,
-      snippet: entry.description,
       source: "quizzly" as const,
+      subtitle: entry.description,
       title: entry.title,
     }));
 
@@ -354,34 +354,31 @@ const quizzlySource: SourceResolver = {
   },
 };
 
-/**
- * Entrées statiques de Blackline (jeu 3D, arènes, options).
- */
-
-const blacklineSource: SourceResolver = {
-  key: "blackline",
+const settingsSource: SourceResolver = {
+  key: "settings",
   search: async (ctx, terms) => {
-    const lower = terms.map((t) => t.raw.toLowerCase());
-    const matches = BLACKLINE_STATIC_ENTRIES.filter((entry) => {
-      const haystack =
-        `${entry.title} ${entry.description} ${entry.meta}`.toLowerCase();
+    const fold = (value: string) =>
+      value.toLowerCase().normalize("NFD").replace(/\p{M}/gu, "");
+    const lower = terms.map((t) => fold(t.raw));
+    const matches = SETTINGS_STATIC_ENTRIES.filter((entry) => {
+      const haystack = fold(
+        `${entry.title} ${entry.description} ${entry.keywords} ${entry.meta}`
+      );
       return lower.every((token) => haystack.includes(token));
     });
 
     const page = matches.slice(ctx.offset, ctx.offset + ctx.limit);
-    const hits: SearchHit[] = page.map((entry) => ({
-      external: false,
-      href: entry.href,
-      id: entry.id,
-      meta: entry.meta,
-      snippet: entry.description,
-      source: "blackline" as const,
-      title: entry.title,
-    }));
-
     return {
       capped: matches.length > ctx.offset + ctx.limit,
-      hits,
+      hits: page.map((entry) => ({
+        external: false,
+        href: entry.href,
+        id: entry.id,
+        meta: entry.meta,
+        source: "settings" as const,
+        subtitle: entry.description,
+        title: entry.title,
+      })),
       total: matches.length,
     };
   },
@@ -392,6 +389,7 @@ const blacklineSource: SourceResolver = {
  * tableau, donc il n'y a rien à paginer et `capped` reste `false`.
  */
 export const UPSTREAM_SOURCES: SourceResolver[] = [
+  settingsSource,
   modelSource,
   pluginSource,
   cloudFileSource,
@@ -400,5 +398,4 @@ export const UPSTREAM_SOURCES: SourceResolver[] = [
   cliSource,
   vibeSource,
   quizzlySource,
-  blacklineSource,
 ];

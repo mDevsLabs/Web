@@ -28,6 +28,12 @@ import {
 } from "@/lib/quizzly/schema";
 
 const RACINE = path.join(process.cwd(), "lib", "quizzly", "curriculum");
+const MANIFESTE_CHEMIN = path.join(
+  process.cwd(),
+  "lib",
+  "quizzly",
+  "curriculum-manifest.generated.json"
+);
 
 export type LoadedQuiz = {
   chapterTitle: string;
@@ -70,7 +76,79 @@ export type CurriculumIndex = {
   quizzes: Map<string, LoadedQuiz>;
 };
 
-let cacheProduction: CurriculumIndex | null = null;
+type CacheGlobalQuizzly = {
+  __quizzlyChapitres?: Map<string, ChapterFile | null>;
+  __quizzlyIndex?: CurriculumIndex | null;
+};
+
+const globalQuizzly = globalThis as unknown as CacheGlobalQuizzly;
+
+function cacheChapitres(): Map<string, ChapterFile | null> {
+  if (!globalQuizzly.__quizzlyChapitres) {
+    globalQuizzly.__quizzlyChapitres = new Map();
+  }
+  return globalQuizzly.__quizzlyChapitres;
+}
+
+export function reinitialiserCacheCurriculum(): void {
+  globalQuizzly.__quizzlyIndex = null;
+  globalQuizzly.__quizzlyChapitres?.clear();
+}
+
+type ManifesteJson = {
+  ordreParMatiere?: Record<string, string[]>;
+  parAnnee?: Partial<Record<SchoolYear, NoeudMatiere[]>>;
+  quizzes?: Record<
+    string,
+    {
+      chapterTitle: string;
+      id: string;
+      subjectId: string;
+      subjectLabel: string;
+      title: string;
+      unitTitle: string;
+      year: SchoolYear;
+    }
+  >;
+};
+
+async function chargerIndexDepuisManifeste(): Promise<CurriculumIndex | null> {
+  let brut: string;
+  try {
+    brut = await readFile(MANIFESTE_CHEMIN, "utf8");
+  } catch {
+    return null;
+  }
+  try {
+    const manifeste = JSON.parse(brut) as ManifesteJson;
+    if (
+      !manifeste.parAnnee ||
+      !manifeste.ordreParMatiere ||
+      !manifeste.quizzes
+    ) {
+      return null;
+    }
+    const parAnnee = new Map<SchoolYear, NoeudMatiere[]>();
+    for (const [annee, matieres] of Object.entries(manifeste.parAnnee)) {
+      if (estAnneeScolaire(annee) && Array.isArray(matieres)) {
+        parAnnee.set(annee, matieres);
+      }
+    }
+    const ordreParMatiere = new Map<string, string[]>(
+      Object.entries(manifeste.ordreParMatiere)
+    );
+    const quizzes = new Map<string, LoadedQuiz>();
+    for (const [id, meta] of Object.entries(manifeste.quizzes)) {
+      quizzes.set(id, {
+        ...meta,
+        questions: [],
+      });
+    }
+    return { ordreParMatiere, parAnnee, quizzes };
+  } catch {
+    return null;
+  }
+}
 
 function cleMatiere(annee: SchoolYear, matiereId: string): string {
   return `${annee}/${matiereId}`;
@@ -259,14 +337,34 @@ async function construireIndex(): Promise<CurriculumIndex> {
   return index;
 }
 
+async function lireChapitreAvecCache(
+  annee: SchoolYear,
+  matiereId: string,
+  fichier: ChapterFileName
+): Promise<ChapterFile | null> {
+  const cle = `${annee}/${matiereId}/${fichier}`;
+  const cache = cacheChapitres();
+  if (cache.has(cle)) {
+    return cache.get(cle) ?? null;
+  }
+  const chapitre = await lireChapitre(annee, matiereId, fichier);
+  if (chapitre) {
+    cache.set(cle, chapitre);
+  }
+  return chapitre;
+}
+
 export async function obtenirIndex(): Promise<CurriculumIndex> {
-  if (process.env.NODE_ENV === "production" && cacheProduction) {
-    return cacheProduction;
+  if (globalQuizzly.__quizzlyIndex) {
+    return globalQuizzly.__quizzlyIndex;
+  }
+  const depuisManifeste = await chargerIndexDepuisManifeste();
+  if (depuisManifeste) {
+    globalQuizzly.__quizzlyIndex = depuisManifeste;
+    return depuisManifeste;
   }
   const index = await construireIndex();
-  if (process.env.NODE_ENV === "production") {
-    cacheProduction = index;
-  }
+  globalQuizzly.__quizzlyIndex = index;
   return index;
 }
 
@@ -275,8 +373,35 @@ export async function obtenirQuiz(id: string): Promise<LoadedQuiz | null> {
   if (!analyse) {
     return null;
   }
-  const index = await obtenirIndex();
-  return index.quizzes.get(id) ?? null;
+  const spec = PROGRAM[analyse.year]?.find(
+    (matiere) => matiere.id === analyse.matiereId
+  );
+  if (!spec) {
+    return null;
+  }
+  const chapitre = await lireChapitreAvecCache(
+    analyse.year,
+    analyse.matiereId,
+    analyse.fichier
+  );
+  if (!chapitre) {
+    return null;
+  }
+  const unite = chapitre.units.find((u) => u.id === analyse.unite);
+  const quiz = unite?.quizzes.find((q) => q.id === analyse.quiz);
+  if (!unite || !quiz) {
+    return null;
+  }
+  return {
+    chapterTitle: chapitre.title,
+    id,
+    questions: quiz.questions,
+    subjectId: spec.id,
+    subjectLabel: spec.label,
+    title: quiz.title,
+    unitTitle: unite.title,
+    year: analyse.year,
+  };
 }
 
 export function quizPublic(quiz: LoadedQuiz) {

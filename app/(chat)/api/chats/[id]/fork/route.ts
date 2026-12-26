@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { chatOwnerMatches } from "@/lib/agent/channel";
+import { BODY_LIMITS, readBoundedJsonBody } from "@/lib/api/bounded-body";
 import { errorResponse } from "@/lib/api/error-response";
 import { requireUser } from "@/lib/auth/require-user";
 import { isChatUnlockedForUser } from "@/lib/chat/security";
@@ -10,6 +11,7 @@ import {
   saveChat,
   saveMessages,
 } from "@/lib/db/queries";
+import { getProjectAccess } from "@/lib/projects/access";
 import { generateUUID } from "@/lib/utils";
 
 export async function POST(
@@ -29,7 +31,17 @@ export async function POST(
   }
   const { userId } = session;
 
-  const body = await request.json().catch(() => ({}));
+  const bodyResult = await readBoundedJsonBody(
+    request,
+    BODY_LIMITS.RICH_CONTENT,
+    {
+      fallbackOnInvalidJson: {},
+    }
+  );
+  if (!bodyResult.ok) {
+    return bodyResult.response;
+  }
+  const body = bodyResult.data;
   const bodySchema = z.object({
     upToMessageId: z.string().uuid().nullish(),
   });
@@ -42,7 +54,7 @@ export async function POST(
   const upToMessageId: string | null = parsed.data.upToMessageId ?? null;
 
   const chat = await getChatById({ id });
-  if (!chat) {
+  if (!chat || chat.mode === "may") {
     return errorResponse("not_found", {
       message: "Discussion introuvable.",
     });
@@ -66,13 +78,33 @@ export async function POST(
     }
   }
 
+  // R-04c : revalider l'accès au projet avant de rattacher la nouvelle branche
+  // (évite d'injecter un chat dans un projet partagé après retrait d'accès).
+  const sourceProjectId =
+    (chat as { projectId?: string | null }).projectId ?? null;
+  let effectiveProjectId: string | null = null;
+  if (sourceProjectId) {
+    const projectAccess = await getProjectAccess({
+      projectId: sourceProjectId,
+      userEmail: session.user.email,
+      userId,
+    });
+    if (projectAccess) {
+      effectiveProjectId = sourceProjectId;
+    } else {
+      console.warn(
+        `[chats/fork] Accès au projet ${sourceProjectId} révoqué : détachement sur la branche.`
+      );
+    }
+  }
+
   const newId = generateUUID();
   await saveChat({
     agentId: (chat as any).agentId ?? null,
     customInstructions: (chat as any).customInstructions ?? null,
     id: newId,
     mode: (chat as any).mode ?? "chat",
-    projectId: (chat as any).projectId ?? null,
+    projectId: effectiveProjectId,
     skillId: (chat as any).skillId ?? null,
     tags: (chat as any).tags ?? [],
     temperatureOverride: (chat as any).temperatureOverride ?? null,

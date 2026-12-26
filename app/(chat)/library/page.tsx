@@ -454,7 +454,7 @@ export default function LibraryPage() {
   const handleBulkDownload = () => {
     const selectedFiles = files.filter((f) => selectedIds.includes(f.id));
     selectedFiles.forEach((file) => {
-      window.open(file.url, "_blank");
+      window.open(file.url, "_blank", "noopener,noreferrer");
     });
     toast.success(
       `Téléchargement de ${selectedFiles.length} fichier(s) lancé.`

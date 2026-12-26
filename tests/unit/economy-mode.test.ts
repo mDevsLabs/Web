@@ -1,6 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
 import {
   ECONOMY_MODE_STORAGE_KEY,
+  ECONOMY_PREFERENCE_CHANGE_EVENT,
   readEconomyPreference,
   writeEconomyPreference,
 } from "@/lib/resources/economy";
@@ -57,6 +58,33 @@ describe("mode économie — réglage d'appareil", () => {
       writeEconomyPreference(false);
       expect(store.get(ECONOMY_MODE_STORAGE_KEY)).toBe("false");
       expect(readEconomyPreference()).toBe(false);
+    } finally {
+      vi.unstubAllGlobals();
+    }
+  });
+
+  it("émet un événement local lors d'un changement de préférence", () => {
+    const store = new Map<string, string>();
+    const dispatched: string[] = [];
+    vi.stubGlobal("window", {
+      dispatchEvent: (event: Event) => {
+        dispatched.push(event.type);
+        return true;
+      },
+      localStorage: {
+        getItem: (key: string) => store.get(key) ?? null,
+        setItem: (key: string, value: string) => {
+          store.set(key, value);
+        },
+      },
+    });
+    try {
+      writeEconomyPreference(true);
+      writeEconomyPreference(false);
+      expect(dispatched).toEqual([
+        ECONOMY_PREFERENCE_CHANGE_EVENT,
+        ECONOMY_PREFERENCE_CHANGE_EVENT,
+      ]);
     } finally {
       vi.unstubAllGlobals();
     }

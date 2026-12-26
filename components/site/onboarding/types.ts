@@ -14,7 +14,7 @@ export type StepDef = {
   renderBody?: (ctx: StepContext) => ReactNode;
   ctaLabel?: string;
   ctaHref?: string;
-  ctaAction?: "next" | "complete" | "goAccount" | "goModels" | "custom";
+  ctaAction?: "next" | "complete" | "goModels" | "custom";
 };
 
 export type StepContext = {

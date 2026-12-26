@@ -1,7 +1,4 @@
 import type {
-  EventSubscribeOutput,
-  FormInfo,
-  LocationRef,
   MaiCodeClient,
   PermissionRequest,
   SessionMessageAssistantTool,
@@ -10,475 +7,58 @@ import type {
   SessionInboxInfo,
 } from "@mdevs/mai-client/promise"
 import { ClientError } from "@mdevs/mai-client/promise"
-import { Event } from "@mdevs/mai-schema/event"
 import { SessionMessage } from "@mdevs/mai-schema/session-message"
 import { blockerStatus, pickBlockerView } from "./session-data"
 import { writeSessionOutput } from "./stream"
-import { createFragmentReconciler, fragmentRef, type FragmentReconciler } from "./stream-v2.fragment"
+import { createFragmentReconciler, fragmentRef } from "./stream-v2.fragment"
 import { toolImageCommits, userImageCommits, type ImageCommit } from "./stream-v2.image"
-import { messagePrompt } from "./session.shared"
 import { createSubagentTracker, toolCommit, toolFinalPhase } from "./stream-v2.subagent"
 import { normalizeTool, toolOutputText } from "./tool"
 import { toolDisplayContent } from "../util/tool-display"
-import type {
-  FooterApi,
-  FooterPatch,
-  FooterView,
-  LocalReplayRow,
-  MiniPermissionRequest,
-  MiniFormRequest,
-  FooterQueuedPrompt,
-  RunFilePart,
-  RunInput,
-  RunDelivery,
-  RunPrompt,
-  RunPromptPart,
-  StreamCommit,
-} from "./types"
+import type { FooterPatch, FooterQueuedPrompt, RunDelivery, StreamCommit } from "./types"
 
-type Trace = {
-  write(type: string, data?: unknown): void
-}
+import {
+  formatUnknownError,
+  globalForm,
+  errorMessage,
+  pendingPrompt,
+  wait,
+  nextEvent,
+  prepareAttachments,
+  promptAgents,
+  promptSkills,
+  streamPartKey,
+  permissionSourceKey,
+  permissionTool,
+  shellCommit,
+  shellTerminal,
+  eventIDFromMessage,
+  replayedTypes,
+  SHELL_OUTPUT_GRACE_MS,
+  skillCommit,
+  skillCommits,
+  compactionCommit,
+  compactionSummary,
+  compactionError,
+  resolveSelectedModel,
+  type StreamInput,
+  type SessionTurnInput,
+  type SessionResizeReplayInput,
+  type SessionTransport,
+  type Wait,
+  type ShellWait,
+  type RunV2Event,
+  type Attempt,
+  type State,
+} from "./stream-v2.helpers"
+import { createStreamEventApplier } from "./stream-v2.events"
 
-type StreamInput = {
-  sdk: MaiCodeClient
-  reconnect?: (signal: AbortSignal) => Promise<MaiCodeClient>
-  onClient?: (sdk: MaiCodeClient) => void
-  readTextFile?: (url: string) => Promise<string>
-  location?: LocationRef
-  sessionID: string
-  thinking: boolean
-  tools?: boolean
-  replay?: boolean
-  replayLimit?: number
-  footer: FooterApi
-  onCommit?: (commit: StreamCommit) => void
-  onSessionTitle?: (title: string) => void
-  trace?: Trace
-  signal?: AbortSignal
-  onCatalogRefresh?: (signal?: AbortSignal) => unknown | Promise<unknown>
-  contextLimit?: (model: NonNullable<RunInput["model"]>) => number | undefined
-}
-
-export type SessionTurnInput = {
-  agent: string | undefined
-  model: RunInput["model"]
-  variant: string | undefined
-  prompt: RunPrompt
-  files: RunFilePart[]
-  includeFiles: boolean
-  signal?: AbortSignal
-}
-
-export type SessionResizeReplayInput = {
-  localRows: () => LocalReplayRow[]
-  reset: () => Promise<void>
-}
-
-export type SessionTransport = {
-  runPromptTurn(input: SessionTurnInput, admitted?: () => void): Promise<void>
-  admitPromptTurn(input: SessionTurnInput, delivery: RunDelivery): Promise<void>
-  waitForIdle(): Promise<void>
-  interruptActiveTurn(): Promise<void>
-  selectSubagent(sessionID: string | undefined): void
-  replayOnResize(input: SessionResizeReplayInput): Promise<boolean>
-  close(): Promise<void>
-  settleForm?(sessionID: string, formID: string): void
-}
-
-type Wait = {
-  messageID: string
-  failureMessageID: string
-  promoted: boolean
-  promotionObserved: boolean
-  interrupted: boolean
-  failureRendered: boolean
-  terminalError?: Error
-}
-
-// One active session.shell call. The HTTP response is the completion signal;
-// id correlates the live shell events once shell.started is observed, and
-// abort cancels the blocking request when the user interrupts the turn.
-type ShellWait = {
-  eventID: string
-  messageID: string
-  id?: string
-  resolve: () => void
-  abort: () => void
-}
-
-type RunV2Event = EventSubscribeOutput
-type PromptFilePart = Extract<RunPromptPart, { type: "file" }>
-
-type Attempt = {
-  client: MaiCodeClient
-  signal: AbortSignal
-  generation: number
-}
-
-type ReplayBuffer = {
-  attempt: Attempt
-  events: RunV2Event[]
-}
-
-type ToolState = {
-  part: SessionMessageAssistantTool
-  output: string
-  version: number
-  started: boolean
-}
-
-type PendingPrompt = FooterQueuedPrompt & { files: SessionMessageUser["files"] }
-
-type State = {
-  permissions: MiniPermissionRequest[]
-  forms: MiniFormRequest[]
-  globalForms: MiniFormRequest[]
-  view: FooterView
-  messageIDs: Set<string>
-  // Delivery can arrive before the admission response supplies the user content.
-  promotedMessages: Set<string>
-  imageIDs: Set<string>
-  fragments: FragmentReconciler
-  tools: Map<string, ToolState>
-  toolSources: Map<string, SessionMessageAssistantTool>
-  finishedTools: Set<string>
-  toolMessages: Set<string>
-  quietText: Map<string, Array<{ partID: string; text: string }>>
-  skillMessages: Set<string>
-  shellCommands: Map<string, string>
-  shellStarted: Set<string>
-  shellEnded: Set<string>
-  shellWait?: ShellWait
-  wait?: Wait
-  connected: boolean
-  closed: boolean
-  initial: boolean
-  rootActive: boolean
-  /** Bumped on every root execution lifecycle event; guards paints against stale acks. */
-  executionEpoch: number
-  buffered?: ReplayBuffer
-  errors: Set<string>
-  pending: Map<string, PendingPrompt>
-  admitted: Set<string>
-  stepModel: RunInput["model"]
-  activeCompaction?: string
-}
-
-export function formatUnknownError(error: unknown): string {
-  if (typeof error === "string") return error
-  if (error instanceof Error) return error.message || error.name
-  if (error && typeof error === "object") {
-    const message = "message" in error ? error.message : undefined
-    if (typeof message === "string" && message.trim()) return message
-    const tag = "_tag" in error ? error._tag : undefined
-    if (typeof tag === "string" && tag.trim()) return tag
-  }
-  return "unknown error"
-}
-
-function sessionID(event: RunV2Event) {
-  if (event.type === "form.created") return event.data.form.sessionID
-  return "sessionID" in event.data && typeof event.data.sessionID === "string" ? event.data.sessionID : undefined
-}
-
-function sameLocation(left: LocationRef | undefined, right: LocationRef | undefined) {
-  return !!left && !!right && left.directory === right.directory
-}
-
-function globalForm(form: FormInfo, location: LocationRef): MiniFormRequest {
-  return { ...form, location: { directory: location.directory } }
-}
-
-function errorMessage(error: { message?: string; _tag?: string }) {
-  return error.message || error._tag || "Session execution failed"
-}
-
-function pendingPrompt(item: SessionInboxInfo): PendingPrompt | undefined {
-  if (item.type !== "user") return undefined
-  return {
-    messageID: item.id,
-    prompt: { messageID: item.id, ...messagePrompt(item.payload) },
-    files: item.payload.files,
-    delivery: item.delivery,
-    ...(item.payload.skills?.length
-      ? { skills: item.payload.skills.map((skill) => ({ id: skill.id, name: skill.name })) }
-      : {}),
-  }
-}
-
-function wait(delay: number, signal: AbortSignal) {
-  return new Promise<void>((resolve) => {
-    const timer = setTimeout(done, delay)
-    signal.addEventListener("abort", done, { once: true })
-    function done() {
-      clearTimeout(timer)
-      signal.removeEventListener("abort", done)
-      resolve()
-    }
-  })
-}
-
-function nextEvent(stream: AsyncIterator<RunV2Event>, signal: AbortSignal) {
-  if (signal.aborted) return Promise.reject(signal.reason ?? new Error("Event stream aborted"))
-  return new Promise<IteratorResult<RunV2Event>>((resolve, reject) => {
-    const abort = () => {
-      signal.removeEventListener("abort", abort)
-      reject(signal.reason ?? new Error("Event stream aborted"))
-    }
-    signal.addEventListener("abort", abort, { once: true })
-    void stream.next().then(
-      (next) => {
-        signal.removeEventListener("abort", abort)
-        resolve(next)
-      },
-      (error) => {
-        signal.removeEventListener("abort", abort)
-        reject(error)
-      },
-    )
-  })
-}
-
-async function prepareInitialFile(file: RunFilePart, readTextFile?: StreamInput["readTextFile"]) {
-  if (file.mime !== "text/plain") return { type: "file" as const, file: { uri: file.url, name: file.filename } }
-  const content = file.url.startsWith("data:")
-    ? Buffer.from(file.url.slice(file.url.indexOf(",") + 1), "base64").toString("utf8")
-    : await (readTextFile?.(file.url) ?? Promise.reject(new Error("Local text file acquisition is unavailable")))
-  return { type: "text" as const, text: `<file name="${file.filename}">\n${content}\n</file>` }
-}
-
-function promptFileMention(part: PromptFilePart) {
-  if (!part.source?.text) return
-  return {
-    start: part.source.text.start,
-    end: part.source.text.end,
-    text: part.source.text.value,
-  }
-}
-
-function promptFiles(next: SessionTurnInput) {
-  return next.prompt.parts.flatMap((part) =>
-    part.type === "file"
-      ? [
-          {
-            uri: part.url,
-            name: part.filename,
-            ...(part.description === undefined ? {} : { description: part.description }),
-            mention: promptFileMention(part),
-          },
-        ]
-      : [],
-  )
-}
-
-async function prepareAttachments(
-  next: SessionTurnInput,
-  mode: "command" | "prompt",
-  readTextFile?: StreamInput["readTextFile"],
-) {
-  const initial = next.includeFiles ? next.files : []
-  if (mode === "command") {
-    return {
-      text: [],
-      files: [...initial.map((file) => ({ uri: file.url, name: file.filename })), ...promptFiles(next)],
-    }
-  }
-  const prepared = await Promise.all(initial.map((file) => prepareInitialFile(file, readTextFile)))
-  return {
-    text: prepared.flatMap((file) => (file.type === "text" ? [file.text] : [])),
-    files: [...prepared.flatMap((file) => (file.type === "file" ? [file.file] : [])), ...promptFiles(next)],
-  }
-}
-
-function promptAgents(next: SessionTurnInput) {
-  return next.prompt.parts.flatMap((part) =>
-    part.type === "agent"
-      ? [
-          {
-            name: part.name,
-            mention: part.source
-              ? { start: part.source.start, end: part.source.end, text: part.source.value }
-              : undefined,
-          },
-        ]
-      : [],
-  )
-}
-
-function promptSkills(next: SessionTurnInput) {
-  return next.prompt.parts.flatMap((part) =>
-    part.type === "skill"
-      ? [
-          {
-            id: part.id,
-            mention: part.source
-              ? { start: part.source.start, end: part.source.end, text: part.source.value }
-              : undefined,
-          },
-        ]
-      : [],
-  )
-}
-
-function streamPartKey(messageID: string, partID: string) {
-  return `${messageID}\u0000${partID}`
-}
-
-function permissionSourceKey(messageID: string, id: string) {
-  return streamPartKey(messageID, id)
-}
-
-function permissionTool(request: PermissionRequest, tools: Map<string, SessionMessageAssistantTool>) {
-  if (request.source?.type !== "tool") return request
-  const tool = tools.get(permissionSourceKey(request.source.messageID, request.source.id))
-  return tool ? { ...request, tool } : request
-}
-
-// Direct shell calls use one "start" commit rendering `$ command` and one "progress"
-// commit rendering the merged output (see toolEntryBody in tool.ts).
-function shellCommit(
-  id: string,
-  command: string,
-  next: Pick<StreamCommit, "text" | "phase" | "toolState" | "toolError">,
-): StreamCommit {
-  return {
-    kind: "tool",
-    source: "tool",
-    partID: `shell:${id}`,
-    tool: "shell",
-    shell: { command },
-    ...next,
-  }
-}
-
-function shellTerminal(
-  id: string,
-  command: string,
-  shell: { status: string; exit?: number | string },
-  output: { output: string; cursor: number; size: number; truncated: boolean },
-) {
-  const incomplete = output.truncated || output.cursor < output.size
-  const text = `${output.output}${incomplete ? `${output.output.endsWith("\n") || !output.output ? "" : "\n"}[output truncated]` : ""}`
-  const error =
-    shell.status === "exited" && shell.exit === 0
-      ? undefined
-      : shell.status === "exited"
-        ? `Shell exited with code ${shell.exit ?? "unknown"}`
-        : `Shell ${shell.status}`
-  if (!error) return [shellCommit(id, command, { text, phase: "progress", toolState: "completed" })]
-  return [
-    ...(text ? [shellCommit(id, command, { text, phase: "progress", toolState: "running" })] : []),
-    shellCommit(id, command, { text: error, phase: "final", toolState: "error", toolError: error }),
-  ]
-}
-
-function messageIDFromEvent(id: string) {
-  return SessionMessage.ID.fromEvent(Event.ID.make(id))
-}
-
-function eventIDFromMessage(id: SessionMessage.ID) {
-  return Event.ID.make(id.replace(/^msg_/, "evt_"))
-}
-
-const catalogEvents = new Set([
-  "provider.updated",
-  "model.updated",
-  "integration.updated",
-  "credential.switched",
-  "agent.updated",
-  "command.updated",
-  "skill.updated",
-  "reference.updated",
-])
-
-// Bookkeeping rows (idle, switches, system) render nothing, so they don't count toward the replay limit.
-const replayedTypes = new Set<SessionMessageInfo["type"]>(["user", "assistant", "compaction", "skill", "shell"])
-
-// session.shell resolves after the command settled server-side; the matching
-// live shell.ended event usually lands within the same tick, but hold the turn
-// briefly so the output commit renders inside it.
-const SHELL_OUTPUT_GRACE_MS = 1500
-
-function skillCommit(messageID: string, name: string, skillID = messageID): StreamCommit {
-  return {
-    kind: "system",
-    source: "system",
-    messageID,
-    partID: `skill:${skillID}`,
-    text: `→ Skill "${name}"`,
-    phase: "start",
-  }
-}
-
-function skillCommits(messageID: string, skills: FooterQueuedPrompt["skills"] = []) {
-  return Array.from(new Map(skills.map((skill) => [skill.id, skill])).values(), (skill) =>
-    skillCommit(messageID, skill.name, skill.id),
-  )
-}
-
-function compactionCommit(messageID: string): StreamCommit {
-  return {
-    kind: "system",
-    source: "system",
-    messageID,
-    partID: "compaction:header",
-    text: "Compaction",
-    phase: "start",
-    compaction: true,
-  }
-}
-
-function compactionSummary(messageID: string, text: string, phase: "progress" | "final"): StreamCommit {
-  return {
-    kind: "assistant",
-    source: "assistant",
-    messageID,
-    partID: "compaction:summary",
-    text,
-    phase,
-  }
-}
-
-function compactionError(messageID: string, text: string): StreamCommit {
-  return {
-    kind: "error",
-    source: "system",
-    messageID,
-    partID: "compaction:error",
-    text,
-    phase: "start",
-  }
-}
-
-async function resolveSelectedModel(
-  input: StreamInput,
-  sdk: MaiCodeClient,
-  next: Pick<SessionTurnInput, "model" | "variant" | "signal">,
-) {
-  if (next.model) return { providerID: next.model.providerID, id: next.model.modelID, variant: next.variant }
-  if (!next.variant) return
-
-  const session = await sdk.session
-    .get({ sessionID: input.sessionID }, { signal: next.signal })
-    .then((response) => response.model)
-  if (session) return { ...session, variant: next.variant }
-
-  const fallback = await sdk.model
-    .default(
-      input.location
-        ? {
-            location: {
-              directory: input.location.directory,
-            },
-          }
-        : undefined,
-      { signal: next.signal },
-    )
-    .then((response) => response.data)
-  if (!fallback) return
-  return { providerID: fallback.providerID, id: fallback.id, variant: next.variant }
-}
+export {
+  formatUnknownError,
+  type SessionTurnInput,
+  type SessionResizeReplayInput,
+  type SessionTransport,
+} from "./stream-v2.helpers"
 
 export async function createSessionTransport(input: StreamInput): Promise<SessionTransport> {
   const controller = new AbortController()
@@ -1035,427 +615,44 @@ export async function createSessionTransport(input: StreamInput): Promise<Sessio
     if (!current(attempt)) return
   }
 
-  const apply = (attempt: Attempt, event: RunV2Event) => {
-    if (!current(attempt)) return
-    const client = attempt.client
-    if (catalogEvents.has(event.type)) {
-      if (input.location && event.location && event.location.directory !== input.location.directory) return
-      void refreshCatalog(attempt)
-      return
-    }
-    const source = sessionID(event)
-    if (
-      source === "global" &&
-      (event.type === "form.created" || event.type === "form.replied" || event.type === "form.cancelled")
-    ) {
-      if (!sameLocation(event.location, input.location)) return
-      if (event.type === "form.created") {
-        if (!state.globalForms.some((item) => item.id === event.data.form.id))
-          state.globalForms.push(globalForm(event.data.form, event.location!))
-      } else {
-        state.globalForms = state.globalForms.filter((item) => item.id !== event.data.id)
-      }
-      syncBlockers()
-      return
-    }
-    if (source !== input.sessionID) {
-      if (source) subagents.foreign(client, source, event, attempt.signal)
-      return
-    }
-    input.trace?.write("recv.event", event)
-    subagents.main(client, event, attempt.signal)
-    if (event.type === "session.renamed") {
-      input.onSessionTitle?.(event.data.title)
-      return
-    }
-    if (event.type === "session.inbox.enqueued") {
-      if (event.data.item.type !== "user") return
-      mergePending({
-        id: event.data.inboxID,
-        sessionID: event.data.sessionID,
-        time: { created: event.created },
-        ...event.data.item,
-      })
-      return
-    }
-    if (event.type === "session.inbox.delivered") {
-      if (state.wait) promoteWait(state.wait, true, event.data.inboxID)
-      state.admitted.delete(event.data.inboxID)
-      state.promotedMessages.add(event.data.inboxID)
-      const pending = state.pending.get(event.data.inboxID)
-      state.pending.delete(event.data.inboxID)
-      syncPending()
-      if (pending) renderUser(pending.messageID, pending.prompt.text, pending.files, pending.skills)
-      write([], { phase: "running", status: "waiting for assistant" })
-      return
-    }
-    if (event.type === "session.inbox.delivery.changed") {
-      const pending = state.pending.get(event.data.inboxID)
-      if (!pending) return
-      state.pending.set(event.data.inboxID, { ...pending, delivery: event.data.delivery })
-      syncPending()
-      return
-    }
-    if (event.type === "session.inbox.cancelled") {
-      state.admitted.delete(event.data.inboxID)
-      if (state.pending.delete(event.data.inboxID)) syncPending()
-      return
-    }
-    if (event.type === "session.step.started") {
-      state.stepModel = { providerID: event.data.model.providerID, modelID: event.data.model.id }
-      write([], { phase: "running", status: "assistant responding" })
-      return
-    }
-    if (event.type === "session.skill.activated") {
-      const messageID = messageIDFromEvent(event.id)
-      if (state.wait?.messageID === messageID) promoteWait(state.wait, true)
-      if (state.skillMessages.has(messageID)) return
-      state.skillMessages.add(messageID)
-      if (showTools()) write([skillCommit(messageID, event.data.name)])
-      return
-    }
-    if (event.type === "session.compaction.started") {
-      const messageID = event.data.inputID ?? messageIDFromEvent(event.id)
-      state.activeCompaction = messageID
-      if (state.messageIDs.has(messageID)) return
-      state.messageIDs.add(messageID)
-      write([compactionCommit(messageID)], { phase: "running", status: "compacting session" })
-      return
-    }
-    if (event.type === "session.compaction.delta") {
-      if (!state.activeCompaction) return
-      const fragment = { messageID: state.activeCompaction, partID: "compaction:summary" }
-      if (!state.fragments.delta(fragment, event.data.text)) return
-      write([compactionSummary(state.activeCompaction, event.data.text, "progress")])
-      return
-    }
-    if (event.type === "session.compaction.ended") {
-      if (!state.activeCompaction) return
-      const messageID = state.activeCompaction
-      state.activeCompaction = undefined
-      const update = state.fragments.end({ messageID, partID: "compaction:summary" }, event.data.text)
-      write([
-        ...(event.data.text.length > update.previous.length
-          ? [compactionSummary(messageID, event.data.text.slice(update.previous.length), "progress")]
-          : []),
-        compactionSummary(messageID, "", "final"),
-      ])
-      return
-    }
-    if (event.type === "session.compaction.failed") {
-      if (!state.activeCompaction) return
-      const messageID = state.activeCompaction
-      state.activeCompaction = undefined
-      if (event.data.error.type === "aborted") {
-        write([compactionSummary(messageID, "", "final")])
-        return
-      }
-      write([compactionSummary(messageID, "", "final"), compactionError(messageID, event.data.error.message)])
-      return
-    }
-    if (event.type === "session.shell.started") {
-      state.shellCommands.set(event.data.shell.id, event.data.shell.command)
-      const wait = state.shellWait
-      if (wait?.eventID === event.id) wait.id = event.data.shell.id
-      if (state.shellStarted.has(event.data.shell.id)) return
-      state.shellStarted.add(event.data.shell.id)
-      write(
-        [
-          shellCommit(event.data.shell.id, event.data.shell.command, {
-            text: "running shell",
-            phase: "start",
-            toolState: "running",
-          }),
-        ],
-        {
-          phase: "running",
-          status: "running shell",
-        },
-      )
-      return
-    }
-    if (event.type === "session.shell.ended") {
-      const command = state.shellCommands.get(event.data.shell.id) ?? event.data.shell.command
-      const commits: StreamCommit[] = []
-      if (!state.shellStarted.has(event.data.shell.id)) {
-        state.shellStarted.add(event.data.shell.id)
-        if (command)
-          commits.push(
-            shellCommit(event.data.shell.id, command, { text: "running shell", phase: "start", toolState: "running" }),
-          )
-      }
-      if (!state.shellEnded.has(event.data.shell.id)) {
-        state.shellEnded.add(event.data.shell.id)
-        commits.push(...shellTerminal(event.data.shell.id, command, event.data.shell, event.data.output))
-      }
-      const wait = state.shellWait
-      const owned = wait?.id === event.data.shell.id
-      write(commits, owned || state.wait || state.shellWait ? undefined : { phase: "idle", status: "" })
-      if (owned) wait.resolve()
-      return
-    }
-    if (event.type === "session.text.started") {
-      return
-    }
-    if (event.type === "session.text.delta") {
-      const fragment = fragmentRef(event.data.assistantMessageID, "text", event.data.ordinal)
-      if (!state.fragments.delta(fragment, event.data.delta)) return
-      if (!showTools()) {
-        bufferQuietText(event.data.assistantMessageID, fragment.partID, event.data.delta, false)
-        return
-      }
-      write([
-        {
-          kind: "assistant",
-          source: "assistant",
-          text: event.data.delta,
-          phase: "progress",
-          messageID: event.data.assistantMessageID,
-          partID: fragment.partID,
-        },
-      ])
-      return
-    }
-    if (event.type === "session.text.ended") {
-      const update = state.fragments.end(
-        fragmentRef(event.data.assistantMessageID, "text", event.data.ordinal),
-        event.data.text,
-      )
-      if (!showTools()) {
-        bufferQuietText(event.data.assistantMessageID, update.partID, event.data.text, true)
-        return
-      }
-      if (event.data.text.length > update.previous.length)
-        write([
-          {
-            kind: "assistant",
-            source: "assistant",
-            text: event.data.text.slice(update.previous.length),
-            phase: "progress",
-            messageID: event.data.assistantMessageID,
-            partID: update.partID,
-          },
-        ])
-      return
-    }
-    if (event.type === "session.reasoning.started") {
-      return
-    }
-    if (event.type === "session.reasoning.delta") {
-      const update = state.fragments.delta(
-        fragmentRef(event.data.assistantMessageID, "reasoning", event.data.ordinal),
-        event.data.delta,
-      )
-      if (!update) return
-      if (input.thinking)
-        write([
-          {
-            kind: "reasoning",
-            source: "reasoning",
-            text: update.previous ? event.data.delta : `Thinking: ${event.data.delta}`,
-            phase: "progress",
-            messageID: event.data.assistantMessageID,
-            partID: update.partID,
-          },
-        ])
-      return
-    }
-    if (event.type === "session.reasoning.ended") {
-      const update = state.fragments.end(
-        fragmentRef(event.data.assistantMessageID, "reasoning", event.data.ordinal),
-        event.data.text,
-      )
-      if (input.thinking && event.data.text.length > update.previous.length)
-        write([
-          {
-            kind: "reasoning",
-            source: "reasoning",
-            text: update.previous ? event.data.text.slice(update.previous.length) : `Thinking: ${event.data.text}`,
-            phase: "progress",
-            messageID: event.data.assistantMessageID,
-            partID: update.partID,
-          },
-        ])
-      return
-    }
-    if (event.type === "session.tool.input.started") {
-      renderTool(event.data.assistantMessageID, {
-        type: "tool",
-        id: event.data.id,
-        name: event.data.name,
-        state: { status: "streaming", input: "" },
-        time: { created: event.created },
-      })
-      return
-    }
-    if (event.type === "session.tool.input.delta" || event.type === "session.tool.input.ended") {
-      const current = state.tools.get(streamPartKey(event.data.assistantMessageID, event.data.id))
-      if (current?.part.state.status !== "streaming") return
-      renderTool(event.data.assistantMessageID, {
-        ...current.part,
-        state: {
-          status: "streaming",
-          input:
-            event.type === "session.tool.input.ended" ? event.data.text : current.part.state.input + event.data.delta,
-        },
-      })
-      return
-    }
-    if (event.type === "session.tool.called") {
-      const key = streamPartKey(event.data.assistantMessageID, event.data.id)
-      if (state.finishedTools.has(key)) return
-      const current = state.tools.get(key)
-      const item: SessionMessageAssistantTool = {
-        type: "tool",
-        id: event.data.id,
-        name: current?.part.name ?? "tool",
-        executed: event.data.executed,
-        native: event.data.native,
-        state: { status: "running", input: event.data.input, metadata: {} },
-        time: { created: current?.part.time.created ?? event.created, ran: event.created },
-      }
-      renderTool(event.data.assistantMessageID, item)
-      return
-    }
-    if (event.type === "session.tool.progress") {
-      const key = streamPartKey(event.data.assistantMessageID, event.data.id)
-      if (state.finishedTools.has(key)) return
-      const current = state.tools.get(key)
-      const part = current?.part
-      renderTool(event.data.assistantMessageID, {
-        type: "tool",
-        id: event.data.id,
-        name: part?.name ?? "tool",
-        executed: part?.executed,
-        native: part?.native,
-        state: {
-          status: "running",
-          input: part && part.state.status !== "streaming" ? part.state.input : {},
-          metadata: event.data.metadata,
-        },
-        time: { created: part?.time.created ?? event.created, ran: part?.time.ran ?? event.created },
-      })
-      return
-    }
-    if (event.type === "session.tool.success" || event.type === "session.tool.failed") {
-      const current = state.tools.get(streamPartKey(event.data.assistantMessageID, event.data.id))
-      const part = current?.part
-      const failed = event.type === "session.tool.failed"
-      const item: SessionMessageAssistantTool = {
-        type: "tool",
-        id: event.data.id,
-        name: part?.name ?? "tool",
-        executed: event.data.executed,
-        native: event.data.native ? { ...part?.native, ...event.data.native } : part?.native,
-        state: failed
-          ? {
-              status: "error",
-              input: part && part.state.status !== "streaming" ? part.state.input : {},
-              metadata: event.data.metadata,
-              content: event.data.content,
-              error: event.data.error,
-            }
-          : {
-              status: "completed",
-              input: part && part.state.status !== "streaming" ? part.state.input : {},
-              metadata: event.data.metadata,
-              content: event.data.content,
-            },
-        time: { created: part?.time.created ?? event.created, ran: part?.time.ran, completed: event.created },
-      }
-      renderTool(event.data.assistantMessageID, item)
-      return
-    }
-    if (event.type === "permission.asked") {
-      if (!state.permissions.some((item) => item.id === event.data.id))
-        state.permissions.push(permissionTool(event.data, state.toolSources))
-      syncBlockers()
-      return
-    }
-    if (event.type === "permission.replied") {
-      state.permissions = state.permissions.filter((item) => item.id !== event.data.requestID)
-      pruneToolSources()
-      syncBlockers()
-      return
-    }
-    if (event.type === "form.created") {
-      if (!state.forms.some((item) => item.id === event.data.form.id)) state.forms.push(event.data.form)
-      syncBlockers()
-      return
-    }
-    if (event.type === "form.replied" || event.type === "form.cancelled") {
-      state.forms = state.forms.filter((item) => item.id !== event.data.id)
-      syncBlockers()
-      return
-    }
-    if (event.type === "session.step.ended") {
-      const total =
-        event.data.tokens.input +
-        event.data.tokens.output +
-        event.data.tokens.reasoning +
-        event.data.tokens.cache.read +
-        event.data.tokens.cache.write
-      const limit = state.stepModel ? input.contextLimit?.(state.stepModel) : undefined
-      state.stepModel = undefined
-      if (!showTools()) flushQuietText(event.data.assistantMessageID)
-      write([], {
-        usage:
-          total > 0 || event.data.cost
-            ? {
-                tokens: total,
-                percent: limit ? Math.round((total / limit) * 100) : undefined,
-                cost: event.data.cost || undefined,
-              }
-            : undefined,
-      })
-      return
-    }
-    if (event.type === "session.step.failed") {
-      state.stepModel = undefined
-      if (!showTools()) flushQuietText(event.data.assistantMessageID)
-      const rendered = state.errors.has(event.data.assistantMessageID)
-      state.errors.add(event.data.assistantMessageID)
-      if (state.wait) state.wait.failureRendered = true
-      if (rendered) return
-      write([
-        {
-          kind: "error",
-          source: "system",
-          text: errorMessage(event.data.error),
-          phase: "start",
-          messageID: event.data.assistantMessageID,
-        },
-      ])
-      return
-    }
-    if (event.type === "session.execution.started") {
-      state.executionEpoch++
-      state.rootActive = true
-      write([], { phase: "running" })
-      return
-    }
-    if (
-      event.type === "session.execution.succeeded" ||
-      event.type === "session.execution.failed" ||
-      event.type === "session.execution.interrupted"
-    ) {
-      state.executionEpoch++
-      if (!showTools()) for (const messageID of [...state.quietText.keys()]) flushQuietText(messageID)
-      paintIdle("")
-      const current = state.wait
-      if (!current) return
-      if (current.interrupted && event.type === "session.execution.interrupted" && event.data.reason === "user") {
-        return
-      }
-      if (event.type === "session.execution.failed") {
-        if (!current.failureRendered) current.terminalError = new Error(errorMessage(event.data.error))
-        return
-      }
-      if (event.type === "session.execution.interrupted") {
-        current.terminalError = new Error(`Session interrupted: ${event.data.reason}`)
-      }
-    }
+  const catalogRefreshes = new Map<number, Set<Promise<void>>>()
+  const refreshCatalog = (attempt: Attempt) => {
+    if (!current(attempt)) return Promise.resolve()
+    const task = Promise.resolve(input.onCatalogRefresh?.(attempt.signal))
+      .then(() => {})
+      .catch(() => {})
+    const refreshes = catalogRefreshes.get(attempt.generation) ?? new Set()
+    refreshes.add(task)
+    catalogRefreshes.set(attempt.generation, refreshes)
+    void task.finally(() => {
+      refreshes.delete(task)
+      if (refreshes.size === 0 && catalogRefreshes.get(attempt.generation) === refreshes)
+        catalogRefreshes.delete(attempt.generation)
+    })
+    return task
   }
+
+  const apply = createStreamEventApplier({
+    input,
+    state,
+    current,
+    subagents,
+    paintIdle,
+    write,
+    syncPending,
+    freshImages,
+    renderUser,
+    mergePending,
+    promoteWait,
+    syncBlockers,
+    pruneToolSources,
+    showTools,
+    rememberToolMessage,
+    bufferQuietText,
+    flushQuietText,
+    renderTool,
+    refreshCatalog,
+  })
 
   const receive = (attempt: Attempt, event: RunV2Event) => {
     if (!current(attempt)) return
@@ -1484,22 +681,6 @@ export async function createSessionTransport(input: StreamInput): Promise<Sessio
     while (hydration.size > 0) await Promise.all(hydration.values())
   }
 
-  const catalogRefreshes = new Map<number, Set<Promise<void>>>()
-  const refreshCatalog = (attempt: Attempt) => {
-    if (!current(attempt)) return Promise.resolve()
-    const task = Promise.resolve(input.onCatalogRefresh?.(attempt.signal))
-      .then(() => {})
-      .catch(() => {})
-    const refreshes = catalogRefreshes.get(attempt.generation) ?? new Set()
-    refreshes.add(task)
-    catalogRefreshes.set(attempt.generation, refreshes)
-    void task.finally(() => {
-      refreshes.delete(task)
-      if (refreshes.size === 0 && catalogRefreshes.get(attempt.generation) === refreshes)
-        catalogRefreshes.delete(attempt.generation)
-    })
-    return task
-  }
   const settleCatalogRefreshes = async () => {
     while (catalogRefreshes.size > 0)
       await Promise.all([...catalogRefreshes.values()].flatMap((refreshes) => [...refreshes]))

@@ -1,8 +1,6 @@
 export interface MAIModelDetail {
-  /** Alias d'appel de l'API mAI (ex: "mai-2"). */
+  /** Alias d'appel de l'API mAI (ex: "mai-3-omni"). */
   apiAlias?: string;
-  /** Modèle fournisseur sous-jacent (routage API, non affiché). */
-  backingModel?: string;
   capabilities: {
     coding: boolean;
     reasoning: boolean;
@@ -39,8 +37,184 @@ export interface MAIModelDetail {
 
 export const maiModelsList: MAIModelDetail[] = [
   {
+    apiAlias: "mai-3-opal",
+    capabilities: {
+      coding: true,
+      functionCalling: true,
+      jsonOutput: true,
+      reasoning: true,
+      vision: true,
+    },
+    cloud: true,
+    cloudAccess: "paid",
+    contextWindow: 1_000_000,
+    description:
+      "Fleuron cloud de la génération mAI-3 : conçu pour le raisonnement de pointe, l'ingénierie logicielle agentique, la compréhension spatiale/3D, la vision documentaire et les appels d'outils sur un contexte de 1 million de tokens.",
+    id: "mai-3-opal",
+    license: "Propriétaire",
+    maxOutputTokens: 128_000,
+    multimodal: true,
+    name: "mAI-3-Opal",
+    releaseDate: "2026-12-21",
+    status: "active",
+    tagline:
+      "Pour les tâches complexes, le code agentique et le raisonnement de pointe (1M tokens).",
+    version: "3.1.0",
+    vision: true,
+  },
+  {
+    apiAlias: "mai-3-apex",
+    capabilities: {
+      coding: true,
+      functionCalling: true,
+      jsonOutput: true,
+      reasoning: true,
+      vision: true,
+    },
+    cloud: true,
+    cloudAccess: "paid",
+    contextWindow: 1_000_000,
+    description:
+      "Modèle cloud mAI-3 haute vélocité optimisé pour le code agentique, la révision multi-fichiers et le raisonnement au meilleur rapport qualité/prix, avec vision documentaire, outils et contexte de 1 million de tokens.",
+    id: "mai-3-apex",
+    license: "Propriétaire",
+    maxOutputTokens: 128_000,
+    multimodal: true,
+    name: "mAI-3-Apex",
+    releaseDate: "2026-12-21",
+    status: "active",
+    tagline:
+      "Code agentique et raisonnement rapide au meilleur rapport qualité/prix (1M tokens).",
+    version: "3.1.0",
+    vision: true,
+  },
+  {
+    apiAlias: "mai-3-omni",
+    capabilities: {
+      coding: true,
+      functionCalling: true,
+      jsonOutput: true,
+      reasoning: true,
+      vision: true,
+    },
+    cloud: true,
+    cloudAccess: "free",
+    contextWindow: 1_000_000,
+    description:
+      "Modèle cloud rapide et gratuit de la famille mAI-3 pensé pour les tâches du quotidien, la réflexion légère, l'analyse d'images et de documents et les appels d'outils sur un contexte d'un million de tokens.",
+    id: "mai-3-omni",
+    license: "Propriétaire",
+    maxOutputTokens: 128_000,
+    multimodal: true,
+    name: "mAI-3-Omni",
+    releaseDate: "2026-12-21",
+    status: "active",
+    tagline:
+      "Pour le quotidien, la rapidité et la réflexion légère (1M tokens, gratuit).",
+    version: "3.1.0",
+    vision: true,
+  },
+  {
+    apiAlias: "mAI-3-OSS",
+    capabilities: {
+      coding: true,
+      functionCalling: true,
+      jsonOutput: true,
+      reasoning: true,
+      vision: true,
+    },
+    cloudAccess: "paid",
+    contextWindow: 262_144,
+    description:
+      "Modèle open source 4B de la famille mAI-3, exécutable en local ou dans le cloud via l'API mAI (Plus, Pro, Max). Optimisé pour la réflexion légère et les tâches moyennes avec 256K de contexte, vision et outils.",
+    huggingFaceTag: "mDevsLabs/mAI-3-OSS",
+    id: "mai-3-oss",
+    license: "Apache-2.0",
+    maxOutputTokens: 32_768,
+    multimodal: true,
+    name: "mAI-3-OSS",
+    ollamaTag: "mDevsLabs/mAI-3-OSS",
+    parameters: "4B",
+    recommendedHardware: {
+      minVram: "4 Go",
+      ram: "8 Go",
+      recommendedVram: "6 Go",
+    },
+    releaseDate: "2026-12-15",
+    status: "active",
+    tagline:
+      "Pour la réflexion légère et les tâches moyennes (4B, local & Cloud API mAI).",
+    version: "3.0.0",
+    vision: true,
+  },
+  {
+    apiAlias: "mAI-3-Coder-OSS",
+    capabilities: {
+      coding: true,
+      functionCalling: true,
+      jsonOutput: true,
+      reasoning: true,
+      vision: true,
+    },
+    cloudAccess: "paid",
+    contextWindow: 262_144,
+    description:
+      "Modèle open source spécialisé code 4B de la famille mAI-3, exécutable en local ou dans le cloud via l'API mAI (Plus, Pro, Max). Conçu pour coder dans de multiples langages avec contexte 256K, vision et outils.",
+    huggingFaceTag: "mDevsLabs/mAI-3-Coder-OSS",
+    id: "mai-3-coder-oss",
+    license: "Apache-2.0",
+    maxOutputTokens: 32_768,
+    multimodal: true,
+    name: "mAI-3-Coder-OSS",
+    ollamaTag: "mDevsLabs/mAI-3-Coder-OSS",
+    parameters: "4B",
+    recommendedHardware: {
+      minVram: "4 Go",
+      ram: "8 Go",
+      recommendedVram: "6 Go",
+    },
+    releaseDate: "2026-12-15",
+    status: "active",
+    tagline:
+      "Pour coder dans de multiples langages (4B, local & Cloud API mAI).",
+    version: "3.0.0",
+    vision: true,
+  },
+  {
+    apiAlias: "mAI-3-Omni-OSS",
+    capabilities: {
+      coding: true,
+      functionCalling: true,
+      jsonOutput: true,
+      reasoning: true,
+      vision: true,
+    },
+    cloudAccess: "free",
+    contextWindow: 262_144,
+    description:
+      "Modèle open source compact 2B de la famille mAI-3, exécutable en local ou gratuitement dans le cloud via l'API mAI. Taillé pour la vitesse, l'efficacité et le quotidien avec contexte 256K, vision et outils.",
+    huggingFaceTag: "mDevsLabs/mAI-3-Omni-OSS",
+    id: "mai-3-omni-oss",
+    license: "Apache-2.0",
+    maxOutputTokens: 32_768,
+    multimodal: true,
+    name: "mAI-3-Omni-OSS",
+    ollamaTag: "mDevsLabs/mAI-3-Omni-OSS",
+    parameters: "2B",
+    recommendedHardware: {
+      minVram: "2 Go",
+      ram: "4 Go",
+      recommendedVram: "4 Go",
+    },
+    releaseDate: "2026-12-15",
+    status: "active",
+    tagline:
+      "Pour la vitesse, l'efficacité et les tâches du quotidien (2B, gratuit).",
+    version: "3.0.0",
+    vision: true,
+  },
+  {
     apiAlias: "mai-2.5-opal",
-    backingModel: "openai/gpt-6.1-sol",
     capabilities: {
       coding: true,
       functionCalling: true,
@@ -65,7 +239,6 @@ export const maiModelsList: MAIModelDetail[] = [
   },
   {
     apiAlias: "mai-2.5-apex",
-    backingModel: "openai/gpt-6.1-terra",
     capabilities: {
       coding: true,
       functionCalling: true,
@@ -90,7 +263,6 @@ export const maiModelsList: MAIModelDetail[] = [
   },
   {
     apiAlias: "mai-2.5-omni",
-    backingModel: "openai/gpt-6-luna",
     capabilities: {
       coding: true,
       functionCalling: true,
@@ -115,7 +287,6 @@ export const maiModelsList: MAIModelDetail[] = [
   },
   {
     apiAlias: "mai-2",
-    backingModel: "deepseek/deepseek-v4.1-flash",
     capabilities: {
       coding: true,
       functionCalling: true,
@@ -140,7 +311,6 @@ export const maiModelsList: MAIModelDetail[] = [
   },
   {
     apiAlias: "mai-2-mini",
-    backingModel: "minimax/minimax-m3",
     capabilities: {
       coding: true,
       functionCalling: true,
@@ -319,7 +489,7 @@ export const maiModelsList: MAIModelDetail[] = [
     releaseDate: "2026-07-22",
     status: "active",
     tagline:
-      "Le top tier de la famille mAI-1.2. Performances maximales, vision et raisonnement avancé.",
+      "Modèle avancé de la série mAI-1.2. Vision multimodale et raisonnement approfondi.",
     version: "1.2.0",
     vision: true,
   },
@@ -351,7 +521,7 @@ export const maiModelsList: MAIModelDetail[] = [
     releaseDate: "2026-07-22",
     status: "active",
     tagline:
-      "Le sweet spot parfait entre vitesse et intelligence élevée. Équilibré et fluide.",
+      "Modèle équilibré entre vitesse et capacité d'analyse. Fluide au quotidien.",
     version: "1.2.0",
     vision: false,
   },

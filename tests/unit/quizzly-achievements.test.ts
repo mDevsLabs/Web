@@ -22,9 +22,9 @@ const base: ContexteSucces = {
 };
 
 describe("succès Quizzly", () => {
-  it("expose seize succès aux identifiants uniques et aux cibles positives", () => {
-    expect(CATALOGUE_SUCCES).toHaveLength(16);
-    expect(new Set(CATALOGUE_SUCCES.map((s) => s.id)).size).toBe(16);
+  it("expose trente et un succès aux identifiants uniques et aux cibles positives", () => {
+    expect(CATALOGUE_SUCCES).toHaveLength(31);
+    expect(new Set(CATALOGUE_SUCCES.map((s) => s.id)).size).toBe(31);
     for (const succes of CATALOGUE_SUCCES) {
       expect(succes.cible).toBeGreaterThan(0);
       expect(succes.titre.length).toBeGreaterThan(0);
@@ -91,7 +91,7 @@ describe("succès Quizzly", () => {
       { ...base, quizReussis: 5 },
       new Map([["premier-pas", date]])
     );
-    expect(etats).toHaveLength(16);
+    expect(etats).toHaveLength(31);
     const premier = etats.find((s) => s.id === "premier-pas");
     expect(premier?.debloque).toBe(true);
     expect(premier?.debloqueLe).toBe(date.toISOString());

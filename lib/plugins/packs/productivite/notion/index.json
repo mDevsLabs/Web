@@ -59,7 +59,14 @@
       "id": "notionAppendBlocks",
       "label": "Ajouter du contenu à une page",
       "systemHint": "Annoncez le nombre de paragraphes ajoutés et la page visée dans le résumé soumis à approbation."
+    },
+    {
+      "description": "Met à jour le titre ou l'archivage d'une page Notion accessible (approbation obligatoire).",
+      "effect": "write",
+      "id": "notionUpdatePage",
+      "label": "Mettre à jour une page Notion",
+      "systemHint": "Présentez le nouveau titre avant approbation."
     }
   ],
-  "version": "1.0.0"
+  "version": "1.1.0"
 }

@@ -34,12 +34,6 @@ const FALLBACK_SERVICES: readonly Omit<SupportStatusService, "status">[] = [
     id: "pulse",
     name: "Pulse",
   },
-  { description: "État non communiqué par Instatus", id: "cli", name: "CLI" },
-  {
-    description: "État non communiqué par Instatus",
-    id: "coder",
-    name: "mAI Code",
-  },
   {
     description: "État non communiqué par Instatus",
     id: "models",
@@ -198,13 +192,15 @@ function createFallback(
   };
 }
 
-async function fetchStatusFromUpstream(): Promise<SupportStatusResponse> {
+async function fetchStatusFromUpstream(
+  allowCache = false
+): Promise<SupportStatusResponse> {
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS);
 
   try {
     const response = await fetch(STATUS_URL, {
-      cache: "no-store",
+      ...(allowCache ? {} : { cache: "no-store" as const }),
       headers: { Accept: "application/json" },
       signal: controller.signal,
     });
@@ -246,7 +242,9 @@ async function fetchStatusFromUpstream(): Promise<SupportStatusResponse> {
   }
 }
 
-export async function getSupportStatus(): Promise<SupportStatusResponse> {
+export async function getSupportStatus(options?: {
+  allowCache?: boolean;
+}): Promise<SupportStatusResponse> {
   const now = Date.now();
   if (statusCache && statusCache.expiresAt > now) {
     return statusCache.response;
@@ -256,7 +254,7 @@ export async function getSupportStatus(): Promise<SupportStatusResponse> {
     return inflightRequest;
   }
 
-  inflightRequest = fetchStatusFromUpstream().finally(() => {
+  inflightRequest = fetchStatusFromUpstream(options?.allowCache).finally(() => {
     inflightRequest = null;
   });
 

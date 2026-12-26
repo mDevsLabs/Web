@@ -30,7 +30,7 @@ export function formatFrenchReport(report) {
     `Version départ    : ${report.from.tag ?? "?"} (${shortSha(report.from.commit)})`,
     `Version cible     : ${report.to.tag} (${shortSha(report.to.commit)})`,
     `Branche prévue    : ${report.branch}`,
-    `Branche utilisée  : ${report.branchUsed ?? "aucune (dry-run ou arbre sale)"}`,
+    `Branche utilisée  : ${report.branchUsed || "aucune (dry-run, --no-branch ou arbre sale)"}`,
     `Codemod idempotent: ${report.codemodIdempotent ? "OUI" : "NON"}`,
     `Fichiers ajoutés  : ${report.summary.addedCount}`,
     `Fichiers modifiés : ${report.summary.modifiedCount} (dont ${report.summary.autoResolvedCount} résolus automatiquement)`,

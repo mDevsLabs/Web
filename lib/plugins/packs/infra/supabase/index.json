@@ -1,7 +1,7 @@
 {
   "author": "mAI",
   "category": "infra",
-  "description": "Reliez Supabase par jeton d'accès personnel : l'IA liste vos organisations et vos projets via l'API de gestion. La création d'un projet n'est pas exposée.",
+  "description": "Reliez Supabase via OAuth 2.0 ou jeton d'accès personnel : l'IA liste vos organisations, projets, branches, Edge Functions et vérifie l'état de santé via l'API de gestion. Aucun mot de passe ni clé service_role n'est jamais exposé.",
   "icon": {
     "src": "/plugins/supabase.svg",
     "type": "image"
@@ -14,7 +14,7 @@
     "requiresApproval": false,
     "writesUserData": false
   },
-  "tags": ["supabase", "postgres", "projets", "gestion", "jeton"],
+  "tags": ["supabase", "postgres", "projets", "gestion", "oauth", "jeton"],
   "tools": [
     {
       "description": "Liste les organisations Supabase du compte.",
@@ -28,7 +28,7 @@
       "effect": "read",
       "id": "supabaseListProjects",
       "label": "Projets Supabase",
-      "systemHint": "La référence de vingt lettres sert à lire le détail d'un projet."
+      "systemHint": "La référence de vingt lettres sert à consulter un projet, ses branches, ses Edge Functions ou sa santé."
     },
     {
       "description": "Détail d'un projet Supabase : nom, région et état.",
@@ -36,7 +36,28 @@
       "id": "supabaseGetProject",
       "label": "Détail d'un projet",
       "systemHint": "Ne demandez pas le mot de passe de la base : il n'est pas lisible ici."
+    },
+    {
+      "description": "Liste les branches de prévisualisation d'un projet Supabase.",
+      "effect": "read",
+      "id": "supabaseListBranches",
+      "label": "Branches Supabase",
+      "systemHint": "Retourne uniquement les métadonnées des branches."
+    },
+    {
+      "description": "Liste les Edge Functions déployées sur un projet Supabase.",
+      "effect": "read",
+      "id": "supabaseListFunctions",
+      "label": "Edge Functions",
+      "systemHint": "Affiche le slug, le statut et la version sans exposer de secrets."
+    },
+    {
+      "description": "Vérifie l'état de santé des services d'un projet Supabase (base, auth, storage, realtime).",
+      "effect": "read",
+      "id": "supabaseGetProjectHealth",
+      "label": "Santé du projet",
+      "systemHint": "Utile pour diagnostiquer un service dégradé."
     }
   ],
-  "version": "1.0.0"
+  "version": "1.1.0"
 }

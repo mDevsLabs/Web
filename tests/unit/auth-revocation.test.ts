@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   decideRevocationState,
   evaluateRevocationProbes,
-} from "../../auth-revocation";
+} from "../../lib/vibe/server/api/backend/auth-revocation";
 
 describe("Révocation JWT backend — décision entre deux autorités", () => {
   it("refuse dès qu'une autorité dit « révoqué », même si l'autre est muette", () => {

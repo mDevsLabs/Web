@@ -44,12 +44,11 @@ export function ComposerShell({ className, ...props }: ComponentProps<"div">) {
   return <div className={cn(composerShellClass, className)} {...props} />;
 }
 
-// Textarea canonique : mêmes métriques verticales que le Chat (l'Agent adopte
-// ce gabarit) ; les composers qui superposent un calque au texte (surlignage
-// des mentions côté Chat) conservent leurs classes exactes pour rester alignés
-// au pixel.
+// Textarea canonique : mêmes métriques verticales et typographiques exactes
+// que MentionHighlightedTextarea (Chat, Agent, Plan) pour un alignement strict
+// du curseur sans dérive `md:text-sm` ni surcharge `.md-textarea`.
 export const composerTextareaClass =
-  "min-h-[52px] w-full resize-none bg-transparent px-4 pb-1.5 pt-3.5 text-[15px] leading-relaxed outline-none placeholder:text-muted-foreground/60";
+  "min-h-[52px] w-full resize-none bg-transparent px-4 pb-1.5 pt-3.5 font-sans text-[15px] md:text-[15px] font-normal leading-[1.625] tracking-normal [font-variant-ligatures:none] outline-none placeholder:text-muted-foreground/60";
 
 // Rangée d'actions : outils à gauche, actions à droite.
 export const composerActionsRowClass =

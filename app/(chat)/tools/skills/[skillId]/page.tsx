@@ -1,4 +1,7 @@
 import type { Metadata } from "next";
+import { io } from "next/cache";
+import { Suspense } from "react";
+import { RouteSkeleton } from "@/components/common/route-skeleton";
 import { tierMeetsMinimum } from "@/lib/auth/plan";
 import { getMaiUser } from "@/lib/auth/session";
 import {
@@ -13,13 +16,12 @@ export const metadata: Metadata = {
   title: "Skill | mAI",
 };
 
-// Page dédiée d'un Skill (URL stable, serveur) : même modèle d'expérience que
-// les Plugins et les MCP. Accessible en lien direct, bouton retour fonctionnel.
-export default async function SkillDetailPage({
+async function SkillDetailContent({
   params,
 }: {
   params: Promise<{ skillId: string }>;
 }) {
+  await io();
   const { skillId } = await params;
   const manifest = getSkillTemplate(skillId);
 
@@ -81,5 +83,19 @@ export default async function SkillDetailPage({
       locked={locked}
       manifest={manifest}
     />
+  );
+}
+
+// Page dédiée d'un Skill (URL stable, serveur) : même modèle d'expérience que
+// les Plugins et les MCP. Accessible en lien direct, bouton retour fonctionnel.
+export default function SkillDetailPage({
+  params,
+}: {
+  params: Promise<{ skillId: string }>;
+}) {
+  return (
+    <Suspense fallback={<RouteSkeleton cards={2} />}>
+      <SkillDetailContent params={params} />
+    </Suspense>
   );
 }

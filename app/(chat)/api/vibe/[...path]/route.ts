@@ -3,16 +3,10 @@
  * API VIBE — BACKEND LOCAL (app/(chat)/api/vibe/[...path]/route.ts)
  * ============================================================================
  *
- * CE QUI A CHANGÉ
+ * ARCHITECTURE
  *
- * Cette route relayait `https://mai.val.run` (backend Val Town). Ce backend
- * est arrêté : chaque requête Vibe partait donc se perdre et revenait en 500
- * (`/v1/feed`, `/v1/settings`, `/v1/models`, `/v1/mai/tools`,
- * `/v1/stories/tray`, `/v1/realtime/stream`, `/v1/mai/history/new`…).
- *
- * Elle sert désormais l'app Hono locale (`lib/vibe/server/api/local-app.ts`),
- * dans le même processus : zéro réseau sortant, même base Neon, même code
- * métier qu'avant (copie fidèle des modules, cf. `backend/`).
+ * Cette route sert l'app Hono locale (`lib/vibe/server/api/local-app.ts`),
+ * dans le même processus : zéro réseau sortant, même base Neon (`backend/`).
  *
  * L'IDENTITÉ
  *
@@ -31,7 +25,7 @@ import { vibeBackend } from "@/lib/vibe/server/api/local-app";
 import { mintLocalVibeToken } from "@/lib/vibe/server/api/local-auth";
 import { decideVibeRelayPath } from "@/lib/vibe/server/relay-policy";
 
-export const maxDuration = 300;
+export const maxDuration = 120;
 
 /**
  * Pas de `runtime` ni de `dynamic` ici : ces configs de segment sont refusées

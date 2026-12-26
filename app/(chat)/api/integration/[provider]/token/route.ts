@@ -1,4 +1,8 @@
 import { type NextRequest, NextResponse } from "next/server";
+import {
+  payloadTooLargeResponse,
+  readBoundedBody,
+} from "@/lib/api/bounded-body";
 import { errorResponse, logError } from "@/lib/api/error-response";
 import { enforceApiRateLimit } from "@/lib/api/rate-limit";
 import { requireUser } from "@/lib/auth/require-user";
@@ -36,15 +40,22 @@ export async function POST(
     return limited;
   }
 
-  let body: { fields?: unknown; token?: unknown };
-  try {
-    const raw = await request.text();
-    if (raw.length > MAX_BODY_BYTES) {
-      return errorResponse("invalid_request", {
-        message: "Jeton trop long.",
-      });
+  let body: { displayAlias?: unknown; fields?: unknown; token?: unknown };
+  const lecture = await readBoundedBody(request, MAX_BODY_BYTES);
+  if (!lecture.ok) {
+    if (lecture.reason === "too_large") {
+      return payloadTooLargeResponse("Jeton trop long.");
     }
-    body = JSON.parse(raw || "{}") as { fields?: unknown; token?: unknown };
+    return errorResponse("invalid_request", {
+      message: "Corps de requête illisible.",
+    });
+  }
+  try {
+    body = JSON.parse(lecture.text || "{}") as {
+      displayAlias?: unknown;
+      fields?: unknown;
+      token?: unknown;
+    };
   } catch {
     return errorResponse("invalid_request", {
       message: "Corps de requête illisible.",
@@ -53,9 +64,12 @@ export async function POST(
 
   const { provider } = await params;
   const token = typeof body.token === "string" ? body.token : "";
+  const displayAlias =
+    typeof body.displayAlias === "string" ? body.displayAlias : undefined;
 
   try {
     const result = await connectIntegrationWithToken({
+      displayAlias,
       fields: body.fields,
       provider,
       token,

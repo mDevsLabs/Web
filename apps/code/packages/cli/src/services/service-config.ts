@@ -49,9 +49,23 @@ const decodeLegacy = Schema.decodeUnknownOption(
 const decodeRegistration = Schema.decodeUnknownEffect(Schema.fromJsonString(Service.Info))
 
 export function filename(channel = MAI_CODE_CHANNEL) {
-  if (channel === "latest" || channel === "dev" || channel === "beta" || channel === "next") return "service.json"
+  if (channel === "latest" || channel === "dev" || channel === "beta" || channel === "next" || channel === "prod")
+    return "service.json"
   return `service-${channel.replace(/[^a-zA-Z0-9._-]/g, "-")}.json`
 }
+
+// Explicit connections to the registered service (including dev:live) share the managed TUI's existing layout.
+export const storageKey = Effect.fn("ServiceConfig.storageKey")(function* (server: string, channel: string) {
+  const global = yield* Global.Service
+  const fs = yield* FileSystem.FileSystem
+  const registration = yield* fs
+    .readFileString(path.join(global.state, filename(channel)))
+    .pipe(Effect.flatMap(decodeRegistration), Effect.option)
+  const url = new URL(server)
+  const address = url.origin + url.pathname.replace(/\/+$/, "")
+  if (Option.isSome(registration) && registration.value.url.replace(/\/+$/, "") === address) return undefined
+  return Hash.sha256(address)
+})
 
 export function defaultPort(channel = MAI_CODE_CHANNEL, platform = process.platform) {
   const port = channelPort(channel)
@@ -64,13 +78,14 @@ export function defaultPort(channel = MAI_CODE_CHANNEL, platform = process.platf
 }
 
 function channelPort(channel: string) {
-  if (channel === "latest" || channel === "dev" || channel === "beta" || channel === "next") return 0xc0de
+  if (channel === "latest" || channel === "dev" || channel === "beta" || channel === "next" || channel === "prod")
+    return 0xc0de
   if (channel === "local") return 0xc0df
   return 10_000 + (Number.parseInt(Hash.fast(channel).slice(0, 8), 16) % 50_000)
 }
 
 export function legacyFilename(channel = MAI_CODE_CHANNEL) {
-  if (channel === "latest" || channel === "local") return
+  if (channel === "latest" || channel === "local" || channel === "prod") return
   return `service-${Hash.fast(channel)}.json`
 }
 
@@ -149,11 +164,15 @@ export const registrationFile = Effect.fnUntraced(function* () {
 })
 
 export const options = Effect.fnUntraced(function* (input: { readonly checkVersion?: boolean } = {}) {
+  const env: Record<string, string> = {
+    ...processEnv((yield* read()).env),
+    MAI_CODE_INTERNAL_SERVER_MODE: "service",
+  }
   return {
     file: yield* registrationFile(),
     version: input.checkVersion ? MAI_CODE_VERSION : undefined,
-    env: processEnv((yield* read()).env),
-    command: [...selfCommand(), "serve", "--service"],
+    env,
+    command: [...selfCommand()],
   }
 })
 

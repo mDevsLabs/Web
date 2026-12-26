@@ -36,11 +36,12 @@ ALTER TABLE "Notification" ADD COLUMN IF NOT EXISTS "sourceMeta" jsonb;
 -- Un seul événement par (origine, identifiant source) : la réplication est
 -- idempotente, un rejeu de tick ne duplique rien.
 --
--- C'est un INDEX UNIQUE, pas une contrainte `UNIQUE` : en SQL, une
--- contrainte `UNIQUE` traite `NULL` comme une valeur et refuse donc deux
--- notifications mAI sans `sourceId`. Un index unique, lui, les laisse
--- passer — ce qu'on veut, puisque les notifications natives de mAI n'ont
--- pas d'identifiant source.
+-- C'est un INDEX UNIQUE PARTIEL : en PostgreSQL, une contrainte `UNIQUE`
+-- traite par défaut deux `NULL` comme distincts (sauf `NULLS NOT DISTINCT`).
+-- L'index partiel `WHERE "sourceId" IS NOT NULL` reste privilégié pour ne
+-- pas indexer inutilement les notifications natives mAI sans `sourceId`.
+-- Note : `'wakies_reply'` est conservé dans la contrainte CHECK historique
+-- ci-dessous (application retirée) afin de ne pas invalider d'anciennes lignes.
 CREATE UNIQUE INDEX IF NOT EXISTS "Notification_origin_sourceId_key"
   ON "Notification" USING btree ("origin", "sourceId")
   WHERE "sourceId" IS NOT NULL;

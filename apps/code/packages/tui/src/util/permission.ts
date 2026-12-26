@@ -68,7 +68,7 @@ export function permissionPresentation(
     return {
       icon: "#",
       title: "Commande shell",
-      lines: command ? [`$ ${command}`] : resources.map((item) => `- ${item}`),
+      lines: command ? [`$ ${command}`] : resources.map((item) => `$ ${item}`),
     }
   }
 
@@ -159,12 +159,64 @@ function wildcardDirectory(value: string) {
   return prefix.replace(/[\\/]+$/, "")
 }
 
-export function permissionAlwaysLines(input: { action: string; save?: ReadonlyArray<string> }): string[] {
-  const save = input.save ?? []
-  if (save.length === 1 && save[0] === "*") {
-    return [`Cela autorisera toujours ${input.action} pour ce projet.`]
+/** Extrait le nom de programme/préfixe d'un motif de permission (`dpkg *` → `dpkg`). */
+function patternAnchor(pattern: string): string {
+  const cleaned = pattern.replace(/\*+$/, "").trim()
+  return cleaned || pattern.trim()
+}
+
+/** Déduplique les motifs et les ordonne selon leur ordre d'apparition dans la commande. */
+export function orderPermissionPatterns(save: ReadonlyArray<string>, command?: string): string[] {
+  const seen = new Set<string>()
+  const unique: string[] = []
+  for (const raw of save) {
+    const item = raw.trim()
+    if (!item || seen.has(item)) continue
+    seen.add(item)
+    unique.push(item)
   }
-  return ["Cela autorisera toujours les motifs suivants pour ce projet.", ...save.map((item) => `- ${item}`)]
+  if (!command || unique.length <= 1) return unique
+  const lower = command.toLowerCase()
+  const pos = (pattern: string) => {
+    const anchor = patternAnchor(pattern).toLowerCase()
+    if (!anchor) return Number.POSITIVE_INFINITY
+    const escaped = anchor.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")
+    const match = new RegExp(`(?:^|[\\s|;&(])${escaped}(?:$|[\\s|;&)])`).exec(lower)
+    if (match) return match.index
+    const idx = lower.indexOf(anchor)
+    return idx === -1 ? Number.POSITIVE_INFINITY : idx
+  }
+  return unique
+    .map((item, index) => ({ item, index, order: pos(item) }))
+    .toSorted((a, b) => (a.order !== b.order ? a.order - b.order : a.index - b.index))
+    .map((entry) => entry.item)
+}
+
+export function permissionAlwaysSections(input: { action: string; save?: ReadonlyArray<string>; command?: string }): {
+  heading: string
+  patterns: string[]
+} {
+  const ordered = orderPermissionPatterns(input.save ?? [], input.command)
+  if (ordered.length === 1 && ordered[0] === "*") {
+    return {
+      heading: `Cela autorisera toujours ${input.action} pour ce projet.`,
+      patterns: [],
+    }
+  }
+  return {
+    heading: "Cela autorisera toujours les motifs suivants pour ce projet.",
+    patterns: ordered,
+  }
+}
+
+export function permissionAlwaysLines(input: {
+  action: string
+  save?: ReadonlyArray<string>
+  command?: string
+}): string[] {
+  const { heading, patterns } = permissionAlwaysSections(input)
+  if (patterns.length === 0) return [heading]
+  return [heading, ...patterns.map((item) => `- ${item}`)]
 }
 
 export function permissionOptionLabel(option: "once" | "always" | "reject" | "confirm" | "cancel", compact = false) {

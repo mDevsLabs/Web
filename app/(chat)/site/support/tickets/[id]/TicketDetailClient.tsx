@@ -12,7 +12,6 @@ import {
   useRef,
   useState,
 } from "react";
-import toast from "react-hot-toast";
 import {
   addTicketResponse,
   archiveTicket,
@@ -37,6 +36,7 @@ import { TicketReplyComposer } from "@/components/site/support/ticket-detail/Tic
 import { TicketTimeline } from "@/components/site/support/ticket-detail/TicketTimeline";
 import type { TicketReplyStatus } from "@/components/site/support/ticket-detail/ticket-detail-types";
 import { useTicketDetailAttachments } from "@/components/site/support/ticket-detail/useTicketDetailAttachments";
+import { toast } from "@/components/site/ui/toast-provider";
 import { confirmInApp } from "@/lib/ui/app-dialog";
 
 export default function TicketDetailClient({
@@ -305,7 +305,7 @@ export default function TicketDetailClient({
         <h2 className="text-xl font-bold text-slate-900">Ticket non trouvé</h2>
         <p className="text-xs text-slate-500">Introuvable ou accès refusé.</p>
         <Link
-          className="inline-flex items-center gap-2 rounded-xl bg-purple-600 px-5 py-2.5 text-xs font-bold text-white hover:bg-purple-500"
+          className="inline-flex items-center gap-2 rounded-xl bg-zinc-900 px-5 py-2.5 text-xs font-bold text-white hover:bg-zinc-700"
           href="/support/tickets"
         >
           <ArrowLeft aria-hidden="true" className="h-4 w-4" /> Retour

@@ -130,7 +130,7 @@ export const PostDetailPage: React.FC<PostDetailPageProps> = ({
   }, [fetchPost]);
 
   return (
-    <div className="flex-1 min-h-screen border-r border-zinc-800 bg-black pb-8">
+    <div className="flex-1 min-h-dvh border-r border-zinc-800 bg-black pb-8">
       {/* Header */}
       <header className="sticky top-0 z-20 backdrop-blur-md bg-black/80 border-b border-zinc-800 px-4 pt-[max(0.75rem,env(safe-area-inset-top))] pb-3 flex items-center gap-4">
         <button

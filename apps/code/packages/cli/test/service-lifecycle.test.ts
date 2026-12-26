@@ -43,10 +43,11 @@ serviceTest(
   "version-agnostic clients keep an older server until a client requires the new version",
   async () => {
     await using home = await serviceHome()
-    const old = Bun.spawn(
-      [process.execPath, "--define", 'MAI_CODE_VERSION:"2.0.0-old"', home.entry, "serve", "--service"],
-      { env: home.env, stdout: "ignore", stderr: "ignore" },
-    )
+    const old = Bun.spawn([process.execPath, "--define", 'MAI_CODE_VERSION:"2.0.0-old"', home.entry], {
+      env: { ...home.env, MAI_CODE_INTERNAL_SERVER_MODE: "service" },
+      stdout: "ignore",
+      stderr: "ignore",
+    })
     const before = await settled(home, "2.0.0-old")
 
     await Promise.all([ensure(home), cli(home, "service", "start")])
@@ -100,8 +101,8 @@ serviceTest(
       (error: Error) => error.message,
     )
     expect(conflict).toContain(
-      `Managed service port ${home.port} on 127.0.0.1 is already in use by ${
-        process.platform !== "win32" && Bun.which("lsof") ? `PID ${process.pid} (` : "another process"
+      `Le port ${home.port} du service géré sur 127.0.0.1 est déjà utilisé par ${
+        process.platform === "win32" || Bun.which("lsof") ? `PID ${process.pid} (` : "un autre processus"
       }`,
     )
     expect(conflict).toContain("mai service set port <port>")
@@ -185,8 +186,8 @@ function ensure(home: Home, version?: string) {
     Service.ensure({
       file: home.registration,
       version,
-      command: [process.execPath, home.entry, "serve", "--service"],
-      env: home.env,
+      command: [process.execPath, home.entry],
+      env: { ...home.env, MAI_CODE_INTERNAL_SERVER_MODE: "service" },
     }).pipe(Effect.provide(NodeFileSystem.layer)),
   )
 }
@@ -273,9 +274,9 @@ async function snapshot(home: Home) {
   return { info, answer, servers: await servers(home) }
 }
 
-/** Every live `serve --service` process started through this home's entry. */
+/** Every live internal service process started through this home's entry. */
 function servers(home: Home) {
-  return processes(home.entry + " serve --service")
+  return processes(home.entry)
 }
 
 async function processes(pattern: string) {

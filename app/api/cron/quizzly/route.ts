@@ -1,5 +1,10 @@
+import { BODY_LIMITS, readBoundedJsonBody } from "@/lib/api/bounded-body";
 import { errorResponse } from "@/lib/api/error-response";
 import { cloreLiguesEchues } from "@/lib/quizzly/league-store";
+import {
+  planifierClotureLigueQuizzly,
+  traiterRappelQuotidienCron,
+} from "@/lib/quizzly/notifications";
 import { authorizeCronRequestAsync } from "@/lib/security/cron-auth";
 
 export const maxDuration = 60;
@@ -24,7 +29,32 @@ export async function POST(request: Request) {
     return errorResponse("auth_required", { message: "Non autorisé." });
   }
   try {
+    const bodyResult = await readBoundedJsonBody<{
+      action?: string;
+      targetDay?: string;
+      userId?: string;
+    } | null>(request, BODY_LIMITS.STANDARD_CRUD, {
+      fallbackOnInvalidJson: null,
+    });
+    if (!bodyResult.ok) {
+      return bodyResult.response;
+    }
+    const body = bodyResult.data;
+
+    if (
+      body?.action === "daily_reminder" &&
+      typeof body.userId === "string" &&
+      typeof body.targetDay === "string"
+    ) {
+      const outcome = await traiterRappelQuotidienCron({
+        targetDay: body.targetDay,
+        userId: body.userId,
+      });
+      return Response.json({ ok: true, reminderSent: outcome.sent });
+    }
+
     const closed = await cloreLiguesEchues();
+    await planifierClotureLigueQuizzly();
     return Response.json({ closed, ok: true });
   } catch (error) {
     console.error("POST /api/cron/quizzly", error);

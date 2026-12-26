@@ -13,11 +13,14 @@ import { resolveConfigPath } from "../mcp/add"
 import { Config } from "../../../config"
 import {
   fetchMaiPlugins,
+  isWebOnlyOauthPlugin,
   looksLikeNpmOrLocalPluginSpec,
+  notifyRunningMaiServerReload,
   promptCredentialField,
   requireMaiCliSession,
   resolveMaiPluginCatalogMatch,
   resolveOptionalMaiCliSession,
+  syncAfterMaiCliMutation,
   unwrapMaiApi,
   updateMaiPlugin,
 } from "../auth/mai-extensions"
@@ -56,7 +59,24 @@ export default Runtime.handler(
         process.stdout.write(`Plugin mAI Web « ${match.name} » (${match.id}) installé.${EOL}`)
 
         const integration = installed.catalog.find((item) => item.id === match.id)?.integration
-        if (integration) {
+        const catalogEntry = installed.catalog.find((item) => item.id === match.id)
+        if (integration && catalogEntry && isWebOnlyOauthPlugin(catalogEntry)) {
+          if (suppliedToken || (suppliedFields && Object.keys(suppliedFields).length > 0)) {
+            process.stderr.write(
+              `Le plugin OAuth « ${match.name} » se connecte uniquement sur mAI Web (les jetons locaux ne sont pas acceptés dans le CLI).${EOL}`,
+            )
+          }
+          if (integration.connected) {
+            process.stdout.write(
+              `Plugin OAuth « ${match.name} » déjà connecté sur mAI Web (${integration.accountCount ?? 1} compte(s)) : synchronisé automatiquement.${EOL}`,
+            )
+          } else {
+            const targetPath = integration.webUrl ?? `/tools/plugins/${match.id}`
+            process.stdout.write(
+              `Le plugin OAuth « ${match.name} » n’est connectable que sur mAI Web (${targetPath}). Connectez-y votre compte, puis relancez « mai sync » ou rechargez la session.${EOL}`,
+            )
+          }
+        } else if (integration) {
           let token = suppliedToken
           let fields = suppliedFields
           if (!token && (!fields || Object.keys(fields).length === 0) && process.stdin.isTTY && process.stdout.isTTY) {
@@ -96,6 +116,7 @@ export default Runtime.handler(
             )
           }
         }
+        yield* syncAfterMaiCliMutation(maybeMaiSession.session.token)
         return
       }
     }
@@ -106,11 +127,14 @@ export default Runtime.handler(
       )
     const npm = yield* Npm.Service
     const installed = yield* npm.add(input.package)
-    const target = configurationTarget(Host.resolve(installed))
+    const entrypoints = Host.resolve(installed)
+    const target = configurationTarget(entrypoints)
     if (!target)
       return yield* Effect.fail(
         new Error(`Le paquet plugin ne contient aucun point d’entrée serveur, GUI ou TUI : ${input.package}`),
       )
+    const warning = legacyGuiWarning(input.package, entrypoints)
+    if (warning) process.stderr.write(warning + EOL)
 
     if (target === "server") {
       const global = yield* Global.Service
@@ -121,14 +145,25 @@ export default Runtime.handler(
           ? `Plugin « ${input.package} » installé et ajouté dans ${configPath}${EOL}`
           : `Le plugin « ${input.package} » est déjà configuré dans ${configPath}${EOL}`,
       )
+      yield* notifyRunningMaiServerReload()
       return
     }
 
     const config = yield* Config.Service
+    const info = yield* config.get()
+    const previous = yield* Effect.promise(() => configured(info.plugins, input.package))
     yield* config.update((draft) => {
-      if (configured(draft.plugins, input.package)) return
-      draft.plugins = [...(draft.plugins ?? []), input.package]
+      const plugins = (draft.plugins ??= [])
+      if (plugins.some((entry) => targetOf(entry) === input.package)) return
+      const index = previous === undefined ? -1 : plugins.findIndex((entry) => targetOf(entry) === previous)
+      if (index < 0) {
+        plugins.push(input.package)
+        return
+      }
+      const entry = plugins[index]
+      plugins[index] = typeof entry === "string" ? input.package : { ...entry, package: input.package }
     })
+    yield* notifyRunningMaiServerReload()
     process.stdout.write(`Plugin TUI « ${input.package} » installé et ajouté dans ${config.path}${EOL}`)
   }),
 )
@@ -140,6 +175,10 @@ export function configurationTarget(entrypoints: Host.Entrypoints) {
   if (entrypoints.tui) return "tui" as const
 }
 
+export function legacyGuiWarning(spec: string, entrypoints: Host.Entrypoints) {
+  if (entrypoints.gui?.format !== "legacy-cjs") return undefined
+  return `Avertissement : le plugin « ${spec} » exporte un bundle CommonJS ./gui-experimental obsolète qui n’est plus pris en charge par mAI Code Desktop ; exportez plutôt un manifeste Psychoscript plugin.toml depuis ./gui-experimental.`
+}
 export async function writePluginConfig(configPath: string, spec: string) {
   const text = await readFile(configPath, "utf8").catch((error) => {
     if (typeof error === "object" && error !== null && "code" in error && error.code === "ENOENT") return "{}"
@@ -152,12 +191,25 @@ export async function writePluginConfig(configPath: string, spec: string) {
   const plugins = "plugins" in config ? config.plugins : undefined
   if (plugins !== undefined && !Array.isArray(plugins))
     throw new Error(`Configuration plugins invalide : ${configPath}`)
-  if (configured(plugins, spec)) return false
+  const list = plugins ?? []
+  if (list.some((entry) => targetOf(entry) === spec)) return false
+  const previous = await configured(plugins, spec)
+  const index = previous === undefined ? -1 : list.findIndex((entry) => targetOf(entry) === previous)
+  const formattingOptions = { tabSize: 2, insertSpaces: true }
+  // Cibler l'élément modifié dans l'AST JSONC préserve les commentaires et les options existantes.
+  const edits = (() => {
+    if (index < 0) {
+      return plugins === undefined
+        ? modify(text, ["plugins"], [spec], { formattingOptions })
+        : modify(text, ["plugins", -1], spec, { formattingOptions, isArrayInsertion: true })
+    }
+    const entry = list[index]
+    return typeof entry === "string"
+      ? modify(text, ["plugins", index], spec, { formattingOptions })
+      : modify(text, ["plugins", index, "package"], spec, { formattingOptions })
+  })()
 
-  const updated = applyEdits(
-    text,
-    modify(text, ["plugins"], [...(plugins ?? []), spec], { formattingOptions: { tabSize: 2, insertSpaces: true } }),
-  )
+  const updated = applyEdits(text, edits)
   await mkdir(path.dirname(configPath), { recursive: true })
   const temporary = configPath + ".tmp"
   await writeFile(temporary, updated.endsWith("\n") ? updated : updated + "\n", { mode: 0o600 })
@@ -165,9 +217,21 @@ export async function writePluginConfig(configPath: string, spec: string) {
   return true
 }
 
-function configured(plugins: readonly unknown[] | undefined, spec: string) {
-  return plugins?.some(
-    (entry) =>
-      entry === spec || (typeof entry === "object" && entry !== null && "package" in entry && entry.package === spec),
-  )
+function targetOf(entry: unknown) {
+  if (typeof entry === "string") return entry
+  if (typeof entry === "object" && entry !== null && "package" in entry && typeof entry.package === "string")
+    return entry.package
+}
+
+async function configured(plugins: readonly unknown[] | undefined, spec: string) {
+  if (!plugins?.length) return
+  const targets = plugins.map(targetOf)
+  if (targets.includes(spec)) return spec
+  if (!(await Npm.isRegistryPackage(spec))) return
+  const name = await Npm.installs(spec)
+  if (!name) return
+  // A named Git spec can also start with "name@". Never replace it with a registry package.
+  for (const target of targets) {
+    if (target === name || (target?.startsWith(name + "@") && (await Npm.isRegistryPackage(target)))) return target
+  }
 }

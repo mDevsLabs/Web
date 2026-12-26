@@ -1,66 +1,83 @@
-# Base de données & Migrations — mAI Web
+# Schéma de données & Migrations — mAI Web
 
-Ce document détaille la politique, le schéma et la gestion des migrations PostgreSQL de l'application mAI Web.
+Ce document détaille la politique de schéma, l'organisation des requêtes et les
+règles impératives de gestion des migrations de mAI Web.
 
 ---
 
-## 1. Technologies & Fournisseurs
+## 1. Organisation
 
-- **Moteur de base de données**: PostgreSQL serverless hébergé chez **Neon**.
-- **ORM**: **Drizzle ORM** avec pilote `postgres` (postgres.js).
-- **Configuration Drizzle**: `drizzle.config.ts`.
-- **Définition du schéma**: Fichier central unique `lib/db/schema.ts` (déclarant toutes les tables: `User`, `Chat`, `Message`, `Vote`, `Document`, `Suggestion`, `UserMemory`, et les tables spécifiques aux agents).
+- **ORM** : **Drizzle ORM** (`drizzle.config.ts`).
+- **Définition du schéma** : point d'entrée central `lib/db/schema.ts` (regroupant
+  les domaines dans `lib/db/schema/`).
+- **Requêtes** : `lib/db/queries.ts` et `lib/db/queries/`.
+- **Migrations** : `lib/db/migrations/` et `lib/db/migrations/meta/_journal.json`.
 
 ---
 
 ## 2. Règles absolues de migration
 
 ### A. Idempotence obligatoire
-Chaque instruction SQL dans les fichiers de migration (`lib/db/migrations/NNNN_nom.sql`) doit être strictement rejouable sans provoquer d'erreur:
+
+Chaque instruction SQL dans les fichiers de migration
+(`lib/db/migrations/NNNN_nom.sql`) doit être rejouable sans erreur :
+
 - `CREATE TABLE IF NOT EXISTS`
 - `ALTER TABLE "X" ADD COLUMN IF NOT EXISTS "y"`
 - `CREATE INDEX IF NOT EXISTS`
-- `DO $$ BEGIN... EXCEPTION WHEN duplicate_object THEN NULL; END $$;`
+- `DO $$ BEGIN ... EXCEPTION WHEN duplicate_object THEN NULL; END $$;`
 
-### B. Le Journal de migration Drizzle (`_journal.json`)
+### B. Le journal de migration Drizzle (`_journal.json`)
+
 Drizzle suit l'historique des migrations via `lib/db/migrations/meta/_journal.json`.
+
 > [!CAUTION]
-> Un fichier `.sql` ajouté sans son entrée correspondante dans `_journal.json` est un **no-op silencieux**.
-> Inversement, une entrée dans `_journal.json` sans fichier `.sql` fait planter le job de migration.
-> **Le `.sql` et `_journal.json` doivent toujours être inclus dans le même commit.**
+> Un fichier `.sql` ajouté sans son entrée correspondante dans `_journal.json`
+> est ignoré silencieusement. Inversement, une entrée sans fichier `.sql` fait
+> échouer la migration. **Le `.sql` et `_journal.json` doivent toujours être
+> inclus dans le même commit**, avec un horodatage `when` strictement croissant.
 
 ### C. Zéro DDL au runtime
-Les fonctions de réparation dynamique au runtime (`ensureTableTypes`, `ensureColumnDefaults` dans `lib/db/queries.ts`) sont protégées par le drapeau `DB_RUNTIME_DDL_REPAIR=false`.
-- Il est formellement interdit d'altérer des tables à la volée durant les requêtes utilisateur.
-- Toute nouvelle colonne ajoutée à `lib/db/schema.ts` exige impérativement une migration préalable appliquée en base, sous peine d'erreur SQL `42703 (undefined_column)`.
-- La garde de déploiement `scripts/check-db-schema.mjs` vérifie la présence effective de toutes les tables et colonnes requises avant de permettre la mise en production.
+
+Les fonctions de réparation dynamique au runtime (`ensureTableTypes`,
+`ensureColumnDefaults` dans `lib/db/queries.ts`) sont désactivées par défaut
+(`DB_RUNTIME_DDL_REPAIR=false`).
+
+- Il est interdit d'altérer la structure des tables à la volée pendant les
+  requêtes utilisateur.
+- Toute nouvelle colonne ajoutée au schéma exige une migration additive
+  préalable.
+- La garde `scripts/check-db-schema.mjs` vérifie la présence effective des
+  tables et colonnes attendues.
+- Aucune instruction destructive (`DROP TABLE`, `DROP COLUMN`) n'est autorisée :
+  les migrations sont additives uniquement.
 
 ---
 
-## 4. Modules de requêtes serveur dédiés (Neon direct)
-
-Dans le cadre du décommissionnement de Val Town, les opérations critiques sont exécutées directement sur Neon via Drizzle :
+## 3. Modules de requêtes dédiés
 
 - **Générations d'images & audio** : `lib/db/queries/generations.ts`
-  - Table `mprojects_image_generations` : enregistrement, pagination, suppression et épinglage des générations d'images.
-  - Table `mprojects_speech_generations` : enregistrement, pagination et suppression des synthèses vocales.
-  - Calcul direct des quotas journaliers (`countTodayImageGenerations`).
+  (`mprojects_image_generations`, `mprojects_speech_generations`, quotas journaliers).
 - **Stockage Cloud & Fichiers** : `lib/db/queries/storage.ts`
-  - Tables `cloud_storage_usage` & `cloud_files` : lecture des quotas d'espace par utilisateur et forfait (`bytes_limit`, `bytes_used`), listing paginé des fichiers, renommage et suppression directe en base avec transactions atomiques.
-- **Authentification & OTP** : `lib/auth/verification.ts` & `lib/auth/server-auth.ts`
-  - Tables `verification_codes`, `token_blacklist` : émission et validation des codes de vérification OTP, mise à jour sécurisée des profils et avatars utilisateur.
-- **Moteur d'usage en %** : `lib/plans/usage-engine.ts`
-  - Comptabilisation et agrégation directe des métriques d'utilisation en pourcentage par forfait (Free: 100, Plus: 200, Pro: 400, Max: 1 000 unités), réinitialisé de manière hebdomadaire (lundi à 00:00 UTC).
+  (`cloud_storage_usage`, `cloud_files`, quotas par forfait, transactions atomiques).
+- **Authentification & OTP** : `lib/auth/verification.ts` et `lib/auth/server-auth.ts`
+  (`verification_codes`, `token_blacklist`).
+- **Moteur d'affichage d'usage en %** : `lib/plans/usage-engine.ts`
+  (l'application serveur des quotas repose exclusivement sur `weekly_usage.tokens_used`
+  et `TIER_LIMITS.*.chatWeeklyTokens`, réinitialisés chaque lundi à 00:00 UTC).
 
 ---
 
-## 5. Commandes de gestion
+## 4. Commandes de gestion
 
 ```bash
-# Générer une nouvelle migration à partir des changements dans schema.ts
+# Générer une nouvelle migration à partir des changements de schéma
 pnpm db:generate
 
-# Exécuter les migrations en local ou sur la base cible
+# Vérifier la cohérence des migrations (avec URL factice)
+pnpm db:check
+
+# Exécuter les migrations (sur demande explicite uniquement)
 pnpm db:migrate
 
 # Ouvrir l'explorateur visuel Drizzle Studio

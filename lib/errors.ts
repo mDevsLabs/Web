@@ -52,16 +52,22 @@ const SCHEMA_DRIFT_SQLSTATES = new Set(["42P01", "42703"]);
 
 // Remonte la chaîne des causes (postgres.js encapsule l'erreur SQL dans la
 // propriété `cause` de l'Error « Failed query ») pour trouver un SQLSTATE.
-function findSqlState(error: unknown): string | null {
+export function findSqlState(error: unknown): string | null {
   let current: unknown = error;
   for (let depth = 0; current && depth < 8; depth += 1) {
     const code = (current as { code?: unknown }).code;
     if (typeof code === "string") {
       return code;
     }
-    current = (current as { cause?: unknown }).cause;
+    current =
+      (current as { cause?: unknown }).cause ??
+      (current as { originalError?: unknown }).originalError;
   }
   return null;
+}
+
+export function isUniqueViolationError(error: unknown): boolean {
+  return findSqlState(error) === "23505";
 }
 
 export function isSchemaDriftError(error: unknown): boolean {
@@ -70,7 +76,7 @@ export function isSchemaDriftError(error: unknown): boolean {
 }
 
 export const SCHEMA_DRIFT_MESSAGE =
-  "Le service est momentanément indisponible : le schéma de la base de données n'est pas à jour. L'équipe a été notifiée.";
+  "Le service est momentanément indisponible. Réessayez dans un instant.";
 
 export const SCHEMA_DRIFT_OPERATOR_LOG =
   "Schéma de base obsolète : migrations non appliquées sur cet environnement. Exécutez `pnpm exec tsx lib/db/migrate.ts` avec le DATABASE_URL de CET environnement (voir scripts/check-db-schema.mjs pour un diagnostic).";
@@ -157,7 +163,7 @@ export function getMessageByErrorCode(
   _cause?: string | ErrorOptions
 ): string {
   if (errorCode.includes("database")) {
-    return "Une erreur est survenue lors de l'accès à la base de données.";
+    return "Le service est momentanément indisponible. Veuillez réessayer.";
   }
 
   switch (errorCode) {
@@ -176,7 +182,7 @@ export function getMessageByErrorCode(
       return "Vous n'avez pas l'autorisation d'accéder à cette ressource.";
 
     case "rate_limit:chat":
-      return "Votre limite de messages hebdomadaire ou horaire a été atteinte.";
+      return "Trop de requêtes envoyées sur une courte période. Veuillez patienter quelques instants avant de réessayer.";
 
     case "not_found:chat":
       return "La discussion demandée est introuvable.";
@@ -185,7 +191,7 @@ export function getMessageByErrorCode(
       return "Le document demandé est introuvable.";
 
     case "offline:chat":
-      return "Impossible de joindre le serveur mAI. Veuillez vérifier votre connexion.";
+      return "Le service est momentanément indisponible. Veuillez vérifier votre connexion et réessayer.";
 
     case "bad_request:document":
       return "Impossible de créer ou mettre à jour le document.";

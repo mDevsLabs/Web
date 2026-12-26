@@ -2,6 +2,7 @@
 
 import {
   CheckCircle2Icon,
+  ChevronDownIcon,
   CircleDashedIcon,
   CircleIcon,
   ClockIcon,
@@ -14,6 +15,7 @@ import {
   LibraryIcon,
   Loader2Icon,
   MessageSquareIcon,
+  MonitorIcon,
   PackageIcon,
   PlugIcon,
   PuzzleIcon,
@@ -452,14 +454,21 @@ function ArtifactDialog({
 
 export function AgentRunTimeline({
   className,
+  onOpenVmPanel,
+  pinned = false,
   state,
 }: {
   className?: string;
+  onOpenVmPanel?: () => void;
+  pinned?: boolean;
   state: AgentStreamState;
 }) {
   const [openArtifact, setOpenArtifact] = useState<AgentArtifactRef | null>(
     null
   );
+  // Mode épinglé : replié par défaut, se déplie au survol ET peut être verrouillé ouvert/fermé au clic.
+  const [pinnedOpen, setPinnedOpen] = useState(false);
+  const [hovered, setHovered] = useState(false);
 
   // Un plan caché ne compte pas comme contenu : sinon la timeline s'afficherait
   // vide pour un run qui n'a produit ni étape, ni livrable, ni source.
@@ -469,6 +478,18 @@ export function AgentRunTimeline({
   if (!hasContent) {
     return null;
   }
+
+  const hasDetails = Boolean(
+    plan ||
+      state.steps.length > 0 ||
+      state.artifacts.length > 0 ||
+      state.sources.length > 0
+  );
+  const isExpanded = !pinned || pinnedOpen || hovered;
+  const completedItems = (plan?.items ?? []).filter(
+    (item) => item.status === "completed"
+  ).length;
+  const totalItems = plan?.items?.length ?? 0;
 
   // Regroupement des retries : activités du même outil sur le même step,
   // ordonnées par tentative. Chaque tentative reste une ligne persistée côté
@@ -488,194 +509,259 @@ export function AgentRunTimeline({
   return (
     <div
       className={cn(
-        "flex w-full flex-col gap-3 rounded-2xl border border-border/60 bg-card/75 backdrop-blur-md shadow-[inset_0_1px_0_var(--md-highlight),var(--md-shadow)] p-3",
+        "flex w-full flex-col rounded-2xl border border-border/60 bg-card/75 backdrop-blur-md shadow-[inset_0_1px_0_var(--md-highlight),var(--md-shadow)] p-3 transition-shadow",
+        pinned && "gap-2",
+        !pinned && "gap-3",
         className
       )}
       data-testid="agent-run-timeline"
       id="agent-run-timeline"
+      onMouseEnter={pinned ? () => setHovered(true) : undefined}
+      onMouseLeave={pinned ? () => setHovered(false) : undefined}
     >
-      {state.run ? <RunSummary run={state.run} /> : null}
-
-      {plan ? (
-        <div aria-live="polite" className="flex flex-col gap-1.5">
-          <p className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">
-            {plan.title}
-          </p>
-          <ol className="flex flex-col gap-1">
-            {(plan.items ?? []).map((item) => (
-              <li className="flex items-center gap-2 text-[13px]" key={item.id}>
-                <StatusDot status={item.status} />
-                <span className="flex min-w-0 flex-1 flex-col">
-                  <span
-                    className={cn(
-                      "min-w-0 break-words",
-                      item.status === "completed" &&
-                        "text-muted-foreground line-through decoration-border",
-                      item.status === "running" && "font-medium"
-                    )}
-                  >
-                    {item.label}
-                  </span>
-                  {item.description ? (
-                    <span className="text-[11px] leading-5 text-muted-foreground">
-                      {item.description}
-                    </span>
-                  ) : null}
-                </span>
-              </li>
-            ))}
-          </ol>
-        </div>
-      ) : null}
-
-      {state.steps.length > 0 ? (
-        <div className="flex flex-col gap-0.5">
-          {state.steps.map((step) => {
-            // Un step déjà couvert par un groupe de retries n'est pas rendu
-            // seul : le groupe le remplace à la première occurrence.
-            if (renderedStepIds.has(step.stepId)) {
-              return null;
-            }
-            const activities = state.tools.filter(
-              (tool) => tool.stepId === step.stepId
-            );
-            const retryGroup =
-              activities.length > 0
-                ? activitiesByStep.get(
-                    `${step.stepId}:${activities.at(-1)?.toolId}`
-                  )
-                : undefined;
-            if (retryGroup && retryGroup.length > 1) {
-              for (const activity of retryGroup) {
-                renderedStepIds.add(activity.stepId);
-              }
-              return (
-                <ToolRetryGroup
-                  activities={retryGroup}
-                  key={`retry-${step.stepId}`}
-                  stepId={step.stepId}
-                />
-              );
-            }
-            const activity = activities.at(-1);
-            const category: ToolCategory | undefined = activity?.category;
-            // `step.type` vient de la base, où la colonne n'est qu'un varchar
-            // sans CHECK : une valeur hors énumération rendrait `Icon` undefined
-            // et React lèverait « Element type is invalid » au premier rendu de
-            // l'historique. Le repli final est donc obligatoire.
-            const Icon =
-              (category ? CATEGORY_ICONS[category] : undefined) ??
-              STEP_ICONS[step.type] ??
-              CircleIcon;
-            const connector = activity?.toolId
-              ? integrationForToolId(activity.toolId)
-              : undefined;
-            return (
-              <motion.div
-                animate={{ opacity: 1, y: 0 }}
-                className="flex items-start gap-2 rounded-lg px-1.5 py-1"
-                data-testid={`agent-step-${step.stepId}`}
-                id={`agent-step-${step.stepId}`}
-                initial={{ opacity: 0, y: 4 }}
-                key={step.stepId}
-                transition={{ duration: 0.2 }}
-              >
-                <span className="mt-0.5 flex size-4 shrink-0 items-center justify-center">
-                  {connector ? (
-                    <IntegrationLogo
-                      className="size-3.5"
-                      descriptor={connector}
-                    />
-                  ) : (
-                    <Icon className="size-3.5 text-muted-foreground" />
-                  )}
-                </span>
-                <span className="flex min-w-0 flex-1 flex-col">
-                  <span className="flex min-w-0 flex-wrap items-center gap-2">
-                    <span className="min-w-0 break-words text-[13px] font-medium">
-                      {step.title}
-                    </span>
-                    {category ? (
-                      <span className="shrink-0 rounded-full border border-border/40 px-1.5 text-[10px] uppercase tracking-wide text-muted-foreground">
-                        {CATEGORY_LABELS[category] ?? category}
-                      </span>
-                    ) : null}
-                    {activity?.attempt && activity.attempt > 1 ? (
-                      <span className="shrink-0 rounded-full bg-warning/10 px-1.5 text-[10px] font-medium text-warning">
-                        Tentative {activity.attempt}
-                      </span>
-                    ) : null}
-                  </span>
-                  {step.summary ? (
-                    <span className="truncate text-[11.5px] text-muted-foreground">
-                      {step.summary}
-                    </span>
-                  ) : null}
-                </span>
-                {activity?.durationMs ? (
-                  <span className="shrink-0 pt-0.5 text-[10.5px] tabular-nums text-muted-foreground/70">
-                    {formatDuration(activity.durationMs)}
-                  </span>
-                ) : null}
-                <StatusDot status={step.status} />
-              </motion.div>
-            );
-          })}
-        </div>
-      ) : null}
-
-      {state.artifacts.length > 0 ? (
-        <div className="flex flex-col gap-1.5">
-          <p className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">
-            Livrables
-          </p>
-          <div className="flex flex-wrap gap-2">
-            {state.artifacts.map((artifact) => (
-              <button
-                className="flex min-h-11 max-w-full cursor-pointer items-center gap-2 rounded-xl border border-border/60 bg-card/80 backdrop-blur-sm px-3 py-2 text-xs font-medium shadow-[inset_0_1px_0_var(--md-highlight)] transition-all hover:bg-muted/40 hover:border-primary/40 focus-visible:outline-2 focus-visible:outline-offset-2"
-                data-testid={`agent-artifact-${artifact.documentId}`}
-                key={artifact.documentId}
-                onClick={() => setOpenArtifact(artifact)}
-                type="button"
-              >
-                <FileTextIcon className="size-3.5 text-muted-foreground" />
-                <span className="max-w-[min(22rem,70vw)] truncate">
-                  {artifact.title}
-                </span>
-              </button>
-            ))}
+      {pinned && hasDetails ? (
+        <button
+          aria-expanded={isExpanded}
+          className="flex w-full cursor-pointer items-center gap-2 text-left"
+          onClick={() => setPinnedOpen((current) => !current)}
+          title={
+            pinnedOpen
+              ? "Replier le détail du plan"
+              : "Afficher et épingler le détail du plan"
+          }
+          type="button"
+        >
+          <div className="min-w-0 flex-1">
+            {state.run ? (
+              <RunSummary run={state.run} />
+            ) : (
+              <p className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">
+                {plan?.title ?? "Plan d'exécution"}
+              </p>
+            )}
           </div>
-        </div>
+          {totalItems > 0 ? (
+            <span className="shrink-0 rounded-full border border-border/60 bg-background/70 px-2 py-0.5 text-[10.5px] font-medium tabular-nums text-muted-foreground">
+              {completedItems}/{totalItems} tâches
+            </span>
+          ) : null}
+          <ChevronDownIcon
+            className={cn(
+              "size-4 shrink-0 text-muted-foreground transition-transform duration-200",
+              isExpanded && "rotate-180"
+            )}
+          />
+        </button>
+      ) : state.run ? (
+        <RunSummary run={state.run} />
       ) : null}
 
-      {state.sources.length > 0 ? (
-        <div className="flex flex-col gap-1.5">
-          <p className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">
-            <GlobeIcon className="size-3" />
-            Sources utilisées
-          </p>
-          <ul className="flex flex-col gap-1">
-            {state.sources.slice(0, 12).map((source) => (
-              <li
-                className="flex items-center gap-2 text-[12px]"
-                key={source.id}
-              >
-                <HelpCircleIcon className="size-3 shrink-0 text-muted-foreground/60" />
-                {source.url ? (
-                  <a
-                    className="min-w-0 truncate underline decoration-border underline-offset-2 hover:text-foreground"
-                    href={sanitizeExternalHttpUrl(source.url) ?? undefined}
-                    rel="noopener noreferrer"
-                    target="_blank"
+      {isExpanded ? (
+        <div
+          className={cn(
+            "flex flex-col gap-3",
+            pinned && "max-h-[42dvh] overflow-y-auto overscroll-contain pr-1"
+          )}
+        >
+          {plan ? (
+            <div aria-live="polite" className="flex flex-col gap-1.5">
+              <p className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">
+                {plan.title}
+              </p>
+              <ol className="flex flex-col gap-1">
+                {(plan.items ?? []).map((item) => (
+                  <li
+                    className="flex items-center gap-2 text-[13px]"
+                    key={item.id}
                   >
-                    {source.title}
-                  </a>
-                ) : (
-                  <span className="truncate">{source.title}</span>
-                )}
-              </li>
-            ))}
-          </ul>
+                    <StatusDot status={item.status} />
+                    <span className="flex min-w-0 flex-1 flex-col">
+                      <span
+                        className={cn(
+                          "min-w-0 break-words",
+                          item.status === "completed" &&
+                            "text-muted-foreground line-through decoration-border",
+                          item.status === "running" && "font-medium"
+                        )}
+                      >
+                        {item.label}
+                      </span>
+                      {item.description ? (
+                        <span className="text-[11px] leading-5 text-muted-foreground">
+                          {item.description}
+                        </span>
+                      ) : null}
+                    </span>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          ) : null}
+
+          {state.steps.length > 0 ? (
+            <div className="flex flex-col gap-0.5">
+              {state.steps.map((step) => {
+                // Un step déjà couvert par un groupe de retries n'est pas rendu
+                // seul : le groupe le remplace à la première occurrence.
+                if (renderedStepIds.has(step.stepId)) {
+                  return null;
+                }
+                const activities = state.tools.filter(
+                  (tool) => tool.stepId === step.stepId
+                );
+                const retryGroup =
+                  activities.length > 0
+                    ? activitiesByStep.get(
+                        `${step.stepId}:${activities.at(-1)?.toolId}`
+                      )
+                    : undefined;
+                if (retryGroup && retryGroup.length > 1) {
+                  for (const activity of retryGroup) {
+                    renderedStepIds.add(activity.stepId);
+                  }
+                  return (
+                    <ToolRetryGroup
+                      activities={retryGroup}
+                      key={`retry-${step.stepId}`}
+                      stepId={step.stepId}
+                    />
+                  );
+                }
+                const activity = activities.at(-1);
+                const category: ToolCategory | undefined = activity?.category;
+                // `step.type` vient de la base, où la colonne n'est qu'un varchar
+                // sans CHECK : une valeur hors énumération rendrait `Icon` undefined
+                // et React lèverait « Element type is invalid » au premier rendu de
+                // l'historique. Le repli final est donc obligatoire.
+                const Icon =
+                  (category ? CATEGORY_ICONS[category] : undefined) ??
+                  STEP_ICONS[step.type] ??
+                  CircleIcon;
+                const connector = activity?.toolId
+                  ? integrationForToolId(activity.toolId)
+                  : undefined;
+                return (
+                  <motion.div
+                    animate={{ opacity: 1, y: 0 }}
+                    className="flex items-start gap-2 rounded-lg px-1.5 py-1"
+                    data-testid={`agent-step-${step.stepId}`}
+                    id={`agent-step-${step.stepId}`}
+                    initial={{ opacity: 0, y: 4 }}
+                    key={step.stepId}
+                    transition={{ duration: 0.2 }}
+                  >
+                    <span className="mt-0.5 flex size-4 shrink-0 items-center justify-center">
+                      {connector ? (
+                        <IntegrationLogo
+                          className="size-3.5"
+                          descriptor={connector}
+                        />
+                      ) : (
+                        <Icon className="size-3.5 text-muted-foreground" />
+                      )}
+                    </span>
+                    <span className="flex min-w-0 flex-1 flex-col">
+                      <span className="flex min-w-0 flex-wrap items-center gap-2">
+                        <span className="min-w-0 break-words text-[13px] font-medium">
+                          {step.title}
+                        </span>
+                        {category ? (
+                          <span className="shrink-0 rounded-full border border-border/40 px-1.5 text-[10px] uppercase tracking-wide text-muted-foreground">
+                            {CATEGORY_LABELS[category] ?? category}
+                          </span>
+                        ) : null}
+                        {activity?.attempt && activity.attempt > 1 ? (
+                          <span className="shrink-0 rounded-full bg-warning/10 px-1.5 text-[10px] font-medium text-warning">
+                            Tentative {activity.attempt}
+                          </span>
+                        ) : null}
+                        {onOpenVmPanel &&
+                        activity?.toolId.startsWith("computer") ? (
+                          <button
+                            className="inline-flex shrink-0 cursor-pointer items-center gap-1 rounded-full border border-border/60 bg-background/70 px-1.5 py-0.5 text-[10px] font-medium text-foreground transition-colors hover:bg-muted"
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              onOpenVmPanel();
+                            }}
+                            type="button"
+                          >
+                            <MonitorIcon className="size-2.5" />
+                            Voir la VM
+                          </button>
+                        ) : null}
+                      </span>
+                      {step.summary ? (
+                        <span className="truncate text-[11.5px] text-muted-foreground">
+                          {step.summary}
+                        </span>
+                      ) : null}
+                    </span>
+                    {activity?.durationMs ? (
+                      <span className="shrink-0 pt-0.5 text-[10.5px] tabular-nums text-muted-foreground/70">
+                        {formatDuration(activity.durationMs)}
+                      </span>
+                    ) : null}
+                    <StatusDot status={step.status} />
+                  </motion.div>
+                );
+              })}
+            </div>
+          ) : null}
+
+          {state.artifacts.length > 0 ? (
+            <div className="flex flex-col gap-1.5">
+              <p className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">
+                Livrables
+              </p>
+              <div className="flex flex-wrap gap-2">
+                {state.artifacts.map((artifact) => (
+                  <button
+                    className="flex min-h-11 max-w-full cursor-pointer items-center gap-2 rounded-xl border border-border/60 bg-card/80 backdrop-blur-sm px-3 py-2 text-xs font-medium shadow-[inset_0_1px_0_var(--md-highlight)] transition-all hover:bg-muted/40 hover:border-primary/40 focus-visible:outline-2 focus-visible:outline-offset-2"
+                    data-testid={`agent-artifact-${artifact.documentId}`}
+                    key={artifact.documentId}
+                    onClick={() => setOpenArtifact(artifact)}
+                    type="button"
+                  >
+                    <FileTextIcon className="size-3.5 text-muted-foreground" />
+                    <span className="max-w-[min(22rem,70vw)] truncate">
+                      {artifact.title}
+                    </span>
+                  </button>
+                ))}
+              </div>
+            </div>
+          ) : null}
+
+          {state.sources.length > 0 ? (
+            <div className="flex flex-col gap-1.5">
+              <p className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">
+                <GlobeIcon className="size-3" />
+                Sources utilisées
+              </p>
+              <ul className="flex flex-col gap-1">
+                {state.sources.slice(0, 12).map((source) => (
+                  <li
+                    className="flex items-center gap-2 text-[12px]"
+                    key={source.id}
+                  >
+                    <HelpCircleIcon className="size-3 shrink-0 text-muted-foreground/60" />
+                    {source.url ? (
+                      <a
+                        className="min-w-0 truncate underline decoration-border underline-offset-2 hover:text-foreground"
+                        href={sanitizeExternalHttpUrl(source.url) ?? undefined}
+                        rel="noopener noreferrer"
+                        target="_blank"
+                      >
+                        {source.title}
+                      </a>
+                    ) : (
+                      <span className="truncate">{source.title}</span>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ) : null}
         </div>
       ) : null}
 

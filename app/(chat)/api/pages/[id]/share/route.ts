@@ -1,5 +1,6 @@
 import { revalidateTag } from "next/cache";
 import { z } from "zod";
+import { BODY_LIMITS, readBoundedJsonBody } from "@/lib/api/bounded-body";
 import { errorResponse } from "@/lib/api/error-response";
 import {
   activerPageShare,
@@ -74,7 +75,17 @@ export async function POST(request: Request, { params }: Params) {
     if (error || !access) {
       return error ?? errorResponse("not_found");
     }
-    const body = actionSchema.parse(await request.json().catch(() => ({})));
+    const bodyResult = await readBoundedJsonBody(
+      request,
+      BODY_LIMITS.SIMPLE_ACTION,
+      {
+        fallbackOnInvalidJson: {},
+      }
+    );
+    if (!bodyResult.ok) {
+      return bodyResult.response;
+    }
+    const body = actionSchema.parse(bodyResult.data);
     const share = await activerPageShare({
       pageId: access.page.id,
       rotate: body.action === "rotate",

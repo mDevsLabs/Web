@@ -31,7 +31,7 @@ describe("Proxy — exemption statique par répertoire, jamais par extension", (
     expect(estExempteLectureMaintenance("/preview.mp4")).toBe(true);
     expect(estExempteDeMaintenance("/preview.mp4")).toBe(true);
     expect(estCheminStatiquePublic("/site/logo.png")).toBe(true);
-    expect(estCheminStatiquePublic("/blackline/assets/game.js")).toBe(true);
+    expect(estCheminStatiquePublic("/models/openai.svg")).toBe(true);
     expect(estCheminStatiquePublic("/api/auth/session")).toBe(true);
   });
 

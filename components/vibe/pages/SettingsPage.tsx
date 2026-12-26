@@ -533,7 +533,7 @@ export const SettingsPage: React.FC<{
   };
 
   return (
-    <div className="flex-1 min-h-screen border-r border-zinc-800 bg-black pb-8 select-none">
+    <div className="flex-1 min-h-dvh border-r border-zinc-800 bg-black pb-8 select-none">
       {/* Header */}
       <header className="sticky top-0 z-20 backdrop-blur-md bg-black/80 border-b border-zinc-800 px-4 pt-[max(1rem,env(safe-area-inset-top))] pb-4">
         <h1 className="text-lg font-bold text-white tracking-tight flex items-center gap-2">

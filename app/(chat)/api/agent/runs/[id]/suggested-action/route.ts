@@ -1,5 +1,10 @@
 import { z } from "zod";
 import { executeSuggestedAction } from "@/lib/agent/suggested-actions/registry";
+import {
+  BODY_LIMITS,
+  payloadTooLargeResponse,
+  readBoundedJson,
+} from "@/lib/api/bounded-body";
 import { errorResponse, zodIssuesMessage } from "@/lib/api/error-response";
 import { getMaiUser } from "@/lib/auth/session";
 import { isChatUnlockedForUser } from "@/lib/chat/security";
@@ -28,7 +33,17 @@ export async function POST(
 
   let body: unknown;
   try {
-    body = await request.json();
+    const bodyResult = await readBoundedJson(
+      request,
+      BODY_LIMITS.SIMPLE_ACTION
+    );
+    if (!bodyResult.ok) {
+      if (bodyResult.reason === "too_large") {
+        return payloadTooLargeResponse();
+      }
+      throw new SyntaxError("Corps JSON invalide.");
+    }
+    body = bodyResult.data;
   } catch {
     return errorResponse("invalid_request", { message: "Requête invalide." });
   }

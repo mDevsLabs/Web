@@ -25,7 +25,8 @@
 
 import { TZDate } from "@date-fns/tz";
 
-export type PlanningRecurrence = "none" | "daily" | "weekly" | "monthly";
+export type PlanningRecurrence =
+  "none" | "hourly" | "daily" | "weekly" | "monthly";
 
 /**
  * Politique des jours inexistants pour la récurrence mensuelle :
@@ -106,9 +107,9 @@ export function buildScheduleFromRecord(
   },
   fallback: { scheduledAt: Date }
 ): RecurrenceSchedule {
-  const recurrence = (["none", "daily", "weekly", "monthly"] as const).includes(
-    record.recurrence as never
-  )
+  const recurrence = (
+    ["none", "hourly", "daily", "weekly", "monthly"] as const
+  ).includes(record.recurrence as never)
     ? (record.recurrence as PlanningRecurrence)
     : "none";
   const tz = safeTz(record.timezone);
@@ -305,6 +306,17 @@ export function computeNextOccurrence(
   const m = localFrom.getMonth() + 1; // 1-12
   const d = localFrom.getDate();
 
+  if (schedule.recurrence === "hourly") {
+    // Prochaine heure exacte calée sur `schedule.minute` : avance d'au moins
+    // une heure réelle (résiste aux transitions été/hiver sans boucle).
+    const nextUtc = new Date(from.getTime());
+    nextUtc.setUTCSeconds(0, 0);
+    nextUtc.setUTCMinutes(schedule.minute);
+    if (nextUtc.getTime() <= from.getTime()) {
+      nextUtc.setUTCHours(nextUtc.getUTCHours() + 1);
+    }
+    return nextUtc;
+  }
   if (schedule.recurrence === "daily") {
     // Le lendemain calendaire dans le fuseau de la tâche — pas +24 h, qui
     // décalerait l'heure murale aux transitions été/hiver.

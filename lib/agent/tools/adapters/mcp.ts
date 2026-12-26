@@ -70,6 +70,7 @@ function boundedMcpResult(result: McpToolCallResult): unknown {
 }
 
 export async function buildMcpAgentTools(params: {
+  allowedToolNames?: string[] | null;
   providerToolIds?: ReadonlyMap<string, string>;
   server: McpServer;
   userId: string;
@@ -163,8 +164,22 @@ export async function buildMcpAgentTools(params: {
     return [];
   }
 
+  // Filtre d'outils MCP issu des Skills (C-14, fail-closed) : `null` refuse
+  // tout outil de ce serveur ; un tableau impose une liste blanche stricte.
+  if (params.allowedToolNames === null) {
+    return [];
+  }
+  const allowedSet = Array.isArray(params.allowedToolNames)
+    ? new Set(
+        params.allowedToolNames.filter((name) => typeof name === "string")
+      )
+    : null;
+
   const tools: RegisteredAgentTool[] = [];
   for (const cached of cachedTools) {
+    if (allowedSet !== null && !allowedSet.has(cached.name)) {
+      continue;
+    }
     const toolId =
       params.providerToolIds?.get(
         mcpToolBindingKey(params.server.id, cached.name)
@@ -325,6 +340,7 @@ function indexMcpProviderToolIds(
 // Outils MCP d'un utilisateur : serveurs activés, outils en cache découverts.
 // Une erreur de lecture ne bloque jamais le run : le pool reste utilisable.
 export async function listMcpAgentTools(params: {
+  mcpToolFilter?: Record<string, string[] | null> | null;
   servers: McpServer[];
   serverIds?: readonly string[] | null;
   userId: string;
@@ -345,15 +361,28 @@ export async function listMcpAgentTools(params: {
     return [];
   }
 
+  const toolFilterMap =
+    params.mcpToolFilter && typeof params.mcpToolFilter === "object"
+      ? params.mcpToolFilter
+      : null;
+
   const providerToolIds = indexMcpProviderToolIds(servers);
   const results = await Promise.all(
-    servers.map((server) =>
-      buildMcpAgentTools({
+    servers.map((server) => {
+      // Fail-closed : si le serveur apparaît dans le filtre avec `null` ou une
+      // valeur non-tableau, aucun outil de ce serveur n'est chargé.
+      let allowedToolNames: string[] | null | undefined;
+      if (toolFilterMap && Object.hasOwn(toolFilterMap, server.id)) {
+        const entry = toolFilterMap[server.id];
+        allowedToolNames = Array.isArray(entry) ? entry : null;
+      }
+      return buildMcpAgentTools({
+        allowedToolNames,
         providerToolIds,
         server,
         userId: params.userId,
-      }).catch(() => [])
-    )
+      }).catch(() => []);
+    })
   );
   return results.flat();
 }

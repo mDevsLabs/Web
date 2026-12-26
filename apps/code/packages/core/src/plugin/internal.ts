@@ -15,8 +15,8 @@ import { Provider } from "../provider.js"
 import { Command } from "../command.js"
 import { Config } from "../config.js"
 import { Credential } from "../credential.js"
-import { EnvSecret } from "../env-secret.js"
-import { aiClient } from "../effect/app-node-platform.js"
+import { Database } from "../database/database.js"
+import { aiClient, aiHttpClient } from "../effect/app-node-platform.js"
 import { ConfigAgentPlugin } from "../config/plugin/agent.js"
 import { ConfigCommandPlugin } from "../config/plugin/command.js"
 import { ConfigFormatterPlugin } from "../config/plugin/formatter.js"
@@ -64,9 +64,11 @@ import { RipgrepBinary } from "../ripgrep/binary.js"
 import { Automation } from "../automation.js"
 import { Session } from "../session.js"
 import { SessionCompaction } from "../session/compaction.js"
+import { SessionContext } from "../session/context.js"
 import { SessionInstructions } from "../session/instructions.js"
 import { SessionSearch } from "../session/search.js"
 import { SessionSearchBuild } from "../session/search-build.js"
+import { SessionStore } from "../session/store.js"
 import { SubagentJob } from "../session/subagent-job.js"
 import { SharedCache } from "../shared-cache.js"
 import { Shell } from "../shell.js"
@@ -77,7 +79,6 @@ import { SkillDiscovery } from "../skill/discovery.js"
 import { Watcher } from "../filesystem/watcher.js"
 import { PatchTool } from "../tool/plugin/patch.js"
 import { EditTool } from "../tool/plugin/edit.js"
-import { EnvSecretTool } from "../tool/plugin/env-secret.js"
 import { GlobTool } from "../tool/plugin/glob.js"
 import { GrepTool } from "../tool/plugin/grep.js"
 import { ClassifyTool } from "../tool/plugin/classify.js"
@@ -92,6 +93,7 @@ import { QuestionTool } from "../tool/plugin/question.js"
 import { ReadTool } from "../tool/plugin/read.js"
 import { ArtifactTools } from "../tool/plugin/artifact.js"
 import { AutomationTools } from "../tool/plugin/automation.js"
+import { CrossSessionTools } from "../tool/plugin/cross-session.js"
 import { SessionInterruptTool } from "../tool/plugin/session-interrupt.js"
 import { CancelTool } from "../tool/plugin/cancel.js"
 import { SessionSearchTools } from "../tool/plugin/session-search.js"
@@ -148,7 +150,7 @@ const nodes = [
   Command.node,
   Config.node,
   Credential.node,
-  EnvSecret.node,
+  Database.node,
   Bus.node,
   Environment.node,
   FileAccess.node,
@@ -170,6 +172,7 @@ const nodes = [
   Job.node,
   KV.node,
   aiClient,
+  aiHttpClient,
   Location.node,
   Machines.node,
   ModelsDev.node,
@@ -177,6 +180,7 @@ const nodes = [
   Npm.node,
   Permission.node,
   Form.node,
+
   Reference.node,
   WebSearch.node,
   Ripgrep.node,
@@ -184,9 +188,11 @@ const nodes = [
   Automation.node,
   Session.node,
   SessionCompaction.node,
+  SessionContext.node,
   SessionInstructions.node,
   SessionSearch.node,
   SessionSearchBuild.node,
+  SessionStore.node,
   SubagentJob.node,
   SharedCache.node,
   Shell.node,
@@ -233,7 +239,6 @@ const pre = [
   VerbosityPlugin.Plugin,
   IdentityPlugin.Plugin,
   EditTool.Plugin,
-  EnvSecretTool.Plugin,
   GlobTool.Plugin,
   GrepTool.Plugin,
   ImageGenerateTool.Plugin,
@@ -249,6 +254,7 @@ const pre = [
   CancelTool.Plugin,
   CdTool.Plugin,
   MachineTools.Plugin,
+  CrossSessionTools.Plugin,
   SessionInterruptTool.Plugin,
   SessionSearchTools.Plugin,
   ShellTool.Plugin,
@@ -281,6 +287,7 @@ const post = [
   McpSkillPlugin.Plugin,
   ConfigIdentityPlugin.Plugin,
   ConfigProviderPlugin.Plugin,
+
   ConfigObservers.websearch,
   ConfigPolicyPlugin.Plugin,
 ] as const satisfies readonly InternalPlugin[]

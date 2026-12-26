@@ -86,7 +86,7 @@ const OutputFormatFlag = Flag.Literals("format", ["default", "json"]).pipe(
 )
 
 const Root = Spec.make(typeof MAI_CODE_CLI_NAME === "string" ? MAI_CODE_CLI_NAME : "mai", {
-  description: "mAI Code CLI",
+  description: "mAICLI",
   params: {
     ...ServerParams,
     ...PermissionParams,
@@ -105,10 +105,16 @@ const Root = Spec.make(typeof MAI_CODE_CLI_NAME === "string" ? MAI_CODE_CLI_NAME
       Flag.optional,
     ),
     prompt: Flag.String("prompt").pipe(Flag.withAlias("p"), Flag.withDescription("Invite initiale"), Flag.optional),
+    agent: Flag.Boolean("agent").pipe(Flag.withDescription("Lancer mAI en mode Agent"), Flag.withDefault(false)),
+    plan: Flag.Boolean("plan").pipe(
+      Flag.withDescription("Lancer mAI en mode Plan (lecture seule)"),
+      Flag.withDefault(false),
+    ),
+    chat: Flag.Boolean("chat").pipe(Flag.withDescription("Lancer mAI en mode Chat"), Flag.withDefault(false)),
   },
   commands: [
     Spec.make("upgrade", {
-      description: "Vérifier ou installer les mises à jour de mAI Code",
+      description: "Vérifier ou installer les mises à jour de mAICLI",
       aliases: ["update"],
       params: {
         target: Argument.String("target").pipe(
@@ -120,10 +126,23 @@ const Root = Spec.make(typeof MAI_CODE_CLI_NAME === "string" ? MAI_CODE_CLI_NAME
           Flag.withDescription("Méthode d’installation"),
           Flag.optional,
         ),
+        check: Flag.Boolean("check").pipe(
+          Flag.withDescription("Vérifier uniquement si une mise à jour est disponible"),
+          Flag.withDefault(false),
+        ),
+        yes: Flag.Boolean("yes").pipe(
+          Flag.withAlias("y"),
+          Flag.withDescription("Confirmer automatiquement la mise à jour sans invite"),
+          Flag.withDefault(false),
+        ),
+        changelog: Flag.Boolean("changelog").pipe(
+          Flag.withDescription("Afficher les notes de version de la dernière release"),
+          Flag.withDefault(false),
+        ),
       },
     }),
     Spec.make("uninstall", {
-      description: "Désinstaller mAI Code tout en conservant la configuration et les sessions",
+      description: "Désinstaller mAICLI tout en conservant la configuration et les sessions",
       params: {
         dryRun: Flag.Boolean("dry-run").pipe(
           Flag.withDescription("Afficher ce qui serait supprimé sans appliquer de modification"),
@@ -564,50 +583,98 @@ const Root = Spec.make(typeof MAI_CODE_CLI_NAME === "string" ? MAI_CODE_CLI_NAME
         ),
       },
     }),
-    Spec.make("mini", {
-      description: "Démarrer l’interface interactive minimale",
-      globalFlags: ServerFlags,
+    Spec.make("appareils", {
+      aliases: ["appareil"],
+      description: "Gérer les appareils enregistrés sur votre compte mAI (5 maximum)",
       params: {
-        continue: Flag.Boolean("continue").pipe(
+        action: Argument.String("action").pipe(
+          Argument.withDescription("liste | statut | enregistrer | renommer | disponibilité | révoquer"),
+          Argument.withDefault("liste"),
+        ),
+        target: Argument.String("cible").pipe(
+          Argument.withDescription("Identifiant d’appareil, nouveau nom (pour cet appareil) ou mode"),
+          Argument.optional,
+        ),
+        value: Argument.String("valeur").pipe(
+          Argument.withDescription("Nouveau nom ou mode (service | cli)"),
+          Argument.optional,
+        ),
+        format: OutputFormatFlag,
+      },
+    }),
+    Spec.make("dossiers", {
+      aliases: ["dossier"],
+      description: "Gérer les dossiers (racines autorisées) accessibles à distance sur cet appareil",
+      params: {
+        action: Argument.String("action").pipe(
+          Argument.withDescription("liste | ajouter | chercher | valider | retirer"),
+          Argument.withDefault("liste"),
+        ),
+        target: Argument.String("chemin-ou-id").pipe(
+          Argument.withDescription("Chemin local à autoriser ou identifiant de racine"),
+          Argument.optional,
+        ),
+        chercher: Flag.Boolean("chercher").pipe(
           Flag.withAlias("c"),
-          Flag.withDescription("Poursuivre la dernière session"),
+          Flag.withDescription("Parcourir et rechercher les dossiers locaux de manière interactive"),
           Flag.withDefault(false),
         ),
-        session: Flag.String("session").pipe(
-          Flag.withAlias("s"),
-          Flag.withDescription("ID de session à reprendre ou créer si absente"),
-          Flag.optional,
-        ),
-        fork: Flag.Boolean("fork").pipe(
-          Flag.withDescription("Bifurquer la session lors de la reprise"),
+        oui: Flag.Boolean("oui").pipe(
+          Flag.withAlias("y"),
+          Flag.withDescription("Valider sans invite interactive"),
           Flag.withDefault(false),
         ),
-        replay: Flag.Boolean("replay").pipe(
-          Flag.withDescription(
-            "Restaurer l’historique à la reprise et au redimensionnement (--no-replay pour désactiver)",
-          ),
+        format: OutputFormatFlag,
+      },
+    }),
+    Spec.make("conversations", {
+      description: "Lister, créer, consulter ou supprimer vos conversations synchronisées Web ↔ CLI",
+      params: {
+        action: Argument.String("action").pipe(
+          Argument.withDescription("liste | créer | historique | reprendre | supprimer"),
+          Argument.withDefault("liste"),
+        ),
+        id: Argument.String("id").pipe(Argument.withDescription("Identifiant de conversation"), Argument.optional),
+        mode: Flag.Literals("mode", ["chat", "agent", "plan"]).pipe(
+          Flag.withDescription("Mode figé à la création (chat, agent ou plan)"),
           Flag.optional,
         ),
-        replayLimit: Flag.Int("replay-limit").pipe(
-          Flag.withDescription("Limiter la restauration aux N derniers messages (par défaut : 200)"),
+        lieu: Flag.Literals("lieu", ["cloud", "appareil"]).pipe(
+          Flag.withDescription("Lieu d’exécution figé à la création (cloud ou appareil)"),
           Flag.optional,
         ),
-        model: Flag.String("model").pipe(
-          Flag.withAlias("m"),
-          Flag.withDescription("Modèle à utiliser au format fournisseur/modèle"),
+        dossier: Flag.String("dossier").pipe(
+          Flag.withDescription("Dossier local cible lorsque --lieu appareil est choisi"),
           Flag.optional,
         ),
-        agent: Flag.String("agent").pipe(Flag.withDescription("Agent à utiliser"), Flag.optional),
-        prompt: Flag.String("prompt").pipe(
-          Flag.withAlias("p"),
-          Flag.withDescription("Invite à envoyer"),
+        titre: Flag.String("titre").pipe(Flag.withDescription("Titre initial de la conversation"), Flag.optional),
+        page: Flag.Int("page").pipe(
+          Flag.withSchema(Schema.Int.check(Schema.isGreaterThanOrEqualTo(1))),
+          Flag.withDescription("Page d’historique à afficher"),
           Flag.optional,
         ),
-        demo: Flag.Boolean("demo").pipe(Flag.withDefault(false), Flag.withHidden),
+        format: OutputFormatFlag,
+      },
+    }),
+    Spec.make("plugins", {
+      description: "Gérer les Applications et Plugins OAuth de votre compte mAI (exécutés dans le Cloud)",
+      aliases: ["applications"],
+      params: {
+        action: Argument.String("action").pipe(
+          Argument.withDescription("liste | statut | connecter | déconnecter"),
+          Argument.withDefault("liste"),
+        ),
+        id: Argument.String("id").pipe(Argument.withDescription("Identifiant du plugin"), Argument.optional),
+        oui: Flag.Boolean("oui").pipe(
+          Flag.withAlias("y"),
+          Flag.withDescription("Confirmer sans invite interactive"),
+          Flag.withDefault(false),
+        ),
+        format: OutputFormatFlag,
       },
     }),
     Spec.make("run", {
-      description: "Exécuter mAI Code avec un message",
+      description: "Exécuter mAICLI avec un message",
       globalFlags: ServerFlags,
       params: {
         message: Argument.String("message").pipe(
@@ -805,26 +872,24 @@ const Root = Spec.make(typeof MAI_CODE_CLI_NAME === "string" ? MAI_CODE_CLI_NAME
         }),
       ],
     }),
-    Spec.make("serve", {
-      description: "Démarrer le serveur API v2 et web",
-      params: {
-        hostname: Flag.String("hostname").pipe(Flag.optional),
-        port: Flag.Int("port").pipe(
-          Flag.withSchema(Schema.Int.check(Schema.isBetween({ minimum: 0, maximum: 65_535 }))),
-          Flag.optional,
-        ),
-        cors: Flag.String("cors").pipe(
-          Flag.withSchema(Schema.NonEmptyString),
-          Flag.withDescription("Origine CORS supplémentaire autorisée (répétable)"),
-          Flag.atLeast(0),
-        ),
-        service: Flag.Boolean("service").pipe(Flag.withDefault(false)),
-        stdio: Flag.Boolean("stdio").pipe(Flag.withDefault(false)),
-      },
-    }),
     Spec.make("dev", {
       description: "Outils du Mode Dev : pull upstream, conflits et commandes sauvegardées",
       commands: [
+        Spec.make("api", {
+          hidden: true,
+          description: "Afficher ou sélectionner l’URL d’API mAI utilisée en mode dev (bun dev)",
+          params: {
+            target: Argument.String("target").pipe(
+              Argument.withDescription("prod | local | preview | reset | status | <url>"),
+              Argument.optional,
+            ),
+            url: Argument.String("url").pipe(
+              Argument.withDescription("URL Preview Vercel optionnelle (utilisée avec « preview <url> »)"),
+              Argument.optional,
+            ),
+            format: OutputFormatFlag,
+          },
+        }),
         Spec.make("status", {
           description: "Afficher l’état upstream et les conflits Git courants",
           params: {

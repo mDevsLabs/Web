@@ -49,16 +49,22 @@ const decodeSessionID = Schema.decodeUnknownEffect(Session.ID)
 
 export const sessionInfo = Effect.fnUntraced(function* (sessions: Session.Interface, sessionID: unknown) {
   const id = yield* decodeSessionID(sessionID).pipe(
-    Effect.mapError(() => new InvalidRequestError({ message: "Invalid session ID", field: "sessionID" })),
+    Effect.mapError(
+      () =>
+        new InvalidRequestError({
+          message: "Invalid session ID",
+          field: "sessionID",
+        }),
+    ),
   )
   return yield* sessions.get(id).pipe(Effect.catchTag("Session.NotFoundError", missingSession))
 })
 
-export function requestRef(request: HttpServerRequest.HttpServerRequest): Location.Ref {
+export function requestRef(request: HttpServerRequest.HttpServerRequest, fallback = process.cwd()): Location.Ref {
   const query = new URL(request.url, "http://localhost").searchParams
   const directory =
     query.get("location[directory]") ||
-    (request.headers["x-mai-directory"] ? decode(request.headers["x-mai-directory"]) : process.cwd())
+    (request.headers["x-mai-directory"] ? decode(request.headers["x-mai-directory"]) : fallback)
   return Location.Ref.make({
     directory: AbsolutePath.make(directory),
   })

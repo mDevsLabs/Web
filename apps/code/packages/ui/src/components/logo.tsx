@@ -7,7 +7,7 @@ export const Mark = (props: { class?: string }) => {
   return (
     <img
       src={brandLogoUrl}
-      alt="mAI Code"
+      alt="mAICLI"
       draggable={false}
       data-component="logo-mark"
       classList={{ [props.class ?? ""]: !!props.class }}
@@ -18,18 +18,18 @@ export const Mark = (props: { class?: string }) => {
 export const Splash = (props: Pick<ComponentProps<"div">, "ref" | "class">) => {
   return (
     <div ref={props.ref} data-component="logo-splash" classList={{ [props.class ?? ""]: !!props.class }}>
-      <img src={brandLogoUrl} alt="mAI Code" draggable={false} data-slot="logo-splash-image" />
+      <img src={brandLogoUrl} alt="mAICLI" draggable={false} data-slot="logo-splash-image" />
     </div>
   )
 }
 
 export const Logo = (props: { class?: string }) => {
   return (
-    <div data-component="logo-lockup" classList={{ [props.class ?? ""]: !!props.class }} aria-label="mAI Code">
+    <div data-component="logo-lockup" classList={{ [props.class ?? ""]: !!props.class }} aria-label="mAICLI">
       <img src={brandLogoUrl} alt="" aria-hidden="true" draggable={false} data-slot="logo-lockup-image" />
       <span data-slot="logo-lockup-wordmark">
         <span data-slot="logo-lockup-mai">mAI</span>
-        <span data-slot="logo-lockup-code">Code</span>
+        <span data-slot="logo-lockup-code">CLI</span>
       </span>
     </div>
   )

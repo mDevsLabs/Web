@@ -199,6 +199,10 @@ export async function createNotification(data: {
       // Pas de colonne dédiée : la participation à un projet est un événement
       // factuel, governed par projectCreated.
       project_member_joined: prefs.projectCreated,
+      quizzly_gift: prefs.news,
+      quizzly_league: prefs.news,
+      quizzly_reminder: prefs.news,
+      quizzly_streak: prefs.news,
       quota_warning: (prefs as any).quotaWarning ?? true,
     };
     // Les types répliqués (Vibe) ne sont pas dans la table : leur

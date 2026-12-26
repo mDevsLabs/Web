@@ -1,6 +1,7 @@
 "use client";
 
 import {
+  BookOpenIcon,
   FlagIcon,
   FlameIcon,
   GemIcon,
@@ -9,11 +10,13 @@ import {
   HomeIcon,
   MapIcon,
   MenuIcon,
+  RotateCcwIcon,
   SearchIcon,
   SparklesIcon,
   StoreIcon,
   TrophyIcon,
   UserIcon,
+  UsersIcon,
   XIcon,
 } from "@mdevs/icons";
 import { Button } from "@mdevs/ui";
@@ -29,23 +32,26 @@ import {
   COACH_CONVERSATIONS_URL,
   COACH_DONNEES_URL,
 } from "@/lib/quizzly/coach-paths";
+import type { QuizzlyPreferences } from "@/lib/quizzly/preferences";
 import {
   delaiProchainCoeur,
   HEART_REGEN_MS,
   HEARTS_MAX,
 } from "@/lib/quizzly/rules";
+import type { QuizzlyGift, ShopItem } from "@/lib/quizzly/shop";
 import { useEconomy } from "@/lib/resources/economy";
 import { cn, fetcher } from "@/lib/utils";
 
 export type ResumeClient = {
   avatarUrl: string | null;
+  customShopItems?: ShopItem[];
   dailyGiftClaimed: boolean;
   displayName: string;
   equippedBadge?: string | null;
   equippedFrame: string | null;
   equippedTitle?: string | null;
   gems: number;
-  giftsReceived?: any[];
+  giftsReceived?: QuizzlyGift[];
   hearts: number;
   heartsUpdatedAt: string;
   league: string;
@@ -56,12 +62,14 @@ export type ResumeClient = {
   ownedFrames: string[];
   ownedTitles?: string[];
   pendingFriends: number;
+  preferences?: QuizzlyPreferences;
   schoolYear: string;
   streakBest: number;
   streakCount: number;
   streakFreezes: number;
   streakLastDay: string | null;
   subjects: string[];
+  todayQuizCount?: number;
   username: string;
   weekKey: string;
   weeklyXp: number;
@@ -109,10 +117,15 @@ const LIENS: {
   label: string;
 }[] = [
   { href: "/quizzly", icone: HomeIcon, label: "Accueil" },
-  { href: "/quizzly/apprentissage", icone: MapIcon, label: "Apprentissage" },
+  { href: "/quizzly/parcours", icone: MapIcon, label: "Apprentissage" },
   { href: "/quizzly/synthese", icone: GraduationCapIcon, label: "Synthèse" },
+  { href: "/quizzly/revisions", icone: RotateCcwIcon, label: "Révisions" },
+  { href: "/quizzly/examens", icone: FlagIcon, label: "Examens" },
+  { href: "/quizzly/cours", icone: BookOpenIcon, label: "Cours" },
   { href: "/quizzly/ligues", icone: TrophyIcon, label: "Ligues" },
-  { href: "/quizzly/coach", icone: SparklesIcon, label: "Coach" },
+  { href: "/quizzly/amis", icone: UsersIcon, label: "Amis" },
+  { href: "/quizzly/classe", icone: GraduationCapIcon, label: "Classe" },
+  { href: "/quizzly/coach", icone: SparklesIcon, label: "May" },
   { href: "/quizzly/quetes", icone: FlagIcon, label: "Quêtes" },
   { href: "/quizzly/boutique", icone: StoreIcon, label: "Boutique" },
   { href: "/quizzly/profil", icone: UserIcon, label: "Profil" },
@@ -122,7 +135,7 @@ function lienActif(href: string, pathname: string): boolean {
   if (href === "/quizzly") {
     return pathname === "/quizzly";
   }
-  if (href === "/quizzly/apprentissage") {
+  if (href === "/quizzly/parcours") {
     return (
       pathname === "/quizzly/apprentissage" ||
       pathname.startsWith("/quizzly/parcours") ||
@@ -184,7 +197,7 @@ export function QuizzlyShell({ children }: { children: ReactNode }) {
   const router = useRouter();
   const { data, mutate } = useResumeQuizzly();
   const { isTabHidden } = useEconomy();
-  const [maintenant, setMaintenant] = useState(() => Date.now());
+  const [maintenant, setMaintenant] = useState<number | null>(null);
   const [menuOuvert, setMenuOuvert] = useState(false);
   const [niveauMonte, setNiveauMonte] = useState(false);
   const niveauVu = useRef<number | null>(null);
@@ -226,6 +239,7 @@ export function QuizzlyShell({ children }: { children: ReactNode }) {
   useEffect(() => {
     if (
       !data ||
+      window.location.origin !== "https://mai-officiel.vercel.app" ||
       window.Capacitor?.getPlatform?.() !== "android" ||
       !window.Capacitor.registerPlugin
     ) {
@@ -235,18 +249,24 @@ export function QuizzlyShell({ children }: { children: ReactNode }) {
       "QuizzlyWidget"
     ) as typeof pluginWidgetQuizzly;
     if (!pluginWidgetQuizzly?.updateScore) return;
+    const clampInt = (value: unknown, min: number, max: number) => {
+      const n = Number(value);
+      return Number.isFinite(n)
+        ? Math.min(max, Math.max(min, Math.trunc(n)))
+        : min;
+    };
     void pluginWidgetQuizzly
       .updateScore({
-        niveau: data.niveau,
-        streakCount: data.streakCount,
-        weeklyXp: data.weeklyXp,
-        xp: data.xp,
+        niveau: clampInt(data.niveau, 1, 999),
+        streakCount: clampInt(data.streakCount, 0, 100_000),
+        weeklyXp: clampInt(data.weeklyXp, 0, 10_000_000),
+        xp: clampInt(data.xp, 0, 100_000_000),
       })
       .catch(() => undefined);
   }, [data]);
 
   useEffect(() => {
-    if (!data || data.hearts >= HEARTS_MAX) {
+    if (!data || data.hearts >= HEARTS_MAX || maintenant === null) {
       return;
     }
     if (coeursAffiches(data, maintenant) > data.hearts) {
@@ -267,7 +287,11 @@ export function QuizzlyShell({ children }: { children: ReactNode }) {
     }
   }, [data]);
 
-  const coeurs = data ? coeursAffiches(data, maintenant) : 0;
+  const coeurs = data
+    ? maintenant === null
+      ? data.hearts
+      : coeursAffiches(data, maintenant)
+    : 0;
 
   // Petit « battement » du cœur quand un cœur est perdu.
   const coeursVus = useRef<number | null>(null);
@@ -283,26 +307,9 @@ export function QuizzlyShell({ children }: { children: ReactNode }) {
     }
   }, [coeurs, data]);
 
-  // Accueil et Coach affichent les GIF fond blanc de public/quizzly : on force
-  // un fond blanc pur même en mode sombre afin d'éviter tout cadre visible.
-  const fondBlancForce =
-    pathname === "/quizzly" || pathname.startsWith("/quizzly/coach");
-  const aQuizzyVisible =
-    fondBlancForce ||
-    pathname.startsWith("/quizzly/quiz") ||
-    pathname.startsWith("/quizzly/parcours");
-
   return (
     <MotionConfig reducedMotion="user">
-      <div
-        className={cn(
-          "quizzly-root md-root flex h-dvh overflow-hidden text-foreground",
-          fondBlancForce
-            ? "bg-white text-slate-900 [background-image:none]"
-            : aQuizzyVisible &&
-                "bg-white dark:bg-[#0b1120] [background-image:none]"
-        )}
-      >
+      <div className="quizzly-root md-root flex h-dvh overflow-hidden bg-background text-foreground">
         <aside className="hidden w-60 shrink-0 flex-col gap-4 border-r border-q-level/20 bg-q-level/8 px-3 py-4 md:flex">
           <AppSwitcherMenu currentAppOverride="quizzly">
             <button
@@ -400,14 +407,7 @@ export function QuizzlyShell({ children }: { children: ReactNode }) {
               </span>
             </div>
           </header>
-          <main
-            className={cn(
-              "min-h-0 flex-1 overflow-auto pb-[calc(4rem+env(safe-area-inset-bottom))] md:pb-0",
-              fondBlancForce
-                ? "bg-white text-slate-900"
-                : aQuizzyVisible && "bg-white dark:bg-[#0b1120]"
-            )}
-          >
+          <main className="min-h-0 flex-1 overflow-auto bg-background pb-[calc(4rem+env(safe-area-inset-bottom))] md:pb-0">
             {children}
           </main>
         </div>

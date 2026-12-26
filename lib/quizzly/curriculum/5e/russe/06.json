@@ -1,2438 +1,2499 @@
 {
+  "flashcards": [
+    {
+      "answer": "Завтра я буду читать (zavtra ya budu chitat) / Я буду читать завтра (ya budu chitat zavtra)",
+      "hint": "Завтра (zavtra) et буду + infinitif forment le futur usuel en 5e.",
+      "id": "5e-russe-06-fc-1",
+      "question": "Quelles phrases disent correctement « Demain je vais lire » ?"
+    },
+    {
+      "answer": "Завтра (zavtra) / Скоро (skoro)",
+      "hint": "Завтра et скоро situent l'action dans le futur proche.",
+      "id": "5e-russe-06-fc-2",
+      "question": "Quels mots russe sont des adverbes de temps pour parler d'avenir proche ?"
+    },
+    {
+      "answer": "Я буду писать (ya budu pisat) / Он будет играть (on budet igrat)",
+      "hint": "Le futur composé associe « être » au futur et l'infinitif.",
+      "id": "5e-russe-06-fc-3",
+      "question": "Quelles formes sont au futur composé (буду/будешь/будем + infinitif) ?"
+    },
+    {
+      "answer": "Завтра (zavtra) / Вечером (vecherom)",
+      "hint": "Завтра et вечером répondent à « quand ? ».",
+      "id": "5e-russe-06-fc-4",
+      "question": "Quels adverbes indiquent « quand » pour un projet ?"
+    }
+  ],
   "id": "5e-russe-06",
-  "year": "5e",
-  "subject": "russe",
-  "title": "L'avenir et les projets en russe",
   "order": 6,
+  "subject": "russe",
+  "summarySheet": {
+    "category": "langues",
+    "commonMistakes": [
+      "Confondre les notions de « Dire ce qu'on va faire » et « Invitations »."
+    ],
+    "keyPoints": [
+      "Unité 1 — Dire ce qu'on va faire",
+      "Unité 2 — Invitations",
+      "Завтра (zavtra) et буду + infinitif forment le futur usuel en 5e.",
+      "Завтра et скоро situent l'action dans le futur proche.",
+      "Le futur composé associe « être » au futur et l'infinitif."
+    ],
+    "summary": "Synthèse de Russe (5e) sur « L'avenir et les projets en russe » : Dire ce qu'on va faire et Invitations.",
+    "title": "L'avenir et les projets en russe"
+  },
+  "title": "L'avenir et les projets en russe",
   "units": [
     {
       "id": "u1",
       "order": 1,
-      "title": "Dire ce qu'on va faire",
       "quizzes": [
         {
           "id": "q01",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quelles phrases disent correctement « Demain je vais lire » ?",
+              "correctAnswers": [0, 1],
               "explanation": "Завтра (zavtra) et буду + infinitif forment le futur usuel en 5e.",
+              "id": "q1",
               "options": [
                 "Завтра я буду читать (zavtra ya budu chitat)",
                 "Я буду читать завтра (ya budu chitat zavtra)",
                 "Завтра я читаю (zavtra ya chitayu)",
                 "Вчера я читал (vchera ya chital)"
               ],
-              "correctAnswers": [0, 1]
+              "question": "Quelles phrases disent correctement « Demain je vais lire » ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "« Завтра (zavtra) » signifie :",
+              "correctAnswers": [0],
               "explanation": "C'est l'adverbe standard pour « demain ».",
+              "id": "q2",
               "options": ["Demain", "Hier", "Aujourd'hui", "Tôt"],
-              "correctAnswers": [0]
+              "question": "« Завтра (zavtra) » signifie :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Dans « я буду читать (ya budu chitat) », « буду » indique :",
+              "correctAnswers": [0],
               "explanation": "« Буду » est le futur de « être » à la 1re personne.",
+              "id": "q3",
               "options": [
                 "Un projet futur (je vais)",
                 "Le passé",
                 "L'impératif",
                 "Une question"
               ],
-              "correctAnswers": [0]
+              "question": "Dans « я буду читать (ya budu chitat) », « буду » indique :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "« Читать (chitat) » veut dire :",
+              "correctAnswers": [0],
               "explanation": "Infinitif « lire », complément de « буду ».",
+              "id": "q4",
               "options": ["Lire", "Jouer", "Manger", "Dormir"],
-              "correctAnswers": [0]
+              "question": "« Читать (chitat) » veut dire :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "« Сегодня (segodnya) » veut dire :",
+              "correctAnswers": [0],
               "explanation": "Opposé de завтra pour situer le plan dans le temps.",
+              "id": "q5",
               "options": ["Aujourd'hui", "Demain", "Après", "Jamais"],
-              "correctAnswers": [0]
+              "question": "« Сегодня (segodnya) » veut dire :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Traduction de « Je vais jouer » ?",
+              "correctAnswers": [0],
               "explanation": "Même structure : буду + infinitif « играть ».",
+              "id": "q6",
               "options": [
                 "Я буду играть (ya budu igrat)",
                 "Я играл (ya igral)",
                 "Играй (igray)",
                 "Он играет (on igraet)"
               ],
-              "correctAnswers": [0]
+              "question": "Traduction de « Je vais jouer » ?",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "« Смотреть (smotret) » signifie :",
+              "correctAnswers": [0],
               "explanation": "Verbe courant pour « regarder un film » demain.",
+              "id": "q7",
               "options": ["Regarder", "Écrire", "Chanter", "Nager"],
-              "correctAnswers": [0]
+              "question": "« Смотреть (smotret) » signifie :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Pour un plan demain, on évite surtout :",
+              "correctAnswers": [0],
               "explanation": "Le passé « читал » ne décrit pas un projet futur.",
+              "id": "q8",
               "options": [
                 "Le passé seul sans буду",
                 "Буду + infinitif",
                 "Завтра en tête",
                 "Un infinitif après буду"
               ],
-              "correctAnswers": [0]
+              "question": "Pour un plan demain, on évite surtout :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "« Потом (potom) » veut dire :",
+              "correctAnswers": [0],
               "explanation": "Adverbe utile pour enchaîner deux actions futures.",
+              "id": "q9",
               "options": ["Ensuite / après", "Hier", "Maintenant", "Toujours"],
-              "correctAnswers": [0]
+              "question": "« Потом (potom) » veut dire :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "« Я буду учиться (ya budu uchitsya) » signifie :",
+              "correctAnswers": [0],
               "explanation": "« Учиться » = apprendre / étudier.",
+              "id": "q10",
               "options": [
                 "Je vais étudier",
                 "J'étudiais",
                 "Étudie !",
                 "Il étudie"
               ],
-              "correctAnswers": [0]
+              "question": "« Я буду учиться (ya budu uchitsya) » signifie :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q02",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quels mots russe sont des adverbes de temps pour parler d'avenir proche ?",
+              "correctAnswers": [0, 1],
               "explanation": "Завтра et скоро situent l'action dans le futur proche.",
+              "id": "q1",
               "options": [
                 "Завтра (zavtra)",
                 "Скоро (skoro)",
                 "Стол (stol)",
                 "Книга (kniga)"
               ],
-              "correctAnswers": [0, 1]
+              "question": "Quels mots russe sont des adverbes de temps pour parler d'avenir proche ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "« Скоро (skoro) » signifie :",
+              "correctAnswers": [0],
               "explanation": "Exprime « bientôt », sans date précise.",
+              "id": "q2",
               "options": ["Bientôt", "Loin", "Lentement", "Souvent"],
-              "correctAnswers": [0]
+              "question": "« Скоро (skoro) » signifie :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "« Ты будешь читать (ty budesh chitat) » : qui parle ?",
+              "correctAnswers": [0],
               "explanation": "« Ты » = tu ; « будешь » = futur 2e personne.",
+              "id": "q3",
               "options": [
                 "On parle à un ami (tu)",
                 "Je parle de moi",
                 "Il parle de lui",
                 "Nous parlons"
               ],
-              "correctAnswers": [0]
+              "question": "« Ты будешь читать (ty budesh chitat) » : qui parle ?",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "« Будешь (budesh) » correspond à :",
+              "correctAnswers": [0],
               "explanation": "Forme future de « être » pour « tu ».",
+              "id": "q4",
               "options": [
                 "Tu seras / tu vas",
                 "Je vais",
                 "Ils vont",
                 "Nous allons"
               ],
-              "correctAnswers": [0]
+              "question": "« Будешь (budesh) » correspond à :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Traduction : « Tu vas regarder demain » ?",
+              "correctAnswers": [0],
               "explanation": "Завтра + ty budesh + smotret.",
+              "id": "q5",
               "options": [
                 "Завтра ты будешь смотреть (zavtra ty budesh smotret)",
                 "Ты смотришь (ty smotrish)",
                 "Ты смотрел (ty smotrel)",
                 "Смотри (smotri)"
               ],
-              "correctAnswers": [0]
+              "question": "Traduction : « Tu vas regarder demain » ?",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "« Гулять (gulyat) » veut dire :",
+              "correctAnswers": [0],
               "explanation": "Infinitif « se promener ».",
+              "id": "q6",
               "options": ["Se promener", "Cuisiner", "Travailler", "Pleurer"],
-              "correctAnswers": [0]
+              "question": "« Гулять (gulyat) » veut dire :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "« На выходных (na vykhodnykh) » signifie :",
+              "correctAnswers": [0],
               "explanation": "Expression pour « le week-end ».",
+              "id": "q7",
               "options": ["Le week-end", "Le matin", "La nuit", "En classe"],
-              "correctAnswers": [0]
+              "question": "« На выходных (na vykhodnykh) » signifie :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Phrase correcte : « Le week-end je vais me promener » ?",
+              "correctAnswers": [0],
               "explanation": "На выходных + ya budu + gulyat.",
+              "id": "q8",
               "options": [
                 "На выходных я буду гулять (na vykhodnykh ya budu gulyat)",
                 "Я гуляю вчера",
                 "Гуляй дома",
                 "Он гулял завтра"
               ],
-              "correctAnswers": [0]
+              "question": "Phrase correcte : « Le week-end je vais me promener » ?",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "« Вечером (vecherom) » veut dire :",
+              "correctAnswers": [0],
               "explanation": "Adverbe « le soir » pour préciser quand.",
+              "id": "q9",
               "options": [
                 "Le soir",
                 "Le midi",
                 "Tôt le matin",
                 "Jamais le soir"
               ],
-              "correctAnswers": [0]
+              "question": "« Вечером (vecherom) » veut dire :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "« Мы будем слушать (my budem slushat) » signifie :",
+              "correctAnswers": [0],
               "explanation": "« Мы » = nous ; « будем » = futur 1re pluriel.",
+              "id": "q10",
               "options": [
                 "Nous allons écouter",
                 "Vous écoutez",
                 "J'écoute",
                 "Ils écoutaient"
               ],
-              "correctAnswers": [0]
+              "question": "« Мы будем слушать (my budem slushat) » signifie :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q03",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quelles formes sont au futur composé (буду/будешь/будем + infinitif) ?",
+              "correctAnswers": [0, 1],
               "explanation": "Le futur composé associe « être » au futur et l'infinitif.",
+              "id": "q1",
               "options": [
                 "Я буду писать (ya budu pisat)",
                 "Он будет играть (on budet igrat)",
                 "Я пишу (ya pishu)",
                 "Он играл (on igral)"
               ],
-              "correctAnswers": [0, 1]
+              "question": "Quelles formes sont au futur composé (буду/будешь/будем + infinitif) ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "« Он будет (on budet) » : « будет » est le futur de :",
+              "correctAnswers": [0],
               "explanation": "3e personne singulier « il » + être au futur.",
+              "id": "q2",
               "options": [
                 "Il va / il sera",
                 "Tu vas",
                 "Nous allons",
                 "Je vais"
               ],
-              "correctAnswers": [0]
+              "question": "« Он будет (on budet) » : « будет » est le futur de :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "« Писать (pisat) » signifie :",
+              "correctAnswers": [0],
               "explanation": "Infinitif « écrire ».",
+              "id": "q3",
               "options": ["Écrire", "Lire seulement", "Compter", "Danser"],
-              "correctAnswers": [0]
+              "question": "« Писать (pisat) » signifie :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "« Завтра он будет писать (zavtra on budet pisat) » veut dire :",
+              "correctAnswers": [0],
               "explanation": "Plan futur pour « il » demain.",
+              "id": "q4",
               "options": [
                 "Demain il va écrire",
                 "Hier il écrivait",
                 "Écris !",
                 "Il écrit maintenant"
               ],
-              "correctAnswers": [0]
+              "question": "« Завтра он будет писать (zavtra on budet pisat) » veut dire :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "« Слушать (slushat) » veut dire :",
+              "correctAnswers": [0],
               "explanation": "Infinitif « écouter ».",
+              "id": "q5",
               "options": ["Écouter", "Regarder", "Parler", "Courir"],
-              "correctAnswers": [0]
+              "question": "« Слушать (slushat) » veut dire :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "« Утром (utrom) » signifie :",
+              "correctAnswers": [0],
               "explanation": "Adverbe « le matin ».",
+              "id": "q6",
               "options": [
                 "Le matin",
                 "Le soir",
                 "L'après-midi seulement",
                 "La nuit"
               ],
-              "correctAnswers": [0]
+              "question": "« Утром (utrom) » signifie :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "« Послезавтра (poslezavtra) » veut dire :",
+              "correctAnswers": [0],
               "explanation": "Littéralement « après-demain ».",
+              "id": "q7",
               "options": [
                 "Après-demain",
                 "Avant-hier",
                 "Demain matin",
                 "Chaque jour"
               ],
-              "correctAnswers": [0]
+              "question": "« Послезавтра (poslezavtra) » veut dire :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Traduction : « Après-demain nous allons écouter » ?",
+              "correctAnswers": [0],
               "explanation": "Послезавтра + my budem + slushat.",
+              "id": "q8",
               "options": [
                 "Послезавтра мы будем слушать (poslezavtra my budem slushat)",
                 "Мы слушали (my slushali)",
                 "Слушай (slushay)",
                 "Сегодня слушаем"
               ],
-              "correctAnswers": [0]
+              "question": "Traduction : « Après-demain nous allons écouter » ?",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "« Она будет (ona budet) » : le sujet est :",
+              "correctAnswers": [0],
               "explanation": "« Она » = elle.",
+              "id": "q9",
               "options": ["Elle", "Il", "Tu", "Ils"],
-              "correctAnswers": [0]
+              "question": "« Она будет (ona budet) » : le sujet est :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "« Работать (rabotat) » signifie :",
+              "correctAnswers": [0],
               "explanation": "Infinitif « travailler ».",
+              "id": "q10",
               "options": [
                 "Travailler",
                 "Dormir",
                 "Rire",
                 "Voyager en avion uniquement"
               ],
-              "correctAnswers": [0]
+              "question": "« Работать (rabotat) » signifie :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q04",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quels adverbes indiquent « quand » pour un projet ?",
+              "correctAnswers": [0, 1],
               "explanation": "Завтра et вечером répondent à « quand ? ».",
+              "id": "q1",
               "options": [
                 "Завтра (zavtra)",
                 "Вечером (vecherom)",
                 "Синий (siniy)",
                 "Большой (bolshoy)"
               ],
-              "correctAnswers": [0, 1]
+              "question": "Quels adverbes indiquent « quand » pour un projet ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "« Днём (dnyom) » veut dire :",
+              "correctAnswers": [0],
               "explanation": "« De jour / l'après-midi » selon le contexte scolaire.",
+              "id": "q2",
               "options": [
                 "De jour / l'après-midi",
                 "La nuit",
                 "Hier",
                 "Jamais"
               ],
-              "correctAnswers": [0]
+              "question": "« Днём (dnyom) » veut dire :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "« Я не буду (ya ne budu) » introduit :",
+              "correctAnswers": [0],
               "explanation": "« Не » nie le futur : je ne vais pas.",
+              "id": "q3",
               "options": [
                 "Un projet refusé (je ne vais pas)",
                 "Une question",
                 "Un compliment",
                 "Le passé"
               ],
-              "correctAnswers": [0]
+              "question": "« Я не буду (ya ne budu) » introduit :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "« Я не буду играть (ya ne budu igrat) » signifie :",
+              "correctAnswers": [0],
               "explanation": "Négation du futur avec « не » devant « буду ».",
+              "id": "q4",
               "options": [
                 "Je ne vais pas jouer",
                 "Je joue beaucoup",
                 "Joue !",
                 "Il ne jouait pas"
               ],
-              "correctAnswers": [0]
+              "question": "« Я не буду играть (ya ne budu igrat) » signifie :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "« Готовить (gotovit) » veut dire :",
+              "correctAnswers": [0],
               "explanation": "Infinitif « préparer / cuisiner ».",
+              "id": "q5",
               "options": ["Préparer / cuisiner", "Nager", "Dormir", "Lire"],
-              "correctAnswers": [0]
+              "question": "« Готовить (gotovit) » veut dire :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "« Завтра я буду готовить (zavtra ya budu gotovit) » :",
+              "correctAnswers": [0],
               "explanation": "Plan culinaire ou préparation pour demain.",
+              "id": "q6",
               "options": [
                 "Demain je vais préparer",
                 "Je préparais hier",
                 "Prépare !",
                 "Il prépare"
               ],
-              "correctAnswers": [0]
+              "question": "« Завтра я буду готовить (zavtra ya budu gotovit) » :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "« Вместе (vmeste) » signifie :",
+              "correctAnswers": [0],
               "explanation": "Adverbe « ensemble » pour un projet commun.",
+              "id": "q7",
               "options": ["Ensemble", "Seul", "Loin", "Tôt"],
-              "correctAnswers": [0]
+              "question": "« Вместе (vmeste) » signifie :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "« Мы будем готовить вместе (my budem gotovit vmeste) » :",
+              "correctAnswers": [0],
               "explanation": "Nous + futur + infinitif + vmeste.",
+              "id": "q8",
               "options": [
                 "Nous allons préparer ensemble",
                 "Tu prépares seul",
                 "Ils préparaient",
                 "Préparez !"
               ],
-              "correctAnswers": [0]
+              "question": "« Мы будем готовить вместе (my budem gotovit vmeste) » :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "« Что ты будешь делать завтра? (chto ty budesh delat zavtra?) » demande :",
+              "correctAnswers": [0],
               "explanation": "Question standard sur les projets de demain.",
+              "id": "q9",
               "options": [
                 "Que feras-tu demain ?",
                 "Où habites-tu ?",
                 "Comment tu t'appelles ?",
                 "Quelle heure est-il ?"
               ],
-              "correctAnswers": [0]
+              "question": "« Что ты будешь делать завтра? (chto ty budesh delat zavtra?) » demande :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "« Делать (delat) » signifie :",
+              "correctAnswers": [0],
               "explanation": "Infinitif général « faire ».",
+              "id": "q10",
               "options": [
                 "Faire",
                 "Être",
                 "Avoir",
                 "Aller (verbe de mouvement spécialisé)"
               ],
-              "correctAnswers": [0]
+              "question": "« Делать (delat) » signifie :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q05",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quelles réponses peuvent répondre à « Что ты будешь делать завтра? » ?",
+              "correctAnswers": [0, 1],
               "explanation": "On répond avec буду/будешь + infinitif, souvent avec завтра.",
+              "id": "q1",
               "options": [
                 "Я буду читать (ya budu chitat)",
                 "Завтра я буду играть (zavtra ya budu igrat)",
                 "Я стол (ya stol)",
                 "Завтра вчера (zavtra vchera)"
               ],
-              "correctAnswers": [0, 1]
+              "question": "Quelles réponses peuvent répondre à « Что ты будешь делать завтра? » ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "« Отдыхать (otdykhat) » veut dire :",
+              "correctAnswers": [0],
               "explanation": "Infinitif « se reposer ».",
+              "id": "q2",
               "options": [
                 "Se reposer",
                 "Travailler dur",
                 "Crier",
                 "Étudier la nuit"
               ],
-              "correctAnswers": [0]
+              "question": "« Отдыхать (otdykhat) » veut dire :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "« На каникулах (na kanikulakh) » signifie :",
+              "correctAnswers": [0],
               "explanation": "« Pendant les vacances ».",
+              "id": "q3",
               "options": [
                 "Pendant les vacances",
                 "En classe",
                 "À l'école le lundi",
                 "Hier"
               ],
-              "correctAnswers": [0]
+              "question": "« На каникулах (na kanikulakh) » signifie :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "« Летом (letom) » veut dire :",
+              "correctAnswers": [0],
               "explanation": "Adverbe « en été ».",
+              "id": "q4",
               "options": [
                 "En été",
                 "En hiver",
                 "Au printemps seulement",
                 "La nuit"
               ],
-              "correctAnswers": [0]
+              "question": "« Летом (letom) » veut dire :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "« Зимой (zimoy) » signifie :",
+              "correctAnswers": [0],
               "explanation": "Adverbe « en hiver ».",
+              "id": "q5",
               "options": ["En hiver", "En automne", "Demain", "Bientôt"],
-              "correctAnswers": [0]
+              "question": "« Зимой (zimoy) » signifie :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "« Я буду отдыхать летом (ya budu otdykhat letom) » :",
+              "correctAnswers": [0],
               "explanation": "Projet estival avec летом.",
+              "id": "q6",
               "options": [
                 "Je vais me reposer en été",
                 "Je me reposais",
                 "Repose-toi !",
                 "Il se repose"
               ],
-              "correctAnswers": [0]
+              "question": "« Я буду отдыхать летом (ya budu otdykhat letom) » :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "« Помогать (pomogat) » veut dire :",
+              "correctAnswers": [0],
               "explanation": "Infinitif « aider ».",
+              "id": "q7",
               "options": ["Aider", "Oublier", "Cacher", "Vendre"],
-              "correctAnswers": [0]
+              "question": "« Помогать (pomogat) » veut dire :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "« Завтра я буду помогать маме (zavtra ya budu pomogat mame) » :",
+              "correctAnswers": [0],
               "explanation": "Projet d'aider + complément « maman » au datif.",
+              "id": "q8",
               "options": [
                 "Demain j'aiderai maman",
                 "J'aidais hier",
                 "Aide !",
                 "Maman aide"
               ],
-              "correctAnswers": [0]
+              "question": "« Завтра я буду помогать маме (zavtra ya budu pomogat mame) » :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "« Мама (mama) » dans « маме (mame) » est au :",
+              "correctAnswers": [0],
               "explanation": "En 5e on retient « помогать + datif » pour « à qui ».",
+              "id": "q9",
               "options": [
                 "Datif (à maman)",
                 "Nominatif seul",
                 "Accusatif direct",
                 "Instrumental"
               ],
-              "correctAnswers": [0]
+              "question": "« Мама (mama) » dans « маме (mame) » est au :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "« Вы будете (vy budete) » s'adresse à :",
+              "correctAnswers": [0],
               "explanation": "« Вы » = vous (poli ou pluriel).",
+              "id": "q10",
               "options": ["Vous", "Je", "Il", "Elle seulement"],
-              "correctAnswers": [0]
+              "question": "« Вы будете (vy budete) » s'adresse à :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q06",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quels infinitifs conviennent après « буду » pour un loisir ?",
+              "correctAnswers": [0, 1],
               "explanation": "Читать et смотреть décrivent des activités de loisir courantes.",
+              "id": "q1",
               "options": [
                 "Читать (chitat)",
                 "Смотреть (smotret)",
                 "Быть столом (byt stolom)",
                 "Вчера (vchera)"
               ],
-              "correctAnswers": [0, 1]
+              "question": "Quels infinitifs conviennent après « буду » pour un loisir ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "« Кино (kino) » dans un plan veut souvent dire :",
+              "correctAnswers": [0],
               "explanation": "« Le cinéma / un film ».",
+              "id": "q2",
               "options": [
                 "Cinéma / film",
                 "Cuisine",
                 "Stade",
                 "Bibliothèque interdite"
               ],
-              "correctAnswers": [0]
+              "question": "« Кино (kino) » dans un plan veut souvent dire :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "« Я буду смотреть кино (ya budu smotret kino) » :",
+              "correctAnswers": [0],
               "explanation": "Projet de regarder un film.",
+              "id": "q3",
               "options": [
                 "Je vais regarder un film",
                 "Je filmais hier",
                 "Regarde !",
                 "Ils regardent"
               ],
-              "correctAnswers": [0]
+              "question": "« Я буду смотреть кино (ya budu smotret kino) » :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "« Книга (kniga) » + « читать » :",
+              "correctAnswers": [0],
               "explanation": "On lit une kniga.",
+              "id": "q4",
               "options": [
                 "Lire un livre",
                 "Manger un livre",
                 "Écrire le ciel",
                 "Nager"
               ],
-              "correctAnswers": [0]
+              "question": "« Книга (kniga) » + « читать » :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "« Завтра я буду читать книгу (zavtra ya budu chitat knigu) » :",
+              "correctAnswers": [0],
               "explanation": "Accusatif « knigu » après lire.",
+              "id": "q5",
               "options": [
                 "Demain je vais lire un livre",
                 "Hier livre",
                 "Lis le passé",
                 "Nous lisons"
               ],
-              "correctAnswers": [0]
+              "question": "« Завтра я буду читать книгу (zavtra ya budu chitat knigu) » :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "« Музыка (muzyka) » + « слушать » :",
+              "correctAnswers": [0],
               "explanation": "Écouter de la musique.",
+              "id": "q6",
               "options": [
                 "Écouter de la musique",
                 "Regarder la musique",
                 "Cuisiner la musique",
                 "Fermer la musique"
               ],
-              "correctAnswers": [0]
+              "question": "« Музыка (muzyka) » + « слушать » :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "« Я буду слушать музыку (ya budu slushat muzyku) » :",
+              "correctAnswers": [0],
               "explanation": "Futur + slushat + muzyku.",
+              "id": "q7",
               "options": [
                 "Je vais écouter de la musique",
                 "J'écoutais",
                 "Écoute !",
                 "Elle chante"
               ],
-              "correctAnswers": [0]
+              "question": "« Я буду слушать музыку (ya budu slushat muzyku) » :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "« Дома (doma) » signifie :",
+              "correctAnswers": [0],
               "explanation": "Adverbe « à la maison ».",
+              "id": "q8",
               "options": [
                 "À la maison",
                 "Au lycée lointain",
                 "Dans la rue seulement",
                 "À l'étranger"
               ],
-              "correctAnswers": [0]
+              "question": "« Дома (doma) » signifie :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "« Завтра я буду дома (zavtra ya budu doma) » :",
+              "correctAnswers": [0],
               "explanation": "« Буду дома » = je serai / je resterai à la maison.",
+              "id": "q9",
               "options": [
                 "Demain je serai à la maison",
                 "Demain je vais à l'école obligatoirement",
                 "Hier à la maison",
                 "Va home !"
               ],
-              "correctAnswers": [0]
+              "question": "« Завтра я буду дома (zavtra ya budu doma) » :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "« В школе (v shkole) » veut dire :",
+              "correctAnswers": [0],
               "explanation": "« À l'école » (lieu).",
+              "id": "q10",
               "options": [
                 "À l'école",
                 "À la maison",
                 "Au cinéma",
                 "En vacances"
               ],
-              "correctAnswers": [0]
+              "question": "« В школе (v shkole) » veut dire :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q07",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quelles phrases parlent d'étudier demain ?",
+              "correctAnswers": [0, 1],
               "explanation": "Учиться avec буду/будешь exprime le projet d'apprendre.",
+              "id": "q1",
               "options": [
                 "Завтра я буду учиться (zavtra ya budu uchitsya)",
                 "Ты будешь учиться (ty budesh uchitsya)",
                 "Я учился вчера seul sans буду",
                 "Стол учится"
               ],
-              "correctAnswers": [0, 1]
+              "question": "Quelles phrases parlent d'étudier demain ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "« Урок (urok) » signifie :",
+              "correctAnswers": [0],
               "explanation": "« Leçon / cours ».",
+              "id": "q2",
               "options": ["Leçon / cours", "Vacances", "Film", "Repas"],
-              "correctAnswers": [0]
+              "question": "« Урок (urok) » signifie :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "« Готовиться (gotovitsya) » veut dire :",
+              "correctAnswers": [0],
               "explanation": "« Se préparer » (réviser).",
+              "id": "q3",
               "options": [
                 "Se préparer / réviser",
                 "Dormir",
                 "Jouer dehors",
                 "Oublier"
               ],
-              "correctAnswers": [0]
+              "question": "« Готовиться (gotovitsya) » veut dire :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "« Я буду готовиться к уроку (ya budu gotovitsya k uroku) » :",
+              "correctAnswers": [0],
               "explanation": "Préparation à un cours avec « к » + datif.",
+              "id": "q4",
               "options": [
                 "Je vais me préparer pour le cours",
                 "Je préparais hier",
                 "Prépare !",
                 "Le cours prépare"
               ],
-              "correctAnswers": [0]
+              "question": "« Я буду готовиться к уроку (ya budu gotovitsya k uroku) » :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "« К (k) » devant « уроку » indique :",
+              "correctAnswers": [0],
               "explanation": "Préposition « pour / vers » avec datif en 5e.",
+              "id": "q5",
               "options": [
                 "Pour (préparer pour le cours)",
                 "Sans cours",
                 "Contre le cours",
                 "Après le cours passé"
               ],
-              "correctAnswers": [0]
+              "question": "« К (k) » devant « уроку » indique :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "« Друг (drug) » : « с другом (s drugom) » signifie :",
+              "correctAnswers": [0],
               "explanation": "« Avec un ami » (instrumental).",
+              "id": "q6",
               "options": [
                 "Avec un ami",
                 "Sans ami",
                 "Contre l'ami",
                 "L'ami mange"
               ],
-              "correctAnswers": [0]
+              "question": "« Друг (drug) » : « с другом (s drugom) » signifie :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "« Мы будем играть с другом (my budem igrat s drugom) » :",
+              "correctAnswers": [0],
               "explanation": "Projet de jouer ensemble avec un ami.",
+              "id": "q7",
               "options": [
                 "Nous allons jouer avec un ami",
                 "Ils jouaient seuls",
                 "Joue !",
                 "Ami joue"
               ],
-              "correctAnswers": [0]
+              "question": "« Мы будем играть с другом (my budem igrat s drugom) » :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "« Парк (park) » : projet « se promener au parc » ?",
+              "correctAnswers": [0],
               "explanation": "« В парке » ou « гулять в парке » selon la phrase apprise.",
+              "id": "q8",
               "options": [
                 "Гулять в парке (gulyat v parke)",
                 "Читать парк",
                 "Слушать парк",
                 "Писать парк"
               ],
-              "correctAnswers": [0]
+              "question": "« Парк (park) » : projet « se promener au parc » ?",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "« Завтра мы будем гулять в парке (zavtra my budem gulyat v parke) » :",
+              "correctAnswers": [0],
               "explanation": "Demain + nous + promenade au parc.",
+              "id": "q9",
               "options": [
                 "Demain nous irons nous promener au parc",
                 "Hier au parc",
                 "Promène !",
                 "Il parque"
               ],
-              "correctAnswers": [0]
+              "question": "« Завтра мы будем гулять в парке (zavtra my budem gulyat v parke) » :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "« Они будут (oni budut) » signifie :",
+              "correctAnswers": [0],
               "explanation": "Futur 3e personne pluriel « ils/elles vont ».",
+              "id": "q10",
               "options": ["Ils/elles vont", "Je vais", "Tu vas", "Vous seul"],
-              "correctAnswers": [0]
+              "question": "« Они будут (oni budut) » signifie :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q08",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quels mots sont des sujets (qui fait l'action) ?",
+              "correctAnswers": [0, 1],
               "explanation": "Я et мы sont des pronoms sujets pour conjuguer буду/будем.",
+              "id": "q1",
               "options": [
                 "Я (ya)",
                 "Мы (my)",
                 "Завтра (zavtra)",
                 "Буду (budu)"
               ],
-              "correctAnswers": [0, 1]
+              "question": "Quels mots sont des sujets (qui fait l'action) ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "« Тоже (tozhe) » veut dire :",
+              "correctAnswers": [0],
               "explanation": "« Aussi / moi aussi ».",
+              "id": "q2",
               "options": ["Aussi", "Jamais", "Hier", "Lentement"],
-              "correctAnswers": [0]
+              "question": "« Тоже (tozhe) » veut dire :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "« Я тоже буду читать (ya tozhe budu chitat) » :",
+              "correctAnswers": [0],
               "explanation": "Exprime « moi aussi je vais lire ».",
+              "id": "q3",
               "options": [
                 "Moi aussi je vais lire",
                 "Je ne lis pas",
                 "Lis !",
                 "Il lit"
               ],
-              "correctAnswers": [0]
+              "question": "« Я тоже буду читать (ya tozhe budu chitat) » :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "« Ещё (yeshchyo) » signifie souvent :",
+              "correctAnswers": [0],
               "explanation": "« Encore / aussi (autre chose) » selon le contexte.",
+              "id": "q4",
               "options": ["Encore / aussi", "Fini", "Hier", "Non"],
-              "correctAnswers": [0]
+              "question": "« Ещё (yeshchyo) » signifie souvent :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "« Завтра я ещё буду учиться (zavtra ya yeshchyo budu uchitsya) » :",
+              "correctAnswers": [0],
               "explanation": "« Encore demain j'étudierai ».",
+              "id": "q5",
               "options": [
                 "Demain j'étudierai encore",
                 "Je n'étudie jamais",
                 "Étudie !",
                 "Ils étudiaient"
               ],
-              "correctAnswers": [0]
+              "question": "« Завтра я ещё буду учиться (zavtra ya yeshchyo budu uchitsya) » :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "« План (plan) » en russe c'est :",
+              "correctAnswers": [0],
               "explanation": "Emprunt transparent « план ».",
+              "id": "q6",
               "options": [
                 "План (plan)",
                 "Стол (stol)",
                 "Небо (nebo)",
                 "Час (chas)"
               ],
-              "correctAnswers": [0]
+              "question": "« План (plan) » en russe c'est :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "« У меня есть план (u menya yest plan) » :",
+              "correctAnswers": [0],
               "explanation": "Structure « chez moi il y a un plan ».",
+              "id": "q7",
               "options": [
                 "J'ai un plan",
                 "Je suis un plan",
                 "Plan mange",
                 "Pas de plan"
               ],
-              "correctAnswers": [0]
+              "question": "« У меня есть план (u menya yest plan) » :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "« Мой план — читать (moy plan — chitat) » :",
+              "correctAnswers": [0],
               "explanation": "Expliquer son projet avec un nom + infinitif.",
+              "id": "q8",
               "options": [
                 "Mon plan est de lire",
                 "Mon plan hier",
                 "Lis plan !",
                 "Plan lit"
               ],
-              "correctAnswers": [0]
+              "question": "« Мой план — читать (moy plan — chitat) » :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "« После уроков (posle urokov) » signifie :",
+              "correctAnswers": [0],
               "explanation": "« Après les cours ».",
+              "id": "q9",
               "options": [
                 "Après les cours",
                 "Avant les cours",
                 "Pendant la nuit",
                 "Jamais"
               ],
-              "correctAnswers": [0]
+              "question": "« После уроков (posle urokov) » signifie :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "« После уроков я буду отдыхать (posle urokov ya budu otdykhat) » :",
+              "correctAnswers": [0],
               "explanation": "Moment après l'école + repos.",
+              "id": "q10",
               "options": [
                 "Après les cours je vais me reposer",
                 "Avant les cours je travaille",
                 "Repose cours !",
                 "Cours repose"
               ],
-              "correctAnswers": [0]
+              "question": "« После уроков я буду отдыхать (posle urokov ya budu otdykhat) » :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q09",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quelles expressions de temps vont avec un futur ?",
+              "correctAnswers": [0, 1],
               "explanation": "Послезавтра et на выходных placent l'action plus tard.",
+              "id": "q1",
               "options": [
                 "Послезавтра (poslezavtra)",
                 "На выходных (na vykhodnykh)",
                 "Вчера (vchera)",
                 "Сейчас только passé"
               ],
-              "correctAnswers": [0, 1]
+              "question": "Quelles expressions de temps vont avec un futur ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "« В воскресенье (v voskresene) » veut dire :",
+              "correctAnswers": [0],
               "explanation": "« Dimanche / le dimanche ».",
+              "id": "q2",
               "options": ["Le dimanche", "Le lundi", "La nuit", "Hier"],
-              "correctAnswers": [0]
+              "question": "« В воскресенье (v voskresene) » veut dire :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "« В понедельник (v ponidelnik) » signifie :",
+              "correctAnswers": [0],
               "explanation": "« Lundi ».",
+              "id": "q3",
               "options": ["Lundi", "Mardi", "Mercredi", "Vendredi"],
-              "correctAnswers": [0]
+              "question": "« В понедельник (v ponidelnik) » signifie :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "« В субботу (v subbotu) » :",
+              "correctAnswers": [0],
               "explanation": "Accusatif du jour « samedi ».",
+              "id": "q4",
               "options": ["Samedi", "Dimanche", "Jeudi", "Hier"],
-              "correctAnswers": [0]
+              "question": "« В субботу (v subbotu) » :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "« В субботу я буду гулять (v subbotu ya budu gulyat) » :",
+              "correctAnswers": [0],
               "explanation": "Projet pour samedi.",
+              "id": "q5",
               "options": [
                 "Samedi je vais me promener",
                 "Samedi hier",
                 "Promène samedi passé !",
                 "Il samedi"
               ],
-              "correctAnswers": [0]
+              "question": "« В субботу я буду гулять (v subbotu ya budu gulyat) » :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "« Когда? (kogda?) » demande :",
+              "correctAnswers": [0],
               "explanation": "Question « quand ? ».",
+              "id": "q6",
               "options": ["Quand ?", "Où ?", "Qui ?", "Pourquoi ?"],
-              "correctAnswers": [0]
+              "question": "« Когда? (kogda?) » demande :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Réponse à « Когда ты будешь читать? » :",
+              "correctAnswers": [0],
               "explanation": "On répond avec un adverbe ou jour + futur.",
+              "id": "q7",
               "options": [
                 "Завтра (zavtra)",
                 "Стол (stol)",
                 "Быстро (bystro)",
                 "Здесь (zdes)"
               ],
-              "correctAnswers": [0]
+              "question": "Réponse à « Когда ты будешь читать? » :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "« Рано (rano) » signifie :",
+              "correctAnswers": [0],
               "explanation": "« Tôt ».",
+              "id": "q8",
               "options": ["Tôt", "Tard", "Souvent", "Peu"],
-              "correctAnswers": [0]
+              "question": "« Рано (rano) » signifie :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "« Поздно (pozdno) » veut dire :",
+              "correctAnswers": [0],
               "explanation": "« Tard ».",
+              "id": "q9",
               "options": ["Tard", "Tôt", "Demain", "Hier"],
-              "correctAnswers": [0]
+              "question": "« Поздно (pozdno) » veut dire :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "« Завтра рано я буду вставать (zavtra rano ya budu vstavat) » :",
+              "correctAnswers": [0],
               "explanation": "« Вставать » = se lever ; plan de demain matin tôt.",
+              "id": "q10",
               "options": [
                 "Demain je me lèverai tôt",
                 "Je me couchais",
                 "Lève !",
                 "Ils dorment"
               ],
-              "correctAnswers": [0]
+              "question": "« Завтра рано я буду вставать (zavtra rano ya budu vstavat) » :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q10",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quelles phrases résument bien un emploi du temps de demain ?",
+              "correctAnswers": [0, 1],
               "explanation": "Enchaîner plusieurs буду + infinitif avec завтра est naturel.",
+              "id": "q1",
               "options": [
                 "Завтра я буду учиться, потом отдыхать (zavtra ya budu uchitsya, potom otdykhat)",
                 "Утром буду читать, вечером смотреть (utrom budu chitat, vecherom smotret)",
                 "Завтра я вчера",
                 "Буду без infinitif seul"
               ],
-              "correctAnswers": [0, 1]
+              "question": "Quelles phrases résument bien un emploi du temps de demain ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "« Сначала (snachala) » signifie :",
+              "correctAnswers": [0],
               "explanation": "« D'abord » pour ordonner les plans.",
+              "id": "q2",
               "options": ["D'abord", "Ensuite seulement", "Jamais", "Hier"],
-              "correctAnswers": [0]
+              "question": "« Сначала (snachala) » signifie :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "« Сначала учиться, потом играть (snachala uchitsya, potom igrat) » :",
+              "correctAnswers": [0],
               "explanation": "Ordre des activités sans conjugaison dans la liste.",
+              "id": "q3",
               "options": [
                 "D'abord étudier, ensuite jouer",
                 "Jouer d'abord toujours",
                 "Hier d'abord",
                 "Rien"
               ],
-              "correctAnswers": [0]
+              "question": "« Сначала учиться, потом играть (snachala uchitsya, potom igrat) » :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "« Целый день (tselyy den) » veut dire :",
+              "correctAnswers": [0],
               "explanation": "« Toute la journée ».",
+              "id": "q4",
               "options": [
                 "Toute la journée",
                 "Une minute",
                 "La nuit",
                 "Jamais"
               ],
-              "correctAnswers": [0]
+              "question": "« Целый день (tselyy den) » veut dire :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "« Завтра целый день я буду читать (zavtra tseliy den ya budu chitat) » :",
+              "correctAnswers": [0],
               "explanation": "Projet intensif de lecture demain.",
+              "id": "q5",
               "options": [
                 "Demain je vais lire toute la journée",
                 "Je lis une seconde",
                 "Lis passé !",
                 "Ils lisent hier"
               ],
-              "correctAnswers": [0]
+              "question": "« Завтра целый день я буду читать (zavtra tseliy den ya budu chitat) » :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "« Мечта (mechta) » signifie :",
+              "correctAnswers": [0],
               "explanation": "« Rêve / souhait ».",
+              "id": "q6",
               "options": ["Rêve / souhait", "Table", "Porte", "Crayon"],
-              "correctAnswers": [0]
+              "question": "« Мечта (mechta) » signifie :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "« Я буду мечтать (ya budu mechtat) » :",
+              "correctAnswers": [0],
               "explanation": "« Мечтать » = rêver.",
+              "id": "q7",
               "options": [
                 "Je vais rêver",
                 "Je rêvais",
                 "Rêve !",
                 "Elle travaille"
               ],
-              "correctAnswers": [0]
+              "question": "« Я буду мечтать (ya budu mechtat) » :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "« Надеюсь (nadeyus) » exprime :",
+              "correctAnswers": [0],
               "explanation": "« J'espère » (souvent suivi d'un projet).",
+              "id": "q8",
               "options": ["J'espère", "Je refuse", "J'oublie", "Je cours"],
-              "correctAnswers": [0]
+              "question": "« Надеюсь (nadeyus) » exprime :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "« Надеюсь, завтра будет солнце (nadeyus, zavtra budet solntse) » :",
+              "correctAnswers": [0],
               "explanation": "Espoir + météo demain avec « будет ».",
+              "id": "q9",
               "options": [
                 "J'espère qu'il fera soleil demain",
                 "Il pleuvait",
                 "Soleil hier",
                 "Pas de demain"
               ],
-              "correctAnswers": [0]
+              "question": "« Надеюсь, завтра будет солнце (nadeyus, zavtra budet solntse) » :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Pour dire tes projets en russe en 5e, tu utilises surtout :",
+              "correctAnswers": [0],
               "explanation": "Завтра + буду/будешь/будем + infinitif couvre la leçon.",
+              "id": "q10",
               "options": [
                 "Завтра + буду + infinitif",
                 "Passé seul",
                 "Present sans sens",
                 "Verbes de mouvement lycée"
               ],
-              "correctAnswers": [0]
+              "question": "Pour dire tes projets en russe en 5e, tu utilises surtout :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         }
-      ]
+      ],
+      "title": "Dire ce qu'on va faire"
     },
     {
       "id": "u2",
       "order": 2,
-      "title": "Invitations",
       "quizzes": [
         {
           "id": "q01",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quelles phrases invitent poliment un ami ?",
+              "correctAnswers": [0, 1],
               "explanation": "Хочешь et пойдём sont des formules d'invitation familières en 5e.",
+              "id": "q1",
               "options": [
                 "Хочешь в кино? (khochesh v kino?)",
                 "Пойдём в парк! (poydom v park!)",
                 "Я стол (ya stol)",
                 "Вчера только (vchera tolko)"
               ],
-              "correctAnswers": [0, 1]
+              "question": "Quelles phrases invitent poliment un ami ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "« Хочешь (khochesh) » vient de :",
+              "correctAnswers": [0],
               "explanation": "2e personne singulier de « vouloir » au présent.",
+              "id": "q2",
               "options": [
                 "Vouloir (tu veux)",
                 "Aller au passé",
                 "Lire",
                 "Dormir"
               ],
-              "correctAnswers": [0]
+              "question": "« Хочешь (khochesh) » vient de :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "« Хочешь чай? (khochesh chay?) » demande :",
+              "correctAnswers": [0],
               "explanation": "Offre ou invitation « Tu veux du thé ? ».",
+              "id": "q3",
               "options": [
                 "Tu veux du thé ?",
                 "Tu as lu ?",
                 "Va-t'en !",
                 "Il pleut ?"
               ],
-              "correctAnswers": [0]
+              "question": "« Хочешь чай? (khochesh chay?) » demande :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "« Пойдём (poydom) » signifie :",
+              "correctAnswers": [0],
               "explanation": "« Allons-y » (1re personne pluriel impératif / suggestion).",
+              "id": "q4",
               "options": [
                 "Allons-y",
                 "Reste ici",
                 "Je vais seul",
                 "Ils partent"
               ],
-              "correctAnswers": [0]
+              "question": "« Пойдём (poydom) » signifie :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "« Пойдём в кино! (poydom v kino!) » :",
+              "correctAnswers": [0],
               "explanation": "Invitation à aller au cinéma ensemble.",
+              "id": "q5",
               "options": [
                 "Allons au cinéma !",
                 "Je suis au cinéma hier",
                 "Ne va pas",
                 "Le cinéma lit"
               ],
-              "correctAnswers": [0]
+              "question": "« Пойдём в кино! (poydom v kino!) » :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "« Давай (davay) » sert à :",
+              "correctAnswers": [0],
               "explanation": "« Allez / vas-y / allons » selon le contexte.",
+              "id": "q6",
               "options": [
                 "Proposer ou pousser à faire quelque chose",
                 "Refuser",
                 "Dire bonjour seulement",
                 "Compter"
               ],
-              "correctAnswers": [0]
+              "question": "« Давай (davay) » sert à :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "« Давай играть! (davay igrat!) » :",
+              "correctAnswers": [0],
               "explanation": "Proposition de jouer.",
+              "id": "q7",
               "options": [
                 "Allez, jouons / joue !",
                 "Ne joue pas",
                 "Je jouais",
                 "Ils lisent"
               ],
-              "correctAnswers": [0]
+              "question": "« Давай играть! (davay igrat!) » :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "« Приходи (prikhodi) » veut dire :",
+              "correctAnswers": [0],
               "explanation": "Impératif « viens » (à un ami).",
+              "id": "q8",
               "options": ["Viens", "Pars", "Assieds-toi seulement", "Mange"],
-              "correctAnswers": [0]
+              "question": "« Приходи (prikhodi) » veut dire :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "« Приходи ко мне! (prikhodi ko mne!) » :",
+              "correctAnswers": [0],
               "explanation": "« Viens chez moi » avec « ко мне ».",
+              "id": "q9",
               "options": [
                 "Viens chez moi !",
                 "Va chez lui",
                 "Reste loin",
                 "Je viens hier"
               ],
-              "correctAnswers": [0]
+              "question": "« Приходи ко мне! (prikhodi ko mne!) » :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Réponse positive simple :",
+              "correctAnswers": [0],
               "explanation": "« Да, давай » accepte l'invitation.",
+              "id": "q10",
               "options": [
                 "Да, давай! (da, davay!)",
                 "Нет, спасибо (net, spasibo)",
                 "Стол (stol)",
                 "Вчера (vchera)"
               ],
-              "correctAnswers": [0]
+              "question": "Réponse positive simple :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q02",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quelles réponses refusent poliment ?",
+              "correctAnswers": [0, 1],
               "explanation": "« Нет, спасибо » et « не могу » sont courantes en 5e.",
+              "id": "q1",
               "options": [
                 "Нет, спасибо (net, spasibo)",
                 "Я не могу (ya ne mogu)",
                 "Да, пойдём! (da, poydom!)",
                 "Конечно! (konechno!)"
               ],
-              "correctAnswers": [0, 1]
+              "question": "Quelles réponses refusent poliment ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "« Нет, спасибо (net, spasibo) » :",
+              "correctAnswers": [0],
               "explanation": "Refus poli « non merci ».",
+              "id": "q2",
               "options": [
                 "Non merci",
                 "Oui avec plaisir",
                 "Bonjour",
                 "Au revoir seul"
               ],
-              "correctAnswers": [0]
+              "question": "« Нет, спасибо (net, spasibo) » :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "« Я не могу (ya ne mogu) » signifie :",
+              "correctAnswers": [0],
               "explanation": "« Je ne peux pas » (empêchement).",
+              "id": "q3",
               "options": [
                 "Je ne peux pas",
                 "Je peux tout",
                 "Je vais",
                 "Ils peuvent"
               ],
-              "correctAnswers": [0]
+              "question": "« Я не могу (ya ne mogu) » signifie :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "« Могу (mogu) » veut dire :",
+              "correctAnswers": [0],
               "explanation": "« Je peux » au présent.",
+              "id": "q4",
               "options": [
                 "Je peux",
                 "Tu peux",
                 "Il ne peut pas",
                 "Nous ne pouvons pas"
               ],
-              "correctAnswers": [0]
+              "question": "« Могу (mogu) » veut dire :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "« Хочешь пиццу? (khochesh pitstsu?) » :",
+              "correctAnswers": [0],
               "explanation": "« Tu veux de la pizza ? » (invitation / offre).",
+              "id": "q5",
               "options": [
                 "Tu veux de la pizza ?",
                 "Tu manges hier",
                 "Pizza court",
                 "Il lit"
               ],
-              "correctAnswers": [0]
+              "question": "« Хочешь пиццу? (khochesh pitstsu?) » :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "« Да, хочу (da, khochu) » :",
+              "correctAnswers": [0],
               "explanation": "Acceptation « oui, je veux ».",
+              "id": "q6",
               "options": [
                 "Oui, je veux",
                 "Non jamais",
                 "Peut-être hier",
                 "Je dors"
               ],
-              "correctAnswers": [0]
+              "question": "« Да, хочу (da, khochu) » :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "« Когда? (kogda?) » dans une invitation sert à :",
+              "correctAnswers": [0],
               "explanation": "Fixer le moment du rendez-vous.",
+              "id": "q7",
               "options": [
                 "Demander quand",
                 "Demander où seulement",
                 "Demander pourquoi",
                 "Refuser"
               ],
-              "correctAnswers": [0]
+              "question": "« Когда? (kogda?) » dans une invitation sert à :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "« В шесть часов (v shest chasov) » :",
+              "correctAnswers": [0],
               "explanation": "« À six heures ».",
+              "id": "q8",
               "options": [
                 "À six heures",
                 "À six livres",
                 "Six amis",
                 "Six jours passés"
               ],
-              "correctAnswers": [0]
+              "question": "« В шесть часов (v shest chasov) » :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "« Хорошо (khorosho) » pour accepter :",
+              "correctAnswers": [0],
               "explanation": "« D'accord / OK ».",
+              "id": "q9",
               "options": ["D'accord", "Non", "Mal", "Peut-être non"],
-              "correctAnswers": [0]
+              "question": "« Хорошо (khorosho) » pour accepter :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "« Отлично! (otlichno!) » exprime :",
+              "correctAnswers": [0],
               "explanation": "« Super / excellent » pour accepter avec enthousiasme.",
+              "id": "q10",
               "options": ["Super !", "Triste", "Ennui", "Colère"],
-              "correctAnswers": [0]
+              "question": "« Отлично! (otlichno!) » exprime :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q03",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quelles questions invitent à sortir ?",
+              "correctAnswers": [0, 1],
               "explanation": "« Куда пойдём? » et « Хочешь гулять? » proposent une sortie.",
+              "id": "q1",
               "options": [
                 "Куда пойдём? (kuda poydyom?)",
                 "Хочешь гулять? (khochesh gulyat?)",
                 "Сколько стоит стол?",
                 "Как тебя зовут passé"
               ],
-              "correctAnswers": [0, 1]
+              "question": "Quelles questions invitent à sortir ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "« Куда (kuda) » demande :",
+              "correctAnswers": [0],
               "explanation": "« Où (direction) ? ».",
+              "id": "q2",
               "options": [
                 "Où allons-nous ?",
                 "Quand ?",
                 "Pourquoi ?",
                 "Combien ?"
               ],
-              "correctAnswers": [0]
+              "question": "« Куда (kuda) » demande :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "« Куда пойдём? (kuda poydyom?) » :",
+              "correctAnswers": [0],
               "explanation": "« Où allons-nous ? » après une invitation.",
+              "id": "q3",
               "options": [
                 "Où allons-nous ?",
                 "Où es-tu né ?",
                 "Où est la lune hier",
                 "Où dormais-tu passé"
               ],
-              "correctAnswers": [0]
+              "question": "« Куда пойдём? (kuda poydyom?) » :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "« В парк (v park) » répond :",
+              "correctAnswers": [0],
               "explanation": "Direction « au parc ».",
+              "id": "q4",
               "options": [
                 "Au parc",
                 "À la maison seulement",
                 "Au passé",
                 "Nulle part"
               ],
-              "correctAnswers": [0]
+              "question": "« В парк (v park) » répond :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "« Пойдём в парк! (poydom v park!) » :",
+              "correctAnswers": [0],
               "explanation": "Invitation au parc.",
+              "id": "q5",
               "options": [
                 "Allons au parc !",
                 "Le parc lit",
                 "Je suis parc",
                 "Reste"
               ],
-              "correctAnswers": [0]
+              "question": "« Пойдём в парк! (poydom v park!) » :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "« Хочешь гулять? (khochesh gulyat?) » :",
+              "correctAnswers": [0],
               "explanation": "« Tu veux te promener ? ».",
+              "id": "q6",
               "options": [
                 "Tu veux te promener ?",
                 "Tu veux dormir obligatoire",
                 "Tu lis",
                 "Il mange"
               ],
-              "correctAnswers": [0]
+              "question": "« Хочешь гулять? (khochesh gulyat?) » :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "« Сейчас (seychas) » dans « пойдём сейчас » :",
+              "correctAnswers": [0],
               "explanation": "« Maintenant ».",
+              "id": "q7",
               "options": [
                 "Maintenant",
                 "Hier",
                 "Jamais",
                 "L'an prochain lycée"
               ],
-              "correctAnswers": [0]
+              "question": "« Сейчас (seychas) » dans « пойдём сейчас » :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "« Пойдём сейчас! (poydom seychas!) » :",
+              "correctAnswers": [0],
               "explanation": "Invitation immédiate.",
+              "id": "q8",
               "options": [
                 "Allons-y maintenant !",
                 "Allons hier",
                 "Reste maintenant",
                 "Ils vont"
               ],
-              "correctAnswers": [0]
+              "question": "« Пойдём сейчас! (poydom seychas!) » :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "« Вместе (vmeste) » dans une invitation :",
+              "correctAnswers": [0],
               "explanation": "Insiste sur « ensemble ».",
+              "id": "q9",
               "options": ["Ensemble", "Seul", "Sans toi", "Contre toi"],
-              "correctAnswers": [0]
+              "question": "« Вместе (vmeste) » dans une invitation :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "« Давай пойдём вместе (davay poydyom vmeste) » :",
+              "correctAnswers": [0],
               "explanation": "« Allez, allons-y ensemble ».",
+              "id": "q10",
               "options": [
                 "Allez, allons-y ensemble",
                 "Restons seuls",
                 "Va seul",
                 "Ils ensemble hier"
               ],
-              "correctAnswers": [0]
+              "question": "« Давай пойдём вместе (davay poydyom vmeste) » :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q04",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quels lieux conviennent après « пойдём в … » ?",
+              "correctAnswers": [0, 1],
               "explanation": "« В кино » et « в кафе » sont des destinations usuelles.",
+              "id": "q1",
               "options": [
                 "Кино (kino)",
                 "Кафе (kafe)",
                 "Синий (siniy)",
                 "Быстро (bystro)"
               ],
-              "correctAnswers": [0, 1]
+              "question": "Quels lieux conviennent après « пойдём в … » ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "« Кафе (kafe) » : invitation :",
+              "correctAnswers": [0],
               "explanation": "« Пойдём в кафе » = allons au café.",
+              "id": "q2",
               "options": [
                 "Пойдём в кафе! (poydom v kafe!)",
                 "Кафе читает",
                 "Я кафе",
                 "Нет café"
               ],
-              "correctAnswers": [0]
+              "question": "« Кафе (kafe) » : invitation :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "« Магазин (magazin) » :",
+              "correctAnswers": [0],
               "explanation": "« Magasin » — sortie shopping.",
+              "id": "q3",
               "options": ["Magasin", "École seulement", "Ciel", "Musique"],
-              "correctAnswers": [0]
+              "question": "« Магазин (magazin) » :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "« Пойдём в магазин (poydom v magazin) » :",
+              "correctAnswers": [0],
               "explanation": "Proposition d'aller au magasin.",
+              "id": "q4",
               "options": [
                 "Allons au magasin",
                 "Le magasin joue",
                 "Hier magasin",
                 "Reste"
               ],
-              "correctAnswers": [0]
+              "question": "« Пойдём в магазин (poydom v magazin) » :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "« Хочешь мороженое? (khochesh morozhenoye?) » :",
+              "correctAnswers": [0],
               "explanation": "« Tu veux une glace ? ».",
+              "id": "q5",
               "options": [
                 "Tu veux une glace ?",
                 "Tu as froid ?",
                 "Il neige ?",
                 "Tu lis ?"
               ],
-              "correctAnswers": [0]
+              "question": "« Хочешь мороженое? (khochesh morozhenoye?) » :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "« Мороженое (morozhenoye) » :",
+              "correctAnswers": [0],
               "explanation": "Crème glacée.",
+              "id": "q6",
               "options": ["Glace", "Soupe", "Pain sec", "Crayon"],
-              "correctAnswers": [0]
+              "question": "« Мороженое (morozhenoye) » :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "« Конечно! (konechno!) » pour accepter :",
+              "correctAnswers": [0],
               "explanation": "« Bien sûr ! ».",
+              "id": "q7",
               "options": ["Bien sûr !", "Jamais", "Non merci", "Peut-être non"],
-              "correctAnswers": [0]
+              "question": "« Конечно! (konechno!) » pour accepter :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "« Извини, не могу (izvini, ne mogu) » :",
+              "correctAnswers": [0],
               "explanation": "Excuse + refus « désolé, je ne peux pas ».",
+              "id": "q8",
               "options": [
                 "Désolé, je ne peux pas",
                 "Oui avec plaisir",
                 "Bonjour",
                 "Merci pour hier seul"
               ],
-              "correctAnswers": [0]
+              "question": "« Извини, не могу (izvini, ne mogu) » :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "« Извини (izvini) » veut dire :",
+              "correctAnswers": [0],
               "explanation": "« Désolé » (familier).",
+              "id": "q9",
               "options": ["Désolé", "Bravo", "Bon appétit", "Bienvenue"],
-              "correctAnswers": [0]
+              "question": "« Извини (izvini) » veut dire :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "« У меня урок (u menya urok) » explique :",
+              "correctAnswers": [0],
               "explanation": "Raison de refuser : j'ai cours.",
+              "id": "q10",
               "options": [
                 "J'ai un cours",
                 "J'ai un parc",
                 "Je suis glace",
                 "Je vais toujours"
               ],
-              "correctAnswers": [0]
+              "question": "« У меня урок (u menya urok) » explique :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q05",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quelles phrases fixent un rendez-vous ?",
+              "correctAnswers": [0, 1],
               "explanation": "« В воскресенье » et « в шесть » donnent jour et heure.",
+              "id": "q1",
               "options": [
                 "В воскресенье (v voskresene)",
                 "В шесть часов (v shest chasov)",
                 "Стол завтра",
                 "Нет когда"
               ],
-              "correctAnswers": [0, 1]
+              "question": "Quelles phrases fixent un rendez-vous ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "« Встретимся (vstretimsya) » signifie :",
+              "correctAnswers": [0],
               "explanation": "« Nous retrouverons / on se retrouve ».",
+              "id": "q2",
               "options": ["On se retrouve", "Je dors", "Tu lis", "Ils mangent"],
-              "correctAnswers": [0]
+              "question": "« Встретимся (vstretimsya) » signifie :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "« Давай встретимся завтра (davay vstretimsya zavtra) » :",
+              "correctAnswers": [0],
               "explanation": "Proposition de se voir demain.",
+              "id": "q3",
               "options": [
                 "Retrouvons-nous demain",
                 "Hier on se voit",
                 "Ne viens pas",
                 "Il seul"
               ],
-              "correctAnswers": [0]
+              "question": "« Давай встретимся завтра (davay vstretimsya zavtra) » :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "« Где? (gde?) » demande :",
+              "correctAnswers": [0],
               "explanation": "« Où ? » (lieu).",
+              "id": "q4",
               "options": ["Où ?", "Quand ?", "Qui ?", "Combien ?"],
-              "correctAnswers": [0]
+              "question": "« Где? (gde?) » demande :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "« Где встретимся? (gde vstretimsya?) » :",
+              "correctAnswers": [0],
               "explanation": "Où se retrouver.",
+              "id": "q5",
               "options": [
                 "Où on se retrouve ?",
                 "Quand manger passé",
                 "Pourquoi cours",
                 "Qui parle anglais seul"
               ],
-              "correctAnswers": [0]
+              "question": "« Где встретимся? (gde vstretimsya?) » :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "« У школы (u shkoly) » :",
+              "correctAnswers": [0],
               "explanation": "« Près de l'école » (rendez-vous).",
+              "id": "q6",
               "options": [
                 "Près de l'école",
                 "Dans la lune",
                 "Sans lieu",
                 "Chez le passé"
               ],
-              "correctAnswers": [0]
+              "question": "« У школы (u shkoly) » :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "« Давай у школы (davay u shkoly) » :",
+              "correctAnswers": [0],
               "explanation": "Suggestion de point de rendez-vous.",
+              "id": "q7",
               "options": [
                 "Retrouvons-nous près de l'école",
                 "L'école invite seule",
                 "Jamais école",
                 "École demain hier"
               ],
-              "correctAnswers": [0]
+              "question": "« Давай у школы (davay u shkoly) » :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "« Жду (zhdu) » veut dire :",
+              "correctAnswers": [0],
               "explanation": "« J'attends ».",
+              "id": "q8",
               "options": ["J'attends", "Je cours", "Je refuse", "Je dors"],
-              "correctAnswers": [0]
+              "question": "« Жду (zhdu) » veut dire :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "« Я жду тебя (ya zhdu tebya) » :",
+              "correctAnswers": [0],
               "explanation": "« Je t'attends ».",
+              "id": "q9",
               "options": [
                 "Je t'attends",
                 "Tu m'attends hier",
                 "Il attend le livre",
                 "Nous lisons"
               ],
-              "correctAnswers": [0]
+              "question": "« Я жду тебя (ya zhdu tebya) » :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "« Скоро увидимся (skoro uvidimsya) » :",
+              "correctAnswers": [0],
               "explanation": "« On se verra bientôt ».",
+              "id": "q10",
               "options": [
                 "On se verra bientôt",
                 "On ne se verra jamais",
                 "Hier on s'est vu",
                 "Le livre se voit"
               ],
-              "correctAnswers": [0]
+              "question": "« Скоро увидимся (skoro uvidimsya) » :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q06",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quels impératifs invitent un ami (tu) ?",
+              "correctAnswers": [0, 1],
               "explanation": "« Приходи » et « давай » s'adressent à l'ami.",
+              "id": "q1",
               "options": [
                 "Приходи! (prikhodi!)",
                 "Давай! (davay!)",
                 "Они читают",
                 "Я вчера"
               ],
-              "correctAnswers": [0, 1]
+              "question": "Quels impératifs invitent un ami (tu) ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "« Заходи (zakhodi) » signifie :",
+              "correctAnswers": [0],
               "explanation": "« Passe / entre » (chez quelqu'un).",
+              "id": "q2",
               "options": [
                 "Passe / entre",
                 "Sors vite",
                 "Assieds interdit",
                 "Mange passé"
               ],
-              "correctAnswers": [0]
+              "question": "« Заходи (zakhodi) » signifie :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "« Заходи ко мне (zakhodi ko mne) » :",
+              "correctAnswers": [0],
               "explanation": "« Passe chez moi ».",
+              "id": "q3",
               "options": [
                 "Passe chez moi",
                 "Va chez lui",
                 "Reste dehors",
                 "Je entre hier"
               ],
-              "correctAnswers": [0]
+              "question": "« Заходи ко мне (zakhodi ko mne) » :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "« Будет весело (budet veselo) » :",
+              "correctAnswers": [0],
               "explanation": "« Ce sera amusant » pour convaincre.",
+              "id": "q4",
               "options": [
                 "Ce sera amusant",
                 "Ce sera triste",
                 "C'était hier",
                 "Ce n'est pas fun"
               ],
-              "correctAnswers": [0]
+              "question": "« Будет весело (budet veselo) » :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "« Весело (veselo) » veut dire :",
+              "correctAnswers": [0],
               "explanation": "« Amusant / gai ».",
+              "id": "q5",
               "options": ["Amusant", "Ennuyeux", "Froid", "Lent"],
-              "correctAnswers": [0]
+              "question": "« Весело (veselo) » veut dire :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "« Хочешь посмотреть фильм? (khochesh posmotret film?) » :",
+              "correctAnswers": [0],
               "explanation": "Invitation à regarder un film.",
+              "id": "q6",
               "options": [
                 "Tu veux voir un film ?",
                 "Tu écris un film",
                 "Le film mange",
                 "Hier film"
               ],
-              "correctAnswers": [0]
+              "question": "« Хочешь посмотреть фильм? (khochesh posmotret film?) » :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "« Фильм (film) » :",
+              "correctAnswers": [0],
               "explanation": "Emprunt « film ».",
+              "id": "q7",
               "options": ["Film", "Stylo", "Route", "Neige seule"],
-              "correctAnswers": [0]
+              "question": "« Фильм (film) » :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "« Да, пойдём (da, poydom) » :",
+              "correctAnswers": [0],
               "explanation": "Acceptation + allons-y.",
+              "id": "q8",
               "options": ["Oui, allons-y", "Non merci", "Je ne peux", "Reste"],
-              "correctAnswers": [0]
+              "question": "« Да, пойдём (da, poydom) » :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "« Может быть (mozhet byt) » :",
+              "correctAnswers": [0],
               "explanation": "« Peut-être » (réponse nuancée).",
+              "id": "q9",
               "options": [
                 "Peut-être",
                 "Certainement non",
                 "Toujours oui",
                 "Jamais"
               ],
-              "correctAnswers": [0]
+              "question": "« Может быть (mozhet byt) » :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "« Посмотрим (posmotrim) » :",
+              "correctAnswers": [0],
               "explanation": "« On verra » (réponse prudente).",
+              "id": "q10",
               "options": [
                 "On verra",
                 "On a vu hier",
                 "Ne regarde pas",
                 "Ils voient"
               ],
-              "correctAnswers": [0]
+              "question": "« Посмотрим (posmotrim) » :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q07",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quelles offres utilisent « хочешь » ?",
+              "correctAnswers": [0, 1],
               "explanation": "« Хочешь чай? » et « хочешь играть? » sont des modèles d'offre.",
+              "id": "q1",
               "options": [
                 "Хочешь чай? (khochesh chay?)",
                 "Хочешь играть? (khochesh igrat?)",
                 "Хочешь вчера?",
                 "Хочешь стол?"
               ],
-              "correctAnswers": [0, 1]
+              "question": "Quelles offres utilisent « хочешь » ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "« Чай (chay) » :",
+              "correctAnswers": [0],
               "explanation": "Thé.",
+              "id": "q2",
               "options": ["Thé", "Café obligatoire", "Livre", "Chaise"],
-              "correctAnswers": [0]
+              "question": "« Чай (chay) » :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "« Хочешь играть в футбол? (khochesh igrat v futbol?) » :",
+              "correctAnswers": [0],
               "explanation": "Invitation au football.",
+              "id": "q3",
               "options": [
                 "Tu veux jouer au foot ?",
                 "Tu lis le foot",
                 "Le foot dort",
                 "Hier foot"
               ],
-              "correctAnswers": [0]
+              "question": "« Хочешь играть в футбол? (khochesh igrat v futbol?) » :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "« Футбол (futbol) » :",
+              "correctAnswers": [0],
               "explanation": "Football.",
+              "id": "q4",
               "options": [
                 "Football",
                 "Tennis seul",
                 "Natation interdite",
                 "Basket lycée spécial"
               ],
-              "correctAnswers": [0]
+              "question": "« Футбол (futbol) » :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "« Игра (igra) » signifie :",
+              "correctAnswers": [0],
               "explanation": "« Jeu / match ».",
+              "id": "q5",
               "options": ["Jeu", "Devoir", "Silence", "Route"],
-              "correctAnswers": [0]
+              "question": "« Игра (igra) » signifie :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "« Давай поиграем (davay poigraem) » :",
+              "correctAnswers": [0],
               "explanation": "« Jouons un peu ».",
+              "id": "q6",
               "options": [
                 "Jouons un peu",
                 "Ne jouons pas",
                 "Ils jouaient",
                 "Lis le jeu"
               ],
-              "correctAnswers": [0]
+              "question": "« Давай поиграем (davay poigraem) » :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "« Поиграем (poigraem) » :",
+              "correctAnswers": [0],
               "explanation": "1re personne pluriel « nous jouerons / jouons ».",
+              "id": "q7",
               "options": [
                 "Nous jouons (proposition)",
                 "Je joue seul passé",
                 "Tu dors",
                 "Elle lit"
               ],
-              "correctAnswers": [0]
+              "question": "« Поиграем (poigraem) » :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "« У тебя есть время? (u tebya yest vremya?) » :",
+              "correctAnswers": [0],
               "explanation": "« As-tu le temps ? » avant d'inviter.",
+              "id": "q8",
               "options": [
                 "As-tu le temps ?",
                 "As-tu faim seule",
                 "Où es-tu",
                 "Comment ça va passé"
               ],
-              "correctAnswers": [0]
+              "question": "« У тебя есть время? (u tebya yest vremya?) » :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "« Время (vremya) » :",
+              "correctAnswers": [0],
               "explanation": "Temps / moment.",
+              "id": "q9",
               "options": ["Temps", "Couleur", "Animal", "Verbe passé"],
-              "correctAnswers": [0]
+              "question": "« Время (vremya) » :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "« Да, есть (da, yest) » répond :",
+              "correctAnswers": [0],
               "explanation": "« Oui, j'ai (du temps) ».",
+              "id": "q10",
               "options": [
                 "Oui, j'ai",
                 "Non jamais",
                 "Peut-être hier",
                 "Je suis temps"
               ],
-              "correctAnswers": [0]
+              "question": "« Да, есть (da, yest) » répond :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q08",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quelles réponses montrent de l'enthousiasme ?",
+              "correctAnswers": [0, 1],
               "explanation": "« Отлично » et « с удовольствием » acceptent avec plaisir.",
+              "id": "q1",
               "options": [
                 "Отлично! (otlichno!)",
                 "С удовольствием! (s udovolstviyem!)",
                 "Нет (net)",
                 "Не хочу (ne khochu)"
               ],
-              "correctAnswers": [0, 1]
+              "question": "Quelles réponses montrent de l'enthousiasme ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "« С удовольствием (s udovolstviyem) » :",
+              "correctAnswers": [0],
               "explanation": "« Avec plaisir ».",
+              "id": "q2",
               "options": [
                 "Avec plaisir",
                 "Sans plaisir",
                 "Désolé",
                 "En colère"
               ],
-              "correctAnswers": [0]
+              "question": "« С удовольствием (s udovolstviyem) » :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "« Не хочу (ne khochu) » :",
+              "correctAnswers": [0],
               "explanation": "« Je ne veux pas » (refus).",
+              "id": "q3",
               "options": ["Je ne veux pas", "Je veux", "Allons-y", "Super"],
-              "correctAnswers": [0]
+              "question": "« Не хочу (ne khochu) » :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "« Почему? (pochemu?) » après un refus demande :",
+              "correctAnswers": [0],
               "explanation": "« Pourquoi ? ».",
+              "id": "q4",
               "options": ["Pourquoi ?", "Où ?", "Quand ?", "Combien ?"],
-              "correctAnswers": [0]
+              "question": "« Почему? (pochemu?) » après un refus demande :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "« Потому что занят (potomu chto zanyat) » :",
+              "correctAnswers": [0],
               "explanation": "« Parce que je suis occupé ».",
+              "id": "q5",
               "options": [
                 "Parce que je suis occupé",
                 "Parce que je suis libre",
                 "Parce qu'il pleut toujours",
                 "Sans raison"
               ],
-              "correctAnswers": [0]
+              "question": "« Потому что занят (potomu chto zanyat) » :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "« Занят (zanyat) » (masculin) :",
+              "correctAnswers": [0],
               "explanation": "Occupé (garçon / homme parlant).",
+              "id": "q6",
               "options": ["Occupé", "Libre", "Heureux seul", "Froid"],
-              "correctAnswers": [0]
+              "question": "« Занят (zanyat) » (masculin) :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "« Тогда позже (togda pozzhe) » :",
+              "correctAnswers": [0],
               "explanation": "« Alors plus tard » (contre-proposition).",
+              "id": "q7",
               "options": [
                 "Alors plus tard",
                 "Maintenant seulement",
                 "Jamais",
                 "Hier"
               ],
-              "correctAnswers": [0]
+              "question": "« Тогда позже (togda pozzhe) » :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "« Позже (pozzhe) » veut dire :",
+              "correctAnswers": [0],
               "explanation": "« Plus tard ».",
+              "id": "q8",
               "options": ["Plus tard", "Plus tôt", "Tôt", "Maintenant"],
-              "correctAnswers": [0]
+              "question": "« Позже (pozzhe) » veut dire :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "« Договорились (dogovorilis) » :",
+              "correctAnswers": [0],
               "explanation": "« C'est entendu / d'accord ».",
+              "id": "q9",
               "options": [
                 "C'est entendu",
                 "Pas d'accord",
                 "Au revoir seul",
                 "Bonjour"
               ],
-              "correctAnswers": [0]
+              "question": "« Договорились (dogovorilis) » :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "« До завтра (do zavtra) » en quittant :",
+              "correctAnswers": [0],
               "explanation": "« À demain ».",
+              "id": "q10",
               "options": ["À demain", "À hier", "À jamais", "À maintenant"],
-              "correctAnswers": [0]
+              "question": "« До завтра (do zavtra) » en quittant :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q09",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quelles phrases invitent à la maison ?",
+              "correctAnswers": [0, 1],
               "explanation": "« Приходи ко мне » et « зайди » invitent chez soi.",
+              "id": "q1",
               "options": [
                 "Приходи ко мне! (prikhodi ko mne!)",
                 "Заходи! (zakhodi!)",
                 "Пойдём в парк seul",
                 "Я не друг"
               ],
-              "correctAnswers": [0, 1]
+              "question": "Quelles phrases invitent à la maison ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "« День рождения (den rozhdeniya) » :",
+              "correctAnswers": [0],
               "explanation": "Anniversaire — contexte d'invitation.",
+              "id": "q2",
               "options": ["Anniversaire", "Examen", "Mercredi seul", "Hier"],
-              "correctAnswers": [0]
+              "question": "« День рождения (den rozhdeniya) » :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "« Приходи на день рождения! (prikhodi na den rozhdeniya!) » :",
+              "correctAnswers": [0],
               "explanation": "« Viens à mon anniversaire ! ».",
+              "id": "q3",
               "options": [
                 "Viens à l'anniversaire !",
                 "Pars de la fête",
                 "Le gâteau lit",
                 "Hier fête"
               ],
-              "correctAnswers": [0]
+              "question": "« Приходи на день рождения! (prikhodi na den rozhdeniya!) » :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "« Праздник (prazdnik) » :",
+              "correctAnswers": [0],
               "explanation": "Fête / jour férié.",
+              "id": "q4",
               "options": ["Fête", "Cours", "Devoir seul", "Silence"],
-              "correctAnswers": [0]
+              "question": "« Праздник (prazdnik) » :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "« Будет праздник (budet prazdnik) » :",
+              "correctAnswers": [0],
               "explanation": "« Ce sera une fête ».",
+              "id": "q5",
               "options": [
                 "Ce sera une fête",
                 "C'était hier",
                 "Pas de fête",
                 "Le livre fête"
               ],
-              "correctAnswers": [0]
+              "question": "« Будет праздник (budet prazdnik) » :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "« Подарок (podarok) » :",
+              "correctAnswers": [0],
               "explanation": "Cadeau.",
+              "id": "q6",
               "options": ["Cadeau", "Chaise", "Route", "Verbe"],
-              "correctAnswers": [0]
+              "question": "« Подарок (podarok) » :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "« Хочешь чай и печенье? (khochesh chay i pechene?) » :",
+              "correctAnswers": [0],
               "explanation": "Offre à la maison.",
+              "id": "q7",
               "options": [
                 "Tu veux thé et biscuits ?",
                 "Tu veux dormir",
                 "Tu lis",
                 "Il court"
               ],
-              "correctAnswers": [0]
+              "question": "« Хочешь чай и печенье? (khochesh chay i pechene?) » :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "« Печенье (pechene) » :",
+              "correctAnswers": [0],
               "explanation": "Biscuit / gâteau sec.",
+              "id": "q8",
               "options": ["Biscuit", "Soupe", "Viande seule", "Eau interdite"],
-              "correctAnswers": [0]
+              "question": "« Печенье (pechene) » :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "« Спасибо за приглашение (spasibo za priglasheniye) » :",
+              "correctAnswers": [0],
               "explanation": "« Merci pour l'invitation ».",
+              "id": "q9",
               "options": [
                 "Merci pour l'invitation",
                 "Refus poli",
                 "Bonjour seul",
                 "Où est le parc"
               ],
-              "correctAnswers": [0]
+              "question": "« Спасибо за приглашение (spasibo za priglasheniye) » :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "« Приглашение (priglasheniye) » :",
+              "correctAnswers": [0],
               "explanation": "Invitation (nom).",
+              "id": "q10",
               "options": ["Invitation", "Occupation", "Colère", "Devoir"],
-              "correctAnswers": [0]
+              "question": "« Приглашение (priglasheniye) » :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q10",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quelles formules clôturent un accord d'invitation ?",
+              "correctAnswers": [0, 1],
               "explanation": "« Договорились » et « до завтра » confirment le plan.",
+              "id": "q1",
               "options": [
                 "Договорились! (dogovorilis!)",
                 "До завтра! (do zavtra!)",
                 "Нет спасибо",
                 "Я не могу toujours"
               ],
-              "correctAnswers": [0, 1]
+              "question": "Quelles formules clôturent un accord d'invitation ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "« Ждём тебя (zhdyom tebya) » :",
+              "correctAnswers": [0],
               "explanation": "« Nous t'attendons » (hôte).",
+              "id": "q2",
               "options": [
                 "Nous t'attendons",
                 "Tu nous attends hier",
                 "Il attend le stylo",
                 "Pas d'attente"
               ],
-              "correctAnswers": [0]
+              "question": "« Ждём тебя (zhdyom tebya) » :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "« Обязательно приходи (obyazatelno prikhodi) » :",
+              "correctAnswers": [0],
               "explanation": "« Viens absolument ».",
+              "id": "q3",
               "options": [
                 "Viens absolument",
                 "Ne viens pas",
                 "Peut-être non",
                 "Hier viens"
               ],
-              "correctAnswers": [0]
+              "question": "« Обязательно приходи (obyazatelno prikhodi) » :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "« Обязательно (obyazatelno) » :",
+              "correctAnswers": [0],
               "explanation": "« Absolument / obligatoirement ».",
+              "id": "q4",
               "options": ["Absolument", "Peut-être", "Jamais", "Lentement"],
-              "correctAnswers": [0]
+              "question": "« Обязательно (obyazatelno) » :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "« С другом (s drugom) » dans « приходи с другом » :",
+              "correctAnswers": [0],
               "explanation": "« Avec un ami » (tu peux amener un ami).",
+              "id": "q5",
               "options": [
                 "Avec un ami",
                 "Sans ami",
                 "Contre ami",
                 "Ami seul part"
               ],
-              "correctAnswers": [0]
+              "question": "« С другом (s drugom) » dans « приходи с другом » :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "« Можно (mozhno) » dans « можно прийти? » :",
+              "correctAnswers": [0],
               "explanation": "« Est-ce que je peux venir ? ».",
+              "id": "q6",
               "options": [
                 "Est-ce permis / puis-je",
                 "Interdit",
                 "Hier",
                 "Il pleut"
               ],
-              "correctAnswers": [0]
+              "question": "« Можно (mozhno) » dans « можно прийти? » :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "« Можно прийти? (mozhno priyti?) » :",
+              "correctAnswers": [0],
               "explanation": "Demande polie de venir.",
+              "id": "q7",
               "options": [
                 "Puis-je venir ?",
                 "Dois-je partir",
                 "Où est la lune",
                 "Combien de livres"
               ],
-              "correctAnswers": [0]
+              "question": "« Можно прийти? (mozhno priyti?) » :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "« Конечно, приходи (konechno, prikhodi) » :",
+              "correctAnswers": [0],
               "explanation": "Acceptation chaleureuse de la visite.",
+              "id": "q8",
               "options": [
                 "Bien sûr, viens",
                 "Non jamais",
                 "Va-t'en",
                 "Je ne sais pas"
               ],
-              "correctAnswers": [0]
+              "question": "« Конечно, приходи (konechno, prikhodi) » :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "« Будет много гостей (budet mnogo gostey) » :",
+              "correctAnswers": [0],
               "explanation": "« Il y aura beaucoup d'invités ».",
+              "id": "q9",
               "options": [
                 "Il y aura beaucoup d'invités",
                 "Personne ne vient",
                 "Un seul invité hier",
                 "Les invités lisent"
               ],
-              "correctAnswers": [0]
+              "question": "« Будет много гостей (budet mnogo gostey) » :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Pour inviter en russe en 5e, tu retiens surtout :",
+              "correctAnswers": [0],
               "explanation": "Хочешь, пойдём, давай et приходи couvrent les invitations de base.",
+              "id": "q10",
               "options": [
                 "Хочешь, пойдём, давай, приходи",
                 "Verbes de mouvement lycée",
                 "Passé seul",
                 "Sans réponse"
               ],
-              "correctAnswers": [0]
+              "question": "Pour inviter en russe en 5e, tu retiens surtout :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         }
-      ]
+      ],
+      "title": "Invitations"
     }
-  ]
+  ],
+  "year": "5e"
 }

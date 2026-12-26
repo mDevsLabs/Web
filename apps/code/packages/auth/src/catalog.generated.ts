@@ -912,9 +912,59 @@ export const MAI_CODE_BUILTIN_PLUGINS: readonly BundledPluginCatalogEntry[] = [
         "description": "Ouvre une pull request entre deux branches.",
         "id": "createGithubPullRequest",
         "name": "Ouvrir une pull request"
+      },
+      {
+        "description": "Détail complet d'une pull request (statut, branches, fichiers, auteurs).",
+        "id": "getGithubPullRequest",
+        "name": "Détail d'une PR"
+      },
+      {
+        "description": "Diff unifié borné d'une pull request GitHub.",
+        "id": "getGithubPullRequestDiff",
+        "name": "Diff d'une PR"
+      },
+      {
+        "description": "Checks CI (statut et conclusion) du dernier commit d'une PR.",
+        "id": "listGithubPullRequestChecks",
+        "name": "Checks d'une PR"
+      },
+      {
+        "description": "Revues et validations d'une pull request GitHub.",
+        "id": "listGithubPullRequestReviews",
+        "name": "Revues d'une PR"
+      },
+      {
+        "description": "Liste les releases d'un dépôt GitHub.",
+        "id": "listGithubReleases",
+        "name": "Releases d'un dépôt"
+      },
+      {
+        "description": "Lit le détail et les notes d'une release GitHub par tag.",
+        "id": "getGithubRelease",
+        "name": "Détail d'une release"
+      },
+      {
+        "description": "Liste les workflows GitHub Actions d'un dépôt.",
+        "id": "listGithubWorkflows",
+        "name": "Workflows Actions"
+      },
+      {
+        "description": "Liste les exécutions récentes GitHub Actions d'un dépôt.",
+        "id": "listGithubWorkflowRuns",
+        "name": "Runs Actions"
+      },
+      {
+        "description": "Liste les jobs et étapes d'une exécution GitHub Actions.",
+        "id": "listGithubWorkflowJobs",
+        "name": "Jobs d'un run Actions"
+      },
+      {
+        "description": "Extrait les derniers logs bornés d'un job GitHub Actions.",
+        "id": "getGithubWorkflowLogs",
+        "name": "Logs d'un job Actions"
       }
     ],
-    "version": "1.2.0"
+    "version": "1.3.0"
   },
   {
     "author": "mAI",
@@ -958,6 +1008,114 @@ export const MAI_CODE_BUILTIN_PLUGINS: readonly BundledPluginCatalogEntry[] = [
         "description": "Lit un fichier texte d’un projet GitLab public.",
         "id": "readGitlabFile",
         "name": "Lire un fichier"
+      }
+    ],
+    "version": "1.0.0"
+  },
+  {
+    "author": "mAI",
+    "category": "productivite",
+    "categoryLabel": "Productivité & Projets",
+    "description": "Connexion Google unique avec trois services activables séparément (consentement incrémental) : Gmail (lecture et brouillons uniquement), Google Agenda et Google Drive.",
+    "id": "google",
+    "integration": {
+      "fields": [],
+      "helpUrl": "https://console.cloud.google.com/apis/credentials",
+      "label": "Google",
+      "placeholder": "Connexion OAuth Google",
+      "providerId": "google"
+    },
+    "name": "Google",
+    "permissions": {
+      "network": "read-write",
+      "readsUserData": true,
+      "requiresApproval": true,
+      "writesUserData": true
+    },
+    "tags": [
+      "google",
+      "gmail",
+      "agenda",
+      "calendar",
+      "drive",
+      "oauth",
+      "productivité"
+    ],
+    "tools": [
+      {
+        "description": "Recherche des e-mails dans Gmail (métadonnées et extraits bornés).",
+        "id": "gmailSearchMessages",
+        "name": "Chercher dans Gmail"
+      },
+      {
+        "description": "Lit un fil de discussion Gmail et liste ses pièces jointes.",
+        "id": "gmailGetThread",
+        "name": "Lire un fil Gmail"
+      },
+      {
+        "description": "Liste les pièces jointes d'un message Gmail.",
+        "id": "gmailListAttachments",
+        "name": "Pièces jointes Gmail"
+      },
+      {
+        "description": "Crée un brouillon Gmail sans jamais l'envoyer.",
+        "id": "gmailCreateDraft",
+        "name": "Créer un brouillon Gmail"
+      },
+      {
+        "description": "Met à jour un brouillon Gmail existant sans l'envoyer.",
+        "id": "gmailUpdateDraft",
+        "name": "Modifier un brouillon Gmail"
+      },
+      {
+        "description": "Liste les agendas Google du compte.",
+        "id": "calendarListCalendars",
+        "name": "Agendas Google"
+      },
+      {
+        "description": "Liste les événements d'un agenda Google sur une période.",
+        "id": "calendarListEvents",
+        "name": "Événements Agenda"
+      },
+      {
+        "description": "Consulte les créneaux occupés/libres de l'agenda principal.",
+        "id": "calendarFindFreeSlots",
+        "name": "Disponibilités Agenda"
+      },
+      {
+        "description": "Crée un événement Google Agenda avec approbation.",
+        "id": "calendarCreateEvent",
+        "name": "Créer un événement"
+      },
+      {
+        "description": "Modifie un événement Google Agenda avec approbation.",
+        "id": "calendarUpdateEvent",
+        "name": "Modifier un événement"
+      },
+      {
+        "description": "Recherche des fichiers dans Google Drive.",
+        "id": "driveSearchFiles",
+        "name": "Chercher dans Drive"
+      },
+      {
+        "description": "Lit les métadonnées d'un fichier Google Drive.",
+        "id": "driveGetFileMetadata",
+        "name": "Métadonnées Drive"
+      },
+      {
+        "description": "Lit le contenu textuel borné d'un fichier Drive/Docs/Sheets.",
+        "id": "driveReadFile",
+        "name": "Lire un fichier Drive"
+      },
+      {
+        "description": "Crée un fichier texte/Markdown sur Google Drive sans partage externe.",
+        "id": "driveCreateFile",
+        "name": "Créer un fichier Drive"
+      },
+      {
+        "description": "Met à jour un fichier texte Drive existant.",
+        "id": "driveUpdateFile",
+        "name": "Mettre à jour un fichier Drive"
       }
     ],
     "version": "1.0.0"
@@ -1015,15 +1173,56 @@ export const MAI_CODE_BUILTIN_PLUGINS: readonly BundledPluginCatalogEntry[] = [
   },
   {
     "author": "mAI",
-    "category": "research",
-    "categoryLabel": "Recherche & Savoir",
-    "description": "Explorez les modèles et jeux de données publics de Hugging Face (sans clé API) : téléchargements, likes, tâche, bibliothèques et fiche détaillée.",
-    "id": "huggingface",
+    "category": "dev",
+    "categoryLabel": "Développement",
+    "description": "Veille tech et discussions développeurs depuis Hacker News (stories en tendance, recherche Algolia et fils).",
+    "id": "hackernews",
     "integration": null,
-    "name": "Hugging Face",
+    "name": "Hacker News",
     "permissions": {
       "network": "read-only",
       "readsUserData": false,
+      "writesUserData": false,
+      "requiresApproval": false
+    },
+    "tags": [
+      "veille",
+      "tech",
+      "dev",
+      "actualités",
+      "startups"
+    ],
+    "tools": [
+      {
+        "description": "Récupère les articles actuellement en une de Hacker News.",
+        "id": "getHackerNewsFrontPage",
+        "name": "Une de Hacker News"
+      },
+      {
+        "description": "Recherche des discussions, annonces et articles techniques sur Hacker News.",
+        "id": "searchHackerNews",
+        "name": "Rechercher sur Hacker News"
+      }
+    ],
+    "version": "1.0.0"
+  },
+  {
+    "author": "mAI",
+    "category": "research",
+    "categoryLabel": "Recherche & Savoir",
+    "description": "Reliez Hugging Face via OAuth 2.0 (+ PKCE) ou jeton personnel (hf_…), ou explorez librement le Hub public : modèles, datasets, Spaces privés et publics, licences et fiches détaillées en lecture seule.",
+    "id": "huggingface",
+    "integration": {
+      "fields": [],
+      "helpUrl": "https://huggingface.co/settings/tokens",
+      "label": "Hugging Face",
+      "placeholder": "Jeton d'accès Hugging Face (hf_…)",
+      "providerId": "huggingface"
+    },
+    "name": "Hugging Face",
+    "permissions": {
+      "network": "read-only",
+      "readsUserData": true,
       "requiresApproval": false,
       "writesUserData": false
     },
@@ -1031,18 +1230,30 @@ export const MAI_CODE_BUILTIN_PLUGINS: readonly BundledPluginCatalogEntry[] = [
       "huggingface",
       "modèles",
       "datasets",
+      "spaces",
       "ia",
       "machine learning",
-      "public"
+      "oauth",
+      "jeton"
     ],
     "tools": [
       {
-        "description": "Recherche des modèles publics Hugging Face par nom, tâche ou bibliothèque.",
+        "description": "Lit le profil et les organisations du compte Hugging Face connecté.",
+        "id": "huggingfaceWhoAmI",
+        "name": "Profil Hugging Face"
+      },
+      {
+        "description": "Liste les modèles, datasets ou Spaces du compte Hugging Face connecté (y compris privés).",
+        "id": "huggingfaceListMyRepos",
+        "name": "Mes dépôts Hugging Face"
+      },
+      {
+        "description": "Recherche des modèles Hugging Face par nom, auteur, tâche ou bibliothèque.",
         "id": "searchHuggingFaceModels",
         "name": "Rechercher des modèles"
       },
       {
-        "description": "Recherche des jeux de données publics Hugging Face.",
+        "description": "Recherche des jeux de données Hugging Face.",
         "id": "searchHuggingFaceDatasets",
         "name": "Rechercher des datasets"
       },
@@ -1052,7 +1263,7 @@ export const MAI_CODE_BUILTIN_PLUGINS: readonly BundledPluginCatalogEntry[] = [
         "name": "Fiche d'un modèle"
       }
     ],
-    "version": "1.0.0"
+    "version": "1.1.0"
   },
   {
     "author": "mAI",
@@ -1167,7 +1378,7 @@ export const MAI_CODE_BUILTIN_PLUGINS: readonly BundledPluginCatalogEntry[] = [
     "author": "mAI",
     "category": "dev",
     "categoryLabel": "Développement",
-    "description": "Reliez Linear par clé API personnelle : l'IA liste vos équipes, lit et recherche vos issues, et peut créer un ticket dans l'Agent après votre approbation.",
+    "description": "Reliez Linear via OAuth 2.0 (+ PKCE) ou clé API personnelle : l'IA liste vos équipes, lit et recherche vos issues, et peut créer un ticket dans l'Agent après votre approbation.",
     "id": "linear",
     "integration": {
       "fields": [],
@@ -1188,6 +1399,7 @@ export const MAI_CODE_BUILTIN_PLUGINS: readonly BundledPluginCatalogEntry[] = [
       "issues",
       "roadmap",
       "projet",
+      "oauth",
       "jeton"
     ],
     "tools": [
@@ -1390,9 +1602,84 @@ export const MAI_CODE_BUILTIN_PLUGINS: readonly BundledPluginCatalogEntry[] = [
   },
   {
     "author": "mAI",
+    "category": "culture",
+    "categoryLabel": "Culture & Médias",
+    "description": "Encyclopédie musicale ouverte : artistes, albums, enregistrements, labels et dates de sortie.",
+    "id": "musicbrainz",
+    "integration": null,
+    "name": "MusicBrainz",
+    "permissions": {
+      "network": "read-only",
+      "readsUserData": false,
+      "writesUserData": false,
+      "requiresApproval": false
+    },
+    "tags": [
+      "musique",
+      "artistes",
+      "albums",
+      "discographie",
+      "labels"
+    ],
+    "tools": [
+      {
+        "description": "Recherche des artistes et groupes sur MusicBrainz.",
+        "id": "searchMusicArtists",
+        "name": "Rechercher des artistes"
+      },
+      {
+        "description": "Recherche des albums et sorties musicales sur MusicBrainz.",
+        "id": "searchMusicReleases",
+        "name": "Rechercher des albums"
+      },
+      {
+        "description": "Recherche des enregistrements et morceaux avec durée et artistes.",
+        "id": "searchMusicRecordings",
+        "name": "Rechercher des titres"
+      }
+    ],
+    "version": "1.0.0"
+  },
+  {
+    "author": "mAI",
+    "category": "research",
+    "categoryLabel": "Recherche & Savoir",
+    "description": "Archives publiques de la NASA : médiathèque spatiale (images/vidéos) et actualités astronomiques.",
+    "id": "nasa",
+    "integration": null,
+    "name": "NASA Espace",
+    "permissions": {
+      "network": "read-only",
+      "readsUserData": false,
+      "writesUserData": false,
+      "requiresApproval": false
+    },
+    "tags": [
+      "espace",
+      "astronomie",
+      "nasa",
+      "planètes",
+      "science"
+    ],
+    "tools": [
+      {
+        "description": "Recherche photos, missions et archives publiques dans la bibliothèque NASA.",
+        "id": "searchNasaLibrary",
+        "name": "Rechercher la médiathèque NASA"
+      },
+      {
+        "description": "Récupère l'image astronomique du jour (APOD) de la NASA et son explication.",
+        "id": "getNasaApod",
+        "name": "Image astronomique du jour"
+      }
+    ],
+    "version": "1.0.0"
+  },
+  {
+    "author": "mAI",
     "category": "infra",
     "categoryLabel": "Infrastructure & Cloud",
-    "description": "Reliez Neon par clé API : l'IA liste vos projets et leurs branches. Dans l'Agent, avec votre accord, elle peut créer une branche, ce qui peut consommer du calcul.",
+    "description": "Reliez Neon par clé API : l'IA liste vos projets, branches, bases de données, endpoints compute et opérations récentes. Dans l'Agent, avec votre accord, elle peut créer une branche, ce qui peut consommer du calcul.",
     "id": "neon",
     "integration": {
       "fields": [],
@@ -1427,12 +1714,27 @@ export const MAI_CODE_BUILTIN_PLUGINS: readonly BundledPluginCatalogEntry[] = [
         "name": "Branches Neon"
       },
       {
+        "description": "Liste les bases de données d'une branche Neon.",
+        "id": "neonListDatabases",
+        "name": "Bases de données Neon"
+      },
+      {
+        "description": "Liste les endpoints compute (actifs ou en veille) d'un projet Neon.",
+        "id": "neonListEndpoints",
+        "name": "Endpoints Neon"
+      },
+      {
+        "description": "Liste les dernières opérations exécutées sur un projet Neon.",
+        "id": "neonListOperations",
+        "name": "Opérations Neon"
+      },
+      {
         "description": "Crée une branche Neon. Cela peut consommer du calcul sur le projet.",
         "id": "neonCreateBranch",
         "name": "Créer une branche"
       }
     ],
-    "version": "1.0.0"
+    "version": "1.1.0"
   },
   {
     "author": "mAI",
@@ -1489,9 +1791,14 @@ export const MAI_CODE_BUILTIN_PLUGINS: readonly BundledPluginCatalogEntry[] = [
         "description": "Ajoute des paragraphes à la fin d'une page Notion existante.",
         "id": "notionAppendBlocks",
         "name": "Ajouter du contenu à une page"
+      },
+      {
+        "description": "Met à jour le titre ou l'archivage d'une page Notion accessible (approbation obligatoire).",
+        "id": "notionUpdatePage",
+        "name": "Mettre à jour une page Notion"
       }
     ],
-    "version": "1.0.0"
+    "version": "1.1.0"
   },
   {
     "author": "mAI",
@@ -1678,6 +1985,41 @@ export const MAI_CODE_BUILTIN_PLUGINS: readonly BundledPluginCatalogEntry[] = [
   },
   {
     "author": "mAI",
+    "category": "mobilite",
+    "categoryLabel": "Mobilité & Cartes",
+    "description": "Géocodage, recherche de lieux et adresses dans le monde entier via OpenStreetMap / Nominatim.",
+    "id": "openstreetmap",
+    "integration": null,
+    "name": "OpenStreetMap",
+    "permissions": {
+      "network": "read-only",
+      "readsUserData": false,
+      "writesUserData": false,
+      "requiresApproval": false
+    },
+    "tags": [
+      "cartes",
+      "géocodage",
+      "adresses",
+      "coordonnées",
+      "lieux"
+    ],
+    "tools": [
+      {
+        "description": "Trouve les coordonnées GPS et l'adresse d'un lieu via Nominatim.",
+        "id": "geocodeOsmPlace",
+        "name": "Géocoder un lieu"
+      },
+      {
+        "description": "Identifie l'adresse et la ville correspondant à des coordonnées GPS.",
+        "id": "reverseGeocodeOsm",
+        "name": "Géocodage inversé"
+      }
+    ],
+    "version": "1.0.0"
+  },
+  {
+    "author": "mAI",
     "category": "data",
     "categoryLabel": "Données & Analytics",
     "description": "Reliez PostHog (US ou EU) par clé personnelle : l'IA liste vos projets, leurs feature flags et leurs insights analytiques. Le plugin ne modifie rien chez PostHog.",
@@ -1729,6 +2071,42 @@ export const MAI_CODE_BUILTIN_PLUGINS: readonly BundledPluginCatalogEntry[] = [
       }
     ],
     "version": "1.1.0"
+  },
+  {
+    "author": "mAI",
+    "category": "dev",
+    "categoryLabel": "Développement",
+    "description": "Registres de paquets Python (PyPI) et Rust (Crates.io) : versions, licences, dépendances et dépôts.",
+    "id": "pypi",
+    "integration": null,
+    "name": "PyPI & Crates.io",
+    "permissions": {
+      "network": "read-only",
+      "readsUserData": false,
+      "writesUserData": false,
+      "requiresApproval": false
+    },
+    "tags": [
+      "python",
+      "rust",
+      "pypi",
+      "crates",
+      "paquets",
+      "dépendances"
+    ],
+    "tools": [
+      {
+        "description": "Consulte la fiche, la dernière version, la licence et les dépendances d'un paquet Python sur PyPI.",
+        "id": "getPypiPackage",
+        "name": "Fiche paquet PyPI"
+      },
+      {
+        "description": "Consulte la fiche d'une bibliothèque Rust sur Crates.io (version, téléchargements, dépôt).",
+        "id": "getCratesPackage",
+        "name": "Fiche crate Rust"
+      }
+    ],
+    "version": "1.0.0"
   },
   {
     "author": "mAI",
@@ -1906,57 +2284,6 @@ export const MAI_CODE_BUILTIN_PLUGINS: readonly BundledPluginCatalogEntry[] = [
   },
   {
     "author": "mAI",
-    "category": "communication",
-    "categoryLabel": "Communication",
-    "description": "Reliez un bot Slack par jeton (xoxb-…) : l'IA liste vos salons, lit les messages et fils de discussion, et peut envoyer un message dans l'Agent après votre approbation.",
-    "id": "slack",
-    "integration": {
-      "fields": [],
-      "helpUrl": "https://api.slack.com/apps",
-      "label": "Slack",
-      "placeholder": "Jeton Bot Slack (xoxb-…)",
-      "providerId": "slack"
-    },
-    "name": "Slack",
-    "permissions": {
-      "network": "read-write",
-      "readsUserData": true,
-      "requiresApproval": true,
-      "writesUserData": true
-    },
-    "tags": [
-      "slack",
-      "messagerie",
-      "salons",
-      "équipe",
-      "jeton"
-    ],
-    "tools": [
-      {
-        "description": "Liste les salons publics et privés Slack accessibles au bot.",
-        "id": "slackListChannels",
-        "name": "Salons Slack"
-      },
-      {
-        "description": "Lit les derniers messages d'un salon Slack.",
-        "id": "slackReadMessages",
-        "name": "Messages Slack"
-      },
-      {
-        "description": "Lit les réponses d'un fil de discussion Slack.",
-        "id": "slackGetThread",
-        "name": "Fil de discussion Slack"
-      },
-      {
-        "description": "Envoie un message dans un salon Slack (Agent uniquement, approbation requise).",
-        "id": "slackSendMessage",
-        "name": "Envoyer un message Slack"
-      }
-    ],
-    "version": "1.0.0"
-  },
-  {
-    "author": "mAI",
     "category": "dev",
     "categoryLabel": "Développement",
     "description": "Reliez SonarCloud par jeton utilisateur : l'IA liste vos projets et vos issues. Dans l'Agent, avec votre accord, elle peut commenter une issue.",
@@ -2098,7 +2425,7 @@ export const MAI_CODE_BUILTIN_PLUGINS: readonly BundledPluginCatalogEntry[] = [
     "author": "mAI",
     "category": "infra",
     "categoryLabel": "Infrastructure & Cloud",
-    "description": "Reliez Supabase par jeton d'accès personnel : l'IA liste vos organisations et vos projets via l'API de gestion. La création d'un projet n'est pas exposée.",
+    "description": "Reliez Supabase via OAuth 2.0 ou jeton d'accès personnel : l'IA liste vos organisations, projets, branches, Edge Functions et vérifie l'état de santé via l'API de gestion. Aucun mot de passe ni clé service_role n'est jamais exposé.",
     "id": "supabase",
     "integration": {
       "fields": [],
@@ -2119,6 +2446,7 @@ export const MAI_CODE_BUILTIN_PLUGINS: readonly BundledPluginCatalogEntry[] = [
       "postgres",
       "projets",
       "gestion",
+      "oauth",
       "jeton"
     ],
     "tools": [
@@ -2136,6 +2464,78 @@ export const MAI_CODE_BUILTIN_PLUGINS: readonly BundledPluginCatalogEntry[] = [
         "description": "Détail d'un projet Supabase : nom, région et état.",
         "id": "supabaseGetProject",
         "name": "Détail d'un projet"
+      },
+      {
+        "description": "Liste les branches de prévisualisation d'un projet Supabase.",
+        "id": "supabaseListBranches",
+        "name": "Branches Supabase"
+      },
+      {
+        "description": "Liste les Edge Functions déployées sur un projet Supabase.",
+        "id": "supabaseListFunctions",
+        "name": "Edge Functions"
+      },
+      {
+        "description": "Vérifie l'état de santé des services d'un projet Supabase (base, auth, storage, realtime).",
+        "id": "supabaseGetProjectHealth",
+        "name": "Santé du projet"
+      }
+    ],
+    "version": "1.1.0"
+  },
+  {
+    "author": "mAI",
+    "category": "productivite",
+    "categoryLabel": "Productivité & Projets",
+    "description": "Reliez Todoist via OAuth 2.0 ou jeton personnel : l'IA liste vos projets et tâches actives, lit une tâche et peut en créer ou en terminer dans l'Agent après votre approbation.",
+    "id": "todoist",
+    "integration": {
+      "fields": [],
+      "helpUrl": "https://app.todoist.com/app/settings/integrations/developer",
+      "label": "Todoist",
+      "placeholder": "Jeton API personnel Todoist",
+      "providerId": "todoist"
+    },
+    "name": "Todoist",
+    "permissions": {
+      "network": "read-write",
+      "readsUserData": true,
+      "requiresApproval": true,
+      "writesUserData": true
+    },
+    "tags": [
+      "todoist",
+      "tâches",
+      "productivité",
+      "projets",
+      "oauth",
+      "jeton"
+    ],
+    "tools": [
+      {
+        "description": "Liste les projets Todoist du compte.",
+        "id": "todoistListProjects",
+        "name": "Projets Todoist"
+      },
+      {
+        "description": "Liste les tâches actives Todoist, filtrables par projet ou requête Todoist (ex. today, overdue).",
+        "id": "todoistListTasks",
+        "name": "Tâches Todoist"
+      },
+      {
+        "description": "Lit le détail complet d'une tâche Todoist par identifiant.",
+        "id": "todoistGetTask",
+        "name": "Détail d'une tâche Todoist"
+      },
+      {
+        "description": "Crée une tâche Todoist (Agent uniquement, approbation requise).",
+        "id": "todoistCreateTask",
+        "name": "Créer une tâche Todoist"
+      },
+      {
+        "description": "Marque une tâche Todoist comme terminée (Agent uniquement, approbation requise).",
+        "id": "todoistCompleteTask",
+        "name": "Terminer une tâche Todoist"
       }
     ],
     "version": "1.0.0"
@@ -2290,7 +2690,7 @@ export const MAI_CODE_BUILTIN_PLUGINS: readonly BundledPluginCatalogEntry[] = [
     "author": "mAI",
     "category": "infra",
     "categoryLabel": "Infrastructure & Cloud",
-    "description": "Reliez votre compte Vercel par jeton personnel : l'IA liste vos projets, suit l'état de vos déploiements et lit leurs journaux de construction. Le plugin ne modifie rien chez Vercel, et le jeton se révoque depuis votre compte Vercel.",
+    "description": "Reliez votre compte Vercel : l'IA liste vos projets, suit l'état de vos déploiements, lit leurs journaux bornés et vos domaines, et peut — uniquement avec votre approbation dans Agent ou May opt-in — relancer un redéploiement. Aucune variable d'environnement n'est jamais lue ni modifiée.",
     "id": "vercel",
     "integration": {
       "fields": [],
@@ -2301,10 +2701,10 @@ export const MAI_CODE_BUILTIN_PLUGINS: readonly BundledPluginCatalogEntry[] = [
     },
     "name": "Vercel",
     "permissions": {
-      "network": "read-only",
+      "network": "read-write",
       "readsUserData": true,
-      "requiresApproval": false,
-      "writesUserData": false
+      "requiresApproval": true,
+      "writesUserData": true
     },
     "tags": [
       "vercel",
@@ -2341,9 +2741,19 @@ export const MAI_CODE_BUILTIN_PLUGINS: readonly BundledPluginCatalogEntry[] = [
         "description": "Extrait les derniers journaux de construction d'un déploiement Vercel.",
         "id": "vercelDeploymentLogs",
         "name": "Journaux d'un déploiement"
+      },
+      {
+        "description": "Liste les domaines associés à un projet Vercel (lecture seule).",
+        "id": "vercelListDomains",
+        "name": "Domaines d'un projet"
+      },
+      {
+        "description": "Déclenche un redéploiement Vercel depuis un déploiement existant (approbation obligatoire, jamais automatique).",
+        "id": "vercelRedeploy",
+        "name": "Redéployer un projet"
       }
     ],
-    "version": "1.0.0"
+    "version": "1.1.0"
   },
   {
     "author": "mAI",
@@ -2421,6 +2831,36 @@ export const MAI_CODE_BUILTIN_PLUGINS: readonly BundledPluginCatalogEntry[] = [
         "description": "Extrait l'introduction et les sections principales d'un article Wikipédia.",
         "id": "wikipediaGetArticleContent",
         "name": "Contenu d'article Wikipédia"
+      }
+    ],
+    "version": "1.0.0"
+  },
+  {
+    "author": "mAI",
+    "category": "culture",
+    "categoryLabel": "Culture & Médias",
+    "description": "Dictionnaire ouvert multilingue : définitions, nature grammaticale et exemples via Wikimedia Wiktionnaire.",
+    "id": "wiktionary",
+    "integration": null,
+    "name": "Wiktionnaire",
+    "permissions": {
+      "network": "read-only",
+      "readsUserData": false,
+      "writesUserData": false,
+      "requiresApproval": false
+    },
+    "tags": [
+      "dictionnaire",
+      "définitions",
+      "langues",
+      "orthographe",
+      "étymologie"
+    ],
+    "tools": [
+      {
+        "description": "Récupère les définitions et exemples d'un mot sur le Wiktionnaire.",
+        "id": "defineWiktionaryTerm",
+        "name": "Définir un mot"
       }
     ],
     "version": "1.0.0"
@@ -2544,7 +2984,7 @@ export const MAI_CODE_MCP_TEMPLATES: readonly BundledMcpTemplateEntry[] = [
     "categoryLabel": "Données & DB",
     "credentials": [
       {
-        "helpText": "Créez un Personal Access Token Airtable depuis https://airtable.com/create/tokens, limitez-le aux bases accessibles et aux scopes data.records:read, data.records:write et schema.bases:read (ajoutez les scopes nécessaires aux commentaires ou au schéma). Copiez le jeton Bearer dans le champ « Jeton d'accès Airtable » de la fiche MCP ; il est chiffré côté serveur et n'est jamais renvoyé au navigateur.",
+        "helpText": "Créez un Personal Access Token Airtable depuis https://airtable.com/create/tokens, limitez-le aux bases accessibles et aux scopes data.records:read, data.records:write et schema.bases:read (ajoutez les scopes nécessaires aux commentaires ou au schéma). Copiez le jeton Bearer dans le champ « Jeton d'accès Airtable » de la fiche MCP ; il est protégé et n'est jamais réexposé.",
         "key": "token",
         "label": "Jeton d'accès Airtable (Bearer)",
         "required": true,
@@ -2583,7 +3023,7 @@ export const MAI_CODE_MCP_TEMPLATES: readonly BundledMcpTemplateEntry[] = [
     "categoryLabel": "Web & API",
     "credentials": [
       {
-        "helpText": "Inscrivez-vous sur le tableau de bord Brave Search, choisissez l'offre « Data for Search » (palier gratuit disponible), puis « API Keys » → « Create Key » et copiez la clé. Renseignez-la dans le champ « Clé API Brave Search » de la fiche du serveur : elle est chiffrée côté serveur et injectée uniquement au moment de l'appel.",
+        "helpText": "Inscrivez-vous sur le tableau de bord Brave Search, choisissez l'offre « Data for Search » (palier gratuit disponible), puis « API Keys » → « Create Key » et copiez la clé. Renseignez-la dans le champ « Clé API Brave Search » de la fiche du serveur : elle est protégée et utilisée uniquement au moment de l'appel.",
         "key": "token",
         "label": "Clé API Brave Search",
         "required": true,
@@ -2603,7 +3043,7 @@ export const MAI_CODE_MCP_TEMPLATES: readonly BundledMcpTemplateEntry[] = [
       "2. Menu « API Keys » → « Create Key », nommez la clé (ex : mAI Web).",
       "3. Copiez la valeur affichée : elle ne sera plus visible ensuite.",
       "4. Installez ce modèle, puis renseignez la clé dans la fiche du serveur (champ « Clé API Brave Search »).",
-      "5. La clé est chiffrée côté serveur (AES-256-GCM) et n'est jamais exposée au navigateur."
+      "5. La clé est protégée et n'est jamais exposée."
     ],
     "tags": [
       "Recherche",
@@ -2621,7 +3061,7 @@ export const MAI_CODE_MCP_TEMPLATES: readonly BundledMcpTemplateEntry[] = [
     "categoryLabel": "DevOps & monitoring",
     "credentials": [
       {
-        "helpText": "GitLab → User settings → Personal access tokens → Create personal access token. Donnez une expiration courte, limitez les projets et les scopes aux opérations nécessaires (notamment read_api et api si vous autorisez des écritures). Copiez le jeton dans le champ « Token d'accès personnel GitLab » de la fiche MCP ; il sera chiffré côté serveur et ne sera pas renvoyé au navigateur.",
+        "helpText": "GitLab → User settings → Personal access tokens → Create personal access token. Donnez une expiration courte, limitez les projets et les scopes aux opérations nécessaires (notamment read_api et api si vous autorisez des écritures). Copiez le jeton dans le champ « Token d'accès personnel GitLab » de la fiche MCP ; il sera protégé et ne sera jamais réexposé.",
         "key": "token",
         "label": "Token d'accès personnel GitLab",
         "required": true,
@@ -2670,7 +3110,7 @@ export const MAI_CODE_MCP_TEMPLATES: readonly BundledMcpTemplateEntry[] = [
     "setupInstructions": [
       "1. Linear expose un serveur MCP distant authentifié (https://mcp.linear.app/mcp), documenté sur https://linear.app/docs/mcp.",
       "2. Cliquez sur « Connecter avec OAuth 2.0 » pour autoriser mAI Web via le flux OAuth 2.0 + PKCE officiel (aucun identifiant client à saisir).",
-      "3. Vos jetons OAuth (accès et rafraîchissement) sont chiffrés côté serveur avec AES-256-GCM et peuvent être révoqués à tout moment."
+      "3. Vos jetons OAuth (accès et rafraîchissement) sont protégés et peuvent être révoqués à tout moment."
     ],
     "tags": [
       "Linear",
@@ -2747,44 +3187,6 @@ export const MAI_CODE_MCP_TEMPLATES: readonly BundledMcpTemplateEntry[] = [
     "verifiedAt": "2026-12-10"
   },
   {
-    "activation": "ready",
-    "author": "mAI",
-    "authType": "bearer",
-    "category": "collab",
-    "categoryLabel": "Collaboration",
-    "credentials": [
-      {
-        "helpText": "Ouvrez https://api.slack.com/apps, sélectionnez ou créez votre application Slack → « OAuth & Permissions », ajoutez les scopes Bot Token nécessaires (channels:read, channels:history, groups:read, groups:history, chat:write), installez l'application sur votre espace de travail et copiez le « Bot User OAuth Token » (xoxb-…) dans le champ ci-dessous.",
-        "key": "token",
-        "label": "Jeton Bot OAuth Slack (xoxb-…)",
-        "required": true,
-        "secret": true
-      }
-    ],
-    "description": "Rechercher dans Slack, lire les canaux et envoyer des messages via le serveur MCP distant officiel de Slack.",
-    "docsUrl": "https://docs.slack.dev/ai/slack-mcp-server",
-    "id": "slack",
-    "minTier": "free",
-    "name": "Slack",
-    "oauthSupported": false,
-    "readOnly": false,
-    "requireApproval": "write_only",
-    "setupInstructions": [
-      "1. Ouvrez https://api.slack.com/apps et créez ou sélectionnez une application pour votre espace de travail.",
-      "2. Dans « OAuth & Permissions », accordez les scopes Bot Token (channels:read, channels:history, groups:read, groups:history, chat:write).",
-      "3. Installez l'application sur votre workspace et copiez le « Bot User OAuth Token » (xoxb-…).",
-      "4. Installez ce modèle MCP puis collez le jeton dans la fiche du serveur (chiffré AES-256-GCM côté serveur).",
-      "5. Les lectures de canaux et fils sont automatiques ; l'envoi de messages demande votre approbation."
-    ],
-    "tags": [
-      "Slack",
-      "Messages",
-      "Équipe"
-    ],
-    "transport": "http",
-    "verifiedAt": "2026-09-25"
-  },
-  {
     "activation": "requires_vetted_stdio",
     "author": "mAI",
     "authType": "bearer",
@@ -2810,9 +3212,9 @@ export const MAI_CODE_MCP_TEMPLATES: readonly BundledMcpTemplateEntry[] = [
     "setupInstructions": [
       "1. Ouvrez https://dashboard.stripe.com/apikeys (mode test de préférence pour commencer).",
       "2. Créez une clé restreinte (« + Create restricted key ») limitée aux ressources utiles (Customers, PaymentIntents, Invoices).",
-      "3. Installez ce modèle, puis renseignez la clé dans la fiche du serveur : la variable STRIPE_SECRET_KEY est injectée côté serveur, chiffrée au repos.",
+      "3. Installez ce modèle, puis renseignez la clé dans la fiche du serveur : la clé est protégée.",
       "4. Toute opération financière demande votre approbation explicite dans la conversation (politique « ask_permission »).",
-      "5. Ne recopiez jamais cette clé ailleurs : elle ne transite jamais par le navigateur après la saisie."
+      "5. Ne recopiez jamais cette clé ailleurs."
     ],
     "tags": [
       "Stripe",
@@ -3277,22 +3679,22 @@ export const MAI_CODE_SKILL_TEMPLATES: readonly BundledSkillTemplateEntry[] = [
     "category": "ops",
     "categoryLabel": "Opérations & MCP",
     "color": "#f59e0b",
-    "description": "Résumer les demandes Slack, rédiger les réponses et suivre le suivi.",
+    "description": "Résumer les demandes Linear, rédiger les réponses et suivre le suivi.",
     "icon": {
       "name": "MessageSquare",
       "type": "lucide"
     },
     "id": "support-pilot",
-    "instructions": "Tu es un responsable support. lis les derniers messages des canaux Slack via les outils MCP disponibles, identifie les demandes ouvertes, propose des réponses claires et empathiques, et rédige un résumé quotidien des tickets avec leur statut.",
+    "instructions": "Tu es un responsable support. Lis les derniers tickets Linear via les outils MCP disponibles, identifie les demandes ouvertes, propose des réponses claires et empathiques, et rédige un résumé quotidien des tickets avec leur statut.",
     "mcpServerNames": [
-      "Slack"
+      "Linear"
     ],
     "minTier": "plus",
-    "name": "Pilote Support Slack",
+    "name": "Pilote Support Linear",
     "parameters": [
       {
-        "description": "Canal Slack à surveiller",
-        "name": "canal",
+        "description": "Équipe ou file Linear à surveiller",
+        "name": "equipe",
         "required": false,
         "type": "string"
       }
@@ -3300,7 +3702,7 @@ export const MAI_CODE_SKILL_TEMPLATES: readonly BundledSkillTemplateEntry[] = [
     "pluginIds": [],
     "strictMcp": false,
     "tags": [
-      "Slack",
+      "Linear",
       "Support",
       "Communication"
     ],

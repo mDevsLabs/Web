@@ -15,7 +15,7 @@ const srcExtensions = path.join(root, "packages/ui/src/extensions.css");
 const distStyles = path.join(root, "packages/ui/dist/styles.css");
 
 if (!fs.existsSync(srcStyles) || !fs.existsSync(srcExtensions)) {
-  console.error("❌ Fichiers sources @mdevs/ui introuvables.");
+  console.error("[build-ui-css] Fichiers sources @mdevs/ui introuvables.");
   process.exit(1);
 }
 
@@ -26,5 +26,5 @@ const combined = `/* @mdevs/ui — Liquid Glass Design System */\n${styles}\n\n/
 
 fs.writeFileSync(distStyles, combined, "utf8");
 console.log(
-  `✅ [build-ui-css] @mdevs/ui styles compilés avec succès (${combined.length} octets).`
+  `[build-ui-css] Styles @mdevs/ui compilés avec succès (${combined.length} octets).`
 );

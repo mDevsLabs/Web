@@ -1,10 +1,6 @@
 // @ts-nocheck
 // ---------------------------------------------------------------------------
-// PORTAGE HÔTE — copie fidèle de vibe-dms-moderation.ts (backend Val Town).
-// Transformations : imports .ts sans extension, npm:hono -> hono,
-// Deno.env -> process.env, KV SQLite remplacé par un stub (config.ts).
-// Ce code Deno n'était pas dans le périmètre de types du projet ; il est
-// exécuté tel quel par Next, sans réécriture métier.
+// BACKEND VIBE HÔTE — exécuté côté serveur Next.js (`local-app.ts`).
 // ---------------------------------------------------------------------------
 /**
  * ============================================================================
@@ -23,6 +19,7 @@ import {
   ensureDMTables,
   getDmMessageCharLimit,
   pushToUsers,
+  resolveConversationId,
 } from "./vibe-dms-core";
 import { stripHtmlTags } from "./vibe-posts-core";
 
@@ -202,6 +199,13 @@ export function registerDMModerationRoutes(
 
       const partnerId = Number(rawKey);
       if (!partnerId) return c.json({ error: "Conversation invalide." }, 400);
+      // Un nom local ne s'attache qu'à une conversation 1-à-1 qui existe
+      // réellement entre l'appelant et ce partenaire : sans cette résolution,
+      // n'importe quel identifiant créait une entrée `dm_conv_meta` fantôme.
+      const conversationId = await resolveConversationId(sql, userId, partnerId);
+      if (!conversationId) {
+        return c.json({ error: "Conversation introuvable." }, 404);
+      }
       const trimmed = customName.slice(0, 50);
       if (trimmed) {
         await sql`

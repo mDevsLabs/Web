@@ -1,6 +1,7 @@
 // Le terminal reste dans une fenêtre locale ; le web ne reçoit aucun accès PTY.
-import { existsSync } from "node:fs";
+import { existsSync, mkdirSync, writeFileSync, chmodSync, rmSync } from "node:fs";
 import { execFile } from "node:child_process";
+import os from "node:os";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 import { promisify } from "node:util";
@@ -8,7 +9,7 @@ import { app, BrowserWindow, ipcMain, shell } from "electron";
 import type { Event as ElectronEvent, IpcMainEvent, IpcMainInvokeEvent } from "electron";
 import type { IPty } from "node-pty";
 import type { CliState } from "./cli-protocol";
-import { resolveCodeApiBase, sanitizeCodeChildEnv } from "./code-launcher";
+import { resolveCodeApiBase, sanitizeCodeChildEnv } from "./cli-env";
 
 type PtyModule = typeof import("node-pty");
 let ptyModule: Promise<PtyModule> | null = null;
@@ -175,7 +176,7 @@ function quoteCommand(file: string) {
 async function spawnTerminal(
   session: CliSession,
   args: string[]
-): Promise<IPty> {
+): Promise<{ terminal: IPty; tokenFilePath: string | null }> {
   const pty = await loadPty();
   const baseEnv = sanitizeCodeChildEnv(process.env);
   const activeToken = cliSessionTokenProvider
@@ -189,8 +190,23 @@ async function spawnTerminal(
   ptyEnv.TERM = "xterm-256color";
   ptyEnv.MAI_CODE_API_BASE = apiBase;
   ptyEnv.MAI_API_BASE = apiBase;
+  // SEC-1 : le JWT n'est jamais exposé dans l'environnement PTY ; il transite
+  // par un fichier temporaire 0600 à usage unique transmis au binaire `mai`.
+  delete ptyEnv.MAI_SESSION_TOKEN;
+  let tokenFilePath: string | null = null;
   if (activeToken) {
-    ptyEnv.MAI_SESSION_TOKEN = activeToken;
+    const handoffDir = path.join(os.tmpdir(), "mai-desktop-handoff");
+    mkdirSync(handoffDir, { recursive: true, mode: 0o700 });
+    tokenFilePath = path.join(
+      handoffDir,
+      `mai-handoff-${process.pid}-${Date.now()}.tok`
+    );
+    writeFileSync(tokenFilePath, activeToken, { encoding: "utf8", mode: 0o600 });
+    try {
+      chmodSync(tokenFilePath, 0o600);
+    } catch {
+      // chmod optionnel sous Windows
+    }
   }
 
   const terminal = pty.spawn(shellPath, args, {
@@ -204,20 +220,30 @@ async function spawnTerminal(
       session.window.webContents.send("cli:data", data);
     }
   });
-  return terminal;
+  return { terminal, tokenFilePath };
 }
 
 async function launchMai(session: CliSession, mai: string, bundled: boolean) {
-  const terminal = await spawnTerminal(
+  const { terminal, tokenFilePath } = await spawnTerminal(
     session,
     windows ? ["/d", "/q"] : ["-l"]
   );
   terminal.onExit(({ exitCode }: { exitCode: number }) => {
+    if (tokenFilePath) {
+      try {
+        rmSync(tokenFilePath, { force: true });
+      } catch {
+        // Déjà effacé par le CLI après lecture
+      }
+    }
     if (session.terminal !== terminal || session.window.isDestroyed()) { return; }
     session.terminal = undefined;
     publish(session, { running: false, error: exitCode ? "Le terminal s'est fermé avec une erreur." : undefined });
   });
-  terminal.write(quoteCommand(mai) + "\r");
+  const tokenArg = tokenFilePath
+    ? ` --mai-session-token-file=${quoteCommand(tokenFilePath)}`
+    : "";
+  terminal.write(`${quoteCommand(mai)}${tokenArg}\r`);
   return publish(session, {
     bundledCli: bundled,
     running: true,

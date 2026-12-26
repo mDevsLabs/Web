@@ -1,14 +1,11 @@
 "use client";
 
-import type { UseChatHelpers } from "@ai-sdk/react";
 import { useChat } from "@ai-sdk/react";
 import { DefaultChatTransport } from "ai";
 import { usePathname, useSearchParams } from "next/navigation";
 import {
   createContext,
-  type Dispatch,
   type ReactNode,
-  type SetStateAction,
   useCallback,
   useContext,
   useEffect,
@@ -33,6 +30,10 @@ import {
 import { DEFAULT_ENABLED_TOOLS, type ToolId } from "@/lib/ai/tools/config";
 import { clearInFlightChat, markInFlightChat } from "@/lib/chat/in-flight";
 import {
+  deriveInitialChatTitle,
+  upsertChatInHistoryCache,
+} from "@/lib/chat/optimistic-history";
+import {
   GHOST_EXCLUDED_CHAT_TOOL_MESSAGE,
   isGhostExcludedChatTool,
 } from "@/lib/chat/tool-policy";
@@ -42,84 +43,18 @@ import type { Agent, Skill, Vote } from "@/lib/db/schema";
 import type { ChatMessage } from "@/lib/types";
 import { fetcher, fetchWithErrorHandlers, generateUUID } from "@/lib/utils";
 
-export type PendingProject = {
-  id: string;
-  name: string;
-  color?: string;
-  icon?: string;
-} | null;
+import {
+  type ActiveChatContextValue,
+  extractChatId,
+  type PendingProject,
+} from "./use-active-chat-types";
 
-type ActiveChatContextValue = {
-  chatId: string;
-  currentChatTitle?: string;
-  messages: ChatMessage[];
-  setMessages: UseChatHelpers<ChatMessage>["setMessages"];
-  sendMessage: UseChatHelpers<ChatMessage>["sendMessage"];
-  status: UseChatHelpers<ChatMessage>["status"];
-  stop: UseChatHelpers<ChatMessage>["stop"];
-  regenerate: UseChatHelpers<ChatMessage>["regenerate"];
-  // Régénération « truncate » (issue #46) : la suppression des messages de
-  // queue est différée côté serveur et n'a lieu qu'après la nouvelle réponse ;
-  // l'écran est restauré si la génération échoue.
-  regenerateTruncated: (params: {
-    removedMessages: ChatMessage[];
-    targetMessageId: string;
-  }) => void;
-  addToolApprovalResponse: UseChatHelpers<ChatMessage>["addToolApprovalResponse"];
-  addToolOutput: UseChatHelpers<ChatMessage>["addToolOutput"];
-  input: string;
-  setInput: Dispatch<SetStateAction<string>>;
-  visibilityType: VisibilityType;
-  isReadonly: boolean;
-  isLocked: boolean;
-  isSecure: boolean;
-  isOwner: boolean;
-  refreshChat: () => void;
-  isLoading: boolean;
-  votes: Vote[] | undefined;
-  currentModelId: string;
-  setCurrentModelId: (id: string) => void;
-  activeAgent: Agent | null;
-  setActiveAgent: (agent: Agent | null) => void;
-  clearActiveAgent: () => void;
-  // Deprecated alias for backward compat (maps to activeAgent)
-  currentModeId: string | null;
-  setCurrentModeId: (id: string | null) => void;
-  pendingProject: PendingProject;
-  setPendingProject: (p: PendingProject) => void;
-  clearPendingProject: () => void;
-  activeSkill: Skill | null;
-  setActiveSkill: (skill: Skill | null) => void;
-  clearActiveSkill: () => void;
-  pendingTools: ToolId[];
-  setPendingTools: (tools: ToolId[]) => void;
-  togglePendingTool: (tool: ToolId) => void;
-  clearPendingTools: () => void;
-  skillParamValues: Record<string, string> | null;
-  setSkillParamValues: (values: Record<string, string> | null) => void;
-  clearSkillParamValues: () => void;
-  pendingCommand: PendingCommand;
-  setPendingCommand: (command: PendingCommand) => void;
-  clearPendingCommand: () => void;
-  resetChat: () => void;
-  // Compteur de « nouvelle conversation ». `resetChat` ne fait que vider l'état
-  // Chat ; ce compteur est le signal que l'écran Agent doit écouter pour vider,
-  // lui, le sien — l'AgentStreamProvider est monté plus bas, dans SidebarInset,
-  // et n'englobe donc pas le sidebar qui déclenche le reset.
-  resetEpoch: number;
-  showCreditCardAlert: boolean;
-  setShowCreditCardAlert: Dispatch<SetStateAction<boolean>>;
-  isGhostMode: boolean;
-  setIsGhostMode: Dispatch<SetStateAction<boolean>>;
-  toggleGhostMode: () => void;
-};
+export type {
+  ActiveChatContextValue,
+  PendingProject,
+} from "./use-active-chat-types";
 
 const ActiveChatContext = createContext<ActiveChatContextValue | null>(null);
-
-function extractChatId(pathname: string): string | null {
-  const match = pathname.match(/\/chat\/([^/]+)/);
-  return match ? match[1] : null;
-}
 
 export function ActiveChatProvider({
   children,
@@ -523,6 +458,12 @@ export function ActiveChatProvider({
 
   const [input, setInput] = useState("");
   const [showCreditCardAlert, setShowCreditCardAlert] = useState(false);
+  const [chatError, setChatError] = useState<{
+    code?: string;
+    isQuotaOrLimit: boolean;
+    message: string;
+  } | null>(null);
+  const clearChatError = useCallback(() => setChatError(null), []);
   // Signal d'exception du brouillon partagé : la bascule Chat ⇄ Agent passe
   // aussi par un changement de `chatId`, et ce changement ne doit pas être
   // confondu avec un changement de conversation. Voir l'effet plus bas.
@@ -534,6 +475,8 @@ export function ActiveChatProvider({
     mutate: mutateChat,
   } = useSWR(isNewChat ? null : apiEndpoints.messagesForChat(chatId), fetcher, {
     revalidateOnFocus: false,
+    shouldRetryOnError: (error) =>
+      (error as { status?: number } | undefined)?.status !== 404,
   });
 
   // Régénération truncate : les messages retirés de l'écran sont gardés ici
@@ -560,7 +503,7 @@ export function ActiveChatProvider({
   const {
     messages,
     setMessages,
-    sendMessage,
+    sendMessage: rawSendMessage,
     status,
     stop,
     regenerate,
@@ -627,7 +570,28 @@ export function ActiveChatProvider({
       if (error.message?.includes("AI Gateway requires a valid credit card")) {
         setShowCreditCardAlert(true);
       } else {
-        toast.error(getAiErrorMessage(error));
+        const message = getAiErrorMessage(error);
+        const errorRecord = error as unknown as {
+          apiCode?: unknown;
+          type?: unknown;
+        };
+        const rawCode =
+          typeof errorRecord?.apiCode === "string"
+            ? errorRecord.apiCode
+            : typeof errorRecord?.type === "string"
+              ? errorRecord.type
+              : undefined;
+        const isQuotaOrLimit =
+          rawCode === "quota_exceeded" ||
+          rawCode === "rate_limited" ||
+          rawCode === "rate_limit" ||
+          /quota|limite|trop de requêtes/i.test(message);
+        setChatError({
+          code: rawCode,
+          isQuotaOrLimit,
+          message,
+        });
+        toast.error(message);
       }
     },
     onFinish: () => {
@@ -758,6 +722,9 @@ export function ActiveChatProvider({
   });
 
   useEffect(() => {
+    if (status === "submitted") {
+      setChatError(null);
+    }
     if (status === "submitted" || status === "ready" || status === "error") {
       setWaitingStatus(undefined);
     }
@@ -873,6 +840,41 @@ export function ActiveChatProvider({
     }
   }, [chatData, isNewChat]);
 
+  const sendMessage = useCallback<typeof rawSendMessage>(
+    (messageArg, optionsArg) => {
+      if (!isGhostModeRef.current && isNewChat && messageArg) {
+        const parts =
+          "parts" in messageArg && Array.isArray(messageArg.parts)
+            ? messageArg.parts
+            : [];
+        const firstText = parts
+          .filter(
+            (p): p is { text: string; type: "text" } =>
+              Boolean(p) &&
+              typeof p === "object" &&
+              (p as { type?: unknown }).type === "text" &&
+              typeof (p as { text?: unknown }).text === "string"
+          )
+          .map((p) => p.text)
+          .join(" ")
+          .trim();
+        const fallbackText =
+          "text" in messageArg && typeof messageArg.text === "string"
+            ? messageArg.text
+            : "";
+        upsertChatInHistoryCache(mutate, {
+          id: chatIdRef.current,
+          mode: "chat",
+          projectId: pendingProjectRef.current?.id ?? null,
+          title: deriveInitialChatTitle(firstText || fallbackText),
+          visibility,
+        });
+      }
+      return rawSendMessage(messageArg, optionsArg);
+    },
+    [isNewChat, mutate, rawSendMessage, visibility]
+  );
+
   const hasAppendedQueryRef = useRef(false);
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
@@ -910,14 +912,23 @@ export function ActiveChatProvider({
     ({
       removedMessages,
       targetMessageId,
+      variant,
     }: {
       removedMessages: ChatMessage[];
       targetMessageId: string;
+      variant?: "default" | "shorter" | "longer";
     }) => {
       pendingTruncationRef.current = { chatId, removed: removedMessages };
       // Le serveur ne supprimera les messages de queue qu'après le succès de la
       // nouvelle réponse (truncateAfterMessageId) ; onError restaure l'écran.
-      regenerate({ body: { truncateAfterMessageId: targetMessageId } });
+      regenerate({
+        body: {
+          ...(variant && variant !== "default"
+            ? { regenerateVariant: variant }
+            : {}),
+          truncateAfterMessageId: targetMessageId,
+        },
+      });
     },
     [chatId, regenerate]
   );
@@ -927,7 +938,11 @@ export function ActiveChatProvider({
       ? `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/api/vote?chatId=${chatId}`
       : null,
     fetcher,
-    { revalidateOnFocus: false }
+    {
+      revalidateOnFocus: false,
+      shouldRetryOnError: (error) =>
+        (error as { status?: number } | undefined)?.status !== 404,
+    }
   );
 
   const value = useMemo<ActiveChatContextValue>(
@@ -936,8 +951,10 @@ export function ActiveChatProvider({
       activeSkill,
       addToolApprovalResponse,
       addToolOutput,
+      chatError,
       chatId,
       clearActiveAgent,
+      clearChatError,
       clearActiveSkill,
       clearPendingCommand,
       clearPendingProject,
@@ -985,6 +1002,8 @@ export function ActiveChatProvider({
     }),
     [
       chatId,
+      chatError,
+      clearChatError,
       messages,
       setMessages,
       sendMessage,

@@ -1,16 +1,21 @@
 import { z } from "zod";
+import { BODY_LIMITS, readBoundedJsonBody } from "@/lib/api/bounded-body";
 import {
   errorResponse,
   logError,
   zodIssuesMessage,
 } from "@/lib/api/error-response";
-import { enforceChatRateLimit } from "@/lib/chat/auth";
+import {
+  enforceChatRateLimit,
+  resolveEffectiveUserTier,
+} from "@/lib/chat/auth";
 import { requireCodeBearerUser } from "@/lib/code/auth-bearer";
 import {
   buildCodeSkillsSnapshot,
   removeCodeSkillTemplate,
   toggleCodeSkillTemplate,
 } from "@/lib/code/skills";
+import { ChatbotError } from "@/lib/errors";
 
 const patchSkillSchema = z.object({
   isEnabled: z.boolean(),
@@ -29,14 +34,34 @@ export async function PATCH(
   const { id } = await params;
 
   try {
-    await enforceChatRateLimit(request, auth.userId);
-    const json = await request.json();
+    try {
+      await enforceChatRateLimit(request, auth.userId);
+    } catch (rateError) {
+      if (
+        !(rateError instanceof ChatbotError && rateError.type === "offline")
+      ) {
+        throw rateError;
+      }
+    }
+    const bodyResult = await readBoundedJsonBody(
+      request,
+      BODY_LIMITS.STANDARD_CRUD
+    );
+    if (!bodyResult.ok) {
+      return bodyResult.response;
+    }
+    const json = bodyResult.data;
     const parsed = patchSkillSchema.parse(json);
+
+    const tierResult = await resolveEffectiveUserTier(auth.user);
+    if (!tierResult.ok) {
+      return tierResult.response;
+    }
 
     const updated = await toggleCodeSkillTemplate({
       id,
       isEnabled: parsed.isEnabled,
-      tier: auth.user.tier,
+      tier: tierResult.tier,
       userId: auth.userId,
     });
     if (!updated.ok) {
@@ -44,7 +69,7 @@ export async function PATCH(
     }
 
     const snapshot = await buildCodeSkillsSnapshot({
-      tier: auth.user.tier,
+      tier: tierResult.tier,
       userId: auth.userId,
     });
     return Response.json(
@@ -58,6 +83,9 @@ export async function PATCH(
       { headers: { "Cache-Control": "no-store" }, status: 200 }
     );
   } catch (error) {
+    if (error instanceof ChatbotError) {
+      return error.toResponse();
+    }
     if (error instanceof z.ZodError) {
       return errorResponse("invalid_request", {
         message: zodIssuesMessage(error),
@@ -81,14 +109,27 @@ export async function DELETE(
   const { id } = await params;
 
   try {
-    await enforceChatRateLimit(request, auth.userId);
+    try {
+      await enforceChatRateLimit(request, auth.userId);
+    } catch (rateError) {
+      if (
+        !(rateError instanceof ChatbotError && rateError.type === "offline")
+      ) {
+        throw rateError;
+      }
+    }
     const removed = await removeCodeSkillTemplate({ id, userId: auth.userId });
     if (!removed.ok) {
       return errorResponse(removed.code, { message: removed.message });
     }
 
+    const tierResult = await resolveEffectiveUserTier(auth.user);
+    if (!tierResult.ok) {
+      return tierResult.response;
+    }
+
     const snapshot = await buildCodeSkillsSnapshot({
-      tier: auth.user.tier,
+      tier: tierResult.tier,
       userId: auth.userId,
     });
     return Response.json(snapshot, {
@@ -96,6 +137,9 @@ export async function DELETE(
       status: 200,
     });
   } catch (error) {
+    if (error instanceof ChatbotError) {
+      return error.toResponse();
+    }
     logError(`DELETE /api/code/skill-templates/${id}`, error);
     return errorResponse("internal_error");
   }

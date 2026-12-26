@@ -1,10 +1,6 @@
 // @ts-nocheck
 // ---------------------------------------------------------------------------
-// PORTAGE HÔTE — copie fidèle de vibe-dms-conversations.ts (backend Val Town).
-// Transformations : imports .ts sans extension, npm:hono -> hono,
-// Deno.env -> process.env, KV SQLite remplacé par un stub (config.ts).
-// Ce code Deno n'était pas dans le périmètre de types du projet ; il est
-// exécuté tel quel par Next, sans réécriture métier.
+// BACKEND VIBE HÔTE — exécuté côté serveur Next.js (`local-app.ts`).
 // ---------------------------------------------------------------------------
 /**
  * ============================================================================
@@ -20,6 +16,7 @@ import { extractToken, getDb, rateLimitShared, verifyToken } from "./config";
 import { pushRealtimeEvent } from "./realtime";
 import { ensureBooksTables } from "./vibe-books";
 import type { RegisterMultiFn } from "./vibe-common";
+import { canViewPost } from "./vibe-posts-core";
 import {
   assertDmRecipientAllowed,
   attachDMAttachedPosts,
@@ -345,8 +342,8 @@ export function registerDMDirectRoutes(
           }
         } catch {}
 
-        // Publications jointes (conversations de Livre): carte cliquable côté client
-        await attachDMAttachedPosts(sql, messages);
+        // Publications jointes (conversations de Livre): carte cliquable filtrée pour le lecteur
+        await attachDMAttachedPosts(sql, messages, userId);
 
         // Marquer comme lu: ajoute mon id dans read_by des messages des autres
         try {
@@ -569,6 +566,12 @@ export function registerDMDirectRoutes(
               400
             );
           }
+          if (!(await canViewPost(userId, rawAttached))) {
+            return c.json(
+              { error: "Publication inaccessible." },
+              403
+            );
+          }
           validAttachedPostId = rawAttached;
         }
 
@@ -657,9 +660,9 @@ export function registerDMDirectRoutes(
             .slice(0, 120)}, last_message_at = NOW()
           WHERE id = ${groupId}::uuid
         `;
-        // Infos de la publication jointe (diffusées aux membres pour la carte cliquable)
+        // Infos de la publication jointe (filtrées par destinataire pour la carte cliquable)
         const attachedPost = validAttachedPostId
-          ? await fetchDMAttachedPost(sql, validAttachedPostId)
+          ? await fetchDMAttachedPost(sql, validAttachedPostId, userId)
           : null;
         // Notification: urgente pour @tous / @user, normale sinon (hors expéditeur)
         const senderInfo = await sql`
@@ -667,6 +670,9 @@ export function registerDMDirectRoutes(
         `;
         for (const mid of memberIds) {
           if (mid === userId) continue;
+          const recipientAttachedPost = validAttachedPostId
+            ? await fetchDMAttachedPost(sql, validAttachedPostId, mid)
+            : null;
           const mentioned =
             isUrgentAll ||
             urgentUsernames.some((u: any) => Number(u.id) === mid);
@@ -686,7 +692,7 @@ export function registerDMDirectRoutes(
             await pushRealtimeEvent(mid, "dm_message", {
               ...msg[0],
               ...(replyPreview || {}),
-              attached_post: attachedPost,
+              attached_post: recipientAttachedPost,
               conversation_id: groupId,
               sender_display_name: senderInfo[0]?.display_name || null,
               sender_username: senderInfo[0]?.username || null,

@@ -7,9 +7,10 @@ import {
   DOCUMENT_EXPORT_MIME,
   markdownToDocx,
   markdownToHtml,
+  markdownToPdf,
 } from "@/lib/export/document-export";
 
-const ALLOWED_FORMATS = ["html", "md", "docx"] as const;
+const ALLOWED_FORMATS = ["html", "md", "docx", "pdf"] as const;
 type ExportFormat = (typeof ALLOWED_FORMATS)[number];
 
 /**
@@ -29,7 +30,7 @@ export async function GET(request: Request) {
   if (!id) {
     return new ChatbotError(
       "bad_request:api",
-      "Parameter id is required."
+      "Le paramètre id est requis."
     ).toResponse();
   }
 
@@ -39,7 +40,7 @@ export async function GET(request: Request) {
   if (!format) {
     return new ChatbotError(
       "bad_request:api",
-      `Invalid format. Allowed: ${ALLOWED_FORMATS.join(", ")}.`
+      `Format invalide. Formats autorisés : ${ALLOWED_FORMATS.join(", ")}.`
     ).toResponse();
   }
 
@@ -88,11 +89,22 @@ export async function GET(request: Request) {
     });
   }
 
+  if (format === "pdf") {
+    const bytes = await markdownToPdf(content, title);
+    return new Response(bytes as unknown as BodyInit, {
+      headers: {
+        "Content-Disposition": `attachment; filename="${buildExportFilename(title, "pdf")}"`,
+        "Content-Type": DOCUMENT_EXPORT_MIME.pdf,
+      },
+      status: 200,
+    });
+  }
+
   // DOCX : seulement si le contenu s'y prête (documents textuels).
   if (doc.kind !== "text") {
     return new ChatbotError(
       "bad_request:api",
-      "DOCX export is only available for text artifacts."
+      "L'export DOCX est uniquement disponible pour les documents textuels."
     ).toResponse();
   }
 

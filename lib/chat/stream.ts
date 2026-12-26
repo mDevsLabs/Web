@@ -10,6 +10,7 @@ import { generateTitleFromConversation } from "@/app/(chat)/actions";
 import { readReasoningTokens, resolveBillableTotal } from "@/lib/agent/usage";
 import type { ReasoningDetailsSink } from "@/lib/ai/reasoning-details";
 import { createReasoningChunkWriter } from "@/lib/ai/reasoning-stream";
+import { getRegenerateVariantInstruction } from "@/lib/ai/regenerate-variant";
 import {
   normalizeReasoningLevel,
   type ReasoningLevel,
@@ -49,6 +50,7 @@ import { toolKindFor } from "@/lib/prompts/capabilities";
 import { buildChatSystemPrompt } from "@/lib/prompts/chat";
 import type { ChatMessage } from "@/lib/types";
 import { generateUUID, getTextFromMessage } from "@/lib/utils";
+import { VOICE_MODE_SYSTEM_INSTRUCTION } from "@/lib/voice/text-chunker";
 
 export type ChatStreamParams = {
   ctx: ChatRequestContext;
@@ -78,6 +80,14 @@ export type ChatStreamParams = {
   reasoningEffort?: ReasoningLevel | null;
   /** Collecteur branché sur le flux du provider (voir `lib/ai/providers.ts`). */
   reasoningSink?: ReasoningDetailsSink;
+  /** Consigne d'oralité naturelle (appel vocal temps réel). */
+  voiceMode?: boolean;
+  /** Réservation atomique du quota hebdomadaire (C-19). */
+  quotaReservation?: {
+    markCommitted: () => void;
+    release: () => Promise<void>;
+    reservedTokens: number;
+  };
 };
 
 /**
@@ -119,11 +129,27 @@ export function createChatStream(params: ChatStreamParams) {
     reasoningEffort,
     reasoningSupported,
     reasoningSink,
+    quotaReservation,
+    voiceMode,
   } = params;
 
   return createUIMessageStream({
     execute: async ({ writer: dataStream }) => {
       let hasModelActivity = false;
+
+      // Notifie immédiatement la barre latérale dès la création de la
+      // conversation en base (avant le premier token LLM).
+      if (ctx.initialChatTitle && !ctx.isGhostMode) {
+        dataStream.write({
+          data: {
+            id: ctx.id,
+            mode: ctx.mode ?? "chat",
+            title: ctx.initialChatTitle,
+          },
+          transient: true,
+          type: "data-chat-created",
+        });
+      }
 
       const markModelActive = () => {
         if (hasModelActivity) {
@@ -169,7 +195,7 @@ export function createChatStream(params: ChatStreamParams) {
       }
 
       const usageEventKey = `chat:${ctx.id}:${ctx.message?.id ?? ctx.uiMessages.at(-1)?.id ?? `len-${ctx.uiMessages.length}`}:${ctx.chatModel}`;
-      const instructions = buildChatSystemPrompt({
+      const baseInstructions = buildChatSystemPrompt({
         addendum: effectiveAddendum || null,
         artifactsAvailable: hasArtifactChatTool(
           visibleTools.map((tool) => tool.id)
@@ -200,6 +226,16 @@ export function createChatStream(params: ChatStreamParams) {
         },
         requestHints: ctx.requestHints ?? null,
       });
+      const variantInstruction = getRegenerateVariantInstruction(
+        ctx.regenerateVariant
+      );
+      const instructions = [
+        baseInstructions,
+        voiceMode ? VOICE_MODE_SYSTEM_INSTRUCTION : null,
+        variantInstruction,
+      ]
+        .filter(Boolean)
+        .join("\n\n");
 
       const result = streamText({
         // `chatModelToolParams` type les outils en `unknown` : le SDK attend
@@ -250,6 +286,7 @@ export function createChatStream(params: ChatStreamParams) {
         },
         onError({ error }) {
           reasoningWriter?.finish();
+          void quotaReservation?.release();
           console.error(
             `[chat-stream] streamText error chatId=${ctx.id} model=${ctx.chatModel}:`,
             error
@@ -267,7 +304,12 @@ export function createChatStream(params: ChatStreamParams) {
             // venir d'une conversation pas encore écrite.
             chatMode:
               ctx.chat?.mode ??
-              (ctx.selectedChatMode as "chat" | "agent" | undefined) ??
+              (ctx.selectedChatMode as
+                | "chat"
+                | "agent"
+                | "plan"
+                | "may"
+                | undefined) ??
               "chat",
             chatModel: ctx.chatModel,
             chatProjectId:
@@ -275,6 +317,7 @@ export function createChatStream(params: ChatStreamParams) {
             dataStream,
             email: ctx.userEmail,
             isGhostMode: ctx.isGhostMode,
+            quotaReservation,
             usage: usage as any,
             usageEventKey,
             userId: ctx.userId,
@@ -370,11 +413,13 @@ export function createChatStream(params: ChatStreamParams) {
     },
     generateId: generateUUID,
     onEnd: async ({ messages: finishedMessages, outcome }) => {
+      await quotaReservation?.release();
       await persistStreamEnd(ctx, finishedMessages as ChatMessage[], {
         outcomeStatus: outcome.status,
       });
     },
     onError: (error) => {
+      void quotaReservation?.release();
       console.error("Erreur Stream AI:", error);
       return formatChatStreamError(error);
     },
@@ -386,11 +431,16 @@ async function handleTokenAccounting(params: {
   dataStream: any;
   usage: any;
   chatId: string;
-  chatMode: "chat" | "agent";
+  chatMode: "chat" | "agent" | "plan" | "may";
   chatProjectId: string | null;
   chatModel: string;
   email: string;
   isGhostMode: boolean;
+  quotaReservation?: {
+    markCommitted: () => void;
+    release: () => Promise<void>;
+    reservedTokens: number;
+  };
   usageEventKey: string;
   userId: string;
 }): Promise<void> {
@@ -403,6 +453,7 @@ async function handleTokenAccounting(params: {
     chatModel,
     email,
     isGhostMode,
+    quotaReservation,
     usageEventKey,
     userId,
   } = params;
@@ -432,10 +483,12 @@ async function handleTokenAccounting(params: {
       model: chatModel,
       outputTokens,
       reasoningTokens,
+      reservedTokens: quotaReservation?.reservedTokens,
       totalTokens,
       userEmail: email,
       userId,
     });
+    quotaReservation?.markCommitted();
 
     // 3. Diffusion en direct au client via le flux
     try {
@@ -454,6 +507,8 @@ async function handleTokenAccounting(params: {
       // Repli volontaire : flux déjà fermé côté client — tracé pour diagnostic.
       console.warn("Écriture data-usage impossible (flux fermé ?):", streamErr);
     }
+  } else {
+    await quotaReservation?.release();
   }
 }
 

@@ -10,7 +10,7 @@ export default function AuthLayout({
 }) {
   return (
     <div className="flex h-dvh w-screen bg-sidebar">
-      <div className="flex w-full flex-col bg-background p-8 xl:w-[540px] xl:shrink-0 xl:rounded-r-2xl xl:border-r xl:border-border/40 md:p-16">
+      <div className="flex w-full flex-col overflow-y-auto bg-background p-8 xl:w-[540px] xl:shrink-0 xl:rounded-r-2xl xl:border-r xl:border-border/40 md:p-12">
         <Link
           className="inline-flex w-fit items-center gap-2 rounded-lg text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
           href="/site"

@@ -1,54 +1,41 @@
-# Invariants d'exploitation (document interne)
+# Invariants d'exploitation
 
-> Ce fichier n'est pas de la documentation produit. Il décrit des paramètres
-> d'infrastructure dont la connaissance facilite une attaque ou un déni de
-> service. Il reste versionné avec le dépôt, mais n'est pas publié par le site
-> ni par l'application.
+> Document d'invariants applicatifs. Conformément aux règles de confidentialité
+> du dépôt, aucun détail sensible d'infrastructure (fournisseurs, dimensionnement,
+> adresses internes, topologie réseau ou moteurs sous-jacents) n'est consigné ici.
 
-## 1. Neon
+## 1. Bypass cron local
 
-- Projet : `ep-old-fog`, offre gratuite (100 CU-hours/mois).
-- Compute : 0,25 CU, auto-suspend après 5 minutes d'inactivité.
-- Toute requête SQL isolée prolonge la fenêtre d'activité d'au moins 5 minutes.
-  C'est la raison des règles « ne pas réveiller Neon » d'AGENTS.md §10.
-- Le pooler et le driver HTTP sont décrits dans
-  `lib/db/queries/connection.ts` et `lib/vibe/server/db.ts`.
-
-## 2. Bypass cron local
-
-Les routes `app/api/cron/**` sont fail-closed (`lib/security/cron-auth.ts`).
-Le bypass local n'est autorisé que si **deux** conditions sont réunies :
+Les routes `app/api/cron/**` sont strictement fermées par défaut
+(`lib/security/cron-auth.ts`). Le contournement local n'est autorisé que si
+**deux** conditions sont réunies :
 
 1. `ALLOW_LOCAL_CRON_BYPASS=true` ;
 2. l'hôte de la requête est une boucle locale (`localhost`, `127.0.0.1`, `::1`).
 
-Sans `CRON_SECRET`, tout environnement déployé (`NODE_ENV=production`,
-`VERCEL*`, `CI`, `STAGING`) refuse. Ne jamais activer le bypass sur un
-environnement partagé.
+Sans `CRON_SECRET`, tout environnement déployé refuse les appels. Ne jamais
+activer le contournement sur un environnement partagé.
 
-## 3. Topologie proxy
+## 2. Résolution d'adresse client (`TRUSTED_PROXY_COUNT`)
 
 `getClientIp` (`lib/net/client-ip.ts`) lit la k-ième entrée de
 `x-forwarded-for` en partant de la fin, avec `k = TRUSTED_PROXY_COUNT`
 (entier ≥ 1, défaut `1`).
 
-- Vercel ajoute une entrée : garder `1`.
-- Derrière Nginx seul : `1`.
-- Derrière Cloudflare **puis** Nginx : `2`.
+Un compteur trop petit regroupe plusieurs clients dans le même quota de débit ;
+un compteur trop grand lit une entrée forgée par le client. En cas d'en-tête
+invalide ou trop court, le mécanisme se replie en mode fermé sur `x-real-ip`
+puis `unknown`.
 
-Un compteur trop petit fait partager un seau de rate-limit à tous les clients
-(ou lit l'IP d'un proxy) ; un compteur trop grand lit une entrée forgée par le
-client. Le décalage est fail-closed : entrée non-IP ou liste trop courte ⇒
-repli sur `x-real-ip`, puis `unknown`.
+## 3. Variables obligatoires en production
 
-## 4. Variables obligatoires en production
-
-| Variable | Rôle | Conséquence si absente |
+| Variable | Rôle applicatif | Conséquence si absente |
 |---|---|---|
-| `DATABASE_URL` | Postgres Neon | application inutilisable |
-| `REDIS_URL` | révocation de session, rate-limit partagé | jetons révoqués acceptés jusqu'à expiration ; limites multipliées par le nombre d'instances |
-| `MAI_JWT_SECRET` | signature HS256 des sessions | sessions non vérifiables ; le proxy retombe sur le contrôle structurel |
-| `CRON_SECRET` | authentification des ticks | routes cron refusées (fail-closed) |
-| `MCP_ENCRYPTION_KEY` | coffre de secrets (intégrations, MCP) | connexions illisibles, « coffre non configuré » |
+| `DATABASE_URL` | Stockage persistant principal | Application inutilisable |
+| `REDIS_URL` | Révocation distribuée des sessions et limitation de débit partagée | Jetons révoqués acceptés jusqu'à expiration ; limites non partagées |
+| `MAI_JWT_SECRET` | Signature HS256 des sessions | Sessions non vérifiables en chemin rapide |
+| `CRON_SECRET` | Authentification des tâches planifiées | Routes planifiées refusées |
+| `MCP_ENCRYPTION_KEY` | Coffre de chiffrement des secrets (intégrations et MCP) | Connexions illisibles, coffre non configuré |
 
-Vérifier ces variables dans le **même environnement** que l'application Next.
+Toutes ces variables doivent être définies dans le même environnement d'exécution
+que l'application.

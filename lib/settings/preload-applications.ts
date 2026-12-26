@@ -15,7 +15,6 @@ export const VIBE_CIRCLE_KEY = "applications:vibe-circle";
 export function preloadApplicationSettings() {
   preload("/api/user/preferences", fetcher);
   preload("/api/models/speech", fetcher);
-  preload("/api/blackline/settings", fetcher);
   preload("/api/quizzly/resume", fetcher);
   preload(VIBE_SETTINGS_KEY, () => ApiService.getSettings());
   preload(VIBE_CIRCLE_KEY, () => ApiService.getCircle());

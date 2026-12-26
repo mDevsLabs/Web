@@ -217,13 +217,13 @@ export function buildUpstreamConflictPrompt(input: {
 }): string {
   const activeConflicts = input.conflicts.filter((file) => file.status === "conflicted")
   const headerLines = [
-    "# Résolution de conflits Git — Synchronisation upstream → mAI Code",
+    "# Résolution de conflits Git — Synchronisation upstream → mAICLI",
     "",
     `- **Dépôt** : \`${input.repoDir}\` (branche \`${input.branch}\`)`,
     `- **Amont (upstream)** : \`${input.upstreamRepo}\` → \`${input.targetRef}\`${input.upstreamTag ? ` (base actuelle : \`${input.upstreamTag}\`)` : ""}`,
     `- **Fichiers en conflit** : ${activeConflicts.length}`,
     "",
-    "## Invariants obligatoires de mAI Code (à préserver absolument)",
+    "## Invariants obligatoires de mAICLI (à préserver absolument)",
     "1. **Identité et fournisseur souverain uniquement** : ne réintroduire aucune marque ni aucun fournisseur IA ou authentification tierce amont hors mAI.",
     "2. **Interface et CLI en français (`fr`)** : conserver toutes les traductions françaises (`packages/ui`, `packages/app`, `packages/gui-plugins`, `packages/cli`, `packages/tui`, `packages/desktop`) sans régression vers l’anglais.",
     "3. **Aucune version mobile dans `apps/code/packages/*`** : ignorer ou supprimer tout composant/vue/test `mobile` réintroduit par upstream dans `apps/code/packages/*`.",
@@ -275,7 +275,7 @@ export function buildUpstreamConflictPrompt(input: {
 
   const footer = [
     "## Plan d’action attendu",
-    "1. Pour chaque fichier listé ci-dessus, réconcilie les améliorations fonctionnelles d’`upstream` en conservant strictement les invariants `mAI Code`.",
+    "1. Pour chaque fichier listé ci-dessus, réconcilie les améliorations fonctionnelles d’`upstream` en conservant strictement les invariants `mAICLI`.",
     "2. Supprime tous les marqueurs de conflit (`<<<<<<<`, `=======`, `>>>>>>>`) puis indexe chaque fichier résolu avec `git add <fichier>`.",
     ...(commandList ? ["3. Exécute les vérifications suivantes avant de conclure :", commandList] : []),
   ]

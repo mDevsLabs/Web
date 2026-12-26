@@ -2477,7 +2477,7 @@ test("direct model panel keeps native V2 light search and options readable on a 
     expect(frame).toContain("GPT-5")
     expect(frame).toContain("actuel")
     expect(frame).toContain("GPT Free")
-    expect(frame).toContain("Gratuit")
+    expect(frame).toContain("gpt-free")
     expect(frame).not.toContain("┌")
     expect(frame).not.toContain("┃")
     expect(frame).not.toContain("Old Model")

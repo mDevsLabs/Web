@@ -1,7 +1,7 @@
 # `ui` — `@mdevs/mai-ui`
 
 Design system de mAI Code : composants, jetons, styles, mouvement, icônes et
-dictionnaire anglais. Utilisé par l'application, `session-ui` et les greffons.
+dictionnaire anglais. Utilisé par les greffons.
 
 |                |                                            |
 | -------------- | ------------------------------------------ |
@@ -56,5 +56,3 @@ bun run build
 - Les fichiers `*.lab.tsx` sont des ateliers, exclus de la publication.
 
 ## Voir aussi
-
-- [`app.md`](app.md), [`session-ui.md`](session-ui.md), [`gui-plugins.md`](gui-plugins.md)

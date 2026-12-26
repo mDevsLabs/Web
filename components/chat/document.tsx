@@ -10,13 +10,13 @@ const getActionText = (
 ) => {
   switch (type) {
     case "create":
-      return tense === "present" ? "Creating" : "Created";
+      return tense === "present" ? "Création de" : "Créé :";
     case "update":
-      return tense === "present" ? "Updating" : "Updated";
+      return tense === "present" ? "Mise à jour de" : "Mis à jour :";
     case "request-suggestions":
       return tense === "present"
-        ? "Adding suggestions"
-        : "Added suggestions to";
+        ? "Ajout de suggestions pour"
+        : "Suggestions ajoutées pour";
     default:
       return null;
   }
@@ -38,7 +38,7 @@ function PureDocumentToolResult({
     (event: React.MouseEvent<HTMLButtonElement>) => {
       if (isReadonly) {
         toast.error(
-          "Viewing files in shared chats is currently not supported."
+          "L'affichage des fichiers dans les conversations partagées n'est pas pris en charge pour le moment."
         );
         return;
       }
@@ -108,7 +108,7 @@ function PureDocumentToolCall({
     (event: React.MouseEvent<HTMLButtonElement>) => {
       if (isReadonly) {
         toast.error(
-          "Viewing files in shared chats is currently not supported."
+          "L'affichage des fichiers dans les conversations partagées n'est pas pris en charge pour le moment."
         );
         return;
       }
@@ -155,7 +155,7 @@ function PureDocumentToolCall({
               : type === "update" && "description" in args
                 ? `"${args.description}"`
                 : type === "request-suggestions"
-                  ? "for document"
+                  ? "le document"
                   : ""
           }`}
         </div>

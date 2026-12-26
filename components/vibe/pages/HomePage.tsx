@@ -10,6 +10,7 @@ import {
   AlertCircleIcon as AlertCircle,
   ArrowUpIcon as ArrowUp,
   PenSquareIcon as PenSquare,
+  RefreshCwIcon as RefreshCw,
   TrendingUpIcon as TrendingUp,
   XIcon as X,
 } from "@mdevs/icons";
@@ -257,14 +258,16 @@ export const HomePage: React.FC<HomePageProps> = ({
   };
 
   return (
-    <div className="flex-1 min-h-screen border-r border-zinc-800 bg-black pb-8 select-none">
+    <div className="flex-1 min-h-dvh border-r border-zinc-800 bg-black pb-8 select-none">
       {/* Pull-to-refresh (mobile) */}
       {(pullDistance > 0 || isRefreshing) && (
         <div
           className="flex justify-center items-center overflow-hidden transition-[height]"
           style={{ height: isRefreshing ? 44 : pullDistance }}
         >
-          <RefreshIcon spinning={isRefreshing || pullDistance >= 60} />
+          <RefreshCw
+            className={`w-4 h-4 ${isRefreshing || pullDistance >= 60 ? "animate-spin" : ""}`}
+          />
         </div>
       )}
 
@@ -301,7 +304,9 @@ export const HomePage: React.FC<HomePageProps> = ({
             }}
             title="Rafraîchir le flux"
           >
-            <RefreshIcon spinning={isLoading} />
+            <RefreshCw
+              className={`w-4 h-4 ${isLoading ? "animate-spin" : ""}`}
+            />
           </button>
         </div>
 
@@ -526,18 +531,3 @@ export const HomePage: React.FC<HomePageProps> = ({
     </div>
   );
 };
-
-const RefreshIcon: React.FC<{ spinning?: boolean }> = ({ spinning }) => (
-  <svg
-    className={`w-4 h-4 ${spinning ? "animate-spin" : ""}`}
-    fill="none"
-    stroke="currentColor"
-    strokeLinecap="round"
-    strokeLinejoin="round"
-    strokeWidth="2"
-    viewBox="0 0 24 24"
-  >
-    <path d="M21 12a9 9 0 1 1-2.64-6.36" />
-    <path d="M21 3v6h-6" />
-  </svg>
-);

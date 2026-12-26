@@ -6,31 +6,74 @@ import net from "node:net"
 export * as PortOwner from "./port-owner"
 
 // Best effort: names the process listening on a TCP port so a failed bind can say who holds it.
-// Windows has no cheap equivalent of lsof, so it keeps the generic message.
 export const describe = Effect.fnUntraced(function* (
   port: number,
   hostname?: string,
   timeout: Duration.Input = "1 second",
 ) {
-  if (process.platform === "win32") return undefined
-  const appProcess = yield* AppProcess.Service
-  const run = (command: string, args: ReadonlyArray<string>) =>
-    appProcess
-      .run(ChildProcess.make(command, args, { stdin: "ignore", killSignal: "SIGKILL" }), {
-        timeout,
-        maxOutputBytes: 4096,
-      })
-      .pipe(
-        Effect.map((result) => (result.exitCode === 0 ? result.stdout.toString("utf8").trim() : "")),
-        Effect.orElseSucceed(() => ""),
-      )
-  const pid = listeners(yield* run("lsof", ["-nP", `-iTCP:${port}`, "-sTCP:LISTEN", "-Fpn"])).find((listener) =>
-    matches(listener.address, hostname),
+  if (process.platform === "win32") {
+    const pid = windowsListeners(yield* run("netstat", ["-ano"], timeout)).find(
+      (listener) => listener.port === String(port) && matches(listener.address, hostname),
+    )?.pid
+    if (pid === undefined) return undefined
+    const image = (yield* run("tasklist", ["/FI", `PID eq ${pid}`, "/FO", "CSV", "/NH"], timeout)).match(/^"([^"]+)"/)
+    return image ? `PID ${pid} (${image[1]})` : `PID ${pid}`
+  }
+  const pid = listeners(yield* run("lsof", ["-nP", `-iTCP:${port}`, "-sTCP:LISTEN", "-Fpn"], timeout)).find(
+    (listener) => matches(listener.address, hostname),
   )?.pid
   if (pid === undefined) return undefined
-  const command = (yield* run("ps", ["-o", "command=", "-p", pid])).replace(/\s+/g, " ")
+  const command = (yield* run("ps", ["-o", "command=", "-p", pid], timeout)).replace(/\s+/g, " ")
   if (!command) return `PID ${pid}`
   return `PID ${pid} (${command.length > 200 ? command.slice(0, 199) + "…" : command})`
+})
+
+// Windows refuses to bind a port in one of its excluded ranges (Hyper-V, WinNAT, WSL), and Bun reports that as
+// EADDRINUSE, so a reserved port looks like one another process holds. Returns the range, like "19405-19504".
+export const reserved = Effect.fnUntraced(function* (
+  port: number,
+  hostname?: string,
+  timeout: Duration.Input = "1 second",
+) {
+  if (process.platform !== "win32") return undefined
+  const family = net.isIPv6(hostname?.replace(/^\[(.*)\]$/, "$1") ?? "") ? "ipv6" : "ipv4"
+  const output = yield* run("netsh", ["interface", family, "show", "excludedportrange", "protocol=tcp"], timeout)
+  // Match only the rows of numbers: netsh localizes its headings.
+  const range = output
+    .split("\n")
+    .map((line) => line.match(/^\s*(\d+)\s+(\d+)(?:\s+\*)?\s*$/))
+    .find((row) => row !== null && Number(row[1]) <= port && port <= Number(row[2]))
+  if (!range) return undefined
+  return range[1] === range[2] ? range[1] : `${range[1]}-${range[2]}`
+})
+
+// What to do about a port the service can't bind. On Windows the usual holder is an mAI Code server that stopped
+// responding, so a new service can't take it over; name the process to end, since few users know about taskkill.
+export function remedy(owner: string | undefined) {
+  const holder = owner?.match(/^PID (\d+)(?: \((.+)\))?$/)
+  const image = holder?.[2]
+  if (process.platform !== "win32" || (image !== undefined && !/^(mai.*|bun)\.exe$/i.test(image)))
+    return "Configurez un autre port avec `mai service set port <port>` puis redémarrez le service."
+  const configure = "configurez un autre port avec `mai service set port <port>`, puis redémarrez le service."
+  if (!holder)
+    return `Si un processus mAI Code ne répond plus, terminez mai.exe, mai-cli.exe ou bun.exe dans l’onglet Détails du Gestionnaire des tâches, ou ${configure}`
+  const end = `terminez-le dans l’onglet Détails du Gestionnaire des tâches ou avec \`taskkill /PID ${holder[1]} /F\``
+  // Sans le nom d'image (échec de tasklist), le PID peut ou non appartenir à mAI Code.
+  if (image === undefined || image.toLowerCase() === "bun.exe")
+    return `S’il s’agit d’un processus mAI Code qui ne répond plus, ${end} ; sinon ${configure}`
+  return `Il s’agit probablement d’un processus mAI Code qui ne répond plus : ${end}, ou ${configure}`
+}
+const run = Effect.fnUntraced(function* (command: string, args: ReadonlyArray<string>, timeout: Duration.Input) {
+  const appProcess = yield* AppProcess.Service
+  return yield* appProcess
+    .run(ChildProcess.make(command, args, { stdin: "ignore", killSignal: "SIGKILL" }), {
+      timeout,
+      maxOutputBytes: 1024 * 1024,
+    })
+    .pipe(
+      Effect.map((result) => (result.exitCode === 0 ? result.stdout.toString("utf8").trim() : "")),
+      Effect.orElseSucceed(() => ""),
+    )
 })
 
 function listeners(output: string) {
@@ -42,6 +85,26 @@ function listeners(output: string) {
       found.push({ pid, address: line.slice(1, line.lastIndexOf(":")).replace(/^\[(.*)\]$/, "$1") })
   }
   return found
+}
+
+// `netstat -ano` rows are protocol, local address, foreign address, state and PID. The state is localized, but a
+// listening socket's foreign port is always 0. Wildcard addresses become `*`, as lsof prints them.
+function windowsListeners(output: string) {
+  return output.split("\n").flatMap((line) => {
+    const columns = line.trim().split(/\s+/)
+    const local = columns[1]
+    const pid = columns.at(-1)
+    if (columns[0] !== "TCP" || local === undefined || !columns[2]?.endsWith(":0") || !pid || !/^\d+$/.test(pid))
+      return []
+    const address = local.slice(0, local.lastIndexOf(":")).replace(/^\[(.*)\]$/, "$1")
+    return [
+      {
+        pid,
+        port: local.slice(local.lastIndexOf(":") + 1),
+        address: address === "0.0.0.0" || address === "::" ? "*" : address,
+      },
+    ]
+  })
 }
 
 // lsof shows wildcard listeners as `*`; those also hold the port for any specific address.

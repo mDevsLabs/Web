@@ -41,11 +41,7 @@ describe("Politique de maintenance — exemptions strictes", () => {
     expect(
       estExempteDeMaintenance("/_next/image?url=%2Flogo.png&w=128&q=75")
     ).toBe(true);
-    // Les polices de l'application vivent sous un répertoire d'assets déclaré ;
-    // il n'existe pas de `/fonts` racine servi par Next.
-    expect(estExempteDeMaintenance("/blackline/fonts/blackline.woff")).toBe(
-      true
-    );
+    expect(estExempteDeMaintenance("/models/openai.svg")).toBe(true);
   });
 
   it("bloque strictement toutes les pages de l'application", () => {
@@ -78,7 +74,7 @@ describe("Politique de maintenance — exemptions strictes", () => {
 
   it("définit le message d'erreur 503 exact demandé par l'utilisateur", () => {
     expect(MESSAGE_MAINTENANCE_API).toBe(
-      "Une maintenance de nos serveurs est en cours. Nous faisons tout notre possible pour rétablir les services au plus vite."
+      "Une maintenance est en cours. Nous faisons tout notre possible pour rétablir les services au plus vite."
     );
   });
 });

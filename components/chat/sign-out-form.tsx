@@ -17,7 +17,7 @@ export const SignOutForm = () => {
   return (
     <form action={handleLogout} className="w-full">
       <button
-        className="w-full px-1 py-0.5 text-left text-red-500 text-xs font-medium cursor-pointer"
+        className="w-full px-1 py-0.5 text-left text-destructive text-xs font-medium cursor-pointer"
         type="submit"
       >
         Se déconnecter

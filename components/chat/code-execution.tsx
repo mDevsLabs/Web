@@ -289,13 +289,13 @@ export function CodeExecution({ code, language = "python" }: Props) {
       </pre>
       {(output || error) && (
         <div
-          className={`px-3 py-2 border-t ${error ? "bg-red-50 dark:bg-red-950/30 border-red-200" : "bg-muted/20 border-border/40"}`}
+          className={`px-3 py-2 border-t ${error ? "bg-destructive/10 border-destructive/30" : "bg-muted/20 border-border/40"}`}
         >
           <div className="text-[11px] font-semibold mb-1">
             {error ? "Erreur:" : "Sortie:"}
           </div>
           <pre
-            className={`text-[12px] font-mono whitespace-pre-wrap ${error ? "text-red-600" : "text-foreground"}`}
+            className={`text-[12px] font-mono whitespace-pre-wrap ${error ? "text-destructive" : "text-foreground"}`}
           >
             {error || output}
           </pre>

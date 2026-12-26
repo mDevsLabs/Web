@@ -15,6 +15,8 @@ const {
   mockFetchModelsForUser,
   mockEnforceWeeklyTokenQuota,
   mockEnforceChatRateLimit,
+  mockReserveWeeklyTokenQuota,
+  mockResolveEffectiveUserTier,
   mockRecordTokenUsage,
   mockCheckAuthRateLimit,
   mockFetchWithTimeout,
@@ -32,6 +34,8 @@ const {
   mockRegisterUser: vi.fn(),
   mockRequireUser: vi.fn(),
   mockResendVerificationCodeUser: vi.fn(),
+  mockReserveWeeklyTokenQuota: vi.fn(),
+  mockResolveEffectiveUserTier: vi.fn(),
   mockVerifyLoginUser: vi.fn(),
   mockVerifyRegisterUser: vi.fn(),
   mockVerifyTotpChallengeToken: vi.fn(),
@@ -80,6 +84,8 @@ vi.mock("@/lib/ai/models.server", () => ({
 vi.mock("@/lib/chat/auth", () => ({
   enforceChatRateLimit: mockEnforceChatRateLimit,
   enforceWeeklyTokenQuota: mockEnforceWeeklyTokenQuota,
+  reserveWeeklyTokenQuota: mockReserveWeeklyTokenQuota,
+  resolveEffectiveUserTier: mockResolveEffectiveUserTier,
 }));
 
 vi.mock("@/lib/db/queries/chats", () => ({
@@ -133,7 +139,7 @@ const FREE_USER = {
   avatarUrl: null,
   email: "dev@mai.test",
   id: "42",
-  limit: 10_000_000,
+  limit: 20_000_000,
   resetAt: "2026-12-14T00:00:00.000Z",
   tier: "Free",
   tokensUsed: 1200,
@@ -208,6 +214,15 @@ describe("routes /api/code/* (auth Neon, usage, models, chat/completions)", () =
     mockCheckAuthRateLimit.mockResolvedValue({ allowed: true });
     mockEnforceChatRateLimit.mockResolvedValue(undefined);
     mockEnforceWeeklyTokenQuota.mockResolvedValue(null);
+    mockReserveWeeklyTokenQuota.mockResolvedValue({
+      release: vi.fn().mockResolvedValue(undefined),
+      reserved: 1,
+      response: null,
+    });
+    mockResolveEffectiveUserTier.mockResolvedValue({
+      ok: true,
+      tier: "free",
+    });
     mockRecordTokenUsage.mockResolvedValue(undefined);
     mockFetchUserModels.mockResolvedValue(CATALOG);
     mockFetchModelsForUser.mockResolvedValue([CATALOG[0]]);
@@ -325,7 +340,7 @@ describe("routes /api/code/* (auth Neon, usage, models, chat/completions)", () =
     mockRequireUser.mockResolvedValue({ user: FREE_USER, userId: "42" });
     mockFetchUsageBundle.mockResolvedValueOnce({
       aiUsage: {
-        limit: 10_000_000,
+        limit: 20_000_000,
         resetAt: "2026-12-14T00:00:00.000Z",
         tier: "Free",
         tokensUsed: 450_000,
@@ -359,8 +374,8 @@ describe("routes /api/code/* (auth Neon, usage, models, chat/completions)", () =
     expect(usageRes.status).toBe(200);
     expect(await usageRes.json()).toMatchObject({
       ai: {
-        limit: 10_000_000,
-        percent: 5,
+        limit: 20_000_000,
+        percent: 2,
         tokensUsed: 450_000,
       },
       email: "dev@mai.test",
@@ -369,7 +384,7 @@ describe("routes /api/code/* (auth Neon, usage, models, chat/completions)", () =
         percent: 40,
         usedToday: 2,
       },
-      limit: 10_000_000,
+      limit: 20_000_000,
       ok: true,
       speech: {
         limit: 100_000,
@@ -430,11 +445,13 @@ describe("routes /api/code/* (auth Neon, usage, models, chat/completions)", () =
 
   it("bloque sur quota épuisé (429) et comptabilise une seule fois le streaming SSE", async () => {
     mockRequireUser.mockResolvedValue({ user: FREE_USER, userId: "42" });
-    mockEnforceWeeklyTokenQuota.mockResolvedValueOnce(
-      errorResponse("quota_exceeded", {
+    mockReserveWeeklyTokenQuota.mockResolvedValueOnce({
+      release: vi.fn().mockResolvedValue(undefined),
+      reserved: 0,
+      response: errorResponse("quota_exceeded", {
         message: "Votre limite hebdomadaire est atteinte.",
-      })
-    );
+      }),
+    });
 
     const quotaRes = await chatCompletionsPost(
       new Request("https://mai.test/api/code/v1/chat/completions", {

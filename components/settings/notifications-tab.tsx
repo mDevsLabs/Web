@@ -23,6 +23,11 @@ import {
   VIBE_NOTIFICATION_DEFAULTS,
   type VibeNotificationPreferences,
 } from "@/lib/notifications/vibe-preferences";
+import {
+  dispatchNotificationPermissionChanged,
+  NOTIFICATION_PERMISSION_EVENT,
+  requestBrowserNotificationPermission,
+} from "@/lib/notifications/web-push-client";
 import { fetcher } from "@/lib/utils";
 import { ApiService } from "@/lib/vibe/services/api";
 
@@ -192,53 +197,57 @@ export function NotificationsTab() {
   }, [vibeSettingsData]);
 
   useEffect(() => {
-    if (typeof window !== "undefined" && "Notification" in window) {
-      setBrowserPerm(Notification.permission);
-    } else {
-      setBrowserPerm("unsupported");
-    }
-  }, []);
-
-  useEffect(() => {
-    if (
-      typeof window === "undefined" ||
-      !("Notification" in window) ||
-      !navigator.permissions?.query
-    ) {
+    if (typeof window === "undefined") {
       return;
     }
-    let permStatus: PermissionStatus | null = null;
-    const syncPerm = () => setBrowserPerm(Notification.permission);
-    navigator.permissions
-      .query({ name: "notifications" as PermissionName })
-      .then((p) => {
-        permStatus = p;
-        syncPerm();
-        p.addEventListener("change", syncPerm);
-      })
-      .catch(() => {});
-    const onFocus = () => {
+    const syncPerm = () => {
       if ("Notification" in window) {
         setBrowserPerm(Notification.permission);
+      } else {
+        setBrowserPerm("unsupported");
       }
     };
-    window.addEventListener("focus", onFocus);
+    const onVisibility = () => {
+      if (document.visibilityState === "visible") {
+        syncPerm();
+      }
+    };
+    syncPerm();
+
+    let permStatus: PermissionStatus | null = null;
+    if (navigator.permissions?.query) {
+      navigator.permissions
+        .query({ name: "notifications" as PermissionName })
+        .then((p) => {
+          permStatus = p;
+          syncPerm();
+          p.addEventListener("change", syncPerm);
+        })
+        .catch(() => {});
+    }
+
+    window.addEventListener("focus", syncPerm);
+    window.addEventListener(NOTIFICATION_PERMISSION_EVENT, syncPerm);
+    document.addEventListener("visibilitychange", onVisibility);
     return () => {
       permStatus?.removeEventListener("change", syncPerm);
-      window.removeEventListener("focus", onFocus);
+      window.removeEventListener("focus", syncPerm);
+      window.removeEventListener(NOTIFICATION_PERMISSION_EVENT, syncPerm);
+      document.removeEventListener("visibilitychange", onVisibility);
     };
   }, []);
 
   const handleRequestNotificationPermission = useCallback(async () => {
     if (typeof window === "undefined" || !("Notification" in window)) {
       toast.error(
-        "Les notifications ne sont pas supportées par ce navigateur."
+        "Les notifications ne sont pas prises en charge par ce navigateur."
       );
       return;
     }
     try {
-      const perm = await Notification.requestPermission();
+      const perm = await requestBrowserNotificationPermission();
       setBrowserPerm(perm);
+      dispatchNotificationPermissionChanged();
       if (perm === "granted") {
         toast.success("Permission accordée ! Vous recevrez les notifications.");
         if (!notifEnabled) {
@@ -379,7 +388,7 @@ export function NotificationsTab() {
                     ? "Les notifications sont bloquées. Autorisez-les dans les réglages de votre navigateur."
                     : browserPerm === "unsupported"
                       ? "Ce navigateur ne prend pas en charge les notifications système."
-                      : "Autorisez les notifications pour les recevoir sur cet appareil."}
+                      : "Autorisez les notifications pour les recevoir."}
                 </span>
               </div>
               <button

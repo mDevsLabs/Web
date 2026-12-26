@@ -8,6 +8,7 @@ import { Clock, Deferred, Duration, Effect, FileSystem, Queue, Schedule, Schema 
 import { NetAddress } from "effect/net"
 import { TestClock } from "effect/testing"
 import fs from "node:fs/promises"
+import net from "node:net"
 import os from "node:os"
 import path from "node:path"
 import { LayerNode } from "@mdevs/mai-util/effect/layer-node"
@@ -216,7 +217,10 @@ test("service config manages environment variables", async () => {
           ServiceConfig.options().pipe(Effect.provide(layer), Effect.provide(NodeFileSystem.layer)),
         )
       ).env,
-    ).toEqual({ MAI_CODE_SERVICE_ENV_TEST: "configured" })
+    ).toEqual({
+      MAI_CODE_INTERNAL_SERVER_MODE: "service",
+      MAI_CODE_SERVICE_ENV_TEST: "configured",
+    })
 
     await Effect.runPromise(
       ServiceConfig.unset("env", "MAI_CODE_SERVICE_ENV_TEST").pipe(
@@ -248,18 +252,23 @@ test("saved service environment cannot move the registration's state directory",
     const options = await Effect.runPromise(
       ServiceConfig.options().pipe(Effect.provide(layer), Effect.provide(NodeFileSystem.layer)),
     )
-    expect(options.env).toEqual({ A: "1" })
+    expect(options.env).toEqual({ A: "1", MAI_CODE_INTERNAL_SERVER_MODE: "service" })
     expect(options.file).toBe(path.join(root, "state", ServiceConfig.filename()))
   } finally {
     await fs.rm(root, { recursive: true, force: true })
   }
 })
 
-test.skipIf(process.platform === "win32" || !Bun.which("lsof"))("port owner names the listening process", async () => {
+test.skipIf(process.platform !== "win32" && !Bun.which("lsof"))("port owner names the listening process", async () => {
   using listener = Bun.serve({ hostname: "127.0.0.1", port: 0, fetch: () => new Response() })
   using wildcard = Bun.serve({ hostname: "0.0.0.0", port: 0, fetch: () => new Response() })
+  // `netstat` and `tasklist` can exceed the 1 s default on loaded Windows CI runners.
   const describe = (port: number | undefined, hostname?: string) =>
-    Effect.runPromise(PortOwner.describe(port ?? 0, hostname).pipe(Effect.provide(LayerNode.compile(AppProcess.node))))
+    Effect.runPromise(
+      PortOwner.describe(port ?? 0, hostname, process.platform === "win32" ? "10 seconds" : undefined).pipe(
+        Effect.provide(LayerNode.compile(AppProcess.node)),
+      ),
+    )
   expect(await describe(listener.port)).toStartWith(`PID ${process.pid} (`)
   expect(await describe(listener.port, "127.0.0.1")).toStartWith(`PID ${process.pid} (`)
   expect(await describe(listener.port, "localhost")).toStartWith(`PID ${process.pid} (`)
@@ -285,7 +294,56 @@ test.skipIf(process.platform === "win32")("port owner gives up on a lookup that 
   }
 })
 
-test.skipIf(process.platform === "win32")("port owner is unknown for a free port", async () => {
+// Windows refuses a bind inside one of its excluded port ranges with EACCES. It often excludes these HTTP.sys ports.
+const reservedPort =
+  process.platform === "win32"
+    ? (
+        await Promise.all(
+          [5357, 5985, 47001].map(
+            (port) =>
+              new Promise<number | undefined>((resolve) => {
+                const server = net.createServer()
+                server.once("error", (error: NodeJS.ErrnoException) =>
+                  resolve(error.code === "EACCES" ? port : undefined),
+                )
+                server.listen(port, "127.0.0.1", () => server.close(() => resolve(undefined)))
+              }),
+          ),
+        )
+      ).find((port) => port !== undefined)
+    : undefined
+
+test.skipIf(reservedPort === undefined)("port owner names the range Windows reserves a port in", async () => {
+  const port = reservedPort ?? 0
+  const run = <A>(effect: Effect.Effect<A, never, AppProcess.Service>) =>
+    Effect.runPromise(effect.pipe(Effect.provide(LayerNode.compile(AppProcess.node))))
+  const range = await run(PortOwner.reserved(port, "127.0.0.1"))
+  expect(range).toBeDefined()
+  const [start, end = start] = (range ?? "").split("-").map(Number)
+  expect(start).toBeLessThanOrEqual(port)
+  expect(end).toBeGreaterThanOrEqual(port)
+  using listener = Bun.serve({ hostname: "127.0.0.1", port: 0, fetch: () => new Response() })
+  expect(await run(PortOwner.reserved(listener.port ?? 0, "127.0.0.1"))).toBeUndefined()
+})
+
+test.skipIf(process.platform !== "win32")("port owner remedy names the mAI Code process to end on Windows", () => {
+  expect(PortOwner.remedy("PID 20788 (mai-cli.exe)")).toContain("taskkill /PID 20788 /F")
+  expect(PortOwner.remedy("PID 20788 (mai-cli.exe)")).toStartWith("Il s’agit probablement d’un processus mAI Code")
+  expect(PortOwner.remedy("PID 20788 (bun.exe)")).toStartWith("S’il s’agit d’un processus mAI Code")
+  expect(PortOwner.remedy("PID 20788 (bun.exe)")).toContain("taskkill /PID 20788 /F")
+  expect(PortOwner.remedy("PID 20788")).toStartWith("S’il s’agit d’un processus mAI Code")
+  expect(PortOwner.remedy("PID 20788")).toContain("taskkill /PID 20788 /F")
+  expect(PortOwner.remedy(undefined)).toContain(
+    "mai-cli.exe ou bun.exe dans l’onglet Détails du Gestionnaire des tâches",
+  )
+  expect(PortOwner.remedy("PID 4 (System)")).toBe(
+    "Configurez un autre port avec `mai service set port <port>` puis redémarrez le service.",
+  )
+  for (const owner of [undefined, "PID 20788", "PID 20788 (mai-cli.exe)", "PID 20788 (bun.exe)"])
+    expect(PortOwner.remedy(owner)).toContain("mai service set port <port>")
+})
+
+test("port owner is unknown for a free port", async () => {
   const free = Bun.serve({ hostname: "127.0.0.1", port: 0, fetch: () => new Response() })
   const port = free.port ?? 0
   free.stop(true)
@@ -299,6 +357,9 @@ test("service filenames share release channels and identify preview channels", (
   expect(ServiceConfig.filename("dev")).toBe("service.json")
   expect(ServiceConfig.filename("beta")).toBe("service.json")
   expect(ServiceConfig.filename("next")).toBe("service.json")
+  expect(ServiceConfig.filename("prod")).toBe("service.json")
+  expect(ServiceConfig.defaultPort("prod", "linux")).toBe(0xc0de)
+  expect(ServiceConfig.legacyFilename("prod")).toBeUndefined()
   expect(ServiceConfig.filename("local")).toBe("service-local.json")
   expect(ServiceConfig.filename("preview-a")).toBe("service-preview-a.json")
   expect(ServiceConfig.filename("preview/a")).toBe("service-preview-a.json")
@@ -400,8 +461,8 @@ it.effect("replacing a managed service registration stops its owner and preserve
   }),
 )
 
-// Real process: a server whose boot failed must still be watching its registration.
-test.concurrent("deleting a failed service registration stops its owner", async () => {
+// Séquentiel pour éviter qu'une grappe de démarrages CLI à froid ne sature le runner CI sous --parallel=2.
+test("deleting a failed service registration stops its owner", async () => {
   const service = await startManagedService("mai-service-failed-delete-", true)
   try {
     await waitForFailed(service.info)
@@ -411,12 +472,12 @@ test.concurrent("deleting a failed service registration stops its owner", async 
   } finally {
     await stopManagedService(service)
   }
-}, 30_000)
+}, 60_000)
 
-test.concurrent("concurrent service processes elect one server", async () => {
+test("concurrent service processes elect one server", async () => {
   const root = await fs.mkdtemp(path.join(os.tmpdir(), "mai-service-election-"))
-  const env = serviceEnv(root)
-  const command = [process.execPath, path.join(import.meta.dir, "../src/index.ts"), "serve", "--service"]
+  const env = { ...serviceEnv(root), MAI_CODE_INTERNAL_SERVER_MODE: "service" }
+  const command = [process.execPath, path.join(import.meta.dir, "../src/index.ts")]
   const registration = path.join(root, "state", "mai", "service-local.json")
   const port = await availablePort()
   const config = path.join(root, "config", "mai", "service-local.json")
@@ -472,7 +533,7 @@ test.concurrent("concurrent service processes elect one server", async () => {
   }
 }, 120_000)
 
-test.concurrent("a policy that turns off remote access refuses it before the CLI changes anything", async () => {
+test("a policy that turns off remote access refuses it before the CLI changes anything", async () => {
   const content = JSON.stringify({ policies: [{ action: "experimental.server.pair", resource: "*", effect: "deny" }] })
   const service = await startManagedService("mai-service-remote-policy-", false, content)
   try {
@@ -497,9 +558,9 @@ test.concurrent("a policy that turns off remote access refuses it before the CLI
   } finally {
     await stopManagedService(service)
   }
-}, 45_000)
+}, 60_000)
 
-test.concurrent("configured managed service port overrides the channel default", async () => {
+test("configured managed service port overrides the channel default", async () => {
   const root = await fs.mkdtemp(path.join(os.tmpdir(), "mai-service-port-"))
   const port = await availablePort()
   const env = serviceEnv(root)
@@ -507,8 +568,8 @@ test.concurrent("configured managed service port overrides the channel default",
   const config = path.join(root, "config", "mai", "service-local.json")
   await fs.mkdir(path.join(root, "config", "mai"), { recursive: true })
   await fs.writeFile(config, JSON.stringify({ port, password: "" }))
-  const owner = Bun.spawn([process.execPath, path.join(import.meta.dir, "../src/index.ts"), "serve", "--service"], {
-    env,
+  const owner = Bun.spawn([process.execPath, path.join(import.meta.dir, "../src/index.ts")], {
+    env: { ...env, MAI_CODE_INTERNAL_SERVER_MODE: "service" },
     stderr: "pipe",
     stdout: "ignore",
   })
@@ -524,49 +585,44 @@ test.concurrent("configured managed service port overrides the channel default",
     await owner.exited
     await fs.rm(root, { recursive: true, force: true })
   }
-}, 30_000)
+}, 60_000)
 
-test.concurrent.each([
-  { args: [], origins: ["http://192.0.2.10:3001", "https://configured.example.com"] },
-  {
-    args: ["--cors", "http://192.0.2.20:3001", "--cors", "https://override.example.com"],
-    origins: ["http://192.0.2.20:3001", "https://override.example.com"],
-  },
-])(
-  "managed service applies CORS configuration with flag overrides: $args",
-  async ({ args, origins }) => {
-    const root = await fs.mkdtemp(path.join(os.tmpdir(), "mai-service-cors-"))
-    const config = path.join(root, "config", ServiceConfig.filename())
-    const registration = path.join(root, "state", "mai", ServiceConfig.filename())
-    const cors = ["http://192.0.2.10:3001", "https://configured.example.com"]
-    await fs.mkdir(path.dirname(config), { recursive: true })
-    await fs.writeFile(config, JSON.stringify({ cors }))
-    const owner = Bun.spawn(
-      [process.execPath, path.join(import.meta.dir, "../src/index.ts"), "serve", "--service", "--port", "0", ...args],
-      { env: isolatedEnv(root), stderr: "pipe", stdout: "ignore" },
+test("managed service applies CORS configuration", async () => {
+  const root = await fs.mkdtemp(path.join(os.tmpdir(), "mai-service-cors-"))
+  const config = path.join(root, "config", ServiceConfig.filename())
+  const registration = path.join(root, "state", "mai", ServiceConfig.filename())
+  const cors = ["http://192.0.2.10:3001", "https://configured.example.com"]
+  await fs.mkdir(path.dirname(config), { recursive: true })
+  await fs.writeFile(config, JSON.stringify({ cors }))
+  const owner = Bun.spawn([process.execPath, path.join(import.meta.dir, "../src/index.ts")], {
+    env: {
+      ...isolatedEnv(root),
+      MAI_CODE_INTERNAL_SERVER_MODE: "service",
+      MAI_CODE_INTERNAL_SERVER_PORT: "0",
+    },
+    stderr: "pipe",
+    stdout: "ignore",
+  })
+  try {
+    const info = await waitForInfo(registration)
+    await Promise.all(
+      [...cors, "https://unlisted.example.com"].map(async (origin) => {
+        const response = await fetch(new URL("/api/info", info.url), {
+          method: "OPTIONS",
+          headers: { Origin: origin, "Access-Control-Request-Method": "GET" },
+        })
+        expect(response.headers.get("access-control-allow-origin")).toBe(
+          cors.some((value) => value === origin) ? origin : null,
+        )
+      }),
     )
-    try {
-      const info = await waitForInfo(registration)
-      await Promise.all(
-        [...new Set([...cors, ...origins, "https://unlisted.example.com"])].map(async (origin) => {
-          const response = await fetch(new URL("/api/info", info.url), {
-            method: "OPTIONS",
-            headers: { Origin: origin, "Access-Control-Request-Method": "GET" },
-          })
-          expect(response.headers.get("access-control-allow-origin")).toBe(
-            origins.some((value) => value === origin) ? origin : null,
-          )
-        }),
-      )
-      expect((await Bun.file(config).json()).cors).toEqual(cors)
-    } finally {
-      owner.kill("SIGTERM")
-      await owner.exited
-      await fs.rm(root, { recursive: true, force: true })
-    }
-  },
-  30_000,
-)
+    expect((await Bun.file(config).json()).cors).toEqual(cors)
+  } finally {
+    owner.kill("SIGTERM")
+    await owner.exited
+    await fs.rm(root, { recursive: true, force: true })
+  }
+}, 60_000)
 
 // Not concurrent, like the next test: each waits for its contender's first probes, which come only after a cold CLI
 // start, and the other service processes this file starts together slowed that start past 20s on a 4-vCPU Windows runner.
@@ -599,10 +655,10 @@ test("the original managed service contender binds when the occupied port is rel
       password: "stale",
     }),
   )
-  const contender = Bun.spawn([process.execPath, path.join(import.meta.dir, "../src/index.ts"), "serve", "--service"], {
-    env: isolatedEnv(root),
+  const contender = Bun.spawn([process.execPath, path.join(import.meta.dir, "../src/index.ts")], {
+    env: { ...isolatedEnv(root), MAI_CODE_INTERNAL_SERVER_MODE: "service" },
     stderr: "pipe",
-    stdout: "ignore",
+    stdout: "pipe",
   })
   const stderr = new Response(contender.stderr).text()
   try {
@@ -611,11 +667,11 @@ test("the original managed service contender binds when the occupied port is rel
     expect(requests).toEqual(["/api/info", "/api/info"])
     await listener.stop(true)
 
-    const info = await Promise.race([
-      waitForInfo(registration, (info) => info.pid === contender.pid),
-      contender.exited.then(() => undefined),
-    ])
-    expect(info?.pid, contender.exitCode === null ? undefined : await stderr).toBe(contender.pid)
+    // Polling the registration here would hold the stale file open while the contender renames its own over it,
+    // which Windows refuses with EPERM.
+    const ready = await listening(contender.stdout)
+    expect(ready, ready ? undefined : await stderr).toBe(true)
+    expect((await waitForInfo(registration)).pid).toBe(contender.pid)
     const endpoint = await Effect.runPromise(
       Service.discover({ file: registration }).pipe(
         Effect.filterOrFail((value) => value !== undefined),
@@ -673,8 +729,8 @@ test("port contender recognizes an incumbent registered during the bind race", a
       password: "stale",
     }),
   )
-  const contender = Bun.spawn([process.execPath, path.join(import.meta.dir, "../src/index.ts"), "serve", "--service"], {
-    env: serviceEnv(root),
+  const contender = Bun.spawn([process.execPath, path.join(import.meta.dir, "../src/index.ts")], {
+    env: { ...serviceEnv(root), MAI_CODE_INTERNAL_SERVER_MODE: "service" },
     stderr: "pipe",
     stdout: "ignore",
   })
@@ -733,15 +789,15 @@ test.concurrent("service registration replaces a stale owner with the bound addr
   }
 })
 
-test.concurrent("a failed service stays registered and owns the selected port until stopped", async () => {
+test("a failed service stays registered and owns the selected port until stopped", async () => {
   const root = await fs.mkdtemp(path.join(os.tmpdir(), "mai-service-failed-"))
   const port = await availablePort()
   const database = path.join(root, "database")
   await fs.mkdir(database)
   await fs.mkdir(path.join(root, "config", "mai"), { recursive: true })
   await fs.writeFile(path.join(root, "config", "mai", "service-local.json"), JSON.stringify({ port }))
-  const env = { ...serviceEnv(root), MAI_CODE_DB: database }
-  const command = [process.execPath, path.join(import.meta.dir, "../src/index.ts"), "serve", "--service"]
+  const env = { ...serviceEnv(root), MAI_CODE_DB: database, MAI_CODE_INTERNAL_SERVER_MODE: "service" }
+  const command = [process.execPath, path.join(import.meta.dir, "../src/index.ts")]
   const registration = path.join(root, "state", "mai", "service-local.json")
   const owner = Bun.spawn(command, { env, stderr: "pipe", stdout: "ignore" })
 
@@ -764,23 +820,36 @@ test.concurrent("a failed service stays registered and owns the selected port un
     await owner.exited
     await fs.rm(root, { recursive: true, force: true })
   }
-}, 30_000)
+}, 60_000)
 
 // The child writes and serves these over real files and sockets, so the waits check again after each event-loop turn.
 // A state that never comes hangs until the test timeout.
 const turn = () => new Promise((resolve) => setImmediate(resolve))
 
-async function waitForInfo(file: string, accept: (info: Info) => boolean = () => true) {
+// Only for a registration that does not exist yet: each check fails to open it until it appears. Polling one the
+// service will rename over holds it open, and Windows then refuses the rename with EPERM.
+async function waitForInfo(file: string) {
   while (true) {
     const value = await Bun.file(file)
       .json()
       .catch(() => undefined)
-    if (value !== undefined) {
-      const info = await Schema.decodeUnknownPromise(Service.Info)(value)
-      if (accept(info)) return info
-    }
+    if (value !== undefined) return Schema.decodeUnknownPromise(Service.Info)(value)
     await turn()
   }
+}
+
+// A service prints this once it has registered and booted; false if it exits first. The stream is left open rather
+// than cancelled, so a later write by the child cannot fail on a closed pipe.
+async function listening(stdout: ReadableStream<Uint8Array>) {
+  const reader = stdout.getReader()
+  const decoder = new TextDecoder()
+  let text = ""
+  while (!text.includes("server listening on ")) {
+    const chunk = await reader.read()
+    if (chunk.done) return false
+    text += decoder.decode(chunk.value, { stream: true })
+  }
+  return true
 }
 
 // The registration is written once the port is bound, before the server has booted. Until then /api/info answers
@@ -871,8 +940,11 @@ async function startManagedService(prefix: string, failBoot = false, content = "
   await fs.mkdir(path.join(root, "config", "mai"), { recursive: true })
   if (failBoot) await fs.mkdir(path.join(root, "database"))
   await fs.writeFile(path.join(root, "config", "mai", "service-local.json"), JSON.stringify({ port }))
-  const owner = Bun.spawn([process.execPath, path.join(import.meta.dir, "../src/index.ts"), "serve", "--service"], {
-    env: failBoot ? { ...serviceEnv(root), MAI_CODE_DB: path.join(root, "database") } : serviceEnv(root, content),
+  const owner = Bun.spawn([process.execPath, path.join(import.meta.dir, "../src/index.ts")], {
+    env: {
+      ...(failBoot ? { ...serviceEnv(root), MAI_CODE_DB: path.join(root, "database") } : serviceEnv(root, content)),
+      MAI_CODE_INTERNAL_SERVER_MODE: "service",
+    },
     stderr: "pipe",
     stdout: "ignore",
   })

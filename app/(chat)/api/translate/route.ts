@@ -1,6 +1,7 @@
 import { generateText } from "ai";
 import { z } from "zod";
 import { getUtilityModel } from "@/lib/ai/providers";
+import { BODY_LIMITS, readBoundedJsonBody } from "@/lib/api/bounded-body";
 import {
   errorResponse,
   logError,
@@ -8,7 +9,7 @@ import {
 } from "@/lib/api/error-response";
 import { getMaiSessionToken, getMaiUser } from "@/lib/auth/session";
 import {
-  enforceWeeklyTokenQuota,
+  reserveWeeklyTokenQuota,
   resolveEffectiveUserTier,
 } from "@/lib/chat/auth";
 import { recordTokenUsage } from "@/lib/db/queries";
@@ -22,9 +23,8 @@ import {
 
 // Traduction d'une réponse de l'IA.
 //
-// Deux moteurs, un seul point d'entrée. DeepL (via le backend Val Town
-// `mai-translate.ts`) est le moteur nominal : rapide, déterministe, et mis en
-// cache par empreinte du texte. Le repli mAI n'existe que pour que l'icône ne
+// Deux moteurs, un seul point d'entrée. DeepL (appel direct via `DEEPL_API_KEY`)
+// est le moteur nominal : rapide, déterministe, et mis en cache côté serveur.
 // devienne pas un bouton mort quand une clé DeepL tombe — il est facturé
 // comme n'importe quel appel de modèle, quota compris.
 //
@@ -86,7 +86,14 @@ export async function POST(request: Request) {
   let targetLang: string;
   let text: string;
   try {
-    const parsed = translateSchema.parse(await request.json());
+    const bodyResult = await readBoundedJsonBody(
+      request,
+      BODY_LIMITS.RICH_CONTENT
+    );
+    if (!bodyResult.ok) {
+      return bodyResult.response;
+    }
+    const parsed = translateSchema.parse(bodyResult.data);
     targetLang =
       normalizeTranslationTarget(parsed.targetLang) ??
       DEFAULT_TRANSLATION_TARGET;
@@ -165,30 +172,43 @@ export async function POST(request: Request) {
     if (!tierResult.ok) {
       return tierResult.response;
     }
-    const quotaResponse = await enforceWeeklyTokenQuota({
+    const quotaReservation = await reserveWeeklyTokenQuota({
+      reserveTokens: 512,
       resetAt: user.resetAt,
       tier: tierResult.tier,
       tokensUsedHint: user.tokensUsed,
       userId: translateUserId,
     });
-    if (quotaResponse) {
-      return quotaResponse;
+    if (quotaReservation.response) {
+      return quotaReservation.response;
     }
 
-    const model = await getUtilityModel({
-      sessionToken,
-      tier: tierResult.tier,
-      userId: translateUserId,
-    });
+    let quotaSettled = false;
+    let translated: string | undefined;
+    let usage: Awaited<ReturnType<typeof generateText>>["usage"] | undefined;
+    try {
+      const model = await getUtilityModel({
+        sessionToken,
+        tier: tierResult.tier,
+        userId: translateUserId,
+      });
 
-    const { text: translated, usage } = await generateText({
-      model,
-      prompt: text,
-      system: fallbackSystemPrompt(targetLang),
-    });
+      const generated = await generateText({
+        model,
+        prompt: text,
+        system: fallbackSystemPrompt(targetLang),
+      });
+      translated = generated.text;
+      usage = generated.usage;
+    } finally {
+      if (!quotaSettled && translated === undefined) {
+        await quotaReservation.release();
+      }
+    }
 
     const translation = String(translated ?? "").trim();
     if (!translation) {
+      await quotaReservation.release();
       return errorResponse("upstream_error", {
         message: "Traduction vide. Réessayez dans un instant.",
       });
@@ -198,17 +218,25 @@ export async function POST(request: Request) {
     if (totalTokens > 0) {
       // Même comptabilité qu'une conversation : le repli consomme du quota.
       await recordTokenUsage({
-        inputTokens: usage.inputTokens ?? 0,
+        inputTokens: usage?.inputTokens ?? 0,
         model: "translation-fallback",
-        outputTokens: usage.outputTokens ?? 0,
+        outputTokens: usage?.outputTokens ?? 0,
+        reservedTokens: quotaReservation.reservedTokens,
         totalTokens,
         userEmail: user.email,
         userId: user.id || user.email,
-      }).catch((error: unknown) => {
-        // Un échec de comptage ne doit pas faire perdre la traduction : le
-        // quota sera rattrapé par la consommation du message d'origine.
-        logError("Échec d'enregistrement de l'usage (traduction)", error);
-      });
+      })
+        .then(() => {
+          quotaSettled = true;
+          quotaReservation.markCommitted();
+        })
+        .catch((error: unknown) => {
+          // Un échec de comptage ne doit pas faire perdre la traduction : le
+          // quota sera rattrapé par la consommation du message d'origine.
+          logError("Échec d'enregistrement de l'usage (traduction)", error);
+        });
+    } else {
+      await quotaReservation.release();
     }
 
     const result: TranslateResult = {

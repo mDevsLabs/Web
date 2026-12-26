@@ -44,6 +44,7 @@ export function hasTimelineContent(input: TimelineContentInput): boolean {
 }
 
 export type AgentHomeVisibilityInput = {
+  hasRemoteSession?: boolean;
   isHydrating: boolean;
   messageCount: number;
   stepCount: number;
@@ -51,15 +52,12 @@ export type AgentHomeVisibilityInput = {
 
 /**
  * L'accueil Agent remplace la timeline quand la conversation est vide ET
- * qu'aucune étape de run n'est en mémoire.
- *
- * Les deux moitiés sont indispensables, et c'est exactement pour ça que «
- * Nouvelle discussion » échouait : `resetChat()` ne vidait que les messages,
- * alors que `state.steps` appartient à un autre provider, monté plus bas dans
- * l'arbre que le sidebar. Le routeur revenait bien à `/`, mais une seule des
- * deux conditions restait fausse — l'accueil ne s'affichait donc jamais.
+ * qu'aucune étape de run ni session distante active n'est en mémoire.
  */
 export function shouldShowAgentHome(input: AgentHomeVisibilityInput): boolean {
+  if (input.hasRemoteSession) {
+    return false;
+  }
   return (
     !input.isHydrating && input.messageCount === 0 && input.stepCount === 0
   );

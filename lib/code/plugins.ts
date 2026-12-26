@@ -19,13 +19,25 @@ import type { UserPluginView } from "@/lib/plugins/core/user-plugin-input";
 import { listUserPlugins } from "@/lib/plugins/core/user-plugin-store";
 
 export type CodePluginIntegrationMeta = {
+  accountCount?: number;
   accountLabel: string | null;
+  authMode: "token" | "oauth" | "github_app";
   connected: boolean;
   fields: readonly TokenFieldSpec[];
   helpUrl: string;
   label: string;
+  modePermissions: {
+    agent: "read_and_approved_write";
+    chat: "read_only";
+    may: "configured_categories";
+    plan: "read_only";
+  };
+  needsReconnect: boolean;
   placeholder: string;
   providerId: string;
+  scopes: string[];
+  webOnlyAuth: boolean;
+  webUrl: string;
 };
 
 export type CodePluginCatalogItem = {
@@ -75,7 +87,12 @@ export async function buildCodePluginsSnapshot(
 
   const installById = new Map(installations.map((i) => [i.pluginId, i]));
   const connByProvider = new Map<string, (typeof connections)[number]>();
+  const connCountByProvider = new Map<string, number>();
   for (const row of connections) {
+    connCountByProvider.set(
+      row.provider,
+      (connCountByProvider.get(row.provider) ?? 0) + 1
+    );
     const existing = connByProvider.get(row.provider);
     if (!existing || row.isPrimary) {
       connByProvider.set(row.provider, row);
@@ -101,13 +118,32 @@ export async function buildCodePluginsSnapshot(
         installedVersion: installation ? manifest.version : null,
         integration: descriptor
           ? {
-              accountLabel: connection?.accountLabel ?? null,
+              accountCount: connCountByProvider.get(descriptor.id) ?? 0,
+              accountLabel:
+                connection?.displayAlias ?? connection?.accountLabel ?? null,
+              authMode: descriptor.authMode,
               connected: Boolean(connection),
               fields: descriptor.token.fields ?? [],
               helpUrl: descriptor.token.helpUrl,
               label: descriptor.label,
+              modePermissions: {
+                agent: "read_and_approved_write",
+                chat: "read_only",
+                may: "configured_categories",
+                plan: "read_only",
+              },
+              needsReconnect: Boolean(connection?.needsReconnect),
               placeholder: descriptor.token.placeholder,
               providerId: descriptor.id,
+              scopes: Array.isArray(connection?.scopes)
+                ? connection.scopes.filter(
+                    (s): s is string => typeof s === "string"
+                  )
+                : [],
+              webOnlyAuth:
+                descriptor.authMode === "oauth" ||
+                descriptor.authMode === "github_app",
+              webUrl: `/tools/plugins/${manifest.id}`,
             }
           : null,
         ...(manifest.minTier ? { minTier: manifest.minTier } : {}),
@@ -126,7 +162,10 @@ export async function buildCodePluginsSnapshot(
       name: category.label,
     })),
     catalog,
-    personal,
+    personal: personal.map((item) => ({
+      ...item,
+      webOnlyAuth: item.kind === "oauth",
+    })),
     vaultConfigured: isEncryptionConfigured(),
   };
 }

@@ -40,6 +40,10 @@ describe("S-01 — quota hebdomadaire vérifié en base (même avec un JWT valid
     vi.doMock("@/lib/db/queries/chats", () => ({
       getWeeklyAiTokenUsage: async () => freeLimit,
       recordTokenUsage: vi.fn(),
+      reserveWeeklyTokenUsage: async () => ({
+        allowed: false as const,
+        used: freeLimit,
+      }),
     }));
     vi.doMock("@/lib/ai/providers", () => ({
       getLanguageModel: getLanguageModelMock,
@@ -102,6 +106,7 @@ describe("S-01 — quota hebdomadaire vérifié en base (même avec un JWT valid
     vi.doMock("@/lib/db/queries/chats", () => ({
       getWeeklyAiTokenUsage: async () => null,
       recordTokenUsage: vi.fn(),
+      reserveWeeklyTokenUsage: async () => ({ allowed: null }),
     }));
 
     const { POST } = await import("@/app/(chat)/api/chat/route");
@@ -269,6 +274,24 @@ describe("S-02 — /api/memory/summary valide le catalogue, le forfait, le quota
     vi.doMock("@/lib/db/queries/chats", () => ({
       getWeeklyAiTokenUsage: async () => options.weeklyUsage ?? 0,
       recordTokenUsage: recordTokenUsageMock,
+      releaseWeeklyTokenUsage: async () => {},
+      reserveWeeklyTokenUsage: async ({
+        limit,
+        reserveTokens,
+      }: {
+        limit: number;
+        reserveTokens: number;
+      }) => {
+        const used = options.weeklyUsage ?? 0;
+        if (used + reserveTokens > limit) {
+          return { allowed: false as const, used };
+        }
+        return {
+          allowed: true as const,
+          reservedTokens: reserveTokens,
+          used: used + reserveTokens,
+        };
+      },
     }));
 
     return { generateTextMock, getLanguageModelMock, recordTokenUsageMock };
@@ -385,7 +408,6 @@ describe("S-03 — /api/mai-search et /api/mai-search/summary exigent une sessio
     vi.doUnmock("@/lib/ai/providers");
 
     process.env.MAI_JWT_SECRET = "local-secret-for-tests-at-least-32-bytes";
-    process.env.MAI_API_URL = "https://mai.test";
 
     const forgedExp = Math.floor(Date.now() / 1000) + 3600;
     const forgedCookie = [

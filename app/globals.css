@@ -1,6 +1,7 @@
 @layer theme, base, mdevs, components, utilities;
 @import "tailwindcss";
 @import "katex/dist/katex.min.css";
+@import "./styles/editor-and-chrome.css";
 
 @source "../node_modules/streamdown/dist/index.js";
 
@@ -126,17 +127,24 @@
   --warning: oklch(0.51 0.11 68);
   --info: oklch(0.52 0.13 250);
 
-  /* Tokens dédiés : identité payante (forfaits, CTA création) et mode fantôme */
-  --ghost: oklch(0.5 0.18 300);
-  --tier-plus-from: oklch(0.53 0.11 235);
-  --tier-plus-to: oklch(0.48 0.14 255);
-  --tier-pro-from: oklch(0.5 0.2 290);
-  --tier-pro-to: oklch(0.44 0.2 305);
-  --tier-max-from: oklch(0.52 0.11 65);
-  --tier-max-to: oklch(0.49 0.14 42);
-  --studio-cta-from: oklch(0.45 0.2 270);
-  --studio-cta-via: oklch(0.45 0.21 305);
-  --studio-cta-to: oklch(0.47 0.19 345);
+  /* Tokens des bulles de messagerie (May, Quizzly) */
+  --bubble-incoming: #e9e9eb;
+  --bubble-incoming-foreground: #111113;
+  --bubble-outgoing: #1d8fe8;
+  --bubble-outgoing-foreground: #ffffff;
+  --bubble-link: #146cc4;
+
+  /* Tokens neutres (forfaits, CTA création et mode fantôme) */
+  --ghost: oklch(0.35 0 0);
+  --tier-plus-from: oklch(0.32 0 0);
+  --tier-plus-to: oklch(0.2 0 0);
+  --tier-pro-from: oklch(0.25 0 0);
+  --tier-pro-to: oklch(0.14 0 0);
+  --tier-max-from: oklch(0.18 0 0);
+  --tier-max-to: oklch(0.08 0 0);
+  --studio-cta-from: oklch(0.18 0 0);
+  --studio-cta-via: oklch(0.26 0 0);
+  --studio-cta-to: oklch(0.12 0 0);
 
   --chart-1: oklch(0.646 0.222 41.116);
   --chart-2: oklch(0.6 0.118 184.704);
@@ -167,6 +175,7 @@
 
   /* Tokens Liquid Glass (@mdevs/ui) harmonisés avec l'achromatisme mAI */
   --md-font: var(--font-sans);
+  --md-font-mono: var(--font-mono);
   --md-text: var(--foreground);
   --md-bg: var(--background);
   --md-surface: oklch(1 0 0 / 0.94);
@@ -184,76 +193,85 @@
 }
 
 .dark {
-  --background: oklch(0.18 0 0);
-  --foreground: oklch(0.94 0 0);
-  --card: oklch(0.22 0 0);
-  --card-foreground: oklch(0.94 0 0);
-  --popover: oklch(0.22 0 0);
-  --popover-foreground: oklch(0.94 0 0);
-  --primary: oklch(0.94 0 0);
-  --primary-foreground: oklch(0.18 0 0);
-  --secondary: oklch(0.24 0 0);
-  --secondary-foreground: oklch(0.78 0 0);
-  --muted: oklch(0.21 0 0);
-  --muted-foreground: oklch(0.65 0 0);
-  --accent: oklch(0.24 0 0);
-  --accent-foreground: oklch(0.94 0 0);
-  --destructive: oklch(0.7 0.15 25);
-  --border: oklch(0.28 0 0);
-  --input: oklch(0.28 0 0);
-  --ring: oklch(0.6 0 0);
+  color-scheme: dark;
+  --background: oklch(0.135 0 0);
+  --foreground: oklch(0.965 0 0);
+  --card: oklch(0.175 0 0);
+  --card-foreground: oklch(0.965 0 0);
+  --popover: oklch(0.19 0 0);
+  --popover-foreground: oklch(0.965 0 0);
+  --primary: oklch(0.97 0 0);
+  --primary-foreground: oklch(0.13 0 0);
+  --secondary: oklch(0.225 0 0);
+  --secondary-foreground: oklch(0.88 0 0);
+  --muted: oklch(0.205 0 0);
+  --muted-foreground: oklch(0.73 0 0);
+  --accent: oklch(0.235 0 0);
+  --accent-foreground: oklch(0.965 0 0);
+  --destructive: oklch(0.71 0.16 25);
+  --border: oklch(0.285 0 0);
+  --input: oklch(0.3 0 0);
+  --ring: oklch(0.72 0 0);
 
-  /* Accents sémantiques : éclaircis pour rester lisibles sur fond sombre.
-     Même concept que le mode clair — une seule variable par état. */
-  --success: oklch(0.72 0.14 152);
-  --warning: oklch(0.75 0.13 75);
-  --info: oklch(0.7 0.12 250);
-  --ghost: oklch(0.72 0.16 300);
-  --tier-plus-from: oklch(0.53 0.11 235);
-  --tier-plus-to: oklch(0.48 0.14 255);
-  --tier-pro-from: oklch(0.5 0.2 290);
-  --tier-pro-to: oklch(0.44 0.2 305);
-  --tier-max-from: oklch(0.52 0.11 65);
-  --tier-max-to: oklch(0.49 0.14 42);
-  --studio-cta-from: oklch(0.45 0.2 270);
-  --studio-cta-via: oklch(0.45 0.21 305);
-  --studio-cta-to: oklch(0.47 0.19 345);
+  /* Accents sémantiques : calibrés pour garantir un contraste ≥ 4,5:1
+     sur --background (0.135), --card (0.175) et les badges translucides. */
+  --success: oklch(0.76 0.14 152);
+  --warning: oklch(0.79 0.13 75);
+  --info: oklch(0.75 0.13 248);
 
-  --chart-1: oklch(0.488 0.243 264.376);
-  --chart-2: oklch(0.696 0.17 162.48);
-  --chart-3: oklch(0.769 0.188 70.08);
-  --chart-4: oklch(0.627 0.265 303.9);
-  --chart-5: oklch(0.645 0.246 16.439);
-  --sidebar: oklch(0.155 0 0);
-  --sidebar-foreground: oklch(0.8 0 0);
-  --sidebar-primary: oklch(0.94 0 0);
-  --sidebar-primary-foreground: oklch(0.18 0 0);
-  --sidebar-accent: oklch(0.94 0 0 / 0.07);
-  --sidebar-accent-foreground: oklch(0.94 0 0);
+  /* Tokens des bulles de messagerie (May, Quizzly) */
+  --bubble-incoming: #232327;
+  --bubble-incoming-foreground: #f4f4f6;
+  --bubble-outgoing: #1d8fe8;
+  --bubble-outgoing-foreground: #ffffff;
+  --bubble-link: #7cc4ff;
+  --ghost: oklch(0.78 0 0);
+  --tier-plus-from: oklch(0.84 0 0);
+  --tier-plus-to: oklch(0.7 0 0);
+  --tier-pro-from: oklch(0.92 0 0);
+  --tier-pro-to: oklch(0.78 0 0);
+  --tier-max-from: oklch(0.98 0 0);
+  --tier-max-to: oklch(0.86 0 0);
+  --studio-cta-from: oklch(0.92 0 0);
+  --studio-cta-via: oklch(0.84 0 0);
+  --studio-cta-to: oklch(0.96 0 0);
+
+  --chart-1: oklch(0.62 0.22 264.376);
+  --chart-2: oklch(0.72 0.17 162.48);
+  --chart-3: oklch(0.79 0.18 70.08);
+  --chart-4: oklch(0.68 0.24 303.9);
+  --chart-5: oklch(0.69 0.22 16.439);
+  --sidebar: oklch(0.115 0 0);
+  --sidebar-foreground: oklch(0.86 0 0);
+  --sidebar-primary: oklch(0.97 0 0);
+  --sidebar-primary-foreground: oklch(0.13 0 0);
+  --sidebar-accent: oklch(0.97 0 0 / 0.085);
+  --sidebar-accent-foreground: oklch(0.97 0 0);
   --sidebar-border: oklch(0.24 0 0);
-  --sidebar-ring: oklch(0.6 0 0);
+  --sidebar-ring: oklch(0.72 0 0);
 
   --shadow-card:
-    inset 0 1px 0 oklch(1 0 0 / 0.035), 0 1px 2px oklch(0 0 0 / 0.22),
-    0 0.5px 1px oklch(0 0 0 / 0.18);
+    inset 0 1px 0 oklch(1 0 0 / 0.05), 0 1px 3px oklch(0 0 0 / 0.36),
+    0 1px 1px oklch(0 0 0 / 0.28);
   --shadow-float:
-    0 0 0 1px oklch(1 0 0 / 0.05), 0 16px 40px -8px oklch(0 0 0 / 0.4),
-    0 4px 12px -2px oklch(0 0 0 / 0.22);
+    0 0 0 1px oklch(1 0 0 / 0.08), 0 18px 44px -8px oklch(0 0 0 / 0.56),
+    0 4px 12px -2px oklch(0 0 0 / 0.34);
   --shadow-composer:
-    0 1px 2px oklch(0 0 0 / 0.22), inset 0 1px 0 oklch(1 0 0 / 0.025);
+    0 1px 3px oklch(0 0 0 / 0.34), inset 0 1px 0 oklch(1 0 0 / 0.045);
   --shadow-composer-focus:
-    0 0 0 1px oklch(1 0 0 / 0.1), 0 4px 16px -4px oklch(0 0 0 / 0.3),
-    inset 0 1px 0 oklch(1 0 0 / 0.04);
+    0 0 0 1px oklch(1 0 0 / 0.16), 0 6px 20px -4px oklch(0 0 0 / 0.44),
+    inset 0 1px 0 oklch(1 0 0 / 0.07);
 
   /* Tokens Liquid Glass (@mdevs/ui) harmonisés avec l'achromatisme mAI */
   --md-font: var(--font-sans);
+  --md-font-mono: var(--font-mono);
   --md-text: var(--foreground);
   --md-bg: var(--background);
-  --md-surface: oklch(0.18 0 0 / 0.92);
-  --md-solid: oklch(0.16 0 0);
-  --md-border: oklch(0.28 0 0 / 0.6);
-  --md-highlight: transparent;
-  --md-shadow: 0 1px 2px oklch(0 0 0 / 0.28);
+  --md-surface: oklch(0.175 0 0 / 0.92);
+  --md-solid: oklch(0.155 0 0);
+  --md-border: oklch(0.3 0 0 / 0.72);
+  --md-highlight: oklch(1 0 0 / 0.06);
+  --md-shadow: 0 2px 6px oklch(0 0 0 / 0.38);
   --md-blur: 10px;
   --md-radius: 0.75rem;
   --md-input-radius: 0.5rem;
@@ -451,17 +469,17 @@
 }
 
 @utility surface-quizzly-card {
-  background-color: rgba(255, 255, 255, 0.96);
-  border-color: color-mix(in oklab, #2563eb 12%, #e2e8f0);
+  background-color: color-mix(in oklab, var(--card) 96%, transparent);
+  border-color: color-mix(in oklab, var(--q-level) 12%, var(--border));
   border-width: 1px;
   border-radius: 1.25rem;
-  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+  box-shadow: var(--shadow-card);
   backdrop-filter: blur(8px);
 }
 
 .dark .quizzly-root .surface-quizzly-card {
-  background-color: rgba(15, 23, 42, 0.92);
-  border-color: color-mix(in oklab, #3b82f6 20%, #1e293b);
+  background-color: color-mix(in oklab, var(--card) 94%, transparent);
+  border-color: color-mix(in oklab, var(--q-level) 18%, var(--border));
   box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
 }
 
@@ -475,12 +493,19 @@
 }
 
 /* Synchronisation systématique pour les composants @mdevs/ui sous mode sombre */
-.dark .md-root,
-.dark.md-root,
-html.dark .md-root {
-  --md-surface: oklch(0.18 0 0 / 0.82);
-  --md-solid: oklch(0.16 0 0);
-  --md-border: oklch(0.28 0 0 / 0.65);
+.dark .md-root:not(.light),
+.dark.md-root:not(.light),
+html.dark .md-root:not(.light),
+html.dark .md-root[data-md-variant="chatgpt"]:not(.light) {
+  --md-icon-color: currentColor;
+  --md-bg: var(--background);
+  --md-text: var(--foreground);
+  --md-muted: var(--muted-foreground);
+  --md-accent: var(--primary);
+  --md-accent-ink: var(--primary-foreground);
+  --md-surface: oklch(0.175 0 0 / 0.88);
+  --md-solid: oklch(0.155 0 0);
+  --md-border: oklch(0.31 0 0 / 0.75);
   --md-highlight: oklch(1 0 0 / 0.1);
   --md-shadow:
     0 18px 48px -20px oklch(0 0 0 / 0.5), 0 3px 10px -4px oklch(0 0 0 / 0.35);
@@ -488,6 +513,45 @@ html.dark .md-root {
   --md-success: var(--success);
   --md-danger: var(--destructive);
   --md-warning: var(--warning);
+  color-scheme: dark;
+}
+
+/* Rétablissement explicite du thème clair pour les popovers portés hors .vibe-root */
+.md-popover.light,
+.light.md-root {
+  --background: oklch(0.985 0 0);
+  --foreground: oklch(0.12 0 0);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.12 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.12 0 0);
+  --primary: oklch(0.12 0 0);
+  --primary-foreground: oklch(0.985 0 0);
+  --secondary: oklch(0.965 0 0);
+  --secondary-foreground: oklch(0.38 0 0);
+  --muted: oklch(0.94 0 0);
+  --muted-foreground: oklch(0.51 0 0);
+  --accent: oklch(0.965 0 0);
+  --accent-foreground: oklch(0.12 0 0);
+  --destructive: oklch(0.53 0.15 25);
+  --border: oklch(0.9 0 0);
+  --input: oklch(0.9 0 0);
+  --ring: oklch(0.5 0 0);
+  --success: oklch(0.49 0.13 152);
+  --warning: oklch(0.51 0.11 68);
+  --info: oklch(0.52 0.13 250);
+  --md-text: var(--foreground);
+  --md-bg: var(--background);
+  --md-surface: oklch(1 0 0 / 0.96);
+  --md-solid: oklch(1 0 0);
+  --md-border: oklch(0.9 0 0 / 0.72);
+  --md-highlight: transparent;
+  --md-shadow: 0 8px 24px -6px oklch(0 0 0 / 0.12);
+  --md-focus: var(--ring);
+  --md-success: var(--success);
+  --md-danger: var(--destructive);
+  --md-warning: var(--warning);
+  color-scheme: light;
 }
 
 @layer base {
@@ -548,29 +612,28 @@ html.dark .md-root {
   }
 }
 
-a:focus-visible,
-button:focus-visible,
-select:focus-visible,
-[role="button"]:focus-visible,
-[role="tab"]:focus-visible,
-[tabindex]:not([tabindex="-1"]):focus-visible,
-summary:focus-visible,
-input:focus-visible,
-textarea:focus-visible {
-  outline: 2px solid var(--focus-ring, var(--ring));
-  outline-offset: 2px;
-}
+@layer base {
+  a:focus-visible,
+  button:focus-visible,
+  select:focus-visible,
+  [role="button"]:focus-visible,
+  [role="tab"]:focus-visible,
+  [tabindex]:not([tabindex="-1"]):focus-visible,
+  summary:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid var(--focus-ring, var(--ring));
+    outline-offset: 2px;
+  }
 
-/*
- * Un champ placé dans un InputGroup porte l'anneau de son groupe, arrondi.
- *
- * `outline-hidden` du composant vit dans `@layer utilities` : il perd contre
- * la règle globale non stratifiée ci-dessus, et un rectangle net décalé
- * s'affichait autour du champ de recherche (sélecteur de modèle).
- */
-[data-slot="input-group-control"]:focus-visible,
-[data-slot="command-input"]:focus-visible {
-  outline: none;
+  /*
+   * Un champ placé dans un InputGroup porte l'anneau de son groupe, arrondi.
+   */
+  [data-slot="input-group-control"]:focus-visible,
+  [data-slot="command-input"]:focus-visible,
+  [data-slot="composer-textarea"]:focus-visible {
+    outline: none;
+  }
 }
 
 @utility text-balance {
@@ -785,6 +848,139 @@ textarea:focus-visible {
   }
 }
 
+/* Animations dédiées à May — douces, achromatiques (hors halo subtil de l'étoile)
+   et automatiquement suspendues par `prefers-reduced-motion` ou `data-economy`. */
+@keyframes may-float {
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    transform: translateY(-4px) scale(1.018);
+  }
+}
+
+@keyframes may-halo {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: scale(0.96);
+  }
+  50% {
+    opacity: 0.78;
+    transform: scale(1.12);
+  }
+}
+
+@keyframes may-dot-wave {
+  0%,
+  60%,
+  100% {
+    opacity: 0.28;
+    transform: translateY(0) scale(0.88);
+  }
+  30% {
+    opacity: 1;
+    transform: translateY(-3px) scale(1.1);
+  }
+}
+
+@utility may-float {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: may-float 3.8s ease-in-out infinite;
+  }
+}
+
+@utility may-halo {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: may-halo 2.2s ease-in-out infinite;
+  }
+}
+
+/* Bulles de messagerie réalistes avec queue courbée transparente (May, Quizzly) */
+.msg-bubble {
+  position: relative;
+  border-radius: 20px;
+  max-width: 100%;
+  word-wrap: break-word;
+  overflow-wrap: anywhere;
+}
+
+.msg-bubble-incoming {
+  background-color: var(--bubble-incoming);
+  color: var(--bubble-incoming-foreground);
+}
+
+.msg-bubble-incoming a {
+  color: var(--bubble-link);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.msg-bubble-outgoing {
+  background-color: var(--bubble-outgoing);
+  color: var(--bubble-outgoing-foreground);
+}
+
+.msg-bubble-outgoing a {
+  color: var(--bubble-outgoing-foreground);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.msg-bubble-incoming[data-group="first"] {
+  border-bottom-left-radius: 6px;
+}
+
+.msg-bubble-incoming[data-group="middle"] {
+  border-top-left-radius: 6px;
+  border-bottom-left-radius: 6px;
+}
+
+.msg-bubble-incoming[data-group="last"] {
+  border-top-left-radius: 6px;
+}
+
+.msg-bubble-outgoing[data-group="first"] {
+  border-bottom-right-radius: 6px;
+}
+
+.msg-bubble-outgoing[data-group="middle"] {
+  border-top-right-radius: 6px;
+  border-bottom-right-radius: 6px;
+}
+
+.msg-bubble-outgoing[data-group="last"] {
+  border-top-right-radius: 6px;
+}
+
+.msg-bubble-tail {
+  position: absolute;
+  bottom: 0;
+  width: 20px;
+  height: 20px;
+  pointer-events: none;
+  user-select: none;
+  z-index: 0;
+}
+
+.msg-bubble-tail-in {
+  left: -6px;
+  color: var(--bubble-incoming);
+  transform: scaleX(-1);
+}
+
+.msg-bubble-tail-out {
+  right: -6px;
+  color: var(--bubble-outgoing);
+}
+
+@utility may-dot-wave {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: may-dot-wave 1.25s ease-in-out infinite;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .fade-up,
   .fade-in,
@@ -794,6 +990,9 @@ textarea:focus-visible {
   .thinking-dot,
   .composer-glow,
   .quizzy-pop,
+  .may-float,
+  .may-halo,
+  .may-dot-wave,
   .skeleton *[class^="text-"],
   .skeleton .skeleton-div {
     animation: none !important;
@@ -831,7 +1030,7 @@ textarea:focus-visible {
  */
 @utility surface-card {
   box-shadow: var(--md-shadow);
-  @apply rounded-xl border border-border/65 bg-card/90 backdrop-blur-sm;
+  @apply min-w-0 rounded-xl border border-border/65 bg-card/90 backdrop-blur-sm;
   :where(&) {
     padding: 1rem;
   }
@@ -866,25 +1065,25 @@ textarea:focus-visible {
  */
 @utility chip {
   color: var(--muted-foreground);
-  background-color: color-mix(in oklab, var(--foreground) 3%, transparent);
-  border-color: color-mix(in oklab, var(--border) 75%, transparent);
+  background-color: color-mix(in oklab, var(--foreground) 4%, transparent);
+  border-color: color-mix(in oklab, var(--border) 82%, transparent);
   -webkit-backdrop-filter: blur(8px);
   backdrop-filter: blur(8px);
   @apply inline-flex cursor-pointer items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] font-normal transition-all;
 
   &:hover {
     color: var(--foreground);
-    background-color: color-mix(in oklab, var(--foreground) 6%, transparent);
-    border-color: color-mix(in oklab, var(--border) 95%, transparent);
+    background-color: color-mix(in oklab, var(--foreground) 8%, transparent);
+    border-color: color-mix(in oklab, var(--border) 100%, transparent);
   }
 
   &[data-active="true"] {
-    color: var(--background);
-    background-color: var(--foreground);
-    border-color: var(--foreground);
+    color: var(--primary-foreground);
+    background-color: var(--primary);
+    border-color: var(--primary);
     font-weight: 500;
     box-shadow: 0 1px 4px -1px
-      color-mix(in oklab, var(--foreground) 18%, transparent);
+      color-mix(in oklab, var(--foreground) 22%, transparent);
   }
 
   /*
@@ -1071,188 +1270,314 @@ html[data-economy="true"] *::after {
   }
 }
 
-.ProseMirror {
-  outline: none;
-}
-
-.cm-editor {
-  font-family:
-    "SF Mono", "Cascadia Code", "Fira Code", "JetBrains Mono", ui-monospace,
-    monospace !important;
-  @apply bg-transparent! outline-hidden! text-[13px]! leading-[1.6]!;
-}
-
-.cm-gutters {
-  @apply bg-transparent! border-r-0! outline-hidden!;
-}
-
-.cm-gutter.cm-lineNumbers {
-  @apply min-w-[3rem] text-muted-foreground/40 text-[11px]!;
-}
-
-.cm-scroller {
-  @apply overflow-auto!;
-}
-
-.ͼo.cm-focused > .cm-scroller > .cm-selectionLayer .cm-selectionBackground,
-.ͼo.cm-selectionBackground,
-.ͼo.cm-content::selection {
-  background: oklch(0.55 0.12 250 / 0.15) !important;
-}
-
-.dark
-  .ͼo.cm-focused
-  > .cm-scroller
-  > .cm-selectionLayer
-  .cm-selectionBackground,
-.dark .ͼo.cm-selectionBackground,
-.dark .ͼo.cm-content::selection {
-  background: oklch(0.55 0.12 250 / 0.2) !important;
-}
-
-.cm-activeLine {
-  @apply bg-muted/50! rounded-sm!;
-}
-
-.cm-activeLineGutter {
-  @apply bg-transparent!;
-}
-
-.cm-activeLineGutter .cm-gutterElement {
-  color: var(--foreground) !important;
-  opacity: 0.7;
-}
-
-.cm-gutter.cm-lineNumbers .cm-gutterElement {
-  padding-right: 12px !important;
-}
-
-.cm-foldGutter {
-  @apply min-w-3;
-}
-
-.cm-cursor {
-  border-left-color: oklch(0.55 0.12 250) !important;
-  border-left-width: 2px !important;
-}
-
-.cm-matchingBracket {
-  outline: 1px solid oklch(0.55 0.12 250 / 0.3);
-  background: oklch(0.55 0.12 250 / 0.12) !important;
-  border-radius: 2px;
-}
-
-.suggestion-highlight {
-  -webkit-user-select: none;
-  user-select: none;
-  @apply cursor-pointer rounded-sm bg-blue-200 transition-colors hover:bg-blue-300 dark:bg-blue-500/40 dark:text-blue-50 dark:hover:bg-blue-400/50;
-}
-
-@layer base {
-  * {
-    scrollbar-color: oklch(0 0 0 / 0.12) transparent;
-    scrollbar-width: thin;
+/* ─── Orbe vocale Liquid Glass irisée (pilotée par --voice-level 0..1) ───── */
+@keyframes mai-orb-spin-slow {
+  from {
+    transform: rotate(0deg) scale(calc(1 + var(--voice-level, 0) * 0.22));
   }
-
-  .dark * {
-    scrollbar-color: oklch(1 0 0 / 0.1) transparent;
-  }
-
-  *::-webkit-scrollbar {
-    width: 4px;
-    height: 4px;
-  }
-
-  *::-webkit-scrollbar-track {
-    background: transparent;
-  }
-
-  *::-webkit-scrollbar-thumb {
-    background: oklch(0 0 0 / 0.12);
-    border-radius: 9999px;
-  }
-
-  *::-webkit-scrollbar-thumb:hover {
-    background: oklch(0 0 0 / 0.25);
-  }
-
-  .dark *::-webkit-scrollbar-thumb {
-    background: oklch(1 0 0 / 0.1);
-  }
-
-  .dark *::-webkit-scrollbar-thumb:hover {
-    background: oklch(1 0 0 / 0.2);
-  }
-
-  *::-webkit-scrollbar-corner {
-    background: transparent;
+  to {
+    transform: rotate(360deg) scale(calc(1 + var(--voice-level, 0) * 0.22));
   }
 }
 
-[data-testid="artifact"] {
-  isolation: isolate;
-}
-
-/* Mobile polyvalence — touch targets et safe-area */
-@media (max-width: 768px) {
-  [data-sidebar="menu-button"] {
-    min-height: 44px;
+@keyframes mai-orb-drift {
+  0%,
+  100% {
+    transform: translate(-4%, -3%) rotate(0deg);
   }
-  [data-sidebar="menu-sub-button"] {
-    min-height: 40px;
-  }
-  /* Composer : éviter que le clavier iOS masque l'input */
-  @supports (height: 100dvh) {
-    .h-dvh {
-      height: 100dvh;
-    }
+  50% {
+    transform: translate(4%, 5%) rotate(180deg);
   }
 }
 
-[data-sidebar="sidebar"] {
-  background-color: color-mix(in oklab, var(--sidebar) 90%, transparent);
-  border-right: 1px solid var(--sidebar-border);
-  -webkit-backdrop-filter: blur(var(--md-blur));
-  backdrop-filter: blur(var(--md-blur));
+@keyframes mai-orb-breathe {
+  0%,
+  100% {
+    transform: scale(calc(1 + var(--voice-level, 0) * 0.16));
+  }
+  50% {
+    transform: scale(calc(1.04 + var(--voice-level, 0) * 0.22));
+  }
 }
 
-/* Thème sombre subtil — améliorations de lisibilité */
-.dark [data-sidebar="sidebar"] {
-  background-color: var(--sidebar);
-}
-.dark .bg-background {
-  background-color: var(--background);
-}
-.dark .border-border\/40 {
-  border-color: oklch(0.28 0 0 / 0.55);
-}
-
-/* Chrome & Navigation Liquid Glass (@mdevs/ui) */
-.dark [data-sidebar="sidebar"] {
-  background-color: color-mix(in oklab, var(--sidebar) 88%, transparent);
+@keyframes mai-orb-morph {
+  0%,
+  100% {
+    border-radius: 52% 48% 50% 50% / 50% 52% 48% 50%;
+  }
+  33% {
+    border-radius: 46% 54% 52% 48% / 54% 46% 54% 46%;
+  }
+  66% {
+    border-radius: 55% 45% 47% 53% / 47% 54% 46% 53%;
+  }
 }
 
-[data-sidebar="menu-button"]:hover,
-[data-sidebar="menu-sub-button"]:hover {
-  background-color: color-mix(
-    in oklab,
-    var(--sidebar-foreground) 5%,
-    transparent
+@keyframes mai-orb-ripple {
+  0% {
+    transform: scale(0.92);
+    opacity: 0.55;
+  }
+  100% {
+    transform: scale(1.42);
+    opacity: 0;
+  }
+}
+
+.mai-voice-orb {
+  --voice-level: 0;
+  --voice-low: 0;
+  --voice-mid: 0;
+  --voice-high: 0;
+  will-change: transform;
+}
+
+.mai-voice-ripple {
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  pointer-events: none;
+  border: 1.5px solid rgba(56, 189, 248, 0.35);
+  opacity: 0;
+}
+
+.mai-voice-orb[data-voice-state="speaking"] .mai-voice-ripple {
+  border-color: rgba(16, 185, 129, 0.4);
+  animation: mai-orb-ripple 2.1s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.mai-voice-orb[data-voice-state="speaking"] .mai-voice-ripple-2 {
+  animation-delay: 1.05s;
+}
+
+.mai-voice-orb[data-voice-state="listening"] .mai-voice-ripple-1 {
+  border-color: rgba(56, 189, 248, 0.35);
+  opacity: calc(var(--voice-low, 0) * 0.65);
+  transform: scale(calc(1 + var(--voice-low, 0) * 0.28));
+  transition:
+    transform 80ms linear,
+    opacity 100ms ease;
+}
+
+.mai-voice-orb-halo {
+  position: absolute;
+  inset: -16%;
+  border-radius: 9999px;
+  pointer-events: none;
+  filter: blur(28px);
+  opacity: calc(0.38 + var(--voice-level, 0) * 0.54);
+  transition: opacity 120ms ease;
+}
+
+.mai-voice-orb-halo-1 {
+  background: conic-gradient(
+    from 0deg,
+    rgba(56, 189, 248, 0.78),
+    rgba(244, 63, 94, 0.58),
+    rgba(250, 204, 21, 0.62),
+    rgba(52, 211, 153, 0.72),
+    rgba(56, 189, 248, 0.78)
   );
+  transform: scale(calc(1 + var(--voice-low, 0) * 0.14));
+  animation: mai-orb-spin-slow 14s linear infinite;
 }
 
-[data-sidebar="menu-button"][data-active="true"] {
-  background-color: color-mix(
-    in oklab,
-    var(--sidebar-foreground) 8%,
-    transparent
+.mai-voice-orb-halo-2 {
+  inset: -7%;
+  filter: blur(18px);
+  opacity: calc(0.34 + var(--voice-mid, 0) * 0.52);
+  background:
+    radial-gradient(
+      circle at 28% 34%,
+      rgba(56, 189, 248, 0.85),
+      transparent 56%
+    ),
+    radial-gradient(
+      circle at 76% 32%,
+      rgba(251, 146, 60, 0.72),
+      transparent 56%
+    ),
+    radial-gradient(
+      circle at 64% 78%,
+      rgba(52, 211, 153, 0.78),
+      transparent 56%
+    );
+  transform: scale(calc(1 + var(--voice-mid, 0) * 0.12));
+  animation: mai-orb-drift 8.5s ease-in-out infinite;
+}
+
+.mai-voice-orb-halo-3 {
+  inset: 2%;
+  filter: blur(10px);
+  border: 2px solid rgba(255, 255, 255, 0.72);
+  opacity: calc(0.28 + var(--voice-high, 0) * 0.62);
+  animation: mai-orb-breathe 3.4s ease-in-out infinite;
+}
+
+.mai-voice-orb-core {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 52% 48% 50% 50% / 50% 52% 48% 50%;
+  border: 1.5px solid rgba(255, 255, 255, 0.9);
+  background: radial-gradient(
+    circle at 35% 27%,
+    rgba(255, 255, 255, 0.97) 0%,
+    rgba(224, 242, 254, 0.78) 38%,
+    rgba(254, 226, 226, 0.52) 68%,
+    rgba(209, 250, 229, 0.66) 100%
   );
+  box-shadow:
+    inset 0 14px 36px rgba(255, 255, 255, 0.95),
+    inset 0 -20px 44px rgba(56, 189, 248, 0.28),
+    0 26px 64px rgba(15, 23, 42, 0.15);
+  transform: scale(calc(1 + var(--voice-level, 0) * 0.13));
+  transition: transform 75ms linear;
+  animation: mai-orb-morph 7.5s ease-in-out infinite;
 }
 
-/* Chat Header Liquid Glass */
-.chat-header-glass {
-  background-color: color-mix(in oklab, var(--background) 88%, transparent);
-  border-bottom: 1px solid var(--border);
-  -webkit-backdrop-filter: blur(var(--md-blur));
-  backdrop-filter: blur(var(--md-blur));
+.mai-voice-orb-wave {
+  position: absolute;
+  inset: -12%;
+  border-radius: 44% 56% 52% 48% / 48% 45% 55% 52%;
+  pointer-events: none;
+  mix-blend-mode: soft-light;
+}
+
+.mai-voice-orb-wave-a {
+  background: radial-gradient(
+    circle at 42% 62%,
+    rgba(56, 189, 248, 0.7),
+    transparent 65%
+  );
+  opacity: calc(0.28 + var(--voice-low, 0) * 0.62);
+  transform: scale(calc(0.95 + var(--voice-low, 0) * 0.22));
+  animation: mai-orb-spin-slow 9s linear infinite;
+}
+
+.mai-voice-orb-wave-b {
+  background: radial-gradient(
+    circle at 60% 38%,
+    rgba(52, 211, 153, 0.65),
+    transparent 62%
+  );
+  opacity: calc(0.22 + var(--voice-high, 0) * 0.62);
+  transform: scale(calc(0.95 + var(--voice-high, 0) * 0.24));
+  animation: mai-orb-spin-slow 12s linear infinite reverse;
+}
+
+.mai-voice-orb-caustics {
+  position: absolute;
+  inset: -18%;
+  border-radius: 9999px;
+  background: conic-gradient(
+    from 120deg,
+    rgba(14, 165, 233, 0.45),
+    rgba(244, 63, 94, 0.36),
+    rgba(250, 204, 21, 0.38),
+    rgba(16, 185, 129, 0.44),
+    rgba(14, 165, 233, 0.45)
+  );
+  mix-blend-mode: screen;
+  filter: blur(16px);
+  animation: mai-orb-spin-slow 10s linear infinite reverse;
+}
+
+.mai-voice-orb-gloss {
+  position: absolute;
+  top: 10%;
+  left: 16%;
+  width: 52%;
+  height: 36%;
+  border-radius: 9999px;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(255, 255, 255, 0.96),
+    rgba(255, 255, 255, 0) 72%
+  );
+  transform: rotate(-20deg);
+}
+
+.mai-voice-orb-rim {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.72),
+    inset 8px 0 26px rgba(56, 189, 248, 0.34),
+    inset -8px 0 26px rgba(244, 63, 94, 0.26),
+    inset 0 -10px 28px rgba(52, 211, 153, 0.34);
+}
+
+.mai-voice-bars {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 220ms ease;
+}
+
+.mai-voice-orb[data-voice-state="speaking"] .mai-voice-bars,
+.mai-voice-orb[data-voice-state="listening"] .mai-voice-bars {
+  opacity: calc(0.18 + var(--voice-level, 0) * 0.82);
+}
+
+.mai-voice-bar {
+  width: 5px;
+  border-radius: 9999px;
+  background: rgba(15, 23, 42, 0.52);
+  height: 12px;
+  transition: transform 70ms linear;
+}
+
+.mai-voice-bar-1 {
+  transform: scaleY(calc(0.55 + var(--voice-low, 0) * 2.2));
+}
+
+.mai-voice-bar-2 {
+  transform: scaleY(calc(0.7 + var(--voice-mid, 0) * 3.1));
+}
+
+.mai-voice-bar-3 {
+  transform: scaleY(calc(0.65 + var(--voice-high, 0) * 2.8));
+}
+
+.mai-voice-bar-4 {
+  transform: scaleY(calc(0.5 + var(--voice-low, 0) * 1.9));
+}
+
+.mai-voice-orb[data-voice-state="thinking"] .mai-voice-orb-halo-1 {
+  animation-duration: 3.8s;
+}
+
+.mai-voice-orb[data-voice-state="thinking"] .mai-voice-orb-core {
+  animation-duration: 3.2s;
+}
+
+.mai-voice-orb[data-voice-state="speaking"] .mai-voice-orb-halo-1 {
+  animation-duration: 5.2s;
+}
+
+.mai-voice-orb[data-voice-state="speaking"] .mai-voice-orb-core {
+  animation-duration: 4s;
+}
+
+.mai-voice-orb[data-voice-state="paused"] .mai-voice-orb-halo-1,
+.mai-voice-orb[data-voice-state="paused"] .mai-voice-orb-caustics,
+.mai-voice-orb[data-voice-state="paused"] .mai-voice-orb-core,
+.mai-voice-orb[data-voice-state="paused"] .mai-voice-orb-wave {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mai-voice-orb-halo,
+  .mai-voice-orb-core,
+  .mai-voice-orb-caustics,
+  .mai-voice-orb-wave,
+  .mai-voice-ripple {
+    animation: none !important;
+  }
 }

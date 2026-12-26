@@ -1,2593 +1,2654 @@
 {
+  "flashcards": [
+    {
+      "answer": "أحب (uḥibbu) القراءة / أحب (uḥibbu) اللعب",
+      "hint": "أحب (uḥibbu) signifie « j'aime » et peut introduire ce que l'on apprécie.",
+      "id": "5e-arabe-07-fc-1",
+      "question": "Quelles phrases expriment « j'aime » en arabe ?"
+    },
+    {
+      "answer": "أحب (uḥibbu) السفر / أحب (uḥibbu) الأصدقاء",
+      "hint": "أحب (uḥibbu) s'emploie avec un nom ou une activité que l'on apprécie.",
+      "id": "5e-arabe-07-fc-2",
+      "question": "Quelles réponses sont des avis positifs avec أحب (uḥibbu) ?"
+    },
+    {
+      "answer": "أفضل (ufaddil) الحليب / أفضل (ufaddil) الماء",
+      "hint": "أفضل (ufaddil) est suivi de ce que tu choisis par rapport à autre chose.",
+      "id": "5e-arabe-07-fc-3",
+      "question": "Quelles phrases utilisent correctement أفضل (ufaddil) ?"
+    },
+    {
+      "answer": "أحب (uḥibbu) الشوكولاتة / أحب (uḥibbu) الفاكهة",
+      "hint": "Seules les phrases avec أحب (uḥibbu) affirment un sentiment positif direct.",
+      "id": "5e-arabe-07-fc-4",
+      "question": "Quelles phrases disent « j'aime » ?"
+    }
+  ],
   "id": "5e-arabe-07",
-  "year": "5e",
-  "subject": "arabe",
-  "title": "Opinions et sentiments en l'arabe",
   "order": 7,
+  "subject": "arabe",
+  "summarySheet": {
+    "category": "langues",
+    "commonMistakes": [
+      "Confondre les notions de « Donner son avis » et « Nuancer »."
+    ],
+    "keyPoints": [
+      "Unité 1 — Donner son avis",
+      "Unité 2 — Nuancer",
+      "أحب (uḥibbu) signifie « j'aime » et peut introduire ce que l'on apprécie.",
+      "أحب (uḥibbu) s'emploie avec un nom ou une activité que l'on apprécie.",
+      "أفضل (ufaddil) est suivi de ce que tu choisis par rapport à autre chose."
+    ],
+    "summary": "Synthèse de Arabe (5e) sur « Opinions et sentiments en l'arabe » : Donner son avis et Nuancer.",
+    "title": "Opinions et sentiments en l'arabe"
+  },
+  "title": "Opinions et sentiments en l'arabe",
   "units": [
     {
       "id": "u1",
       "order": 1,
-      "title": "Donner son avis",
       "quizzes": [
         {
           "id": "q01",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quelles phrases expriment « j'aime » en arabe ?",
+              "correctAnswers": [0, 2],
               "explanation": "أحب (uḥibbu) signifie « j'aime » et peut introduire ce que l'on apprécie.",
+              "id": "q1",
               "options": [
                 "أحب (uḥibbu) القراءة",
                 "أفضل (ufaddil) النوم",
                 "أحب (uḥibbu) اللعب",
                 "أذهب (adhhabu) إلى المدرسة"
               ],
-              "correctAnswers": [0, 2]
+              "question": "Quelles phrases expriment « j'aime » en arabe ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Que signifie أحب (uḥibbu) ?",
+              "correctAnswers": [1],
               "explanation": "Le verbe أحب (uḥibbu) exprime un sentiment positif envers quelque chose.",
+              "id": "q2",
               "options": ["Je déteste", "J'aime", "Je mange", "Je cours"],
-              "correctAnswers": [1]
+              "question": "Que signifie أحب (uḥibbu) ?",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Comment dire « je préfère » ?",
+              "correctAnswers": [1],
               "explanation": "أفضل (ufaddil) sert à comparer deux choix et indiquer le favori.",
+              "id": "q3",
               "options": [
                 "أكره (ukrihu)",
                 "أفضل (ufaddil)",
                 "أنام (anāmu)",
                 "أكتب (aktubu)"
               ],
-              "correctAnswers": [1]
+              "question": "Comment dire « je préfère » ?",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "أفضل (ufaddil) الشاي signifie :",
+              "correctAnswers": [1],
               "explanation": "Après أفضل (ufaddil), on nomme l'option que l'on choisit plutôt qu'une autre.",
+              "id": "q4",
               "options": [
                 "Je bois du thé",
                 "Je préfère le thé",
                 "Je n'aime pas le thé",
                 "Je vends du thé"
               ],
-              "correctAnswers": [1]
+              "question": "أفضل (ufaddil) الشاي signifie :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Pour dire « j'aime le football », on dit :",
+              "correctAnswers": [1],
               "explanation": "On place le nom de l'activité après أحب (uḥibbu).",
+              "id": "q5",
               "options": [
                 "أفضل (ufaddil) كرة القدم",
                 "أحب (uḥibbu) كرة القدم",
                 "قليلا (qalīlan) كرة القدم",
                 "جدا (jiddan) كرة القدم seul"
               ],
-              "correctAnswers": [1]
+              "question": "Pour dire « j'aime le football », on dit :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "أحب (uḥibbu) الموسيقى correspond à :",
+              "correctAnswers": [1],
               "explanation": "الموسيقى est « la musique » ; la phrase entière dit que tu l'apprécies.",
+              "id": "q6",
               "options": [
                 "Je préfère la musique",
                 "J'aime la musique",
                 "Je n'aime pas la musique",
                 "J'écoute un peu"
               ],
-              "correctAnswers": [1]
+              "question": "أحب (uḥibbu) الموسيقى correspond à :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Entre thé et jus, tu choisis le thé. Quelle phrase utilises-tu ?",
+              "correctAnswers": [1],
               "explanation": "أفضل (ufaddil) marque un choix entre plusieurs possibilités.",
+              "id": "q7",
               "options": [
                 "أحب (uḥibbu) الجميع",
                 "أفضل (ufaddil) الشاي",
                 "قليلا (qalīlan) الشاي",
                 "أكره (ukrihu) العصير"
               ],
-              "correctAnswers": [1]
+              "question": "Entre thé et jus, tu choisis le thé. Quelle phrase utilises-tu ?",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "La transcription de أحب est :",
+              "correctAnswers": [1],
               "explanation": "La lettre ح se prononce comme un h aspiré ; uḥibbu est la forme « je ».",
+              "id": "q8",
               "options": ["ufaddil", "uḥibbu", "jiddan", "qalīlan"],
-              "correctAnswers": [1]
+              "question": "La transcription de أحب est :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Pour exprimer un goût sans comparer, le verbe le plus direct est :",
+              "correctAnswers": [1],
               "explanation": "أحب (uḥibbu) affirme un sentiment ; أفضل (ufaddil) implique une comparaison.",
+              "id": "q9",
               "options": [
                 "أفضل (ufaddil)",
                 "أحب (uḥibbu)",
                 "جدا (jiddan) seul",
                 "قليلا (qalīlan) seul"
               ],
-              "correctAnswers": [1]
+              "question": "Pour exprimer un goût sans comparer, le verbe le plus direct est :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "أفضل (ufaddil) الرسم signifie :",
+              "correctAnswers": [1],
               "explanation": "الرسم veut dire « le dessin » ; tu indiques que c'est ton activité favorite.",
+              "id": "q10",
               "options": [
                 "Je dessine vite",
                 "Je préfère le dessin",
                 "Je déteste dessiner",
                 "Je dessine un peu"
               ],
-              "correctAnswers": [1]
+              "question": "أفضل (ufaddil) الرسم signifie :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q02",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quelles réponses sont des avis positifs avec أحب (uḥibbu) ?",
+              "correctAnswers": [0, 2],
               "explanation": "أحب (uḥibbu) s'emploie avec un nom ou une activité que l'on apprécie.",
+              "id": "q1",
               "options": [
                 "أحب (uḥibbu) السفر",
                 "أكره (ukrihu) السفر",
                 "أحب (uḥibbu) الأصدقاء",
                 "لا أحب (lā uḥibbu) المطر"
               ],
-              "correctAnswers": [0, 2]
+              "question": "Quelles réponses sont des avis positifs avec أحب (uḥibbu) ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Comment dire « je préfère l'été » ?",
+              "correctAnswers": [1],
               "explanation": "On met la saison après أفضل (ufaddil).",
+              "id": "q2",
               "options": [
                 "أحب (uḥibbu) الصيف",
                 "أفضل (ufaddil) الصيف",
                 "قليلا (qalīlan) الصيف",
                 "جدا (jiddan) الصيف"
               ],
-              "correctAnswers": [1]
+              "question": "Comment dire « je préfère l'été » ?",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Si tu aimes les chats, tu dis :",
+              "correctAnswers": [1],
               "explanation": "القطط signifie « les chats ».",
+              "id": "q3",
               "options": [
                 "أفضل (ufaddil) القطط",
                 "أحب (uḥibbu) القطط",
                 "أكره (ukrihu) القطط",
                 "لا أفضل (lā ufaddil) القطط"
               ],
-              "correctAnswers": [1]
+              "question": "Si tu aimes les chats, tu dis :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "أفضل (ufaddil) اللون الأزرق veut dire :",
+              "correctAnswers": [1],
               "explanation": "اللون الأزرق est « la couleur bleue ».",
+              "id": "q4",
               "options": [
                 "Je déteste le bleu",
                 "Je préfère la couleur bleue",
                 "J'aime un peu le bleu",
                 "Le bleu est interdit"
               ],
-              "correctAnswers": [1]
+              "question": "أفضل (ufaddil) اللون الأزرق veut dire :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Quel mot arabe correspond à « je préfère » ?",
+              "correctAnswers": [1],
               "explanation": "La racine ف-ض-ل apparaît dans أفضل (ufaddil).",
+              "id": "q5",
               "options": [
                 "أحب (uḥibbu)",
                 "أفضل (ufaddil)",
                 "قليلا (qalīlan)",
                 "جدا (jiddan)"
               ],
-              "correctAnswers": [1]
+              "question": "Quel mot arabe correspond à « je préfère » ?",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Pour dire que tu aimes lire :",
+              "correctAnswers": [1],
               "explanation": "القراءة signifie « la lecture ».",
+              "id": "q6",
               "options": [
                 "أفضل (ufaddil) القراءة uniquement",
                 "أحب (uḥibbu) القراءة",
                 "قليلا (qalīlan) القراءة seul",
                 "جدا (jiddan) sans verbe"
               ],
-              "correctAnswers": [1]
+              "question": "Pour dire que tu aimes lire :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Tu préfères le matin au soir. Phrase adaptée :",
+              "correctAnswers": [1],
               "explanation": "الصباح est le matin ; أفضل (ufaddil) indique ton choix.",
+              "id": "q7",
               "options": [
                 "أحب (uḥibbu) الليل",
                 "أفضل (ufaddil) الصباح",
                 "أكره (ukrihu) الصباح",
                 "قليلا (qalīlan) المساء"
               ],
-              "correctAnswers": [1]
+              "question": "Tu préfères le matin au soir. Phrase adaptée :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "La forme « je » de « aimer » est :",
+              "correctAnswers": [1],
               "explanation": "En arabe courant, on apprend أحب (uḥibbu) pour « j'aime ».",
+              "id": "q8",
               "options": ["uḥibb", "uḥibbu", "ufaddilu", "qalīlan"],
-              "correctAnswers": [1]
+              "question": "La forme « je » de « aimer » est :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "أحب (uḥibbu) الطعام الحلو signifie :",
+              "correctAnswers": [1],
               "explanation": "الطعام الحلو désigne la nourriture sucrée.",
+              "id": "q9",
               "options": [
                 "Je préfère le salé",
                 "J'aime la nourriture sucrée",
                 "Je n'aime pas manger",
                 "Je mange peu"
               ],
-              "correctAnswers": [1]
+              "question": "أحب (uḥibbu) الطعام الحلو signifie :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Pour comparer deux sports favoris, tu utilises surtout :",
+              "correctAnswers": [1],
               "explanation": "أفضل (ufaddil) sert à dire lequel tu choisis entre plusieurs.",
+              "id": "q10",
               "options": [
                 "أحب (uḥibbu) seul",
                 "أفضل (ufaddil)",
                 "قليلا (qalīlan)",
                 "جدا (jiddan) au début"
               ],
-              "correctAnswers": [1]
+              "question": "Pour comparer deux sports favoris, tu utilises surtout :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q03",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quelles phrases utilisent correctement أفضل (ufaddil) ?",
+              "correctAnswers": [0, 2],
               "explanation": "أفضل (ufaddil) est suivi de ce que tu choisis par rapport à autre chose.",
+              "id": "q1",
               "options": [
                 "أفضل (ufaddil) الحليب",
                 "أحب (uḥibbu) الحليب aussi possible",
                 "أفضل (ufaddil) الماء",
                 "أكره (ukrihu) الماء"
               ],
-              "correctAnswers": [0, 2]
+              "question": "Quelles phrases utilisent correctement أفضل (ufaddil) ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "« J'aime la nature » se dit :",
+              "correctAnswers": [1],
               "explanation": "الطبيعة signifie « la nature ».",
+              "id": "q2",
               "options": [
                 "أفضل (ufaddil) الطبيعة",
                 "أحب (uḥibbu) الطبيعة",
                 "قليلا (qalīlan) الطبيعة",
                 "جدا (jiddan) فقط"
               ],
-              "correctAnswers": [1]
+              "question": "« J'aime la nature » se dit :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Transcription de أفضل :",
+              "correctAnswers": [1],
               "explanation": "Le f et le ḍ marquent des consonnes arabes distinctes.",
+              "id": "q3",
               "options": ["uḥibbu", "ufaddil", "jiddan", "qalīlan"],
-              "correctAnswers": [1]
+              "question": "Transcription de أفضل :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "أفضل (ufaddil) البيتزا par rapport au sandwich :",
+              "correctAnswers": [1],
               "explanation": "Tu indiques la pizza comme option favorite entre plats.",
+              "id": "q4",
               "options": [
                 "Je déteste la pizza",
                 "Je préfère la pizza",
                 "J'aime un peu",
                 "Je ne mange pas"
               ],
-              "correctAnswers": [1]
+              "question": "أفضل (ufaddil) البيتزا par rapport au sandwich :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Pour un avis simple « j'aime les films » :",
+              "correctAnswers": [1],
               "explanation": "الأفلام signifie « les films ».",
+              "id": "q5",
               "options": [
                 "أفضل (ufaddil) الأفلام sans contexte",
                 "أحب (uḥibbu) الأفلام",
                 "قليلا (qalīlan) الأفلام seul",
                 "لا أفضل (lā ufaddil)"
               ],
-              "correctAnswers": [1]
+              "question": "Pour un avis simple « j'aime les films » :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "أحب (uḥibbu) السباحة veut dire :",
+              "correctAnswers": [1],
               "explanation": "السباحة est « la natation ».",
+              "id": "q6",
               "options": [
                 "Je préfère nager",
                 "J'aime nager / la natation",
                 "Je n'aime pas l'eau",
                 "Je nage un peu"
               ],
-              "correctAnswers": [1]
+              "question": "أحب (uḥibbu) السباحة veut dire :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Entre deux matières, la phrase d'avis comparatif est :",
+              "correctAnswers": [1],
               "explanation": "أفضل (ufaddil) convient quand on tranche entre options.",
+              "id": "q7",
               "options": [
                 "أحب (uḥibbu) فقط",
                 "أفضل (ufaddil) …",
                 "قليلا (qalīlan) …",
                 "جدا (jiddan) …"
               ],
-              "correctAnswers": [1]
+              "question": "Entre deux matières, la phrase d'avis comparatif est :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "أفضل (ufaddil) الرقص signifie :",
+              "correctAnswers": [1],
               "explanation": "الرقص est « la danse ».",
+              "id": "q8",
               "options": [
                 "Je danse toujours",
                 "Je préfère la danse",
                 "Je déteste danser",
                 "Je danse un peu"
               ],
-              "correctAnswers": [1]
+              "question": "أفضل (ufaddil) الرقص signifie :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Le verbe « aimer » en arabe appris en 5e :",
+              "correctAnswers": [1],
               "explanation": "أحب (uḥibbu) est la forme de base pour exprimer un goût.",
+              "id": "q9",
               "options": [
                 "أفضل (ufaddil)",
                 "أحب (uḥibbu)",
                 "قليلا (qalīlan)",
                 "جدا (jiddan)"
               ],
-              "correctAnswers": [1]
+              "question": "Le verbe « aimer » en arabe appris en 5e :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "أحب (uḥibbu) العائلة correspond à :",
+              "correctAnswers": [1],
               "explanation": "العائلة signifie « la famille ».",
+              "id": "q10",
               "options": [
                 "Je préfère ma famille",
                 "J'aime ma famille",
                 "Je vois peu ma famille",
                 "Ma famille est grande"
               ],
-              "correctAnswers": [1]
+              "question": "أحب (uḥibbu) العائلة correspond à :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q04",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quelles phrases disent « j'aime » ?",
+              "correctAnswers": [0, 2],
               "explanation": "Seules les phrases avec أحب (uḥibbu) affirment un sentiment positif direct.",
+              "id": "q1",
               "options": [
                 "أحب (uḥibbu) الشوكولاتة",
                 "لا أحب (lā uḥibbu) الشوكولاتة",
                 "أحب (uḥibbu) الفاكهة",
                 "أفضل (ufaddil) دون aimer"
               ],
-              "correctAnswers": [0, 2]
+              "question": "Quelles phrases disent « j'aime » ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Je préfère le bus à la voiture :",
+              "correctAnswers": [1],
               "explanation": "الحافلة est le bus ; أفضل (ufaddil) marque le choix.",
+              "id": "q2",
               "options": [
                 "أحب (uḥibbu) السيارة",
                 "أفضل (ufaddil) الحافلة",
                 "قليلا (qalīlan) الحافلة",
                 "أكره (ukrihu) الحافلة"
               ],
-              "correctAnswers": [1]
+              "question": "Je préfère le bus à la voiture :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "أحب (uḥibbu) اللغة العربية signifie :",
+              "correctAnswers": [1],
               "explanation": "Tu exprimes un intérêt pour la langue arabe.",
+              "id": "q3",
               "options": [
                 "Je préfère l'arabe",
                 "J'aime la langue arabe",
                 "Je parle un peu arabe",
                 "L'arabe est difficile"
               ],
-              "correctAnswers": [1]
+              "question": "أحب (uḥibbu) اللغة العربية signifie :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Pour « je préfère rester à la maison » :",
+              "correctAnswers": [1],
               "explanation": "البيت signifie « la maison ».",
+              "id": "q4",
               "options": [
                 "أحب (uḥibbu) البيت",
                 "أفضل (ufaddil) البقاء في البيت",
                 "قليلا (qalīlan) البيت",
                 "جدا (jiddan) الخروج"
               ],
-              "correctAnswers": [1]
+              "question": "Pour « je préfère rester à la maison » :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Quelle transcription va avec أحب ?",
+              "correctAnswers": [1],
               "explanation": "uḥibbu est la lecture usuelle en 5e.",
+              "id": "q5",
               "options": ["ufaddil", "uḥibbu", "jiddan", "qalīlan"],
-              "correctAnswers": [1]
+              "question": "Quelle transcription va avec أحب ?",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "أفضل (ufaddil) الألعاب الإلكترونية :",
+              "correctAnswers": [1],
               "explanation": "Les jeux vidéo sont nommés après le verbe de préférence.",
+              "id": "q6",
               "options": [
                 "Je déteste les jeux",
                 "Je préfère les jeux vidéo",
                 "J'aime un peu sans verbe",
                 "Je ne joue pas"
               ],
-              "correctAnswers": [1]
+              "question": "أفضل (ufaddil) الألعاب الإلكترونية :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Un avis « j'aime les vacances » :",
+              "correctAnswers": [1],
               "explanation": "العطلة signifie « les vacances ».",
+              "id": "q7",
               "options": [
                 "أفضل (ufaddil) العطلة seulement",
                 "أحب (uḥibbu) العطلة",
                 "قليلا (qalīlan) العطلة",
                 "لا أحب (lā uḥibbu)"
               ],
-              "correctAnswers": [1]
+              "question": "Un avis « j'aime les vacances » :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "أفضل (ufaddil) vs أحب (uḥibbu) :",
+              "correctAnswers": [1],
               "explanation": "أفضل (ufaddil) implique souvent un choix entre alternatives.",
+              "id": "q8",
               "options": [
                 "Les deux signifient toujours la même chose",
                 "أفضل (ufaddil) compare, أحب (uḥibbu) affirme un goût",
                 "أحب (uḥibbu) est négatif",
                 "أفضل (ufaddil) signifie détester"
               ],
-              "correctAnswers": [1]
+              "question": "أفضل (ufaddil) vs أحب (uḥibbu) :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "أحب (uḥibbu) الرسم بالألوان :",
+              "correctAnswers": [1],
               "explanation": "Tu dis que tu aimes peindre ou dessiner en couleur.",
+              "id": "q9",
               "options": [
                 "Je préfère le noir et blanc",
                 "J'aime dessiner en couleurs",
                 "Je dessine peu",
                 "Je n'aime pas art"
               ],
-              "correctAnswers": [1]
+              "question": "أحب (uḥibbu) الرسم بالألوان :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Phrase pour « je préfère le poisson » :",
+              "correctAnswers": [1],
               "explanation": "السمك signifie « le poisson ».",
+              "id": "q10",
               "options": [
                 "أحب (uḥibbu) السمك",
                 "أفضل (ufaddil) السمك",
                 "قليلا (qalīlan) السمك",
                 "جدا (jiddan) السمك seul"
               ],
-              "correctAnswers": [1]
+              "question": "Phrase pour « je préfère le poisson » :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q05",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quels couples arabe / sens sont corrects pour donner son avis ?",
+              "correctAnswers": [0, 1],
               "explanation": "أحب (uḥibbu) = j'aime ; أفضل (ufaddil) = je préfère.",
+              "id": "q1",
               "options": [
                 "أحب (uḥibbu) — j'aime",
                 "أفضل (ufaddil) — je préfère",
                 "قليلا (qalīlan) — j'aime",
                 "جدا (jiddan) — je préfère"
               ],
-              "correctAnswers": [0, 1]
+              "question": "Quels couples arabe / sens sont corrects pour donner son avis ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "أحب (uḥibbu) المطر veut dire :",
+              "correctAnswers": [1],
               "explanation": "المطر est « la pluie ».",
+              "id": "q2",
               "options": [
                 "Je déteste la pluie",
                 "J'aime la pluie",
                 "Il pleut un peu",
                 "Il pleut beaucoup"
               ],
-              "correctAnswers": [1]
+              "question": "أحب (uḥibbu) المطر veut dire :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Pour choisir entre deux desserts :",
+              "correctAnswers": [1],
               "explanation": "أفضل (ufaddil) indique le dessert gagnant.",
+              "id": "q3",
               "options": [
                 "أحب (uḥibbu) les deux egalement sans précision",
                 "أفضل (ufaddil) الكعكة",
                 "قليلا (qalīlan) الكعكة",
                 "جدا (jiddan) seul"
               ],
-              "correctAnswers": [1]
+              "question": "Pour choisir entre deux desserts :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Transcription de « je préfère » :",
+              "correctAnswers": [1],
               "explanation": "ufaddil est la forme apprise en 5e.",
+              "id": "q4",
               "options": ["uḥibbu", "ufaddil", "qalīlan", "jiddan"],
-              "correctAnswers": [1]
+              "question": "Transcription de « je préfère » :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "أفضل (ufaddil) المشي في الحديقة :",
+              "correctAnswers": [1],
               "explanation": "Tu préfères te promener au parc.",
+              "id": "q5",
               "options": [
                 "Je déteste le parc",
                 "Je préfère marcher au parc",
                 "Je marche un peu",
                 "Je cours au parc"
               ],
-              "correctAnswers": [1]
+              "question": "أفضل (ufaddil) المشي في الحديقة :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "J'aime écouter des podcasts :",
+              "correctAnswers": [1],
               "explanation": "On peut dire أحب (uḥibbu) الاستماع …",
+              "id": "q6",
               "options": [
                 "أفضل (ufaddil) الاستماع فقط",
                 "أحب (uḥibbu) الاستماع",
                 "قليلا (qalīlan) الاستماع seul",
                 "لا أفضل (lā ufaddil)"
               ],
-              "correctAnswers": [1]
+              "question": "J'aime écouter des podcasts :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "أحب (uḥibbu) without object would be incomplete; with الكتاب :",
+              "correctAnswers": [1],
               "explanation": "الكتاب est « le livre ».",
+              "id": "q7",
               "options": [
                 "Je préfère le livre",
                 "J'aime le livre",
                 "Je lis un peu",
                 "Je n'aime pas lire"
               ],
-              "correctAnswers": [1]
+              "question": "أحب (uḥibbu) without object would be incomplete; with الكتاب :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "أفضل (ufaddil) الشتاء عن الصيف :",
+              "correctAnswers": [1],
               "explanation": "Tu compares deux saisons et choisis l'hiver.",
+              "id": "q8",
               "options": [
                 "J'aime l'été seulement",
                 "Je préfère l'hiver à l'été",
                 "Je déteste l'hiver",
                 "L'hiver est un peu froid"
               ],
-              "correctAnswers": [1]
+              "question": "أفضل (ufaddil) الشتاء عن الصيف :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Mot arabe pour « j'aime » :",
+              "correctAnswers": [1],
               "explanation": "حب est la racine ; أحب (uḥibbu) est « je ».",
+              "id": "q9",
               "options": ["فضل", "حب → أحب (uḥibbu)", "قليل", "جد"],
-              "correctAnswers": [1]
+              "question": "Mot arabe pour « j'aime » :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Donner un avis positif sur le sport :",
+              "correctAnswers": [1],
               "explanation": "الرياضة signifie « le sport ».",
+              "id": "q10",
               "options": [
                 "أكره (ukrihu) الرياضة",
                 "أحب (uḥibbu) الرياضة",
                 "قليلا (qalīlan) فقط",
                 "جدا (jiddan) sans verbe"
               ],
-              "correctAnswers": [1]
+              "question": "Donner un avis positif sur le sport :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q06",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quelles phrases expriment une préférence ?",
+              "correctAnswers": [0, 2],
               "explanation": "أفضل (ufaddil) annonce ce que tu choisis plutôt qu'autre chose.",
+              "id": "q1",
               "options": [
                 "أفضل (ufaddil) العصير",
                 "أحب (uḥibbu) العصير aussi",
                 "أفضل (ufaddil) الماء",
                 "أكره (ukrihu) الماء"
               ],
-              "correctAnswers": [0, 2]
+              "question": "Quelles phrases expriment une préférence ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "أحب (uḥibbu) الحيوانات :",
+              "correctAnswers": [1],
               "explanation": "الحيوانات signifie « les animaux ».",
+              "id": "q2",
               "options": [
                 "Je préfère les animaux",
                 "J'aime les animaux",
                 "Je n'aime pas les animaux",
                 "Les animaux sont grands"
               ],
-              "correctAnswers": [1]
+              "question": "أحب (uḥibbu) الحيوانات :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Je préfère travailler le matin :",
+              "correctAnswers": [1],
               "explanation": "العمل صباحا exprime travailler le matin.",
+              "id": "q3",
               "options": [
                 "أحب (uḥibbu) الليل",
                 "أفضل (ufaddil) العمل صباحا",
                 "قليلا (qalīlan) العمل",
                 "جدا (jiddan) الليل"
               ],
-              "correctAnswers": [1]
+              "question": "Je préfère travailler le matin :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Sens de ufaddil :",
+              "correctAnswers": [1],
               "explanation": "C'est la transcription de أفضل.",
+              "id": "q4",
               "options": ["j'aime", "je préfère", "un peu", "très"],
-              "correctAnswers": [1]
+              "question": "Sens de ufaddil :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "أفضل (ufaddil) الرحلات القصيرة :",
+              "correctAnswers": [1],
               "explanation": "Tu indiques que tu aimes mieux les courts voyages.",
+              "id": "q5",
               "options": [
                 "Je déteste voyager",
                 "Je préfère les voyages courts",
                 "Je voyage beaucoup",
                 "Je reste chez moi"
               ],
-              "correctAnswers": [1]
+              "question": "أفضل (ufaddil) الرحلات القصيرة :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Pour « j'aime la pizza » :",
+              "correctAnswers": [1],
               "explanation": "Structure : أحب (uḥibbu) + nom.",
+              "id": "q6",
               "options": [
                 "أفضل (ufaddil) البيتزا sans comparaison",
                 "أحب (uḥibbu) البيتزا",
                 "قليلا (qalīlan) البيتزا",
                 "جدا (jiddan) البيتزا seul"
               ],
-              "correctAnswers": [1]
+              "question": "Pour « j'aime la pizza » :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "أحب (uḥibbu) الأغاني الهادئة :",
+              "correctAnswers": [1],
               "explanation": "Chansons calmes : avis positif direct.",
+              "id": "q7",
               "options": [
                 "Je préfère le bruit",
                 "J'aime les chansons calmes",
                 "Je n'écoute pas",
                 "Un peu de musique"
               ],
-              "correctAnswers": [1]
+              "question": "أحب (uḥibbu) الأغاني الهادئة :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Comparaison : thé ou café, tu choisis café :",
+              "correctAnswers": [1],
               "explanation": "القهوة est le café.",
+              "id": "q8",
               "options": [
                 "أحب (uḥibbu) الشاي",
                 "أفضل (ufaddil) القهوة",
                 "قليلا (qalīlan) الشاي",
                 "أكره (ukrihu) القهوة"
               ],
-              "correctAnswers": [1]
+              "question": "Comparaison : thé ou café, tu choisis café :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "أفضل (ufaddil) اللعب في الفريق :",
+              "correctAnswers": [1],
               "explanation": "Tu préfères le jeu d'équipe.",
+              "id": "q9",
               "options": [
                 "Je joue seul",
                 "Je préfère jouer en équipe",
                 "Je n'aime pas sport",
                 "Je joue un peu"
               ],
-              "correctAnswers": [1]
+              "question": "أفضل (ufaddil) اللعب في الفريق :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "uḥibbu correspond à l'arabe :",
+              "correctAnswers": [1],
               "explanation": "C'est la lecture de أحب.",
+              "id": "q10",
               "options": ["أفضل", "أحب", "قليلا", "جدا"],
-              "correctAnswers": [1]
+              "question": "uḥibbu correspond à l'arabe :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q07",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quelles options traduisent bien « j'aime » ?",
+              "correctAnswers": [0, 2],
               "explanation": "أحب (uḥibbu) + complément nomme ce qui plaît.",
+              "id": "q1",
               "options": [
                 "أحب (uḥibbu) البحر",
                 "أفضل (ufaddil) البحر (préférer)",
                 "أحب (uḥibbu) الجبال",
                 "قليلا (qalīlan) البحر"
               ],
-              "correctAnswers": [0, 2]
+              "question": "Quelles options traduisent bien « j'aime » ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "أفضل (ufaddil) دراسة اللغات :",
+              "correctAnswers": [1],
               "explanation": "Tu préfères apprendre des langues.",
+              "id": "q2",
               "options": [
                 "Je déteste les langues",
                 "Je préfère étudier les langues",
                 "J'étudie un peu",
                 "Je n'étudie pas"
               ],
-              "correctAnswers": [1]
+              "question": "أفضل (ufaddil) دراسة اللغات :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Phrase : j'aime les longues promenades",
+              "correctAnswers": [1],
               "explanation": "الWalk → المشي الطويل approx promenade longue.",
+              "id": "q3",
               "options": [
                 "أفضل (ufaddil) المشي القصير",
                 "أحب (uḥibbu) المشي الطويل",
                 "قليلا (qalīlan) المشي",
                 "جدا (jiddan) فقط"
               ],
-              "correctAnswers": [1]
+              "question": "Phrase : j'aime les longues promenades",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Le verbe de préférence en 5e :",
+              "correctAnswers": [1],
               "explanation": "أفضل (ufaddil) est la forme « je préfère ».",
+              "id": "q4",
               "options": [
                 "أحب (uḥibbu)",
                 "أفضل (ufaddil)",
                 "قليلا (qalīlan)",
                 "جدا (jiddan)"
               ],
-              "correctAnswers": [1]
+              "question": "Le verbe de préférence en 5e :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "أحب (uḥibbu) التصوير veut dire :",
+              "correctAnswers": [1],
               "explanation": "التصوير est la photographie.",
+              "id": "q5",
               "options": [
                 "Je préfère photo",
                 "J'aime la photographie",
                 "Je photo un peu",
                 "Pas de photo"
               ],
-              "correctAnswers": [1]
+              "question": "أحب (uḥibbu) التصوير veut dire :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Entre deux couleurs, phrase d'avis :",
+              "correctAnswers": [1],
               "explanation": "أفضل (ufaddil) + couleur choisie.",
+              "id": "q6",
               "options": [
                 "أحب (uḥibbu) toutes sans choix",
                 "أفضل (ufaddil) اللون الأخضر",
                 "قليلا (qalīlan) الأخضر",
                 "جدا (jiddan) الأحمر seul"
               ],
-              "correctAnswers": [1]
+              "question": "Entre deux couleurs, phrase d'avis :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Transcription jiddan n'est pas un verbe ; pour aimer :",
+              "correctAnswers": [1],
               "explanation": "jiddan intensifie ; le verbe est أحب (uḥibbu).",
+              "id": "q7",
               "options": ["ufaddil", "uḥibbu", "jiddan seul", "qalīlan seul"],
-              "correctAnswers": [1]
+              "question": "Transcription jiddan n'est pas un verbe ; pour aimer :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "أفضل (ufaddil) الأفلام الكوميدية :",
+              "correctAnswers": [1],
               "explanation": "Films comiques : tu les choisis plutôt qu'un autre genre.",
+              "id": "q8",
               "options": [
                 "Je déteste rire",
                 "Je préfère les comédies",
                 "J'aime un peu sans verbe",
                 "Comédie interdite"
               ],
-              "correctAnswers": [1]
+              "question": "أفضل (ufaddil) الأفلام الكوميدية :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "أحب (uḥibbu) مساعدة الآخرين :",
+              "correctAnswers": [1],
               "explanation": "Aider les autres : sentiment positif.",
+              "id": "q9",
               "options": [
                 "Je préfère rester seul",
                 "J'aime aider les autres",
                 "J'aide un peu sans verbe",
                 "Je n'aide pas"
               ],
-              "correctAnswers": [1]
+              "question": "أحب (uḥibbu) مساعدة الآخرين :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Donner son avis avec comparaison explicite :",
+              "correctAnswers": [1],
               "explanation": "أفضل (ufaddil) est le plus adapté.",
+              "id": "q10",
               "options": [
                 "أحب (uḥibbu) seul",
                 "أفضل (ufaddil)",
                 "قليلا (qalīlan)",
                 "جدا (jiddan)"
               ],
-              "correctAnswers": [1]
+              "question": "Donner son avis avec comparaison explicite :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q08",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quelles phrases sont des avis avec أحب (uḥibbu) ?",
+              "correctAnswers": [0, 2],
               "explanation": "La négation لا أحب n'est pas un avis positif.",
+              "id": "q1",
               "options": [
                 "أحب (uḥibbu) العمل الجماعي",
                 "لا أحب (lā uḥibbu) الضوضاء",
                 "أحب (uḥibbu) الهدوء",
                 "أفضل (ufaddil) الهدوء"
               ],
-              "correctAnswers": [0, 2]
+              "question": "Quelles phrases sont des avis avec أحب (uḥibbu) ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Je préfère les fruits aux bonbons :",
+              "correctAnswers": [1],
               "explanation": "الفاكهة = fruits.",
+              "id": "q2",
               "options": [
                 "أحب (uḥibbu) الحلويات seulement",
                 "أفضل (ufaddil) الفاكهة",
                 "قليلا (qalīlan) الفاكهة",
                 "أكره (ukrihu) الفاكهة"
               ],
-              "correctAnswers": [1]
+              "question": "Je préfère les fruits aux bonbons :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "أحب (uḥibbu) التعلم signifie :",
+              "correctAnswers": [1],
               "explanation": "التعلم est « apprendre ».",
+              "id": "q3",
               "options": [
                 "Je préfère apprendre",
                 "J'aime apprendre",
                 "J'apprends un peu",
                 "Je n'apprends pas"
               ],
-              "correctAnswers": [1]
+              "question": "أحب (uḥibbu) التعلم signifie :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Arabe pour « je préfère » :",
+              "correctAnswers": [1],
               "explanation": "أفضل (ufaddil) est la réponse attendue en 5e.",
+              "id": "q4",
               "options": [
                 "أحب (uḥibbu)",
                 "أفضل (ufaddil)",
                 "قليلا (qalīlan)",
                 "جدا (jiddan)"
               ],
-              "correctAnswers": [1]
+              "question": "Arabe pour « je préfère » :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "أفضل (ufaddil) القراءة قبل النوم :",
+              "correctAnswers": [1],
               "explanation": "Tu choisis lire au coucher plutôt qu'autre activité.",
+              "id": "q5",
               "options": [
                 "Je déteste lire",
                 "Je préfère lire avant de dormir",
                 "Je lis beaucoup sans préférence",
                 "Je ne lis pas"
               ],
-              "correctAnswers": [1]
+              "question": "أفضل (ufaddil) القراءة قبل النوم :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Opinion : j'aime le chocolat chaud",
+              "correctAnswers": [1],
               "explanation": "الشوكOLATE chaud : chocolat chaud.",
+              "id": "q6",
               "options": [
                 "أفضل (ufaddil) الشوكولاتة الباردة",
                 "أحب (uḥibbu) الشوكولاتة الساخنة",
                 "قليلا (qalīlan) الشوكولاتة",
                 "جدا (jiddan) seul"
               ],
-              "correctAnswers": [1]
+              "question": "Opinion : j'aime le chocolat chaud",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Différence clé en 5e :",
+              "correctAnswers": [1],
               "explanation": "Aimer affirme ; préférer choisit entre options.",
+              "id": "q7",
               "options": [
                 "أفضل (ufaddil) = détester",
                 "أحب (uḥibbu) = goût ; أفضل (ufaddil) = choix",
                 "قليلا (qalīlan) = je préfère",
                 "جدا (jiddan) = je n'aime pas"
               ],
-              "correctAnswers": [1]
+              "question": "Différence clé en 5e :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "أفضل (ufaddil) الدراسة في المكتبة :",
+              "correctAnswers": [1],
               "explanation": "Tu préfères réviser à la bibliothèque.",
+              "id": "q8",
               "options": [
                 "Je déteste étudier",
                 "Je préfère étudier à la bibliothèque",
                 "J'étudie un peu",
                 "Bibliothèque fermée"
               ],
-              "correctAnswers": [1]
+              "question": "أفضل (ufaddil) الدراسة في المكتبة :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "أحب (uḥibbu) + sport préféré :",
+              "correctAnswers": [1],
               "explanation": "Exemple : كرة السلة basket.",
+              "id": "q9",
               "options": [
                 "أفضل (ufaddil) كرة السلة sans contexte",
                 "أحب (uḥibbu) كرة السلة",
                 "قليلا (qalīlan) كرة السلة",
                 "لا أحب (lā uḥibbu)"
               ],
-              "correctAnswers": [1]
+              "question": "أحب (uḥibbu) + sport préféré :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Transcription de أحب :",
+              "correctAnswers": [1],
               "explanation": "uḥibbu avec h aspiré.",
+              "id": "q10",
               "options": ["ufaddil", "uḥibbu", "qalīlan", "jiddan"],
-              "correctAnswers": [1]
+              "question": "Transcription de أحب :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q09",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quels verbes donnent un avis personnel en 5e ?",
+              "correctAnswers": [0, 1],
               "explanation": "أحب (uḥibbu) et أفضل (ufaddil) servent à exprimer goûts et choix.",
+              "id": "q1",
               "options": [
                 "أحب (uḥibbu)",
                 "أفضل (ufaddil)",
                 "قليلا (qalīlan)",
                 "جدا (jiddan)"
               ],
-              "correctAnswers": [0, 1]
+              "question": "Quels verbes donnent un avis personnel en 5e ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "أفضل (ufaddil) السفر بالقطار :",
+              "correctAnswers": [1],
               "explanation": "Tu préfères le train comme moyen de transport.",
+              "id": "q2",
               "options": [
                 "Je déteste le train",
                 "Je préfère voyager en train",
                 "Je voyage un peu",
                 "Je reste"
               ],
-              "correctAnswers": [1]
+              "question": "أفضل (ufaddil) السفر بالقطار :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "J'aime cuisiner avec ma famille :",
+              "correctAnswers": [1],
               "explanation": "الطبخ avec famille : avis positif.",
+              "id": "q3",
               "options": [
                 "أفضل (ufaddil) الطبخ alone",
                 "أحب (uḥibbu) الطبخ مع العائلة",
                 "قليلا (qalīlan) الطبخ",
                 "جدا (jiddan) بدون فعل"
               ],
-              "correctAnswers": [1]
+              "question": "J'aime cuisiner avec ma famille :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "أحب (uḥibbu) dans une phrase d'avis :",
+              "correctAnswers": [1],
               "explanation": "Il est suivi de ce que l'on aime.",
+              "id": "q4",
               "options": [
                 "signifie « un peu »",
                 "introduit ce qu'on aime",
                 "signifie « très »",
                 "remplace أفضل toujours"
               ],
-              "correctAnswers": [1]
+              "question": "أحب (uḥibbu) dans une phrase d'avis :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Je préfère le silence pour me concentrer :",
+              "correctAnswers": [1],
               "explanation": "الصمت = silence.",
+              "id": "q5",
               "options": [
                 "أحب (uḥibbu) الضوضاء",
                 "أفضل (ufaddil) الصمت للتركيز",
                 "قليلا (qalīlan) الصمت",
                 "جدا (jiddan) الضوضاء"
               ],
-              "correctAnswers": [1]
+              "question": "Je préfère le silence pour me concentrer :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "أفضل (ufaddil) meaning in French :",
+              "correctAnswers": [1],
               "explanation": "Traduction standard en classe de 5e.",
+              "id": "q6",
               "options": ["J'aime", "Je préfère", "Un peu", "Beaucoup"],
-              "correctAnswers": [1]
+              "question": "أفضل (ufaddil) meaning in French :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "أحب (uḥibbu) الرسم الرقمي :",
+              "correctAnswers": [1],
               "explanation": "Dessin numérique : sentiment positif.",
+              "id": "q7",
               "options": [
                 "Je préfère papier seulement",
                 "J'aime le dessin numérique",
                 "Je dessine un peu",
                 "Pas de dessin"
               ],
-              "correctAnswers": [1]
+              "question": "أحب (uḥibbu) الرسم الرقمي :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Choisir entre deux activités du week-end :",
+              "correctAnswers": [1],
               "explanation": "أفضل (ufaddil) tranche le débat.",
+              "id": "q8",
               "options": [
                 "أحب (uḥibbu) les deux sans choix",
                 "أفضل (ufaddil) نشاطا واحدا",
                 "قليلا (qalīlan) نشاطا",
                 "جدا (jiddan) نشاطا"
               ],
-              "correctAnswers": [1]
+              "question": "Choisir entre deux activités du week-end :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Mot arabe transcrit ufaddil :",
+              "correctAnswers": [1],
               "explanation": "أفضل (ufaddil) = je préfère.",
+              "id": "q9",
               "options": [
                 "أحب (uḥibbu)",
                 "أفضل (ufaddil)",
                 "قليلا (qalīlan)",
                 "جدا (jiddan)"
               ],
-              "correctAnswers": [1]
+              "question": "Mot arabe transcrit ufaddil :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Avis simple sans comparer deux choses :",
+              "correctAnswers": [1],
               "explanation": "أحب (uḥibbu) suffit pour dire ce qui plaît.",
+              "id": "q10",
               "options": [
                 "أفضل (ufaddil) obligatoire",
                 "أحب (uḥibbu)",
                 "قليلا (qalīlan) seul",
                 "جدا (jiddan) seul"
               ],
-              "correctAnswers": [1]
+              "question": "Avis simple sans comparer deux choses :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q10",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quelles phrases disent « je préfère » ?",
+              "correctAnswers": [0, 2],
               "explanation": "Seul أفضل (ufaddil) porte le sens de préférence.",
+              "id": "q1",
               "options": [
                 "أفضل (ufaddil) الحلوى",
                 "أحب (uḥibbu) الحلوى",
                 "أفضل (ufaddil) الفاكهة",
                 "قليلا (qalīlan) الفاكهة"
               ],
-              "correctAnswers": [0, 2]
+              "question": "Quelles phrases disent « je préfère » ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Synthèse u1 : exprimer un goût :",
+              "correctAnswers": [1],
               "explanation": "أحب (uḥibbu) est le verbe central pour aimer.",
+              "id": "q2",
               "options": [
                 "أفضل (ufaddil) toujours",
                 "أحب (uḥibbu)",
                 "قليلا (qalīlan)",
                 "جدا (jiddan)"
               ],
-              "correctAnswers": [1]
+              "question": "Synthèse u1 : exprimer un goût :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Synthèse u1 : trancher entre deux options :",
+              "correctAnswers": [1],
               "explanation": "أفضل (ufaddil) marque le choix favori.",
+              "id": "q3",
               "options": [
                 "أحب (uḥibbu)",
                 "أفضل (ufaddil)",
                 "قليلا (qalīlan)",
                 "جدا (jiddan)"
               ],
-              "correctAnswers": [1]
+              "question": "Synthèse u1 : trancher entre deux options :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "أحب (uḥibbu) + الرياضة :",
+              "correctAnswers": [1],
               "explanation": "Phrase complète d'avis sportif.",
+              "id": "q4",
               "options": [
                 "Je préfère le sport",
                 "J'aime le sport",
                 "Je fais un peu de sport",
                 "Je déteste le sport"
               ],
-              "correctAnswers": [1]
+              "question": "أحب (uḥibbu) + الرياضة :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "أفضل (ufaddil) + الموسيقى الكلاسيكية :",
+              "correctAnswers": [1],
               "explanation": "Musique classique comme choix.",
+              "id": "q5",
               "options": [
                 "J'aime toute musique sans choix",
                 "Je préfère la musique classique",
                 "J'écoute un peu",
                 "Pas de musique"
               ],
-              "correctAnswers": [1]
+              "question": "أفضل (ufaddil) + الموسيقى الكلاسيكية :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Transcriptions : uḥibbu et ufaddil sont :",
+              "correctAnswers": [1],
               "explanation": "Ce sont deux verbes d'opinion distincts.",
+              "id": "q6",
               "options": [
-                " deux adverbes",
+                "deux adverbes",
                 "j'aime et je préfère",
                 "un peu et beaucoup",
                 "négations"
               ],
-              "correctAnswers": [1]
+              "question": "Transcriptions : uḥibbu et ufaddil sont :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Donner son avis positif sur un plat :",
+              "correctAnswers": [1],
               "explanation": "Structure أحب (uḥibbu) + nom du plat.",
+              "id": "q7",
               "options": [
                 "أكره (ukrihu) الطبق",
                 "أحب (uḥibbu) الطبق",
                 "قليلا (qalīlan) الطبق seul",
                 "جدا (jiddan) sans nom"
               ],
-              "correctAnswers": [1]
+              "question": "Donner son avis positif sur un plat :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Donner son avis comparatif sur deux boissons :",
+              "correctAnswers": [1],
               "explanation": "أفضل (ufaddil) + boisson gagnante.",
+              "id": "q8",
               "options": [
                 "أحب (uḥibbu) both only",
                 "أفضل (ufaddil) مشروبا",
                 "قليلا (qalīlan) مشروب",
                 "جدا (jiddan) مشروب"
               ],
-              "correctAnswers": [1]
+              "question": "Donner son avis comparatif sur deux boissons :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "En 5e, pour « j'aime », on retient surtout :",
+              "correctAnswers": [1],
               "explanation": "أحب (uḥibbu) est dans le programme de base.",
+              "id": "q9",
               "options": [
                 "أفضل (ufaddil)",
                 "أحب (uḥibbu)",
                 "قليلا (qalīlan)",
                 "جدا (jiddan)"
               ],
-              "correctAnswers": [1]
+              "question": "En 5e, pour « j'aime », on retient surtout :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "En 5e, pour « je préfère », on retient :",
+              "correctAnswers": [1],
               "explanation": "أفضل (ufaddil) complète أحب (uḥibbu) pour les choix.",
+              "id": "q10",
               "options": [
                 "أحب (uḥibbu)",
                 "أفضل (ufaddil)",
                 "قليلا (qalīlan)",
                 "جدا (jiddan)"
               ],
-              "correctAnswers": [1]
+              "question": "En 5e, pour « je préfère », on retient :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         }
-      ]
+      ],
+      "title": "Donner son avis"
     },
     {
       "id": "u2",
       "order": 2,
-      "title": "Nuancer",
       "quizzes": [
         {
           "id": "q01",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quels adverbes nuancent l'intensité en arabe ?",
+              "correctAnswers": [0, 1],
               "explanation": "قليلا (qalīlan) adoucit ; جدا (jiddan) renforce une opinion.",
+              "id": "q1",
               "options": [
                 "قليلا (qalīlan)",
                 "جدا (jiddan)",
                 "أحب (uḥibbu) seul",
                 "أفضل (ufaddil) seul"
               ],
-              "correctAnswers": [0, 1]
+              "question": "Quels adverbes nuancent l'intensité en arabe ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Que signifie قليلا (qalīlan) ?",
+              "correctAnswers": [1],
               "explanation": "C'est l'adverbe « un peu », utile pour nuancer.",
+              "id": "q2",
               "options": ["Beaucoup", "Un peu", "Jamais", "Je préfère"],
-              "correctAnswers": [1]
+              "question": "Que signifie قليلا (qalīlan) ?",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Que signifie جدا (jiddan) ?",
+              "correctAnswers": [1],
               "explanation": "جدا (jiddan) intensifie : « très » ou « beaucoup ».",
+              "id": "q3",
               "options": [
                 "Un peu",
                 "Très / beaucoup",
                 "Peut-être",
                 "Je n'aime pas"
               ],
-              "correctAnswers": [1]
+              "question": "Que signifie جدا (jiddan) ?",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "أحب (uḥibbu) … جدا (jiddan) exprime :",
+              "correctAnswers": [1],
               "explanation": "On combine aimer + très pour insister.",
+              "id": "q4",
               "options": [
                 "Je n'aime pas",
                 "J'aime beaucoup",
                 "J'aime un peu",
                 "Je préfère"
               ],
-              "correctAnswers": [1]
+              "question": "أحب (uḥibbu) … جدا (jiddan) exprime :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "أحب (uḥibbu) … قليلا (qalīlan) exprime :",
+              "correctAnswers": [1],
               "explanation": "قليلا (qalīlan) tempère le sentiment.",
+              "id": "q5",
               "options": [
                 "J'aime énormément",
                 "J'aime un peu",
                 "Je déteste",
                 "Je préfère toujours"
               ],
-              "correctAnswers": [1]
+              "question": "أحب (uḥibbu) … قليلا (qalīlan) exprime :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Transcription de قليلا :",
+              "correctAnswers": [1],
               "explanation": "qalīlan avec voyelles longues marquées.",
+              "id": "q6",
               "options": ["jiddan", "qalīlan", "uḥibbu", "ufaddil"],
-              "correctAnswers": [1]
+              "question": "Transcription de قليلا :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Transcription de جدا :",
+              "correctAnswers": [1],
               "explanation": "jiddan est la lecture usuelle.",
+              "id": "q7",
               "options": ["qalīlan", "jiddan", "ufaddil", "uḥibbu"],
-              "correctAnswers": [1]
+              "question": "Transcription de جدا :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Pour dire « j'aime beaucoup le thé » :",
+              "correctAnswers": [1],
               "explanation": "Adverbe جدا (jiddan) après ce qu'on aime ou avec le verbe.",
+              "id": "q8",
               "options": [
                 "أحب (uḥibbu) الشاي قليلا (qalīlan)",
                 "أحب (uḥibbu) الشاي جدا (jiddan)",
                 "أفضل (ufaddil) الشاي seul",
                 "قليلا (qalīlan) الشاي seul"
               ],
-              "correctAnswers": [1]
+              "question": "Pour dire « j'aime beaucoup le thé » :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Pour adoucir « j'aime » :",
+              "correctAnswers": [1],
               "explanation": "قليلا (qalīlan) indique un goût modéré.",
+              "id": "q9",
               "options": [
                 "جدا (jiddan)",
                 "قليلا (qalīlan)",
                 "أفضل (ufaddil)",
                 "أكره (ukrihu)"
               ],
-              "correctAnswers": [1]
+              "question": "Pour adoucir « j'aime » :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Nuancer vers le positif fort :",
+              "correctAnswers": [1],
               "explanation": "جدا (jiddan) pousse l'avis vers « beaucoup ».",
+              "id": "q10",
               "options": [
                 "قليلا (qalīlan)",
                 "جدا (jiddan)",
                 "qalīlan seul sans verbe",
                 "ufaddil seul"
               ],
-              "correctAnswers": [1]
+              "question": "Nuancer vers le positif fort :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q02",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quelles phrases nuancent avec « un peu » ?",
+              "correctAnswers": [0, 2],
               "explanation": "قليلا (qalīlan) suit ou complète l'avis.",
+              "id": "q1",
               "options": [
                 "أحب (uḥibbu) الرقص قليلا (qalīlan)",
                 "أحب (uḥibbu) الرقص جدا (jiddan)",
                 "أحب (uḥibbu) الموسيقى قليلا (qalīlan)",
                 "أكره (ukrihu) الموسيقى"
               ],
-              "correctAnswers": [0, 2]
+              "question": "Quelles phrases nuancent avec « un peu » ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "أحب (uḥibbu) السينما جدا (jiddan) :",
+              "correctAnswers": [1],
               "explanation": "Double marqueur d'intensité forte sur le cinéma.",
+              "id": "q2",
               "options": [
                 "Je n'aime pas le cinéma",
                 "J'aime beaucoup le cinéma",
                 "J'aime un peu le cinéma",
                 "Je préfère le cinéma sans intensité"
               ],
-              "correctAnswers": [1]
+              "question": "أحب (uḥibbu) السينما جدا (jiddan) :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "أحب (uḥibbu) الخضار قليلا (qalīlan) :",
+              "correctAnswers": [1],
               "explanation": "Légumes appréciés modérément.",
+              "id": "q3",
               "options": [
                 "J'adore les légumes",
                 "J'aime un peu les légumes",
                 "Je déteste les légumes",
                 "Je préfère les légumes"
               ],
-              "correctAnswers": [1]
+              "question": "أحب (uḥibbu) الخضار قليلا (qalīlan) :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Opposé d'intensité entre qalīlan et jiddan :",
+              "correctAnswers": [1],
               "explanation": "Un adoucit, l'autre renforce.",
+              "id": "q4",
               "options": [
                 "Synonymes",
                 "Un peu vs très",
                 "Deux verbes",
                 "Deux noms"
               ],
-              "correctAnswers": [1]
+              "question": "Opposé d'intensité entre qalīlan et jiddan :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Adverbe arabe pour « très » :",
+              "correctAnswers": [1],
               "explanation": "جدا (jiddan) est l'adverbe clé en 5e.",
+              "id": "q5",
               "options": [
                 "قليلا (qalīlan)",
                 "جدا (jiddan)",
                 "أحب (uḥibbu)",
                 "أفضل (ufaddil)"
               ],
-              "correctAnswers": [1]
+              "question": "Adverbe arabe pour « très » :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Adverbe pour « un peu » :",
+              "correctAnswers": [1],
               "explanation": "قليلا (qalīlan) nuance à la baisse.",
+              "id": "q6",
               "options": [
                 "جدا (jiddan)",
                 "قليلا (qalīlan)",
                 "uḥibbu",
                 "ufaddil"
               ],
-              "correctAnswers": [1]
+              "question": "Adverbe pour « un peu » :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Tu aimes modérément nager :",
+              "correctAnswers": [1],
               "explanation": "السباحة + قليلا (qalīlan).",
+              "id": "q7",
               "options": [
                 "أحب (uḥibbu) السباحة جدا (jiddan)",
                 "أحب (uḥibbu) السباحة قليلا (qalīlan)",
                 "أفضل (ufaddil) السباحة",
                 "أكره (ukrihu) السباحة"
               ],
-              "correctAnswers": [1]
+              "question": "Tu aimes modérément nager :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Tu adores les chats :",
+              "correctAnswers": [1],
               "explanation": "جدا (jiddan) renforce أحب (uḥibbu).",
+              "id": "q8",
               "options": [
                 "أحب (uḥibbu) القطط قليلا (qalīlan)",
                 "أحب (uḥibbu) القطط جدا (jiddan)",
                 "قليلا (qalīlan) القطط seul",
                 "أفضل (ufaddil) القطط seul"
               ],
-              "correctAnswers": [1]
+              "question": "Tu adores les chats :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "قليلا (qalīlan) se place souvent :",
+              "correctAnswers": [1],
               "explanation": "En fin de phrase ou après le verbe pour nuancer.",
+              "id": "q9",
               "options": [
                 "Comme verbe principal",
                 "Pour modérer l'avis",
                 "Pour dire « je préfère »",
                 "Pour nier"
               ],
-              "correctAnswers": [1]
+              "question": "قليلا (qalīlan) se place souvent :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "جدا (jiddan) sert à :",
+              "correctAnswers": [1],
               "explanation": "Intensifier un sentiment déjà positif.",
+              "id": "q10",
               "options": [
                 "Diminuer l'avis",
                 "Renforcer l'avis",
                 "Changer de sujet",
                 "Remplacer أحب"
               ],
-              "correctAnswers": [1]
+              "question": "جدا (jiddan) sert à :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q03",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quelles phrases disent « beaucoup » ?",
+              "correctAnswers": [0, 2],
               "explanation": "جدا (jiddan) accompagne un verbe d'opinion.",
+              "id": "q1",
               "options": [
                 "أحب (uḥibbu) القراءة جدا (jiddan)",
                 "أحب (uḥibbu) القراءة قليلا (qalīlan)",
                 "أحب (uḥibbu) السفر جدا (jiddan)",
                 "قليلا (qalīlan) السفر seul"
               ],
-              "correctAnswers": [0, 2]
+              "question": "Quelles phrases disent « beaucoup » ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Nuancer à la baisse une passion pour le sport :",
+              "correctAnswers": [1],
               "explanation": "قليلا (qalīlan) adoucit l'enthousiasme.",
+              "id": "q2",
               "options": [
                 "أحب (uḥibbu) الرياضة جدا (jiddan)",
                 "أحب (uḥibbu) الرياضة قليلا (qalīlan)",
                 "أفضل (ufaddil) الرياضة",
                 "جدا (jiddan) seul"
               ],
-              "correctAnswers": [1]
+              "question": "Nuancer à la baisse une passion pour le sport :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "أفضل (ufaddil) … جدا (jiddan) peut suggérer :",
+              "correctAnswers": [1],
               "explanation": "Préférer fortement une option.",
+              "id": "q3",
               "options": [
                 "Je n'aime pas",
                 "Je préfère nettement",
                 "Un peu seulement",
                 "Peut-être"
               ],
-              "correctAnswers": [1]
+              "question": "أفضل (ufaddil) … جدا (jiddan) peut suggérer :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Sens de qalīlan en français :",
+              "correctAnswers": [1],
               "explanation": "Traduction fixe en classe.",
+              "id": "q4",
               "options": ["Très", "Un peu", "Beaucoup", "Jamais"],
-              "correctAnswers": [1]
+              "question": "Sens de qalīlan en français :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Sens de jiddan en français :",
+              "correctAnswers": [1],
               "explanation": "Équivalent de « très » dans ce chapitre.",
+              "id": "q5",
               "options": ["Un peu", "Très", "Peu", "Non"],
-              "correctAnswers": [1]
+              "question": "Sens de jiddan en français :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Phrase : j'aime un peu dessiner",
+              "correctAnswers": [1],
               "explanation": "الرسم + قليلا (qalīlan).",
+              "id": "q6",
               "options": [
                 "أحب (uḥibbu) الرسم جدا (jiddan)",
                 "أحب (uḥibbu) الرسم قليلا (qalīlan)",
                 "أفضل (ufaddil) الرسم",
                 "جدا (jiddan) الرسم seul"
               ],
-              "correctAnswers": [1]
+              "question": "Phrase : j'aime un peu dessiner",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Phrase : j'aime beaucoup la musique",
+              "correctAnswers": [1],
               "explanation": "الموسيقى + جدا (jiddan).",
+              "id": "q7",
               "options": [
                 "أحب (uḥibbu) الموسيقى قليلا (qalīlan)",
                 "أحب (uḥibbu) الموسيقى جدا (jiddan)",
                 "قليلا (qalīlan) الموسيقى",
                 "أكره (ukrihu) الموسيقى"
               ],
-              "correctAnswers": [1]
+              "question": "Phrase : j'aime beaucoup la musique",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Lequel est un adverbe de nuance ?",
+              "correctAnswers": [1],
               "explanation": "قليلا (qalīlan) modifie l'intensité, ce n'est pas un verbe.",
+              "id": "q8",
               "options": [
                 "أحب (uḥibbu)",
                 "قليلا (qalīlan)",
                 "أفضل (ufaddil)",
                 "الكتاب"
               ],
-              "correctAnswers": [1]
+              "question": "Lequel est un adverbe de nuance ?",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Lequel intensifie ?",
+              "correctAnswers": [1],
               "explanation": "جدا (jiddan) pousse vers le maximum relatif.",
+              "id": "q9",
               "options": [
                 "قليلا (qalīlan)",
                 "جدا (jiddan)",
                 "qalīlan",
                 "ufaddil"
               ],
-              "correctAnswers": [1]
+              "question": "Lequel intensifie ?",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Comparer intensités : plus fort que « un peu »",
+              "correctAnswers": [1],
               "explanation": "جدا (jiddan) est plus intense que qalīlan.",
+              "id": "q10",
               "options": [
                 "قليلا (qalīlan)",
                 "جدا (jiddan)",
                 "qalīlan encore",
                 "ufaddil"
               ],
-              "correctAnswers": [1]
+              "question": "Comparer intensités : plus fort que « un peu »",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q04",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quels adverbes de 5e modifient l'intensité d'un avis ?",
+              "correctAnswers": [0, 1],
               "explanation": "قليلا (qalīlan) et جدا (jiddan) sont les deux piliers du chapitre.",
+              "id": "q1",
               "options": [
                 "قليلا (qalīlan)",
                 "جدا (jiddan)",
                 "أحب (uḥibbu)",
                 "المدرسة"
               ],
-              "correctAnswers": [0, 1]
+              "question": "Quels adverbes de 5e modifient l'intensité d'un avis ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "أحب (uḥibbu) الشوكولاتة جدا (jiddan) :",
+              "correctAnswers": [1],
               "explanation": "Chocolat aimé avec force.",
+              "id": "q2",
               "options": [
                 "Je n'aime pas le chocolat",
                 "J'aime beaucoup le chocolat",
                 "J'aime un peu",
                 "Je préfère sans nuance"
               ],
-              "correctAnswers": [1]
+              "question": "أحب (uḥibbu) الشوكولاتة جدا (jiddan) :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "أحب (uḥibbu) الشوكOLATة قليلa (qalīlan) — nuance :",
+              "correctAnswers": [1],
               "explanation": "Goût modéré pour le chocolat.",
+              "id": "q3",
               "options": [
                 "Passion totale",
                 "Un peu seulement",
                 "Refus",
                 "Préférence sans adverbe"
               ],
-              "correctAnswers": [1]
+              "question": "أحب (uḥibbu) الشوكOLATة قليلa (qalīlan) — nuance :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Pour nuancer, on ajoute souvent :",
+              "correctAnswers": [1],
               "explanation": "Adverbe après le verbe ou le complément.",
+              "id": "q4",
               "options": [
                 "Un nom seul",
                 "قليلا (qalīlan) ou جدا (jiddan)",
                 "Un article défini",
                 "Une question"
               ],
-              "correctAnswers": [1]
+              "question": "Pour nuancer, on ajoute souvent :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "jiddan sans أحب (uḥibbu) dans une leçon d'avis :",
+              "correctAnswers": [1],
               "explanation": "L'adverbe accompagne usually un verbe d'opinion.",
+              "id": "q5",
               "options": [
                 "Suffit seul pour « j'aime »",
                 "Renforce une phrase avec verbe",
                 "Remplace tout",
                 "Est une négation"
               ],
-              "correctAnswers": [1]
+              "question": "jiddan sans أحب (uḥibbu) dans une leçon d'avis :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "qalīlan après أحب (uḥibbu) :",
+              "correctAnswers": [1],
               "explanation": "Indique un degré modeste d'appréciation.",
+              "id": "q6",
               "options": ["Beaucoup", "Un peu", "Très", "Préférence"],
-              "correctAnswers": [1]
+              "question": "qalīlan après أحب (uḥibbu) :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Intensité maximale dans ce chapitre avec أحب :",
+              "correctAnswers": [1],
               "explanation": "جدا (jiddan) est le renfort appris.",
+              "id": "q7",
               "options": [
                 "قليلا (qalīlan)",
                 "جدا (jiddan)",
                 "qalīlan deux fois",
                 "ufaddil seul"
               ],
-              "correctAnswers": [1]
+              "question": "Intensité maximale dans ce chapitre avec أحب :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "أحب (uḥibbu) اللعب قليلا (qalīlan) :",
+              "correctAnswers": [1],
               "explanation": "Jouer est apprécié légèrement.",
+              "id": "q8",
               "options": [
                 "J'adore jouer",
                 "J'aime jouer un peu",
                 "Je déteste jouer",
                 "Je préfère jouer"
               ],
-              "correctAnswers": [1]
+              "question": "أحب (uḥibbu) اللعب قليلا (qalīlan) :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "أحب (uḥibbu) العائلة جدا (jiddan) :",
+              "correctAnswers": [1],
               "explanation": "Amour familial exprimé fortement.",
+              "id": "q9",
               "options": [
                 "Famille un peu",
                 "Famille beaucoup",
                 "Pas de famille",
                 "Préférence neutre"
               ],
-              "correctAnswers": [1]
+              "question": "أحب (uḥibbu) العائلة جدا (jiddan) :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Arabe écrit pour « un peu » :",
+              "correctAnswers": [1],
               "explanation": "قليلا (qalīlan) est la forme retenue.",
+              "id": "q10",
               "options": [
                 "جدا (jiddan)",
                 "قليلا (qalīlan)",
                 "أحب (uḥibbu)",
                 "أفضل (ufaddil)"
               ],
-              "correctAnswers": [1]
+              "question": "Arabe écrit pour « un peu » :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q05",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quelles traductions françaises vont avec jiddan ?",
+              "correctAnswers": [0, 1],
               "explanation": "jiddan = très / beaucoup dans les exercices.",
+              "id": "q1",
               "options": ["Très", "Beaucoup (intensité)", "Un peu", "Jamais"],
-              "correctAnswers": [0, 1]
+              "question": "Quelles traductions françaises vont avec jiddan ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "أحب (uḥibbu) الدراسة قليلا (qalīlan) :",
+              "correctAnswers": [1],
               "explanation": "Études appréciées modérément.",
+              "id": "q2",
               "options": [
                 "J'adore étudier",
                 "J'aime étudier un peu",
                 "Je refuse d'étudier",
                 "Je préfère étudier"
               ],
-              "correctAnswers": [1]
+              "question": "أحب (uḥibbu) الدراسة قليلا (qalīlan) :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "أحب (uḥibbu) الدراسة جدا (jiddan) :",
+              "correctAnswers": [1],
               "explanation": "Fort intérêt pour étudier.",
+              "id": "q3",
               "options": [
                 "Peu d'intérêt",
                 "Beaucoup d'intérêt",
                 "Indifférence",
                 "Préférence faible"
               ],
-              "correctAnswers": [1]
+              "question": "أحب (uḥibbu) الدراسة جدا (jiddan) :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Différence clé qalīlan / jiddan :",
+              "correctAnswers": [1],
               "explanation": "Deux niveaux d'intensité opposés.",
+              "id": "q4",
               "options": [
                 "Même sens",
                 "Modéré vs fort",
                 "Deux verbes",
                 "Deux noms propres"
               ],
-              "correctAnswers": [1]
+              "question": "Différence clé qalīlan / jiddan :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Nuancer une préférence : أفضل (ufaddil) … قليلa",
+              "correctAnswers": [0],
               "explanation": "Préférer légèrement une option.",
+              "id": "q5",
               "options": [
                 "أفضل (ufaddil) الشاي قليلا (qalīlan)",
                 "أحب (uḥibbu) الشاي جدا (jiddan)",
                 "جدا (jiddan) seul",
                 "أكره (ukrihu) الشاي"
               ],
-              "correctAnswers": [0]
+              "question": "Nuancer une préférence : أفضل (ufaddil) … قليلa",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Renforcer : أحب (uḥibbu) …",
+              "correctAnswers": [1],
               "explanation": "جدا (jiddan) complète le verbe.",
+              "id": "q6",
               "options": [
                 "قليلا (qalīlan)",
                 "جدا (jiddan)",
                 "qalīlan seul",
                 "ufaddil seul"
               ],
-              "correctAnswers": [1]
+              "question": "Renforcer : أحب (uḥibbu) …",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Transcription « un peu » :",
+              "correctAnswers": [1],
               "explanation": "qalīlan avec i long.",
+              "id": "q7",
               "options": ["jiddan", "qalīlan", "uḥibbu", "ufaddil"],
-              "correctAnswers": [1]
+              "question": "Transcription « un peu » :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Transcription « très » :",
+              "correctAnswers": [1],
               "explanation": "jiddan sans voyelle finale longue.",
+              "id": "q8",
               "options": ["qalīlan", "jiddan", "ufaddil", "uḥibbu"],
-              "correctAnswers": [1]
+              "question": "Transcription « très » :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "J'aime un peu la pluie :",
+              "correctAnswers": [1],
               "explanation": "المطر + قليلا (qalīlan).",
+              "id": "q9",
               "options": [
                 "أحب (uḥibbu) المطر جدا (jiddan)",
                 "أحب (uḥibbu) المطر قليلا (qalīlan)",
                 "أفضل (ufaddil) المطر",
                 "لا أحب (lā uḥibbu)"
               ],
-              "correctAnswers": [1]
+              "question": "J'aime un peu la pluie :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "J'aime beaucoup la pluie :",
+              "correctAnswers": [1],
               "explanation": "المطر + جدا (jiddan).",
+              "id": "q10",
               "options": [
                 "أحب (uḥibbu) المطر قليلا (qalīlan)",
                 "أحب (uḥibbu) المطر جدا (jiddan)",
                 "قليلا (qalīlan) المطر",
                 "أفضل (ufaddil) فقط"
               ],
-              "correctAnswers": [1]
+              "question": "J'aime beaucoup la pluie :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q06",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quelles phrases contiennent قليلا (qalīlan) ?",
+              "correctAnswers": [0, 2],
               "explanation": "Cherche l'adverbe « un peu » dans la phrase arabe.",
+              "id": "q1",
               "options": [
                 "أحب (uḥibbu) التمثيل قليلا (qalīlan)",
                 "أحب (uḥibbu) التمثيل جدا (jiddan)",
                 "أحب (uḥibbu) الكتابة قليلا (qalīlan)",
                 "جدا (jiddan) الكتابة seul"
               ],
-              "correctAnswers": [0, 2]
+              "question": "Quelles phrases contiennent قليلا (qalīlan) ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "أحب (uḥibbu) السفر جدا (jiddan) :",
+              "correctAnswers": [1],
               "explanation": "Voyage passionnément aimé.",
+              "id": "q2",
               "options": [
                 "Je voyage un peu",
                 "J'aime beaucoup voyager",
                 "Je déteste voyager",
                 "Je préfère rester"
               ],
-              "correctAnswers": [1]
+              "question": "أحب (uḥibbu) السفر جدا (jiddan) :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "أحب (uḥibbu) السفر قليلا (qalīlan) :",
+              "correctAnswers": [1],
               "explanation": "Voyage apprécié modérément.",
+              "id": "q3",
               "options": [
                 "Passion du voyage",
                 "Un peu de goût pour voyager",
                 "Refus total",
                 "Préférence forte"
               ],
-              "correctAnswers": [1]
+              "question": "أحب (uḥibbu) السفر قليلا (qalīlan) :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Rôle des adverbes dans « Donner son avis » :",
+              "correctAnswers": [1],
               "explanation": "Ils précisent le degré, sans changer le verbe de base.",
+              "id": "q4",
               "options": [
                 "Remplacer أحب",
                 "Préciser l'intensité",
                 "Poser une question",
                 "Indiquer l'heure"
               ],
-              "correctAnswers": [1]
+              "question": "Rôle des adverbes dans « Donner son avis » :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Plus modéré entre deux :",
+              "correctAnswers": [1],
               "explanation": "qalīlan est le plus doux.",
+              "id": "q5",
               "options": [
                 "جدا (jiddan)",
                 "قليلا (qalīlan)",
                 "ufaddil",
                 "uḥibbu seul"
               ],
-              "correctAnswers": [1]
+              "question": "Plus modéré entre deux :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Plus intense entre deux :",
+              "correctAnswers": [1],
               "explanation": "jiddan pousse l'avis vers le haut.",
+              "id": "q6",
               "options": [
                 "قليلا (qalīlan)",
                 "جدا (jiddan)",
                 "qalīlan",
                 "ufaddil"
               ],
-              "correctAnswers": [1]
+              "question": "Plus intense entre deux :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "أحب (uḥibbu) الفن جدا (jiddan) :",
+              "correctAnswers": [1],
               "explanation": "Art apprécié avec force.",
+              "id": "q7",
               "options": [
                 "Peu d'art",
                 "Beaucoup d'amour pour l'art",
                 "Pas d'art",
                 "Préférence faible"
               ],
-              "correctAnswers": [1]
+              "question": "أحب (uḥibbu) الفن جدا (jiddan) :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "أحب (uḥibbu) الفن قليلا (qalīlan) :",
+              "correctAnswers": [1],
               "explanation": "Intérêt artistique léger.",
+              "id": "q8",
               "options": [
                 "Passion totale",
                 "Intérêt modéré pour l'art",
                 "Refus",
                 "Préférence sans nuance"
               ],
-              "correctAnswers": [1]
+              "question": "أحب (uḥibbu) الفن قليلا (qalīlan) :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Mot arabe جدا (jiddan) :",
+              "correctAnswers": [1],
               "explanation": "Adverbe d'intensification.",
+              "id": "q9",
               "options": [
                 "Verbe aimer",
                 "Adverbe très",
                 "Nom école",
                 "Préposition"
               ],
-              "correctAnswers": [1]
+              "question": "Mot arabe جدا (jiddan) :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Mot arabe قليلا (qalīlan) :",
+              "correctAnswers": [1],
               "explanation": "Adverbe de quantité modérée.",
+              "id": "q10",
               "options": [
                 "Verbe préférer",
                 "Adverbe un peu",
                 "Interjection",
                 "Conjonction"
               ],
-              "correctAnswers": [1]
+              "question": "Mot arabe قليلا (qalīlan) :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q07",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quelles phrases utilisent جدا (jiddan) correctement avec un avis ?",
+              "correctAnswers": [0, 2],
               "explanation": "جدا (jiddan) suit أحب (uḥibbu) ou le complément.",
+              "id": "q1",
               "options": [
                 "أحب (uḥibbu) الأصدقاء جدا (jiddan)",
                 "أحب (uḥibbu) الأصدقاء قليلا (qalīlan)",
                 "أفضل (ufaddil) الأصدقاء جدا (jiddan)",
                 "قليلا (qalīlan) الأصدقاء seul"
               ],
-              "correctAnswers": [0, 2]
+              "question": "Quelles phrases utilisent جدا (jiddan) correctement avec un avis ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Exprimer un enthousiasme fort pour la lecture :",
+              "correctAnswers": [1],
               "explanation": "القراءة + جدا (jiddan).",
+              "id": "q2",
               "options": [
                 "أحب (uḥibbu) القراءة قليلا (qalīlan)",
                 "أحب (uḥibbu) القراءة جدا (jiddan)",
                 "قليلا (qalīlan) القراءة",
                 "أفضل (ufaddil) بدون nuance"
               ],
-              "correctAnswers": [1]
+              "question": "Exprimer un enthousiasme fort pour la lecture :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Exprimer un intérêt faible pour la lecture :",
+              "correctAnswers": [1],
               "explanation": "القراءة + قليلا (qalīlan).",
+              "id": "q3",
               "options": [
                 "أحب (uḥibbu) القراءة جدا (jiddan)",
                 "أحب (uḥibbu) القراءة قليلا (qalīlan)",
                 "جدا (jiddan) seul",
                 "أكره (ukrihu)"
               ],
-              "correctAnswers": [1]
+              "question": "Exprimer un intérêt faible pour la lecture :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Nuancer ≠ :",
+              "correctAnswers": [1],
               "explanation": "Nuancer, c'est ajuster le degré, pas changer de sujet.",
+              "id": "q4",
               "options": [
                 "Changer complètement d'avis sans mot",
                 "Ajuster l'intensité avec adverbe",
                 "Supprimer le verbe",
                 "Traduire en anglais"
               ],
-              "correctAnswers": [1]
+              "question": "Nuancer ≠ :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Combinaison apprise en 5e pour « beaucoup » :",
+              "correctAnswers": [1],
               "explanation": "أحب (uḥibbu) … جدا (jiddan) est un modèle fréquent.",
+              "id": "q5",
               "options": [
                 "قليلا (qalīlan) … أحب",
                 "أحب (uḥibbu) … جدا (jiddan)",
                 "جدا (jiddan) … ufaddil seul",
                 "qalīlan … jiddan sans verbe"
               ],
-              "correctAnswers": [1]
+              "question": "Combinaison apprise en 5e pour « beaucoup » :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Combinaison pour « un peu » :",
+              "correctAnswers": [0],
               "explanation": "أحب (uḥibbu) … قليلا (qalīlan).",
+              "id": "q6",
               "options": [
                 "أحب (uḥibbu) … قليلا (qalīlan)",
                 "جدا (jiddan) … أحب",
                 "ufaddil … jiddan seul",
                 "qalīlan seul = phrase complète"
               ],
-              "correctAnswers": [0]
+              "question": "Combinaison pour « un peu » :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "أحب (uḥibbu) الطبخ جدا (jiddan) :",
+              "correctAnswers": [1],
               "explanation": "Cuisine adorée.",
+              "id": "q7",
               "options": [
                 "Je cuisine un peu",
                 "J'aime beaucoup cuisiner",
                 "Je déteste cuisiner",
                 "Je préfère commander"
               ],
-              "correctAnswers": [1]
+              "question": "أحب (uḥibbu) الطبخ جدا (jiddan) :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "أحب (uḥibbu) الطبخ قليلا (qalīlan) :",
+              "correctAnswers": [1],
               "explanation": "Cuisine appréciée modérément.",
+              "id": "q8",
               "options": [
                 "Chef passionné",
                 "J'aime cuisiner un peu",
                 "Je ne cuisine jamais",
                 "Préférence forte"
               ],
-              "correctAnswers": [1]
+              "question": "أحب (uḥibbu) الطبخ قليلا (qalīlan) :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Échelle d'intensité : faible → fort",
+              "correctAnswers": [1],
               "explanation": "qalīlan puis jiddan marquent la montée.",
+              "id": "q9",
               "options": [
                 "جدا puis قليلا",
                 "قليلا (qalīlan) puis جدا (jiddan)",
                 "ufaddil puis uḥibbu",
                 "nom puis verbe"
               ],
-              "correctAnswers": [1]
+              "question": "Échelle d'intensité : faible → fort",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Adverbe à choisir pour adoucir :",
+              "correctAnswers": [1],
               "explanation": "قليلا (qalīlan) adoucit.",
+              "id": "q10",
               "options": [
                 "جدا (jiddan)",
                 "قليلا (qalīlan)",
                 "jiddan deux fois",
                 "ufaddil"
               ],
-              "correctAnswers": [1]
+              "question": "Adverbe à choisir pour adoucir :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q08",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quels mots sont des adverbes de nuance (pas des verbes) ?",
+              "correctAnswers": [0, 1],
               "explanation": "قليلا (qalīlan) et جدا (jiddan) modifient, ils ne remplacent pas أحب.",
+              "id": "q1",
               "options": [
                 "قليلا (qalīlan)",
                 "جدا (jiddan)",
                 "أحب (uḥibbu)",
                 "أفضل (ufaddil)"
               ],
-              "correctAnswers": [0, 1]
+              "question": "Quels mots sont des adverbes de nuance (pas des verbes) ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "أحب (uḥibbu) البحر جدا (jiddan) :",
+              "correctAnswers": [1],
               "explanation": "Mer aimée passionnément.",
+              "id": "q2",
               "options": [
                 "Peu la mer",
                 "Beaucoup la mer",
                 "Pas la mer",
                 "Préfère montagne"
               ],
-              "correctAnswers": [1]
+              "question": "أحب (uḥibbu) البحر جدا (jiddan) :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "أحب (uḥibbu) البحر قليلا (qalīlan) :",
+              "correctAnswers": [1],
               "explanation": "Goût modéré pour la mer.",
+              "id": "q3",
               "options": [
                 "Surfeur passionné",
                 "J'aime un peu la mer",
                 "Je déteste la mer",
                 "Je préfère la mer"
               ],
-              "correctAnswers": [1]
+              "question": "أحب (uḥibbu) البحر قليلا (qalīlan) :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Pour nuancer une phrase déjà positive :",
+              "correctAnswers": [1],
               "explanation": "On ajoute qalīlan ou jiddan selon le degré voulu.",
+              "id": "q4",
               "options": [
                 "On enlève أحب",
                 "On ajoute un adverbe d'intensité",
                 "On met un point d'interrogation",
                 "On double ufaddil"
               ],
-              "correctAnswers": [1]
+              "question": "Pour nuancer une phrase déjà positive :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "jiddan après compliment arabe sur goût :",
+              "correctAnswers": [1],
               "explanation": "Renforce le compliment.",
+              "id": "q5",
               "options": [
                 "Le affaiblit",
                 "Le renforce",
                 "Le annule",
                 "Le transforme en question"
               ],
-              "correctAnswers": [1]
+              "question": "jiddan après compliment arabe sur goût :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "qalīlan évite de paraître :",
+              "correctAnswers": [0],
               "explanation": "Utile pour un avis réservé ou poli.",
+              "id": "q6",
               "options": [
                 "Trop catégorique",
                 "Trop modéré",
                 "Trop clair",
                 "Trop court"
               ],
-              "correctAnswers": [0]
+              "question": "qalīlan évite de paraître :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "أحب (uḥibbu) التسوق قليلa (qalīlan) :",
+              "correctAnswers": [1],
               "explanation": "Shopping apprécié un peu.",
+              "id": "q7",
               "options": [
                 "Shopaholic",
                 "J'aime faire les magasins un peu",
                 "Je déteste magasins",
                 "Je préfère magasins"
               ],
-              "correctAnswers": [1]
+              "question": "أحب (uḥibbu) التسوق قليلa (qalīlan) :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "أحب (uḥibbu) التسوق جدا (jiddan) :",
+              "correctAnswers": [1],
               "explanation": "Grande passion shopping.",
+              "id": "q8",
               "options": ["Un peu", "Beaucoup", "Jamais", "Préférence neutre"],
-              "correctAnswers": [1]
+              "question": "أحب (uḥibbu) التسوق جدا (jiddan) :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Lecture de قليلا (qalīlan) :",
+              "correctAnswers": [1],
               "explanation": "qalīlan est la transcription attendue.",
+              "id": "q9",
               "options": ["jiddan", "qalīlan", "uḥibbu", "ufaddil"],
-              "correctAnswers": [1]
+              "question": "Lecture de قليلا (qalīlan) :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Lecture de جدا (jiddan) :",
+              "correctAnswers": [1],
               "explanation": "jiddan sans accent sur le i.",
+              "id": "q10",
               "options": ["qalīlan", "jiddan", "ufaddil", "uḥibbu"],
-              "correctAnswers": [1]
+              "question": "Lecture de جدا (jiddan) :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q09",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quelles phrases expriment un avis modéré ?",
+              "correctAnswers": [0, 2],
               "explanation": "قليلa (qalīlan) signale un degré bas d'enthousiasme.",
+              "id": "q1",
               "options": [
                 "أحب (uḥibbu) النوم قليلا (qalīlan)",
                 "أحب (uḥibbu) النوم جدا (jiddan)",
                 "أحب (uḥibbu) المشي قليلa (qalīlan)",
                 "جدا (jiddan) المشي seul"
               ],
-              "correctAnswers": [0, 2]
+              "question": "Quelles phrases expriment un avis modéré ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "أحب (uḥibbu) الكرة جدا (jiddan) :",
+              "correctAnswers": [1],
               "explanation": "Ballon / sport ballon avec grande passion.",
+              "id": "q2",
               "options": [
                 "Peu le ballon",
                 "Beaucoup le ballon / sport",
                 "Pas de sport",
                 "Préférence faible"
               ],
-              "correctAnswers": [1]
+              "question": "أحب (uḥibbu) الكرة جدا (jiddan) :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "أحب (uḥibbu) الكرة قليلa (qalīlan) :",
+              "correctAnswers": [1],
               "explanation": "Intérêt sportif léger.",
+              "id": "q3",
               "options": [
                 "Star du ballon",
                 "Un peu de goût pour le ballon",
                 "Refus",
                 "Préférence nette"
               ],
-              "correctAnswers": [1]
+              "question": "أحب (uḥibbu) الكرة قليلa (qalīlan) :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Unité « Nuancer » : outils principaux",
+              "correctAnswers": [1],
               "explanation": "qalīlan et jiddan avec verbes d'opinion.",
+              "id": "q4",
               "options": [
                 "uḥibbu et ufaddil seuls",
                 "qalīlan et jiddan",
                 "noms propres",
                 "chiffres"
               ],
-              "correctAnswers": [1]
+              "question": "Unité « Nuancer » : outils principaux",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Transformer « j'aime » en « j'aime un peu » :",
+              "correctAnswers": [1],
               "explanation": "Ajouter قليلa (qalīlan).",
+              "id": "q5",
               "options": [
                 "Remplacer par ufaddil",
                 "Ajouter قليلa (qalīlan)",
                 "Ajouter jiddan",
                 "Supprimer le nom"
               ],
-              "correctAnswers": [1]
+              "question": "Transformer « j'aime » en « j'aime un peu » :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Transformer « j'aime » en « j'aime beaucoup » :",
+              "correctAnswers": [1],
               "explanation": "Ajouter جدا (jiddan).",
+              "id": "q6",
               "options": [
                 "Ajouter qalīlan",
                 "Ajouter جدا (jiddan)",
                 "Supprimer أحب",
                 "Mettre لا"
               ],
-              "correctAnswers": [1]
+              "question": "Transformer « j'aime » en « j'aime beaucoup » :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "أفضل (ufaddil) الحلوى جدا (jiddan) suggère :",
+              "correctAnswers": [1],
               "explanation": "Préférence marquée pour les sucreries.",
+              "id": "q7",
               "options": [
                 "Indifférence",
                 "Forte préférence",
                 "Refus des sucreries",
                 "Un peu seulement"
               ],
-              "correctAnswers": [1]
+              "question": "أفضل (ufaddil) الحلوى جدا (jiddan) suggère :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "أفضل (ufaddil) الحلوى قليلa (qalīlan) suggère :",
+              "correctAnswers": [1],
               "explanation": "Légère préférence pour les sucreries.",
+              "id": "q8",
               "options": [
                 "Passion",
                 "Préférence légère",
                 "Haine",
                 "Neutre sans adverbe"
               ],
-              "correctAnswers": [1]
+              "question": "أفضل (ufaddil) الحلوى قليلa (qalīlan) suggère :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Synonyme français approximatif de jiddan :",
+              "correctAnswers": [1],
               "explanation": "Très / beaucoup selon contexte.",
+              "id": "q9",
               "options": ["Un peu", "Très", "Peut-être", "Non"],
-              "correctAnswers": [1]
+              "question": "Synonyme français approximatif de jiddan :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Synonyme français de qalīlan :",
+              "correctAnswers": [1],
               "explanation": "Traduction fixe : un peu.",
+              "id": "q10",
               "options": ["Beaucoup", "Un peu", "Toujours", "Jamais"],
-              "correctAnswers": [1]
+              "question": "Synonyme français de qalīlan :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q10",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quels couples arabe / français sont corrects pour nuancer ?",
+              "correctAnswers": [0, 1],
               "explanation": "قليلa = un peu ; جدا = très.",
+              "id": "q1",
               "options": [
                 "قليلa (qalīlan) — un peu",
                 "جدا (jiddan) — très",
                 "أحب (uḥibbu) — un peu",
                 "أفضل (ufaddil) — très seul"
               ],
-              "correctAnswers": [0, 1]
+              "question": "Quels couples arabe / français sont corrects pour nuancer ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Synthèse u2 : adoucir un avis",
+              "correctAnswers": [1],
               "explanation": "قليلa (qalīlan) est l'outil principal.",
+              "id": "q2",
               "options": [
                 "جدا (jiddan)",
                 "قليلa (qalīlan)",
                 "ufaddil seul",
                 "uḥibbu seul"
               ],
-              "correctAnswers": [1]
+              "question": "Synthèse u2 : adoucir un avis",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Synthèse u2 : renforcer un avis",
+              "correctAnswers": [1],
               "explanation": "جدا (jiddan) intensifie.",
+              "id": "q3",
               "options": [
                 "qalīlan",
                 "jiddan / جدا (jiddan)",
                 "ufaddil",
                 "nom seul"
               ],
-              "correctAnswers": [1]
+              "question": "Synthèse u2 : renforcer un avis",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Modèle complet : opinion forte",
+              "correctAnswers": [1],
               "explanation": "Verbe + complément + jiddan.",
+              "id": "q4",
               "options": [
                 "أحب (uḥibbu) … قليلa (qalīlan)",
                 "أحب (uḥibbu) … جدا (jiddan)",
                 "qalīlan seul",
                 "ufaddil seul"
               ],
-              "correctAnswers": [1]
+              "question": "Modèle complet : opinion forte",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Modèle complet : opinion modérée",
+              "correctAnswers": [1],
               "explanation": "Verbe + complément + qalīlan.",
+              "id": "q5",
               "options": [
                 "أحب (uḥibbu) … جدا (jiddan)",
                 "أحب (uḥibbu) … قليلa (qalīlan)",
                 "jiddan seul",
                 "hate verb"
               ],
-              "correctAnswers": [1]
+              "question": "Modèle complet : opinion modérée",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Les quatre mots clés du chapitre 07 :",
+              "correctAnswers": [0],
               "explanation": "Deux verbes et deux adverbes de nuance.",
+              "id": "q6",
               "options": [
                 "uḥibbu, ufaddil, qalīlan, jiddan",
                 "seulement noms",
                 "seulement nombres",
                 "seulement couleurs"
               ],
-              "correctAnswers": [0]
+              "question": "Les quatre mots clés du chapitre 07 :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "أحب (uḥibbu) الحياة جدا (jiddan) :",
+              "correctAnswers": [1],
               "explanation": "Amour intense de la vie.",
+              "id": "q7",
               "options": [
                 "Je vis un peu",
                 "J'aime beaucoup la vie",
                 "Je déteste la vie",
                 "Je préfère la vie sans nuance"
               ],
-              "correctAnswers": [1]
+              "question": "أحب (uḥibbu) الحياة جدا (jiddan) :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "أحب (uḥibbu) الحياة قليلa (qalīlan) :",
+              "correctAnswers": [1],
               "explanation": "Attitude modérée envers la vie — nuance stylistique.",
+              "id": "q8",
               "options": [
                 "Passion extrême",
                 "Nuance modeste (un peu)",
                 "Négation",
                 "Préférence"
               ],
-              "correctAnswers": [1]
+              "question": "أحب (uḥibbu) الحياة قليلa (qalīlan) :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Nuancer sert surtout à :",
+              "correctAnswers": [1],
               "explanation": "Préciser combien on aime ou préfère.",
+              "id": "q9",
               "options": [
                 "Donner l'heure",
                 "Préciser le degré d'un sentiment",
                 "Compter",
                 "Conjuguer au passé"
               ],
-              "correctAnswers": [1]
+              "question": "Nuancer sert surtout à :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Chapitre 07 en une idée :",
+              "correctAnswers": [1],
               "explanation": "Avis avec أحب/أفضل, intensité avec qalīlan/jiddan.",
+              "id": "q10",
               "options": [
                 "Couleurs seulement",
                 "Opinions nuancées en arabe",
                 "Géographie",
                 "Grammaire sans vocabulaire"
               ],
-              "correctAnswers": [1]
+              "question": "Chapitre 07 en une idée :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         }
-      ]
+      ],
+      "title": "Nuancer"
     }
-  ]
+  ],
+  "year": "5e"
 }

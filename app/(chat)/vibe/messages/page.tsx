@@ -1,6 +1,6 @@
 // Fichier généré automatiquement par scripts/build-vibe-routes.mjs — ne pas éditer manuellement.
 /**
- * Route /vibe — Messages.
+ * Route /vibe — Chat.
  *
  * Page mince à dessein : elle appelle le lecteur serveur de sa clé
  * d'hydratation et transmet le seed à l'adaptateur. Le thème et la session

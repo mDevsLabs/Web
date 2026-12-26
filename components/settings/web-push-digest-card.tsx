@@ -7,9 +7,20 @@ import {
   Loader2Icon,
   MailIcon,
 } from "@mdevs/icons";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
 import useSWR from "swr";
+import {
+  applicationServerKeysMatch,
+  dispatchNotificationPermissionChanged,
+  ensureServiceWorkerForPush,
+  formatPushSubscribeError,
+  getCurrentWebPushSupportState,
+  NOTIFICATION_PERMISSION_EVENT,
+  requestBrowserNotificationPermission,
+  urlBase64ToUint8Array,
+  type WebPushSupportState,
+} from "@/lib/notifications/web-push-client";
 
 type PushStatusResponse = {
   configured: boolean;
@@ -21,21 +32,10 @@ type PushStatusResponse = {
 const fetchPushStatus = async (url: string): Promise<PushStatusResponse> => {
   const res = await fetch(url, { credentials: "same-origin" });
   if (!res.ok) {
-    throw new Error("Impossible de charger l'état Web Push.");
+    throw new Error("Impossible de charger l'état des notifications push.");
   }
   return res.json();
 };
-
-function urlBase64ToUint8Array(base64String: string): Uint8Array<ArrayBuffer> {
-  const padding = "=".repeat((4 - (base64String.length % 4)) % 4);
-  const base64 = (base64String + padding).replace(/-/g, "+").replace(/_/g, "/");
-  const raw = window.atob(base64);
-  const out = new Uint8Array(new ArrayBuffer(raw.length));
-  for (let i = 0; i < raw.length; i += 1) {
-    out[i] = raw.charCodeAt(i);
-  }
-  return out;
-}
 
 /**
  * Bloc Web Push réel (sur geste utilisateur explicite) et digest e-mail opt-in,
@@ -55,69 +55,132 @@ export function WebPushDigestCard({
   );
 
   const [busy, setBusy] = useState(false);
-  const [supportState, setSupportState] = useState<
-    "denied" | "ios_not_installed" | "ready" | "unsupported"
-  >("ready");
+  const [supportState, setSupportState] =
+    useState<WebPushSupportState>("ready");
+  // Garde une référence chaude du ServiceWorkerRegistration pour ne pas perdre
+  // l'activation transitoire (geste utilisateur) requise par iOS / WebKit.
+  const swRegRef = useRef<ServiceWorkerRegistration | null>(null);
+
+  const syncSupportState = useCallback(() => {
+    setSupportState(getCurrentWebPushSupportState());
+  }, []);
 
   useEffect(() => {
     if (typeof window === "undefined") {
       return;
     }
-    const isIOS =
-      /iPad|iPhone|iPod/.test(navigator.userAgent) ||
-      (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
-    const isStandalone =
-      window.matchMedia("(display-mode: standalone)").matches ||
-      (navigator as Navigator & { standalone?: boolean }).standalone === true;
+    syncSupportState();
 
-    if (isIOS && !isStandalone) {
-      setSupportState("ios_not_installed");
-      return;
+    // Précharge l'enregistrement du SW dès que l'API est disponible.
+    if ("serviceWorker" in navigator) {
+      ensureServiceWorkerForPush()
+        .then((reg) => {
+          swRegRef.current = reg;
+        })
+        .catch(() => undefined);
     }
-    if (
-      !(
-        "serviceWorker" in navigator &&
-        "PushManager" in window &&
-        "Notification" in window
-      )
-    ) {
-      setSupportState("unsupported");
-      return;
+
+    let permStatus: PermissionStatus | null = null;
+    if (navigator.permissions?.query) {
+      navigator.permissions
+        .query({ name: "notifications" as PermissionName })
+        .then((status) => {
+          permStatus = status;
+          syncSupportState();
+          status.addEventListener("change", syncSupportState);
+        })
+        .catch(() => undefined);
     }
-    if (Notification.permission === "denied") {
-      setSupportState("denied");
-      return;
-    }
-    setSupportState("ready");
-  }, []);
+
+    const onVisibility = () => {
+      if (document.visibilityState === "visible") {
+        syncSupportState();
+      }
+    };
+    window.addEventListener("focus", syncSupportState);
+    window.addEventListener(NOTIFICATION_PERMISSION_EVENT, syncSupportState);
+    document.addEventListener("visibilitychange", onVisibility);
+
+    return () => {
+      permStatus?.removeEventListener("change", syncSupportState);
+      window.removeEventListener("focus", syncSupportState);
+      window.removeEventListener(
+        NOTIFICATION_PERMISSION_EVENT,
+        syncSupportState
+      );
+      document.removeEventListener("visibilitychange", onVisibility);
+    };
+  }, [syncSupportState]);
 
   const handleSubscribe = async () => {
     if (!data?.configured || !data.publicKey) {
-      toast.error("Le Web Push n'est pas configuré sur cette instance.");
+      toast.error("Les notifications push sont momentanément indisponibles.");
       return;
     }
     setBusy(true);
     try {
-      const permission = await Notification.requestPermission();
+      const permission =
+        window.Notification.permission === "granted"
+          ? "granted"
+          : await requestBrowserNotificationPermission();
+      dispatchNotificationPermissionChanged();
+
       if (permission !== "granted") {
         setSupportState(permission === "denied" ? "denied" : "ready");
         toast.error(
-          "Autorisation refusée. Activez les notifications dans votre navigateur."
+          "Autorisation refusée. Activez les notifications dans les réglages de votre navigateur ou d'iOS."
         );
         return;
       }
 
-      const registration = await navigator.serviceWorker.ready;
-      const existing = await registration.pushManager.getSubscription();
-      const subscription =
-        existing ??
-        (await registration.pushManager.subscribe({
+      const registration =
+        swRegRef.current ?? (await ensureServiceWorkerForPush());
+      swRegRef.current = registration;
+
+      if (!registration.pushManager) {
+        setSupportState(getCurrentWebPushSupportState());
+        toast.error(
+          "Ce navigateur ne prend pas encore en charge les notifications push."
+        );
+        return;
+      }
+
+      let subscription = await registration.pushManager.getSubscription();
+      if (
+        subscription &&
+        !applicationServerKeysMatch(
+          subscription.options?.applicationServerKey,
+          data.publicKey
+        )
+      ) {
+        // Clé VAPID renouvelée : remplace proprement l'ancienne souscription.
+        await subscription.unsubscribe().catch(() => undefined);
+        subscription = null;
+      }
+
+      if (!subscription) {
+        subscription = await registration.pushManager.subscribe({
           applicationServerKey: urlBase64ToUint8Array(data.publicKey),
           userVisibleOnly: true,
-        }));
+        });
+      }
+
+      const serialized = subscription.toJSON();
+      if (
+        !(
+          serialized.endpoint &&
+          serialized.keys?.p256dh &&
+          serialized.keys?.auth
+        )
+      ) {
+        toast.error(
+          "L'abonnement push renvoyé par l'appareil est incomplet. Réessayez."
+        );
+        return;
+      }
 
       const res = await fetch("/api/notifications/push", {
-        body: JSON.stringify(subscription.toJSON()),
+        body: JSON.stringify(serialized),
         credentials: "same-origin",
         headers: { "Content-Type": "application/json" },
         method: "POST",
@@ -132,19 +195,20 @@ export function WebPushDigestCard({
         return;
       }
 
+      // Active aussi `enabled` pour que `createNotification()` ne filtre pas
+      // les notifications mAI nouvellement souscrites.
       await fetch("/api/notifications/preferences", {
-        body: JSON.stringify({ pushEnabled: true }),
+        body: JSON.stringify({ enabled: true, pushEnabled: true }),
         credentials: "same-origin",
         headers: { "Content-Type": "application/json" },
         method: "PATCH",
       }).catch(() => undefined);
 
-      toast.success("Notifications push activées sur cet appareil.");
+      dispatchNotificationPermissionChanged();
+      toast.success("Notifications push activées.");
       await mutate();
-    } catch {
-      toast.error(
-        "Impossible d'activer les notifications push sur cet appareil."
-      );
+    } catch (error) {
+      toast.error(formatPushSubscribeError(error));
     } finally {
       setBusy(false);
     }
@@ -155,8 +219,10 @@ export function WebPushDigestCard({
     try {
       let endpoint: string | undefined;
       if ("serviceWorker" in navigator) {
-        const reg = await navigator.serviceWorker.ready;
-        const sub = await reg.pushManager.getSubscription();
+        const reg =
+          swRegRef.current ??
+          (await ensureServiceWorkerForPush().catch(() => null));
+        const sub = await reg?.pushManager?.getSubscription();
         if (sub) {
           endpoint = sub.endpoint;
           await sub.unsubscribe().catch(() => undefined);
@@ -168,7 +234,7 @@ export function WebPushDigestCard({
         headers: { "Content-Type": "application/json" },
         method: "DELETE",
       });
-      toast.success("Notifications push désactivées sur cet appareil.");
+      toast.success("Notifications push désactivées.");
       await mutate();
     } catch {
       toast.error("Impossible de désactiver les notifications push.");
@@ -183,7 +249,7 @@ export function WebPushDigestCard({
         <div className="flex items-center gap-2">
           <BellIcon className="size-4 text-foreground" />
           <h3 className="text-sm font-semibold text-foreground">
-            Notifications Web Push &amp; Récapitulatif e-mail
+            Notifications push &amp; Récapitulatif e-mail
           </h3>
         </div>
         {data?.configured && data.subscribed ? (
@@ -201,7 +267,7 @@ export function WebPushDigestCard({
       {isLoading ? (
         <div className="flex items-center gap-2 text-xs text-muted-foreground">
           <Loader2Icon className="size-4 animate-spin" />
-          Vérification de la configuration Web Push...
+          Vérification des notifications push...
         </div>
       ) : data?.configured ? (
         supportState === "ios_not_installed" ? (
@@ -212,7 +278,7 @@ export function WebPushDigestCard({
           </div>
         ) : supportState === "unsupported" ? (
           <div className="surface-muted text-xs text-muted-foreground">
-            Ce navigateur ne prend pas en charge les notifications Web Push.
+            Ce navigateur ne prend pas en charge les notifications push.
           </div>
         ) : supportState === "denied" ? (
           <div className="surface-muted text-xs text-destructive">
@@ -228,9 +294,7 @@ export function WebPushDigestCard({
               type="button"
             >
               {busy && <Loader2Icon className="size-3.5 animate-spin" />}
-              {data.subscribed
-                ? "Actualiser cet appareil"
-                : "Activer les notifications"}
+              {data.subscribed ? "Actualiser" : "Activer les notifications"}
             </button>
             {data.subscribed && (
               <button
@@ -239,7 +303,7 @@ export function WebPushDigestCard({
                 onClick={handleUnsubscribe}
                 type="button"
               >
-                Désactiver sur cet appareil
+                Désactiver
               </button>
             )}
           </div>
@@ -248,9 +312,8 @@ export function WebPushDigestCard({
         <div className="surface-muted flex items-start gap-2 text-xs text-muted-foreground">
           <AlertTriangleIcon className="size-4 shrink-0 text-warning mt-0.5" />
           <p>
-            Le transport Web Push n&apos;est pas configuré sur cette instance
-            (clés VAPID ou coffre de secrets absents). Les alertes restent
-            disponibles dans la cloche de l&apos;application.
+            Les notifications push sont momentanément indisponibles. Les alertes
+            restent disponibles dans la cloche de l&apos;application.
           </p>
         </div>
       )}

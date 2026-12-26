@@ -102,13 +102,14 @@ const SHOWN = [
 ]
 
 const INDEX_HEADER = [
-  "# MaiCode HTTP API",
+  "# mAICLI HTTP API",
   "",
   'Call any endpoint below from Code Mode with `fetch("mai-code:///api/...")`. Each group\'s file lists its parameters, bodies and responses.',
   "",
-  "- `current` in place of a session ID names the calling session, as in `mai-code:///api/session/current`.",
+  "- Use the `sessionID` global for the calling session's ID in paths and request bodies.",
   "- Requests use the session's directory unless the `location[directory]` query or `x-mai-directory` header sets one.",
   "- Failed requests return a non-2xx status with `{ _tag, message }`.",
+  "- `mai-code:///` resolves to the current server and is already authenticated, so requests need no host, port, or `Authorization` header.",
   "",
 ]
 
@@ -216,6 +217,7 @@ function renderGroup(name: string, endpoints: ReadonlyArray<Endpoint>, schemas: 
       ...(parameters.length > 0
         ? [
             "Parameters:",
+            "",
             ...parameters.map((parameter) =>
               item(parameter.name, parameter.required ?? false, format(parameter.schema), describe(parameter, schemas)),
             ),
@@ -225,6 +227,7 @@ function renderGroup(name: string, endpoints: ReadonlyArray<Endpoint>, schemas: 
       ...(fields.length > 0
         ? [
             "Body:",
+            "",
             ...fields.map(([field, schema]) =>
               item(field, required.has(field), format(schema), describe({ schema }, schemas)),
             ),
@@ -274,6 +277,8 @@ function heading(endpoint: Endpoint) {
 function item(name: string, required: boolean, type: string, description: string | undefined) {
   return `- \`${name}${required ? "" : "?"}: ${type}\`${description ? ` ${description}` : ""}`
 }
+
+const annotationKeys = new Set(["title", "description", "default", "examples"])
 
 // Aliases of a primitive, such as Session.ID for a string, read better as the primitive.
 function alias(schema: Schema) {
@@ -359,7 +364,12 @@ function formatSchema(
           .map((branch) => formatSchema(branch, schemas, types, depth)),
       ),
     ).join(" | ")
-  if (schema.allOf) return schema.allOf.map((branch) => formatSchema(branch, schemas, types, depth)).join(" & ")
+  if (schema.allOf) {
+    // A branch with only a description (a field's description on a shared type) adds no type.
+    const typed = schema.allOf.filter((branch) => Object.keys(branch).some((key) => !annotationKeys.has(key)))
+    if (typed.length === 0) return "unknown"
+    return typed.map((branch) => formatSchema(branch, schemas, types, depth)).join(" & ")
+  }
   if (Array.isArray(schema.type)) return schema.type.filter((type) => type !== "null").join(" | ")
   if (schema.type === "array") {
     const inner = formatSchema(schema.items, schemas, types, Math.max(0, depth - 1))

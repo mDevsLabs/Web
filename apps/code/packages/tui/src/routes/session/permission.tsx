@@ -1,13 +1,14 @@
 import { createStore } from "solid-js/store"
 import { createMemo, For, Match, Show, Switch } from "solid-js"
-import { Portal, useRenderer, useTerminalDimensions, type JSX } from "@opentui/solid"
+import { Portal, useRenderer, type JSX } from "@opentui/solid"
+import { useTerminalDimensions } from "../../util/terminal-dimensions"
 import type { TextareaRenderable } from "@opentui/core"
 import { useTheme, useThemes } from "../../context/theme"
 import type { PermissionReply, PermissionRequest } from "@mdevs/mai-client"
 import { SplitBorder } from "../../ui/border"
 import { useData } from "../../context/data"
 import { filetype } from "../../util/filetype"
-import { permissionAlwaysLines, permissionOptionLabel, permissionPresentation } from "../../util/permission"
+import { permissionAlwaysSections, permissionOptionLabel, permissionPresentation } from "../../util/permission"
 import { getScrollAcceleration } from "../../util/scroll"
 import { useConfig, useCursorStyle } from "../../config"
 import { Keymap } from "../../context/keymap"
@@ -220,15 +221,33 @@ export function PermissionPrompt(props: { request: PermissionRequest; directory?
               semanticLabel={permissionSemanticLabel(props.request.action, current.title)}
               instance={props.request.id}
               header={header()}
-              body={(option) => (
-                <Show when={option === "always"} fallback={presentationBody()}>
-                  <box paddingLeft={1} gap={1}>
-                    <For each={permissionAlwaysLines(props.request)}>
-                      {(line, index) => <text fg={index() === 0 ? theme.text.muted : theme.text.base}>{line}</text>}
-                    </For>
-                  </box>
-                </Show>
-              )}
+              body={(option) => {
+                const commandText =
+                  props.request.action === "shell" &&
+                  typeof (source().input as { command?: unknown } | undefined)?.command === "string"
+                    ? (source().input as { command: string }).command
+                    : props.request.action === "shell"
+                      ? props.request.resources.filter((item): item is string => typeof item === "string").join("; ")
+                      : undefined
+                const sections = permissionAlwaysSections({
+                  action: props.request.action,
+                  save: props.request.save,
+                  command: commandText,
+                })
+                return (
+                  <Show when={option === "always"} fallback={presentationBody()}>
+                    <box flexDirection="column" gap={1}>
+                      {presentationBody()}
+                      <box flexDirection="column" gap={0} paddingLeft={1}>
+                        <text fg={theme.text.muted}>{sections.heading}</text>
+                        <For each={sections.patterns}>
+                          {(pattern) => <text fg={theme.text.base}>{`- ${pattern}`}</text>}
+                        </For>
+                      </box>
+                    </box>
+                  </Show>
+                )
+              }}
               options={
                 props.request.save?.length
                   ? {
@@ -325,7 +344,7 @@ function RejectPrompt(props: {
           <text fg={theme.text.base}>Refuser la permission</text>
         </box>
         <box paddingLeft={1}>
-          <text fg={theme.text.muted}>Indiquez à mAI Code quoi faire différemment</text>
+          <text fg={theme.text.muted}>Indiquez à mAICLI quoi faire différemment</text>
         </box>
       </box>
       <box

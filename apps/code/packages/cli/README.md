@@ -8,7 +8,7 @@ Interface en ligne de commande officielle de **mAI Code** (`mai`), l'assistant d
 # CLI Terminal (`mai` dans ~/.mai/bin)
 curl -fsSL https://mai-officiel.vercel.app/install.sh | bash
 
-# Application Desktop mAI Code + CLI
+# Application mAI Desktop + CLI
 curl -fsSL https://mai-officiel.vercel.app/install.sh | bash -s -- --desktop
 ```
 

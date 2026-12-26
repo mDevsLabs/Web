@@ -58,6 +58,15 @@ export const Plugin = Schema.Union([
 export const DiffSource = Schema.Union([Vcs.Mode, Schema.Literal("turn")])
 export type DiffSource = Schema.Schema.Type<typeof DiffSource>
 
+export const CopyMode = Schema.Literals(["manual", "select", "primary", "both"])
+export type CopyMode = Schema.Schema.Type<typeof CopyMode>
+
+export function copyMode(config: Pick<Info, "terminal">): CopyMode {
+  if (config.terminal?.copy) return config.terminal.copy
+  if (process.platform === "win32") return "manual"
+  return process.platform === "linux" ? "both" : "select"
+}
+
 export const Cursor = Schema.Struct({
   style: Schema.optional(Schema.Literals(["block", "underline", "line", "default"])).annotate({
     description: "Cursor shape. Use 'default' to preserve the terminal setting",
@@ -132,8 +141,9 @@ export const Info = Schema.Struct({
   terminal: Schema.optional(
     Schema.Struct({
       title: Schema.optional(Schema.Boolean).annotate({ description: "Update the terminal window title" }),
-      copy: Schema.optional(Schema.Literals(["manual", "select"])).annotate({
-        description: "Copy text manually or immediately after selecting it",
+      copy: Schema.optional(CopyMode).annotate({
+        description:
+          "Copy text manually, or on selection to the clipboard ('select'), the primary selection for middle-click paste ('primary'), or both",
       }),
     }),
   ).annotate({ description: "Terminal integration settings" }),
@@ -180,6 +190,9 @@ export const Info = Schema.Struct({
       }),
       markdown: Schema.optional(Schema.Literals(["source", "rendered"])).annotate({
         description: "Show Markdown syntax markers or conceal them in rendered transcript content",
+      }),
+      default_mode: Schema.optional(Schema.Literals(["build", "chat", "plan"])).annotate({
+        description: "Default mode for new sessions (Agent, Chat, or Plan)",
       }),
       new_location: Schema.optional(Schema.Literals(["launch", "inherit"])).annotate({
         description: "Start new sessions in the TUI launch directory or inherit the active session location",
@@ -255,8 +268,11 @@ export const Info = Schema.Struct({
     description: "Experimental features that may change or be removed at any time",
   }),
   animations: Schema.optional(Schema.Boolean).annotate({ description: "Enable interface animations" }),
+  spinner_style: Schema.optional(
+    Schema.Literals(["braille", "pulse", "orbit", "wave", "prism", "sparkle", "bounce", "blocks"]),
+  ).annotate({ description: "Animated spinner style in terminal UI" }),
   highlights: Schema.optional(Schema.Boolean).annotate({
-    description: "Show the release highlights once after mAI Code updates",
+    description: "Show the release highlights once after mAICLI updates",
   }),
   mouse: Schema.optional(Schema.Boolean).annotate({ description: "Enable terminal mouse capture" }),
   cursor: Schema.optional(Cursor),
@@ -278,7 +294,8 @@ export type Resolved = Omit<Info, "attention" | "cursor" | "keybinds" | "leader"
     style: "block" | "underline" | "line" | "default"
     blinking: boolean
   }
-  session: Omit<NonNullable<Info["session"]>, "new_location" | "permissions" | "tps"> & {
+  session: Omit<NonNullable<Info["session"]>, "default_mode" | "new_location" | "permissions" | "tps"> & {
+    default_mode: "build" | "chat" | "plan"
     new_location: "launch" | "inherit"
     permissions: "prompt" | "autoaccept"
     tps: boolean
@@ -329,6 +346,7 @@ export function resolve(
     },
     session: {
       ...input.session,
+      default_mode: input.session?.default_mode ?? "build",
       new_location: input.session?.new_location ?? "launch",
       permissions: input.session?.permissions ?? "prompt",
       tps: input.session?.tps ?? true,
@@ -425,6 +443,12 @@ export function useNewDesigns() {
 export function useSessionFindExperiment() {
   const config = useConfig()
   return () => config.data.experimental?.["session-find"] === true
+}
+
+/** Reactive accessor for the temporary "compaction_fold" experiment. */
+export function useCompactionFoldExperiment() {
+  const config = useConfig()
+  return () => config.data.experimental?.compaction_fold === true
 }
 
 /** Reactive accessor for the temporary "client-mcp" experiment. */

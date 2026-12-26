@@ -13,7 +13,13 @@ import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
-import { PASSWORD_MIN_LENGTH } from "@/auth-password-policy";
+import useSWR from "swr";
+import {
+  fetchOAuthAccounts,
+  LinkedAccountsCard,
+  OAUTH_ACCOUNTS_SWR_KEY,
+  type OAuthAccountsResponse,
+} from "@/components/settings/linked-accounts-card";
 import { TotpSecurityCard } from "@/components/settings/totp-security-card";
 import {
   AlertDialog,
@@ -31,6 +37,12 @@ import { Label } from "@/components/ui/label";
 import { requestOnboardingReplay } from "@/hooks/use-onboarding";
 import { useSettings } from "@/hooks/use-settings";
 import { extractApiErrorMessage } from "@/lib/api/client-error";
+import {
+  preventNonDigitKeyDown,
+  SIX_DIGIT_CODE_LENGTH,
+  sanitizeSixDigitCode,
+} from "@/lib/auth/code-input";
+import { PASSWORD_MIN_LENGTH } from "@/lib/auth/password-policy";
 import { usePlatform } from "@/lib/platform";
 
 export function ProfileTab() {
@@ -42,6 +54,12 @@ export function ProfileTab() {
     isLoading,
     mutate: mutateSettings,
   } = useSettings({ revalidateOnFocus: true });
+  const { data: oauthAccountsData, mutate: mutateOAuthAccounts } =
+    useSWR<OAuthAccountsResponse>(OAUTH_ACCOUNTS_SWR_KEY, fetchOAuthAccounts, {
+      revalidateOnFocus: false,
+    });
+  // Fail-safe : tant que l'état n'est pas chargé, on conserve l'exigence de mot de passe.
+  const hasPassword = oauthAccountsData?.hasPassword ?? true;
 
   const profile = settingsData?.user ?? null;
 
@@ -137,7 +155,7 @@ export function ProfileTab() {
       username.trim() !== (profile?.username || "") ||
       (newPassword && newPassword.trim().length > 0);
 
-    if (isSensitiveChange && !currentPassword) {
+    if (hasPassword && isSensitiveChange && !currentPassword) {
       toast.error(
         "Votre mot de passe actuel est requis pour modifier e-mail, téléphone, nom ou mot de passe."
       );
@@ -147,13 +165,15 @@ export function ProfileTab() {
     setIsSaving(true);
     try {
       const payload: any = {
-        currentPassword,
         email: email.trim(),
         newsletter,
         notify_limits: notifyLimits,
         phone: phone.trim() || undefined,
         username: username.trim(),
       };
+      if (hasPassword && currentPassword) {
+        payload.currentPassword = currentPassword;
+      }
 
       if (newPassword?.trim()) {
         if (newPassword.length < PASSWORD_MIN_LENGTH) {
@@ -192,9 +212,13 @@ export function ProfileTab() {
       }
 
       toast.success("Profil mis à jour avec succès !");
+      const createdOrChangedPassword = Boolean(newPassword?.trim());
       setCurrentPassword("");
       setNewPassword("");
       mutateSettings();
+      if (createdOrChangedPassword) {
+        void mutateOAuthAccounts();
+      }
     } catch {
       toast.error("Erreur de communication avec le serveur.");
     } finally {
@@ -203,8 +227,9 @@ export function ProfileTab() {
   };
 
   const handleVerifyNewEmail = async () => {
-    if (!emailOtpCode || emailOtpCode.trim().length < 4) {
-      toast.error("Veuillez saisir le code de vérification.");
+    const cleanedOtp = emailOtpCode.replace(/\D/g, "").slice(0, 6);
+    if (cleanedOtp.length !== 6) {
+      toast.error("Veuillez saisir les 6 chiffres du code de vérification.");
       return;
     }
 
@@ -213,7 +238,7 @@ export function ProfileTab() {
       const res = await fetch("/api/settings", {
         body: JSON.stringify({
           action: "verify_new_email",
-          code: emailOtpCode.trim(),
+          code: cleanedOtp,
           email: pendingEmail,
         }),
         headers: { "Content-Type": "application/json" },
@@ -399,57 +424,79 @@ export function ProfileTab() {
             Sécurité & Mot de passe
           </h3>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div className="flex flex-col gap-2">
-              <Label
-                className="text-xs font-medium text-muted-foreground"
-                htmlFor="settings-current-password"
-              >
-                Mot de passe actuel{" "}
-                <strong className="text-destructive">*</strong>
-              </Label>
-              <div className="relative">
-                <Input
-                  className="h-10 pr-10 rounded-xl border-border/60 bg-muted/30 text-sm"
-                  id="settings-current-password"
-                  onChange={(e) => setCurrentPassword(e.target.value)}
-                  placeholder="Obligatoire pour valider"
-                  required
-                  type={showCurrentPassword ? "text" : "password"}
-                  value={currentPassword}
-                />
-                <button
-                  aria-label={
-                    showCurrentPassword
-                      ? "Masquer le mot de passe"
-                      : "Afficher le mot de passe"
-                  }
-                  className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-muted-foreground hover:text-foreground transition-colors cursor-pointer rounded"
-                  onClick={() => setShowCurrentPassword((prev) => !prev)}
-                  type="button"
+          {!hasPassword && (
+            <p className="surface-muted text-xs text-muted-foreground">
+              Ce compte a été créé via un fournisseur OAuth et ne possède pas
+              encore de mot de passe local. Vous pouvez en définir un ci-dessous
+              pour activer également la connexion par e-mail et mot de passe.
+            </p>
+          )}
+
+          <div
+            className={
+              hasPassword
+                ? "grid grid-cols-1 gap-4 sm:grid-cols-2"
+                : "grid grid-cols-1 gap-4"
+            }
+          >
+            {hasPassword && (
+              <div className="flex flex-col gap-2">
+                <Label
+                  className="text-xs font-medium text-muted-foreground"
+                  htmlFor="settings-current-password"
                 >
-                  {showCurrentPassword ? (
-                    <EyeOffIcon className="size-4" />
-                  ) : (
-                    <EyeIcon className="size-4" />
-                  )}
-                </button>
+                  Mot de passe actuel{" "}
+                  <strong className="text-destructive">*</strong>
+                </Label>
+                <div className="relative">
+                  <Input
+                    className="h-10 rounded-xl border-border/60 bg-muted/30 pr-10 text-sm"
+                    id="settings-current-password"
+                    onChange={(e) => setCurrentPassword(e.target.value)}
+                    placeholder="Obligatoire pour valider"
+                    required
+                    type={showCurrentPassword ? "text" : "password"}
+                    value={currentPassword}
+                  />
+                  <button
+                    aria-label={
+                      showCurrentPassword
+                        ? "Masquer le mot de passe"
+                        : "Afficher le mot de passe"
+                    }
+                    className="absolute right-2.5 top-1/2 -translate-y-1/2 cursor-pointer rounded p-1 text-muted-foreground transition-colors hover:text-foreground"
+                    onClick={() => setShowCurrentPassword((prev) => !prev)}
+                    type="button"
+                  >
+                    {showCurrentPassword ? (
+                      <EyeOffIcon className="size-4" />
+                    ) : (
+                      <EyeIcon className="size-4" />
+                    )}
+                  </button>
+                </div>
               </div>
-            </div>
+            )}
 
             <div className="flex flex-col gap-2">
               <Label
                 className="text-xs font-medium text-muted-foreground"
                 htmlFor="settings-new-password"
               >
-                Nouveau mot de passe (optionnel)
+                {hasPassword
+                  ? "Nouveau mot de passe (optionnel)"
+                  : `Définir un mot de passe local (${PASSWORD_MIN_LENGTH} caractères min.)`}
               </Label>
               <div className="relative">
                 <Input
                   className="h-10 pr-10 rounded-xl border-border/60 bg-muted/30 text-sm"
                   id="settings-new-password"
                   onChange={(e) => setNewPassword(e.target.value)}
-                  placeholder="Laisser vide si inchangé"
+                  placeholder={
+                    hasPassword
+                      ? "Laisser vide si inchangé"
+                      : "Optionnel — activer la connexion par mot de passe"
+                  }
                   type={showNewPassword ? "text" : "password"}
                   value={newPassword}
                 />
@@ -524,10 +571,11 @@ export function ProfileTab() {
         </div>
       </form>
 
-      {/* Gestion 2FA TOTP (en dehors du formulaire profil pour éviter les
-          soumissions imbriquées) */}
-      <div className="mt-6">
-        <TotpSecurityCard />
+      {/* Comptes OAuth liés & 2FA TOTP (en dehors du formulaire profil pour
+          éviter les soumissions imbriquées) */}
+      <div className="mt-6 flex flex-col gap-6">
+        <LinkedAccountsCard />
+        <TotpSecurityCard accountLabel={profile?.email || username} />
       </div>
 
       {/* Modale de validation OTP du nouvel e-mail */}
@@ -550,10 +598,16 @@ export function ProfileTab() {
 
           <div className="my-3">
             <Input
+              autoComplete="one-time-code"
               autoFocus
               className="h-11 text-center text-lg font-mono tracking-widest font-bold"
-              maxLength={8}
-              onChange={(e) => setEmailOtpCode(e.target.value)}
+              inputMode="numeric"
+              maxLength={SIX_DIGIT_CODE_LENGTH}
+              onChange={(e) =>
+                setEmailOtpCode(sanitizeSixDigitCode(e.target.value))
+              }
+              onKeyDown={preventNonDigitKeyDown}
+              pattern="[0-9]{6}"
               placeholder="123456"
               type="text"
               value={emailOtpCode}

@@ -1,14 +1,15 @@
 #!/usr/bin/env bun
 
 import { ensurePluginRuntime } from "@mdevs/mai-plugin/runtime"
-import { readSessionTokenFromHandoff, sanitizeThirdPartyProviderEnv } from "@mdevs/mai-auth"
+import { readSessionTokenFromHandoff, sanitizeThirdPartyProviderEnv, setInMemoryMaiSessionToken } from "@mdevs/mai-auth"
 import { NodeRuntime, NodeServices } from "@effect/platform-node"
+import { spawnSync } from "node:child_process"
 import { Cause, Effect } from "effect"
 import { defaultTeardown, getErrorReported } from "effect/Runtime"
 import { Commands } from "./commands/commands"
 import { Runtime } from "./framework/runtime"
 import { Observability } from "@mdevs/mai-util/observability"
-import { Updater } from "./services/updater"
+import { Updater, cleanupStaleUpgradeBackups, consumePendingCliRestart } from "./services/updater"
 import { MAI_CODE_ARTIFACT, MAI_CODE_CHANNEL, MAI_CODE_LOCAL, MAI_CODE_VERSION } from "./version"
 import { LayerNode } from "@mdevs/mai-util/effect/layer-node"
 import { Global } from "@mdevs/mai-util/global"
@@ -19,6 +20,16 @@ import { EffectFlock } from "@mdevs/mai-util/effect-flock"
 import { Heap } from "./heap"
 import { CpuProfile } from "./cpu-profile"
 import { ShutdownDeadline } from "./shutdown-deadline"
+
+// Sur un binaire compilé (non local), figer le canal et MAI_CODE_LOCAL afin qu'aucune
+// variable d'environnement utilisateur ne puisse activer le mode dev (`dev-api.json`).
+if (!MAI_CODE_LOCAL) {
+  process.env.MAI_CODE_CHANNEL = MAI_CODE_CHANNEL
+  process.env.MAI_CODE_LOCAL = "0"
+} else {
+  process.env.MAI_CODE_CHANNEL ??= MAI_CODE_CHANNEL
+  process.env.MAI_CODE_LOCAL ??= "1"
+}
 
 // Keep requests to the local service off any proxy. Bun reads lowercase `no_proxy` alone whenever it is set, so both
 // spellings get the same merged list.
@@ -39,11 +50,13 @@ delete process.env.OSC7577_TOKEN
 // Supprimer toute clé API fournisseur tierce héritée de l'environnement parent : seul le compte mAI est autorisé.
 sanitizeThirdPartyProviderEnv(process.env)
 
-// Absorber un éventuel handoff JWT depuis mAI Desktop avant le parsing CLI (jamais journalisé ni écrit en clair).
+// Absorber un éventuel handoff JWT depuis mAI Desktop en mémoire uniquement
+// (SEC-1 : jamais laissé dans process.env.MAI_SESSION_TOKEN pour les sous-processus).
 const handoffSession = readSessionTokenFromHandoff({ argv: process.argv.slice(2), env: process.env })
 if (handoffSession.valid && handoffSession.token) {
-  process.env.MAI_SESSION_TOKEN = handoffSession.token
+  setInMemoryMaiSessionToken(handoffSession.token)
 }
+delete process.env.MAI_SESSION_TOKEN
 
 const cleanArgv: string[] = [process.argv[0] ?? "bun", process.argv[1] ?? "mai"]
 const incomingArgs = process.argv.slice(2)
@@ -64,10 +77,59 @@ for (let i = 0; i < incomingArgs.length; i += 1) {
 process.argv = cleanArgv
 
 ensurePluginRuntime()
+cleanupStaleUpgradeBackups()
 
 if (process.env.MAI_CODE_SSH_ASKPASS_PORT) {
   const { askpass } = await import("./ssh-askpass")
   process.exit(await Effect.runPromise(askpass.pipe(Effect.provide(NodeServices.layer))))
+}
+
+// Démarrage interne du pont headless (service d'arrière-plan ou mode stdio
+// privé) sans exposer de commande publique `mai serve` ni ses options.
+const internalServerMode = process.env.MAI_CODE_INTERNAL_SERVER_MODE
+if (internalServerMode === "service" || internalServerMode === "stdio") {
+  delete process.env.MAI_CODE_INTERNAL_SERVER_MODE
+  const rawPort = process.env.MAI_CODE_INTERNAL_SERVER_PORT
+  delete process.env.MAI_CODE_INTERNAL_SERVER_PORT
+  const parsedPort = rawPort !== undefined && rawPort !== "" ? Number(rawPort) : undefined
+  const { ServerProcess } = await import("./server-process")
+  const exit = await Effect.runPromiseExit(
+    Effect.gen(function* () {
+      yield* Heap.listen
+      yield* CpuProfile.listen
+      yield* ShutdownDeadline.install()
+      return yield* ServerProcess.run({
+        mode: internalServerMode,
+        port: Number.isInteger(parsedPort) ? parsedPort : undefined,
+      })
+    }).pipe(
+      Effect.provide(
+        LayerNode.compile(LayerNode.group([Global.node, AppProcess.node]), {
+          replacements: [
+            Global.node.replace(
+              Global.layerWith(process.env.MAI_CODE_CONFIG_DIR ? { config: process.env.MAI_CODE_CONFIG_DIR } : {}),
+            ),
+          ],
+        }),
+      ),
+      Effect.provide(
+        Observability.layer({
+          endpoint: process.env.OTEL_EXPORTER_OTLP_ENDPOINT,
+          headers: process.env.OTEL_EXPORTER_OTLP_HEADERS,
+          client: process.env.MAI_CODE_CLIENT ?? MAI_CODE_ARTIFACT,
+          version: MAI_CODE_VERSION,
+          channel: MAI_CODE_CHANNEL,
+        }),
+      ),
+      Effect.provide(NodeServices.layer),
+      Effect.scoped,
+    ),
+  )
+  if (exit._tag === "Failure") {
+    process.stderr.write(`${Cause.pretty(exit.cause)}\n`)
+    process.exit(1)
+  }
+  process.exit(0)
 }
 
 let terminated = false
@@ -82,7 +144,7 @@ if (requiresCliMaiAuthentication(args)) {
   const activeSession = resolveActiveCliSession(process.env)
   if (!activeSession && (!process.stdin.isTTY || !process.stdout.isTTY)) {
     process.stderr.write(
-      "Authentification mAI requise pour lancer mAI Code CLI. Exécutez d’abord « mai login » ou connectez-vous via mAI Desktop.\n",
+      "Authentification mAI requise pour lancer mAICLI. Exécutez d’abord « mai login » ou connectez-vous via mAI Desktop.\n",
     )
     process.exit(1)
   }
@@ -146,7 +208,10 @@ const Handlers = Runtime.handlers(Commands, {
   },
   models: () => import("./commands/handlers/models"),
   stats: () => import("./commands/handlers/stats"),
-  mini: () => import("./commands/handlers/mini"),
+  appareils: () => import("./commands/handlers/appareils-cmd"),
+  dossiers: () => import("./commands/handlers/dossiers-cmd"),
+  conversations: () => import("./commands/handlers/conversations-cmd"),
+  plugins: () => import("./commands/handlers/plugins-cmd"),
   run: () => import("./commands/handlers/run"),
   machine: {
     add: () => import("./commands/handlers/machine/add"),
@@ -170,8 +235,8 @@ const Handlers = Runtime.handlers(Commands, {
     set: () => import("./commands/handlers/service/set"),
     unset: () => import("./commands/handlers/service/unset"),
   },
-  serve: () => import("./commands/handlers/serve"),
   dev: {
+    api: () => import("./commands/handlers/dev/api"),
     status: () => import("./commands/handlers/dev/status"),
     sync: () => import("./commands/handlers/dev/sync"),
     commands: () => import("./commands/handlers/dev/commands"),
@@ -260,6 +325,14 @@ Effect.gen(function* () {
       defaultTeardown(exit, (code) => {
         // Commands report failures through process.exitCode.
         const status = code === 0 ? (process.exitCode ?? 0) : code === 130 && terminated ? 143 : code
+        const restartSpec = status === 0 ? consumePendingCliRestart() : undefined
+        if (restartSpec) {
+          const restarted = spawnSync(restartSpec.command, [...restartSpec.args], {
+            stdio: "inherit",
+            env: process.env,
+          })
+          process.exit(restarted.status ?? 0)
+        }
         // process.exit drops output still queued for a pipe; ending the streams waits for it.
         void Promise.all(
           [process.stdout, process.stderr].map((stream) => new Promise<void>((resolve) => stream.end(() => resolve()))),

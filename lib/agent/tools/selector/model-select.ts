@@ -1,6 +1,6 @@
 import "server-only";
 
-import { generateObject } from "ai";
+import { generateText, Output } from "ai";
 import { recordAgentUsage } from "@/lib/agent/accounting";
 import { toolSelectionOutputSchema } from "@/lib/agent/contracts";
 import {
@@ -11,7 +11,7 @@ import {
 import { getUtilityModel } from "@/lib/ai/providers";
 
 // Sélection d'outils par sortie structurée du modèle : le modèle exprime les
-// familles nécessaires pour la tâche, en JSON validé par zod (generateObject).
+// familles nécessaires pour la tâche, en JSON validé par zod (generateText + Output.object).
 // Aucune détection par mots-clés dans le chemin principal — les familles
 // détectées par le modèle sont simplement intersectées avec les familles
 // réellement disponibles (modèle, forfait, filtres utilisateur). Toute erreur,
@@ -35,11 +35,15 @@ export async function selectFamiliesWithModel(params: {
   }
 
   try {
-    const result = await generateObject({
+    const result = await generateText({
       abortSignal: AbortSignal.timeout(SELECT_TIMEOUT_MS),
       model: await getUtilityModel({
         sessionToken: params.sessionToken,
         userId: params.userId,
+      }),
+      output: Output.object({
+        name: "ToolSelection",
+        schema: toolSelectionOutputSchema,
       }),
       prompt: [
         "Tâche de l'utilisateur :",
@@ -53,8 +57,6 @@ export async function selectFamiliesWithModel(params: {
         "Renvoie les familles STRICTEMENT nécessaires pour accomplir cette tâche (au plus 2 si la tâche est simple, jamais toutes « par précaution »).",
         `Format attendu : {"families": ["<id>", ...]} avec au plus ${MAX_FAMILIES} identifiants pris dans la liste ci-dessus, et un champ "reasoning" optionnel d'une phrase.`,
       ].join("\n"),
-      schema: toolSelectionOutputSchema,
-      schemaName: "ToolSelection",
     });
 
     await recordAgentUsage({
@@ -65,7 +67,7 @@ export async function selectFamiliesWithModel(params: {
       userId: params.userId,
     }).catch(() => null);
 
-    return parseStructuredSelection(result.object, params.availableFamilies);
+    return parseStructuredSelection(result.output, params.availableFamilies);
   } catch {
     // Sortie invalide, timeout, modèle indisponible : fallback déterministe.
     return { kind: "unavailable" };

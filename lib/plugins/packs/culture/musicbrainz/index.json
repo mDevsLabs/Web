@@ -1,0 +1,39 @@
+{
+  "id": "musicbrainz",
+  "name": "MusicBrainz",
+  "version": "1.0.0",
+  "description": "Encyclopédie musicale ouverte : artistes, albums, enregistrements, labels et dates de sortie.",
+  "author": "mAI",
+  "category": "culture",
+  "tags": ["musique", "artistes", "albums", "discographie", "labels"],
+  "icon": {
+    "type": "lucide",
+    "name": "Music"
+  },
+  "permissions": {
+    "network": "read-only",
+    "readsUserData": false,
+    "writesUserData": false,
+    "requiresApproval": false
+  },
+  "tools": [
+    {
+      "id": "searchMusicArtists",
+      "label": "Rechercher des artistes",
+      "description": "Recherche des artistes et groupes sur MusicBrainz.",
+      "systemHint": "searchMusicArtists (recherche d'artistes, pays, période d'activité et tags MusicBrainz)"
+    },
+    {
+      "id": "searchMusicReleases",
+      "label": "Rechercher des albums",
+      "description": "Recherche des albums et sorties musicales sur MusicBrainz.",
+      "systemHint": "searchMusicReleases (albums, dates de sortie, pays et nombre de pistes)"
+    },
+    {
+      "id": "searchMusicRecordings",
+      "label": "Rechercher des titres",
+      "description": "Recherche des enregistrements et morceaux avec durée et artistes.",
+      "systemHint": "searchMusicRecordings (titres, artistes, albums associés et durée)"
+    }
+  ]
+}

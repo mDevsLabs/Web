@@ -27,7 +27,7 @@
     }
   },
   "javascript": {
-    "globals": ["Deno", "loadPyodide"]
+    "globals": ["loadPyodide"]
   },
   "files": {
     "includes": [
@@ -41,23 +41,19 @@
       "!scripts/newsletter_editor.html",
       "!lib/plugins/catalog.generated.ts",
       "!lib/plugins/server.generated.ts",
-      // Inventaire régénéré par scripts/audit-backend.mjs : sa sortie n'est pas
-      // éditée à la main ni reformatée après génération.
-      "!docs/1-web/API_INVENTORY.json",
+      // Manifestes Quizzly générés par scripts/build-quizzly-manifest.ts (> 1 Mio).
+      "!lib/quizzly/curriculum-manifest.generated.json",
+      "!lib/quizzly/syntheses-manifest.generated.json",
       // Feuille de style Vibe : sortie de scripts/build-vibe-css.mjs (source :
       // apps/vibe/src/index.css). Comme les catalogues générés ci-dessus, elle
       // n'est pas écrite à la main — la corriger ici serait perdu à la
       // prochaine génération.
       "!components/vibe/vibe.css",
       // Feuille de style Site : sortie de scripts/build-site-css.mjs (source :
-      // apps/site/app/globals.css). Générée, donc jamais écrite à la main.
+      // components/site/globals.source.css). Générée, donc jamais écrite à la main.
       "!components/site/site.css",
-      // Feuille de style Blackline : sortie de scripts/build-blackline-css.mjs
-      // (source : le CSS produit par le build Vite du jeu). Générée, donc
-      // jamais écrite à la main — même règle que pour vibe.css.
-      "!components/blackline/blackline.css",
-      "!components/blackline/blackline-phone.css",
-      "!components/blackline/blackline-blackworld.css",
+      "!components/site/globals.source.css",
+      "!components/site/styles/utilities.css",
       // Sources Vibe d'origine (app Vite) : conservées uniquement comme
       // référence de génération (feuille de style, ordre des tables de
       // réglages) et de comparaison. Ni compilées par Next ni typées
@@ -67,17 +63,19 @@
       // (`apps/code` possède son propre projet Biome racine dans `apps/code/biome.jsonc`).
       "!apps",
       "!packages",
-      // Backend Vibe porté depuis Val Town (lib/vibe/server/api/backend) :
-      // copie fidèle des modules Deno, exécutée telle quelle par Next. Ce code
-      // a son propre style (lignes longues, `any`, en-têtes historiques) ; le
-      // formater ici réécrirait 20 000 lignes sans changer un comportement et
-      // rendrait toute comparaison avec la source impossible. Les modules de
-      // liaison (`local-app.ts`, route Next, adaptateurs) restent, eux, lintés.
+      // Backend Vibe (lib/vibe/server/api/backend) exécuté localement par Next :
+      // ce code a son propre style (lignes longues, `any`, en-têtes historiques) ;
+      // le formater ici réécrirait 20 000 lignes sans changer un comportement.
+      // Les modules de liaison (`local-app.ts`, route Next, adaptateurs) restent,
+      // eux, lintés.
       "!lib/vibe/server/api/backend",
       // Logos de marque (graphistes, non des icônes Lucide) : le formatter les
       // déploierait en multiligne. Ils sont servis tels quels et relèvent des
       // assets protégés — la norme du dépôt est de ne pas retoucher les images.
-      "!public/**/*.svg"
+      "!public/**/*.svg",
+      // Actifs statiques vendored (WASM, ONNX, worklet) copiés par
+      // scripts/copy-voice-assets.mjs depuis @ricky0123/vad-web et onnxruntime-web.
+      "!public/voice/vad"
     ]
   },
   // Vibe : les tables de réglages (thèmes de bulles, fonds de discussion, formes,

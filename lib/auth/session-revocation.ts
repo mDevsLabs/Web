@@ -89,10 +89,9 @@ export async function revokeTokenInRedis(
 /**
  * Révoque une session par l'EMPREINTE de son jeton (et non le jeton lui-même).
  *
- * C'est la forme que porte `connected_devices.token_hash` : supprimer un
- * appareil ne fournit jamais le JWT brut, donc `revokeTokenInRedis` (qui hache
- * à nouveau son argument) produirait une clé sans rapport avec celle que le
- * chemin rapide consulte.
+ * La liste noire ne conserve jamais le JWT brut : `revokeTokenInRedis` (qui
+ * hache à nouveau son argument) produirait une clé sans rapport avec celle que
+ * le chemin rapide consulte.
  */
 export async function revokeTokenHashInRedis(
   tokenHash: string,
@@ -121,7 +120,7 @@ export async function revokeTokenHashInRedis(
   }
 }
 
-/** Révoque une session précise par son `jti` (suppression d'appareil). */
+/** Révoque une session précise par son `jti`. */
 export async function revokeJtiInRedis(
   jti: string,
   options?: { ttlSeconds?: number }
@@ -222,8 +221,8 @@ export async function checkTokenRevocationInRedis(
     if (values[0] !== null) {
       return "revoked";
     }
-    // Un `jti` révoqué suffit : c'est la forme écrite par la suppression d'un
-    // appareil (`blacklistDeviceRecord`), que le chemin rapide ne lisait pas.
+    // Un `jti` révoqué suffit : c'est une forme de révocation que le chemin
+    // rapide consulte.
     if (jtiKey && values[1] !== null) {
       return "revoked";
     }
@@ -236,7 +235,12 @@ export async function checkTokenRevocationInRedis(
         if (typeof options?.issuedAtSeconds !== "number") {
           return "revoked";
         }
-        return options.issuedAtSeconds * 1000 <= revokedAtMs
+        // `iat` est tronqué à la seconde entière : comparer à la seconde
+        // (et non <= `revokedAtMs`) évite de rejeter une reconnexion légitime
+        // effectuée dans la même seconde que la révocation globale. Les jetons
+        // antérieurs de cette seconde sont révoqués via leurs clés token/jti.
+        const revokedAtSeconds = Math.floor(revokedAtMs / 1000);
+        return options.issuedAtSeconds < revokedAtSeconds
           ? "revoked"
           : "active";
       }

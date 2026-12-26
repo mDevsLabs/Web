@@ -51,6 +51,7 @@ describe("Lot C — Transcription audio serveur (validation, catalogue, quota av
 
   it("valide le catalogue STT par forfait (fail-safe free)", () => {
     expect(listTranscriptionModelsForTier("free").map((m) => m.id)).toEqual([
+      "fish-audio/transcribe-2-pro:free",
       "openai/whisper-large-v3",
     ]);
     expect(

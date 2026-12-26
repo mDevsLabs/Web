@@ -60,7 +60,7 @@ export function renderVibeHTML(): string {
       </a>
     </div>
     <div class="text-xs text-zinc-600 font-mono">
-      mAI Architecture • Powered by Val Town & Neon PostgreSQL
+      mAI Architecture • Powered by Next.js & Neon PostgreSQL
     </div>
   </div>
 </body>

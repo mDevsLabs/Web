@@ -1,9 +1,9 @@
 import "server-only";
 
 import bcrypt from "bcryptjs";
-import { checkPasswordPolicy } from "@/auth-password-policy";
 import { bumpAccountTokenVersion } from "@/lib/auth/account-state";
 import { BCRYPT_ROUNDS } from "@/lib/auth/password-hashing";
+import { checkPasswordPolicy } from "@/lib/auth/password-policy";
 import {
   generateVerificationCode,
   verifyVerificationCode,
@@ -45,7 +45,8 @@ export async function updateUserProfile(params: {
 }): Promise<AuthActionResult> {
   await dbReady();
   const sql = getRawClient();
-  if (!sql) return { error: "Base de données indisponible.", success: false };
+  if (!sql)
+    return { error: "Service momentanément indisponible.", success: false };
 
   const {
     username,
@@ -57,14 +58,6 @@ export async function updateUserProfile(params: {
     notify_limits: notifyLimits,
     auto_logout_minutes: autoLogoutMinutes,
   } = params.body;
-
-  if (!currentPassword) {
-    return {
-      error:
-        "Le mot de passe actuel est obligatoire pour modifier vos informations.",
-      success: false,
-    };
-  }
 
   const currentUser = await sql<
     {
@@ -79,13 +72,23 @@ export async function updateUserProfile(params: {
     return { error: "Utilisateur introuvable.", success: false };
   }
 
-  // Un compte sans mot de passe local (hash NULL) faisait planter bcrypt.
-  const storedHash = currentUser[0].password_hash;
-  const passMatch = storedHash
-    ? await bcrypt.compare(currentPassword, storedHash)
-    : false;
-  if (!passMatch) {
-    return { error: "Le mot de passe actuel est incorrect.", success: false };
+  // Un compte créé via OAuth peut ne pas avoir de mot de passe local (`NULL`).
+  // Tant qu'il n'en possède pas, la session stricte (`requireSensitiveUser`)
+  // autorise la mise à jour du profil et la création d'un premier mot de passe.
+  // Dès qu'un hash existe, le mot de passe actuel redevient obligatoire.
+  const storedHash = currentUser[0].password_hash?.trim() || null;
+  if (storedHash) {
+    if (!currentPassword) {
+      return {
+        error:
+          "Le mot de passe actuel est obligatoire pour modifier vos informations.",
+        success: false,
+      };
+    }
+    const passMatch = await bcrypt.compare(currentPassword, storedHash);
+    if (!passMatch) {
+      return { error: "Le mot de passe actuel est incorrect.", success: false };
+    }
   }
 
   // Valeurs validées, écrites en une seule fois en fin de fonction.
@@ -307,7 +310,7 @@ export async function confirmUserEmailChange(params: {
   await dbReady();
   const sql = getRawClient();
   if (!sql) {
-    return { error: "Base de données indisponible.", success: false };
+    return { error: "Service momentanément indisponible.", success: false };
   }
 
   const cleanEmail = params.email.trim().toLowerCase();

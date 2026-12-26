@@ -7,8 +7,15 @@ import { ChatbotError } from "@/lib/errors";
 const _MAX_MESSAGES = 10;
 const TTL_SECONDS = 60 * 60;
 
-const MAX_MESSAGES_PER_USER = 50;
-const MAX_MESSAGES_PER_IP = 20;
+export type ChatRateLimitScope = "chat" | "code";
+
+const CHAT_RATE_LIMITS: Record<
+  ChatRateLimitScope,
+  { ip: number; user: number }
+> = {
+  chat: { ip: 200, user: 120 },
+  code: { ip: 500, user: 300 },
+};
 
 // ─── Indisponibilité de l'infrastructure de limitation ───────────────────────
 //
@@ -74,13 +81,15 @@ if (isProductionEnvironment && !process.env.REDIS_URL) {
 // Redis est absent, en cours d'initialisation ou en erreur).
 function enforceMemoryChatRateLimit(
   ip: string | undefined,
-  userId?: string
+  userId?: string,
+  scope: ChatRateLimitScope = "chat"
 ): void {
+  const limits = CHAT_RATE_LIMITS[scope];
   const now = Date.now();
   if (userId) {
     const userCheck = checkMemoryBucket(
-      `chat:user:${userId}`,
-      { limit: MAX_MESSAGES_PER_USER, windowSeconds: TTL_SECONDS },
+      `${scope}:user:${userId}`,
+      { limit: limits.user, windowSeconds: TTL_SECONDS },
       now
     );
     if (!userCheck.allowed) {
@@ -89,8 +98,8 @@ function enforceMemoryChatRateLimit(
   }
   if (ip) {
     const ipCheck = checkMemoryBucket(
-      `chat:ip:${ip}`,
-      { limit: MAX_MESSAGES_PER_IP, windowSeconds: TTL_SECONDS },
+      `${scope}:ip:${ip}`,
+      { limit: limits.ip, windowSeconds: TTL_SECONDS },
       now
     );
     if (!ipCheck.allowed) {
@@ -101,8 +110,10 @@ function enforceMemoryChatRateLimit(
 
 export async function checkIpRateLimit(
   ip: string | undefined,
-  userId?: string
+  userId?: string,
+  scope: ChatRateLimitScope = "chat"
 ) {
+  const limits = CHAT_RATE_LIMITS[scope];
   // En dev, on rate-limit aussi si REDIS_URL présent (évite bypass)
   const shouldCheck = isProductionEnvironment || !!process.env.REDIS_URL;
   if (!shouldCheck) {
@@ -114,22 +125,25 @@ export async function checkIpRateLimit(
 
   if (!hasRedis) {
     if (isProductionEnvironment) {
-      logRateLimitIncident("chat");
+      logRateLimitIncident(scope);
       throw new RateLimitUnavailableError();
     }
-    enforceMemoryChatRateLimit(ip, userId);
+    enforceMemoryChatRateLimit(ip, userId, scope);
     return;
   }
+
+  const userKey = `rate:${scope}:user:${userId}`;
+  const ipKey = `ip-rate-limit:${scope}:${ip}`;
 
   try {
     const multi = redis?.multi();
     if (userId) {
-      multi.incr(`rate:user:${userId}`);
-      multi.expire(`rate:user:${userId}`, TTL_SECONDS, "NX" as any);
+      multi.incr(userKey);
+      multi.expire(userKey, TTL_SECONDS, "NX" as any);
     }
     if (ip) {
-      multi.incr(`ip-rate-limit:${ip}`);
-      multi.expire(`ip-rate-limit:${ip}`, TTL_SECONDS, "NX" as any);
+      multi.incr(ipKey);
+      multi.expire(ipKey, TTL_SECONDS, "NX" as any);
     }
     const rawResults = (await multi.exec()) as unknown as unknown[];
 
@@ -193,10 +207,10 @@ export async function checkIpRateLimit(
       }
     }
 
-    if (typeof userCount === "number" && userCount > MAX_MESSAGES_PER_USER) {
+    if (typeof userCount === "number" && userCount > limits.user) {
       throw new ChatbotError("rate_limit:chat");
     }
-    if (typeof ipCount === "number" && ipCount > MAX_MESSAGES_PER_IP) {
+    if (typeof ipCount === "number" && ipCount > limits.ip) {
       throw new ChatbotError("rate_limit:chat");
     }
   } catch (error) {
@@ -207,14 +221,14 @@ export async function checkIpRateLimit(
       throw error;
     }
     if (isProductionEnvironment) {
-      logRateLimitIncident("chat");
+      logRateLimitIncident(scope);
       throw new RateLimitUnavailableError();
     }
     console.warn(
-      "[ratelimit] Échec Redis pour le rate limit chat, repli mémoire:",
+      `[ratelimit] Échec Redis pour le rate limit ${scope}, repli mémoire:`,
       error instanceof Error ? error.message : error
     );
-    enforceMemoryChatRateLimit(ip, userId);
+    enforceMemoryChatRateLimit(ip, userId, scope);
   }
 }
 
@@ -226,7 +240,11 @@ export const checkUserRateLimit = checkIpRateLimit;
 // ─────────────────────────────────────────────
 
 export type AuthRateLimitAction =
+  | "cli_browser_approve"
+  | "cli_browser_poll"
+  | "cli_browser_start"
   | "login"
+  | "oauth_start"
   | "verify_login"
   | "verify_totp"
   | "register"
@@ -239,9 +257,25 @@ const AUTH_RATE_LIMITS: Record<
   AuthRateLimitAction,
   { identifier: BucketPolicy; ip: BucketPolicy }
 > = {
+  cli_browser_approve: {
+    identifier: { limit: 20, windowSeconds: 900 },
+    ip: { limit: 40, windowSeconds: 900 },
+  },
+  cli_browser_poll: {
+    identifier: { limit: 180, windowSeconds: 900 },
+    ip: { limit: 180, windowSeconds: 900 },
+  },
+  cli_browser_start: {
+    identifier: { limit: 20, windowSeconds: 900 },
+    ip: { limit: 20, windowSeconds: 900 },
+  },
   login: {
     identifier: { limit: 5, windowSeconds: 600 },
     ip: { limit: 20, windowSeconds: 3600 },
+  },
+  oauth_start: {
+    identifier: { limit: 20, windowSeconds: 900 },
+    ip: { limit: 40, windowSeconds: 900 },
   },
   register: {
     identifier: { limit: 3, windowSeconds: 3600 },
@@ -405,6 +439,7 @@ export function clearKeyedRateLimitsForTests(): void {
 }
 
 export async function checkKeyedRateLimit(params: {
+  critical?: boolean;
   key: string;
   limit: number;
   scope?: string;
@@ -413,7 +448,7 @@ export async function checkKeyedRateLimit(params: {
   return await checkBucket(
     params.key,
     { limit: params.limit, windowSeconds: params.windowSeconds },
-    { scope: params.scope ?? "vibe" }
+    { critical: params.critical, scope: params.scope ?? "vibe" }
   );
 }
 
@@ -523,7 +558,6 @@ export async function checkChatPinResetSend({
 // Même mécanique que l'authentification : deux seaux (utilisateur, IP), Redis
 // avec repli mémoire borné, seuils regroupés ici pour rester lisibles.
 export type ApiRateLimitAction =
-  | "blackline_settings"
   | "image_generation"
   | "image_proxy"
   | "audio_generation"
@@ -535,12 +569,13 @@ export type ApiRateLimitAction =
   | "mcp_test"
   | "file_upload"
   | "chat_bulk"
+  | "connector_sync"
+  | "deep_research"
   | "web_search"
   | "quizzly_report"
   | "plan_upgrade_code"
   | "plan_downgrade"
   | "profile_credentials"
-  | "site_devices"
   | "totp_manage";
 
 type ApiRateLimitResult =
@@ -562,14 +597,19 @@ const API_RATE_LIMITS: Record<
   ApiRateLimitAction,
   { user: BucketPolicy; ip: BucketPolicy }
 > = {
-  // Écriture des réglages Blackline : fréquence faible, anti-spam / DoS.
-  blackline_settings: {
-    ip: { limit: 300, windowSeconds: 900 },
-    user: { limit: 120, windowSeconds: 900 },
-  },
   audio_generation: {
     ip: { limit: 90, windowSeconds: 3600 },
     user: { limit: 30, windowSeconds: 3600 },
+  },
+  // Synchronisation incrémentale manuelle d'index de connecteur.
+  connector_sync: {
+    ip: { limit: 40, windowSeconds: 3600 },
+    user: { limit: 20, windowSeconds: 3600 },
+  },
+  // Lancement de jobs Deep Research (quota global vérifié en plus).
+  deep_research: {
+    ip: { limit: 30, windowSeconds: 3600 },
+    user: { limit: 15, windowSeconds: 3600 },
   },
   // Archivage/suppression en masse d'historique.
   chat_bulk: {
@@ -639,13 +679,6 @@ const API_RATE_LIMITS: Record<
   plan_upgrade_code: {
     ip: { limit: 30, windowSeconds: 900 },
     user: { limit: 10, windowSeconds: 900 },
-  },
-  // Relais des appareils connectés : chaque appel sollicite le backend
-  // historique. Sans seau, la route devenait un amplificateur illimité — une
-  // fois la session exigée, le relais reste un coût par requête.
-  site_devices: {
-    ip: { limit: 120, windowSeconds: 3600 },
-    user: { limit: 120, windowSeconds: 3600 },
   },
   // Enrôlement / activation / désactivation / régénération TOTP.
   totp_manage: {

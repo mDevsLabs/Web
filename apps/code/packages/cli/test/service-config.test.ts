@@ -10,6 +10,23 @@ import { it } from "../../core/test/lib/effect"
 import { isolatedEnv } from "./fixture/environment"
 import { tmpdir } from "./fixture/tmpdir"
 
+it.live("keeps the managed service's tab layout and separates remote base paths", () =>
+  Effect.gen(function* () {
+    const fs = yield* FileSystem.FileSystem
+    const state = yield* fs.makeTempDirectoryScoped({ prefix: "mai-tab-state-" })
+    const local = "http://127.0.0.1:49374"
+    yield* fs.writeFileString(path.join(state, ServiceConfig.filename("dev")), JSON.stringify({ url: local, pid: 1 }))
+    yield* Effect.gen(function* () {
+      expect(yield* ServiceConfig.storageKey(local + "/", "dev")).toBeUndefined()
+      const first = yield* ServiceConfig.storageKey("https://EXAMPLE.com:443/first/", "dev")
+      expect(first).toBeDefined()
+      expect(yield* ServiceConfig.storageKey("https://example.com/first", "dev")).toBe(first)
+      expect(yield* ServiceConfig.storageKey("https://example.com/second", "dev")).not.toBe(first)
+      expect(yield* ServiceConfig.storageKey("http://127.0.0.1:5000", "dev")).toBeDefined()
+    }).pipe(Effect.provideService(Global.Service, Global.make({ state })))
+  }).pipe(Effect.provide(NodeServices.layer)),
+)
+
 it.live("missing service.json returns an empty config and initializes cleanly on first write", () =>
   Effect.gen(function* () {
     const fs = yield* FileSystem.FileSystem
@@ -88,9 +105,9 @@ test("CLI refuses to overwrite an invalid service.json on serve --service while 
   await fs.mkdir(path.dirname(registration), { recursive: true })
   await fs.writeFile(file, raw)
 
-  const cli = async (...args: string[]) => {
+  const cli = async (args: string[], extraEnv: Record<string, string> = {}) => {
     const child = Bun.spawn([process.execPath, path.join(import.meta.dir, "../src/index.ts"), ...args], {
-      env: isolatedEnv(root.path),
+      env: { ...isolatedEnv(root.path), ...extraEnv },
       stdout: "pipe",
       stderr: "pipe",
     })
@@ -102,7 +119,7 @@ test("CLI refuses to overwrite an invalid service.json on serve --service while 
     return { stdout: stdout.trim(), stderr: stderr.trim(), exitCode }
   }
 
-  const serve = await cli("serve", "--service")
+  const serve = await cli([], { MAI_CODE_INTERNAL_SERVER_MODE: "service" })
   expect(serve.exitCode).toBe(1)
   expect(serve.stderr).toContain(`Configuration de service invalide dans ${file}`)
   expect(serve.stderr).toContain('["port"]')
@@ -120,8 +137,8 @@ test("CLI refuses to overwrite an invalid service.json on serve --service while 
     JSON.stringify({ id: "running", version: MAI_CODE_VERSION, url, pid: 2_147_483_647 }),
   )
 
-  expect(await cli("service", "status")).toEqual({ stdout: url, stderr: "", exitCode: 0 })
-  expect(await cli("service", "stop")).toEqual({ stdout: "", stderr: "", exitCode: 0 })
+  expect(await cli(["service", "status"])).toEqual({ stdout: url, stderr: "", exitCode: 0 })
+  expect(await cli(["service", "stop"])).toEqual({ stdout: "", stderr: "", exitCode: 0 })
   expect(await Bun.file(registration).exists()).toBe(false)
   expect(await Bun.file(file).text()).toBe(raw)
 }, 15_000)

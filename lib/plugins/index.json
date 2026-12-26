@@ -160,10 +160,22 @@
       "manifest": "./packs/dev/gitlab-public/index.json"
     },
     {
+      "id": "hackernews",
+      "dir": "packs/dev/hackernews",
+      "entry": "./packs/dev/hackernews",
+      "manifest": "./packs/dev/hackernews/index.json"
+    },
+    {
       "id": "huggingface",
       "dir": "packs/research/huggingface",
       "entry": "./packs/research/huggingface",
       "manifest": "./packs/research/huggingface/index.json"
+    },
+    {
+      "id": "google",
+      "dir": "packs/productivite/google",
+      "entry": "./packs/productivite/google",
+      "manifest": "./packs/productivite/google/index.json"
     },
     {
       "id": "google-maps",
@@ -208,6 +220,18 @@
       "manifest": "./packs/mobilite/mobilite-fr/index.json"
     },
     {
+      "id": "musicbrainz",
+      "dir": "packs/culture/musicbrainz",
+      "entry": "./packs/culture/musicbrainz",
+      "manifest": "./packs/culture/musicbrainz/index.json"
+    },
+    {
+      "id": "nasa",
+      "dir": "packs/research/nasa",
+      "entry": "./packs/research/nasa",
+      "manifest": "./packs/research/nasa/index.json"
+    },
+    {
       "id": "neon",
       "dir": "packs/infra/neon",
       "entry": "./packs/infra/neon",
@@ -244,10 +268,22 @@
       "manifest": "./packs/research/openalex/index.json"
     },
     {
+      "id": "openstreetmap",
+      "dir": "packs/mobilite/openstreetmap",
+      "entry": "./packs/mobilite/openstreetmap",
+      "manifest": "./packs/mobilite/openstreetmap/index.json"
+    },
+    {
       "id": "posthog",
       "dir": "packs/data/posthog",
       "entry": "./packs/data/posthog",
       "manifest": "./packs/data/posthog/index.json"
+    },
+    {
+      "id": "pypi",
+      "dir": "packs/dev/pypi",
+      "entry": "./packs/dev/pypi",
+      "manifest": "./packs/dev/pypi/index.json"
     },
     {
       "id": "resend",
@@ -266,12 +302,6 @@
       "dir": "packs/dev/sentry",
       "entry": "./packs/dev/sentry",
       "manifest": "./packs/dev/sentry/index.json"
-    },
-    {
-      "id": "slack",
-      "dir": "packs/communication/slack",
-      "entry": "./packs/communication/slack",
-      "manifest": "./packs/communication/slack/index.json"
     },
     {
       "id": "sonarcloud",
@@ -296,6 +326,12 @@
       "dir": "packs/infra/supabase",
       "entry": "./packs/infra/supabase",
       "manifest": "./packs/infra/supabase/index.json"
+    },
+    {
+      "id": "todoist",
+      "dir": "packs/productivite/todoist",
+      "entry": "./packs/productivite/todoist",
+      "manifest": "./packs/productivite/todoist/index.json"
     },
     {
       "id": "tvmaze",
@@ -344,6 +380,12 @@
       "dir": "packs/research/wikipedia",
       "entry": "./packs/research/wikipedia",
       "manifest": "./packs/research/wikipedia/index.json"
+    },
+    {
+      "id": "wiktionary",
+      "dir": "packs/culture/wiktionary",
+      "entry": "./packs/culture/wiktionary",
+      "manifest": "./packs/culture/wiktionary/index.json"
     },
     {
       "id": "world-bank",

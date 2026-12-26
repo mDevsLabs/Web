@@ -1,6 +1,8 @@
 import { z } from "zod";
 import { chatOwnerMatches } from "@/lib/agent/channel";
+import { readBoundedJsonBody } from "@/lib/api/bounded-body";
 import { requireUser } from "@/lib/auth/require-user";
+import { resolveEffectiveUserTier } from "@/lib/chat/auth";
 import { getChatLockState, isChatUnlockedForUser } from "@/lib/chat/security";
 import {
   deleteChatById,
@@ -70,7 +72,7 @@ export async function GET(
   }
   const { user, userId } = session;
   const chat = await getChatById({ id });
-  if (!chat) {
+  if (!chat || chat.mode === "may") {
     return new ChatbotError("not_found:database").toResponse();
   }
   if (
@@ -105,6 +107,9 @@ export async function GET(
   // tard au schéma, sans revue. Seuls les champs utiles au client sortent.
   return Response.json({
     createdAt: chat.createdAt,
+    executionDeviceId: chat.executionDeviceId ?? null,
+    executionDirectory: chat.executionDirectory ?? null,
+    executionTarget: chat.executionTarget ?? "cloud",
     id: chat.id,
     isArchived: chat.isArchived,
     isOwner: lockState.isOwner,
@@ -131,7 +136,7 @@ export async function PATCH(
   }
   const { user, userId } = session;
   const chat = await getChatById({ id });
-  if (!chat) {
+  if (!chat || chat.mode === "may") {
     return new ChatbotError("not_found:database").toResponse();
   }
   // Même juge que GET et DELETE : sans email ni username, une conversation
@@ -149,8 +154,16 @@ export async function PATCH(
   }
 
   try {
-    const body = await request.json();
-    const parsed = buildPatchSchema(user.tier).parse(body);
+    const bodyResult = await readBoundedJsonBody(request, 512 * 1024);
+    if (!bodyResult.ok) {
+      return bodyResult.response;
+    }
+    const body = bodyResult.data;
+    const tierResult = await resolveEffectiveUserTier(user);
+    if (!tierResult.ok) {
+      return tierResult.response;
+    }
+    const parsed = buildPatchSchema(tierResult.tier).parse(body);
 
     // Retirer le PIN en repassant la conversation en privé est une mutation
     // protégée : sans cookie de déverrouillage, un navigateur laissé ouvert
@@ -253,6 +266,9 @@ export async function DELETE(
     if (!chat) {
       // Idempotence : si la conversation a déjà été supprimée, renvoyer 200
       return Response.json({ id, success: true }, { status: 200 });
+    }
+    if (chat.mode === "may") {
+      return new ChatbotError("forbidden:chat").toResponse();
     }
 
     // Aucune clause hors helper : `chatOwnerMatches` porte seul le verrou

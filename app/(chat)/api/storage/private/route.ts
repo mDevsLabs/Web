@@ -1,6 +1,6 @@
 import { type NextRequest, NextResponse } from "next/server";
-import { isAdminUser } from "@/app/(chat)/site/actions/support-utils";
 import { logError } from "@/lib/api/error-response";
+import { isResolvedAdminUser } from "@/lib/auth/admin-policy.server";
 import {
   readIdentityCandidates,
   resolveReadIdentityVariants,
@@ -163,13 +163,13 @@ async function findSupportAttachment(
   }
 }
 
-function canReadSupportAttachment(params: {
+async function canReadSupportAttachment(params: {
   attachment: SupportAttachmentRow;
   email: string | null;
   userId: string;
-}): boolean {
+}): Promise<boolean> {
   const { attachment, email, userId } = params;
-  if (isAdminUser(email)) {
+  if (await isResolvedAdminUser({ email, userId })) {
     return true;
   }
   const candidates = readIdentityCandidates({ email, userId }).map(normalize);
@@ -265,7 +265,7 @@ export async function GET(req: NextRequest) {
     const sql = await resolvePrivateReadSql();
     if (!sql) {
       return NextResponse.json(
-        { error: "Base de données indisponible." },
+        { error: "Service momentanément indisponible." },
         { status: 503 }
       );
     }
@@ -316,11 +316,11 @@ export async function GET(req: NextRequest) {
       );
     }
     if (
-      !canReadSupportAttachment({
+      !(await canReadSupportAttachment({
         attachment,
         email: auth.user.email,
         userId: auth.userId,
-      })
+      }))
     ) {
       return NextResponse.json(
         { error: "Accès à cette pièce jointe refusé." },
@@ -335,6 +335,9 @@ export async function GET(req: NextRequest) {
     });
   } catch (error) {
     logError("Erreur proxy fichier privé", error);
-    return NextResponse.json({ error: "Erreur serveur." }, { status: 500 });
+    return NextResponse.json(
+      { error: "Le service est momentanément indisponible." },
+      { status: 500 }
+    );
   }
 }

@@ -99,7 +99,7 @@ describe("authenticateChatRequest (tier = users.tier, jamais le JWT)", () => {
       avatarUrl: null,
       email: "user@example.com",
       id: "u-1",
-      limit: 20_000_000,
+      limit: 40_000_000,
       tier: "Plus",
       tokensUsed: 0,
       username: "user",

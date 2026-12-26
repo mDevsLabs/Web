@@ -1,5 +1,5 @@
 import { createMemo, createSignal } from "solid-js"
-import { useConfig, useNewDesigns } from "../config"
+import { copyMode, useConfig, useNewDesigns } from "../config"
 import { useRichMedia } from "../config/flag"
 import { useThemes } from "../context/theme"
 import { useDialog, type DialogContext } from "../ui/dialog"
@@ -150,6 +150,16 @@ export const settings: Setting[] = [
     values: [false, true],
     labels: ["désactivé", "activé"],
     keywords: ["tokens per second", "throughput"],
+  },
+  {
+    title: "Mode par défaut",
+    category: "Session",
+    path: ["session", "default_mode"],
+    description: "Mode utilisé au lancement d’une nouvelle session (Agent, Chat ou Plan)",
+    default: "build",
+    values: ["build", "chat", "plan"],
+    labels: ["Agent", "Chat", "Plan"],
+    keywords: ["mode", "default mode", "agent", "chat", "plan", "build", "défaut"],
   },
   {
     title: "Répertoire des nouvelles sessions",
@@ -367,16 +377,6 @@ export const settings: Setting[] = [
     keywords: ["sound volume", "audio volume"],
   },
   {
-    title: "Notes de version",
-    category: "Alertes",
-    path: ["highlights"],
-    description: "Afficher les nouveautés après une mise à jour",
-    default: true,
-    values: [false, true],
-    labels: ["désactivées", "activées"],
-    keywords: ["what's new", "changelog", "release notes"],
-  },
-  {
     title: "Titre de fenêtre",
     category: "Terminal",
     path: ["terminal", "title"],
@@ -391,10 +391,10 @@ export const settings: Setting[] = [
     category: "Terminal",
     path: ["terminal", "copy"],
     description: "Copier automatiquement le texte sélectionné",
-    default: process.platform === "win32" ? "manual" : "select",
-    values: ["manual", "select"],
-    labels: ["manuelle", "automatique"],
-    keywords: ["selection", "clipboard"],
+    default: copyMode({}),
+    values: ["manual", "select", "primary", "both"],
+    labels: ["manuelle", "automatique", "primaire", "les deux"],
+    keywords: ["selection", "clipboard", "primary selection", "middle click"],
   },
   {
     title: "Outils développeur",

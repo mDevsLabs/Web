@@ -182,10 +182,16 @@ const STYLE_HEX_RE = /^#[0-9a-f]{3,8}$/i;
 
 // M-46 : ces propriétés ne sont légitimes que pour la mise en page interne de
 // KaTeX, qui positionne ses boîtes en absolu. Sur un élément libre d'un
-// message, `position:absolute` + `top/left` sort le contenu du flux et
-// recouvre la navigation (UI redressing). On décide donc par ASCENDANCE du
-// nœud, pas par la seule valeur : le hook recevait `_node` et ne pouvait rien
-// voir de ce contexte.
+// message (y compris si l'utilisateur forge `<span class="katex">`),
+// `position:absolute` + `top/left` sort le contenu du flux et recouvre
+// l'interface (UI redressing).
+//
+// On ne fait donc JAMAIS confiance à `.katex` issu du HTML utilisateur :
+// - `userPurifier` interdit systématiquement `KATEX_ONLY_STYLE_PROPS`.
+// - Seul `registerTrustedKatexHtml`, appelé exclusivement sur la sortie de
+//   `katex.renderToString(..., { trust: false })`, passe par `katexPurifier`
+//   et produit un jeton éphémère non devinable (CSPRNG 128 bits), réinjecté
+//   APRÈS l'assainissement complet du HTML utilisateur.
 const KATEX_ONLY_STYLE_PROPS = new Set([
   "position",
   "top",
@@ -196,32 +202,35 @@ const KATEX_ONLY_STYLE_PROPS = new Set([
   "height",
 ]);
 
-/** Vrai si le nœud est `.katex` ou l'un de ses descendants. */
-function isInsideKatex(node: Node): boolean {
-  if (typeof Element === "undefined") {
-    return false;
-  }
-  let current: Element | null =
-    node instanceof Element ? node : (node.parentElement ?? null);
-  while (current) {
-    if (current.classList?.contains("katex")) {
-      return true;
+function generateKatexSlotSecret(): string {
+  const bytes = new Uint8Array(16);
+  if (typeof globalThis.crypto?.getRandomValues === "function") {
+    globalThis.crypto.getRandomValues(bytes);
+  } else {
+    for (let i = 0; i < bytes.length; i += 1) {
+      bytes[i] = Math.floor(Math.random() * 256);
     }
-    current = current.parentElement;
   }
-  return false;
+  return Array.from(bytes, (b) => b.toString(16).padStart(2, "0")).join("");
 }
 
-// Instance LOCALEMENT créée : `DOMPurify.addHook` sur l'export par défaut
-// installe le hook sur le singleton du module, donc sur TOUS les appels
-// DOMPurify de la page — y compris `sanitizeSvg` (diagram-card) et l'éditeur,
-// qui héritaient alors d'un filtrage de `style` et de `class` pensé pour le
-// seul HTML riche. Ici, aucun hook ne peut fuir vers un autre sanitizer.
-type VibePurifier = ReturnType<typeof DOMPurify>;
-let vibePurifier: VibePurifier | null = null;
+const KATEX_SLOT_SECRET = generateKatexSlotSecret();
+const KATEX_SLOT_PREFIX = `VIBEKATEXSLOT${KATEX_SLOT_SECRET}`;
+const KATEX_SLOT_RE = new RegExp(`${KATEX_SLOT_PREFIX}_(\\d+)_END`, "g");
+const MAX_TRUSTED_KATEX_ENTRIES = 500;
+let katexSlotSeq = 0;
+const trustedKatexSlots = new Map<string, string>();
 
-function getPurifier(): VibePurifier | null {
-  if (vibePurifier) return vibePurifier;
+// Instances LOCALEMENT créées : `DOMPurify.addHook` sur l'export par défaut
+// installe le hook sur le singleton du module, donc sur TOUS les appels
+// DOMPurify de la page — y compris `sanitizeSvg` (diagram-card) et l'éditeur.
+type VibePurifier = ReturnType<typeof DOMPurify>;
+let vibeUserPurifier: VibePurifier | null = null;
+let vibeKatexPurifier: VibePurifier | null = null;
+
+function createConfiguredPurifier(
+  allowKatexLayout: boolean
+): VibePurifier | null {
   if (typeof window === "undefined") {
     return null;
   }
@@ -232,7 +241,7 @@ function getPurifier(): VibePurifier | null {
   ) {
     return null;
   }
-  purifier.addHook("uponSanitizeAttribute", (node, data) => {
+  purifier.addHook("uponSanitizeAttribute", (_node, data) => {
     if (data.attrName === "style") {
       const declarations = String(data.attrValue)
         .split(";")
@@ -241,7 +250,6 @@ function getPurifier(): VibePurifier | null {
         data.keepAttr = false;
         return;
       }
-      const katexNode = isInsideKatex(node);
       const keep = declarations.every((declaration) => {
         const sep = declaration.indexOf(":");
         if (sep < 0) return false;
@@ -249,10 +257,12 @@ function getPurifier(): VibePurifier | null {
         const value = declaration.slice(sep + 1).trim();
         if (!ALLOWED_STYLE_PROPS.has(prop) || !value || value.length > 60)
           return false;
-        // Hors KaTeX, aucune propriété de positionnement/dimension n'est
-        // retenue : c'est la seule voie par laquelle un message pouvait
-        // peindre par-dessus le reste de l'interface.
-        if (KATEX_ONLY_STYLE_PROPS.has(prop) && !katexNode) return false;
+        // Hors sortie KaTeX authentifiée par jeton, aucune propriété de
+        // positionnement/dimension n'est retenue — même dans un `<span class="katex">`
+        // fourni par l'utilisateur.
+        if (KATEX_ONLY_STYLE_PROPS.has(prop) && !allowKatexLayout) {
+          return false;
+        }
         if (prop === "position" && !/^(relative|absolute)$/.test(value))
           return false;
         if (
@@ -272,23 +282,69 @@ function getPurifier(): VibePurifier | null {
       else data.attrValue = kept.join(" ");
     }
   });
-  vibePurifier = purifier;
   return purifier;
+}
+
+function getUserPurifier(): VibePurifier | null {
+  if (!vibeUserPurifier) {
+    vibeUserPurifier = createConfiguredPurifier(false);
+  }
+  return vibeUserPurifier;
+}
+
+function getKatexPurifier(): VibePurifier | null {
+  if (!vibeKatexPurifier) {
+    vibeKatexPurifier = createConfiguredPurifier(true);
+  }
+  return vibeKatexPurifier;
+}
+
+/**
+ * Enregistre un fragment HTML **exclusivement produit par KaTeX**
+ * (`renderToString` avec `trust: false`) et renvoie un marqueur opaque
+ * consommable après l'assainissement du HTML utilisateur.
+ */
+export function registerTrustedKatexHtml(katexHtml: string): string {
+  if (!katexHtml) return "";
+  const purifier = getKatexPurifier();
+  if (!purifier) {
+    // Hors DOM (SSR / Vitest Node) : repli fail-closed par échappement HTML.
+    return escapeHtml(katexHtml);
+  }
+  const cleanKatex = purifier.sanitize(katexHtml, {
+    ALLOW_DATA_ATTR: false,
+    ALLOWED_ATTR,
+    ALLOWED_TAGS,
+  });
+  katexSlotSeq += 1;
+  const seq = String(katexSlotSeq);
+  if (trustedKatexSlots.size >= MAX_TRUSTED_KATEX_ENTRIES) {
+    const oldestKey = trustedKatexSlots.keys().next().value;
+    if (oldestKey !== undefined) {
+      trustedKatexSlots.delete(oldestKey);
+    }
+  }
+  trustedKatexSlots.set(seq, cleanKatex);
+  return `${KATEX_SLOT_PREFIX}_${seq}_END`;
 }
 
 /** Assainit du HTML riche déjà rendu (sortie markdown-it/KaTeX/hljs ou éditeur). */
 export function sanitizeRichHtml(html: string): string {
   if (!html) return "";
-  const purifier = getPurifier();
+  const purifier = getUserPurifier();
   if (!purifier) {
     // Hors DOM (SSR / Vitest Node) : repli fail-closed par échappement HTML.
     return escapeHtml(html);
   }
-  return purifier.sanitize(html, {
+  const cleanUserHtml = purifier.sanitize(html, {
     ALLOW_DATA_ATTR: false,
     ALLOWED_ATTR,
     ALLOWED_TAGS,
   });
+  return cleanUserHtml.replace(
+    KATEX_SLOT_RE,
+    (match, seq: string) => trustedKatexSlots.get(seq) ?? match
+  );
 }
 
 /**

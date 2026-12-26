@@ -31,7 +31,7 @@ export const codeExecution = tool({
       !ALLOWED_LANGUAGES.includes(lang as (typeof ALLOWED_LANGUAGES)[number])
     ) {
       return {
-        error: `Langage non supporté : "${lang}". Utilisez l'un des suivants : ${ALLOWED_LANGUAGES.join(", ")}.`,
+        error: `Langage non pris en charge : "${lang}". Utilisez l'un des suivants : ${ALLOWED_LANGUAGES.join(", ")}.`,
         supported: ALLOWED_LANGUAGES,
       };
     }

@@ -117,9 +117,14 @@ export async function fetchUsageBundle({
     }
   }
 
+  // La limite hebdomadaire est TOUJOURS dérivée du forfait canonique en base :
+  // un champ `fallbackUser.limit` issu d'un ancien JWT pouvait être divisé par 2
+  // (ex. 20 M Free au lieu de 40 M Plus → 23 % affiché au lieu de 12 %).
+  const canonicalWeeklyLimit = getTierChatWeeklyLimit(userTier);
+
   const result: UsageBundle = {
     aiUsage: {
-      limit: Number(fallbackUser?.limit || getTierChatWeeklyLimit(userTier)),
+      limit: canonicalWeeklyLimit,
       resetAt: fallbackUser?.resetAt || nextMonday.toISOString(),
       tier: userTier,
       tokensUsed: Number(weeklyAiTokens ?? fallbackUser?.tokensUsed ?? 0),

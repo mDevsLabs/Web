@@ -1,7 +1,7 @@
 {
   "author": "mAI",
   "category": "infra",
-  "description": "Reliez votre compte Vercel par jeton personnel : l'IA liste vos projets, suit l'état de vos déploiements et lit leurs journaux de construction. Le plugin ne modifie rien chez Vercel, et le jeton se révoque depuis votre compte Vercel.",
+  "description": "Reliez votre compte Vercel : l'IA liste vos projets, suit l'état de vos déploiements, lit leurs journaux bornés et vos domaines, et peut — uniquement avec votre approbation dans Agent ou May opt-in — relancer un redéploiement. Aucune variable d'environnement n'est jamais lue ni modifiée.",
   "icon": {
     "src": "/plugins/vercel.svg",
     "type": "image"
@@ -9,10 +9,10 @@
   "id": "vercel",
   "name": "Vercel",
   "permissions": {
-    "network": "read-only",
+    "network": "read-write",
     "readsUserData": true,
-    "requiresApproval": false,
-    "writesUserData": false
+    "requiresApproval": true,
+    "writesUserData": true
   },
   "tags": [
     "vercel",
@@ -59,7 +59,21 @@
       "id": "vercelDeploymentLogs",
       "label": "Journaux d'un déploiement",
       "systemHint": "Cherchez la première erreur plutôt que de recopier le journal entier."
+    },
+    {
+      "description": "Liste les domaines associés à un projet Vercel (lecture seule).",
+      "effect": "read",
+      "id": "vercelListDomains",
+      "label": "Domaines d'un projet",
+      "systemHint": "Indiquez si chaque domaine est vérifié."
+    },
+    {
+      "description": "Déclenche un redéploiement Vercel depuis un déploiement existant (approbation obligatoire, jamais automatique).",
+      "effect": "write",
+      "id": "vercelRedeploy",
+      "label": "Redéployer un projet",
+      "systemHint": "Précisez le projet, l'environnement cible et le déploiement source avant approbation."
     }
   ],
-  "version": "1.0.0"
+  "version": "1.1.0"
 }

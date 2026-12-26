@@ -58,16 +58,19 @@ const REQUIRED_TABLES = [
   // Migration 0060 : mAI Search
   "MaiSearchQuery",
   "mai_search_alerts",
-  // Migration 0064 : réglages du jeu Blackline. Sans cette table, la lecture
-  // des réglages échoue et /blackline retombe silencieusement sur les
-  // réglages locaux de l'appareil.
-  "BlacklineSettings",
   // Migration 0069 : sans cette table, l'ouverture d'une conversation
   // sécurisée échoue en 42P01 et le PIN ne peut être ni lu ni écrit.
   "ChatSecurity",
   // Migration 0070 : plugins créés par le compte (serveur MCP ou OAuth).
   "UserPlugin",
   "UserPluginSecret",
+  // Migration 0125 : système central d'applications mAI Tools 1.0.0.
+  "App",
+  "AppVersion",
+  "AppInstallation",
+  "AppInstallationSecret",
+  "AppAuthorSecret",
+  "AppSessionApproval",
   // Migration 0072 : pages Markdown. Sans ces tables, /pages répond 42P01
   // dès l'ouverture de l'éditeur.
   "Page",
@@ -80,6 +83,7 @@ const REQUIRED_TABLES = [
   // ne peut ni lire les cœurs ni enregistrer un quiz.
   "QuizzlyProfile",
   "QuizzlyQuizProgress",
+  "QuizzlyQuizAttempt",
   "QuizzlyQuest",
   // Migration 0101 : succès datés et idempotents.
   "QuizzlyAchievement",
@@ -92,6 +96,17 @@ const REQUIRED_TABLES = [
   "QuizzlyUserQuiz",
   "QuizzlyUserSynthese",
   "QuizzlyCardReview",
+  "QuizzlyExamSession",
+  "QuizzlyGiftTransaction",
+  "QuizzlyChallenge",
+  "QuizzlyPrivateLeague",
+  "QuizzlyPrivateLeagueMember",
+  "QuizzlyClassroom",
+  "QuizzlyClassroomMember",
+  // Migration 0136 : outbox durable des suppressions d'objets Support (C-16).
+  "support_storage_tombstones",
+  "QuizzlyAssignment",
+  "QuizzlyAssignmentSubmission",
   // Migration 0077 : ligues et amis. Sans ces tables, le classement et
   // les demandes n'ont nulle part où s'écrire.
   "QuizzlyLeagueCohort",
@@ -102,24 +117,76 @@ const REQUIRED_TABLES = [
   // Migration 0079 : sans ces tables, le Coach n'a pas d'historique.
   "QuizzlyCoachConversation",
   "QuizzlyCoachMessage",
-  // Migration 0082 & 0095 : catalogues boutiques Quizzly / BlackWorld et Pass mensuel.
+  // Migration 0155 : sous-application mAI Music.
+  "MusicTrack",
+  "MusicPlaylist",
+  "MusicPlaylistTrack",
+  "MusicFavorite",
+  "MusicPlayHistory",
+  // Migration 0082 & 0095 : catalogue boutique Quizzly.
   "QuizzlyShopItem",
-  "BlackworldShopItem",
-  "BlackworldPassTier",
-  "BlackworldPassProgress",
-  // Migration 0110 : sans ce portefeuille, aucun palier du Pass ne peut être
-  // débloqué (le débit est refusé faute de solde lisible).
-  "BlackworldWallet",
   // Migration 0085 : fenêtres de maintenance et verrouillage du site.
   "MaintenanceWindow",
   // Migration 0087 : codes de vérification OTP (migration Val Town SQLite vers Neon).
   "verification_codes",
   // Tables d'authentification et de sessions Neon.
   "users",
-  "connected_devices",
   "token_blacklist",
   // Migration 0097 : événements temps réel Vibe (hors chemin de requête).
   "realtime_events",
+  // Migration 0127 : profils de facturation et paiement par code.
+  "subscription_billing_profiles",
+  // Migration 0133 : mode May (mAI 1.0.0).
+  "MayFeatureFlag",
+  "MaySettings",
+  "MayInterest",
+  "MayBriefing",
+  "MayPluginReview",
+  "MayPluginFinding",
+  "MayMessagePin",
+  "MayMessageVersion",
+  "MayContextSummary",
+  "MayMessageReaction",
+  "MayDeviceToken",
+  "MayMessageSearch",
+  "MayAuditEvent",
+  "MayMessageShare",
+  // Migration 0140 : avis utilisateur (good/bad) sur les réponses de May.
+  "MayMessageFeedback",
+  // Migration 0134 : ordinateur cloud de May (mAI 1.0.0).
+  "MayComputerWorkspace",
+  "MayComputerFile",
+  "MayComputerSession",
+  "MayComputerQueueEntry",
+  "MayComputerJournalEntry",
+  "MayComputerIncident",
+  // Migration 0135 : configuration en base des modèles cachés.
+  "InternalModelConfig",
+  // Migration 0144 : socle connecteurs & index plein texte.
+  "ConnectorIndexItem",
+  "ConnectorSyncState",
+  "MayAlertDedupe",
+  // Migration 0145 : jobs Deep Research.
+  "DeepResearchJob",
+  "DeepResearchAngle",
+  "DeepResearchPlanEvent",
+  "DeepResearchSource",
+  // Migration 0147 : multi-comptes plugins OAuth perso & compaction contexte Chat/Agent/Plan.
+  "UserPluginAccount",
+  "ChatContextSummary",
+  // Migration 0148 : identités OAuth de connexion (séparées des connecteurs).
+  "user_oauth_accounts",
+  // Migration 0149 : anti-rejeu TOTP (RFC 6238 §5.2).
+  "user_totp",
+  // Migration 0150 : registre d'appareils CLI, racines, sessions 30 j et audit distant.
+  "CliDevice",
+  "CliDeviceRoot",
+  "CliDeviceSession",
+  "CliBrowserLoginChallenge",
+  "CliRemoteAudit",
+  // Migration 0151 : artefacts synchronisés 90 j et tombstones CLI.
+  "SyncedRunArtifact",
+  "CliSyncTombstone",
 ];
 
 // Colonnes introduites par des migrations récentes : détecte une base partiellement migrée.
@@ -131,10 +198,55 @@ const REQUIRED_COLUMNS = [
   { column: "password_hash", table: "users" },
   { column: "tier", table: "users" },
   { column: "is_blocked", table: "users" },
+  // Migration 0148 : colonnes critiques des identités OAuth de connexion.
+  { column: "id", table: "user_oauth_accounts" },
+  { column: "user_id", table: "user_oauth_accounts" },
+  { column: "provider", table: "user_oauth_accounts" },
+  { column: "provider_account_id", table: "user_oauth_accounts" },
+  { column: "email_verified", table: "user_oauth_accounts" },
+  // Migration 0156 : pochette GIF animée sur les pistes mAI Music.
+  { column: "coverGifUrl", table: "MusicTrack" },
+  // Migration 0151 : lieu d'exécution figé et réconciliation CLI sur Chat.
+  { column: "executionTarget", table: "Chat" },
+  { column: "executionDeviceId", table: "Chat" },
+  { column: "executionDirectory", table: "Chat" },
+  { column: "executionRootId", table: "Chat" },
+  { column: "cliSessionId", table: "Chat" },
+  { column: "syncSeq", table: "Chat" },
+  // Migration 0144 : colonnes additives connecteurs, May et audit.
+  { column: "authKind", table: "IntegrationConnection" },
+  { column: "displayAlias", table: "IntegrationConnection" },
+  { column: "autoCompactEnabled", table: "user_preferences" },
+  { column: "autoCompactThresholdPct", table: "user_preferences" },
+  { column: "installationId", table: "IntegrationConnection" },
+  { column: "grantedScopeMeta", table: "IntegrationConnection" },
+  { column: "enabledServices", table: "IntegrationConnection" },
+  { column: "syncCursor", table: "IntegrationConnection" },
+  { column: "lastSyncAt", table: "IntegrationConnection" },
+  { column: "lastSyncError", table: "IntegrationConnection" },
+  { column: "needsReconnect", table: "IntegrationConnection" },
+  { column: "connectorWriteCategories", table: "MaySettings" },
+  { column: "connectorAlertPrefs", table: "MaySettings" },
+  { column: "effects", table: "ToolExecution" },
+  // Migration 0140 : nom personnalisable de May (avatar fixe).
+  { column: "displayName", table: "MaySettings" },
+  // Migration 0142 : état live et prise de contrôle utilisateur sur la VM partagée.
+  { column: "controlOwner", table: "MayComputerSession" },
+  { column: "controlChangedAt", table: "MayComputerSession" },
+  { column: "controlPauseReason", table: "MayComputerSession" },
+  { column: "activeSurface", table: "MayComputerSession" },
+  { column: "currentUrl", table: "MayComputerSession" },
+  { column: "currentSite", table: "MayComputerSession" },
+  { column: "currentTitle", table: "MayComputerSession" },
+  { column: "currentActionFr", table: "MayComputerSession" },
+  { column: "lastScreenAt", table: "MayComputerSession" },
+  { column: "viewportWidth", table: "MayComputerSession" },
+  { column: "viewportHeight", table: "MayComputerSession" },
+  // Migration 0143 : séparation des canaux VM live entre May et Agent.
+  { column: "ownerScope", table: "MayComputerSession" },
+  { column: "chatId", table: "MayComputerSession" },
   // Migration 0104 : version de session, incrémentée à chaque révocation globale.
   { column: "token_version", table: "users" },
-  { column: "token_hash", table: "connected_devices" },
-  { column: "token_jti", table: "connected_devices" },
   // Migration 0086 : code d'accès / bypass de maintenance.
   { column: "accessCode", table: "MaintenanceWindow" },
   // Migration 0072 : le verrou de révision et le rattachement projet sont
@@ -160,6 +272,9 @@ const REQUIRED_COLUMNS = [
   { column: "gems", table: "QuizzlyProfile" },
   { column: "hearts", table: "QuizzlyProfile" },
   { column: "quizId", table: "QuizzlyQuizProgress" },
+  { column: "revealedAnswers", table: "QuizzlyQuizAttempt" },
+  { column: "status", table: "QuizzlyQuizAttempt" },
+  { column: "mode", table: "QuizzlyQuizAttempt" },
   { column: "achievementId", table: "QuizzlyAchievement" },
   { column: "unlockedAt", table: "QuizzlyAchievement" },
   { column: "passed", table: "QuizzlyQuizProgress" },
@@ -171,16 +286,6 @@ const REQUIRED_COLUMNS = [
   { column: "price", table: "QuizzlyShopItem" },
   { column: "source", table: "QuizzlyShopItem" },
   { column: "isActive", table: "QuizzlyShopItem" },
-  // Migration 0095 : boutique BlackWorld et BlackWorld Pass mensuel.
-  { column: "kind", table: "BlackworldShopItem" },
-  { column: "target", table: "BlackworldShopItem" },
-  { column: "name", table: "BlackworldShopItem" },
-  { column: "price", table: "BlackworldShopItem" },
-  { column: "monthKey", table: "BlackworldPassTier" },
-  { column: "tier", table: "BlackworldPassTier" },
-  { column: "costBw", table: "BlackworldPassTier" },
-  { column: "monthKey", table: "BlackworldPassProgress" },
-  { column: "claimedTiers", table: "BlackworldPassProgress" },
   { column: "periodKey", table: "QuizzlyQuestDraw" },
   // Migration 0079 : l'historique du Coach relit le titre, le texte et le compte.
   { column: "title", table: "QuizzlyCoachConversation" },
@@ -193,6 +298,8 @@ const REQUIRED_COLUMNS = [
   { column: "role", table: "QuizzlyCoachMessage" },
   // Migration 0075 : le Coach relit le modèle du compte et la dernière tentative.
   { column: "modelId", table: "QuizzlyProfile" },
+  { column: "preferences", table: "QuizzlyProfile" },
+  { column: "displayName", table: "QuizzlyProfile" },
   { column: "lastAttempt", table: "QuizzlyQuizProgress" },
   // Migration 0077 : série record, ligue, cadeau du jour et amitiés.
   { column: "streakBest", table: "QuizzlyProfile" },
@@ -214,7 +321,21 @@ const REQUIRED_COLUMNS = [
   { column: "userId", table: "QuizzlyReport" },
   { column: "questions", table: "QuizzlyUserQuiz" },
   { column: "quizId", table: "QuizzlyUserSynthese" },
+  { column: "cardMetadata", table: "QuizzlyCardReview" },
   { column: "dueAt", table: "QuizzlyCardReview" },
+  { column: "stability", table: "QuizzlyCardReview" },
+  { column: "difficulty", table: "QuizzlyCardReview" },
+  { column: "lapses", table: "QuizzlyCardReview" },
+  { column: "examType", table: "QuizzlyExamSession" },
+  { column: "questionRefs", table: "QuizzlyExamSession" },
+  { column: "itemId", table: "QuizzlyGiftTransaction" },
+  { column: "quizId", table: "QuizzlyChallenge" },
+  { column: "inviteCode", table: "QuizzlyPrivateLeague" },
+  { column: "inviteExpiresAt", table: "QuizzlyPrivateLeague" },
+  { column: "inviteCode", table: "QuizzlyClassroom" },
+  { column: "inviteExpiresAt", table: "QuizzlyClassroom" },
+  { column: "quizId", table: "QuizzlyAssignment" },
+  { column: "score", table: "QuizzlyAssignmentSubmission" },
   // Migration 0071 : sans ces colonnes, la barre latérale ne peut ni épingler,
   // ni renommer, ni rouvrir la réflexion d'une recherche.
   { column: "pinned", table: "MaiSearchQuery" },
@@ -250,6 +371,8 @@ const REQUIRED_COLUMNS = [
   { column: "questions", table: "UserForm" },
   { column: "isActive", table: "UserForm" },
   { column: "agentApprovalRequired", table: "user_notification_prefs" },
+  // Migration 0138 : version en attente de revue admin sur App (séparée de publishedVersion).
+  { column: "pendingVersion", table: "App" },
   // Migration 0063 : notifications unifiées. Sans `origin`, la réplication
   // ne sait pas de quelle application vient un événement.
   { column: "origin", table: "Notification" },
@@ -259,6 +382,13 @@ const REQUIRED_COLUMNS = [
   { column: "executionLeaseUntil", table: "AgentRun" },
   { column: "isEnabled", table: "UserMemory" },
   { column: "isImportant", table: "UserMemory" },
+  { column: "kind", table: "UserMemory" },
+  { column: "origin", table: "UserMemory" },
+  { column: "sourceMessageId", table: "UserMemory" },
+  { column: "status", table: "UserMemory" },
+  { column: "originChannel", table: "AgentRun" },
+  { column: "mayTaskKind", table: "AgentRun" },
+  { column: "idempotencyKey", table: "AgentRun" },
   { column: "planningTaskCompleted", table: "user_notification_prefs" },
   { column: "pushEnabled", table: "user_notification_prefs" },
   { column: "emailDigestFrequency", table: "user_notification_prefs" },
@@ -270,6 +400,10 @@ const REQUIRED_COLUMNS = [
   { column: "stopReason", table: "AgentRun" },
   { column: "parentRunId", table: "AgentRun" },
   { column: "scheduleVersionId", table: "AgentScheduleOccurrence" },
+  { column: "sourceExcerpt", table: "UserMemory" },
+  { column: "confidence", table: "UserMemory" },
+  { column: "lastConfirmedAt", table: "UserMemory" },
+  { column: "mayTaskLabel", table: "AgentRun" },
   { column: "tags", table: "UserMemory" },
   // Migration 0030 : écran chargé à chaque arrivée sur l'accueil, et
   // décomposition du quota (les tokens de réflexion sont un sous-ensemble des
@@ -379,6 +513,25 @@ const REQUIRED_COLUMNS = [
   { column: "lastMessageAt", table: "Chat" },
   // Migration 0123 : activation/désactivation des Skills (mAI Web & mAI Code).
   { column: "isEnabled", table: "Skill" },
+  // Migration 0124 : mode Plan, filiation Plan -> Agent et audit mAI Tools.
+  { column: "parentChatId", table: "Chat" },
+  { column: "planMeta", table: "Chat" },
+  { column: "appId", table: "ToolExecution" },
+  { column: "channel", table: "ToolExecution" },
+  { column: "sourceKind", table: "ToolExecution" },
+  // Migration 0127 : coordonnées et adresse de facturation pour la page Paiement/Pricing.
+  { column: "user_id", table: "subscription_billing_profiles" },
+  { column: "full_name", table: "subscription_billing_profiles" },
+  { column: "contact_email", table: "subscription_billing_profiles" },
+  { column: "address_line_1", table: "subscription_billing_profiles" },
+  { column: "postal_code", table: "subscription_billing_profiles" },
+  { column: "city", table: "subscription_billing_profiles" },
+  { column: "country", table: "subscription_billing_profiles" },
+  { column: "payment_method", table: "subscription_billing_profiles" },
+  // Migration 0135 : modèles internes masqués (Search, May, Pages, mAI Assistant).
+  { column: "openrouterModelId", table: "InternalModelConfig" },
+  // Migration 0149 : anti-rejeu TOTP (RFC 6238 §5.2).
+  { column: "last_used_step", table: "user_totp" },
 ];
 
 // `mprojects_api_keys` (migrations 0040 et 0106) est créée hors Drizzle par
@@ -425,6 +578,14 @@ const REQUIRED_INDEXES = [
   // créer deux comptes avec la même identité.
   "uq_users_email_lower",
   "uq_users_username_lower",
+  // Migrations 0124 & 0125 : filiation Plan -> Agent et mAI Tools.
+  "Chat_parentChatId_idx",
+  "ToolExecution_userId_appId_createdAt_idx",
+  "App_slug_key",
+  "AppVersion_appId_version_key",
+  "AppInstallation_userId_appKey_key",
+  "AppInstallationSecret_installationId_secretKey_key",
+  "AppAuthorSecret_appId_secretKey_key",
 ];
 
 const envFiles =

@@ -14,6 +14,9 @@ vi.mock("@/lib/auth/verification", () => ({
   regenerateVerificationCode: vi.fn(),
   verifyVerificationCode: vi.fn().mockResolvedValue(true),
 }));
+vi.mock("@/lib/auth/totp", () => ({
+  isUserTotpEnabled: vi.fn().mockResolvedValue(false),
+}));
 
 const queries: string[] = [];
 let nextRows: unknown[][] = [];

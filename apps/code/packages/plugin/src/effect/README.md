@@ -1,11 +1,11 @@
-# mAI Code V2 Effect Plugin API
+# API Effect des plugins mAI Code V2
 
-The Effect plugin API grants plugins two in-process capabilities:
+L'API Effect des plugins accorde deux capacités au sein du processus :
 
-- `hook` installs behavior at an mAI Code extension point.
-- `reload` reruns every transform hook for a stateful domain.
+- `hook` installe un comportement à un point d'extension de mAI Code.
+- `reload` relance tous les hooks de transformation d'un domaine à état.
 
-## Defining A Plugin
+## Définir un plugin
 
 ```ts
 import { Plugin } from "@mdevs/mai-plugin/effect"
@@ -23,17 +23,15 @@ export default Plugin.define({
 })
 ```
 
-Plugin setup registers hooks imperatively through each domain's `hook` method.
+L'initialisation du plugin enregistre les hooks de façon impérative avec la méthode `hook` de chaque domaine.
 
-Configuration supplied for the plugin is available as `ctx.options`.
+La configuration fournie au plugin est disponible dans `ctx.options`.
 
-Registrations are owned by the plugin scope. Closing the scope removes them automatically; a registration may also be removed early through `dispose`.
+Les enregistrements appartiennent à la portée du plugin. La fermeture de cette portée les retire automatiquement ; un enregistrement peut aussi être retiré de façon anticipée avec `dispose`.
 
-## Transform Hooks
+## Hooks de transformation
 
-Transform hooks contribute to stateful domains. Their editor callbacks are
-synchronous, so load effectful data before registering a transform or reloading
-its domain:
+Les hooks de transformation contribuent aux domaines à état. Les rappels de leurs éditeurs sont synchrones : chargez les données produites par des effets avant d'enregistrer une transformation ou de recharger son domaine.
 
 ```ts
 yield *
@@ -45,9 +43,9 @@ yield *
   })
 ```
 
-Registry reads rebuild synchronously when registrations changed, applying every transform in registration order to a fresh value; unchanged registries return the previous value. Values read earlier are never mutated. Notifications and resource reconciliation run separately from that materialization.
+Les lectures du registre le reconstruisent de façon synchrone lorsque les enregistrements ont changé, en appliquant toutes les transformations, dans l'ordre d'enregistrement, à une valeur neuve ; un registre inchangé renvoie la valeur précédente. Les valeurs lues auparavant ne sont jamais modifiées. Les notifications et la réconciliation des ressources s'exécutent séparément de cette matérialisation.
 
-Available transform hooks are namespaced by domain:
+Les hooks de transformation disponibles sont rangés par domaine :
 
 ```ts
 ctx.agent.transform
@@ -63,9 +61,7 @@ ctx.vcs.transform
 ctx.websearch.transform
 ```
 
-Provider transforms contribute provider settings and immutable model definitions. After provider availability is resolved,
-model transforms edit the complete active-provider candidate collection in order. Use `ctx.model.transform` for runtime
-model restrictions; `editor.provider.get()` reads source templates even when their provider is inactive.
+Les transformations de fournisseurs apportent les réglages des fournisseurs et des définitions de modèles immuables. Une fois la disponibilité des fournisseurs établie, les transformations de modèles modifient dans l'ordre l'ensemble des candidats des fournisseurs actifs. Utilisez `ctx.model.transform` pour les restrictions de modèles à l'exécution ; `editor.provider.get()` lit les gabarits sources même lorsque leur fournisseur est inactif.
 
 ```ts
 Effect.gen(function* () {
@@ -80,9 +76,9 @@ Effect.gen(function* () {
 })
 ```
 
-## Runtime Hooks
+## Hooks d'exécution
 
-Runtime hooks intercept live operations rather than rebuilding domain state:
+Les hooks d'exécution interceptent les opérations en cours au lieu de reconstruire l'état d'un domaine :
 
 ```ts
 yield *
@@ -104,9 +100,9 @@ yield *
   )
 ```
 
-Hooks run sequentially in registration order. Later hooks observe mutations made by earlier hooks.
+Les hooks s'exécutent l'un après l'autre, dans l'ordre d'enregistrement. Les hooks suivants voient les modifications faites par les précédents.
 
-Session context is mutable immediately before provider dispatch:
+Le contexte de session est modifiable juste avant l'envoi au fournisseur :
 
 ```ts
 yield *
@@ -125,16 +121,9 @@ yield *
   )
 ```
 
-When a Session finishes model work with no pending input, the `experimental.idle` hook runs just before it goes idle.
-It is experimental: its name and shape may still change. It does not run after interruption, failure, or control-only
-work such as a manual compaction. Input the hook admits runs in the same execution instead of the Session going idle,
-so a plugin that always admits input must bound its own loop.
+Quand une session termine le travail du modèle sans entrée en attente, le hook `experimental.idle` s'exécute juste avant qu'elle devienne inactive. Il est expérimental : son nom et sa forme peuvent encore changer. Il ne s'exécute pas après une interruption, un échec ou un travail de pur contrôle comme un compactage manuel. Une entrée admise par le hook s'exécute dans la même exécution au lieu de laisser la session devenir inactive : un plugin qui admet toujours une entrée doit donc borner sa propre boucle.
 
-`event.background` lists background shells and subagents still running for the Session or its descendants. When one of
-the Session's own shells or subagents finishes, its notice wakes the Session and the hook runs again, so a plugin that
-waits for that work can return. Work a descendant owns, such as a shell a subagent left running, wakes that
-descendant instead, so it is listed for information only. Notices admitted with `resume: false`, such as those
-recovered after a restart, wait for the next wake instead:
+`event.background` liste les shells d'arrière-plan et les sous-agents encore en cours pour la session ou ses descendants. Quand l'un des shells ou sous-agents propres à la session se termine, sa notification réveille la session et le hook s'exécute de nouveau : un plugin qui attend ce travail peut donc rendre la main. Un travail possédé par un descendant, comme un shell laissé en cours par un sous-agent, réveille ce descendant : il n'est listé qu'à titre d'information. Les notifications admises avec `resume: false`, comme celles récupérées après un redémarrage, attendent le réveil suivant :
 
 ```ts
 yield *
@@ -142,19 +131,16 @@ yield *
     event.background.some((work) => work.kind === "subagent" && work.sessionID === event.sessionID)
       ? Effect.void
       : ctx.session
-          .synthetic({ sessionID: event.sessionID, text: "Run the tests and fix any failures." })
+   .synthetic({ sessionID: event.sessionID, text: "Run the tests and fix any failures." })
           .pipe(Effect.ignore),
   )
 ```
 
-A continuation runs inside the same execution, so a loop that is still going when the server restarts is resumed by
-restart recovery and the hook keeps running. Persist your own state if the loop should come back paused. A hook that
-fails, fails the execution like any other session hook, so handle errors from slow or remote work such as a judge model
-call.
+Une continuation s'exécute au sein de la même exécution : une boucle encore active au redémarrage du serveur est donc reprise par la récupération au redémarrage, et le hook continue de s'exécuter. Conservez votre propre état si la boucle doit revenir en pause. Un hook qui échoue fait échouer l'exécution comme tout autre hook de session : gérez donc les erreurs des travaux lents ou distants, comme l'appel à un modèle juge.
 
-## Reloading A Domain
+## Recharger un domaine
 
-When data captured by a transform changes, reload the affected domain:
+Quand les données capturées par une transformation changent, rechargez le domaine concerné :
 
 ```ts
 Effect.gen(function* () {
@@ -169,11 +155,9 @@ Effect.gen(function* () {
 })
 ```
 
-`loadProviders()` returns entries shaped as `{ info: Provider.Info, models: readonly Model.Info[] }`. Provider reloads
-also invalidate the active model result, so every model transform runs again with the refreshed definitions. Model
-callbacks edit raw overrides; provider defaults are merged once when the result is committed.
+`loadProviders()` renvoie des entrées de la forme `{ info: Provider.Info, models: readonly Model.Info[] }`. Le rechargement des fournisseurs invalide aussi le résultat des modèles actifs : toutes les transformations de modèles s'exécutent de nouveau avec les définitions actualisées. Les rappels de modèles modifient les surcharges brutes ; les valeurs par défaut des fournisseurs sont fusionnées une seule fois, à la validation du résultat.
 
-Available reload operations are:
+Les opérations de rechargement disponibles sont :
 
 ```ts
 ctx.agent.reload()

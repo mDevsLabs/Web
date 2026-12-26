@@ -30,7 +30,6 @@ const TOKEN_IDS = [
   "posthog",
   "resend",
   "sentry",
-  "slack",
   "sonarcloud",
   "stripe",
   "supabase",

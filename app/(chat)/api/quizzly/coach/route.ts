@@ -4,6 +4,7 @@ import {
   streamText,
   toTextStream,
 } from "ai";
+import { and, eq } from "drizzle-orm";
 import { z } from "zod";
 import { DEFAULT_CHAT_MODEL } from "@/lib/ai/models";
 import { fetchUserModels } from "@/lib/ai/models.server";
@@ -13,16 +14,19 @@ import { resolveReasoningEffort } from "@/lib/ai/registry/capabilities";
 import { resolveReasoningProviderOptions } from "@/lib/ai/registry/reasoning";
 import { isModelAllowedForTier } from "@/lib/ai/registry/tiers";
 import { MAI_SERVER_DIFFICULTIES_MESSAGE } from "@/lib/ai/server-error-message";
+import { BODY_LIMITS, readBoundedJsonBody } from "@/lib/api/bounded-body";
 import { errorResponse, zodIssuesMessage } from "@/lib/api/error-response";
 import { requireUser } from "@/lib/auth/require-user";
 import { getMaiSessionToken } from "@/lib/auth/session";
 import {
   enforceChatRateLimit,
-  enforceWeeklyTokenQuota,
+  reserveWeeklyTokenQuota,
   resolveEffectiveUserTier,
 } from "@/lib/chat/auth";
 import { buildMemoryContext, joinMemoryBlocks } from "@/lib/chat/memory";
+import { getHttpDb } from "@/lib/db/queries";
 import { getUserPreferences } from "@/lib/db/queries/users";
+import { quizzlyUserSynthese } from "@/lib/db/schema";
 import { ChatbotError } from "@/lib/errors";
 import {
   assemblerTentatives,
@@ -52,6 +56,7 @@ import { libelleLigue } from "@/lib/quizzly/leagues";
 import { obtenirIndex } from "@/lib/quizzly/load";
 import { libelleAnnee, PROGRAM } from "@/lib/quizzly/program";
 import { chargerCoach } from "@/lib/quizzly/queries";
+import { FICHES_SYNTHESE } from "@/lib/quizzly/synthese-data";
 import { enregistrerUsageCoach } from "@/lib/quizzly/usage";
 import { generateUUID } from "@/lib/utils";
 
@@ -70,12 +75,70 @@ const corpsSchema = z
   })
   .strict();
 
+async function chargerContexteFiche(
+  userId: string,
+  sheetInfo?: { sheetId?: string; sheetTitle?: string }
+) {
+  if (!sheetInfo?.sheetId && !sheetInfo?.sheetTitle) {
+    return;
+  }
+  const ficheProgramme = FICHES_SYNTHESE.find(
+    (f) =>
+      (sheetInfo.sheetId && f.id === sheetInfo.sheetId) ||
+      (sheetInfo.sheetTitle && f.title === sheetInfo.sheetTitle)
+  );
+  if (ficheProgramme) {
+    return {
+      commonMistakes: ficheProgramme.commonMistakes,
+      formulaOrRule: ficheProgramme.formulaOrRule,
+      id: ficheProgramme.id,
+      keyPoints: ficheProgramme.keyPoints,
+      mnemonic: ficheProgramme.mnemonic,
+      subjectLabel: ficheProgramme.subjectLabel,
+      summary: ficheProgramme.summary,
+      title: ficheProgramme.title,
+    };
+  }
+  if (sheetInfo.sheetId) {
+    const cleanId = sheetInfo.sheetId.replace(/^user-syn:/, "");
+    const [synUser] = await getHttpDb()
+      .select()
+      .from(quizzlyUserSynthese)
+      .where(
+        and(
+          eq(quizzlyUserSynthese.id, cleanId),
+          eq(quizzlyUserSynthese.userId, userId)
+        )
+      )
+      .limit(1)
+      .catch(() => []);
+    if (synUser) {
+      return {
+        commonMistakes: synUser.commonMistakes,
+        formulaOrRule: synUser.formulaOrRule ?? undefined,
+        id: synUser.id,
+        keyPoints: synUser.keyPoints,
+        mnemonic: synUser.mnemonic ?? undefined,
+        subjectLabel: "Cours personnel",
+        summary: synUser.summary,
+        title: synUser.title,
+      };
+    }
+  }
+  return sheetInfo.sheetTitle
+    ? { id: sheetInfo.sheetId ?? "", title: sheetInfo.sheetTitle }
+    : undefined;
+}
+
 async function contexteDuCompte(
   userId: string,
   sheetInfo?: { sheetId?: string; sheetTitle?: string }
 ) {
-  const charge = await chargerCoach(userId);
-  const index = await obtenirIndex();
+  const [charge, index, sheetContext] = await Promise.all([
+    chargerCoach(userId),
+    obtenirIndex(),
+    chargerContexteFiche(userId, sheetInfo),
+  ]);
   const tentatives = assemblerTentatives(charge.tentatives, (quizId) => {
     const quiz = index.quizzes.get(quizId);
     if (!quiz) {
@@ -97,15 +160,12 @@ async function contexteDuCompte(
   return {
     charge,
     contexte: {
+      coachTone: charge.coachTone,
+      dailyTarget: charge.dailyTarget,
       leagueLabel: libelleLigue(charge.league),
       niveau: charge.niveau,
       passedCount: charge.passedCount,
-      sheetContext: sheetInfo?.sheetTitle
-        ? {
-            id: sheetInfo.sheetId ?? "",
-            title: sheetInfo.sheetTitle,
-          }
-        : undefined,
+      sheetContext,
       streakCount: charge.streakCount,
       subjectsLabels: matieresLabels,
       tentatives,
@@ -122,13 +182,17 @@ export async function GET() {
     return errorResponse("auth_required");
   }
   try {
+    const tierResult = await resolveEffectiveUserTier(session.user);
+    if (!tierResult.ok) {
+      return tierResult.response;
+    }
     const [{ charge, contexte }, catalogue, prefs] = await Promise.all([
       contexteDuCompte(session.userId),
       fetchUserModels().catch(() => []),
       getUserPreferences(session.userId).catch(() => null),
     ]);
     const effectiveModelId = resoudreModeleCoach({
-      autorise: (id) => isModelAllowedForTier(id, session.user.tier),
+      autorise: (id) => isModelAllowedForTier(id, tierResult.tier),
       catalogueIds: catalogue.map((modele) => modele.id),
       fallback: DEFAULT_CHAT_MODEL,
       preferred: prefs?.defaultChatModel,
@@ -165,18 +229,30 @@ export async function POST(request: Request) {
   if (!tierResult.ok) {
     return tierResult.response;
   }
-  const quotaResponse = await enforceWeeklyTokenQuota({
+  const quotaReservation = await reserveWeeklyTokenQuota({
+    reserveTokens: 1024,
     resetAt: session.user.resetAt,
     tier: tierResult.tier,
     tokensUsedHint: session.user.tokensUsed,
     userId: session.userId,
   });
-  if (quotaResponse) {
-    return quotaResponse;
+  if (quotaReservation.response) {
+    return quotaReservation.response;
   }
+  let quotaHandedOff = false;
   try {
     await enforceChatRateLimit(request, session.userId);
-    const body = await request.json().catch(() => null);
+    const bodyResult = await readBoundedJsonBody(
+      request,
+      BODY_LIMITS.STANDARD_CRUD,
+      {
+        fallbackOnInvalidJson: null,
+      }
+    );
+    if (!bodyResult.ok) {
+      return bodyResult.response;
+    }
+    const body = bodyResult.data;
     const parsed = corpsSchema.safeParse(body);
     if (!parsed.success) {
       return errorResponse("invalid_request", {
@@ -272,7 +348,7 @@ export async function POST(request: Request) {
     }
     if (!pret.ok) {
       return errorResponse("invalid_request", {
-        message: "Le coach n'a pas pu préparer cette demande.",
+        message: "May n'a pas pu préparer cette demande.",
       });
     }
     const memoryString = memoryContext ? joinMemoryBlocks(memoryContext) : null;
@@ -333,6 +409,9 @@ export async function POST(request: Request) {
         try {
           await enregistrerUsageCoach({
             model: modelId,
+            onReleaseReservation: quotaReservation.release,
+            onReservationSettled: quotaReservation.markCommitted,
+            reservedTokens: quotaReservation.reservedTokens,
             sessionToken,
             usage: totalUsage,
             usageEventKey,
@@ -353,10 +432,12 @@ export async function POST(request: Request) {
         }
       },
       onError: ({ error }) => {
+        void quotaReservation.release();
         console.error("[quizzly][coach] erreur streamText", error);
       },
       ...(providerOptions ? { providerOptions } : {}),
     });
+    quotaHandedOff = true;
     return createTextStreamResponse({
       headers: {
         "Cache-Control": "private, no-store",
@@ -365,6 +446,9 @@ export async function POST(request: Request) {
       stream: toTextStream({ stream: result.stream }),
     });
   } catch (error) {
+    if (!quotaHandedOff) {
+      await quotaReservation.release();
+    }
     if (
       error instanceof ChatbotError &&
       error.surface !== "database" &&
@@ -376,5 +460,9 @@ export async function POST(request: Request) {
     return errorResponse("upstream_error", {
       message: MAI_SERVER_DIFFICULTIES_MESSAGE,
     });
+  } finally {
+    if (!quotaHandedOff) {
+      await quotaReservation.release();
+    }
   }
 }

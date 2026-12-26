@@ -113,7 +113,9 @@ describe("Catalogue de plugins", () => {
       "fr-holidays",
       "github",
       "gitlab-public",
+      "google",
       "google-maps",
+      "hackernews",
       "huggingface",
       "jira",
       "json-toolbox",
@@ -121,21 +123,25 @@ describe("Catalogue de plugins", () => {
       "make",
       "mapbox",
       "mobilite-fr",
+      "musicbrainz",
+      "nasa",
       "neon",
       "notion",
       "npm",
       "open-food-facts",
       "open-library",
       "openalex",
+      "openstreetmap",
       "posthog",
+      "pypi",
       "resend",
       "semantic-scholar",
       "sentry",
-      "slack",
       "sonarcloud",
       "stack-exchange",
       "stripe",
       "supabase",
+      "todoist",
       "tvmaze",
       "twilio",
       "upstash",
@@ -144,6 +150,7 @@ describe("Catalogue de plugins", () => {
       "web-toolbox",
       "wikidata",
       "wikipedia",
+      "wiktionary",
       "world-bank",
       "youtube",
       "zapier",
@@ -463,12 +470,12 @@ describe("Catalogue de plugins", () => {
         kind === "auth" ? "jeton-de-test" : undefined,
       userId: "user",
     });
-    // Seize outils, dont trois écritures : l'Agent est le seul canal qui les
+    // Vingt-six outils, dont trois écritures : l'Agent est le seul canal qui les
     // serve, et chacun de ces trois doit être marqué à approuver.
-    expect(githubTools).toHaveLength(16);
+    expect(githubTools).toHaveLength(26);
     expect(
       githubTools.filter((agentTool) => agentTool.permissions.readOnly)
-    ).toHaveLength(13);
+    ).toHaveLength(23);
     expect(
       githubTools
         .filter((agentTool) => agentTool.permissions.default === "ask")
@@ -493,13 +500,13 @@ describe("Catalogue de plugins", () => {
       narrowPluginAgentToolsForTask("@GitHub inspecte ce dépôt", githubTools, [
         "github",
       ])
-    ).toHaveLength(16);
+    ).toHaveLength(26);
     expect(listPluginAgentTools([])).toEqual([]);
   });
 
   it("ne sert que la lecture d'un connecteur sur un canal non-Agent", () => {
-    // GitHub : 16 outils, 13 en lecture. Maps et YouTube sont entièrement en lecture.
-    expect(getReadToolIdsForPluginIds(["github"])).toHaveLength(13);
+    // GitHub : 26 outils, 23 en lecture. Maps et YouTube sont entièrement en lecture.
+    expect(getReadToolIdsForPluginIds(["github"])).toHaveLength(23);
     expect(getReadToolIdsForPluginIds(["google-maps"])).toHaveLength(4);
     expect(getReadToolIdsForPluginIds(["youtube"])).toHaveLength(3);
     const chatTools = createPluginTools({ channel: "chat", userId: "user" }, [
@@ -507,7 +514,7 @@ describe("Catalogue de plugins", () => {
       "google-maps",
       "youtube",
     ]);
-    expect(Object.keys(chatTools)).toHaveLength(20);
+    expect(Object.keys(chatTools)).toHaveLength(30);
     expect(chatTools.createGithubIssue).toBeUndefined();
     expect(chatTools.mapsGeocode).toBeDefined();
     expect(chatTools.youtubeSearchVideos).toBeDefined();
@@ -1283,16 +1290,13 @@ describe("Nouveaux plugins et connecteurs enrichis", () => {
     ]);
   });
 
-  it("filtre les écritures de Slack et Airtable hors Agent et expose les nouveaux outils enrichis", () => {
+  it("filtre les écritures d'Airtable hors Agent et expose les nouveaux outils enrichis", () => {
     const chatTools = createPluginTools({ channel: "chat", userId: "user" }, [
-      "slack",
       "airtable",
       "github",
       "linear",
       "stripe",
     ]);
-    expect(chatTools.slackListChannels).toBeDefined();
-    expect(chatTools.slackSendMessage).toBeUndefined();
     expect(chatTools.airtableListBases).toBeDefined();
     expect(chatTools.airtableCreateRecord).toBeUndefined();
     expect(chatTools.getGithubIssue).toBeDefined();
@@ -1300,11 +1304,9 @@ describe("Nouveaux plugins et connecteurs enrichis", () => {
     expect(chatTools.stripeGetCustomer).toBeDefined();
 
     const agentTools = createPluginTools({ channel: "agent", userId: "user" }, [
-      "slack",
       "airtable",
       "linear",
     ]);
-    expect(agentTools.slackSendMessage).toBeDefined();
     expect(agentTools.airtableCreateRecord).toBeDefined();
     expect(agentTools.linearCreateIssue).toBeDefined();
   });

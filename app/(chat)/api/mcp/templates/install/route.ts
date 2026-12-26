@@ -4,8 +4,10 @@
 // sont saisis ensuite dans la fiche du serveur (stockage chiffré).
 
 import { z } from "zod";
+import { BODY_LIMITS, readBoundedJsonBody } from "@/lib/api/bounded-body";
 import { errorResponse } from "@/lib/api/error-response";
 import { getMaiUser } from "@/lib/auth/session";
+import { resolveEffectiveUserTier } from "@/lib/chat/auth";
 import { toMcpServerDto } from "@/lib/mcp/dto";
 import { installMcpTemplate } from "@/lib/mcp-templates/install";
 import { refuserMutationCrossOrigin } from "@/lib/security/origine-confiance";
@@ -21,7 +23,17 @@ export async function POST(request: Request) {
   }
   const userId = user.id || user.email;
 
-  const json = await request.json().catch(() => ({}));
+  const bodyResult = await readBoundedJsonBody(
+    request,
+    BODY_LIMITS.STANDARD_CRUD,
+    {
+      fallbackOnInvalidJson: {},
+    }
+  );
+  if (!bodyResult.ok) {
+    return bodyResult.response;
+  }
+  const json = bodyResult.data;
   const parsed = z.object({ templateId: z.string().min(1) }).safeParse(json);
   if (!parsed.success) {
     return errorResponse("invalid_request", {
@@ -29,9 +41,14 @@ export async function POST(request: Request) {
     });
   }
 
+  const tierResult = await resolveEffectiveUserTier(user);
+  if (!tierResult.ok) {
+    return tierResult.response;
+  }
+
   const result = await installMcpTemplate({
     templateId: parsed.data.templateId,
-    tier: user.tier,
+    tier: tierResult.tier,
     userId,
   });
 

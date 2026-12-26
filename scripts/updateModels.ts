@@ -5,19 +5,18 @@ import {
   applyModelConflictWrites,
   detectOpenRouterModelType,
   findModelConflicts,
+  hasTextOnlyOutput,
   invalidateModelCatalog,
+  isExcludedOpenRouterSyncModelId,
   type ModelConflictResolver,
+  preferFreeVariantsOnly,
   resolveModelConflicts,
   type SqlClient,
   type StoredSyncModel,
-} from "./openrouter-models.ts";
+} from "../lib/ai/openrouter-models.ts";
 
-// Deno / Val Town acceptent npm:, tandis que la CLI Bun utilise les dépendances locales.
 async function connectDatabase(url: string) {
-  const { neon } =
-    typeof Deno === "undefined"
-      ? await import("@neondatabase/serverless")
-      : await import("npm:@neondatabase/serverless");
+  const { neon } = await import("@neondatabase/serverless");
   return neon(url);
 }
 
@@ -37,15 +36,30 @@ function positiveInteger(value: unknown, fallback: number): number {
     : fallback;
 }
 
-export function normalizeOpenRouterModels(data: unknown): JsonObject[] {
+export function normalizeOpenRouterModels(
+  data: unknown,
+  options: { allowSpeech?: boolean } = {}
+): JsonObject[] {
   if (!Array.isArray(data) || !data.length) {
     throw new Error("OpenRouter a renvoyé un catalogue vide ou invalide.");
   }
+  const allowSpeech = options.allowSpeech ?? true;
   const ids = new Set<string>();
   const models = data
     .filter((value) => {
-      const id = object(value).id;
-      return typeof id !== "string" || !id.toLowerCase().includes(":batch");
+      const m = object(value);
+      const id = m.id;
+      if (typeof id === "string" && isExcludedOpenRouterSyncModelId(id)) {
+        return false;
+      }
+      const detectedType = detectOpenRouterModelType(m);
+      if (detectedType === "audio") {
+        return allowSpeech;
+      }
+      // Exclure tout modèle OpenRouter non-TTS dont la sortie ne consiste pas
+      // exclusivement en du texte (ex. `google/lyria-4` en `text+audio`,
+      // modèles générant des images ou de la vidéo en plus du texte).
+      return detectedType === "chat" && hasTextOnlyOutput(m);
     })
     .map((value) => {
       const m = object(value);
@@ -110,7 +124,7 @@ export function normalizeOpenRouterModels(data: unknown): JsonObject[] {
         upstream: m,
       };
     });
-  return models;
+  return preferFreeVariantsOnly(models as Array<JsonObject & { id: string }>);
 }
 
 export const FALLBACK_COMET_IMAGE_MODELS: JsonObject[] = [
@@ -659,6 +673,66 @@ const INSTABOX_MODEL_PRESETS: Record<
     max_output_tokens: 32_768,
     reasoning: { default_enabled: false, mandatory: false },
   },
+  "mai-3-coder-oss": {
+    architecture: {
+      input_modalities: ["text", "image"],
+      instruct_type: null,
+      modality: "text+image->text",
+      output_modalities: ["text"],
+      tokenizer: "Other",
+    },
+    context_length: 262_144,
+    created: 1_797_292_800,
+    description:
+      "Modèle open source spécialisé code 4B de la famille mAI-3 (local et cloud via API mAI, 256K) pour coder dans de multiples langages, avec vision et outils.",
+    max_output_tokens: 32_768,
+    reasoning: {
+      default_effort: "medium",
+      default_enabled: true,
+      mandatory: false,
+      supported_efforts: ["low", "medium", "high"],
+    },
+  },
+  "mai-3-omni-oss": {
+    architecture: {
+      input_modalities: ["text", "image"],
+      instruct_type: null,
+      modality: "text+image->text",
+      output_modalities: ["text"],
+      tokenizer: "Other",
+    },
+    context_length: 262_144,
+    created: 1_797_292_800,
+    description:
+      "Modèle open source compact 2B de la famille mAI-3 (local et cloud gratuit via API mAI, 256K) pour la vitesse, l'efficacité et le quotidien, avec vision et outils.",
+    max_output_tokens: 32_768,
+    reasoning: {
+      default_effort: "low",
+      default_enabled: false,
+      mandatory: false,
+      supported_efforts: ["low", "medium", "high"],
+    },
+  },
+  "mai-3-oss": {
+    architecture: {
+      input_modalities: ["text", "image"],
+      instruct_type: null,
+      modality: "text+image->text",
+      output_modalities: ["text"],
+      tokenizer: "Other",
+    },
+    context_length: 262_144,
+    created: 1_797_292_800,
+    description:
+      "Modèle open source 4B de la famille mAI-3 (local et cloud via API mAI, 256K) pour la réflexion légère et les tâches moyennes, avec vision et outils.",
+    max_output_tokens: 32_768,
+    reasoning: {
+      default_effort: "medium",
+      default_enabled: true,
+      mandatory: false,
+      supported_efforts: ["low", "medium", "high"],
+    },
+  },
 };
 
 export async function fetchInstaboxSyncModels(
@@ -773,7 +847,7 @@ export interface SyncOptions {
 }
 
 function env(name: string): string | undefined {
-  return typeof Deno === "undefined" ? process.env[name] : Deno.env.get(name);
+  return process.env[name];
 }
 
 export async function updateModels(sql?: SqlClient, options: SyncOptions = {}) {
@@ -821,24 +895,31 @@ export async function updateModels(sql?: SqlClient, options: SyncOptions = {}) {
   const chatList = Array.isArray(chatJson?.data) ? chatJson.data : [];
   const speechList = Array.isArray(speechJson?.data) ? speechJson.data : [];
 
-  const rawMap = new Map<string, any>();
-  for (const item of chatList) {
-    if (item && typeof item === "object" && item.id) {
-      rawMap.set(item.id, item);
-    }
-  }
-  for (const item of speechList) {
-    if (item && typeof item === "object" && item.id) {
-      // Les modèles de l'API speech priment pour garantir la modalité speech/audio
-      rawMap.set(item.id, item);
-    }
-  }
+  const chatModelsNormalized = chatList.length
+    ? normalizeOpenRouterModels(chatList, { allowSpeech: false })
+    : [];
+  const speechModelsNormalized = speechList.length
+    ? normalizeOpenRouterModels(speechList, { allowSpeech: true }).filter(
+        (m) => m.type === "audio"
+      )
+    : [];
 
-  const openrouterModels = normalizeOpenRouterModels(
-    Array.from(rawMap.values())
-  );
+  const openrouterById = new Map<string, JsonObject>();
+  for (const model of chatModelsNormalized) {
+    openrouterById.set(model.id, model);
+  }
+  for (const model of speechModelsNormalized) {
+    // Les modèles de l'API speech priment pour garantir la modalité speech/audio.
+    openrouterById.set(model.id, model);
+  }
+  const openrouterModels = Array.from(openrouterById.values());
+  if (!openrouterModels.length) {
+    throw new Error(
+      "OpenRouter n'a renvoyé aucun modèle texte ou speech valide."
+    );
+  }
   console.log(
-    `[updateModels] OpenRouter : ${chatList.length} chat brut(s), ${speechList.length} speech brut(s) -> ${openrouterModels.length} modèle(s) normalisé(s).`
+    `[updateModels] OpenRouter : ${chatList.length} chat brut(s), ${speechList.length} speech brut(s) -> ${openrouterModels.length} modèle(s) normalisé(s) (sorties non-texte exclues).`
   );
 
   // 2. Récupération & normalisation CometAPI (Images)
@@ -939,6 +1020,32 @@ export async function updateModels(sql?: SqlClient, options: SyncOptions = {}) {
   }
 
   await db`DELETE FROM openrouter_models WHERE POSITION(':batch' IN LOWER(id)) > 0`;
+  await db`
+    UPDATE openrouter_models
+    SET "isActive" = FALSE, is_available = FALSE, updated_at = now()
+    WHERE fournisseur = 'openrouter'
+      AND COALESCE(type, 'chat') = 'chat'
+      AND (
+        EXISTS (
+          SELECT 1
+          FROM jsonb_array_elements_text(COALESCE(architecture->'output_modalities', '[]'::jsonb)) AS mod(val)
+          WHERE LOWER(TRIM(mod.val)) <> 'text'
+        )
+        OR (
+          COALESCE(architecture->>'modality', '') LIKE '%->%'
+          AND LOWER(SPLIT_PART(architecture->>'modality', '->', 2)) <> 'text'
+        )
+      )
+  `;
+  await db`
+    UPDATE openrouter_models
+    SET "isActive" = FALSE, is_available = FALSE, updated_at = now()
+    WHERE LOWER(split_part(id, ':', 1)) IN (
+      'google/gemini-4-carbon',
+      'google/gemini-4-neon',
+      'google/gemini-4-hydrogen'
+    )
+  `;
   invalidateModelCatalog(db);
   console.log("[updateModels] Cache du catalogue invalidé.");
 
@@ -1046,7 +1153,7 @@ async function loadStoredSyncModels(
   `) as StoredSyncModel[];
 }
 
-// Handler utilisable par un CRON externe (notamment un val CRON Val Town).
+// Point d'entrée programmatique de synchronisation du catalogue.
 export default async function runModelSync() {
   return await updateModels();
 }

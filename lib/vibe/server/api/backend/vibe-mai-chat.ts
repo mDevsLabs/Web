@@ -1,10 +1,6 @@
 // @ts-nocheck
 // ---------------------------------------------------------------------------
-// PORTAGE HÔTE — copie fidèle de vibe-mai-chat.ts (backend Val Town).
-// Transformations : imports .ts sans extension, npm:hono -> hono,
-// Deno.env -> process.env, KV SQLite remplacé par un stub (config.ts).
-// Ce code Deno n'était pas dans le périmètre de types du projet ; il est
-// exécuté tel quel par Next, sans réécriture métier.
+// BACKEND VIBE HÔTE — exécuté côté serveur Next.js (`local-app.ts`).
 // ---------------------------------------------------------------------------
 import { fetchOpenRouter } from "./openrouter-fetch";
 /**
@@ -17,6 +13,16 @@ import { fetchOpenRouter } from "./openrouter-fetch";
  * ============================================================================
  */
 
+import {
+  isInstaboxFamilyModelId,
+  toCanonicalInstaboxModelId,
+} from "@/lib/ai/instabox-access";
+import {
+  getInstaboxApiKey,
+  getInstaboxBaseUrl,
+  hasInstaboxApiKey,
+} from "@/lib/ai/instabox-client";
+import { injectMaiIdentityPrompt } from "@/lib/ai/mai-identity";
 import type { Hono } from "hono";
 import {
   extractToken,
@@ -160,7 +166,7 @@ export async function generateMAICommentAnswer(
               headers: {
                 Authorization: `Bearer ${openRouterApiKey}`,
                 "Content-Type": "application/json",
-                "HTTP-Referer": "https://mai.val.run",
+                "HTTP-Referer": "https://mai-officiel.vercel.app",
                 "X-Title": "mAI Social Assistant",
               },
               method: "POST",
@@ -663,7 +669,11 @@ export function registerVibeMAIChatRoutes(
         // Images jointes → modèle vision autorisé pour le forfait. Un compte
         // Free ne reçoit PAS un modèle payant par la seule présence de la clé
         // OPENROUTER_API_KEY de la plateforme.
-        if (hasImages && !VISION_CAPABLE_MODELS.has(primaryModel)) {
+        if (
+          hasImages &&
+          !VISION_CAPABLE_MODELS.has(primaryModel) &&
+          !VISION_CAPABLE_MODELS.has(primaryModel.toLowerCase())
+        ) {
           const visionModelId = paid
             ? "openai/gpt-4o"
             : "google/gemini-2.5-flash:free";
@@ -743,9 +753,50 @@ export function registerVibeMAIChatRoutes(
             : "") +
           personnalisation;
 
-        if (openRouterApiKey) {
+        if (openRouterApiKey || (isInstaboxFamilyModelId(primaryModel) && hasInstaboxApiKey())) {
           for (const candidate of modelsToTry) {
             try {
+              const isInstaboxCandidate = isInstaboxFamilyModelId(candidate);
+              if (isInstaboxCandidate && hasInstaboxApiKey()) {
+                const instaboxModel = toCanonicalInstaboxModelId(candidate);
+                const instaboxPayload = injectMaiIdentityPrompt(
+                  {
+                    messages: [
+                      { content: systemContent, role: "system" },
+                      ...historyMessages,
+                      { content: userContent, role: "user" },
+                    ],
+                    model: instaboxModel,
+                  },
+                  candidate,
+                  "openai"
+                );
+                const instaboxRes = await fetch(
+                  `${getInstaboxBaseUrl()}/chat/completions`,
+                  {
+                    body: JSON.stringify(instaboxPayload),
+                    headers: {
+                      Authorization: `Bearer ${getInstaboxApiKey()}`,
+                      "Content-Type": "application/json",
+                    },
+                    method: "POST",
+                  }
+                );
+                if (instaboxRes.ok) {
+                  const aiData = await instaboxRes.json();
+                  const aiMsg = aiData.choices?.[0]?.message;
+                  const textOutput = aiMsg?.content;
+                  if (textOutput?.trim()) {
+                    reply = textOutput.trim();
+                    providerResponded = true;
+                    capturedUsage = aiData.usage || null;
+                    capturedReasoning = extractMaiReasoning(aiMsg);
+                    break;
+                  }
+                }
+                continue;
+              }
+              if (!openRouterApiKey) continue;
               const aiRes = await fetchOpenRouter(
                 "https://openrouter.ai/api/v1/chat/completions",
                 {
@@ -766,7 +817,7 @@ export function registerVibeMAIChatRoutes(
                   headers: {
                     Authorization: `Bearer ${openRouterApiKey}`,
                     "Content-Type": "application/json",
-                    "HTTP-Referer": "https://mai.val.run",
+                    "HTTP-Referer": "https://mai-officiel.vercel.app",
                     "X-Title": "mAI Social Assistant",
                   },
                   method: "POST",
@@ -809,8 +860,8 @@ export function registerVibeMAIChatRoutes(
           return c.json(
             {
               code: "upstream_error",
-              error: "Nos serveurs rencontrent des difficultés",
-              message: "Nos serveurs rencontrent des difficultés",
+              error: "Le service rencontre momentanément des difficultés",
+              message: "Le service rencontre momentanément des difficultés",
             },
             502
           );
@@ -917,8 +968,8 @@ export function registerVibeMAIChatRoutes(
       return c.json(
         {
           code: "internal_error",
-          error: "Nos serveurs rencontrent des difficultés",
-          message: "Nos serveurs rencontrent des difficultés",
+          error: "Le service rencontre momentanément des difficultés",
+          message: "Le service rencontre momentanément des difficultés",
         },
         500
       );

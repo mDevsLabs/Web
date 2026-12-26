@@ -19,14 +19,14 @@ describe("Lot 1 — C-01 : Planning (modèle retiré, tier abaissé, quota illis
 
     const freeCatalog: ChatModel[] = [
       {
-        description: "Mini",
-        id: "mai-2-mini",
+        description: "Omni 3",
+        id: "mai-3-omni",
         isFree: true,
-        name: "mAI-2-Mini",
+        name: "mAI-3-Omni",
         provider: "mdevslabs",
       },
       {
-        description: "Omni",
+        description: "Omni 2.5",
         id: "mai-2.5-omni",
         isFree: true,
         name: "mAI-2.5-Omni",
@@ -40,7 +40,7 @@ describe("Lot 1 — C-01 : Planning (modèle retiré, tier abaissé, quota illis
       requestedModel: "anthropic/claude-4.5-sonnet",
       tier: "free",
     });
-    expect(downgraded.effectiveModel).toBe("mai-2-mini");
+    expect(downgraded.effectiveModel).toBe("mai-3-omni");
     expect(downgraded.fallbackFromModel).toBe("anthropic/claude-4.5-sonnet");
 
     // Modèle retiré du catalogue
@@ -49,7 +49,7 @@ describe("Lot 1 — C-01 : Planning (modèle retiré, tier abaissé, quota illis
       requestedModel: "vendor/retired-model",
       tier: "pro",
     });
-    expect(removed.effectiveModel).toBe("mai-2-mini");
+    expect(removed.effectiveModel).toBe("mai-3-omni");
     expect(removed.fallbackFromModel).toBe("vendor/retired-model");
 
     // Modèle marqué isFree: false sur forfait Free -> refusé même s'il figurait dans la liste
@@ -58,17 +58,17 @@ describe("Lot 1 — C-01 : Planning (modèle retiré, tier abaissé, quota illis
         ...freeCatalog,
         {
           description: "Opal",
-          id: "mai-2.5-opal",
+          id: "mai-3-opal",
           isFree: false,
-          name: "mAI-2.5-Opal",
+          name: "mAI-3-Opal",
           provider: "mdevslabs",
         },
       ],
-      requestedModel: "mai-2.5-opal",
+      requestedModel: "mai-3-opal",
       tier: "free",
     });
-    expect(paidEntryInList.effectiveModel).toBe("mai-2-mini");
-    expect(paidEntryInList.fallbackFromModel).toBe("mai-2.5-opal");
+    expect(paidEntryInList.effectiveModel).toBe("mai-3-omni");
+    expect(paidEntryInList.fallbackFromModel).toBe("mai-3-opal");
   });
 
   it("diffère l'exécution planifiée en fail-closed si le tier ou l'usage est illisible en base", {
@@ -305,7 +305,7 @@ describe("Lot 1 — C-02 : Titres bornés à 12s, tier validé et usage décompt
       getMaiUser: vi.fn(async () => ({
         email: "free@example.com",
         id: "user-free",
-        limit: 10_000_000,
+        limit: 20_000_000,
         tier: "Free",
         tokensUsed: 0,
         username: "free",

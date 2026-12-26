@@ -371,7 +371,7 @@ export interface VibeBook {
   /** Conversation Messages du Livre (partner_id = "group:<uuid>"). */
   conversation_id?: string | null;
   created_at?: string;
-  /** Nom de l'icône lucide-react choisie parmi le picker. */
+  /** Nom de l'icône @mdevs/icons choisie parmi le picker. */
   icon: string;
   id: string;
   /** true si le compte courant est membre (ou créateur) du Livre. */
@@ -396,7 +396,7 @@ export interface VibeBook {
 export interface BookRef {
   /** false quand le Livre est devenu privé et que le lecteur n'est pas membre. */
   can_view?: boolean;
-  /** Nom de l'icône lucide-react du Livre. */
+  /** Nom de l'icône @mdevs/icons du Livre. */
   icon?: string;
   id: string;
   items_count?: number;

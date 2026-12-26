@@ -25,7 +25,7 @@ import {
 const stages = [
   "Préservation de votre session",
   "Démarrage du nouveau service d’arrière-plan",
-  "Chargement de mAI Code",
+  "Chargement de mAICLI",
 ] as const
 const stageFloor = 480
 const transitionDuration = 420

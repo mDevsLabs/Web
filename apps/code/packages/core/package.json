@@ -1,6 +1,6 @@
 {
   "$schema": "https://json.schemastore.org/package.json",
-  "version": "0.9.8",
+  "version": "1.0.0",
   "name": "@mdevs/mai-core",
   "type": "module",
   "license": "MIT",
@@ -92,7 +92,8 @@
     "typecheck:tsc": "tsc -b tsconfig.json tsconfig.tests.json"
   },
   "exports": {
-    "./*": "./src/*.ts"
+    "./*": "./src/*.ts",
+    "./integration/access": null
   },
   "imports": {
     "#sqlite": {
@@ -151,10 +152,14 @@
       "node": "./src/database/v1-migration.noop.ts",
       "workerd": "./src/database/v1-migration.noop.ts",
       "default": "./src/database/v1-migration.noop.ts"
+    },
+    "#zstd": {
+      "bun": "./src/codemode/zstd.bun.ts",
+      "default": "./src/codemode/zstd.ts"
     }
   },
   "devDependencies": {
-    "@ai-sdk/openai-compatible": "2.0.41",
+    "@ai-sdk/openai-compatible": "2.0.96",
     "@hona/strobe": "catalog:",
     "@number0/iroh-darwin-arm64": "1.2.0",
     "@number0/iroh-linux-arm64-gnu": "1.2.0",
@@ -175,10 +180,11 @@
     "@tsconfig/bun": "catalog:",
     "@types/bun": "catalog:",
     "@types/node": "catalog:",
-    "@types/which": "3.0.4",
+    "@types/which": "3.0.5",
     "drizzle-kit": "catalog:",
     "fast-check": "catalog:",
-    "miniflare": "4.20260708.1"
+    "miniflare": "4.20260708.1",
+    "@anomaly/tear": "catalog:"
   },
   "dependencies": {
     "@ai-sdk/provider": "3.0.19",
@@ -189,9 +195,9 @@
     "@ff-labs/fff-bun": "0.10.5",
     "@ff-labs/fff-node": "0.10.5",
     "@lydell/node-pty": "catalog:",
-    "@modelcontextprotocol/client": "2.4.0",
-    "@modelcontextprotocol/core": "2.4.0",
-    "@modelcontextprotocol/server": "2.4.0",
+    "@modelcontextprotocol/client": "2.6.0",
+    "@modelcontextprotocol/core": "2.6.0",
+    "@modelcontextprotocol/server": "2.6.0",
     "@opencode/pty": "0.6.1",
     "@mdevs/mai-ai": "workspace:*",
     "@mdevs/mai-auth": "workspace:*",
@@ -212,7 +218,7 @@
     "htmlparser2": "8.0.2",
     "http-proxy-agent": "7.0.2",
     "https-proxy-agent": "7.0.6",
-    "immer": "11.2.14",
+    "immer": "11.2.15",
     "jose": "6.3.1",
     "jsonc-parser": "3.3.1",
     "mime-types": "3.0.2",
@@ -223,7 +229,7 @@
   "optionalDependencies": {
     "@number0/iroh": "1.2.0"
   },
-  "description": "Moteur principal, agents, sessions et outils mAI Code",
+  "description": "Moteur principal, agents, sessions et outils mAICLI",
   "author": "mDevsLabs <contact@mdevslabs.com>",
   "homepage": "https://mai-officiel.vercel.app/coder",
   "bugs": {

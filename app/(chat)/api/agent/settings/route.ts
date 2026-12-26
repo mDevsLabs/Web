@@ -10,10 +10,11 @@ import { AGENT_TOOL_CATALOG } from "@/lib/agent/tools/catalog";
 import { fetchUserModels } from "@/lib/ai/models.server";
 import { getAgentModelsForTier } from "@/lib/ai/registry";
 import { REASONING_LEVELS } from "@/lib/ai/registry/reasoning";
+import { BODY_LIMITS, readBoundedJsonBody } from "@/lib/api/bounded-body";
 import { errorResponse, zodIssuesMessage } from "@/lib/api/error-response";
-import { isPaidTier, normalizeTier } from "@/lib/auth/plan";
+import { isPaidTier } from "@/lib/auth/plan";
 import { requireUser, unauthorizedResponse } from "@/lib/auth/require-user";
-import { getPersistedTier } from "@/lib/db/users";
+import { resolveEffectiveUserTier } from "@/lib/chat/auth";
 import { getProjectAccess } from "@/lib/projects/access";
 
 const patchSchema = z.object({
@@ -62,14 +63,13 @@ export async function GET() {
   ]);
 
   const flags = getAgentFlags();
-  // Le forfait qui décide des capacités affichées est celui PERSISTÉ dans
-  // `users.tier`. Le lire depuis la session (JWT ou cache mémoire de 2 minutes)
-  // affichait les capacités de l'ancien forfait : un utilisateur venant de
-  // passer en Plus continuait de voir l'interface Free (et réciproquement).
-  const persistedTier = await getPersistedTier({ userId }).catch(() => null);
-  const tier = normalizeTier(
-    persistedTier?.ok ? persistedTier.tier : user.tier
-  );
+  // Résolution autoritative fail-closed depuis `users.tier` : jamais de repli
+  // sur le JWT en cas d'indisponibilité de la base.
+  const tierResult = await resolveEffectiveUserTier(user);
+  if (!tierResult.ok) {
+    return tierResult.response;
+  }
+  const tier = tierResult.tier;
 
   return Response.json(
     {
@@ -111,12 +111,20 @@ export async function PATCH(request: Request) {
   const { userId } = session;
 
   try {
-    const patch = patchSchema.parse(await request.json());
-    const models = await fetchUserModels();
-    const persistedTier = await getPersistedTier({ userId });
-    const tier = normalizeTier(
-      persistedTier.ok ? persistedTier.tier : session.user.tier
+    const bodyResult = await readBoundedJsonBody(
+      request,
+      BODY_LIMITS.SIMPLE_ACTION
     );
+    if (!bodyResult.ok) {
+      return bodyResult.response;
+    }
+    const patch = patchSchema.parse(bodyResult.data);
+    const models = await fetchUserModels();
+    const tierResult = await resolveEffectiveUserTier(session.user);
+    if (!tierResult.ok) {
+      return tierResult.response;
+    }
+    const tier = tierResult.tier;
     if (patch.defaultModel) {
       const model = models.find(
         (candidate) => candidate.id === patch.defaultModel
@@ -153,19 +161,20 @@ export async function PATCH(request: Request) {
         message: "La liste des catégories Agent est invalide.",
       });
     }
-    // « Agent » comme écran par défaut n'a de sens que pour un compte qui peut
-    // réellement l'utiliser. Refuser ici plutôt que dans l'interface : le
-    // client n'est pas une frontière, et resolveChatExperience retomberait de
-    // toute façon sur Chat — la préférence resterait muette et déroutante.
-    if (patch.defaultMode === "agent") {
+    // « Agent » ou « Plan » comme écran par défaut n'a de sens que pour un
+    // compte qui peut réellement les utiliser. Refuser ici plutôt que dans
+    // l'interface : le client n'est pas une frontière, et
+    // resolveChatExperience retomberait de toute façon sur Chat.
+    if (patch.defaultMode === "agent" || patch.defaultMode === "plan") {
       if (!getAgentFlags()["agent.enabled"]) {
         return errorResponse("access_denied", {
-          message: "Le mode Agent n'est pas disponible sur ce compte.",
+          message:
+            "Les modes Agent et Plan ne sont pas disponibles sur ce compte.",
         });
       }
       if (!isPaidTier(tier)) {
         return errorResponse("plan_required", {
-          message: `Le mode Agent nécessite un forfait payant. Votre forfait actuel (${tier}) autorise uniquement le mode Chat.`,
+          message: `Les modes Agent et Plan nécessitent un forfait payant. Votre forfait actuel (${tier}) autorise uniquement le mode Chat.`,
         });
       }
     }

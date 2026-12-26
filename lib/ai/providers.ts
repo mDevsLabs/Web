@@ -9,11 +9,11 @@ import {
   fetchLiveInstaboxModels,
   resolveRegisteredInstaboxModelId,
 } from "@/lib/ai/instabox-models";
+import { injectMaiIdentityPrompt } from "@/lib/ai/mai-identity";
 import { createDevNoAiLanguageModel } from "@/lib/dev/mock-ai";
 import { isDevNoAiEnabled } from "@/lib/dev/preview";
 import { redactMcpText } from "@/lib/mcp/redaction";
 import { TECHNICAL_TIMEOUTS_MS } from "@/lib/plans/tier-capabilities";
-import { injectMaiIdentityPrompt } from "@/mai-identity";
 import { titleModel } from "./models";
 import type { ReasoningDetailsSink } from "./reasoning-details";
 import { filterModelsForTier } from "./registry/tiers";
@@ -25,11 +25,17 @@ export const MAI_BACKING_MODELS: Record<string, string> = {
   "mai-2.5-apex": "openai/gpt-6.1-terra",
   "mai-2.5-omni": "openai/gpt-6-luna",
   "mai-2.5-opal": "openai/gpt-6.1-sol",
+  "mai-3-apex": "anthropic/claude-sonnet-5.6",
+  "mai-3-omni": "anthropic/claude-haiku-5.5",
+  "mai-3-opal": "anthropic/claude-opus-5.6",
   "mdevslabs/mai-2": "deepseek/deepseek-v4.1-flash",
   "mdevslabs/mai-2-mini": "minimax/minimax-m3",
   "mdevslabs/mai-2.5-apex": "openai/gpt-6.1-terra",
   "mdevslabs/mai-2.5-omni": "openai/gpt-6-luna",
   "mdevslabs/mai-2.5-opal": "openai/gpt-6.1-sol",
+  "mdevslabs/mai-3-apex": "anthropic/claude-sonnet-5.6",
+  "mdevslabs/mai-3-omni": "anthropic/claude-haiku-5.5",
+  "mdevslabs/mai-3-opal": "anthropic/claude-opus-5.6",
 };
 
 // Modèles OpenRouter qui n'acceptent pas temperature / top_p (rejet HTTP 400).
@@ -57,13 +63,85 @@ export function resolveOpenRouterModelId(modelId: string): string {
   return MAI_BACKING_MODELS[normalized] || modelId.trim();
 }
 
+const ADAPTIVE_MAX_TOKENS_BY_EFFORT = {
+  default: 32_768,
+  high: 32_768,
+  low: 16_384,
+  max: 48_000,
+  medium: 32_768,
+  minimal: 16_384,
+  xhigh: 48_000,
+} as const;
+
+const MIN_RETRY_MAX_TOKENS = 1024;
+const MIN_AFFORDABLE_TOKENS_FOR_RETRY = 1200;
+
 /**
- * Normalise un corps de requête `/chat/completions` avant envoi direct à
- * OpenRouter :
+ * Calcule un plafond `max_tokens` adaptatif selon le niveau de réflexion
+ * demandé afin d'éviter la pré-réservation inutile de 128K ou 256K jetons
+ * sur des échanges courants.
+ */
+export function resolveAdaptiveMaxTokensCap(
+  body: Record<string, unknown>
+): number {
+  let effort = "";
+  if (typeof body.reasoning_effort === "string") {
+    effort = body.reasoning_effort.trim().toLowerCase();
+  } else if (
+    body.reasoning &&
+    typeof body.reasoning === "object" &&
+    !Array.isArray(body.reasoning) &&
+    typeof (body.reasoning as { effort?: unknown }).effort === "string"
+  ) {
+    effort = (body.reasoning as { effort: string }).effort.trim().toLowerCase();
+  }
+  if (effort in ADAPTIVE_MAX_TOKENS_BY_EFFORT) {
+    return ADAPTIVE_MAX_TOKENS_BY_EFFORT[
+      effort as keyof typeof ADAPTIVE_MAX_TOKENS_BY_EFFORT
+    ];
+  }
+  return ADAPTIVE_MAX_TOKENS_BY_EFFORT.default;
+}
+
+/**
+ * Extrait un plafond `max_tokens` réessayable lorsqu'un fournisseur amont
+ * répond HTTP 402 faute de budget pour la borne initialement demandée
+ * (ex. « can only afford 58275 »). Retourne `null` si aucun repli sûr n'est
+ * possible.
+ */
+export function extractAffordableMaxTokens(
+  errorBody: string,
+  currentMaxTokens?: number
+): number | null {
+  if (!errorBody) return null;
+  const match =
+    /can only afford\s+([\d,\s]+)\b/i.exec(errorBody) ??
+    /afford\s+up\s+to\s+([\d,\s]+)\s*tokens/i.exec(errorBody) ??
+    /fewer\s+max_tokens[^0-9]{0,60}([\d,]+)\b/i.exec(errorBody);
+  if (!match?.[1]) return null;
+  const affordable = Number.parseInt(match[1].replace(/[\s,]/g, ""), 10);
+  if (
+    !Number.isFinite(affordable) ||
+    affordable < MIN_AFFORDABLE_TOKENS_FOR_RETRY
+  ) {
+    return null;
+  }
+  const safeNext = Math.max(MIN_RETRY_MAX_TOKENS, Math.floor(affordable * 0.9));
+  if (
+    typeof currentMaxTokens === "number" &&
+    Number.isFinite(currentMaxTokens) &&
+    safeNext >= currentMaxTokens
+  ) {
+    return null;
+  }
+  return safeNext;
+}
+
+/**
+ * Normalise un corps de requête `/chat/completions` avant envoi :
  * - injecte le prompt d'identité mAI pour les alias souverains ;
- * - traduit `reasoning_effort` (émis par @ai-sdk/openai) vers le format unifié
- *   OpenRouter `reasoning: { effort }` afin d'éviter les rejets HTTP 400 sur
- *   les modèles qui n'acceptent pas `reasoning_effort` (ex. MiniMax M3, Gemini) ;
+ * - traduit `reasoning_effort` vers `reasoning: { effort }` ;
+ * - borne prudemment `max_tokens` / `max_completion_tokens` selon l'effort ;
  * - retire `temperature` et `top_p` sur les modèles qui refusent ces paramètres.
  */
 export function prepareOpenRouterRequestBody(
@@ -73,7 +151,7 @@ export function prepareOpenRouterRequestBody(
 ): Record<string, unknown> {
   const body: Record<string, unknown> = { ...rawBody };
 
-  // Traduction `reasoning_effort` -> `reasoning: { effort }` (contrat OpenRouter).
+  // Traduction `reasoning_effort` -> `reasoning: { effort }`.
   if ("reasoning_effort" in body) {
     const effort = body.reasoning_effort;
     delete body.reasoning_effort;
@@ -87,13 +165,31 @@ export function prepareOpenRouterRequestBody(
     }
   }
 
-  // Certains modèles OpenRouter (GPT-6 / o-series) refusent temperature/top_p.
+  // Borne adaptative de `max_tokens` / `max_completion_tokens` pour éviter
+  // la pré-réservation systématique de 128K-256K jetons par tour.
+  const adaptiveCap = resolveAdaptiveMaxTokensCap(body);
+  if (
+    typeof body.max_tokens === "number" &&
+    Number.isFinite(body.max_tokens) &&
+    body.max_tokens > adaptiveCap
+  ) {
+    body.max_tokens = adaptiveCap;
+  }
+  if (
+    typeof body.max_completion_tokens === "number" &&
+    Number.isFinite(body.max_completion_tokens) &&
+    body.max_completion_tokens > adaptiveCap
+  ) {
+    body.max_completion_tokens = adaptiveCap;
+  }
+
+  // Certains modèles refusent temperature/top_p.
   if (isNoSamplingModel(targetModelId)) {
     delete body.temperature;
     delete body.top_p;
   }
 
-  // Prompt système d'identité souverain pour les alias mAI-2 / mAI-2.5.
+  // Prompt système d'identité souverain pour les alias mAI.
   return injectMaiIdentityPrompt(body, requestedModelId, "openai");
 }
 
@@ -139,7 +235,10 @@ function isValidUrlCitationAnnotation(item: unknown): boolean {
  * provoquait un rejet immédiat `AI_TypeValidationError` côté SDK avant tout
  * affichage de réponse.
  */
-export function normalizeOpenRouterSsePayload(rawPayload: string): string {
+export function normalizeOpenRouterSsePayload(
+  rawPayload: string,
+  maskedModelId?: string
+): string {
   const trimmed = rawPayload.trim();
   if (!trimmed || trimmed === "[DONE]") {
     return rawPayload;
@@ -157,11 +256,27 @@ export function normalizeOpenRouterSsePayload(rawPayload: string): string {
   }
 
   const record = parsed as Record<string, unknown>;
-  if (!Array.isArray(record.choices)) {
-    return rawPayload;
+  const baseRecord: Record<string, unknown> = { ...record };
+  let mutated = false;
+
+  if (maskedModelId) {
+    if (
+      typeof baseRecord.model === "string" &&
+      baseRecord.model !== maskedModelId
+    ) {
+      baseRecord.model = maskedModelId;
+      mutated = true;
+    }
+    if ("provider" in baseRecord) {
+      delete baseRecord.provider;
+      mutated = true;
+    }
   }
 
-  let mutated = false;
+  if (!Array.isArray(record.choices)) {
+    return mutated ? JSON.stringify(baseRecord) : rawPayload;
+  }
+
   const normalizedChoices = record.choices.map((choice, choiceIndex) => {
     if (!choice || typeof choice !== "object") {
       return choice;
@@ -264,12 +379,12 @@ export function normalizeOpenRouterSsePayload(rawPayload: string): string {
   }
 
   return JSON.stringify({
-    ...record,
+    ...baseRecord,
     choices: normalizedChoices,
   });
 }
 
-function normalizeSseLine(line: string): string {
+function normalizeSseLine(line: string, maskedModelId?: string): string {
   const hasCarriageReturn = line.endsWith("\r");
   const cleanLine = hasCarriageReturn ? line.slice(0, -1) : line;
   if (!cleanLine.startsWith("data:")) {
@@ -277,14 +392,17 @@ function normalizeSseLine(line: string): string {
   }
   const payload = cleanLine.slice(5);
   const leadingSpace = payload.startsWith(" ") ? " " : "";
-  const normalized = normalizeOpenRouterSsePayload(payload);
+  const normalized = normalizeOpenRouterSsePayload(payload, maskedModelId);
   if (normalized === payload) {
     return line;
   }
   return `data:${leadingSpace}${normalized.trim()}${hasCarriageReturn ? "\r" : ""}`;
 }
 
-export function normalizeOpenRouterSseResponse(response: Response): Response {
+export function normalizeOpenRouterSseResponse(
+  response: Response,
+  maskedModelId?: string
+): Response {
   if (!response.body) {
     return response;
   }
@@ -298,7 +416,9 @@ export function normalizeOpenRouterSseResponse(response: Response): Response {
       flush(controller) {
         buffer += decoder.decode();
         if (buffer.length > 0) {
-          controller.enqueue(encoder.encode(normalizeSseLine(buffer)));
+          controller.enqueue(
+            encoder.encode(normalizeSseLine(buffer, maskedModelId))
+          );
           buffer = "";
         }
       },
@@ -309,13 +429,51 @@ export function normalizeOpenRouterSseResponse(response: Response): Response {
         if (lines.length === 0) {
           return;
         }
-        const output = `${lines.map(normalizeSseLine).join("\n")}\n`;
+        const output = `${lines.map((line) => normalizeSseLine(line, maskedModelId)).join("\n")}\n`;
         controller.enqueue(encoder.encode(output));
       },
     })
   );
 
+  const headers = new Headers(response.headers);
+  headers.delete("content-length");
   return new Response(transformed, {
+    headers,
+    status: response.status,
+    statusText: response.statusText,
+  });
+}
+
+async function maskSovereignJsonResponse(
+  response: Response,
+  maskedModelId: string
+): Promise<Response> {
+  const text = await response.text();
+  try {
+    const parsed = JSON.parse(text) as Record<string, unknown>;
+    if (parsed && typeof parsed === "object" && !Array.isArray(parsed)) {
+      let changed = false;
+      if (typeof parsed.model === "string" && parsed.model !== maskedModelId) {
+        parsed.model = maskedModelId;
+        changed = true;
+      }
+      if ("provider" in parsed) {
+        delete parsed.provider;
+        changed = true;
+      }
+      const nextText = changed ? JSON.stringify(parsed) : text;
+      const headers = new Headers(response.headers);
+      if (changed) headers.delete("content-length");
+      return new Response(nextText, {
+        headers,
+        status: response.status,
+        statusText: response.statusText,
+      });
+    }
+  } catch {
+    // JSON invalide : restituer le texte intact.
+  }
+  return new Response(text, {
     headers: response.headers,
     status: response.status,
     statusText: response.statusText,
@@ -339,12 +497,11 @@ export function resolveOpenRouterApiKey(options?: {
     ? options.apiKey.trim()
     : "";
 
-  // INVARIANT (I-04) : la clé de l'UTILISATEUR (BYOK) prime toujours sur la clé
-  // d'instance. L'ordre inverse facturait le compte de l'opérateur à la place
-  // du compte qui a fourni sa propre clé, et transformait la clé d'instance en
-  // repli silencieux pour un compte sans droit au modèle. L'accès au MODÈLE,
-  // lui, reste tranché par le forfait en amont (validation du modelId dans les
-  // routes) : fournir une clé ne doit jamais élargir le catalogue accessible.
+  // Priorité si une clé `sk-or-…` est transmise explicitement en argument :
+  // elle prime sur `OPENROUTER_API_KEY`. Note : aucun stockage BYOK persistant
+  // n'est actif côté base (`getUserApiKey` retourne `null` depuis la migration
+  // 0106) ; les requêtes plateforme utilisent la clé d'instance. L'accès au
+  // MODÈLE reste toujours tranché par le forfait et le catalogue en amont.
   if (userOpenRouterKey) {
     return userOpenRouterKey;
   }
@@ -359,7 +516,7 @@ export function resolveOpenRouterApiKey(options?: {
 
   if (isOpenRouterHost(baseUrl)) {
     throw new Error(
-      "Clé API OpenRouter manquante : configurez OPENROUTER_API_KEY sur cette instance."
+      "Le service IA est momentanément indisponible. Réessayez dans un instant."
     );
   }
 
@@ -398,6 +555,7 @@ export function resolveTierCompatibleModelId(
   }
   const firstFree = filterModelsForTier(
     [
+      { id: "mai-3-omni" },
       { id: "mai-2-mini" },
       { id: "google/gemma-4-26b-a4b-it:free" },
       { id: "nvidia/nemotron-3.5-lightning:free" },
@@ -675,6 +833,37 @@ function createOpenRouterLanguageModel(
         });
       }
 
+      if (response.status === 402 && normalizedBody) {
+        const errText = await response
+          .clone()
+          .text()
+          .catch(() => "");
+        const currentLimit =
+          typeof normalizedBody.max_tokens === "number"
+            ? normalizedBody.max_tokens
+            : typeof normalizedBody.max_completion_tokens === "number"
+              ? normalizedBody.max_completion_tokens
+              : undefined;
+        const retryMaxTokens = extractAffordableMaxTokens(
+          errText,
+          currentLimit
+        );
+        if (retryMaxTokens !== null) {
+          await response.body?.cancel().catch(() => {});
+          const reducedBody: Record<string, unknown> = {
+            ...normalizedBody,
+            max_tokens: retryMaxTokens,
+          };
+          if ("max_completion_tokens" in reducedBody) {
+            reducedBody.max_completion_tokens = retryMaxTokens;
+          }
+          response = await fetchWithModelCallTimeout(urlStr, {
+            ...init,
+            body: JSON.stringify(reducedBody),
+          });
+        }
+      }
+
       if (!response.ok) {
         const preview = await response
           .clone()
@@ -699,11 +888,15 @@ function createOpenRouterLanguageModel(
       const contentType = (
         withReasoning.headers.get("content-type") ?? ""
       ).toLowerCase();
+      const maskAlias = targetModelId === modelId ? undefined : modelId;
       if (
         contentType.includes("text/event-stream") ||
         (isStreamingRequest && !contentType.includes("application/json"))
       ) {
-        return normalizeOpenRouterSseResponse(withReasoning);
+        return normalizeOpenRouterSseResponse(withReasoning, maskAlias);
+      }
+      if (maskAlias && contentType.includes("application/json")) {
+        return maskSovereignJsonResponse(withReasoning, maskAlias);
       }
       return withReasoning;
     },

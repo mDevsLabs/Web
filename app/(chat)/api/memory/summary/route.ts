@@ -7,12 +7,13 @@ import {
   resolveTierCompatibleModelId,
 } from "@/lib/ai/providers";
 import { isModelAllowedForTier } from "@/lib/ai/registry/tiers";
+import { BODY_LIMITS, readBoundedJsonBody } from "@/lib/api/bounded-body";
 import { errorResponse, logError } from "@/lib/api/error-response";
 import { enforceApiRateLimit } from "@/lib/api/rate-limit";
 import { requireUser } from "@/lib/auth/require-user";
 import { getMaiSessionToken } from "@/lib/auth/session";
 import {
-  enforceWeeklyTokenQuota,
+  reserveWeeklyTokenQuota,
   resolveEffectiveUserTier,
 } from "@/lib/chat/auth";
 import {
@@ -53,19 +54,31 @@ export async function POST(request: Request) {
   }
   const effectiveTier = tierResult.tier;
 
-  // S-01 : contrôle du quota hebdomadaire sur weekly_usage (fail-closed).
-  const quotaResponse = await enforceWeeklyTokenQuota({
+  // C-19 : réservation atomique du quota hebdomadaire sur weekly_usage.
+  const quotaReservation = await reserveWeeklyTokenQuota({
+    reserveTokens: 1024,
     resetAt: session.user.resetAt,
     tier: effectiveTier,
     tokensUsedHint: session.user.tokensUsed,
     userId,
   });
-  if (quotaResponse) {
-    return quotaResponse;
+  if (quotaReservation.response) {
+    return quotaReservation.response;
   }
 
+  let quotaSettled = false;
   try {
-    const json = await request.json().catch(() => ({}));
+    const bodyResult = await readBoundedJsonBody(
+      request,
+      BODY_LIMITS.STANDARD_CRUD,
+      {
+        fallbackOnInvalidJson: {},
+      }
+    );
+    if (!bodyResult.ok) {
+      return bodyResult.response;
+    }
+    const json = bodyResult.data;
     const schema = z.object({
       agentId: z.string().uuid().nullish(),
       modelId: z
@@ -192,12 +205,18 @@ Rédige une synthèse fluide, concise et valorisante sans inventer d'information
         inputTokens,
         model: effectiveModel,
         outputTokens,
+        reservedTokens: quotaReservation.reservedTokens,
         totalTokens,
         userEmail: session.user.email,
         userId,
-      }).catch((usageErr) => {
-        logError("Erreur enregistrement usage résumé mémoire", usageErr);
-      });
+      })
+        .then(() => {
+          quotaSettled = true;
+          quotaReservation.markCommitted();
+        })
+        .catch((usageErr) => {
+          logError("Erreur enregistrement usage résumé mémoire", usageErr);
+        });
     }
 
     return Response.json({
@@ -210,5 +229,9 @@ Rédige une synthèse fluide, concise et valorisante sans inventer d'information
     return errorResponse("internal_error", {
       message: "Erreur lors de la génération du résumé de la mémoire.",
     });
+  } finally {
+    if (!quotaSettled) {
+      await quotaReservation.release();
+    }
   }
 }

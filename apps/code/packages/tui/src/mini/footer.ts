@@ -26,11 +26,12 @@
 // within 5 seconds actually fires the action.
 import { CliRenderEvents, type CliRenderer, type CliRendererExternalOutputEvent } from "@opentui/core"
 import { render } from "@opentui/solid"
-import { batch, createComponent, createSignal, type Accessor, type Setter } from "solid-js"
+import { batch, createComponent, createRoot, createSignal, type Accessor, type Setter } from "solid-js"
 import { createStore, reconcile } from "solid-js/store"
 import { Keymap } from "../context/keymap"
+import { createProgramStatus } from "../context/program-status"
 import { Locale } from "../util/locale"
-import { RUN_SUBAGENT_PANEL_ROWS, footerPanelLayout } from "./footer.command"
+import { footerPanelLayout } from "./footer.command"
 import { SUBAGENT_INSPECTOR_ROWS } from "./footer.subagent"
 import { TEXTAREA_MIN_ROWS, footerPromptLayout } from "./footer.prompt"
 import { RunFooterView } from "./footer.view"
@@ -54,115 +55,36 @@ import type {
   MiniSettingChange,
   MiniSettings,
   PermissionReply,
-  QueuedPromptAction,
   RunAgent,
   RunCommand,
   RunInput,
   RunPrompt,
   RunProvider,
   RunReference,
-  RunTuiConfig,
   StreamCommit,
 } from "./types"
 
-type CycleResult = {
-  modelLabel?: string
-  status?: string
-  variant?: string | undefined
-  variants?: string[]
-}
+import {
+  PERMISSION_ROWS,
+  FORM_ROWS,
+  SUBAGENT_ROWS,
+  NOTICE_DURATION,
+  THEME_REFRESH_DELAYS,
+  createEmptySubagentState,
+  eventPatch,
+  resolveRunAgent,
+  toolTranscript,
+  coalesceProgressCommit,
+  type CycleResult,
+  type RunFooterOptions,
+} from "./footer.shared"
 
-type RunFooterOptions = {
-  directory: () => string
-  findFiles: (query: string) => Promise<string[]>
-  agents: RunAgent[]
-  references: RunReference[]
-  wrote?: boolean
-  startup?: { version: string; detail: string }
-  agent: string | undefined
-  modelLabel: string
-  model: RunInput["model"]
-  variant: string | undefined
-  first: boolean
-  history?: RunPrompt[]
-  theme: RunTheme
-  tuiConfig: RunTuiConfig
-  miniSettings: {
-    current: MiniSettings
-    update?: (change: MiniSettingChange) => Promise<MiniSettings>
-  }
-  onMonoChange?: (mono: boolean) => void
-  onPermissionReply: (input: PermissionReply) => void | Promise<void>
-  onFormReply: (input: FormReply) => void | Promise<void>
-  onFormCancel: (input: FormCancel) => void | Promise<void>
-  onCycleVariant?: () => CycleResult | void
-  onAgentSelect?: (agent: string) => void
-  onModelSelect?: (model: NonNullable<RunInput["model"]>) => CycleResult | void | Promise<CycleResult | void>
-  onVariantSelect?: (variant: string | undefined) => CycleResult | void | Promise<CycleResult | void>
-  onInterrupt?: () => void
-  onQueuedPromptAction?: (action: QueuedPromptAction, inboxID: string) => Promise<void>
-  onEditorOpen: (input: { value: string }) => Promise<string | undefined>
-  onSubagentSelect?: (sessionID: string | undefined) => void
-  onSubagentInterrupt?: (sessionID: string) => void
-  subscribeThemeSignal: (listener: () => void) => () => void
-}
-
-export function resolveRunAgent(agents: RunAgent[], current: string | undefined) {
-  const selectable = agents.filter((agent) => agent.mode !== "subagent" && !agent.hidden)
-  if (current === undefined) return selectable.at(0)
-  return selectable.find((agent) => agent.id === current)
-}
-
-const PERMISSION_ROWS = 12
-const FORM_ROWS = 14
-const SUBAGENT_ROWS = RUN_SUBAGENT_PANEL_ROWS
-const NOTICE_DURATION = 3000
-const THEME_REFRESH_DELAYS = [1000, 1000] as const
-
-function createEmptySubagentState(): FooterSubagentState {
-  return {
-    tabs: [],
-    details: {},
-    permissions: [],
-    forms: [],
-  }
-}
-
-function eventPatch(next: FooterEvent): FooterPatch | undefined {
-  if (next.type === "first") {
-    return { first: next.first }
-  }
-
-  if (next.type === "model") {
-    return { model: next.model }
-  }
-
-  if (next.type === "turn.send") {
-    return {
-      phase: "running",
-      status: "sending prompt",
-      interrupt: 0,
-      exit: 0,
-    }
-  }
-
-  if (next.type === "turn.idle") {
-    return {
-      phase: "idle",
-      status: "",
-    }
-  }
-
-  if (next.type === "stream.patch") {
-    return next.patch
-  }
-
-  return undefined
-}
+export { resolveRunAgent, coalesceProgressCommit }
 
 export class RunFooter implements FooterApi {
   private closed = false
   private destroyed = false
+  private disposeStatus: () => void
   private prompts = new Set<(input: RunPrompt) => void>()
   private closes = new Set<() => void>()
   // Microtask-coalesced commit queue. Flushed on next microtask or on close/destroy.
@@ -181,6 +103,8 @@ export class RunFooter implements FooterApi {
   private setCommands: Setter<RunCommand[] | undefined>
   private providers: Accessor<RunProvider[] | undefined>
   private setProviders: Setter<RunProvider[] | undefined>
+  private authenticated: Accessor<boolean>
+  private setAuthenticated: Setter<boolean>
   private currentAgent: Accessor<string>
   private currentAgentID: Accessor<string | undefined>
   private setCurrentAgentID: Setter<string | undefined>
@@ -210,6 +134,7 @@ export class RunFooter implements FooterApi {
   private exitTimeout: NodeJS.Timeout | undefined
   private noticeTimeout: NodeJS.Timeout | undefined
   private turnAgent: string | undefined
+  private sending = false
   private requestExitHandler: (() => boolean) | undefined
   private startup: Accessor<RunFooterOptions["startup"]>
   private setStartup: Setter<RunFooterOptions["startup"]>
@@ -268,6 +193,9 @@ export class RunFooter implements FooterApi {
     const [providers, setProviders] = createSignal<RunProvider[] | undefined>()
     this.providers = providers
     this.setProviders = setProviders
+    const [authenticated, setAuthenticated] = createSignal(Boolean(options.authenticated))
+    this.authenticated = authenticated
+    this.setAuthenticated = setAuthenticated
     const [selectedAgentID, setCurrentAgentID] = createSignal(options.agent)
     const currentAgent = () => resolveRunAgent(this.agents(), selectedAgentID())
     this.currentAgentID = () => currentAgent()?.id ?? selectedAgentID()
@@ -314,6 +242,30 @@ export class RunFooter implements FooterApi {
     this.base = Math.max(1, renderer.footerHeight - TEXTAREA_MIN_ROWS)
     this.scrollback = this.createScrollback(options.wrote ?? false)
 
+    // Keep the terminal records alive across view changes and scrollback replays.
+    this.disposeStatus = createRoot((dispose) => {
+      createProgramStatus({
+        renderer,
+        sessions: () => {
+          const session = options.session?.()
+          if (!session?.id) return []
+          if (view().type === "permission")
+            return [{ ...session, state: "blocked", kind: "permission", message: "Permission needs input" }]
+          if (view().type === "form")
+            return [{ ...session, state: "blocked", kind: "question", message: "Input needs response" }]
+          if (
+            state().phase === "running" ||
+            this.sending ||
+            queuedPrompts().length ||
+            subagent.tabs.some((tab) => tab.status === "running")
+          )
+            return [{ ...session, state: "working" }]
+          return []
+        },
+      })
+      return dispose
+    })
+
     this.renderer.on(CliRenderEvents.DESTROY, this.handleDestroy)
     this.renderer.on(CliRenderEvents.RESIZE, this.handleResize)
     this.renderer.on(CliRenderEvents.EXTERNAL_OUTPUT, this.handleExternalOutput)
@@ -340,6 +292,7 @@ export class RunFooter implements FooterApi {
               references: footer.references,
               commands: footer.commands,
               providers: footer.providers,
+              authenticated: footer.authenticated,
               currentAgent: footer.currentAgent,
               currentAgentID: footer.currentAgentID,
               currentModel: footer.currentModel,
@@ -492,6 +445,15 @@ export class RunFooter implements FooterApi {
       return
     }
 
+    if (next.type === "auth") {
+      if (this.isGone) {
+        return
+      }
+
+      this.setAuthenticated(next.authenticated)
+      return
+    }
+
     if (next.type === "variants") {
       if (this.isGone) {
         return
@@ -518,10 +480,13 @@ export class RunFooter implements FooterApi {
         patch.notice = ""
       }
       if (next.type === "turn.send") {
+        // Initial hydration can still report idle while the local prompt is being admitted.
+        this.sending = true
         this.turnAgent = this.currentAgent()
         this.clearInterruptTimer()
         this.clearExitTimer()
       }
+      if (next.type === "turn.idle") this.sending = false
       this.patch(patch)
       return
     }
@@ -1127,6 +1092,7 @@ export class RunFooter implements FooterApi {
     this.startupTimer = undefined
     this.flush()
     this.destroyed = true
+    this.disposeStatus()
     this.notifyClose()
     this.clearInterruptTimer()
     this.clearExitTimer()
@@ -1170,24 +1136,4 @@ export class RunFooter implements FooterApi {
         this.flushError = error
       })
   }
-}
-
-function toolTranscript(commit: StreamCommit) {
-  return commit.kind === "tool" || commit.partID?.startsWith("skill:")
-}
-
-/** @internal Exported for queue identity regression tests. */
-export function coalesceProgressCommit(previous: StreamCommit, current: StreamCommit): StreamCommit | undefined {
-  if (
-    previous.phase !== "progress" ||
-    current.phase !== "progress" ||
-    previous.kind !== current.kind ||
-    previous.source !== current.source ||
-    previous.messageID !== current.messageID ||
-    previous.partID !== current.partID ||
-    previous.tool !== current.tool ||
-    previous.toolState !== current.toolState
-  )
-    return
-  return { ...current, text: previous.text + current.text }
 }

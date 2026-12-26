@@ -57,6 +57,7 @@ import {
   useSidebar,
 } from "@/components/ui/sidebar";
 import { useActiveChat } from "@/hooks/use-active-chat";
+import { useAgentMode } from "@/hooks/use-agent-mode";
 import { useIsDesktopApp } from "@/hooks/use-is-desktop-app";
 import { useProjects } from "@/hooks/use-projects";
 import { appKeyFromPath } from "@/lib/apps/catalog";
@@ -259,7 +260,7 @@ export function AppSidebar({
   const pathname = usePathname();
   const { setOpenMobile, toggleSidebar } = useSidebar();
 
-  const { isDesktop, launchMaiCode, openCli } = useIsDesktopApp();
+  const { isDesktop } = useIsDesktopApp();
   type NavMenuKey = "plus";
   const [openMenu, setOpenMenu] = useState<NavMenuKey | null>(null);
 
@@ -287,6 +288,7 @@ export function AppSidebar({
   const _isLibraryActive = pathname?.startsWith("/library");
 
   const { resetChat } = useActiveChat();
+  const { setMode } = useAgentMode();
 
   const handleNavClick = useCallback(() => {
     setOpenMobile(false);
@@ -308,9 +310,10 @@ export function AppSidebar({
 
   const _handleGoHome = useCallback(() => {
     handleNavClick();
+    setMode("chat");
     resetChat();
     router.push("/");
-  }, [handleNavClick, resetChat, router]);
+  }, [handleNavClick, resetChat, router, setMode]);
 
   // Sélecteur d'application du logo (mAI / Site / Vibe / Code). Seule
   // l'application courante est cochée : le réglage « Menu favori » décide de
@@ -353,70 +356,24 @@ export function AppSidebar({
         return;
       }
 
-      if (path === "/coder#cli") {
-        if (!isDesktop) {
-          toast.error(
-            "mAI CLI nécessite l'application de bureau mAI. Téléchargez l'application de bureau pour y accéder."
-          );
-          return;
-        }
-        void openCli().then((result) => {
-          if (!result.success)
-            toast.error(result.error || "Impossible de lancer mAI CLI");
-        });
-        return;
-      }
-
-      if (path === "/coder") {
-        if (!isDesktop) {
-          toast.error(
-            "mAI Code nécessite l'application de bureau mAI. Téléchargez l'application de bureau pour y accéder.",
-            {
-              action: {
-                label: "Télécharger",
-                onClick: () =>
-                  window.open(
-                    "https://github.com/mDevsLabs/Web/releases/latest",
-                    "_blank"
-                  ),
-              },
-              duration: 5000,
-            }
-          );
-          return;
-        }
-        // mAI Code : redirection vers son espace, avec déclenchement de la fenêtre native si disponible
-        void launchMaiCode().then((result) => {
-          if (!result.success)
-            toast.error(result.error || "Impossible de lancer mAI Code");
-        });
-        router.push("/coder");
-        return;
-      }
       if (path !== "/") {
         router.push(path);
         return;
       }
       // Retour à mAI (Web classique) : purge du brouillon et de la conversation active
+      setMode("chat");
       resetChat();
       router.push("/");
     },
-    [
-      handleNavClick,
-      isDesktop,
-      isUserLoggedIn,
-      launchMaiCode,
-      openCli,
-      resetChat,
-      router,
-    ]
+    [handleNavClick, isUserLoggedIn, resetChat, router, setMode]
   );
 
   const handleNewChat = useCallback(() => {
     handleNavClick();
+    setMode("chat");
     resetChat();
     router.push("/");
-  }, [handleNavClick, resetChat, router]);
+  }, [handleNavClick, resetChat, router, setMode]);
 
   // La page de recherche est un ÉCRAN, pas une modale : on referme la barre
   // mobile puis on navigue. La modale de recherche rapide (⌘K, `/search`,
@@ -429,10 +386,9 @@ export function AppSidebar({
 
   // La navigation du site remplace cette barre, mais tous les hooks doivent
   // rester appelés lors des allers-retours entre le chat et /site.
-  // Blackline occupe tout l'écran : le jeu possède sa propre barre et son
-  // logo ouvre le sélecteur d'applications, donc aucune largeur n'est
-  // réservée ici.
-  if (pathname?.startsWith("/site") || pathname?.startsWith("/blackline")) {
+  // Sur /may, aucune barre latérale de conversations : interface messages
+  // uniquement, avec accès recherche, épingles et paramètres dans l'en-tête.
+  if (pathname?.startsWith("/site") || pathname?.startsWith("/may")) {
     return null;
   }
 
@@ -622,13 +578,13 @@ export function AppSidebar({
                   </SidebarMenuButton>
                 </SidebarMenuItem>
 
-                {/* 4. Recherche web : mAI Search (moteur de recherche You.com & résumé IA) */}
+                {/* 4. mAI Search (moteur de recherche web & résumé IA) */}
                 <SidebarMenuItem>
                   <SidebarMenuButton
                     asChild
                     className="h-8 rounded-lg text-[13px] text-sidebar-foreground/70 transition-colors duration-150 hover:bg-sidebar-accent/50 hover:text-sidebar-foreground"
                     isActive={isSearchActive}
-                    tooltip="Recherche web (mAI Search)"
+                    tooltip="Recherche"
                   >
                     <Link
                       data-onboarding="nav-search"
@@ -636,7 +592,7 @@ export function AppSidebar({
                       onClick={handleNavClick}
                     >
                       <SearchIcon className="size-4" />
-                      <span>Recherche web</span>
+                      <span>Recherche</span>
                     </Link>
                   </SidebarMenuButton>
                 </SidebarMenuItem>
@@ -662,20 +618,17 @@ export function AppSidebar({
                   </SidebarMenuButton>
                 </SidebarMenuItem>
 
-                {/* 5. Bots : ouverts à tous les forfaits, bornés par quota
-                    (8 en Free, `getTierAgentLimit`). L'entrée n'est donc plus
-                    verrouillée : ce qui limite un Free est un nombre de bots,
-                    pas un cadenas. La clé de montée en niveau « agents » reste
-                    technique et n'est plus déclenchée ici. */}
+                {/* 5. Modèles d'Agents : ouverts à tous les forfaits, bornés par quota
+                    (8 en Free, `getTierAgentLimit`). */}
                 <SidebarMenuItem>
                   <SidebarMenuButton
                     asChild
                     className="h-8 rounded-lg text-[13px] text-sidebar-foreground/70 transition-colors duration-150 hover:bg-sidebar-accent/50 hover:text-sidebar-foreground"
-                    tooltip="Bots IA"
+                    tooltip="Modèles d'Agents"
                   >
                     <Link href="/agents" onClick={handleNavClick}>
                       <BotGlyph className="size-4" />
-                      <span>Bots</span>
+                      <span>Modèles d&apos;Agents</span>
                     </Link>
                   </SidebarMenuButton>
                 </SidebarMenuItem>
@@ -689,16 +642,16 @@ export function AppSidebar({
                       isToolsActive &&
                         "bg-sidebar-accent font-semibold text-sidebar-foreground"
                     )}
-                    tooltip="Applications (Plugins, MCP & Skills)"
+                    tooltip="Outils (Plugins, MCP et Skills)"
                   >
                     <Link
-                      aria-label="Applications (Plugins, MCP & Skills)"
+                      aria-label="Outils (Plugins, MCP et Skills)"
                       data-onboarding="nav-tools"
                       href="/tools"
                       onClick={handleNavClick}
                     >
                       <PuzzleIcon className="size-4" />
-                      <span>Applications</span>
+                      <span>Outils</span>
                     </Link>
                   </SidebarMenuButton>
                 </SidebarMenuItem>

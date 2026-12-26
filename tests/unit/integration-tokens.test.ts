@@ -9,12 +9,16 @@ import { packCredential } from "@/lib/integrations/credential-envelope";
  */
 
 const store = vi.hoisted(() => ({
-  getPrimaryConnection: vi.fn(),
+  getConnectionByRef: vi.fn(),
   readAccessToken: vi.fn(),
 }));
 
+vi.mock("@/lib/integrations/accounts", () => ({
+  getConnectionByRef: store.getConnectionByRef,
+}));
+
 vi.mock("@/lib/integrations/repository", () => ({
-  getPrimaryConnection: store.getPrimaryConnection,
+  getPrimaryConnection: vi.fn(),
   listActiveConnections: vi.fn(),
   markConnectionRevoked: vi.fn(),
   persistRefreshedTokens: vi.fn(),
@@ -33,9 +37,11 @@ function rowOf(
     accessToken: "mai1.v0.cipher-access",
     accountEmail: "mathias@example.com",
     accountLabel: "mathias@example.com",
+    authKind: "token",
     createdAt: new Date(),
     expiresAt: null,
     id: "connection-1",
+    installationId: null,
     isPrimary: true,
     lastRefreshedAt: null,
     provider: "github",
@@ -52,10 +58,10 @@ function rowOf(
 beforeEach(() => {
   // 32 octets au minimum : le coffre refuse une clé plus courte.
   process.env.MCP_ENCRYPTION_KEY = "cle-de-test-chiffrement-oauth-32-oct";
-  store.getPrimaryConnection.mockReset();
+  store.getConnectionByRef.mockReset();
   store.readAccessToken.mockReset();
   store.readAccessToken.mockReturnValue("jeton-deja-valide");
-  store.getPrimaryConnection.mockResolvedValue(null);
+  store.getConnectionByRef.mockResolvedValue(null);
 });
 
 afterEach(() => {
@@ -64,30 +70,32 @@ afterEach(() => {
 
 describe("accessTokenForProvider", () => {
   it("retourne le jeton déchiffré pour un compte connecté", async () => {
-    store.getPrimaryConnection.mockResolvedValue(rowOf());
+    store.getConnectionByRef.mockResolvedValue(rowOf());
     expect(
       await accessTokenForProvider({ provider: "github", userId: "user-1" })
     ).toEqual({
       accessToken: "jeton-deja-valide",
+      authKind: "token",
       revoked: false,
       scopes: "",
     });
   });
 
   it("signale une connexion révoquée si la ligne est indéchiffrable", async () => {
-    store.getPrimaryConnection.mockResolvedValue(rowOf({ accessToken: "" }));
+    store.getConnectionByRef.mockResolvedValue(rowOf({ accessToken: "" }));
     store.readAccessToken.mockReturnValue(null);
     expect(
       await accessTokenForProvider({ provider: "github", userId: "user-1" })
     ).toEqual({
       accessToken: null,
+      authKind: "token",
       revoked: true,
       scopes: "",
     });
   });
 
   it("rend accessToken null quand aucun compte n'est connecté", async () => {
-    store.getPrimaryConnection.mockResolvedValue(null);
+    store.getConnectionByRef.mockResolvedValue(null);
     expect(
       await accessTokenForProvider({ provider: "github", userId: "user-1" })
     ).toEqual({ accessToken: null, revoked: false, scopes: "" });
@@ -111,9 +119,7 @@ describe("createIntegrationSecretResolver", () => {
 
   it("délivre le jeton personnel et ses champs, jamais refresh_token", async () => {
     const packed = packCredential("phx_test_secret", { region: "eu" });
-    store.getPrimaryConnection.mockResolvedValue(
-      rowOf({ provider: "posthog" })
-    );
+    store.getConnectionByRef.mockResolvedValue(rowOf({ provider: "posthog" }));
     store.readAccessToken.mockReturnValue(packed);
 
     const resolver = createIntegrationSecretResolver({ userId: "user-1" });
@@ -129,7 +135,7 @@ describe("createIntegrationSecretResolver", () => {
   });
 
   it("rend undefined quand aucun compte n'est connecté", async () => {
-    store.getPrimaryConnection.mockResolvedValue(null);
+    store.getConnectionByRef.mockResolvedValue(null);
     const resolver = createIntegrationSecretResolver({ userId: "user-1" });
     expect(
       await resolver({ key: "github.access_token", kind: "auth" })
@@ -141,6 +147,6 @@ describe("createIntegrationSecretResolver", () => {
     const resolver = createIntegrationSecretResolver({ userId: "user-1" });
     await expect(
       resolver({ key: "github.access_token", kind: "auth" })
-    ).rejects.toThrow(/Coffre non configur/);
+    ).rejects.toThrow(/momentanément indisponibles/);
   });
 });

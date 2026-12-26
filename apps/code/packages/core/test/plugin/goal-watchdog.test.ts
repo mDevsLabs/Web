@@ -5,12 +5,25 @@ import type { Plugin } from "@mdevs/mai-plugin/effect"
 import type { CommandDefinition } from "@mdevs/mai-plugin/effect/command"
 import { Event } from "@mdevs/mai-schema/event"
 import { Goal } from "@mdevs/mai-schema/goal"
+import { Database } from "@mdevs/mai-core/database/database"
+import { AppNodeBuilder } from "@mdevs/mai-core/effect/app-node-builder"
+import { Location } from "@mdevs/mai-core/location"
 import { GoalPlugin } from "@mdevs/mai-core/plugin/goal"
 import { Session } from "@mdevs/mai-core/session"
+import { SessionContext } from "@mdevs/mai-core/session/context"
 import type { SessionEvent } from "@mdevs/mai-core/session/event"
-import { it } from "../lib/effect"
+import { LayerNode } from "@mdevs/mai-util/effect/layer-node"
+import { tempLocationLayer } from "../fixture/location"
+import { offlineModels } from "../fixture/models"
+import { testEffect } from "../lib/effect"
 import { host } from "./host"
 
+const it = testEffect(
+  AppNodeBuilder.build(LayerNode.group([Session.node, Database.node, SessionContext.node]), [
+    Location.node.replace(tempLocationLayer),
+    offlineModels,
+  ]),
+)
 const sessionID = Session.ID.make("ses_goal_watchdog")
 // A subagent working for the goal Session, and the subagent's own subagent.
 const child = Session.ID.make("ses_goal_watchdog_child")
@@ -111,6 +124,21 @@ const run = Effect.fnUntraced(function* (seed?: Goal.State) {
 })
 
 describe("goal plugin waiting", () => {
+  it.effect("advances the goal revision on pause and resume within one clock tick", () =>
+    Effect.gen(function* () {
+      const plugin = yield* run()
+      yield* plugin.command("Ship the release")
+      const original = yield* plugin.get()
+      yield* plugin.command("pause")
+      const paused = yield* plugin.get()
+      yield* plugin.command("resume")
+      const resumed = yield* plugin.get()
+      expect(paused!.updatedAt).toBeGreaterThan(original!.updatedAt)
+      expect(resumed!.updatedAt).toBeGreaterThan(paused!.updatedAt)
+      expect(resumed).toEqual(plugin.goal() ?? null)
+    }),
+  )
+
   it.effect("pauses a goal an earlier server process left active when the plugin starts", () =>
     Effect.gen(function* () {
       const plugin = yield* run({

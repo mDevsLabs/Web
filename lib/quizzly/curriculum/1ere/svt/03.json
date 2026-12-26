@@ -1,2758 +1,2779 @@
 {
+  "flashcards": [
+    {
+      "answer": "Ramener la variable vers la consigne / Chaîne capteur–intégrateur–effecteur",
+      "hint": "La rétroaction négative corrige l'écart via capteurs, centres et effecteurs.",
+      "id": "1ere-svt-03-fc-1",
+      "question": "Quels traits décrivent une rétroaction négative ?"
+    },
+    {
+      "answer": "Axone conducteur efférent / Synapses avec neurotransmetteurs",
+      "hint": "Pas de paroi végétale ; axone et synapses caractérisent le neurone.",
+      "id": "1ere-svt-03-fc-2",
+      "question": "Le neurone possède :"
+    },
+    {
+      "answer": "Liaison récepteurs membranaires / Message chimique dans le sang",
+      "hint": "Peptides = récepteurs de surface ; transport sanguin ; latence plus longue.",
+      "id": "1ere-svt-03-fc-3",
+      "question": "Hormone peptidique :"
+    },
+    {
+      "answer": "Frisson thermique / Vasoconstriction cutanée",
+      "hint": "Frisson produit chaleur ; vasoconstriction limite pertes.",
+      "id": "1ere-svt-03-fc-4",
+      "question": "Face au froid le corps :"
+    }
+  ],
   "id": "1ere-svt-03",
-  "year": "1ere",
-  "subject": "svt",
-  "title": "Corps humain",
   "order": 3,
+  "subject": "svt",
+  "summarySheet": {
+    "category": "sciences",
+    "commonMistakes": [
+      "Confondre les notions de « Systèmes de régulation » et « Comportements »."
+    ],
+    "keyPoints": [
+      "Unité 1 — Systèmes de régulation",
+      "Unité 2 — Comportements",
+      "La rétroaction négative corrige l'écart via capteurs, centres et effecteurs.",
+      "Pas de paroi végétale ; axone et synapses caractérisent le neurone.",
+      "Peptides = récepteurs de surface ; transport sanguin ; latence plus longue."
+    ],
+    "summary": "Synthèse de SVT (1ere) sur « Corps humain » : Systèmes de régulation et Comportements.",
+    "title": "Corps humain"
+  },
+  "title": "Corps humain",
   "units": [
     {
       "id": "u1",
       "order": 1,
-      "title": "Systèmes de régulation",
       "quizzes": [
         {
           "id": "q01",
-          "order": 1,
-          "title": "Homéostasie",
           "questions": [
             {
-              "id": "u1-q01-01",
-              "type": "multiple_choice",
-              "question": "Quels traits décrivent une rétroaction négative ?",
+              "correctAnswers": [0, 2],
+              "explanation": "La rétroaction négative corrige l'écart via capteurs, centres et effecteurs.",
+              "id": "q1",
               "options": [
                 "Ramener la variable vers la consigne",
                 "Amplifier sans limite le stimulus",
                 "Chaîne capteur–intégrateur–effecteur",
                 "Absence de message hormonal ou nerveux"
               ],
-              "correctAnswers": [0, 2],
-              "explanation": "La rétroaction négative corrige l'écart via capteurs, centres et effecteurs."
+              "question": "Quels traits décrivent une rétroaction négative ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "u1-q01-02",
-              "type": "single_choice",
-              "question": "L'homéostasie correspond à :",
+              "correctAnswers": [0],
+              "explanation": "Les paramètres internes fluctuent peu grâce à des régulations.",
+              "id": "q2",
               "options": [
                 "Maintien des milieux intérieurs dans des plages compatibles avec la vie",
                 "Absence de toute variation physiologique",
                 "Croissance osseuse uniquement",
                 "Digestion exclusive des lipides"
               ],
-              "correctAnswers": [0],
-              "explanation": "Les paramètres internes fluctuent peu grâce à des régulations."
+              "question": "L'homéostasie correspond à :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q01-03",
-              "type": "single_choice",
-              "question": "Un effecteur :",
+              "correctAnswers": [0],
+              "explanation": "Muscle, glande ou rein modifient la variable régulée.",
+              "id": "q3",
               "options": [
                 "Exécute la réponse corrective",
                 "Est toujours le premier capteur",
                 "Synthétise l'ADN nucléaire",
                 "Produit les anticorps plasmatiques"
               ],
-              "correctAnswers": [0],
-              "explanation": "Muscle, glande ou rein modifient la variable régulée."
+              "question": "Un effecteur :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q01-04",
-              "type": "single_choice",
-              "question": "La glycémie est contrôlée surtout par :",
+              "correctAnswers": [0],
+              "explanation": "Pancréas endocrine : insuline abaisse, glucagon élève le glucose sanguin.",
+              "id": "q4",
               "options": [
                 "Insuline et glucagon",
                 "Adrénaline seule",
                 "Thyroxine uniquement",
                 "Ocytocine"
               ],
-              "correctAnswers": [0],
-              "explanation": "Pancréas endocrine : insuline abaisse, glucagon élève le glucose sanguin."
+              "question": "La glycémie est contrôlée surtout par :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q01-05",
-              "type": "single_choice",
-              "question": "Thermorégulation : évacuer la chaleur par :",
+              "correctAnswers": [0],
+              "explanation": "L'eau évaporée et le flux sanguin cutané dissipent la chaleur.",
+              "id": "q5",
               "options": [
                 "Sudation et vasodilatation cutanée",
                 "Plumes isolantes",
                 "Hibernation estivale",
                 "Arrêt du métabolisme basal"
               ],
-              "correctAnswers": [0],
-              "explanation": "L'eau évaporée et le flux sanguin cutané dissipent la chaleur."
+              "question": "Thermorégulation : évacuer la chaleur par :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q01-06",
-              "type": "single_choice",
-              "question": "Le rein stabilise notamment :",
+              "correctAnswers": [0],
+              "explanation": "Filtration, réabsorption et sécrétion tubulaire ajustent l'urine.",
+              "id": "q6",
               "options": [
                 "Volume urinaire et osmolarité plasmatique",
                 "Synthèse d'hémoglobine",
                 "Division méiotique",
                 "Photosynthèse"
               ],
-              "correctAnswers": [0],
-              "explanation": "Filtration, réabsorption et sécrétion tubulaire ajustent l'urine."
+              "question": "Le rein stabilise notamment :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q01-07",
-              "type": "single_choice",
-              "question": "Rétroaction positive :",
+              "correctAnswers": [0],
+              "explanation": "Exemple : boucle de l'ocytocine à l'accouchement.",
+              "id": "q7",
               "options": [
                 "Amplifie un processus jusqu'à son terme",
                 "Maintient toutes les variables constantes",
                 "Remplace l'homéostasie",
                 "N'existe pas chez l'humain"
               ],
-              "correctAnswers": [0],
-              "explanation": "Exemple : boucle de l'ocytocine à l'accouchement."
+              "question": "Rétroaction positive :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q01-08",
-              "type": "single_choice",
-              "question": "SN autonome régule surtout :",
+              "correctAnswers": [0],
+              "explanation": "Branches sympathique et parasympathique modulent organes.",
+              "id": "q8",
               "options": [
                 "Fonctions viscérales involontaires",
                 "Synthèse des acides aminés hépatiques",
                 "Méiose ovarienne",
                 "Vision des couleurs"
               ],
-              "correctAnswers": [0],
-              "explanation": "Branches sympathique et parasympathique modulent organes."
+              "question": "SN autonome régule surtout :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q01-09",
-              "type": "single_choice",
-              "question": "Barorécepteurs servent à :",
+              "correctAnswers": [0],
+              "explanation": "Signal vers le bulbe pour ajuster fréquence cardiaque et vaisseaux.",
+              "id": "q9",
               "options": [
                 "Détecter la pression artérielle",
                 "Mesurer la lumière",
                 "Goûter les aliments",
                 "Filtrer le plasma rénal"
               ],
-              "correctAnswers": [0],
-              "explanation": "Signal vers le bulbe pour ajuster fréquence cardiaque et vaisseaux."
+              "question": "Barorécepteurs servent à :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q01-10",
-              "type": "single_choice",
-              "question": "Écart par rapport à la consigne :",
+              "correctAnswers": [0],
+              "explanation": "L'erreur mesurée active la correction.",
+              "id": "q10",
               "options": [
                 "Déclenche la réponse régulatrice",
                 "Est une mutation génique",
                 "Ignore les hormones",
                 "Fixe la température à 50 °C"
               ],
-              "correctAnswers": [0],
-              "explanation": "L'erreur mesurée active la correction."
+              "question": "Écart par rapport à la consigne :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Homéostasie"
         },
         {
           "id": "q02",
-          "order": 2,
-          "title": "Système nerveux",
           "questions": [
             {
-              "id": "u1-q02-01",
-              "type": "multiple_choice",
-              "question": "Le neurone possède :",
+              "correctAnswers": [0, 3],
+              "explanation": "Pas de paroi végétale ; axone et synapses caractérisent le neurone.",
+              "id": "q1",
               "options": [
                 "Axone conducteur efférent",
                 "Corps cellulaire avec noyau",
                 "Paroi cellulosique épaisse",
                 "Synapses avec neurotransmetteurs"
               ],
-              "correctAnswers": [0, 3],
-              "explanation": "Pas de paroi végétale ; axone et synapses caractérisent le neurone."
+              "question": "Le neurone possède :",
+              "type": "multiple_choice"
             },
             {
-              "id": "u1-q02-02",
-              "type": "single_choice",
-              "question": "Potentiel d'action :",
+              "correctAnswers": [0],
+              "explanation": "Dépolarisation puis repolarisation propagent le message nerveux.",
+              "id": "q2",
               "options": [
                 "Onde électrique le long de l'axone",
                 "Stockage permanent de glucose",
                 "Sécrétion de bile",
                 "Phase S du cycle cellulaire"
               ],
-              "correctAnswers": [0],
-              "explanation": "Dépolarisation puis repolarisation propagent le message nerveux."
+              "question": "Potentiel d'action :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q02-03",
-              "type": "single_choice",
-              "question": "Synapse chimique :",
+              "correctAnswers": [0],
+              "explanation": "Vésicules libèrent le messager vers récepteurs de la cible.",
+              "id": "q3",
               "options": [
                 "Neurotransmetteur traverse la fente synaptique",
                 "Courant direct sans interstice",
                 "Uniquement dans la moelle osseuse",
                 "Sans récepteurs postsynaptiques"
               ],
-              "correctAnswers": [0],
-              "explanation": "Vésicules libèrent le messager vers récepteurs de la cible."
+              "question": "Synapse chimique :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q02-04",
-              "type": "single_choice",
-              "question": "Réflexe myotatique protège :",
+              "correctAnswers": [0],
+              "explanation": "Stretching → signal afférent → motoneurone → contraction.",
+              "id": "q4",
               "options": [
                 "Longueur musculaire via arc réflexe",
                 "Température corporelle seule",
                 "Glycémie",
                 "Pression osmotique urinaire"
               ],
-              "correctAnswers": [0],
-              "explanation": "Stretching → signal afférent → motoneurone → contraction."
+              "question": "Réflexe myotatique protège :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q02-05",
-              "type": "single_choice",
-              "question": "Système nerveux central :",
+              "correctAnswers": [0],
+              "explanation": "CNS intègre ; SN périphérique relie capteurs et effecteurs.",
+              "id": "q5",
               "options": [
                 "Encéphale et moelle épinière",
                 "Uniquement nerfs crâniens",
                 "Ganglions sympathiques seuls",
                 "Peau et derme"
               ],
-              "correctAnswers": [0],
-              "explanation": "CNS intègre ; SN périphérique relie capteurs et effecteurs."
+              "question": "Système nerveux central :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q02-06",
-              "type": "single_choice",
-              "question": "Cervelet intervient surtout :",
+              "correctAnswers": [0],
+              "explanation": "Ajuste précision et timing des mouvements.",
+              "id": "q6",
               "options": [
                 "Coordination motrice et équilibre",
                 "Sécrétion d'insuline",
                 "Filtration glomérulaire",
                 "Production d'urée"
               ],
-              "correctAnswers": [0],
-              "explanation": "Ajuste précision et timing des mouvements."
+              "question": "Cervelet intervient surtout :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q02-07",
-              "type": "single_choice",
-              "question": "Médulla oblongata régule :",
+              "correctAnswers": [0],
+              "explanation": "Centres vitaux au tronc cérébral.",
+              "id": "q7",
               "options": [
                 "Rythme respiratoire et cardiaque",
                 "Vision des couleurs",
                 "Digestion des lipides uniquement",
                 "Méiose"
               ],
-              "correctAnswers": [0],
-              "explanation": "Centres vitaux au tronc cérébral."
+              "question": "Médulla oblongata régule :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q02-08",
-              "type": "single_choice",
-              "question": "Gainage myélinique :",
+              "correctAnswers": [0],
+              "explanation": "Myéline isole et permet sauts de nœud à nœud de Ranvier.",
+              "id": "q8",
               "options": [
                 "Accélère la conduction saltatoire",
                 "Bloque toute transmission",
                 "Remplace les synapses",
                 "Produit les hormones thyroïdiennes"
               ],
-              "correctAnswers": [0],
-              "explanation": "Myéline isole et permet sauts de nœud à nœud de Ranvier."
+              "question": "Gainage myélinique :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q02-09",
-              "type": "single_choice",
-              "question": "Neurotransmetteur excitateur typique :",
+              "correctAnswers": [0],
+              "explanation": "ACh lie récepteurs nicotiniques du muscle squelettique.",
+              "id": "q9",
               "options": [
                 "Acétylcholine à la plaque motrice",
                 "Insuline",
                 "Hémoglobine",
                 "Collagène"
               ],
-              "correctAnswers": [0],
-              "explanation": "ACh lie récepteurs nicotiniques du muscle squelettique."
+              "question": "Neurotransmetteur excitateur typique :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q02-10",
-              "type": "single_choice",
-              "question": "SN sympathique prépare surtout :",
+              "correctAnswers": [0],
+              "explanation": "Augmente fréquence cardiaque, dilatation pupillaire, etc.",
+              "id": "q10",
               "options": [
                 "Réaction de lutte ou fuite",
                 "Repos et digestion dominante",
                 "Sommeil profond immédiat",
                 "Filtration rénale au repos"
               ],
-              "correctAnswers": [0],
-              "explanation": "Augmente fréquence cardiaque, dilatation pupillaire, etc."
+              "question": "SN sympathique prépare surtout :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Système nerveux"
         },
         {
           "id": "q03",
-          "order": 3,
-          "title": "Système endocrinien",
           "questions": [
             {
-              "id": "u1-q03-01",
-              "type": "multiple_choice",
-              "question": "Hormone peptidique :",
+              "correctAnswers": [0, 2],
+              "explanation": "Peptides = récepteurs de surface ; transport sanguin ; latence plus longue.",
+              "id": "q1",
               "options": [
                 "Liaison récepteurs membranaires",
                 "Diffusion libre à travers toute la membrane lipidique comme les stéroïdes",
                 "Message chimique dans le sang",
                 "Action toujours en quelques millisecondes comme un PA"
               ],
-              "correctAnswers": [0, 2],
-              "explanation": "Peptides = récepteurs de surface ; transport sanguin ; latence plus longue."
+              "question": "Hormone peptidique :",
+              "type": "multiple_choice"
             },
             {
-              "id": "u1-q03-02",
-              "type": "single_choice",
-              "question": "Insuline produite par :",
+              "correctAnswers": [0],
+              "explanation": "β sécrètent insuline quand glycémie augmente.",
+              "id": "q2",
               "options": [
                 "Cellules β des îlots de Langerhans",
                 "Cellules α pancréatiques",
                 "Thyroïde",
                 "Surrénales médullaires"
               ],
-              "correctAnswers": [0],
-              "explanation": "β sécrètent insuline quand glycémie augmente."
+              "question": "Insuline produite par :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q03-03",
-              "type": "single_choice",
-              "question": "Glucagon :",
+              "correctAnswers": [0],
+              "explanation": "Cellules α : glucagon stimule glycogenolyse hépatique.",
+              "id": "q3",
               "options": [
                 "Élève la glycémie",
                 "Abaisse la glycémie",
                 "Diurèse uniquement",
                 "Contraction utérine"
               ],
-              "correctAnswers": [0],
-              "explanation": "Cellules α : glucagon stimule glycogenolyse hépatique."
+              "question": "Glucagon :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q03-04",
-              "type": "single_choice",
-              "question": "Hormones stéroïdiennes :",
+              "correctAnswers": [0],
+              "explanation": "Stéroïdes diffusent et modulent transcription.",
+              "id": "q4",
               "options": [
                 "Récepteurs intracellulaires souvent",
                 "Uniquement récepteurs de surface",
                 "Jamais dérivées du cholestérol",
                 "Sans effet sur l'expression génique"
               ],
-              "correctAnswers": [0],
-              "explanation": "Stéroïdes diffusent et modulent transcription."
+              "question": "Hormones stéroïdiennes :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q03-05",
-              "type": "single_choice",
-              "question": "Hypothalamus–hypophyse :",
+              "correctAnswers": [0],
+              "explanation": "Hypothalamus libère RH/RIH ; hypophyse sécrète tropines.",
+              "id": "q5",
               "options": [
                 "Axe de régulation de nombreuses glandes",
                 "Structure uniquement osseuse",
                 "Partie du rein",
                 "Capteur de lumière rétinien"
               ],
-              "correctAnswers": [0],
-              "explanation": "Hypothalamus libère RH/RIH ; hypophyse sécrète tropines."
+              "question": "Hypothalamus–hypophyse :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q03-06",
-              "type": "single_choice",
-              "question": "ADR (vasopressine) :",
+              "correctAnswers": [0],
+              "explanation": "Antidiurétique : moins d'urine diluée, conserve l'eau.",
+              "id": "q6",
               "options": [
                 "Réabsorption d'eau dans le rein",
                 "Baisse pression artérielle systématique",
                 "Glucogenolyse musculaire directe",
                 "Accélération PA axonale"
               ],
-              "correctAnswers": [0],
-              "explanation": "Antidiurétique : moins d'urine diluée, conserve l'eau."
+              "question": "ADR (vasopressine) :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q03-07",
-              "type": "single_choice",
-              "question": "Adrénaline :",
+              "correctAnswers": [0],
+              "explanation": "Catécholamine de stress, effets métaboliques rapides.",
+              "id": "q7",
               "options": [
                 "Augmente fréquence cardiaque et glycémie",
                 "Diminue toujours la pression",
                 "Blocage synaptique permanent",
                 "Hormone thyroïdienne"
               ],
-              "correctAnswers": [0],
-              "explanation": "Catécholamine de stress, effets métaboliques rapides."
+              "question": "Adrénaline :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q03-08",
-              "type": "single_choice",
-              "question": "Thyroxine :",
+              "correctAnswers": [0],
+              "explanation": "Hormones thyroïdiennes modulent dépenses énergétiques.",
+              "id": "q8",
               "options": [
                 "Régule le métabolisme basal",
                 "Uniquement la croissance osseuse sans effet métabolique",
                 "Neurotransmetteur synaptique",
                 "Enzyme digestive"
               ],
-              "correctAnswers": [0],
-              "explanation": "Hormones thyroïdiennes modulent dépenses énergétiques."
+              "question": "Thyroxine :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q03-09",
-              "type": "single_choice",
-              "question": "Rétroaction sur l'axe thyroïdien :",
+              "correctAnswers": [0],
+              "explanation": "Boucle négative classique thyrotrope.",
+              "id": "q9",
               "options": [
                 "TSH stimule thyroïde ; T3/T4 inhibent hypophyse",
                 "Sans régulation",
                 "TSH baisse quand T3/T4 sont basses",
                 "Uniquement nerveuse"
               ],
-              "correctAnswers": [0],
-              "explanation": "Boucle négative classique thyrotrope."
+              "question": "Rétroaction sur l'axe thyroïdien :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q03-10",
-              "type": "single_choice",
-              "question": "Diabète type 1 :",
+              "correctAnswers": [0],
+              "explanation": "Destruction auto-immune des β : insuline insuffisante.",
+              "id": "q10",
               "options": [
                 "Déficit de sécrétion d'insuline",
                 "Résistance à l'insuline seule",
                 "Maladie rénale primaire",
                 "Excès de glucagon seul"
               ],
-              "correctAnswers": [0],
-              "explanation": "Destruction auto-immune des β : insuline insuffisante."
+              "question": "Diabète type 1 :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Système endocrinien"
         },
         {
           "id": "q04",
-          "order": 4,
-          "title": "Thermorégulation",
           "questions": [
             {
-              "id": "u1-q04-01",
-              "type": "multiple_choice",
-              "question": "Face au froid le corps :",
+              "correctAnswers": [0, 1],
+              "explanation": "Frisson produit chaleur ; vasoconstriction limite pertes.",
+              "id": "q1",
               "options": [
                 "Frisson thermique",
                 "Vasoconstriction cutanée",
                 "Sudation abondante immédiate",
                 "Réduction des échanges à la peau"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Frisson produit chaleur ; vasoconstriction limite pertes."
+              "question": "Face au froid le corps :",
+              "type": "multiple_choice"
             },
             {
-              "id": "u1-q04-02",
-              "type": "single_choice",
-              "question": "Centre thermique intégrateur principal :",
+              "correctAnswers": [0],
+              "explanation": "Hypothalamus compare température sanguine à consigne.",
+              "id": "q2",
               "options": [
                 "Hypothalamus",
                 "Retine",
                 "Rein",
                 "Pancréas exocrine"
               ],
-              "correctAnswers": [0],
-              "explanation": "Hypothalamus compare température sanguine à consigne."
+              "question": "Centre thermique intégrateur principal :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q04-03",
-              "type": "single_choice",
-              "question": "Fièvre :",
+              "correctAnswers": [0],
+              "explanation": "Pyrogènes endogènes relèvent le seuil thermostatique.",
+              "id": "q3",
               "options": [
                 "Élévation consigne hypothalamique",
                 "Baisse métabolisme sans cause",
                 "Refroidissement forcé du sang",
                 "Absence de cytokines"
               ],
-              "correctAnswers": [0],
-              "explanation": "Pyrogènes endogènes relèvent le seuil thermostatique."
+              "question": "Fièvre :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q04-04",
-              "type": "single_choice",
-              "question": "Sudation efficace si :",
+              "correctAnswers": [0],
+              "explanation": "Chaleur latente de vaporisation évacue l'énergie.",
+              "id": "q4",
               "options": [
                 "Air permet évaporation",
                 "Humidité saturée sans ventilation",
                 "Température cutanée = 0 °C",
                 "Absence de capillaires cutanés"
               ],
-              "correctAnswers": [0],
-              "explanation": "Chaleur latente de vaporisation évacue l'énergie."
+              "question": "Sudation efficace si :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q04-05",
-              "type": "single_choice",
-              "question": "Hyperthermie d'effort :",
+              "correctAnswers": [0],
+              "explanation": "Pertes sudorales majeures ; régulation peut saturer.",
+              "id": "q5",
               "options": [
                 "Risque déshydratation et coup de chaleur",
                 "Sans perte hydrique",
                 "Uniquement chez les poissons",
                 "Corrige toujours la glycémie"
               ],
-              "correctAnswers": [0],
-              "explanation": "Pertes sudorales majeures ; régulation peut saturer."
+              "question": "Hyperthermie d'effort :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q04-06",
-              "type": "single_choice",
-              "question": "Thermogenèse sans frisson :",
+              "correctAnswers": [0],
+              "explanation": "Dégradation métabolique dans BAT libère chaleur.",
+              "id": "q6",
               "options": [
                 "Tissu adipeux brun chez le nourrisson",
                 "Photosynthèse cutanée",
                 "Glycolyse rénale",
                 "Conduction osseuse"
               ],
-              "correctAnswers": [0],
-              "explanation": "Dégradation métabolique dans BAT libère chaleur."
+              "question": "Thermogenèse sans frisson :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q04-07",
-              "type": "single_choice",
-              "question": "Température corporelle mesurée :",
+              "correctAnswers": [0],
+              "explanation": "Rectale, buccale, cutanée : valeurs légèrement différentes.",
+              "id": "q7",
               "options": [
                 "Variable selon site et moment",
                 "Identique partout à 50 °C",
                 "Uniquement dans les os",
                 "Sans lien avec le métabolisme"
               ],
-              "correctAnswers": [0],
-              "explanation": "Rectale, buccale, cutanée : valeurs légèrement différentes."
+              "question": "Température corporelle mesurée :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q04-08",
-              "type": "single_choice",
-              "question": "Vasodilatation cutanée :",
+              "correctAnswers": [0],
+              "explanation": "Plus de sang en surface : échanges accrus.",
+              "id": "q8",
               "options": [
                 "Augmente pertes de chaleur",
                 "Conserve chaleur centrale en froid",
                 "Arrête circulation",
                 "Bloque sudation"
               ],
-              "correctAnswers": [0],
-              "explanation": "Plus de sang en surface : échanges accrus."
+              "question": "Vasodilatation cutanée :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q04-09",
-              "type": "single_choice",
-              "question": "Comportement thermoregulateur :",
+              "correctAnswers": [0],
+              "explanation": "Comportements complètent régulations physiologiques.",
+              "id": "q9",
               "options": [
                 "Chercher ombre ou vêtements",
                 "Reflexe pupillaire",
                 "Arc réflexe rotulien",
                 "Déglutition"
               ],
-              "correctAnswers": [0],
-              "explanation": "Comportements complètent régulations physiologiques."
+              "question": "Comportement thermoregulateur :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q04-10",
-              "type": "single_choice",
-              "question": "Hypothermie grave :",
+              "correctAnswers": [0],
+              "explanation": "Froid extrême menace homéostasie et conscience.",
+              "id": "q10",
               "options": [
                 "Ralentit activités enzymatiques",
                 "Accélère toutes réactions",
                 "Sans effet cardiaque",
                 "Augmente sudation"
               ],
-              "correctAnswers": [0],
-              "explanation": "Froid extrême menace homéostasie et conscience."
+              "question": "Hypothermie grave :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Thermorégulation"
         },
         {
           "id": "q05",
-          "order": 5,
-          "title": "Régulation glucidique",
           "questions": [
             {
-              "id": "u1-q05-01",
-              "type": "multiple_choice",
-              "question": "Après repas riche en glucides :",
+              "correctAnswers": [0, 2],
+              "explanation": "Insuline favorise captation et stockage ; glycémie varie.",
+              "id": "q1",
               "options": [
                 "Glycémie augmente puis insuline sécrétée",
                 "Glucagon domine immédiatement",
                 "Glucose stocké en glycogène hépatique possible",
                 "Glycémie reste inchangée"
               ],
-              "correctAnswers": [0, 2],
-              "explanation": "Insuline favorise captation et stockage ; glycémie varie."
+              "question": "Après repas riche en glucides :",
+              "type": "multiple_choice"
             },
             {
-              "id": "u1-q05-02",
-              "type": "single_choice",
-              "question": "Jeûne prolongé :",
+              "correctAnswers": [0],
+              "explanation": "Glycogenolyse et néoglucogenèse maintiennent glucose.",
+              "id": "q2",
               "options": [
                 "Glucagon et cortisol mobilisent réserves",
                 "Insuline maximale",
                 "Stockage glycogène accru",
                 "Arrêt hépatique total"
               ],
-              "correctAnswers": [0],
-              "explanation": "Glycogenolyse et néoglucogenèse maintiennent glucose."
+              "question": "Jeûne prolongé :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q05-03",
-              "type": "single_choice",
-              "question": "Cellules cibles insuline :",
+              "correctAnswers": [0],
+              "explanation": "Récepteurs insuline permettent entrée GLUT4 muscle/adipose.",
+              "id": "q3",
               "options": [
                 "Muscle et foie entre autres",
                 "Uniquement neurones",
                 "Globules rouges seuls",
                 "Kératinocytes seuls"
               ],
-              "correctAnswers": [0],
-              "explanation": "Récepteurs insuline permettent entrée GLUT4 muscle/adipose."
+              "question": "Cellules cibles insuline :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q05-04",
-              "type": "single_choice",
-              "question": "HbA1c reflète :",
+              "correctAnswers": [0],
+              "explanation": "Glycation hémoglobine : marqueur long terme.",
+              "id": "q4",
               "options": [
                 "Glycémie moyenne sur ~3 mois",
                 "Glycémie instantanée seule",
                 "Pression artérielle",
                 "pH sanguin"
               ],
-              "correctAnswers": [0],
-              "explanation": "Glycation hémoglobine : marqueur long terme."
+              "question": "HbA1c reflète :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q05-05",
-              "type": "single_choice",
-              "question": "Diabète type 2 :",
+              "correctAnswers": [0],
+              "explanation": "Insuline parfois élevée mais efficacité diminuée.",
+              "id": "q5",
               "options": [
                 "Résistance périphérique à l'insuline fréquente",
                 "Absence totale d'insuline d'emblée",
                 "Maladie virale aiguë",
                 "Carence en glucagon obligatoire"
               ],
-              "correctAnswers": [0],
-              "explanation": "Insuline parfois élevée mais efficacité diminuée."
+              "question": "Diabète type 2 :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q05-06",
-              "type": "single_choice",
-              "question": "Hypoglycémie :",
+              "correctAnswers": [0],
+              "explanation": "Cerveau dépend du glucose ; manque = signes neuro.",
+              "id": "q6",
               "options": [
                 "Peut causer tremblements et confusion",
                 "Sans symptômes neurologiques",
                 "Augmente toujours glycogène",
                 "Effet bénéfique systématique"
               ],
-              "correctAnswers": [0],
-              "explanation": "Cerveau dépend du glucose ; manque = signes neuro."
+              "question": "Hypoglycémie :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q05-07",
-              "type": "single_choice",
-              "question": "Glycogène musculaire :",
+              "correctAnswers": [0],
+              "explanation": "Muscle manque glucose-6-phosphatase pour export massif.",
+              "id": "q7",
               "options": [
                 "Alimente muscle localement",
                 "Libère glucose directement dans sang abondamment",
                 "Stocké dans rein",
                 "Remplacé par urée"
               ],
-              "correctAnswers": [0],
-              "explanation": "Muscle manque glucose-6-phosphatase pour export massif."
+              "question": "Glycogène musculaire :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q05-08",
-              "type": "single_choice",
-              "question": "Récepteurs glucagon :",
+              "correctAnswers": [0],
+              "explanation": "Glucagon agit hépatique pour libérer glucose.",
+              "id": "q8",
               "options": [
                 "Foie surtout",
                 "Globules rouges",
                 "Peau",
                 "Cartilage"
               ],
-              "correctAnswers": [0],
-              "explanation": "Glucagon agit hépatique pour libérer glucose."
+              "question": "Récepteurs glucagon :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q05-09",
-              "type": "single_choice",
-              "question": "Insuline et lipides :",
+              "correctAnswers": [0],
+              "explanation": "État fédéré : lipogenèse et captation triglycérides.",
+              "id": "q9",
               "options": [
                 "Insuline favorise stockage lipidique",
                 "Insuline mobilise toujours acides gras",
                 "Sans effet adipose",
                 "Bloque digestion"
               ],
-              "correctAnswers": [0],
-              "explanation": "État fédéré : lipogenèse et captation triglycérides."
+              "question": "Insuline et lipides :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q05-10",
-              "type": "single_choice",
-              "question": "Régulation glycémie intègre :",
+              "correctAnswers": [0],
+              "explanation": "Voies humorale et nerveuse coordonnées.",
+              "id": "q10",
               "options": [
                 "Système nerveux et endocrinien",
                 "Uniquement comportement alimentaire",
                 "Seulement rein",
                 "Photosynthèse"
               ],
-              "correctAnswers": [0],
-              "explanation": "Voies humorale et nerveuse coordonnées."
+              "question": "Régulation glycémie intègre :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Régulation glucidique"
         },
         {
           "id": "q06",
-          "order": 6,
-          "title": "Rein et équilibre hydrique",
           "questions": [
             {
-              "id": "u1-q06-01",
-              "type": "multiple_choice",
-              "question": "Néphron :",
+              "correctAnswers": [0, 1],
+              "explanation": "Unité fonctionnelle : filtration puis réabsorption/sécrétion.",
+              "id": "q1",
               "options": [
                 "Glomérule filtre le plasma",
                 "Tubule modifie la composition de l'urine",
                 "Synthèse d'insuline",
                 "Production d'hémoglobine"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Unité fonctionnelle : filtration puis réabsorption/sécrétion."
+              "question": "Néphron :",
+              "type": "multiple_choice"
             },
             {
-              "id": "u1-q06-02",
-              "type": "single_choice",
-              "question": "Filtration glomérulaire dépend de :",
+              "correctAnswers": [0],
+              "explanation": "Pression hydrostatique pousse fluide dans capsule.",
+              "id": "q2",
               "options": [
                 "Pression artérielle et perméabilité",
                 "Lumière solaire",
                 "Acétylcholine synaptique",
                 "Mitose ovarienne"
               ],
-              "correctAnswers": [0],
-              "explanation": "Pression hydrostatique pousse fluide dans capsule."
+              "question": "Filtration glomérulaire dépend de :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q06-03",
-              "type": "single_choice",
-              "question": "Réabsorption d'eau medullaire :",
+              "correctAnswers": [0],
+              "explanation": "Gradient osmotique médullaire + ADR : urine hypertonique.",
+              "id": "q3",
               "options": [
                 "Concentration urinaire",
                 "Dilution systématique",
                 "Arrêt ADR",
                 "Sans osmolarité"
               ],
-              "correctAnswers": [0],
-              "explanation": "Gradient osmotique médullaire + ADR : urine hypertonique."
+              "question": "Réabsorption d'eau medullaire :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q06-04",
-              "type": "single_choice",
-              "question": "Déshydratation :",
+              "correctAnswers": [0],
+              "explanation": "Conservation eau : soif et rétention.",
+              "id": "q4",
               "options": [
                 "ADR augmente, urine concentrée",
                 "Diurèse abondante diluée",
                 "Sans soif",
                 "Glycémie nulle"
               ],
-              "correctAnswers": [0],
-              "explanation": "Conservation eau : soif et rétention."
+              "question": "Déshydratation :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q06-05",
-              "type": "single_choice",
-              "question": "Aldostérone :",
+              "correctAnswers": [0],
+              "explanation": "Minéralocorticoïde : sodium et volume plasmatique.",
+              "id": "q5",
               "options": [
                 "Réabsorption Na+ distal",
                 "Perte massive K+ sans effet Na",
                 "Hormone thyroïdienne",
                 "Neurotransmetteur"
               ],
-              "correctAnswers": [0],
-              "explanation": "Minéralocorticoïde : sodium et volume plasmatique."
+              "question": "Aldostérone :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q06-06",
-              "type": "single_choice",
-              "question": "Clearance rénale mesure :",
+              "correctAnswers": [0],
+              "explanation": "Volume plasma totalement épuré par unité de temps.",
+              "id": "q6",
               "options": [
                 "Efficacité d'élimination d'une substance",
                 "Vitesse PA axonale",
                 "Température hypothalamique",
                 "Fréquence respiratoire seule"
               ],
-              "correctAnswers": [0],
-              "explanation": "Volume plasma totalement épuré par unité de temps."
+              "question": "Clearance rénale mesure :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q06-07",
-              "type": "single_choice",
-              "question": "Insuffisance rénale :",
+              "correctAnswers": [0],
+              "explanation": "Urée, créatinine s'accumulent ; équilibres perturbés.",
+              "id": "q7",
               "options": [
                 "Accumulation déchets azotés",
                 "Hyperfiltration bénigne sans effet",
                 "Excès d'insuline seul",
                 "Vision double"
               ],
-              "correctAnswers": [0],
-              "explanation": "Urée, créatinine s'accumulent ; équilibres perturbés."
+              "question": "Insuffisance rénale :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q06-08",
-              "type": "single_choice",
-              "question": "pH urinaire ajusté par :",
+              "correctAnswers": [0],
+              "explanation": "Rein complète régulation acido-basique avec poumons.",
+              "id": "q8",
               "options": [
                 "Sécrétion H+ et tampons tubulaires",
                 "Uniquement poumons sans rein",
                 "Glycogène",
                 "Myéline"
               ],
-              "correctAnswers": [0],
-              "explanation": "Rein complète régulation acido-basique avec poumons."
+              "question": "pH urinaire ajusté par :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q06-09",
-              "type": "single_choice",
-              "question": "Diurèse osmotique :",
+              "correctAnswers": [0],
+              "explanation": "Glycosurie diabétique tire l'eau (polyurie).",
+              "id": "q9",
               "options": [
                 "Glucose tubulaire en excès entraine eau",
                 "Sans eau dans urine",
                 "ADR maximal",
                 "Filtration nulle"
               ],
-              "correctAnswers": [0],
-              "explanation": "Glycosurie diabétique tire l'eau (polyurie)."
+              "question": "Diurèse osmotique :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q06-10",
-              "type": "single_choice",
-              "question": "Barorécepteurs vs osmorécepteurs :",
+              "correctAnswers": [0],
+              "explanation": "Volumes/pression et osmolarité : signaux distincts.",
+              "id": "q10",
               "options": [
                 "Pression vs concentration solutés",
                 "Identiques",
                 "Uniquement rétine",
                 "Capteurs gustatifs"
               ],
-              "correctAnswers": [0],
-              "explanation": "Volumes/pression et osmolarité : signaux distincts."
+              "question": "Barorécepteurs vs osmorécepteurs :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Rein et équilibre hydrique"
         },
         {
           "id": "q07",
-          "order": 7,
-          "title": "Pression artérielle",
           "questions": [
             {
-              "id": "u1-q07-01",
-              "type": "multiple_choice",
-              "question": "Facteurs influençant PA :",
+              "correctAnswers": [0, 1],
+              "explanation": "PA ≈ débit × résistance ; volémie compte.",
+              "id": "q1",
               "options": [
                 "Débit cardiaque et résistance vasculaire",
                 "Volume sanguin",
                 "Couleur des yeux",
                 "Nombre de cils"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "PA ≈ débit × résistance ; volémie compte."
+              "question": "Facteurs influençant PA :",
+              "type": "multiple_choice"
             },
             {
-              "id": "u1-q07-02",
-              "type": "single_choice",
-              "question": "Hypertension chronique :",
+              "correctAnswers": [0],
+              "explanation": "Endommage vaisseaux et cœur sur le long terme.",
+              "id": "q2",
               "options": [
                 "Facteur de risque cardiovasculaire",
                 "Sans effet vasculaire",
                 "Baisse résistance permanente",
                 "Guérison spontanée garantie"
               ],
-              "correctAnswers": [0],
-              "explanation": "Endommage vaisseaux et cœur sur le long terme."
+              "question": "Hypertension chronique :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q07-03",
-              "type": "single_choice",
-              "question": "Rénine–angiotensine :",
+              "correctAnswers": [0],
+              "explanation": "Angiotensine II puissant vasopresseur.",
+              "id": "q3",
               "options": [
                 "Vasoconstriction et rétention Na/eau",
                 "Baisse pression systématique",
                 "Hormone pancréatique",
                 "Neurotransmetteur GABA"
               ],
-              "correctAnswers": [0],
-              "explanation": "Angiotensine II puissant vasopresseur."
+              "question": "Rénine–angiotensine :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q07-04",
-              "type": "single_choice",
-              "question": "Exercise modéré immédiat :",
+              "correctAnswers": [0],
+              "explanation": "Adaptation normale ; retour au repos ensuite.",
+              "id": "q4",
               "options": [
                 "Augmente PA transitoirement",
                 "Arrête cœur",
                 "Sans modification débit",
                 "Diminue toujours volémie"
               ],
-              "correctAnswers": [0],
-              "explanation": "Adaptation normale ; retour au repos ensuite."
+              "question": "Exercise modéré immédiat :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q07-05",
-              "type": "single_choice",
-              "question": "Orthostatisme :",
+              "correctAnswers": [0],
+              "explanation": "Baroréflexes évitent malaise en levant.",
+              "id": "q5",
               "options": [
                 "Ajustement rapide à la position debout",
                 "Sans baroréflexe",
                 "Hypotension bénigne impossible",
                 "Glycémie contrôlée"
               ],
-              "correctAnswers": [0],
-              "explanation": "Baroréflexes évitent malaise en levant."
+              "question": "Orthostatisme :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q07-06",
-              "type": "single_choice",
-              "question": "Capillaires :",
+              "correctAnswers": [0],
+              "explanation": "Pression et diffusion au niveau tissulaire.",
+              "id": "q6",
               "options": [
                 "Échanges nutriments et O2",
                 "Conduction saltatoire",
                 "Synthèse insuline",
                 "Production urine finale"
               ],
-              "correctAnswers": [0],
-              "explanation": "Pression et diffusion au niveau tissulaire."
+              "question": "Capillaires :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q07-07",
-              "type": "single_choice",
-              "question": "Vasodilatation locale :",
+              "correctAnswers": [0],
+              "explanation": "Muscle actif libère vasodilatateurs (ex. CO2).",
+              "id": "q7",
               "options": [
                 "Augmente apport sanguin tissu actif",
                 "Ferme artère",
                 "Sans métabolisme",
                 "Bloque O2"
               ],
-              "correctAnswers": [0],
-              "explanation": "Muscle actif libère vasodilatateurs (ex. CO2)."
+              "question": "Vasodilatation locale :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q07-08",
-              "type": "single_choice",
-              "question": "Sel excessif chronique :",
+              "correctAnswers": [0],
+              "explanation": "Na+ et volume influencent pression chez sensibles.",
+              "id": "q8",
               "options": [
                 "Peut favoriser rétention et HTA",
                 "Sans sodium plasmatique",
                 "Diminue aldostérone toujours",
                 "Traite hypotension"
               ],
-              "correctAnswers": [0],
-              "explanation": "Na+ et volume influencent pression chez sensibles."
+              "question": "Sel excessif chronique :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q07-09",
-              "type": "single_choice",
-              "question": "Cœur pompe :",
+              "correctAnswers": [0],
+              "explanation": "Double circuit : pulmonaire puis systémique.",
+              "id": "q9",
               "options": [
                 "Sang vers circulation systémique et pulmonaire",
                 "Lymph uniquement",
                 "Bile",
                 "Air alvéolaire"
               ],
-              "correctAnswers": [0],
-              "explanation": "Double circuit : pulmonaire puis systémique."
+              "question": "Cœur pompe :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q07-10",
-              "type": "single_choice",
-              "question": "Mesure PA au bras :",
+              "correctAnswers": [0],
+              "explanation": "Systole max / diastole min lors du cycle cardiaque.",
+              "id": "q10",
               "options": [
                 "Systolique/diastolique en mmHg",
                 "Température °C",
                 "Glycémie g/L",
                 "pH urinaire"
               ],
-              "correctAnswers": [0],
-              "explanation": "Systole max / diastole min lors du cycle cardiaque."
+              "question": "Mesure PA au bras :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Pression artérielle"
         },
         {
           "id": "q08",
-          "order": 8,
-          "title": "Respiration et pH",
           "questions": [
             {
-              "id": "u1-q08-01",
-              "type": "multiple_choice",
-              "question": "Régulation respiratoire :",
+              "correctAnswers": [0, 1],
+              "explanation": "Bulbe intègre ; alvéoles réalisent O2/CO2.",
+              "id": "q1",
               "options": [
                 "Centres bulbaires sensibles CO2/pH",
                 "Échanges gazeux alvéolaires",
                 "Synthèse ADN mitochondrial",
                 "Photosynthèse"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Bulbe intègre ; alvéoles réalisent O2/CO2."
+              "question": "Régulation respiratoire :",
+              "type": "multiple_choice"
             },
             {
-              "id": "u1-q08-02",
-              "type": "single_choice",
-              "question": "Hypercapnie stimule :",
+              "correctAnswers": [0],
+              "explanation": "CO2 ↑ → chute pH → chemorecepteurs → inspiration.",
+              "id": "q2",
               "options": [
                 "Ventilation accrue",
                 "Apnée prolongée",
                 "Baisse fréquence",
                 "Fermeture glotte permanente"
               ],
-              "correctAnswers": [0],
-              "explanation": "CO2 ↑ → chute pH → chemorecepteurs → inspiration."
+              "question": "Hypercapnie stimule :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q08-03",
-              "type": "single_choice",
-              "question": "Hémoglobine transporte :",
+              "correctAnswers": [0],
+              "explanation": "Oxyhémoglobine ; CO2 aussi en bicarbonate plasmatique.",
+              "id": "q3",
               "options": [
                 "O2 et partie CO2",
                 "Uniquement glucose",
                 "Insuline",
                 "Urée"
               ],
-              "correctAnswers": [0],
-              "explanation": "Oxyhémoglobine ; CO2 aussi en bicarbonate plasmatique."
+              "question": "Hémoglobine transporte :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q08-04",
-              "type": "single_choice",
-              "question": "Acidose métabolique :",
+              "correctAnswers": [0],
+              "explanation": "Poumons éliminent CO2 ; rein excrète H+.",
+              "id": "q4",
               "options": [
                 "Compensation ventilatoire hyperventilation",
                 "Sans rôle rénal",
                 "pH toujours alcalin",
                 "Arrêt respiration"
               ],
-              "correctAnswers": [0],
-              "explanation": "Poumons éliminent CO2 ; rein excrète H+."
+              "question": "Acidose métabolique :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q08-05",
-              "type": "single_choice",
-              "question": "Oxygénation tissulaire dépend :",
+              "correctAnswers": [0],
+              "explanation": "Perfusion et gradient partial O2.",
+              "id": "q5",
               "options": [
                 "Débit sanguin et diffusion",
                 "Couleur peau seule",
                 "Glycogène hépatique",
                 "Mitose"
               ],
-              "correctAnswers": [0],
-              "explanation": "Perfusion et gradient partial O2."
+              "question": "Oxygénation tissulaire dépend :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q08-06",
-              "type": "single_choice",
-              "question": "SpO2 mesure :",
+              "correctAnswers": [0],
+              "explanation": "Oxymétrie optique non invasive.",
+              "id": "q6",
               "options": [
                 "Saturation hémoglobine en O2",
                 "Pression artérielle",
                 "Glucagon",
                 "Température"
               ],
-              "correctAnswers": [0],
-              "explanation": "Oxymétrie optique non invasive."
+              "question": "SpO2 mesure :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q08-07",
-              "type": "single_choice",
-              "question": "Hypoxie chronique montagne :",
+              "correctAnswers": [0],
+              "explanation": "EPO augmente globules rouges.",
+              "id": "q7",
               "options": [
                 "Polycythémie compensatrice possible",
                 "Sans adaptation",
                 "Arrêt EPO",
                 "Glycémie nulle"
               ],
-              "correctAnswers": [0],
-              "explanation": "EPO augmente globules rouges."
+              "question": "Hypoxie chronique montagne :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q08-08",
-              "type": "single_choice",
-              "question": "Dialyse remplace :",
+              "correctAnswers": [0],
+              "explanation": "Échange artificiel si insuffisance rénale.",
+              "id": "q8",
               "options": [
                 "Fonction rénale d'épuration",
                 "Poumon entier",
                 "Cervelet",
                 "Rétine"
               ],
-              "correctAnswers": [0],
-              "explanation": "Échange artificiel si insuffisance rénale."
+              "question": "Dialyse remplace :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q08-09",
-              "type": "single_choice",
-              "question": "Bicarbonate plasmatique :",
+              "correctAnswers": [0],
+              "explanation": "Système HCO3-/CO2 avec poumons.",
+              "id": "q9",
               "options": [
                 "Tampon acido-basique",
                 "Neurotransmetteur",
                 "Hormone stéroïdienne",
                 "Myéline"
               ],
-              "correctAnswers": [0],
-              "explanation": "Système HCO3-/CO2 avec poumons."
+              "question": "Bicarbonate plasmatique :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q08-10",
-              "type": "single_choice",
-              "question": "Apnée du sommeil :",
+              "correctAnswers": [0],
+              "explanation": "Hypoxies répétées : risques cardio métaboliques.",
+              "id": "q10",
               "options": [
                 "Perturbations respiration nocturne et O2",
                 "Augmente toujours PA basse",
                 "Sans effet cardiovasculaire",
                 "Guérison par jeûne"
               ],
-              "correctAnswers": [0],
-              "explanation": "Hypoxies répétées : risques cardio métaboliques."
+              "question": "Apnée du sommeil :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Respiration et pH"
         },
         {
           "id": "q09",
-          "order": 9,
-          "title": "Calcium et os",
           "questions": [
             {
-              "id": "u1-q09-01",
-              "type": "multiple_choice",
-              "question": "Calcium plasmatique régulé par :",
+              "correctAnswers": [0, 1],
+              "explanation": "PTH ↑ calcémie ; calcitonine ↓ ; vitamine D aussi.",
+              "id": "q1",
               "options": [
                 "Parathormone (PTH)",
                 "Calcitonine",
                 "Insuline seule",
                 "Hémoglobine"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "PTH ↑ calcémie ; calcitonine ↓ ; vitamine D aussi."
+              "question": "Calcium plasmatique régulé par :",
+              "type": "multiple_choice"
             },
             {
-              "id": "u1-q09-02",
-              "type": "single_choice",
-              "question": "PTH agit sur :",
+              "correctAnswers": [0],
+              "explanation": "Resorption osseuse, réabsorption Ca, activation vit D.",
+              "id": "q2",
               "options": [
                 "Os, rein et vitamine D",
                 "Rétine uniquement",
                 "Muscle lisse seul",
                 "Peau"
               ],
-              "correctAnswers": [0],
-              "explanation": "Resorption osseuse, réabsorption Ca, activation vit D."
+              "question": "PTH agit sur :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q09-03",
-              "type": "single_choice",
-              "question": "Spasme tétanique sévère peut lier :",
+              "correctAnswers": [0],
+              "explanation": "Ca2+ stabilise excitabilité neuromusculaire.",
+              "id": "q3",
               "options": [
                 "Hypocalcémie",
                 "Hypercalcémie bénigne",
                 "Excès insuline",
                 "Hypercapnie seule"
               ],
-              "correctAnswers": [0],
-              "explanation": "Ca2+ stabilise excitabilité neuromusculaire."
+              "question": "Spasme tétanique sévère peut lier :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q09-04",
-              "type": "single_choice",
-              "question": "Vitamine D :",
+              "correctAnswers": [0],
+              "explanation": "Forme active favorise calcémie.",
+              "id": "q4",
               "options": [
                 "Augmente absorption intestinale Ca",
                 "Bloque PTH",
                 "Sans os",
                 "Neurotransmetteur"
               ],
-              "correctAnswers": [0],
-              "explanation": "Forme active favorise calcémie."
+              "question": "Vitamine D :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q09-05",
-              "type": "single_choice",
-              "question": "Ostéoporose :",
+              "correctAnswers": [0],
+              "explanation": "Résorption/remodelage déséquilibrés.",
+              "id": "q5",
               "options": [
                 "Fragilité osseuse",
                 "Excès masse osseuse",
                 "Maladie rénale aiguë",
                 "Anémie"
               ],
-              "correctAnswers": [0],
-              "explanation": "Résorption/remodelage déséquilibrés."
+              "question": "Ostéoporose :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q09-06",
-              "type": "single_choice",
-              "question": "Ostéoblastes :",
+              "correctAnswers": [0],
+              "explanation": "Ostéoclastes résorbent ; ostéoblastes construisent.",
+              "id": "q6",
               "options": [
                 "Formation matrice osseuse",
                 "Résorption uniquement",
                 "Globules rouges",
                 "Neurones"
               ],
-              "correctAnswers": [0],
-              "explanation": "Ostéoclastes résorbent ; ostéoblastes construisent."
+              "question": "Ostéoblastes :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q09-07",
-              "type": "single_choice",
-              "question": "Hyperparathyroïdie :",
+              "correctAnswers": [0],
+              "explanation": "Adénome parathyroïdien : PTH excessif.",
+              "id": "q7",
               "options": [
                 "Hypercalcémie possible",
                 "Calcémie toujours basse",
                 "Sans PTH",
                 "Diabète type 1"
               ],
-              "correctAnswers": [0],
-              "explanation": "Adénome parathyroïdien : PTH excessif."
+              "question": "Hyperparathyroïdie :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q09-08",
-              "type": "single_choice",
-              "question": "Phosphore et Ca :",
+              "correctAnswers": [0],
+              "explanation": "PTH modifie aussi phosphate urinaire.",
+              "id": "q8",
               "options": [
                 "Interactions rénal-osseuses",
                 "Sans lien",
                 "Uniquement plantes",
                 "Photosynthèse"
               ],
-              "correctAnswers": [0],
-              "explanation": "PTH modifie aussi phosphate urinaire."
+              "question": "Phosphore et Ca :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q09-09",
-              "type": "single_choice",
-              "question": "Croissance pubertaire os :",
+              "correctAnswers": [0],
+              "explanation": "Pic velocity ; fusion cartilages de croissance.",
+              "id": "q9",
               "options": [
                 "Hormones sexuelles et GH",
                 "Uniquement thyroxine",
                 "Sans remodelage",
                 "Arrêt métabolisme"
               ],
-              "correctAnswers": [0],
-              "explanation": "Pic velocity ; fusion cartilages de croissance."
+              "question": "Croissance pubertaire os :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q09-10",
-              "type": "single_choice",
-              "question": "Capteurs calcémiques :",
+              "correctAnswers": [0],
+              "explanation": "Parathyroïdes sécrètent PTH si Ca bas.",
+              "id": "q10",
               "options": [
                 "Parathyroïdes et C cells",
                 "Bulbe respiratoire",
                 "Glomérule seul",
                 "Cône rétinien"
               ],
-              "correctAnswers": [0],
-              "explanation": "Parathyroïdes sécrètent PTH si Ca bas."
+              "question": "Capteurs calcémiques :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Calcium et os"
         },
         {
           "id": "q10",
-          "order": 10,
-          "title": "Intégration des régulations",
           "questions": [
             {
-              "id": "u1-q10-01",
-              "type": "multiple_choice",
-              "question": "Stress aigu mobilise :",
+              "correctAnswers": [0, 1],
+              "explanation": "Axe sympatho-médullaire : PA, FC, glycémie.",
+              "id": "q1",
               "options": [
                 "SN sympathique",
                 "Catécholamines surrénales",
                 "Insuline dominante immédiate",
                 "Repos digestif inverse seulement"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Axe sympatho-médullaire : PA, FC, glycémie."
+              "question": "Stress aigu mobilise :",
+              "type": "multiple_choice"
             },
             {
-              "id": "u1-q10-02",
-              "type": "single_choice",
-              "question": "Cortisol :",
+              "correctAnswers": [0],
+              "explanation": "Surrénale cortex : métabolisme glucides et stress.",
+              "id": "q2",
               "options": [
                 "Glucocorticoïde anti-inflammatoire",
                 "Minéralocorticoïde pur",
                 "Neurotransmetteur",
                 "Enzyme rénale"
               ],
-              "correctAnswers": [0],
-              "explanation": "Surrénale cortex : métabolisme glucides et stress."
+              "question": "Cortisol :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q10-03",
-              "type": "single_choice",
-              "question": "Feedback croisé insuline-glucagon :",
+              "correctAnswers": [0],
+              "explanation": "Antagonistes complémentaires.",
+              "id": "q3",
               "options": [
                 "Opposés pour stabiliser glycémie",
                 "Identiques",
                 "Sans pancréas",
                 "Uniquement cervelet"
               ],
-              "correctAnswers": [0],
-              "explanation": "Antagonistes complémentaires."
+              "question": "Feedback croisé insuline-glucagon :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q10-04",
-              "type": "single_choice",
-              "question": "Circadian hormones :",
+              "correctAnswers": [0],
+              "explanation": "Horloge hypothalamique influence sécrétions.",
+              "id": "q4",
               "options": [
                 "Rythme nycthéméral cortisol",
                 "Sans variation 24 h",
                 "Uniquement lumière rétine seule pour tout",
                 "Fixées à la naissance"
               ],
-              "correctAnswers": [0],
-              "explanation": "Horloge hypothalamique influence sécrétions."
+              "question": "Circadian hormones :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q10-05",
-              "type": "single_choice",
-              "question": "Douleur aiguë :",
+              "correctAnswers": [0],
+              "explanation": "Voies nociceptives → intégration → effecteurs.",
+              "id": "q5",
               "options": [
                 "Active réponses autonomes",
                 "Sans message nerveux",
                 "Bloque respiration",
                 "Diminue PA toujours"
               ],
-              "correctAnswers": [0],
-              "explanation": "Voies nociceptives → intégration → effecteurs."
+              "question": "Douleur aiguë :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q10-06",
-              "type": "single_choice",
-              "question": "Inflammation locale :",
+              "correctAnswers": [0],
+              "explanation": "Histamine, prostaglandines : vasodilatation.",
+              "id": "q6",
               "options": [
                 "Rougeur chaleur via vasoactive",
                 "Refroidissement systématique",
                 "Sans médiateurs",
                 "Glycémie fixe"
               ],
-              "correctAnswers": [0],
-              "explanation": "Histamine, prostaglandines : vasodilatation."
+              "question": "Inflammation locale :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q10-07",
-              "type": "single_choice",
-              "question": "Grossesse :",
+              "correctAnswers": [0],
+              "explanation": "Volume plasmatique ↑ ; hormones placentaires.",
+              "id": "q7",
               "options": [
                 "Adaptations cardiovasculaires et hormonales",
                 "Sans modification volémie",
                 "Arrêt rein",
                 "Sans placenta"
               ],
-              "correctAnswers": [0],
-              "explanation": "Volume plasmatique ↑ ; hormones placentaires."
+              "question": "Grossesse :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q10-08",
-              "type": "single_choice",
-              "question": "Vieillissement régulations :",
+              "correctAnswers": [0],
+              "explanation": "Ex. thermorégulation moins efficace chez sujet âgé.",
+              "id": "q8",
               "options": [
                 "Sensibilité récepteurs peut diminuer",
                 "Perfection constante",
                 "Sans effet thermique",
                 "Arrêt homéostasie"
               ],
-              "correctAnswers": [0],
-              "explanation": "Ex. thermorégulation moins efficace chez sujet âgé."
+              "question": "Vieillissement régulations :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q10-09",
-              "type": "single_choice",
-              "question": "EMI (électrolytes) :",
+              "correctAnswers": [0],
+              "explanation": "Potentiel de repos dépend gradients ioniques.",
+              "id": "q9",
               "options": [
                 "Na K Ca essentiels excitabilité",
                 "Sans neurones",
                 "Uniquement plantes",
                 "Remplacent O2"
               ],
-              "correctAnswers": [0],
-              "explanation": "Potentiel de repos dépend gradients ioniques."
+              "question": "EMI (électrolytes) :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q10-10",
-              "type": "single_choice",
-              "question": "Objectif commun des systèmes de régulation :",
+              "correctAnswers": [0],
+              "explanation": "Homéostasie sert performance et survie.",
+              "id": "q10",
               "options": [
                 "Maintenir fonctionnement cellulaire optimal",
                 "Stopper métabolisme",
                 "Produire urine pure eau",
                 "Synthèse ADN seule"
               ],
-              "correctAnswers": [0],
-              "explanation": "Homéostasie sert performance et survie."
+              "question": "Objectif commun des systèmes de régulation :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Intégration des régulations"
         }
-      ]
+      ],
+      "title": "Systèmes de régulation"
     },
     {
       "id": "u2",
       "order": 2,
-      "title": "Comportements",
       "quizzes": [
         {
           "id": "q01",
-          "order": 1,
-          "title": "Comportements innés et acquis",
           "questions": [
             {
-              "id": "u2-q01-01",
-              "type": "multiple_choice",
-              "question": "Comportement inné :",
+              "correctAnswers": [0, 1],
+              "explanation": "Inné = programmé ; expression peut varier avec environnement.",
+              "id": "q1",
               "options": [
                 "Présent sans apprentissage préalable",
                 "Sous contrôle génétique partiel",
                 "Toujours modifiable uniquement par mutation",
                 "Identique chez tous les individus sans variation"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Inné = programmé ; expression peut varier avec environnement."
+              "question": "Comportement inné :",
+              "type": "multiple_choice"
             },
             {
-              "id": "u2-q01-02",
-              "type": "single_choice",
-              "question": "Comportement acquis :",
+              "correctAnswers": [0],
+              "explanation": "Conditionnement, imitation, essai-erreur.",
+              "id": "q2",
               "options": [
                 "Résulte d'expérience et apprentissage",
                 "Strictement codé ADN sans plasticité",
                 "Absent chez l'humain",
                 "Uniquement réflexe myotatique"
               ],
-              "correctAnswers": [0],
-              "explanation": "Conditionnement, imitation, essai-erreur."
+              "question": "Comportement acquis :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q01-03",
-              "type": "single_choice",
-              "question": "Réflexe arc-réflexe est :",
+              "correctAnswers": [0],
+              "explanation": "Voie courte moelle : stimulus-réponse automatique.",
+              "id": "q3",
               "options": [
                 "Inné et rapide",
                 "Appris lentement",
                 "Sans neurones",
                 "Volontaire cortex"
               ],
-              "correctAnswers": [0],
-              "explanation": "Voie courte moelle : stimulus-réponse automatique."
+              "question": "Réflexe arc-réflexe est :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q01-04",
-              "type": "single_choice",
-              "question": "Imprégnation filiale :",
+              "correctAnswers": [0],
+              "explanation": "Exemple comportement inné avec période critique.",
+              "id": "q4",
               "options": [
                 "Fenêtre sensible chez certains oiseaux",
                 "Apprentissage langue adulte",
                 "Diabète",
                 "Thermorégulation"
               ],
-              "correctAnswers": [0],
-              "explanation": "Exemple comportement inné avec période critique."
+              "question": "Imprégnation filiale :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q01-05",
-              "type": "single_choice",
-              "question": "Habituation :",
+              "correctAnswers": [0],
+              "explanation": "Forme simple de plasticité non associative.",
+              "id": "q5",
               "options": [
                 "Diminution réponse à stimulus répété neutre",
                 "Renforcement systématique",
                 "Extinction immédiate sans répétition",
                 "Maladie auto-immune"
               ],
-              "correctAnswers": [0],
-              "explanation": "Forme simple de plasticité non associative."
+              "question": "Habituation :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q01-06",
-              "type": "single_choice",
-              "question": "Conditionnement pavlovien associe :",
+              "correctAnswers": [0],
+              "explanation": "Stimulus conditionnel déclenche réponse apprise.",
+              "id": "q6",
               "options": [
                 "Stimulus neutre et stimulus inconditionnel",
                 "Deux réflexes volontaires",
                 "Glycémie et insuline",
                 "Filtration rénale"
               ],
-              "correctAnswers": [0],
-              "explanation": "Stimulus conditionnel déclenche réponse apprise."
+              "question": "Conditionnement pavlovien associe :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q01-07",
-              "type": "single_choice",
-              "question": "Conditionnement opérant :",
+              "correctAnswers": [0],
+              "explanation": "Skinner : renforcement/punition façonnent comportement.",
+              "id": "q7",
               "options": [
                 "Conséquence modifie fréquence acte",
                 "Sans renforcement",
                 "Uniquement inné",
                 "Sans cortex"
               ],
-              "correctAnswers": [0],
-              "explanation": "Skinner : renforcement/punition façonnent comportement."
+              "question": "Conditionnement opérant :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q01-08",
-              "type": "single_choice",
-              "question": "Langage humain combine :",
+              "correctAnswers": [0],
+              "explanation": "Fondations cérébrales + apprentissage social.",
+              "id": "q8",
               "options": [
                 "Inné (capacité) et acquis (lexique)",
                 "100 % inné phonétique complet",
                 "Sans aire de Broca",
                 "Uniquement réflexe"
               ],
-              "correctAnswers": [0],
-              "explanation": "Fondations cérébrales + apprentissage social."
+              "question": "Langage humain combine :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q01-09",
-              "type": "single_choice",
-              "question": "Migration animale :",
+              "correctAnswers": [0],
+              "explanation": "Horloge interne, géomagnétisme selon espèces.",
+              "id": "q9",
               "options": [
                 "Comportement avec composante innée",
                 "Purement appris chez tous sans gènes",
                 "Sans navigation",
                 "Humaine identique oiseaux"
               ],
-              "correctAnswers": [0],
-              "explanation": "Horloge interne, géomagnétisme selon espèces."
+              "question": "Migration animale :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q01-10",
-              "type": "single_choice",
-              "question": "Plasticité comportementale :",
+              "correctAnswers": [0],
+              "explanation": "Cerveau modifie circuits selon expériences.",
+              "id": "q10",
               "options": [
                 "Permet adaptation environnement",
                 "Impossible après enfance totale",
                 "Sans synapses",
                 "Remplace homéostasie"
               ],
-              "correctAnswers": [0],
-              "explanation": "Cerveau modifie circuits selon expériences."
+              "question": "Plasticité comportementale :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Comportements innés et acquis"
         },
         {
           "id": "q02",
-          "order": 2,
-          "title": "Cerveau et comportement",
           "questions": [
             {
-              "id": "u2-q02-01",
-              "type": "multiple_choice",
-              "question": "Cortex cérébral :",
+              "correctAnswers": [0, 1],
+              "explanation": "Aires associatives et motrices supérieures.",
+              "id": "q1",
               "options": [
                 "Plansification et langage",
                 "Intégration sensorielle consciente",
                 "Synthèse bile hépatique",
                 "Filtration glomérulaire"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Aires associatives et motrices supérieures."
+              "question": "Cortex cérébral :",
+              "type": "multiple_choice"
             },
             {
-              "id": "u2-q02-02",
-              "type": "single_choice",
-              "question": "Aire de Broca :",
+              "correctAnswers": [0],
+              "explanation": "Lésion → aphasie motrice.",
+              "id": "q2",
               "options": [
                 "Production langage",
                 "Vision couleurs",
                 "Équilibre seul",
                 "Sécrétion ADR"
               ],
-              "correctAnswers": [0],
-              "explanation": "Lésion → aphasie motrice."
+              "question": "Aire de Broca :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q02-03",
-              "type": "single_choice",
-              "question": "Aire de Wernicke :",
+              "correctAnswers": [0],
+              "explanation": "Lésion → aphasie de réception.",
+              "id": "q3",
               "options": [
                 "Compréhension langage",
                 "Contrôle pupille",
                 "Digestion",
                 "Myéline"
               ],
-              "correctAnswers": [0],
-              "explanation": "Lésion → aphasie de réception."
+              "question": "Aire de Wernicke :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q02-04",
-              "type": "single_choice",
-              "question": "Hippocampe :",
+              "correctAnswers": [0],
+              "explanation": "Consolidation souvenirs ; navigation.",
+              "id": "q4",
               "options": [
                 "Mémoire épisodique spatiale",
                 "Production insuline",
                 "Thermorégulation seule",
                 "Respiration bulbaire"
               ],
-              "correctAnswers": [0],
-              "explanation": "Consolidation souvenirs ; navigation."
+              "question": "Hippocampe :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q02-05",
-              "type": "single_choice",
-              "question": "Amygdale :",
+              "correctAnswers": [0],
+              "explanation": "Évalue valence stimuli ; peur conditionnelle.",
+              "id": "q5",
               "options": [
                 "Peur et émotions",
                 "Vision périphérique seule",
                 "Glycogène",
                 "Osmorégulation"
               ],
-              "correctAnswers": [0],
-              "explanation": "Évalue valence stimuli ; peur conditionnelle."
+              "question": "Amygdale :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q02-06",
-              "type": "single_choice",
-              "question": "Lobe frontal :",
+              "correctAnswers": [0],
+              "explanation": "Fonctions exécutives et inhibitions.",
+              "id": "q6",
               "options": [
                 "Décision comportement social",
                 "Audition primaire seule",
                 "Vision uniquement",
                 "Moelle épinière"
               ],
-              "correctAnswers": [0],
-              "explanation": "Fonctions exécutives et inhibitions."
+              "question": "Lobe frontal :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q02-07",
-              "type": "single_choice",
-              "question": "Hémisphères :",
+              "correctAnswers": [0],
+              "explanation": "Main droite ↔ hémisphère gauche moteur.",
+              "id": "q7",
               "options": [
                 "Contrôle croisé corps en grande partie",
                 "Ipsilatéral strict total",
                 "Sans corps calleux",
                 "Identiques sans spécialisation"
               ],
-              "correctAnswers": [0],
-              "explanation": "Main droite ↔ hémisphère gauche moteur."
+              "question": "Hémisphères :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q02-08",
-              "type": "single_choice",
-              "question": "Neuroplasticité :",
+              "correctAnswers": [0],
+              "explanation": "Apprentissage modifie force synaptique.",
+              "id": "q8",
               "options": [
                 "Réorganisation synaptique",
                 "Fixité totale adulte",
                 "Sans LTP",
                 "Remplace ADN"
               ],
-              "correctAnswers": [0],
-              "explanation": "Apprentissage modifie force synaptique."
+              "question": "Neuroplasticité :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q02-09",
-              "type": "single_choice",
-              "question": "Système limbique :",
+              "correctAnswers": [0],
+              "explanation": "Lien émotion-comportement.",
+              "id": "q9",
               "options": [
                 "Émotion et motivation",
                 "Purement moteur squelettique",
                 "Rein",
                 "Alvéole"
               ],
-              "correctAnswers": [0],
-              "explanation": "Lien émotion-comportement."
+              "question": "Système limbique :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q02-10",
-              "type": "single_choice",
-              "question": "IRM fonctionnelle :",
+              "correctAnswers": [0],
+              "explanation": "Proxy flux sanguin aires actives.",
+              "id": "q10",
               "options": [
                 "Visualise activité cérébrale",
                 "Mesure glycémie",
                 "ECG",
                 "Pression artérielle"
               ],
-              "correctAnswers": [0],
-              "explanation": "Proxy flux sanguin aires actives."
+              "question": "IRM fonctionnelle :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Cerveau et comportement"
         },
         {
           "id": "q03",
-          "order": 3,
-          "title": "Sommeil",
           "questions": [
             {
-              "id": "u2-q03-01",
-              "type": "multiple_choice",
-              "question": "Sommeil :",
+              "correctAnswers": [0, 1],
+              "explanation": "Architecture cyclique ; mémoire et récupération.",
+              "id": "q1",
               "options": [
                 "Cycles NREM et REM alternés",
                 "Rôle consolidation mémoire",
                 "Inutile physiologiquement",
                 "Identique à coma irréversible"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Architecture cyclique ; mémoire et récupération."
+              "question": "Sommeil :",
+              "type": "multiple_choice"
             },
             {
-              "id": "u2-q03-02",
-              "type": "single_choice",
-              "question": "Sommeil REM :",
+              "correctAnswers": [0],
+              "explanation": "Atone musculaire ; activité corticale similaire éveil.",
+              "id": "q2",
               "options": [
                 "Rêves moteurs inhibés",
                 "Sommeil profond sans rêve",
                 "Synthèse insuline max",
                 "Apnée bénéfique"
               ],
-              "correctAnswers": [0],
-              "explanation": "Atone musculaire ; activité corticale similaire éveil."
+              "question": "Sommeil REM :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q03-03",
-              "type": "single_choice",
-              "question": "Privation sommeil :",
+              "correctAnswers": [0],
+              "explanation": "Cognitive, immunitaire et métabolique impactés.",
+              "id": "q3",
               "options": [
                 "Altère attention et humeur",
                 "Améliore toujours PA",
                 "Sans effet métabolique",
                 "Guérit dépression"
               ],
-              "correctAnswers": [0],
-              "explanation": "Cognitive, immunitaire et métabolique impactés."
+              "question": "Privation sommeil :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q03-04",
-              "type": "single_choice",
-              "question": "Mélatonine :",
+              "correctAnswers": [0],
+              "explanation": "Rythme circadien sommeil-éveil.",
+              "id": "q4",
               "options": [
                 "Signal obscurité via épiphyse",
                 "Neurotransmetteur muscle",
                 "Hormone pancréatique",
                 "Enzyme rénale"
               ],
-              "correctAnswers": [0],
-              "explanation": "Rythme circadien sommeil-éveil."
+              "question": "Mélatonine :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q03-05",
-              "type": "single_choice",
-              "question": "Insomnie chronique :",
+              "correctAnswers": [0],
+              "explanation": "Interventions hygiène sommeil et thérapies.",
+              "id": "q5",
               "options": [
                 "Facteur risque santé mentale",
                 "Bénigne sans conséquence",
                 "Augmente sommeil REM seul",
                 "Traite HTA"
               ],
-              "correctAnswers": [0],
-              "explanation": "Interventions hygiène sommeil et thérapies."
+              "question": "Insomnie chronique :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q03-06",
-              "type": "single_choice",
-              "question": "Horloge circadienne :",
+              "correctAnswers": [0],
+              "explanation": "Hypothalamus synchronise rythmes ~24 h.",
+              "id": "q6",
               "options": [
                 "Noyaux suprachiasmatiques",
                 "Rein médullaire",
                 "Glomérule",
                 "Peau seule"
               ],
-              "correctAnswers": [0],
-              "explanation": "Hypothalamus synchronise rythmes ~24 h."
+              "question": "Horloge circadienne :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q03-07",
-              "type": "single_choice",
-              "question": "Somnolence diurne pathologique :",
+              "correctAnswers": [0],
+              "explanation": "Évaluer respiration nocturne et architecture.",
+              "id": "q7",
               "options": [
                 "Peut signaler apnée sommeil",
                 "Toujours normal",
                 "Sans lien poids",
                 "Guérison par café seul"
               ],
-              "correctAnswers": [0],
-              "explanation": "Évaluer respiration nocturne et architecture."
+              "question": "Somnolence diurne pathologique :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q03-08",
-              "type": "single_choice",
-              "question": "NREM profond :",
+              "correctAnswers": [0],
+              "explanation": "Ondes delta ; difficile réveil.",
+              "id": "q8",
               "options": [
                 "Récupération physique",
                 "REM immédiat permanent",
                 "Sans ondes lentes",
                 "Coma"
               ],
-              "correctAnswers": [0],
-              "explanation": "Ondes delta ; difficile réveil."
+              "question": "NREM profond :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q03-09",
-              "type": "single_choice",
-              "question": "Caféine tardive :",
+              "correctAnswers": [0],
+              "explanation": "Antagoniste récepteurs adénosine.",
+              "id": "q9",
               "options": [
                 "Retarde endormissement via adénosine",
                 "Active mélatonine",
                 "Sans récepteurs",
                 "Traite narcolepsie seule"
               ],
-              "correctAnswers": [0],
-              "explanation": "Antagoniste récepteurs adénosine."
+              "question": "Caféine tardive :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q03-10",
-              "type": "single_choice",
-              "question": "Adolescent et sommeil :",
+              "correctAnswers": [0],
+              "explanation": "Chronotype tardif fréquent.",
+              "id": "q10",
               "options": [
                 "Besoin plus long et horaire décalé",
                 "Moins que nourrisson",
                 "Sans phase REM",
                 "Immunité au manque"
               ],
-              "correctAnswers": [0],
-              "explanation": "Chronotype tardif fréquent."
+              "question": "Adolescent et sommeil :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Sommeil"
         },
         {
           "id": "q04",
-          "order": 4,
-          "title": "Émotions et stress",
           "questions": [
             {
-              "id": "u2-q04-01",
-              "type": "multiple_choice",
-              "question": "Stress chronique :",
+              "correctAnswers": [0, 1],
+              "explanation": "HPA axis ; conséquences psycho-physiologiques.",
+              "id": "q1",
               "options": [
                 "Élève cortisol prolongé",
                 "Peut altérer immunité",
                 "Sans effet comportement",
                 "Guérit inflammation"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "HPA axis ; conséquences psycho-physiologiques."
+              "question": "Stress chronique :",
+              "type": "multiple_choice"
             },
             {
-              "id": "u2-q04-02",
-              "type": "single_choice",
-              "question": "Émotion :",
+              "correctAnswers": [0],
+              "explanation": "Valence, expression, activation autonome.",
+              "id": "q2",
               "options": [
                 "Réponse intégrée subjective physiologique",
                 "Uniquement réflexe rotulien",
                 "Glycémie seule",
                 "Filtration rénale"
               ],
-              "correctAnswers": [0],
-              "explanation": "Valence, expression, activation autonome."
+              "question": "Émotion :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q04-03",
-              "type": "single_choice",
-              "question": "Axe HPA :",
+              "correctAnswers": [0],
+              "explanation": "CRH → ACTH → cortisol.",
+              "id": "q3",
               "options": [
                 "Hypothalamus-hypophyse-surrénale",
                 "Rein-poumon",
                 "Muscle-tendon",
                 "Rétine-coque"
               ],
-              "correctAnswers": [0],
-              "explanation": "CRH → ACTH → cortisol."
+              "question": "Axe HPA :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q04-04",
-              "type": "single_choice",
-              "question": "Peur adaptative :",
+              "correctAnswers": [0],
+              "explanation": "Peur = stimulus ; anxiété plus diffuse.",
+              "id": "q4",
               "options": [
                 "Évite danger réel",
                 "Toujours pathologique",
                 "Sans amygdale",
                 "Identique anxiété généralisée"
               ],
-              "correctAnswers": [0],
-              "explanation": "Peur = stimulus ; anxiété plus diffuse."
+              "question": "Peur adaptative :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q04-05",
-              "type": "single_choice",
-              "question": "Coping :",
+              "correctAnswers": [0],
+              "explanation": "Problème-centré ou émotion-centré.",
+              "id": "q5",
               "options": [
                 "Stratégies face stresseur",
                 "Reflexe inné unique",
                 "Sans cerveau",
                 "Bloque cortisol totalement"
               ],
-              "correctAnswers": [0],
-              "explanation": "Problème-centré ou émotion-centré."
+              "question": "Coping :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q04-06",
-              "type": "single_choice",
-              "question": "Dopamine :",
+              "correctAnswers": [0],
+              "explanation": "Voie mésolimbique renforcement.",
+              "id": "q6",
               "options": [
                 "Motivation et reward",
                 "Myéline seule",
                 "Insuline",
                 "Urée"
               ],
-              "correctAnswers": [0],
-              "explanation": "Voie mésolimbique renforcement."
+              "question": "Dopamine :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q04-07",
-              "type": "single_choice",
-              "question": "Sérotonine impliquée :",
+              "correctAnswers": [0],
+              "explanation": "Cibles thérapeutiques antidépresseurs ISRS.",
+              "id": "q7",
               "options": [
                 "Humeur et impulsivité",
                 "Vision uniquement",
                 "Osmolarité",
                 "Mitose"
               ],
-              "correctAnswers": [0],
-              "explanation": "Cibles thérapeutiques antidépresseurs ISRS."
+              "question": "Sérotonine impliquée :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q04-08",
-              "type": "single_choice",
-              "question": "Burn-out :",
+              "correctAnswers": [0],
+              "explanation": "Stress chronique travail sans récupération.",
+              "id": "q8",
               "options": [
                 "Épuisement professionnel prolongé",
                 "Réflexe spinal",
                 "Hyperglycémie aiguë",
                 "Migration oiseaux"
               ],
-              "correctAnswers": [0],
-              "explanation": "Stress chronique travail sans récupération."
+              "question": "Burn-out :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q04-09",
-              "type": "single_choice",
-              "question": "Expressivité faciale :",
+              "correctAnswers": [0],
+              "explanation": "Universels partiels ; contexte culturel modulateur.",
+              "id": "q9",
               "options": [
                 "Communication émotion inter-individus",
                 "Strictement apprise adulte sans inné",
                 "Sans muscles",
                 "Remplace langage toujours"
               ],
-              "correctAnswers": [0],
-              "explanation": "Universels partiels ; contexte culturel modulateur."
+              "question": "Expressivité faciale :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q04-10",
-              "type": "single_choice",
-              "question": "Relaxation réponse :",
+              "correctAnswers": [0],
+              "explanation": "Baisse FC, respiration calme.",
+              "id": "q10",
               "options": [
                 "Active parasympathique",
                 "Sympathique maximal",
                 "Apnée",
                 "Hyperthermie"
               ],
-              "correctAnswers": [0],
-              "explanation": "Baisse FC, respiration calme."
+              "question": "Relaxation réponse :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Émotions et stress"
         },
         {
           "id": "q05",
-          "order": 5,
-          "title": "Mémoire",
           "questions": [
             {
-              "id": "u2-q05-01",
-              "type": "multiple_choice",
-              "question": "Mémoire à long terme :",
+              "correctAnswers": [0, 1],
+              "explanation": "LTD/LTP ; hippocampe puis cortex.",
+              "id": "q1",
               "options": [
                 "Consolidation synaptique",
                 "Hippocampe pour épisodique récent",
                 "Stockée uniquement muscle",
                 "Sans protéines"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "LTD/LTP ; hippocampe puis cortex."
+              "question": "Mémoire à long terme :",
+              "type": "multiple_choice"
             },
             {
-              "id": "u2-q05-02",
-              "type": "single_choice",
-              "question": "Mémoire de travail :",
+              "correctAnswers": [0],
+              "explanation": "Frontal-pariétal ; capacité limitée.",
+              "id": "q2",
               "options": [
                 "Maintien temporaire information",
                 "Archive permanente",
                 "Rein",
                 "Alvéole"
               ],
-              "correctAnswers": [0],
-              "explanation": "Frontal-pariétal ; capacité limitée."
+              "question": "Mémoire de travail :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q05-03",
-              "type": "single_choice",
-              "question": "Amnésie antérograde :",
+              "correctAnswers": [0],
+              "explanation": "Ex. cas H.M. hippocampe bilatéral.",
+              "id": "q3",
               "options": [
                 "Ne pas former nouveaux souvenirs",
                 "Oublier passé lointain seul",
                 "Guérison par sommeil REM seul",
                 "Sans lésion"
               ],
-              "correctAnswers": [0],
-              "explanation": "Ex. cas H.M. hippocampe bilatéral."
+              "question": "Amnésie antérograde :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q05-04",
-              "type": "single_choice",
-              "question": "Rappel vs reconnaissance :",
+              "correctAnswers": [0],
+              "explanation": "Tests neuropsychologiques distincts.",
+              "id": "q4",
               "options": [
                 "Récupération active vs identification",
                 "Identiques",
                 "Sans cortex",
                 "Uniquement inné"
               ],
-              "correctAnswers": [0],
-              "explanation": "Tests neuropsychologiques distincts."
+              "question": "Rappel vs reconnaissance :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q05-05",
-              "type": "single_choice",
-              "question": "Interférence proactive :",
+              "correctAnswers": [0],
+              "explanation": "Apprentissage antérieur perturbe récent.",
+              "id": "q5",
               "options": [
                 "Ancien gêne nouveau",
                 "Nouveau gêne ancien",
                 "Sans oubli",
                 "Myéline"
               ],
-              "correctAnswers": [0],
-              "explanation": "Apprentissage antérieur perturbe récent."
+              "question": "Interférence proactive :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q05-06",
-              "type": "single_choice",
-              "question": "Sommeil consolide :",
+              "correctAnswers": [0],
+              "explanation": "Replay neuronal NREM/REM.",
+              "id": "q6",
               "options": [
                 "Mémoires déclaratives et procédurales",
                 "Uniquement glycogène",
                 "Pression artérielle",
                 "Filtration"
               ],
-              "correctAnswers": [0],
-              "explanation": "Replay neuronal NREM/REM."
+              "question": "Sommeil consolide :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q05-07",
-              "type": "single_choice",
-              "question": "Mémoire procédurale :",
+              "correctAnswers": [0],
+              "explanation": "Vélo, piano : basal ganglia/cerebellum.",
+              "id": "q7",
               "options": [
                 "Gestes automatisés striatum",
                 "Épisodes autobiographiques",
                 "Vision couleur",
                 "Glycémie"
               ],
-              "correctAnswers": [0],
-              "explanation": "Vélo, piano : basal ganglia/cerebellum."
+              "question": "Mémoire procédurale :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q05-08",
-              "type": "single_choice",
-              "question": "Déclin mémoire vieillesse :",
+              "correctAnswers": [0],
+              "explanation": "Vieillissement normal vs pathologie.",
+              "id": "q8",
               "options": [
                 "Épisodique surtout ; sémantique préservée relativement",
                 "Total immédiat",
                 "Amélioration garantie",
                 "Sans cerveau"
               ],
-              "correctAnswers": [0],
-              "explanation": "Vieillissement normal vs pathologie."
+              "question": "Déclin mémoire vieillesse :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q05-09",
-              "type": "single_choice",
-              "question": "Flashbulb memory :",
+              "correctAnswers": [0],
+              "explanation": "Vive mais peut être reconstruit inexact.",
+              "id": "q9",
               "options": [
                 "Souvenir événement marquant",
                 "Toujours exact",
                 "Sans émotion",
                 "Réflexe"
               ],
-              "correctAnswers": [0],
-              "explanation": "Vive mais peut être reconstruit inexact."
+              "question": "Flashbulb memory :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q05-10",
-              "type": "single_choice",
-              "question": "Encodage efficace :",
+              "correctAnswers": [0],
+              "explanation": "Profondeur traitement améliore mémorisation.",
+              "id": "q10",
               "options": [
                 "Attention et lien sens",
                 "Sans répétition possible",
                 "Uniquement sommeil",
                 "Diurèse"
               ],
-              "correctAnswers": [0],
-              "explanation": "Profondeur traitement améliore mémorisation."
+              "question": "Encodage efficace :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Mémoire"
         },
         {
           "id": "q06",
-          "order": 6,
-          "title": "Addiction",
           "questions": [
             {
-              "id": "u2-q06-01",
-              "type": "multiple_choice",
-              "question": "Addiction :",
+              "correctAnswers": [0, 1],
+              "explanation": "Maladie chronique cerveau ; voies dopaminergiques.",
+              "id": "q1",
               "options": [
                 "Compulsion malgré conséquences",
                 "Plasticité circuits récompense",
                 "Toujours guérie en 1 jour",
                 "Sans dopamine"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Maladie chronique cerveau ; voies dopaminergiques."
+              "question": "Addiction :",
+              "type": "multiple_choice"
             },
             {
-              "id": "u2-q06-02",
-              "type": "single_choice",
-              "question": "Tolérance :",
+              "correctAnswers": [0],
+              "explanation": "Adaptation récepteurs/metabolism.",
+              "id": "q2",
               "options": [
                 "Dose plus élevée pour même effet",
                 "Diminution besoin",
                 "Guérison",
                 "Sans récepteurs"
               ],
-              "correctAnswers": [0],
-              "explanation": "Adaptation récepteurs/metabolism."
+              "question": "Tolérance :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q06-03",
-              "type": "single_choice",
-              "question": "Sevrage :",
+              "correctAnswers": [0],
+              "explanation": "Physique/psychique selon produit.",
+              "id": "q3",
               "options": [
                 "Symptômes arrêt substance",
                 "Renforcement positif",
                 "Apprentissage langue",
                 "Thermorégulation"
               ],
-              "correctAnswers": [0],
-              "explanation": "Physique/psychique selon produit."
+              "question": "Sevrage :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q06-04",
-              "type": "single_choice",
-              "question": "Nicotine :",
+              "correctAnswers": [0],
+              "explanation": "Renforce dopamine mésolimbique.",
+              "id": "q4",
               "options": [
                 "Agoniste récepteurs nicotiniques ACh",
                 "Opioïde pur",
                 "Sans dependance",
                 "Vitamine"
               ],
-              "correctAnswers": [0],
-              "explanation": "Renforce dopamine mésolimbique."
+              "question": "Nicotine :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q06-05",
-              "type": "single_choice",
-              "question": "Alcool CNS :",
+              "correctAnswers": [0],
+              "explanation": "Modulation GABA/NMDA ; toxicité hépatique.",
+              "id": "q5",
               "options": [
                 "Dépresseur GABAergique global",
                 "Stimulant pur",
                 "Sans foie",
                 "Traite diabète"
               ],
-              "correctAnswers": [0],
-              "explanation": "Modulation GABA/NMDA ; toxicité hépatique."
+              "question": "Alcool CNS :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q06-06",
-              "type": "single_choice",
-              "question": "Prévention addiction :",
+              "correctAnswers": [0],
+              "explanation": "Adolescence fenêtre vulnérabilité.",
+              "id": "q6",
               "options": [
                 "Réduire accès et retarder initiation",
                 "Promotion usage",
                 "Sans éducation",
                 "Ignorer facteurs risque"
               ],
-              "correctAnswers": [0],
-              "explanation": "Adolescence fenêtre vulnérabilité."
+              "question": "Prévention addiction :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q06-07",
-              "type": "single_choice",
-              "question": "Rechute :",
+              "correctAnswers": [0],
+              "explanation": "Stress et indices contextuels.",
+              "id": "q7",
               "options": [
                 "Fréquente maladie chronique",
                 "Échec moral",
                 "Impossible",
                 "Sans trigger"
               ],
-              "correctAnswers": [0],
-              "explanation": "Stress et indices contextuels."
+              "question": "Rechute :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q06-08",
-              "type": "single_choice",
-              "question": "Jeux pathologiques :",
+              "correctAnswers": [0],
+              "explanation": "Similarités neurobiologiques récompense.",
+              "id": "q8",
               "options": [
                 "Comportement addictive sans substance",
                 "Inexistant DSM",
                 "Sans dopamine",
                 "Réflexe"
               ],
-              "correctAnswers": [0],
-              "explanation": "Similarités neurobiologiques récompense."
+              "question": "Jeux pathologiques :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q06-09",
-              "type": "single_choice",
-              "question": "Substitution opiacés :",
+              "correctAnswers": [0],
+              "explanation": "Réduction risques infectieux/overdose.",
+              "id": "q9",
               "options": [
                 "Traitement accompagné médical",
                 "Encouragement usage récréatif",
                 "Sans suivi",
                 "Guérit instantanément"
               ],
-              "correctAnswers": [0],
-              "explanation": "Réduction risques infectieux/overdose."
+              "question": "Substitution opiacés :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q06-10",
-              "type": "single_choice",
-              "question": "Facteur génétique addiction :",
+              "correctAnswers": [0],
+              "explanation": "Gènes + environnement interaction.",
+              "id": "q10",
               "options": [
                 "Vulnérabilité partielle héréditaire",
                 "100 % déterminé",
                 "Absent",
                 "Uniquement environnement"
               ],
-              "correctAnswers": [0],
-              "explanation": "Gènes + environnement interaction."
+              "question": "Facteur génétique addiction :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Addiction"
         },
         {
           "id": "q07",
-          "order": 7,
-          "title": "Comportement social",
           "questions": [
             {
-              "id": "u2-q07-01",
-              "type": "multiple_choice",
-              "question": "Comportement altruiste chez humains :",
+              "correctAnswers": [0, 1],
+              "explanation": "Sélection groupe et normes culturelles.",
+              "id": "q1",
               "options": [
                 "Coopération groupe",
                 "Empathie possible",
                 "Toujours génétiquement impossible",
                 "Sans cortex"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Sélection groupe et normes culturelles."
+              "question": "Comportement altruiste chez humains :",
+              "type": "multiple_choice"
             },
             {
-              "id": "u2-q07-02",
-              "type": "single_choice",
-              "question": "Miroir neurones :",
+              "correctAnswers": [0],
+              "explanation": "Hypothèse imitation compréhension.",
+              "id": "q2",
               "options": [
                 "Activés observation action autrui",
                 "Uniquement rein",
                 "Insuline",
                 "Myéline"
               ],
-              "correctAnswers": [0],
-              "explanation": "Hypothèse imitation compréhension."
+              "question": "Miroir neurones :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q07-03",
-              "type": "single_choice",
-              "question": "Normes sociales :",
+              "correctAnswers": [0],
+              "explanation": "Enculturation et sanctions.",
+              "id": "q3",
               "options": [
                 "Règles apprises groupe",
                 "100 % innées fixes",
                 "Sans cerveau",
                 "Identiques toutes cultures exactement"
               ],
-              "correctAnswers": [0],
-              "explanation": "Enculturation et sanctions."
+              "question": "Normes sociales :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q07-04",
-              "type": "single_choice",
-              "question": "Aggression défensive :",
+              "correctAnswers": [0],
+              "explanation": "Distinction défensive/offensive/proactive.",
+              "id": "q4",
               "options": [
                 "Protection intégrité",
                 "Toujours pathologique",
                 "Sans amygdale",
                 "Migration"
               ],
-              "correctAnswers": [0],
-              "explanation": "Distinction défensive/offensive/proactive."
+              "question": "Aggression défensive :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q07-05",
-              "type": "single_choice",
-              "question": "Oxytocine social :",
+              "correctAnswers": [0],
+              "explanation": "Liens affectifs ; contexte modulateur.",
+              "id": "q5",
               "options": [
                 "Confiance attachement",
                 "Glucagon",
                 "Filtration",
                 "PA axonale"
               ],
-              "correctAnswers": [0],
-              "explanation": "Liens affectifs ; contexte modulateur."
+              "question": "Oxytocine social :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q07-06",
-              "type": "single_choice",
-              "question": "Cyberharcèlement :",
+              "correctAnswers": [0],
+              "explanation": "Santé mentale et comportements en ligne.",
+              "id": "q6",
               "options": [
                 "Agression via numérique",
                 "Réflexe spinal",
                 "Thermorégulation",
                 "Osmolarité"
               ],
-              "correctAnswers": [0],
-              "explanation": "Santé mentale et comportements en ligne."
+              "question": "Cyberharcèlement :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q07-07",
-              "type": "single_choice",
-              "question": "Conformisme :",
+              "correctAnswers": [0],
+              "explanation": "Pression sociale expériences Asch.",
+              "id": "q7",
               "options": [
                 "Ajuster comportement groupe",
                 "Toujours bénéfique",
                 "Sans apprentissage",
                 "Glycémie"
               ],
-              "correctAnswers": [0],
-              "explanation": "Pression sociale expériences Asch."
+              "question": "Conformisme :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q07-08",
-              "type": "single_choice",
-              "question": "Communication non verbale :",
+              "correctAnswers": [0],
+              "explanation": "Complète langage oral.",
+              "id": "q8",
               "options": [
                 "Gestes posture proxémie",
                 "Absent humain",
                 "Remplace toujours parole",
                 "Sans cerveau"
               ],
-              "correctAnswers": [0],
-              "explanation": "Complète langage oral."
+              "question": "Communication non verbale :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q07-09",
-              "type": "single_choice",
-              "question": "TSA (autisme) :",
+              "correctAnswers": [0],
+              "explanation": "Spectre neurodéveloppemental.",
+              "id": "q9",
               "options": [
                 "Variabilité communication interaction",
                 "Infection virale aiguë",
                 "Carence insuline",
                 "Maladie rénale"
               ],
-              "correctAnswers": [0],
-              "explanation": "Spectre neurodéveloppemental."
+              "question": "TSA (autisme) :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q07-10",
-              "type": "single_choice",
-              "question": "Leadership :",
+              "correctAnswers": [0],
+              "explanation": "Compétences sociales et contexte.",
+              "id": "q10",
               "options": [
                 "Influence groupe objectif",
                 "Réflexe myotatique",
                 "Sans cognition",
                 "Uniquement génétique strict"
               ],
-              "correctAnswers": [0],
-              "explanation": "Compétences sociales et contexte."
+              "question": "Leadership :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Comportement social"
         },
         {
           "id": "q08",
-          "order": 8,
-          "title": "Motricité",
           "questions": [
             {
-              "id": "u2-q08-01",
-              "type": "multiple_choice",
-              "question": "Mouvement volontaire :",
+              "correctAnswers": [0, 1],
+              "explanation": "Voie pyramidale et contrôle feedback.",
+              "id": "q1",
               "options": [
                 "Cortex moteur planifie",
                 "Motoneurones exécutent",
                 "Sans proprioception",
                 "Uniquement réflexe"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Voie pyramidale et contrôle feedback."
+              "question": "Mouvement volontaire :",
+              "type": "multiple_choice"
             },
             {
-              "id": "u2-q08-02",
-              "type": "single_choice",
-              "question": "Proprioception :",
+              "correctAnswers": [0],
+              "explanation": "Muscle spindle tendon organs.",
+              "id": "q2",
               "options": [
                 "Position membres via récepteurs",
                 "Vision seule",
                 "Goutt gustatif",
                 "Filtration"
               ],
-              "correctAnswers": [0],
-              "explanation": "Muscle spindle tendon organs."
+              "question": "Proprioception :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q08-03",
-              "type": "single_choice",
-              "question": "Cervelet et motricité :",
+              "correctAnswers": [0],
+              "explanation": "Corrige erreurs mouvement.",
+              "id": "q3",
               "options": [
                 "Coordination précision",
                 "Production insuline",
                 "ADR",
                 "Alvéole"
               ],
-              "correctAnswers": [0],
-              "explanation": "Corrige erreurs mouvement."
+              "question": "Cervelet et motricité :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q08-04",
-              "type": "single_choice",
-              "question": "Parkinson :",
+              "correctAnswers": [0],
+              "explanation": "Tremblement rigidité bradykinésie.",
+              "id": "q4",
               "options": [
                 "Déficit dopamine substantia nigra",
                 "Excès dopamine",
                 "Maladie rein",
                 "Myéline excessive"
               ],
-              "correctAnswers": [0],
-              "explanation": "Tremblement rigidité bradykinésie."
+              "question": "Parkinson :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q08-05",
-              "type": "single_choice",
-              "question": "Contrat muscle :",
+              "correctAnswers": [0],
+              "explanation": "Ca2+ déclenche glissement filaments.",
+              "id": "q5",
               "options": [
                 "Pont actine-myosine ATP",
                 "Sans calcium",
                 "Photosynthèse",
                 "Mitose"
               ],
-              "correctAnswers": [0],
-              "explanation": "Ca2+ déclenche glissement filaments."
+              "question": "Contrat muscle :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q08-06",
-              "type": "single_choice",
-              "question": "Réflexe rotulien teste :",
+              "correctAnswers": [0],
+              "explanation": "Percussion tendon rotulien.",
+              "id": "q6",
               "options": ["Arc réflexe L4", "Vision", "Audition", "Glycémie"],
-              "correctAnswers": [0],
-              "explanation": "Percussion tendon rotulien."
+              "question": "Réflexe rotulien teste :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q08-07",
-              "type": "single_choice",
-              "question": "Hémiplegie :",
+              "correctAnswers": [0],
+              "explanation": "Lésion voie motrice controlatérale.",
+              "id": "q7",
               "options": [
                 "Paralysie un hémicorps",
                 "Deux jambes seules",
                 "Sans cortex",
                 "Guérison garantie immédiate"
               ],
-              "correctAnswers": [0],
-              "explanation": "Lésion voie motrice controlatérale."
+              "question": "Hémiplegie :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q08-08",
-              "type": "single_choice",
-              "question": "Apprentissage motrice :",
+              "correctAnswers": [0],
+              "explanation": "Répétition automatise gestes.",
+              "id": "q8",
               "options": [
                 "Procédural long terme",
                 "Épisode unique sans pratique",
                 "Sans cervelet",
                 "Uniquement inné"
               ],
-              "correctAnswers": [0],
-              "explanation": "Répétition automatise gestes."
+              "question": "Apprentissage motrice :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q08-09",
-              "type": "single_choice",
-              "question": "Fatigue musculaire :",
+              "correctAnswers": [0],
+              "explanation": "Métabolites et déplétion ressources.",
+              "id": "q9",
               "options": [
                 "Baisse force après effort",
                 "Augmente ATP infini",
                 "Sans lactate parfois",
                 "Arrêt nerveux total"
               ],
-              "correctAnswers": [0],
-              "explanation": "Métabolites et déplétion ressources."
+              "question": "Fatigue musculaire :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q08-10",
-              "type": "single_choice",
-              "question": "Motricité fine doigts :",
+              "correctAnswers": [0],
+              "explanation": "Homuncule moteur mains volumineux.",
+              "id": "q10",
               "options": [
                 "Aire motrice corticale importante",
                 "Absente humain",
                 "Rein",
                 "Poumon seul"
               ],
-              "correctAnswers": [0],
-              "explanation": "Homuncule moteur mains volumineux."
+              "question": "Motricité fine doigts :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Motricité"
         },
         {
           "id": "q09",
-          "order": 9,
-          "title": "Perception et attention",
           "questions": [
             {
-              "id": "u2-q09-01",
-              "type": "multiple_choice",
-              "question": "Attention :",
+              "correctAnswers": [0, 1],
+              "explanation": "Limite capacité ; ressources cérébrales.",
+              "id": "q1",
               "options": [
                 "Sélectionne stimuli pertinents",
                 "Réseaux fronto-pariétaux",
                 "Sans filtre",
                 "Toujours multitâche parfait"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Limite capacité ; ressources cérébrales."
+              "question": "Attention :",
+              "type": "multiple_choice"
             },
             {
-              "id": "u2-q09-02",
-              "type": "single_choice",
-              "question": "Vision :",
+              "correctAnswers": [0],
+              "explanation": "Voie rétino-geniculo-striée.",
+              "id": "q2",
               "options": [
                 "Cortex occipital interprète",
                 "Uniquement cristallin sans rétine",
                 "Glycémie",
                 "Rein"
               ],
-              "correctAnswers": [0],
-              "explanation": "Voie rétino-geniculo-striée."
+              "question": "Vision :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q09-03",
-              "type": "single_choice",
-              "question": "Audition fréquence :",
+              "correctAnswers": [0],
+              "explanation": "Base→aiguë apex→grave.",
+              "id": "q3",
               "options": [
                 "Cochlée tonotopique",
                 "Peau",
                 "Foie",
                 "Moelle osseuse"
               ],
-              "correctAnswers": [0],
-              "explanation": "Base→aiguë apex→grave."
+              "question": "Audition fréquence :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q09-04",
-              "type": "single_choice",
-              "question": "Illusion :",
+              "correctAnswers": [0],
+              "explanation": "Cerveau infère contexte.",
+              "id": "q4",
               "options": [
                 "Interprétation erronée stimulus",
                 "Absence stimulus",
                 "Maladie rénale",
                 "Hyperinsulinisme"
               ],
-              "correctAnswers": [0],
-              "explanation": "Cerveau infère contexte."
+              "question": "Illusion :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q09-05",
-              "type": "single_choice",
-              "question": "Douleur perception :",
+              "correctAnswers": [0],
+              "explanation": "Gate control et top-down.",
+              "id": "q5",
               "options": [
                 "Modulée par contexte émotion",
                 "Purement tissulaire sans cerveau",
                 "Insuline",
                 "Urée"
               ],
-              "correctAnswers": [0],
-              "explanation": "Gate control et top-down."
+              "question": "Douleur perception :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q09-06",
-              "type": "single_choice",
-              "question": "TDAH :",
+              "correctAnswers": [0],
+              "explanation": "Neurodéveloppement ; prise en charge multimodale.",
+              "id": "q6",
               "options": [
                 "Attention impulsivité hyperactivité variables",
                 "Carence calcique seule",
                 "Reflux gastrique",
                 "Migration"
               ],
-              "correctAnswers": [0],
-              "explanation": "Neurodéveloppement ; prise en charge multimodale."
+              "question": "TDAH :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q09-07",
-              "type": "single_choice",
-              "question": "Aveugle attention :",
+              "correctAnswers": [0],
+              "explanation": "Gorille invisible expérience.",
+              "id": "q7",
               "options": [
                 "Stimulus non rapporté conscient",
                 "Vision parfaite",
                 "Hyperacousie seule",
                 "Diabète"
               ],
-              "correctAnswers": [0],
-              "explanation": "Gorille invisible expérience."
+              "question": "Aveugle attention :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q09-08",
-              "type": "single_choice",
-              "question": "Olfaction lien :",
+              "correctAnswers": [0],
+              "explanation": "Bulbe olfactif proche limbique.",
+              "id": "q8",
               "options": [
                 "Mémoire émotion forte",
                 "Uniquement rein",
                 "Myéline",
                 "Glycogène"
               ],
-              "correctAnswers": [0],
-              "explanation": "Bulbe olfactif proche limbique."
+              "question": "Olfaction lien :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q09-09",
-              "type": "single_choice",
-              "question": "Synesthésie :",
+              "correctAnswers": [0],
+              "explanation": "Ex. voir couleurs des chiffres.",
+              "id": "q9",
               "options": [
                 "Fusion modalités sensorielles",
                 "Pathologie rein",
                 "HTA",
                 "Apnée"
               ],
-              "correctAnswers": [0],
-              "explanation": "Ex. voir couleurs des chiffres."
+              "question": "Synesthésie :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q09-10",
-              "type": "single_choice",
-              "question": "Charge cognitive :",
+              "correctAnswers": [0],
+              "explanation": "Mesure ergonomie et apprentissage.",
+              "id": "q10",
               "options": [
                 "Effort mental tâche",
                 "Pression artérielle",
                 "Température osseuse",
                 "Mitose"
               ],
-              "correctAnswers": [0],
-              "explanation": "Mesure ergonomie et apprentissage."
+              "question": "Charge cognitive :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Perception et attention"
         },
         {
           "id": "q10",
-          "order": 10,
-          "title": "Psychotropes et comportement",
           "questions": [
             {
-              "id": "u2-q10-01",
-              "type": "multiple_choice",
-              "question": "Psychotropes :",
+              "correctAnswers": [0, 1],
+              "explanation": "Cible récepteurs ; risques et dépendance possibles.",
+              "id": "q1",
               "options": [
                 "Modulent neurotransmission",
                 "Peuvent altérer comportement",
                 "Toujours sans effet secondaire",
                 "Vitamines hydrosolubles"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Cible récepteurs ; risques et dépendance possibles."
+              "question": "Psychotropes :",
+              "type": "multiple_choice"
             },
             {
-              "id": "u2-q10-02",
-              "type": "single_choice",
-              "question": "ISRS :",
+              "correctAnswers": [0],
+              "explanation": "Inhibent recapture sérotonine.",
+              "id": "q2",
               "options": [
                 "Augmentent sérotonine synaptique",
                 "Bloquent insuline",
                 "Diurétiques",
                 "Anticoagulants"
               ],
-              "correctAnswers": [0],
-              "explanation": "Inhibent recapture sérotonine."
+              "question": "ISRS :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q10-03",
-              "type": "single_choice",
-              "question": "Cannabis THC :",
+              "correctAnswers": [0],
+              "explanation": "Mémoire attention modifiées ; risque dependance.",
+              "id": "q3",
               "options": [
                 "Agoniste cannabinoïdes CB1",
                 "Stimulant dopamine pur sans effet",
                 "Sans effet cognition",
                 "Traite HTA"
               ],
-              "correctAnswers": [0],
-              "explanation": "Mémoire attention modifiées ; risque dependance."
+              "question": "Cannabis THC :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q10-04",
-              "type": "single_choice",
-              "question": "Stimulants type amphétamines :",
+              "correctAnswers": [0],
+              "explanation": "Usage thérapeutique TDAH sous contrôle.",
+              "id": "q4",
               "options": [
                 "Augmentent éveil dopamine/noradrénaline",
                 "Dépresseurs GABA",
                 "Sans addiction",
                 "Vitamine C"
               ],
-              "correctAnswers": [0],
-              "explanation": "Usage thérapeutique TDAH sous contrôle."
+              "question": "Stimulants type amphétamines :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q10-05",
-              "type": "single_choice",
-              "question": "Hallucinogènes :",
+              "correctAnswers": [0],
+              "explanation": "Modifications conscience sensorium.",
+              "id": "q5",
               "options": [
                 "Perturbent perception sérotonine 5HT2A",
                 "Uniquement rein",
                 "Myéline",
                 "Glucagon"
               ],
-              "correctAnswers": [0],
-              "explanation": "Modifications conscience sensorium."
+              "question": "Hallucinogènes :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q10-06",
-              "type": "single_choice",
-              "question": "Benzodiazépines :",
+              "correctAnswers": [0],
+              "explanation": "Risque dependance somnolence.",
+              "id": "q6",
               "options": [
                 "Potentialisent GABA anxiolyse",
                 "Stimulent sympathique",
                 "Insuline",
                 "Filtration"
               ],
-              "correctAnswers": [0],
-              "explanation": "Risque dependance somnolence."
+              "question": "Benzodiazépines :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q10-07",
-              "type": "single_choice",
-              "question": "Overdose opioïdes :",
+              "correctAnswers": [0],
+              "explanation": "Naloxone antagoniste urgence.",
+              "id": "q7",
               "options": [
                 "Dépression respiratoire",
                 "Hyperventilation bénéfique",
                 "Glycémie nulle",
                 "Vision 20/20"
               ],
-              "correctAnswers": [0],
-              "explanation": "Naloxone antagoniste urgence."
+              "question": "Overdose opioïdes :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q10-08",
-              "type": "single_choice",
-              "question": "Éducation prévention :",
+              "correctAnswers": [0],
+              "explanation": "Approche factuelle lycée.",
+              "id": "q8",
               "options": [
                 "Informe risques sans moraliser seul",
                 "Encourage usage",
                 "Ignore pairs",
                 "Sans données"
               ],
-              "correctAnswers": [0],
-              "explanation": "Approche factuelle lycée."
+              "question": "Éducation prévention :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q10-09",
-              "type": "single_choice",
-              "question": "Polyconsommation :",
+              "correctAnswers": [0],
+              "explanation": "Mélanges alcool/bd autres dépresseurs.",
+              "id": "q9",
               "options": [
                 "Interactions amplifient dangers",
                 "Toujours sûre",
                 "Sans foie",
                 "Guérison"
               ],
-              "correctAnswers": [0],
-              "explanation": "Mélanges alcool/bd autres dépresseurs."
+              "question": "Polyconsommation :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q10-10",
-              "type": "single_choice",
-              "question": "Comportement et cerveau adolescent :",
+              "correctAnswers": [0],
+              "explanation": "Prise de risque et peer influence.",
+              "id": "q10",
               "options": [
                 "Préfrontal immature vs limbique actif",
                 "Identique adulte",
                 "Sans plasticité",
                 "Rein mature seul"
               ],
-              "correctAnswers": [0],
-              "explanation": "Prise de risque et peer influence."
+              "question": "Comportement et cerveau adolescent :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Psychotropes et comportement"
         }
-      ]
+      ],
+      "title": "Comportements"
     }
-  ]
+  ],
+  "year": "1ere"
 }

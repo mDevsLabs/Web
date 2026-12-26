@@ -848,6 +848,237 @@
       "when": 1798700000000,
       "tag": "0123_skill_is_enabled",
       "breakpoints": true
+    },
+    {
+      "idx": 121,
+      "version": "7",
+      "when": 1798800000000,
+      "tag": "0124_mai_1_0_modes",
+      "breakpoints": true
+    },
+    {
+      "idx": 122,
+      "version": "7",
+      "when": 1798900000000,
+      "tag": "0125_mai_tools_apps",
+      "breakpoints": true
+    },
+    {
+      "idx": 123,
+      "version": "7",
+      "when": 1799000000000,
+      "tag": "0126_mai3_model_catalog",
+      "breakpoints": true
+    },
+    {
+      "idx": 124,
+      "version": "7",
+      "when": 1799100000000,
+      "tag": "0127_billing_checkout_profiles",
+      "breakpoints": true
+    },
+    {
+      "idx": 125,
+      "version": "7",
+      "when": 1799200000000,
+      "tag": "0128_quizzly_attempts_and_reveal",
+      "breakpoints": true
+    },
+    {
+      "idx": 126,
+      "version": "7",
+      "when": 1799300000000,
+      "tag": "0129_quizzly_preferences",
+      "breakpoints": true
+    },
+    {
+      "idx": 127,
+      "version": "7",
+      "when": 1799400000000,
+      "tag": "0130_quizzly_v2_core",
+      "breakpoints": true
+    },
+    {
+      "idx": 128,
+      "version": "7",
+      "when": 1799500000000,
+      "tag": "0131_quizzly_shop_rebalance",
+      "breakpoints": true
+    },
+    {
+      "idx": 129,
+      "version": "7",
+      "when": 1799600000000,
+      "tag": "0132_quizzly_social_and_classroom",
+      "breakpoints": true
+    },
+    {
+      "idx": 130,
+      "version": "7",
+      "when": 1799700000000,
+      "tag": "0133_may_core",
+      "breakpoints": true
+    },
+    {
+      "idx": 131,
+      "version": "7",
+      "when": 1799800000000,
+      "tag": "0134_may_computer",
+      "breakpoints": true
+    },
+    {
+      "idx": 132,
+      "version": "7",
+      "when": 1799900000000,
+      "tag": "0135_internal_model_config",
+      "breakpoints": true
+    },
+    {
+      "idx": 133,
+      "version": "7",
+      "when": 1800000000000,
+      "tag": "0136_audit_hardening",
+      "breakpoints": true
+    },
+    {
+      "idx": 134,
+      "version": "7",
+      "when": 1800100000000,
+      "tag": "0137_quizzly_invite_hardening",
+      "breakpoints": true
+    },
+    {
+      "idx": 135,
+      "version": "7",
+      "when": 1800200000000,
+      "tag": "0138_app_pending_version",
+      "breakpoints": true
+    },
+    {
+      "idx": 136,
+      "version": "7",
+      "when": 1800300000000,
+      "tag": "0139_may_message_shares",
+      "breakpoints": true
+    },
+    {
+      "idx": 137,
+      "version": "7",
+      "when": 1800400000000,
+      "tag": "0140_may_message_feedback",
+      "breakpoints": true
+    },
+    {
+      "idx": 138,
+      "version": "7",
+      "when": 1800500000000,
+      "tag": "0141_may_display_name",
+      "breakpoints": true
+    },
+    {
+      "idx": 139,
+      "version": "7",
+      "when": 1800600000000,
+      "tag": "0142_may_computer_live_control",
+      "breakpoints": true
+    },
+    {
+      "idx": 140,
+      "version": "7",
+      "when": 1800700000000,
+      "tag": "0143_may_computer_owner_scope",
+      "breakpoints": true
+    },
+    {
+      "idx": 141,
+      "version": "7",
+      "when": 1800800000000,
+      "tag": "0144_connectors_index_and_oauth",
+      "breakpoints": true
+    },
+    {
+      "idx": 142,
+      "version": "7",
+      "when": 1800900000000,
+      "tag": "0145_deep_research_jobs",
+      "breakpoints": true
+    },
+    {
+      "idx": 143,
+      "version": "7",
+      "when": 1801000000000,
+      "tag": "0146_internal_model_config_voice",
+      "breakpoints": true
+    },
+    {
+      "idx": 144,
+      "version": "7",
+      "when": 1801100000000,
+      "tag": "0147_multi_account_plugins_and_context_compaction",
+      "breakpoints": true
+    },
+    {
+      "idx": 145,
+      "version": "7",
+      "when": 1801200000000,
+      "tag": "0148_auth_oauth_accounts",
+      "breakpoints": true
+    },
+    {
+      "idx": 146,
+      "version": "7",
+      "when": 1801300000000,
+      "tag": "0149_user_totp_last_used_step",
+      "breakpoints": true
+    },
+    {
+      "idx": 147,
+      "version": "7",
+      "when": 1801400000000,
+      "tag": "0150_cli_devices_and_sessions",
+      "breakpoints": true
+    },
+    {
+      "idx": 148,
+      "version": "7",
+      "when": 1801500000000,
+      "tag": "0151_conversation_execution_and_sync",
+      "breakpoints": true
+    },
+    {
+      "idx": 149,
+      "version": "7",
+      "when": 1801600000000,
+      "tag": "0152_integration_connection_id_default",
+      "breakpoints": true
+    },
+    {
+      "idx": 150,
+      "version": "7",
+      "when": 1801700000000,
+      "tag": "0153_github_installation_unique_active",
+      "breakpoints": true
+    },
+    {
+      "idx": 151,
+      "version": "7",
+      "when": 1801800000000,
+      "tag": "0154_mai3_claude_56_update",
+      "breakpoints": true
+    },
+    {
+      "idx": 152,
+      "version": "7",
+      "when": 1801900000000,
+      "tag": "0155_music_app",
+      "breakpoints": true
+    },
+    {
+      "idx": 153,
+      "version": "7",
+      "when": 1802000000000,
+      "tag": "0156_music_cover_gif",
+      "breakpoints": true
     }
   ]
 }

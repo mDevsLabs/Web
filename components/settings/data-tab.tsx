@@ -13,6 +13,7 @@ import {
 import { useCallback, useState } from "react";
 import { toast } from "sonner";
 import useSWR from "swr";
+import { DataResetSections } from "@/components/settings/data-reset-sections";
 import {
   AlertDialog,
   AlertDialogAction,
@@ -301,7 +302,8 @@ export function DataTab() {
                 Mémoire
               </h3>
               <p className="text-xs text-muted-foreground">
-                Ce que mAI retient de vous, de vos projets et de vos bots.
+                Ce que mAI retient de vous, de vos projets et de vos modèles
+                d&apos;agents.
               </p>
             </div>
           </div>
@@ -395,6 +397,8 @@ export function DataTab() {
             conversations. Les quotas déjà consommés ne sont pas remboursés.
           </p>
         </div>
+
+        <DataResetSections />
       </div>
 
       <AlertDialog
@@ -419,7 +423,7 @@ export function DataTab() {
               {pendingAction === "history"
                 ? "Toutes vos conversations, y compris celles archivées et partagées, seront définitivement effacées. Cette action est irréversible. Exportez-les d'abord si vous souhaitez les conserver."
                 : pendingAction === "memory"
-                  ? "Tout ce que mAI retient de vous sera oublié : préférences apprises, éléments de projet et souvenirs attachés à vos bots. Cette action est irréversible."
+                  ? "Tout ce que mAI retient de vous sera oublié : préférences apprises, éléments de projet et souvenirs attachés à vos modèles d'agents. Cette action est irréversible."
                   : "Toutes vos images et tous vos audios générés seront définitivement supprimés, y compris ceux cités dans vos conversations. Cette action est irréversible."}
             </AlertDialogDescription>
           </AlertDialogHeader>

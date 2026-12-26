@@ -1,19 +1,12 @@
-# Layer Graphs
+# Graphes de couches
 
-`LayerNode` describes replaceable wiring for ordinary Effect Layers. Declarations
-and compilation do not acquire resources. Effect still owns acquisition,
-memoization, scopes, and finalization.
+`LayerNode` décrit un câblage remplaçable pour des couches (`Layer`) Effect ordinaires. Les déclarations et la compilation n'acquièrent aucune ressource. Effect gère toujours l'acquisition, la mémoïsation, les portées et la finalisation.
 
-There are three values to compose:
+Trois valeurs se composent :
 
-- A **Node** is a replaceable declaration with a fixed output, error, and tag
-  contract. `make` supplies its default implementation; `unbound` leaves that
-  implementation for the caller to supply.
-- A **Graph** is a node or an ordered `group` of graphs. Grouping exposes the
-  selected roots, not their transitive dependencies. Groups are not replacement
-  targets.
-- A **Replacement** is a checked instruction made by `node.replace(...)` or `node.mock(...)`.
-  Replacement arrays can be stored and concatenated without losing their checks.
+- Un **nœud** (`Node`) est une déclaration remplaçable avec un contrat fixe de sortie, d'erreur et d'étiquette. `make` fournit son implémentation par défaut ; `unbound` laisse à l'appelant le soin de la fournir.
+- Un **graphe** (`Graph`) est un nœud ou un `group` ordonné de graphes. Le groupement expose les racines choisies, pas leurs dépendances transitives. Les groupes ne peuvent pas être remplacés.
+- Un **remplacement** (`Replacement`) est une instruction vérifiée créée par `node.replace(...)` ou `node.mock(...)`. Les tableaux de remplacements peuvent être stockés et concaténés sans perdre leurs vérifications.
 
 ```ts
 import { Context, Effect, Layer } from "effect"
@@ -46,110 +39,70 @@ const layer = LayerNode.compile(LayerNode.group([database, users]), {
   replacements,
   shared: tags.values.global,
 })
-// Layer<Database | Users>: both selected roots remain available.
+// Layer<Database | Users> : les deux racines choisies restent disponibles.
 ```
 
 ## Substitution
 
-Replacements target the exact declaration, not its display name or service key.
-Two independently declared nodes can provide the same service in different
-branches without capturing each other's overrides.
+Les remplacements visent la déclaration exacte, pas son nom affiché ni sa clé de service. Deux nœuds déclarés indépendamment peuvent fournir le même service dans des branches différentes sans capter les surcharges l'un de l'autre.
 
-Keep the original declaration as the target when configuring a default:
+Gardez la déclaration d'origine comme cible lorsque vous configurez une valeur par défaut :
 
 ```ts
 const replacements = [Database.node.replace(Database.configured(options.database)), ...profile.replacements]
 ```
 
-The replacement may be a closed Layer or another node. It must provide all the
-source's outputs, may provide additional outputs, must not introduce new errors,
-and must retain the source's tag. An open Layer must first be wired into a node.
-Replacing a node prunes its original dependencies; replacing it with another node
-uses that node's dependencies instead.
+Le remplacement peut être une couche fermée ou un autre nœud. Il doit fournir toutes les sorties de la source, peut en fournir d'autres, ne doit pas introduire de nouvelles erreurs et doit conserver l'étiquette de la source. Une couche ouverte doit d'abord être câblée dans un nœud. Remplacer un nœud élague ses dépendances d'origine ; le remplacer par un autre nœud utilise les dépendances de ce dernier.
 
-The rules are:
+Les règles sont les suivantes :
 
-- The last replacement for the same source wins, before any traversal.
-- Replacements also apply inside replacement dependency graphs and through
-  replacement chains.
-- Replacing a node with itself is the identity operation.
-- Unreachable replacements neither acquire resources nor traverse their graphs.
-- Unbound nodes and cycles in the effective graph fail during compilation.
+- Le dernier remplacement d'une même source l'emporte, avant tout parcours.
+- Les remplacements s'appliquent aussi dans les graphes de dépendances des remplacements et à travers les chaînes de remplacements.
+- Remplacer un nœud par lui-même ne change rien.
+- Les remplacements inatteignables n'acquièrent aucune ressource et leurs graphes ne sont pas parcourus.
+- Les nœuds non liés et les cycles du graphe effectif font échouer la compilation.
 
-A node's contract is invariant. It cannot be widened or narrowed to authorize a
-replacement that would violate another use of the original declaration. A graph
-can forget outputs like an ordinary Layer, but cannot be used as a weaker
-replacement handle.
+Le contrat d'un nœud est invariant. On ne peut ni l'élargir ni le restreindre pour autoriser un remplacement qui violerait un autre usage de la déclaration d'origine. Un graphe peut oublier des sorties comme une couche ordinaire, mais ne peut pas servir de poignée de remplacement affaiblie.
 
-Choice and composition are different: `group([a, b])` provides both roots, while
-`group([condition ? a : b])` promises only outputs common to both alternatives.
-The same rule applies to conditional implementation Layers. Use tuples for known
-roots; a dynamic array can be empty and therefore guarantees no service outputs.
-Every alternative of a conditional replacement must satisfy the source contract.
+Choix et composition diffèrent : `group([a, b])` fournit les deux racines, tandis que `group([condition ? a : b])` ne promet que les sorties communes aux deux options. La même règle vaut pour les couches d'implémentation conditionnelles. Utilisez des tuples pour les racines connues ; un tableau dynamique peut être vide et ne garantit donc aucune sortie de service. Chaque option d'un remplacement conditionnel doit respecter le contrat de la source.
 
-## Decoration
+## Décoration
 
-Use `mapLayer` to decorate a default implementation without duplicating or
-inspecting its dependencies:
+Utilisez `mapLayer` pour décorer une implémentation par défaut sans dupliquer ni inspecter ses dépendances :
 
 ```ts
 const observed = database.mapLayer((layer) => layer.pipe(Layer.tap(() => Effect.logDebug("database ready"))))
 const replacements = [database.replace(observed)]
 ```
 
-The callback is parametric in the Layer's requirements: it must preserve the
-declared wiring and service/error contract. `mapLayer` returns a new node; it does
-not mutate or automatically override the original. Only implemented nodes offer
-this operation, not unbound slots or groups.
+La fonction de rappel est paramétrique vis-à-vis des besoins de la couche : elle doit préserver le câblage déclaré et le contrat de service et d'erreur. `mapLayer` renvoie un nouveau nœud ; il ne modifie pas l'original et ne le surcharge pas automatiquement. Seuls les nœuds implémentés proposent cette opération, pas les emplacements non liés ni les groupes.
 
-## Lifetimes
+## Durées de vie
 
-Without `shared`, compilation uses Effect's enclosing memo map throughout.
-With `shared: tag`, matching nodes and their dependency subgraphs use that map;
-remaining wiring uses one fresh map per build. A shared service's dependencies
-must live at least as long as the service, including untagged helpers. This keeps application globals shared while isolating each
-Location, without exposing incomplete graphs or losing shared root outputs.
+Sans `shared`, la compilation utilise partout la table de mémoïsation englobante d'Effect. Avec `shared: tag`, les nœuds correspondants et leurs sous-graphes de dépendances utilisent cette table ; le reste du câblage utilise une table neuve par construction. Les dépendances d'un service partagé doivent vivre au moins aussi longtemps que lui, y compris les utilitaires sans étiquette. Les éléments globaux de l'application restent ainsi partagés tandis que chaque Location est isolée, sans exposer de graphes incomplets ni perdre de sorties racines partagées.
 
-The enclosing memo map remains ambient during construction, so a lazy LayerMap
-captures the shared ancestry rather than a Location's private cache. Cache
-selection is internal metadata, not an extra service output of each dependency.
+La table englobante reste active pendant la construction : une `LayerMap` paresseuse capture donc l'ascendance partagée et non le cache privé d'une Location. Le choix du cache est une métadonnée interne, pas une sortie de service supplémentaire de chaque dépendance.
 
-Native Layer identity still controls acquisition within each memo map. Use a
-distinct implementation Layer for differently wired definitions; compilation
-rejects conflicting wiring of the same Layer within one graph's memo domain.
-Compiled wiring is memoized once per build and memo domain, so a shared dependency
-graph is not expanded into a tree during acquisition. Original Layer identities
-still determine service sharing across separately compiled builds. An explicitly
-fresh implementation refreshes its acquisition when its wiring is built.
+L'identité native des couches contrôle toujours l'acquisition dans chaque table. Utilisez une couche d'implémentation distincte pour des définitions câblées différemment ; la compilation rejette des câblages contradictoires d'une même couche dans le domaine de mémoïsation d'un graphe. Le câblage compilé est mémoïsé une fois par construction et par domaine : un graphe de dépendances partagé n'est donc pas développé en arbre à l'acquisition. Les identités d'origine des couches déterminent toujours le partage des services entre des constructions compilées séparément. Une implémentation explicitement neuve renouvelle son acquisition à la construction de son câblage.
 
-Groups preserve root startup order and associate transparently. A node's
-dependencies are built concurrently through native `Layer.provide`. Named
-startup actions and Context references are supported even when their required
-service output type is `never`.
+Les groupes préservent l'ordre de démarrage des racines et s'associent de façon transparente. Les dépendances d'un nœud sont construites en parallèle par le `Layer.provide` natif. Les actions de démarrage nommées et les références de contexte sont prises en charge même lorsque leur type de service en sortie requis est `never`.
 
 ## Migration
 
-| Previous API                                     | Current API                                     |
-| ------------------------------------------------ | ----------------------------------------------- |
-| `[source, replacement]`                          | `source.replace(replacement)`                   |
-| `compile(graph, replacements)`                   | `compile(graph, { replacements })`              |
-| `hoist`, compile both halves, `fresh`, `provide` | `compile(graph, { replacements, shared: tag })` |
-| Spread a node and overwrite `implementation`     | `node.mapLayer(transform)`                      |
-| Generic root parameter `Node<A, E, any>`         | `Graph<A, E>`                                   |
+| Ancienne API                                           | API actuelle                                    |
+| ------------------------------------------------------ | ----------------------------------------------- |
+| `[source, replacement]`                                | `source.replace(replacement)`                   |
+| `compile(graph, replacements)`                         | `compile(graph, { replacements })`              |
+| `hoist`, compiler les deux moitiés, `fresh`, `provide` | `compile(graph, { replacements, shared: tag })` |
+| Copier un nœud et écraser `implementation`             | `node.mapLayer(transform)`                      |
+| Paramètre générique racine `Node<A, E, any>`           | `Graph<A, E>`                                   |
 
-An application can prepend a default binding and append caller overrides instead
-of inspecting the original graph with `hasUnbound`. Unused defaults are pruned,
-and defaults introduced as dependencies by an override are found naturally.
+Une application peut placer en tête une liaison par défaut et ajouter à la suite les surcharges de l'appelant, au lieu d'inspecter le graphe d'origine avec `hasUnbound`. Les valeurs par défaut inutilisées sont élaguées, et celles introduites comme dépendances par une surcharge sont trouvées naturellement.
 
-Code that reconstructed a replacement source by name must retain the original
-declaration instead. Compiler representation fields are no longer public.
+Le code qui reconstruisait une source de remplacement par son nom doit conserver la déclaration d'origine. Les champs de représentation du compilateur ne sont plus publics.
 
-`PersistentPty.configured(options)` now returns a wired node, like the other Core
-configuration factories. `PersistentPty.layer` remains the default raw Layer.
+`PersistentPty.configured(options)` renvoie désormais un nœud câblé, comme les autres fabriques de configuration de Core. `PersistentPty.layer` reste la couche brute par défaut.
 
-## Verification
+## Vérification
 
-Run `bun run typecheck:dist` in `packages/util` to build the package and check the
-same positive and negative contract tests against its emitted declarations.
-This ensures package consumers receive the same inference and replacement checks
-as callers importing the source.
+Lancez `bun run typecheck:dist` dans `packages/util` pour construire le paquet et exécuter les mêmes tests de contrats positifs et négatifs sur les déclarations émises. Les consommateurs du paquet bénéficient ainsi de la même inférence et des mêmes vérifications de remplacement que les appelants qui importent les sources.

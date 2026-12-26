@@ -14,6 +14,27 @@ export const GHOST_EXCLUDED_CHAT_TOOL_IDS = [
   "audioPodcast",
   "updateAccountProfile",
   "updateProfilePicture",
+  "getAccountProfile",
+  "getConversationsByDate",
+  "quizzlyProfile",
+  "quizzlyStats",
+  "quizzlyQuests",
+  "quizzlyCreateQuiz",
+  "vibeStats",
+  "vibeAnalytics",
+  "vibeSearch",
+  "vibeCreatePost",
+  "vibeSendMessage",
+  "vibeInteract",
+  "searchWorkspace",
+  "listNotifications",
+  "listAgents",
+  "listSkills",
+  "listPlanning",
+  "managePlanning",
+  "listSearchAlerts",
+  "manageSearchAlerts",
+  "maiMusic",
 ] as const;
 
 export type GhostExcludedChatToolId =
@@ -45,11 +66,35 @@ export const GHOST_EXCLUDED_CHAT_TOOL_MESSAGE: Record<
 > = {
   audioGenerate: "La synthèse vocale est indisponible en Mode fantôme",
   audioPodcast: "Le podcast audio est indisponible en Mode fantôme",
+  getAccountProfile:
+    "La consultation du profil est indisponible en Mode fantôme",
+  getConversationsByDate:
+    "Le comptage des conversations par date est indisponible en Mode fantôme",
   imageGenerate: "La génération d'image est indisponible en Mode fantôme",
+  listAgents: "La liste des agents est indisponible en Mode fantôme",
+  listNotifications: "Les notifications sont indisponibles en Mode fantôme",
+  listPlanning: "La planification est indisponible en Mode fantôme",
+  listSearchAlerts: "Les alertes de veille sont indisponibles en Mode fantôme",
+  listSkills: "La liste des Skills est indisponible en Mode fantôme",
+  maiMusic: "mAI Music est indisponible en Mode fantôme",
+  managePlanning:
+    "La gestion de planification est indisponible en Mode fantôme",
+  manageSearchAlerts: "La gestion des veilles est indisponible en Mode fantôme",
+  quizzlyCreateQuiz: "Quizzly est indisponible en Mode fantôme",
+  quizzlyProfile: "Quizzly est indisponible en Mode fantôme",
+  quizzlyQuests: "Quizzly est indisponible en Mode fantôme",
+  quizzlyStats: "Quizzly est indisponible en Mode fantôme",
+  searchWorkspace: "La recherche d'espace mAI est indisponible en Mode fantôme",
   updateAccountProfile:
     "La modification de profil est indisponible en Mode fantôme",
   updateProfilePicture:
     "Le changement de photo de profil est indisponible en Mode fantôme",
+  vibeAnalytics: "Vibe est indisponible en Mode fantôme",
+  vibeCreatePost: "Vibe est indisponible en Mode fantôme",
+  vibeInteract: "Vibe est indisponible en Mode fantôme",
+  vibeSearch: "Vibe est indisponible en Mode fantôme",
+  vibeSendMessage: "Vibe est indisponible en Mode fantôme",
+  vibeStats: "Vibe est indisponible en Mode fantôme",
 };
 
 /** Phrases qui ne disent rien au modèle : elles ne doivent plus être émises. */

@@ -9,27 +9,23 @@ import {
   InfoIcon,
   KeyRoundIcon,
   Loader2Icon,
-  LockIcon,
   PlusIcon,
-  RefreshCwIcon,
   ShieldCheckIcon,
   Trash2Icon,
-  UnlinkIcon,
 } from "@mdevs/icons";
-import { useCallback, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { toast } from "sonner";
 import useSWR, { useSWRConfig } from "swr";
 import { PageBackButton } from "@/components/chat/page-back-button";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
 import { IntegrationLogo } from "@/lib/integrations/logo";
 import { getIntegrationByPluginId } from "@/lib/integrations/providers";
 import type { IntegrationStatus } from "@/lib/integrations/status";
-import { validateTokenFields } from "@/lib/integrations/token-fields";
 import { getCategoryLabel } from "@/lib/plugins/core/catalog";
 import { PluginIcon } from "@/lib/plugins/core/icon";
 import type { PluginManifest } from "@/lib/plugins/core/types";
 import { cn, fetcher } from "@/lib/utils";
+import { ConnectorPanel } from "./connector-panel";
 
 function networkLabel(manifest: PluginManifest): string {
   if (manifest.permissions.network === "none") return "Aucun accès réseau";
@@ -125,11 +121,6 @@ export default function PluginDetailClient({
 }) {
   const { mutate: mutatePlugins } = useSWRConfig();
   const [isBusy, setIsBusy] = useState(false);
-  const [isDisconnecting, setIsDisconnecting] = useState(false);
-  const [isSavingToken, setIsSavingToken] = useState(false);
-  const [tokenDraft, setTokenDraft] = useState("");
-  const [fieldDrafts, setFieldDrafts] = useState<Record<string, string>>({});
-  const [isTokenFormOpen, setIsTokenFormOpen] = useState(false);
   const [confirmUninstall, setConfirmUninstall] = useState(false);
   const [state, setState] = useState({ enabled, installed, installedVersion });
   const risk = riskLabel(manifest);
@@ -151,6 +142,28 @@ export default function PluginDetailClient({
     (item) => item.pluginId === manifest.id
   );
   const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+
+  useEffect(() => {
+    if (typeof window === "undefined" || !connector) {
+      return;
+    }
+    const url = new URL(window.location.href);
+    const connectedParam = url.searchParams.get("connected");
+    const errorParam = url.searchParams.get("error");
+    if (!connectedParam && !errorParam) {
+      return;
+    }
+    if (connectedParam === "1") {
+      toast.success(`${manifest.name} connecté avec succès.`);
+      void mutateIntegrations();
+      void mutatePlugins("/api/plugins");
+    } else if (errorParam) {
+      toast.error(errorParam);
+    }
+    url.searchParams.delete("connected");
+    url.searchParams.delete("error");
+    window.history.replaceState({}, "", url.pathname + url.search + url.hash);
+  }, [connector, manifest.name, mutateIntegrations, mutatePlugins]);
 
   const runAction = async (
     action: () => Promise<Response>,
@@ -240,88 +253,6 @@ export default function PluginDetailClient({
     );
   };
 
-  const handleSaveToken = async () => {
-    if (!connector?.token) {
-      return;
-    }
-    const token = tokenDraft.trim();
-    if (
-      token.length < connector.token.minLength ||
-      token.length > connector.token.maxLength
-    ) {
-      toast.error(
-        `Le jeton doit contenir entre ${connector.token.minLength} et ${connector.token.maxLength} caractères.`
-      );
-      return;
-    }
-    const fields = validateTokenFields(
-      connector.token.fields ?? [],
-      fieldDrafts
-    );
-    if (!fields.ok) {
-      toast.error(fields.error);
-      return;
-    }
-    setIsSavingToken(true);
-    try {
-      const response = await fetch(
-        `${basePath}/api/integration/${connector.id}/token`,
-        {
-          body: JSON.stringify({ fields: fields.fields, token }),
-          headers: { "Content-Type": "application/json" },
-          method: "POST",
-        }
-      );
-      const payload = (await response.json().catch(() => null)) as {
-        accountLabel?: string;
-        message?: string;
-      } | null;
-      if (!response.ok) {
-        throw new Error(payload?.message ?? "Jeton refusé.");
-      }
-      setTokenDraft("");
-      setFieldDrafts({});
-      setIsTokenFormOpen(false);
-      await mutateIntegrations();
-      toast.success(
-        payload?.accountLabel
-          ? `${connector.label} connecté : ${payload.accountLabel}`
-          : `${connector.label} connecté.`
-      );
-    } catch (error) {
-      toast.error(error instanceof Error ? error.message : "Jeton refusé.");
-    } finally {
-      setIsSavingToken(false);
-    }
-  };
-
-  const handleDisconnect = async () => {
-    if (!connector) {
-      return;
-    }
-    setIsDisconnecting(true);
-    try {
-      const response = await fetch(
-        `${basePath}/api/integration/${connector.id}/disconnect`,
-        { method: "POST" }
-      );
-      const payload = (await response.json().catch(() => null)) as {
-        message?: string;
-      } | null;
-      if (!response.ok) {
-        throw new Error(payload?.message ?? "Déconnexion impossible.");
-      }
-      toast.success(payload?.message ?? `${connector.label} déconnecté.`);
-      await mutateIntegrations();
-    } catch (error) {
-      toast.error(
-        error instanceof Error ? error.message : "Une erreur est survenue."
-      );
-    } finally {
-      setIsDisconnecting(false);
-    }
-  };
-
   return (
     <div className="flex min-h-0 flex-1 flex-col bg-background text-foreground">
       <header className="sticky top-0 z-20 flex items-center gap-3 border-b border-border/40 bg-background/90 px-4 py-3 backdrop-blur-md sm:px-6 sm:py-4">
@@ -331,7 +262,11 @@ export default function PluginDetailClient({
         />
         <div className="flex min-w-0 items-center gap-3">
           <span className="flex size-11 shrink-0 items-center justify-center rounded-2xl border border-border/50 bg-card shadow-sm">
-            <PluginIcon className="size-5" icon={manifest.icon} />
+            {connector ? (
+              <IntegrationLogo className="size-6" descriptor={connector} />
+            ) : (
+              <PluginIcon className="size-5" icon={manifest.icon} />
+            )}
           </span>
           <div className="min-w-0">
             <h1 className="truncate text-lg font-bold tracking-tight sm:text-xl">
@@ -398,228 +333,17 @@ export default function PluginDetailClient({
             </div>
           </section>
 
-          {/* ─── Connexion par jeton personnel ───────────────────────────── */}
+          {/* ─── Fiche connecteur (OAuth / GitHub App / PAT, indexation, audit) ─ */}
           {connector ? (
-            <section className="flex flex-col gap-4 rounded-3xl border border-border/60 bg-card p-5 shadow-sm sm:p-6">
-              <div className="flex items-start gap-3">
-                <span className="flex size-11 shrink-0 items-center justify-center rounded-2xl border border-border/50 bg-muted/30 p-2">
-                  <IntegrationLogo className="size-6" descriptor={connector} />
-                </span>
-                <div className="min-w-0 flex-1">
-                  <h2 className="text-base font-semibold">
-                    Compte {connector.label}
-                  </h2>
-                  <p className="mt-1 text-sm leading-6 text-muted-foreground">
-                    {connector.accessSummary}
-                  </p>
-                </div>
-                {connection?.connected ? (
-                  <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-success/10 px-2.5 py-1 text-[11px] font-semibold text-success">
-                    <CheckIcon className="size-3" />
-                    Connecté
-                  </span>
-                ) : (
-                  <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-muted px-2.5 py-1 text-[11px] font-medium text-muted-foreground">
-                    Non connecté
-                  </span>
-                )}
-              </div>
-
-              {isIntegrationLoading ? (
-                <div className="flex items-center gap-2 text-sm text-muted-foreground">
-                  <Loader2Icon className="size-4 animate-spin" />
-                  Chargement de l'état de connexion…
-                </div>
-              ) : null}
-
-              {integrationError ? (
-                <div
-                  className="flex flex-col gap-2 rounded-2xl border border-destructive/25 bg-destructive/5 p-3 text-sm"
-                  role="alert"
-                >
-                  <p className="flex items-center gap-2 font-medium">
-                    <AlertTriangleIcon className="size-4 text-destructive" />
-                    Impossible de lire l'état des connexions.
-                  </p>
-                  <p className="text-muted-foreground leading-6">
-                    La fiche ne peut pas savoir si le compte est relié. Vérifiez
-                    la session, puis réessayez.
-                  </p>
-                  <div>
-                    <Button
-                      onClick={() => void mutateIntegrations()}
-                      size="sm"
-                      type="button"
-                      variant="outline"
-                    >
-                      <RefreshCwIcon className="size-4" />
-                      Réessayer
-                    </Button>
-                  </div>
-                </div>
-              ) : null}
-
-              {connection?.connected ? (
-                <div className="flex flex-col gap-2 rounded-2xl bg-muted/30 p-3 text-sm">
-                  <div className="flex flex-wrap items-baseline justify-between gap-2">
-                    <span className="text-muted-foreground">Compte</span>
-                    <span className="font-medium">
-                      {connection.accountLabel ??
-                        connection.accountEmail ??
-                        "—"}
-                    </span>
-                  </div>
-                </div>
-              ) : null}
-
-              {connection && !connection.vaultConfigured ? (
-                <div className="flex items-start gap-3 rounded-2xl border border-warning/25 bg-warning/10 p-3 text-sm">
-                  <LockIcon className="mt-0.5 size-4 shrink-0 text-warning" />
-                  <div className="min-w-0 space-y-1">
-                    <p className="font-medium">
-                      Coffre de secrets non configuré sur cette instance
-                    </p>
-                    <p className="text-muted-foreground leading-6">
-                      Les jetons {connector.label} ne peuvent être ni scellés ni
-                      stockés. L'administrateur doit poser la variable
-                      d'environnement <code>MCP_ENCRYPTION_KEY</code> sur le
-                      serveur, puis redémarrer l'application. Aucune connexion
-                      n'est possible d'ici là.
-                    </p>
-                  </div>
-                </div>
-              ) : null}
-
-              {connection?.connected ? (
-                <div className="flex flex-wrap items-center gap-2">
-                  <Button
-                    disabled={isDisconnecting}
-                    onClick={handleDisconnect}
-                    size="sm"
-                    type="button"
-                    variant="outline"
-                  >
-                    {isDisconnecting ? (
-                      <Loader2Icon className="size-4 animate-spin" />
-                    ) : (
-                      <UnlinkIcon className="size-4" />
-                    )}
-                    Supprimer le jeton
-                  </Button>
-                </div>
-              ) : connection?.vaultConfigured ? (
-                isTokenFormOpen ? (
-                  <div className="flex flex-col gap-3 rounded-2xl border border-border/60 bg-muted/20 p-4">
-                    <div className="space-y-1">
-                      <p className="text-sm font-medium">
-                        Coller un jeton personnel
-                      </p>
-                      <p className="text-sm leading-6 text-muted-foreground">
-                        Le jeton est validé chez {connector.label}, puis chiffré
-                        sur le serveur. Il n'est jamais renvoyé au navigateur ni
-                        écrit dans un journal.{" "}
-                        <a
-                          className="underline underline-offset-2"
-                          href={connector.token.helpUrl}
-                          rel="noreferrer"
-                          target="_blank"
-                        >
-                          Créer un jeton chez {connector.label}
-                        </a>
-                      </p>
-                    </div>
-                    <form
-                      className="flex flex-col gap-3"
-                      onSubmit={(event) => {
-                        event.preventDefault();
-                        void handleSaveToken();
-                      }}
-                    >
-                      {connector.token.fields?.map((field) => (
-                        <label
-                          className="flex flex-col gap-1 text-sm"
-                          key={field.id}
-                        >
-                          <span>{field.label}</span>
-                          <Input
-                            autoComplete="off"
-                            disabled={isSavingToken}
-                            maxLength={300}
-                            onChange={(event) =>
-                              setFieldDrafts((current) => ({
-                                ...current,
-                                [field.id]: event.target.value,
-                              }))
-                            }
-                            placeholder={field.placeholder}
-                            spellCheck={false}
-                            type={field.secret ? "password" : "text"}
-                            value={fieldDrafts[field.id] ?? ""}
-                          />
-                        </label>
-                      ))}
-                      <div className="flex flex-col gap-2 sm:flex-row">
-                        <Input
-                          autoComplete="off"
-                          className="font-mono text-xs"
-                          disabled={isSavingToken}
-                          maxLength={connector.token.maxLength}
-                          onChange={(event) =>
-                            setTokenDraft(event.target.value)
-                          }
-                          placeholder={connector.token.placeholder}
-                          spellCheck={false}
-                          type="password"
-                          value={tokenDraft}
-                        />
-                        <div className="flex gap-2">
-                          <Button
-                            disabled={isSavingToken || !tokenDraft.trim()}
-                            size="sm"
-                            type="submit"
-                          >
-                            {isSavingToken ? (
-                              <Loader2Icon className="size-4 animate-spin" />
-                            ) : (
-                              <KeyRoundIcon className="size-4" />
-                            )}
-                            Enregistrer
-                          </Button>
-                          <Button
-                            disabled={isSavingToken}
-                            onClick={() => {
-                              setTokenDraft("");
-                              setFieldDrafts({});
-                              setIsTokenFormOpen(false);
-                            }}
-                            size="sm"
-                            type="button"
-                            variant="ghost"
-                          >
-                            Annuler
-                          </Button>
-                        </div>
-                      </div>
-                    </form>
-                  </div>
-                ) : (
-                  <Button
-                    onClick={() => setIsTokenFormOpen(true)}
-                    size="sm"
-                    type="button"
-                  >
-                    <KeyRoundIcon className="size-4" />
-                    Enregistrer un jeton
-                  </Button>
-                )
-              ) : null}
-
-              <p className="text-xs leading-5 text-muted-foreground">
-                Les actions qui modifient une donnée chez {connector.label} ne
-                sont proposées que dans l'Agent, et chacune demande votre
-                approbation avant de s'exécuter.
-              </p>
-            </section>
+            <ConnectorPanel
+              basePath={basePath}
+              connection={connection}
+              connector={connector}
+              integrationError={integrationError}
+              isIntegrationLoading={isIntegrationLoading}
+              onMutateIntegrations={() => mutateIntegrations()}
+              pluginId={manifest.id}
+            />
           ) : null}
 
           <section className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">

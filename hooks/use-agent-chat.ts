@@ -20,6 +20,10 @@ import type {
 import type { ReasoningLevel } from "@/lib/ai/registry/reasoning";
 import { formatUserFacingAiError } from "@/lib/ai/server-error-message";
 import { clearInFlightChat, markInFlightChat } from "@/lib/chat/in-flight";
+import {
+  deriveInitialChatTitle,
+  upsertChatInHistoryCache,
+} from "@/lib/chat/optimistic-history";
 import { apiEndpoints, apiUrl } from "@/lib/client/api-endpoints";
 import type { Attachment, ChatMessage } from "@/lib/types";
 import { fetchWithErrorHandlers, generateUUID } from "@/lib/utils";
@@ -132,13 +136,17 @@ const ONE_SHOT_OPTION_KEYS: readonly (keyof AgentRequestOptions)[] = [
 ] as const;
 
 function clearOneShotOptions(
-  options: AgentRequestOptions
+  options: AgentRequestOptions,
+  mode: "agent" | "plan"
 ): AgentRequestOptions {
   const next = { ...options };
   for (const key of ONE_SHOT_OPTION_KEYS) {
     if (typeof next[key] === "boolean") {
       (next as Record<string, unknown>)[key] = false;
     }
+  }
+  if (mode === "plan") {
+    next.tasksEnabled = true;
   }
   next.mcpServerIds = [];
   next.skillId = null;
@@ -222,12 +230,14 @@ function isEmptyAssistantBubble(message: ChatMessage): boolean {
 export function useAgentChat({
   chatId,
   isNewChat,
+  mode = "agent",
   modelId,
   onModelResolved,
   visibility,
 }: {
   chatId: string;
   isNewChat: boolean;
+  mode?: "agent" | "plan";
   modelId: string;
   onModelResolved?: (modelId: string) => void;
   visibility: VisibilityType;
@@ -250,6 +260,8 @@ export function useAgentChat({
   streamStateRef.current = streamState;
 
   const optionsRef = useRef<AgentRequestOptions>(EMPTY_OPTIONS);
+  const modeRef = useRef(mode);
+  modeRef.current = mode;
   const modelIdRef = useRef(modelId);
   modelIdRef.current = modelId;
   const visibilityRef = useRef(visibility);
@@ -286,6 +298,11 @@ export function useAgentChat({
     id: chatId,
     messages: initialMessages,
     onData: (dataPart) => {
+      if (dataPart.type === "data-chat-created") {
+        upsertChatInHistoryCache(mutate, dataPart.data);
+        mutate(unstable_serialize(getChatHistoryPaginationKey));
+        return;
+      }
       if (dataPart.type === "data-chat-title") {
         mutate(unstable_serialize(getChatHistoryPaginationKey));
         return;
@@ -393,7 +410,11 @@ export function useAgentChat({
               options.mcpServerIds.length > 0
                 ? options.mcpServerIds
                 : undefined,
-            memoryEnabled: options.memoryEnabled || undefined,
+            memoryEnabled:
+              modeRef.current === "plan"
+                ? undefined
+                : options.memoryEnabled || undefined,
+            mode: modeRef.current,
             modelId: modelIdRef.current,
             ...(isContinuation
               ? { messages: request.messages }
@@ -406,7 +427,10 @@ export function useAgentChat({
             reasoningLevel: options.reasoningLevel ?? undefined,
             skillId: options.skillId || undefined,
             skillParams: options.skillParams ?? undefined,
-            tasksEnabled: options.tasksEnabled || undefined,
+            tasksEnabled:
+              modeRef.current === "plan"
+                ? true
+                : options.tasksEnabled || undefined,
             toolMode: options.toolMode,
             visibility: visibilityRef.current,
             ...request.body,
@@ -521,6 +545,15 @@ export function useAgentChat({
         markInFlightChat(chatId);
         window.history.pushState({}, "", apiEndpoints.chatPath(chatId));
       }
+      if (isNewChat) {
+        upsertChatInHistoryCache(mutate, {
+          id: chatId,
+          mode: modeRef.current,
+          projectId: requestOptions.projectId,
+          title: deriveInitialChatTitle(text),
+          visibility: visibilityRef.current,
+        });
+      }
       const request = sendMessage(
         {
           parts: [
@@ -539,12 +572,15 @@ export function useAgentChat({
       if (options) {
         void Promise.resolve(request)
           .finally(() => {
-            optionsRef.current = clearOneShotOptions(requestOptions);
+            optionsRef.current = clearOneShotOptions(
+              requestOptions,
+              modeRef.current
+            );
           })
           .catch(() => {});
       }
     },
-    [chatId, sendMessage]
+    [chatId, isNewChat, mutate, sendMessage]
   );
 
   const runId = streamState.run?.runId ?? null;
@@ -656,15 +692,24 @@ export function useAgentChat({
     ({
       removedMessages,
       targetMessageId,
+      variant,
     }: {
       removedMessages: ChatMessage[];
       targetMessageId: string;
+      variant?: "default" | "shorter" | "longer";
     }) => {
       setErrorState(null);
       pendingTruncationRef.current = { chatId, removed: removedMessages };
       locallyCreatedChatIdRef.current = chatId;
       markInFlightChat(chatId);
-      regenerate({ body: { truncateAfterMessageId: targetMessageId } });
+      regenerate({
+        body: {
+          ...(variant && variant !== "default"
+            ? { regenerateVariant: variant }
+            : {}),
+          truncateAfterMessageId: targetMessageId,
+        },
+      });
     },
     [chatId, regenerate]
   );

@@ -24,13 +24,24 @@ export const AGENT_HOME_TITLE = "Sur quoi travaille-t-on ?";
 export const AGENT_HOME_PLACEHOLDER = "Travaillez sur n'importe quoi";
 export const AGENT_COMPOSER_ARIA_LABEL = "Décrire la tâche à confier à Agent";
 
+export const PLAN_HOME_TITLE = "Que souhaitez-vous analyser et planifier ?";
+export const PLAN_HOME_PLACEHOLDER =
+  "Explorez vos sources, dépôts ou projets et préparez un plan d'action en lecture seule";
+export const PLAN_COMPOSER_ARIA_LABEL =
+  "Décrire l'objectif à analyser en mode Plan (lecture seule)";
+
 export const AGENT_UPGRADE_TITLE =
-  "Agent est disponible avec mAI Plus, Pro et Max.";
+  "Agent et Plan sont disponibles avec mAI Plus, Pro et Max.";
 export const AGENT_UPGRADE_DESCRIPTION =
-  "Agent enchaîne plusieurs étapes, utilise vos outils et vos fichiers pour produire un résultat complet. Il fait partie des forfaits payants.";
+  "Le forfait Free inclut uniquement le mode Chat. Les modes Agent et Plan (analyse en lecture seule et exécution multi-étapes) font partie des forfaits payants.";
 export const AGENT_UPGRADE_CTA = "Améliorer mon forfait";
 
-export const AGENT_MODES = ["chat", "agent"] as const;
+export const MAY_UPGRADE_TITLE =
+  "May est disponible avec mAI Plus, Pro et Max.";
+export const MAY_UPGRADE_DESCRIPTION =
+  "May est votre assistante personnelle dans un fil unique infini : briefing quotidien, revue de vos plugins, mémoire partagée, tâches de fond et réactions. Les trois forfaits payants offrent toutes ses fonctions ; seul le quota global change.";
+
+export const AGENT_MODES = ["chat", "agent", "plan", "may"] as const;
 export type AgentMode = (typeof AGENT_MODES)[number];
 
 // Garde partagée « identité propriétaire de la conversation ».
@@ -75,6 +86,8 @@ export function chatOwnerMatches(params: {
 export const AGENT_MODE_LABELS: Record<AgentMode, string> = {
   agent: "Agent",
   chat: "Chat",
+  may: "May",
+  plan: "Plan",
 };
 
 export function isAgentMode(value: unknown): value is AgentMode {

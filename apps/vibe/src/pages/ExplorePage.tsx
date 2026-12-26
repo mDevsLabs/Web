@@ -298,7 +298,7 @@ export const ExplorePage: React.FC<ExplorePageProps> = ({ onOpenProfile, onOpenT
           className={`shrink-0 flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-bold border transition-colors disabled:opacity-50 ${
             following
               ? 'border-zinc-700 text-zinc-300 bg-zinc-800/80 hover:bg-zinc-800'
-              : 'border-sky-500/40 text-sky-300 bg-sky-500/10 hover:bg-sky-500/20'
+              : 'border-zinc-400/40 text-zinc-200 bg-zinc-500/10 hover:bg-zinc-500/20'
           }`}
           title={following ? 'Ne plus suivre' : 'Suivre'}
         >
@@ -680,7 +680,7 @@ export const ExplorePage: React.FC<ExplorePageProps> = ({ onOpenProfile, onOpenT
           {discoverVibers.length > 0 && (
             <section className="rounded-3xl bg-zinc-950 border border-zinc-800/90 overflow-hidden">
               <div className="flex items-center gap-2 px-4 pt-4 pb-1">
-                <Sparkles className="w-4 h-4 text-sky-300" />
+                <Sparkles className="w-4 h-4 text-zinc-200" />
                 <h2 className="text-sm font-bold text-white">Vibers à découvrir</h2>
               </div>
               <div className="pb-2">

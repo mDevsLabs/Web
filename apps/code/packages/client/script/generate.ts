@@ -15,7 +15,6 @@ import { BlobStore } from "@mdevs/mai-schema/blob-store"
 import { Command } from "@mdevs/mai-schema/command"
 import { Config } from "@mdevs/mai-schema/config"
 import { Credential } from "@mdevs/mai-schema/credential"
-import { EnvSecret } from "@mdevs/mai-schema/env-secret"
 import { Event } from "@mdevs/mai-schema/event"
 import { EventLog } from "@mdevs/mai-schema/event-log"
 import { FileDiff } from "@mdevs/mai-schema/file-diff"
@@ -45,6 +44,7 @@ import { Question } from "@mdevs/mai-schema/question"
 import { Reference } from "@mdevs/mai-schema/reference"
 import { AbsolutePath, RelativePath } from "@mdevs/mai-schema/schema"
 import { Session } from "@mdevs/mai-schema/session"
+import { SessionAsset } from "@mdevs/mai-schema/session-asset"
 import { SessionContextUsage } from "@mdevs/mai-schema/session-context-usage"
 import { SessionMessage } from "@mdevs/mai-schema/session-message"
 import { SessionInbox } from "@mdevs/mai-schema/session-inbox"
@@ -78,7 +78,6 @@ const effectTypeReferences = [
   ...namespaceTypes("Command", "@mdevs/mai-schema/command", Command),
   ...namespaceTypes("Config", "@mdevs/mai-schema/config", Config),
   ...namespaceTypes("Credential", "@mdevs/mai-schema/credential", Credential),
-  ...namespaceTypes("EnvSecret", "@mdevs/mai-schema/env-secret", EnvSecret),
   ...namespaceTypes("Event", "@mdevs/mai-schema/event", Event),
   ...namespaceTypes("EventLog", "@mdevs/mai-schema/event-log", EventLog),
   ...namespaceTypes("FileDiff", "@mdevs/mai-schema/file-diff", FileDiff),
@@ -107,6 +106,7 @@ const effectTypeReferences = [
   ...namespaceTypes("Question", "@mdevs/mai-schema/question", Question),
   ...namespaceTypes("Reference", "@mdevs/mai-schema/reference", Reference),
   ...namespaceTypes("Session", "@mdevs/mai-schema/session", Session),
+  ...namespaceTypes("SessionAsset", "@mdevs/mai-schema/session-asset", SessionAsset),
   ...namespaceTypes("SessionContextUsage", "@mdevs/mai-schema/session-context-usage", SessionContextUsage),
   ...namespaceTypes("SessionMessage", "@mdevs/mai-schema/session-message", SessionMessage),
   ...namespaceTypes("SessionInbox", "@mdevs/mai-schema/session-inbox", SessionInbox),

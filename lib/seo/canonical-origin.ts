@@ -1,7 +1,7 @@
 /**
  * ORIGINE CANONIQUE DE L'APPLICATION.
  *
- * `metadataBase` pointait sur `https://mai.val.run`, l'ancien backend Val Town.
+ * `metadataBase` pointait sur `https://mai.val.run`, l'ancien hôte API historique.
  * Toutes les URL absolues des métadonnées (Open Graph, Twitter, icônes) étaient
  * donc construites sur une origine qui n'héberge pas les pages : les
  * prévisualiseurs de partage recevaient des liens vers un service en

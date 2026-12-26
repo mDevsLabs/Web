@@ -1,4 +1,7 @@
 import type { Metadata } from "next";
+import { io } from "next/cache";
+import { Suspense } from "react";
+import { RouteSkeleton } from "@/components/common/route-skeleton";
 import { getMaiUser } from "@/lib/auth/session";
 import { getPluginInstallationsByUserId } from "@/lib/db/queries";
 import { getPluginManifest } from "@/lib/plugins/core/catalog";
@@ -10,13 +13,12 @@ export const metadata: Metadata = {
   title: "Plugin | mAI",
 };
 
-// Page dédiée d'un plugin (remplace la fenêtre contextuelle) : accessible
-// depuis la vignette d'un plugin installé sur la page Plugins.
-export default async function PluginDetailPage({
+async function PluginDetailContent({
   params,
 }: {
   params: Promise<{ pluginId: string }>;
 }) {
+  await io();
   const { pluginId } = await params;
   const [user, manifest] = await Promise.all([
     getMaiUser(),
@@ -60,5 +62,19 @@ export default async function PluginDetailPage({
       installedVersion={installedVersion}
       manifest={manifest}
     />
+  );
+}
+
+// Page dédiée d'un plugin (remplace la fenêtre contextuelle) : accessible
+// depuis la vignette d'un plugin installé sur la page Plugins.
+export default function PluginDetailPage({
+  params,
+}: {
+  params: Promise<{ pluginId: string }>;
+}) {
+  return (
+    <Suspense fallback={<RouteSkeleton cards={2} />}>
+      <PluginDetailContent params={params} />
+    </Suspense>
   );
 }

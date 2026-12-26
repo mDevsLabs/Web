@@ -2,6 +2,7 @@
 import type { UseChatHelpers } from "@ai-sdk/react";
 import { useMemo } from "react";
 import type { AgentUserInputSubmit } from "@/components/agent/agent-user-input-card";
+import { RetryDropdown } from "@/components/common/retry-dropdown";
 import { isToolMessagePart } from "@/lib/ai/tools/display";
 import type { Vote } from "@/lib/db/schema";
 import type { ChatMessage } from "@/lib/types";
@@ -180,13 +181,18 @@ const PurePreviewMessage = ({
           <span className="min-w-0 flex-1">
             La réponse s'est interrompue avant le résultat de l'outil.
           </span>
-          <button
-            className="shrink-0 font-semibold underline underline-offset-2 hover:opacity-80"
-            onClick={() => regenerate()}
-            type="button"
-          >
-            Régénérer
-          </button>
+          <RetryDropdown
+            align="end"
+            label="Réessayer"
+            onSelect={(variant) =>
+              regenerate(
+                variant === "default"
+                  ? undefined
+                  : { body: { regenerateVariant: variant } }
+              )
+            }
+            variant="link"
+          />
         </div>
       )}
       {actions}

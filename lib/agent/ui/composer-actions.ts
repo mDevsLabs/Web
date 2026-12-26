@@ -4,38 +4,42 @@ import {
   GlobeIcon,
   ImageIcon,
   LibraryIcon,
-  ListChecksIcon,
   MicIcon,
   PaperclipIcon,
+  SearchIcon,
   WrenchIcon,
 } from "@mdevs/icons";
 import type { AgentFlagKey } from "@/lib/agent/flags";
 import type { ModelCapabilities } from "@/lib/ai/registry/capabilities";
 
-// Registre des actions du menu « + » d'AgentComposer. Ajouter une capacité ne
-// demande aucune modification du composer : on déclare une entrée ici, puis on
-// enregistre son panneau dans `AGENT_COMPOSER_PANELS`. Les entrées
+// Registre des actions du menu « + » partagé par Agent, Plan et Chat. Ajouter
+// une capacité ne demande aucune modification du composer : on déclare une
+// entrée ici, puis on gère son état dans le composer hôte. Les entrées
 // indisponibles sont automatiquement grisées avec leur explication.
 //
-// Les entrées « one-shot » (image, audio, web, mémoire, tâches) activent une
-// option pour le PROCHAIN envoi uniquement — même contrat que les outils
-// one-shot du Chat. Elles ne portent pas de panneau : leur état est rendu par
-// des chips sous la barre.
+// Les entrées « one-shot » (image, audio, web, mémoire) activent une option
+// pour le PROCHAIN envoi uniquement. Elles ne portent pas de panneau : leur état
+// est rendu par des chips sous la barre.
 
 export type AgentComposerActionId =
   | "audio"
+  | "deep-research"
   | "files"
   | "image"
   | "library"
   | "memory"
   | "project"
-  | "tasks"
   | "tools"
   | "web";
+
+export type AgentComposerMode = "agent" | "chat" | "plan";
 
 export type AgentComposerAvailability = {
   capabilities?: Pick<ModelCapabilities, "file" | "image" | "tools" | "vision">;
   flags: Partial<Record<AgentFlagKey, boolean>>;
+  isGhostMode?: boolean;
+  memoryAtLimit?: boolean;
+  mode?: AgentComposerMode;
 };
 
 export type AgentComposerAction = {
@@ -62,6 +66,15 @@ function modelLacksFiles(
   return "Ce modèle ne prend pas en charge ce type de fichier.";
 }
 
+function modelLacksTools(
+  availability: AgentComposerAvailability
+): string | null {
+  if (availability.capabilities && !availability.capabilities.tools) {
+    return "Ce modèle ne prend pas en charge les outils.";
+  }
+  return null;
+}
+
 export const AGENT_COMPOSER_ACTIONS: AgentComposerAction[] = [
   {
     description: "Ajouter des fichiers depuis la bibliothèque ou l'appareil.",
@@ -86,6 +99,17 @@ export const AGENT_COMPOSER_ACTIONS: AgentComposerAction[] = [
     icon: ImageIcon,
     id: "image",
     label: "Créer une image",
+    unavailableReason: (availability) => {
+      if (availability.mode === "plan") {
+        return "Indisponible en mode Plan (lecture seule).";
+      }
+      if (availability.isGhostMode) {
+        return "Indisponible en Mode fantôme.";
+      }
+      return availability.mode === "chat"
+        ? modelLacksTools(availability)
+        : null;
+    },
   },
   {
     description:
@@ -93,12 +117,32 @@ export const AGENT_COMPOSER_ACTIONS: AgentComposerAction[] = [
     icon: MicIcon,
     id: "audio",
     label: "Créer un audio",
+    unavailableReason: (availability) => {
+      if (availability.mode === "plan") {
+        return "Indisponible en mode Plan (lecture seule).";
+      }
+      if (availability.isGhostMode) {
+        return "Indisponible en Mode fantôme.";
+      }
+      return availability.mode === "chat"
+        ? modelLacksTools(availability)
+        : null;
+    },
+  },
+  {
+    description:
+      "Lancer une recherche multi-sources en arrière-plan (rapport sourcé, export PDF/Markdown).",
+    icon: SearchIcon,
+    id: "deep-research",
+    label: "Recherche approfondie",
   },
   {
     description: "Activer la recherche Web pour la prochaine tâche (one-shot).",
     icon: GlobeIcon,
     id: "web",
     label: "Recherche Web",
+    unavailableReason: (availability) =>
+      availability.mode === "chat" ? modelLacksTools(availability) : null,
   },
   {
     description:
@@ -106,13 +150,21 @@ export const AGENT_COMPOSER_ACTIONS: AgentComposerAction[] = [
     icon: BrainIcon,
     id: "memory",
     label: "Mémoire",
-  },
-  {
-    description:
-      "Demander à Agent de concevoir un plan et une liste de tâches avant d'agir (one-shot).",
-    icon: ListChecksIcon,
-    id: "tasks",
-    label: "Tâches",
+    unavailableReason: (availability) => {
+      if (availability.mode === "plan") {
+        return "Indisponible en mode Plan (lecture seule).";
+      }
+      if (availability.mode === "chat") {
+        const noTools = modelLacksTools(availability);
+        if (noTools) {
+          return noTools;
+        }
+        if (availability.memoryAtLimit) {
+          return "Limite de mémoires atteinte.";
+        }
+      }
+      return null;
+    },
   },
   {
     description: "Relier la tâche à un projet et à ses ressources.",
@@ -122,10 +174,12 @@ export const AGENT_COMPOSER_ACTIONS: AgentComposerAction[] = [
     requiresFlag: "agent.projects",
   },
   {
-    description: "Choisir les familles d'outils autorisées pour cette tâche.",
+    description: "Choisir les outils autorisés pour cet échange.",
     icon: WrenchIcon,
     id: "tools",
     label: "Outils",
+    unavailableReason: (availability) =>
+      availability.mode === "chat" ? modelLacksTools(availability) : null,
   },
 ];
 
@@ -134,7 +188,7 @@ export function getAgentComposerAction(
 ): AgentComposerAction {
   const found = AGENT_COMPOSER_ACTIONS.find((action) => action.id === id);
   if (!found) {
-    throw new Error(`Action de composer Agent inconnue : ${id}`);
+    throw new Error(`Action de composer inconnue : ${id}`);
   }
   return found;
 }
@@ -143,7 +197,11 @@ export function resolveComposerActionAvailability(
   action: AgentComposerAction,
   availability: AgentComposerAvailability
 ): { available: boolean; reason?: string } {
-  if (action.requiresFlag && !availability.flags[action.requiresFlag]) {
+  if (
+    availability.mode !== "chat" &&
+    action.requiresFlag &&
+    !availability.flags[action.requiresFlag]
+  ) {
     return { available: false, reason: "Fonctionnalité désactivée." };
   }
   const reason = action.unavailableReason?.(availability);

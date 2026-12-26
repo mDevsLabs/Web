@@ -12,7 +12,6 @@ import type { McpTemplateManifest } from "./types";
 //   linear       → /plugins/linear.svg         (Linear)
 //   notion       → /plugins/notion.svg         (Notion)
 //   sentry       → /plugins/sentry.svg         (Sentry)
-//   slack        → /plugins/slack.svg          (Slack)
 //   stripe       → /plugins/stripe.svg         (Stripe)
 //   supabase     → /plugins/supabase.svg       (Supabase)
 //

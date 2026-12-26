@@ -6,7 +6,11 @@ export async function GET() {
   await connection();
   try {
     const templates = await getAgentTemplates();
-    return Response.json(templates);
+    return Response.json(templates, {
+      headers: {
+        "Cache-Control": "private, max-age=300, stale-while-revalidate=600",
+      },
+    });
   } catch (error) {
     logError("Erreur chargement templates agents", error);
     return errorResponse("internal_error", {

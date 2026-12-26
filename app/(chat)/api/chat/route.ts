@@ -10,13 +10,13 @@ import {
 } from "@/lib/ai/registry";
 import { MAI_SERVER_DIFFICULTIES_MESSAGE } from "@/lib/ai/server-error-message";
 import { mergeToolHints } from "@/lib/ai/tools/hints";
+import { BODY_LIMITS, readBoundedJsonBody } from "@/lib/api/bounded-body";
 import { errorResponse } from "@/lib/api/error-response";
 import { requireUser } from "@/lib/auth/require-user";
-import { getMaiUser } from "@/lib/auth/session";
 import {
   authenticateChatRequest,
   enforceChatRateLimit,
-  enforceWeeklyTokenQuota,
+  reserveWeeklyTokenQuota,
 } from "@/lib/chat/auth";
 import { buildChatContext } from "@/lib/chat/context";
 import { loadMcpContext } from "@/lib/chat/mcp";
@@ -44,24 +44,50 @@ import {
   getPluginSystemHints,
 } from "@/lib/plugins/core/server";
 import { customPluginChatTools } from "@/lib/plugins/core/user-plugin-tools";
+import { buildDeclarativeAppAiTools } from "@/lib/tools-platform/runtime-bridge";
 import { buildPostRequestBodySchema, type PostRequestBody } from "./schema";
 
 export const maxDuration = 300;
 
 export async function POST(request: Request) {
-  let requestBody: PostRequestBody;
-
-  // Le rejet doit être traçable : un 400 silencieux (aucun log) rend le bug
-  // indiscernable côté production — les logs backend ne voient jamais la
-  // requête car elle meurt avant tout appel au modèle.
+  let requestBody: PostRequestBody | undefined;
+  let quotaReservation: Awaited<
+    ReturnType<typeof reserveWeeklyTokenQuota>
+  > | null = null;
+  let quotaHandedOffToStream = false;
   try {
-    const json: unknown = await request.json();
-    // Le schéma dépend du forfait (limite de customInstructions) : la session
-    // est donc résolue AVANT le parse. Elle l'est de toute façon un peu plus
-    // bas pour l'envoi, et un échec d'authentification doit primer sur un
-    // 400 de schéma.
-    const schemaTier = (await getMaiUser())?.tier;
-    const parsed = buildPostRequestBodySchema(schemaTier).safeParse(json);
+    // Authentification autoritative AVANT toute lecture du corps : un appelant
+    // non authentifié ne fait pas allouer de mémoire, et le schéma Zod utilise
+    // le forfait autoritatif résolu (`auth.maiUser.tier`) et jamais le JWT.
+    const { auth, error } = await authenticateChatRequest();
+
+    if (error === "forbidden") {
+      return new ChatbotError("forbidden:api").toResponse();
+    }
+
+    if (error === "unauthorized" || !auth) {
+      return new ChatbotError("unauthorized:chat").toResponse();
+    }
+
+    const bodyResult = await readBoundedJsonBody(
+      request,
+      BODY_LIMITS.RICH_CONTENT,
+      {
+        invalidJsonResponse: () => {
+          console.error(
+            "[chat-api] rejected guard=json_parse message=corps JSON illisible"
+          );
+          return new ChatbotError("bad_request:api").toResponse();
+        },
+      }
+    );
+    if (!bodyResult.ok) {
+      return bodyResult.response;
+    }
+
+    const parsed = buildPostRequestBodySchema(auth.maiUser.tier).safeParse(
+      bodyResult.data
+    );
     if (!parsed.success) {
       const issues = parsed.error.issues
         .slice(0, 5)
@@ -71,14 +97,7 @@ export async function POST(request: Request) {
       return new ChatbotError("bad_request:api").toResponse();
     }
     requestBody = parsed.data;
-  } catch {
-    console.error(
-      "[chat-api] rejected guard=json_parse message=corps JSON illisible"
-    );
-    return new ChatbotError("bad_request:api").toResponse();
-  }
 
-  try {
     const body = requestBody as PostRequestBody & {
       projectId?: string | null;
       skillId?: string | null;
@@ -91,25 +110,16 @@ export async function POST(request: Request) {
       isGhostMode?: boolean;
     };
 
-    const { auth, error } = await authenticateChatRequest();
-
-    if (error === "forbidden") {
-      return new ChatbotError("forbidden:api").toResponse();
-    }
-
-    if (error === "unauthorized" || !auth) {
-      return new ChatbotError("unauthorized:chat").toResponse();
-    }
-
-    // 1. Vérification du quota hebdomadaire sur weekly_usage (S-01)
-    const quotaResponse = await enforceWeeklyTokenQuota({
+    // 1. Réservation atomique du quota hebdomadaire sur weekly_usage (C-19)
+    quotaReservation = await reserveWeeklyTokenQuota({
+      reserveTokens: 1024,
       resetAt: auth.maiUser.resetAt,
       tier: auth.maiUser.tier,
       tokensUsedHint: auth.maiUser.tokensUsed,
       userId: auth.userId,
     });
-    if (quotaResponse) {
-      return quotaResponse;
+    if (quotaReservation.response) {
+      return quotaReservation.response;
     }
 
     await enforceChatRateLimit(request, auth.userId);
@@ -150,6 +160,9 @@ export async function POST(request: Request) {
       tags: body.tags,
       temperatureOverride: body.temperatureOverride,
       truncateAfterMessageId: body.truncateAfterMessageId ?? null,
+      regenerateVariant: body.regenerateVariant ?? null,
+      voiceMode: body.voiceMode === true,
+      voiceLabel: body.voiceLabel ?? null,
     });
 
     // 2 bis. Compteur d'usage des commandes personnalisées.
@@ -347,6 +360,14 @@ export async function POST(request: Request) {
           ? { addendum: "", ids: [] as string[], tools: {} }
           : await customPluginChatTools(ctx.userId);
 
+        const declarativeApps = ctx.isGhostMode
+          ? { toolIds: [] as string[], tools: {} }
+          : await buildDeclarativeAppAiTools({
+              chatId: ctx.chat?.id ?? null,
+              mode: "chat",
+              userId: ctx.userId,
+            }).catch(() => ({ toolIds: [] as string[], tools: {} }));
+
         const tools = createChatTools(
           {
             // `chatId` n'est renseigné que si la conversation est déjà
@@ -368,7 +389,7 @@ export async function POST(request: Request) {
             userId: ctx.userId,
           },
           mcpCtx.mcpTools,
-          { ...pluginTools, ...customPlugins.tools }
+          { ...pluginTools, ...customPlugins.tools, ...declarativeApps.tools }
         );
 
         const announced = resolveActiveChatTools({
@@ -396,10 +417,13 @@ export async function POST(request: Request) {
           toolsSupported: true,
         };
       },
+      quotaReservation,
       reasoningEffort: resolvedReasoning.effort,
       reasoningSink,
       reasoningSupported,
+      voiceMode: body.voiceMode === true,
     });
+    quotaHandedOffToStream = true;
 
     return createChatStreamResponse({
       chatId: ctx.id,
@@ -407,6 +431,9 @@ export async function POST(request: Request) {
       stream,
     });
   } catch (error) {
+    if (!quotaHandedOffToStream) {
+      await quotaReservation?.release();
+    }
     // ChatbotError est historiquement renvoyée sans aucun log : un échec DB
     // (bad_request:database) produisait donc un 400 muet impossible à
     // diagnostiquer. Tracer le code + message sans donnée sensible.
@@ -430,6 +457,10 @@ export async function POST(request: Request) {
       apiCode: "upstream_error",
       messageOverride: MAI_SERVER_DIFFICULTIES_MESSAGE,
     }).toResponse();
+  } finally {
+    if (!quotaHandedOffToStream) {
+      await quotaReservation?.release();
+    }
   }
 }
 

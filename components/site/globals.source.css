@@ -1,0 +1,851 @@
+@import "tailwindcss";
+@import "./styles/utilities.css";
+@plugin "@tailwindcss/typography";
+
+:root {
+  /* Police Inter + JetBrains Mono (next/font, self-hostées) avec repli système. */
+  --font-sans: var(--font-inter, 'Inter'), -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: var(--font-mono, 'JetBrains Mono'), ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --font-space-grotesk: var(--font-sans);
+
+  /* Tokens Liquid Glass alignés sur @mdevs/ui */
+  --md-font: var(--font-sans);
+  --md-font-mono: var(--font-mono);
+  --md-surface: rgba(255, 255, 255, 0.85);
+  --md-solid: #ffffff;
+  --md-border: rgba(0, 0, 0, 0.075);
+  --md-highlight: transparent;
+  --md-shadow: 0 2px 10px -2px rgba(0, 0, 0, 0.05);
+  --md-blur: 14px;
+  --md-radius: 12px;
+  --md-input-radius: 10px;
+  --md-motion: 160ms;
+
+  /* Ombres douces et diffuses alignées Inter minimaliste */
+  --shadow-glass-sm: var(--md-shadow, 0 1px 3px rgba(15, 23, 42, 0.04));
+  --shadow-glass-lg: 0 2px 10px rgba(15, 23, 42, 0.05), 0 10px 24px -12px rgba(15, 23, 42, 0.12);
+}
+
+@theme {
+  --color-background: #ffffff;
+  --color-foreground: #000000;
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
+  --font-space-grotesk: var(--font-space-grotesk);
+
+  /* Courbe signature iOS (départ rapide, arrivée très douce) */
+  --ease-ios: cubic-bezier(0.32, 0.72, 0, 1);
+  --radius-sheet: 28px;
+
+  --animate-fade-up: fade-up 0.45s var(--ease-ios) both;
+  --animate-fade-in: fade-in 0.35s ease-out both;
+  --animate-scale-in: scale-in 0.3s var(--ease-ios) both;
+  --animate-orb-a: orb-a 64s ease-in-out infinite;
+  --animate-orb-b: orb-b 88s ease-in-out infinite;
+  --animate-orb-c: orb-c 76s ease-in-out infinite;
+
+  @keyframes fade-up {
+    from { opacity: 0; transform: translate3d(0, 14px, 0); }
+    to { opacity: 1; transform: translate3d(0, 0, 0); }
+  }
+
+  @keyframes fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  @keyframes scale-in {
+    from { opacity: 0; transform: scale(0.97); }
+    to { opacity: 1; transform: scale(1); }
+  }
+
+  @keyframes orb-a {
+    0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+    50% { transform: translate3d(5vw, 4vh, 0) scale(1.08); }
+  }
+
+  @keyframes orb-b {
+    0%, 100% { transform: translate3d(0, 0, 0) scale(1.05); }
+    50% { transform: translate3d(-4vw, 6vh, 0) scale(1); }
+  }
+
+  @keyframes orb-c {
+    0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+    50% { transform: translate3d(3vw, -5vh, 0) scale(1.1); }
+  }
+}
+
+.inter-variable {
+  font-family: var(--font-sans);
+}
+
+.space-grotesk-variable {
+  font-family: var(--font-space-grotesk);
+}
+
+@layer base {
+  /* Tailwind v4 n'applique plus cursor:pointer aux boutons */
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]) {
+    cursor: pointer;
+  }
+
+  /* Supprime le délai de double-tap zoom : ressenti natif au toucher */
+  a, button, [role="button"], summary, label {
+    touch-action: manipulation;
+  }
+}
+
+body {
+  background-color: #fafafa;
+  color: #0f172a;
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  /* Ressenti tactile natif : supprime le flash de surbrillance au tap */
+  -webkit-tap-highlight-color: transparent;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+::selection {
+  background-color: rgba(9, 9, 11, 0.15);
+  color: #000;
+}
+
+.prose p, .prose li {
+  white-space: pre-wrap;
+}
+
+/* Les blocs de code doivent défiler horizontalement sur mobile
+   au lieu d'être tronqués par le overflow-x-hidden global du body */
+.prose pre {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.prose img,
+.prose video,
+.prose table {
+  max-width: 100%;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+@keyframes gradient {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.float-animation {
+  animation: float 6s ease-in-out infinite;
+}
+
+.pulse-animation {
+  animation: pulse 3s ease-in-out infinite;
+}
+
+.gradient-bg {
+  background: linear-gradient(120deg, #09090b, #27272a, #09090b);
+  background-size: 200% 200%;
+  animation: gradient 8s ease infinite;
+}
+
+/* ---------------------------------------------------------------------------
+   Surfaces "verre" (glassmorphism clair, style Apple/iOS)
+   `.glass` lit des variables CSS : les déclinaisons (glass-elev, etc.) ne font
+   que redéfinir ces variables, ce qui évite tout conflit de cascade et permet
+   de transitionner background-color sans jamais animer le backdrop-filter.
+--------------------------------------------------------------------------- */
+
+@utility glass {
+  background-color: var(--glass-bg, rgba(255, 255, 255, 0.95));
+  background-image: none;
+  -webkit-backdrop-filter: blur(var(--glass-blur, 20px)) saturate(160%);
+  backdrop-filter: blur(var(--glass-blur, 20px)) saturate(160%);
+  border: 1px solid var(--glass-border, rgba(9, 9, 11, 0.08));
+  box-shadow: var(--glass-shadow, var(--shadow-glass-sm));
+}
+
+/* État "scrolled" : ne change que la teinte et l'ombre (blur identique) */
+@utility glass-elev {
+  --glass-bg: rgba(255, 255, 255, 0.98);
+  --glass-shadow: var(--shadow-glass-lg);
+}
+
+@utility glass-strong {
+  background-color: rgba(255, 255, 255, 0.97);
+  background-image: none;
+  -webkit-backdrop-filter: blur(28px) saturate(160%);
+  backdrop-filter: blur(28px) saturate(160%);
+  border: 1px solid rgba(9, 9, 11, 0.09);
+  box-shadow: var(--shadow-glass-lg);
+}
+
+@utility glass-card {
+  background-color: rgba(255, 255, 255, 0.7);
+  -webkit-backdrop-filter: blur(24px) saturate(170%);
+  backdrop-filter: blur(24px) saturate(170%);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  box-shadow: var(--shadow-glass-sm), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+}
+
+@utility glass-tile {
+  background-color: rgba(255, 255, 255, 0.55);
+  -webkit-backdrop-filter: blur(12px) saturate(160%);
+  backdrop-filter: blur(12px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+}
+
+/* Indicateur de lien actif (pill) : verre monochrome mAI */
+@utility glass-pill {
+  background-color: rgba(9, 9, 11, 0.07);
+  -webkit-backdrop-filter: blur(10px) saturate(150%);
+  backdrop-filter: blur(10px) saturate(150%);
+  border: 1px solid rgba(9, 9, 11, 0.16);
+  box-shadow: 0 2px 10px -4px rgba(9, 9, 11, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.6);
+}
+
+/* ---------------------------------------------------------------------------
+   Safe-areas iOS (actives via viewportFit: "cover")
+--------------------------------------------------------------------------- */
+
+@utility safe-top-4 {
+  top: calc(env(safe-area-inset-top, 0px) + 1rem);
+}
+
+@utility safe-bottom-4 {
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 1rem);
+}
+
+@utility pt-safe-header {
+  padding-top: calc(env(safe-area-inset-top, 0px) + 6rem);
+}
+
+@utility pb-safe-sheet {
+  padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 0.5rem);
+}
+
+/* Utilitaires globaux pour les menus déroulants (Glassmorphism) */
+@layer utilities {
+  .glass-dropdown {
+    @apply rounded-3xl p-3;
+    /* Fond quasi opaque : le texte du menu doit primer sur le contenu
+       derrière (le hero traversait encore à ~14 % d'opacité effective). */
+    background-color: rgba(255, 255, 255, 0.97);
+    background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.86), rgba(255, 255, 255, 0.52));
+    -webkit-backdrop-filter: blur(32px) saturate(180%);
+    backdrop-filter: blur(32px) saturate(180%);
+    border: 1px solid rgba(255, 255, 255, 0.65);
+    box-shadow: 0 20px 45px -18px rgba(15, 23, 42, 0.22), 0 2px 6px rgba(15, 23, 42, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.6);
+  }
+}
+
+/* Repli sans backdrop-filter (navigateurs anciens) : surfaces quasi-opaques */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .glass,
+  .glass-card,
+  .glass-tile,
+  .glass-pill,
+  .glass-strong,
+  .glass-dropdown {
+    background-image: none;
+  }
+  .glass,
+  .glass-card,
+  .glass-tile {
+    background-color: rgba(255, 255, 255, 0.94);
+  }
+  .glass-pill {
+    background-color: rgba(244, 244, 245, 0.98);
+  }
+  .glass-strong,
+  .glass-dropdown {
+    background-color: rgba(255, 255, 255, 0.97);
+  }
+}
+
+/* Accessibilité : neutralise les animations si l'utilisateur le demande */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ============================================================================
+   MODE SOMBRE — le Site suit le thème de l'hôte
+   ----------------------------------------------------------------------------
+   next-themes pose `dark` sur <html> ; `SiteThemeSync` recopie `dark` et
+   `data-md-theme` sur `.site-root` (aucun état parallèle). Toutes les règles
+   ci-dessous s'écrivent donc `html.dark ...`, re-ancrées `.site-root.dark ...`
+   par scripts/build-site-css.mjs.
+
+   Les utilitaires Tailwind du Site lisent des variables partagées par
+   propriété (bg-*, text-*, border-* pointent tous vers `--color-*`) : on ne
+   peut pas basculer les jetons sans casser les contrastes (le blanc de texte
+   doit rester blanc). Chaque classe réellement employée est donc levée
+   explicitement, par propriété. Le Site n'ayant jamais eu de variante
+   sombre, aucune classe `dark:` n'existe : rien à doubler.
+   ========================================================================= */
+
+html.dark {
+  color-scheme: dark;
+  background-color: #09090b;
+  color: #f4f4f5;
+
+  /* Jetons Liquid Glass sombres, hiérarchie profonde à contraste renforcé */
+  --md-surface: rgba(19, 19, 23, 0.86);
+  --md-solid: #131317;
+  --md-border: rgba(255, 255, 255, 0.11);
+  --md-highlight: rgba(255, 255, 255, 0.1);
+  --md-shadow: 0 22px 54px -22px rgba(0, 0, 0, 0.72), 0 4px 14px -6px rgba(0, 0, 0, 0.52);
+  --shadow-glass-sm: 0 1px 2px rgba(0, 0, 0, 0.5), 0 12px 30px -14px rgba(0, 0, 0, 0.62);
+  --shadow-glass-lg: 0 3px 12px rgba(0, 0, 0, 0.55), 0 22px 52px -18px rgba(0, 0, 0, 0.74);
+
+  /* Verre clair → verre sombre profond : lisibilité accrue */
+  --glass-bg: rgba(19, 19, 23, 0.96);
+  --glass-border: rgba(255, 255, 255, 0.13);
+}
+
+html.dark body {
+  background-color: #09090b;
+  color: #f4f4f5;
+}
+
+html.dark ::selection {
+  background-color: rgba(244, 244, 245, 0.22);
+  color: #fafafa;
+}
+
+/* --- Verre (utilitaires @utility + repli sans backdrop-filter) ------------- */
+
+html.dark .glass {
+  box-shadow: var(--shadow-glass-sm), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+html.dark .glass-elev {
+  --glass-bg: rgba(24, 24, 27, 0.98);
+  --glass-shadow: var(--shadow-glass-lg);
+}
+
+html.dark .glass-strong {
+  background-color: rgba(24, 24, 27, 0.97);
+  background-image: none;
+  border-color: rgba(255, 255, 255, 0.12);
+  box-shadow: var(--shadow-glass-lg), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+}
+
+html.dark .glass-card {
+  background-color: rgba(24, 24, 27, 0.7);
+  border-color: rgba(255, 255, 255, 0.08);
+  box-shadow: var(--shadow-glass-sm), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+html.dark .glass-tile {
+  background-color: rgba(24, 24, 27, 0.55);
+  border-color: rgba(255, 255, 255, 0.07);
+}
+
+html.dark .glass-pill {
+  background-color: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.2);
+  box-shadow: 0 2px 10px -4px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+html.dark .glass-dropdown {
+  background-color: rgba(24, 24, 27, 0.97);
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.02));
+  border-color: rgba(255, 255, 255, 0.1);
+  box-shadow: 0 20px 45px -18px rgba(0, 0, 0, 0.6), 0 2px 6px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  html.dark .glass,
+  html.dark .glass-card,
+  html.dark .glass-tile {
+    background-image: none;
+    background-color: rgba(24, 24, 27, 0.94);
+  }
+  html.dark .glass-pill {
+    background-image: none;
+    background-color: rgba(39, 39, 42, 0.97);
+  }
+  html.dark .glass-strong,
+  html.dark .glass-dropdown {
+    background-image: none;
+    background-color: rgba(24, 24, 27, 0.97);
+  }
+}
+
+/* --- Surfaces --------------------------------------------------------------
+   Le blanc plein devient carte (#17171a) ; les voiles translucides (verre)
+   deviennent des voiles blancs très faibles, qui se composent sur le fond.
+   La racine elle-même porte `bg-white` : exclue, son fond de page reste
+   #0d0d10 (règle html.dark ci-dessus).                                       */
+
+html.dark .bg-white:not(.site-root) {
+  background-color: #131317;
+}
+
+html.dark .bg-white\/\[0\.97\] {
+  background-color: rgba(23, 23, 26, 0.97);
+}
+
+html.dark .bg-white\/95 {
+  background-color: rgba(23, 23, 26, 0.95);
+}
+
+html.dark .bg-white\/90 {
+  background-color: rgba(23, 23, 26, 0.9);
+}
+
+html.dark .bg-white\/80 {
+  background-color: rgba(23, 23, 26, 0.8);
+}
+
+html.dark .bg-white\/70 {
+  background-color: rgba(255, 255, 255, 0.07);
+}
+
+html.dark .bg-white\/60 {
+  background-color: rgba(255, 255, 255, 0.06);
+}
+
+html.dark .bg-white\/50 {
+  background-color: rgba(255, 255, 255, 0.05);
+}
+
+html.dark .bg-white\/40 {
+  background-color: rgba(255, 255, 255, 0.04);
+}
+
+html.dark .bg-white\/30 {
+  background-color: rgba(255, 255, 255, 0.03);
+}
+
+html.dark .bg-white\/10 {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+html.dark .bg-slate-50 {
+  background-color: #131316;
+}
+
+html.dark .bg-slate-50\/80 {
+  background-color: rgba(19, 19, 22, 0.8);
+}
+
+html.dark .bg-slate-50\/70 {
+  background-color: rgba(19, 19, 22, 0.7);
+}
+
+html.dark .bg-slate-50\/50 {
+  background-color: rgba(19, 19, 22, 0.5);
+}
+
+html.dark .bg-slate-100 {
+  background-color: #18181b;
+}
+
+html.dark .bg-slate-100\/80 {
+  background-color: rgba(24, 24, 27, 0.8);
+}
+
+html.dark .bg-slate-100\/70 {
+  background-color: rgba(24, 24, 27, 0.7);
+}
+
+html.dark .bg-slate-200 {
+  background-color: #27272a;
+}
+
+html.dark .bg-slate-200\/80 {
+  background-color: rgba(39, 39, 42, 0.8);
+}
+
+html.dark .bg-slate-200\/60 {
+  background-color: rgba(39, 39, 42, 0.6);
+}
+
+html.dark .bg-slate-200\/50 {
+  background-color: rgba(39, 39, 42, 0.5);
+}
+
+html.dark .bg-slate-300 {
+  background-color: #3f3f46;
+}
+
+html.dark .bg-slate-400 {
+  background-color: #52525b;
+}
+
+html.dark .bg-slate-800,
+html.dark .bg-slate-900 {
+  background-color: #27272a;
+}
+
+html.dark .bg-slate-800\/80 {
+  background-color: rgba(39, 39, 42, 0.8);
+}
+
+html.dark .bg-slate-900\/90 {
+  background-color: rgba(24, 24, 27, 0.9);
+}
+
+html.dark .bg-slate-900\/80 {
+  background-color: rgba(24, 24, 27, 0.8);
+}
+
+html.dark .bg-slate-900\/25 {
+  background-color: rgba(255, 255, 255, 0.08);
+}
+
+html.dark .bg-slate-900\/20 {
+  background-color: rgba(255, 255, 255, 0.07);
+}
+
+html.dark .bg-slate-900\/15 {
+  background-color: rgba(255, 255, 255, 0.06);
+}
+
+html.dark .bg-slate-900\/5 {
+  background-color: rgba(255, 255, 255, 0.05);
+}
+
+html.dark .bg-slate-950 {
+  background-color: #18181b;
+}
+
+html.dark .bg-zinc-50 {
+  background-color: #101014;
+}
+
+html.dark .bg-zinc-50\/50 {
+  background-color: rgba(16, 16, 20, 0.55);
+}
+
+html.dark .bg-zinc-50\/60 {
+  background-color: rgba(16, 16, 20, 0.65);
+}
+
+html.dark .bg-zinc-50\/70 {
+  background-color: rgba(16, 16, 20, 0.75);
+}
+
+html.dark .bg-zinc-100 {
+  background-color: #1c1c22;
+}
+
+html.dark .bg-zinc-100\/60 {
+  background-color: rgba(31, 31, 36, 0.6);
+}
+
+html.dark .bg-zinc-200 {
+  background-color: #27272a;
+}
+
+html.dark .bg-zinc-300 {
+  background-color: #3f3f46;
+}
+
+html.dark .bg-zinc-800,
+html.dark .bg-zinc-900 {
+  background-color: #27272a;
+}
+
+html.dark .bg-zinc-950 {
+  background-color: #18181b;
+}
+
+/* Boutons et badges primaires sombres inversés en blanc net en mode sombre
+   pour conserver un contraste élevé (> 14:1) sur fond #09090b / #131317. */
+html.dark .bg-zinc-950.text-white,
+html.dark .bg-slate-900.text-white {
+  background-color: #fafafa;
+  color: #09090b;
+}
+
+html.dark .bg-zinc-950.text-white:hover,
+html.dark .bg-slate-900.text-white:hover {
+  background-color: #e4e4e7;
+  color: #09090b;
+}
+
+html.dark .border-zinc-950 {
+  border-color: #fafafa;
+}
+
+html.dark .bg-black\/5 {
+  background-color: rgba(255, 255, 255, 0.06);
+}
+
+html.dark .bg-black\/10 {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+html.dark .aria-selected\:bg-black\/5[aria-selected="true"] {
+  background-color: rgba(255, 255, 255, 0.08);
+}
+
+/* Survols de surfaces ------------------------------------------------------- */
+
+html.dark .hover\:bg-white:hover {
+  background-color: #232327;
+}
+
+html.dark .hover\:bg-white\/90:hover {
+  background-color: rgba(23, 23, 26, 0.9);
+}
+
+html.dark .hover\:bg-white\/80:hover {
+  background-color: rgba(23, 23, 26, 0.8);
+}
+
+html.dark .hover\:bg-white\/70:hover {
+  background-color: rgba(255, 255, 255, 0.08);
+}
+
+html.dark .hover\:bg-white\/60:hover {
+  background-color: rgba(255, 255, 255, 0.07);
+}
+
+html.dark .hover\:bg-white\/50:hover {
+  background-color: rgba(255, 255, 255, 0.06);
+}
+
+html.dark .hover\:bg-white\/20:hover {
+  background-color: rgba(255, 255, 255, 0.05);
+}
+
+html.dark .hover\:bg-slate-50:hover {
+  background-color: #18181b;
+}
+
+html.dark .hover\:bg-slate-50\/80:hover {
+  background-color: rgba(24, 24, 27, 0.8);
+}
+
+html.dark .hover\:bg-slate-50\/50:hover {
+  background-color: rgba(24, 24, 27, 0.5);
+}
+
+html.dark .hover\:bg-slate-100:hover {
+  background-color: #1f1f24;
+}
+
+html.dark .hover\:bg-slate-100\/80:hover {
+  background-color: rgba(31, 31, 36, 0.8);
+}
+
+html.dark .hover\:bg-slate-100\/70:hover {
+  background-color: rgba(31, 31, 36, 0.7);
+}
+
+html.dark .hover\:bg-slate-200:hover {
+  background-color: #2b2b31;
+}
+
+html.dark .hover\:bg-slate-200\/60:hover {
+  background-color: rgba(43, 43, 49, 0.6);
+}
+
+html.dark .hover\:bg-slate-700:hover {
+  background-color: #3f3f46;
+}
+
+html.dark .hover\:bg-slate-800:hover {
+  background-color: #323238;
+}
+
+html.dark .hover\:bg-slate-900:hover {
+  background-color: #303036;
+}
+
+html.dark .hover\:bg-zinc-50:hover {
+  background-color: #18181b;
+}
+
+html.dark .hover\:bg-zinc-50\/30:hover {
+  background-color: rgba(24, 24, 27, 0.3);
+}
+
+html.dark .hover\:bg-zinc-50\/50:hover {
+  background-color: rgba(24, 24, 27, 0.5);
+}
+
+html.dark .hover\:bg-zinc-50\/70:hover {
+  background-color: rgba(24, 24, 27, 0.7);
+}
+
+html.dark .hover\:bg-zinc-100:hover {
+  background-color: #27272a;
+}
+
+html.dark .hover\:bg-zinc-700:hover {
+  background-color: #3f3f46;
+}
+
+html.dark .hover\:bg-zinc-800:hover {
+  background-color: #323238;
+}
+
+html.dark .hover\:bg-zinc-900:hover {
+  background-color: #303036;
+}
+
+html.dark .hover\:bg-black\/5:hover {
+  background-color: rgba(255, 255, 255, 0.08);
+}
+
+html.dark .hover\:bg-black\/10:hover {
+  background-color: rgba(255, 255, 255, 0.12);
+}
+
+html.dark .focus\:bg-white:focus {
+  background-color: #1f1f24;
+}
+
+html.dark .focus\:bg-white\/80:focus {
+  background-color: rgba(31, 31, 36, 0.8);
+}
+
+/* --- Animations fluides GPU-only & micro-interactions du Site -------------- */
+
+.site-reveal {
+  opacity: 0;
+  transform: translate3d(0, 16px, 0);
+  transition:
+    opacity 0.55s var(--ease-ios),
+    transform 0.55s var(--ease-ios);
+  will-change: opacity, transform;
+}
+
+.site-reveal-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  will-change: auto;
+}
+
+.site-card-interactive {
+  transition:
+    transform 0.28s var(--ease-ios),
+    border-color 0.22s ease,
+    box-shadow 0.28s var(--ease-ios),
+    background-color 0.22s ease;
+}
+
+.site-card-interactive:hover {
+  transform: translate3d(0, -2px, 0);
+  box-shadow: 0 10px 28px -18px rgba(9, 9, 11, 0.22);
+}
+
+html.dark .site-card-interactive {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+
+html.dark .site-card-interactive:hover {
+  background-color: #18181d;
+  border-color: rgba(255, 255, 255, 0.22);
+  box-shadow:
+    0 18px 40px -22px rgba(0, 0, 0, 0.82),
+    inset 0 1px 0 rgba(255, 255, 255, 0.09);
+}
+
+.site-hero-halo {
+  position: absolute;
+  inset: -4rem -2rem auto;
+  height: 28rem;
+  pointer-events: none;
+  z-index: -1;
+  opacity: 0.72;
+  background:
+    radial-gradient(ellipse 46% 52% at 28% 28%, rgba(24, 24, 27, 0.07), transparent 70%),
+    radial-gradient(ellipse 42% 48% at 72% 24%, rgba(63, 63, 70, 0.06), transparent 70%);
+  animation: orb-a 38s ease-in-out infinite;
+}
+
+html.dark .site-hero-halo {
+  opacity: 0.9;
+  background:
+    radial-gradient(ellipse 48% 55% at 26% 24%, rgba(255, 255, 255, 0.075), transparent 68%),
+    radial-gradient(ellipse 44% 50% at 74% 20%, rgba(161, 161, 170, 0.065), transparent 68%);
+}
+
+.site-cta-surface {
+  position: relative;
+  overflow: hidden;
+}
+
+.site-cta-surface::before {
+  content: "";
+  position: absolute;
+  inset: -40% 10% auto;
+  height: 120%;
+  pointer-events: none;
+  background: radial-gradient(ellipse 60% 50% at 50% 0%, rgba(255, 255, 255, 0.12), transparent 65%);
+}
+
+.site-enter-1 {
+  animation: fade-up 0.5s var(--ease-ios) 0ms both;
+}
+
+.site-enter-2 {
+  animation: fade-up 0.55s var(--ease-ios) 70ms both;
+}
+
+.site-enter-3 {
+  animation: fade-up 0.55s var(--ease-ios) 140ms both;
+}
+
+.site-enter-4 {
+  animation: fade-up 0.55s var(--ease-ios) 210ms both;
+}
+
+.site-enter-5 {
+  animation: fade-up 0.55s var(--ease-ios) 280ms both;
+}
+
+.site-enter-6 {
+  animation: fade-up 0.6s var(--ease-ios) 340ms both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-reveal,
+  .site-reveal-visible {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  .site-card-interactive,
+  .site-card-interactive:hover {
+    transform: none !important;
+    transition: none !important;
+  }
+  .site-hero-halo,
+  .site-enter-1,
+  .site-enter-2,
+  .site-enter-3,
+  .site-enter-4,
+  .site-enter-5,
+  .site-enter-6,
+  .float-animation,
+  .pulse-animation,
+  .gradient-bg {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

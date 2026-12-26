@@ -2,6 +2,7 @@ import "server-only";
 
 import { and, asc, desc, eq, gte, inArray, sql } from "drizzle-orm";
 import type { AgentMode } from "@/lib/agent/channel";
+import { sanitizeToolPayload } from "@/lib/agent/sanitize-tool-payload";
 import type {
   AgentAutonomy,
   AgentExecutionBudget,
@@ -602,7 +603,7 @@ export async function createToolExecution(params: {
       .values({
         attempt: params.attempt ?? 1,
         category: params.category,
-        input: params.input as never,
+        input: sanitizeToolPayload(params.input) as never,
         operationKey: params.operationKey ?? null,
         parentExecutionId: params.parentExecutionId ?? null,
 
@@ -659,9 +660,15 @@ export async function completeToolExecution({
       .set({
         ...(approvalStatus === undefined ? {} : { approvalStatus }),
         ...(durationMs === undefined ? {} : { durationMs }),
-        ...(error === undefined ? {} : { error }),
+        ...(error === undefined
+          ? {}
+          : {
+              error: error === null ? null : String(sanitizeToolPayload(error)),
+            }),
         ...(errorCategory === undefined ? {} : { errorCategory }),
-        ...(output === undefined ? {} : { output: output as never }),
+        ...(output === undefined
+          ? {}
+          : { output: sanitizeToolPayload(output) as never }),
         ...(retryable === undefined ? {} : { retryable }),
         completedAt: new Date(),
         status,

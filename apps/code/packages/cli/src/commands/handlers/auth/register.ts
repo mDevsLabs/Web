@@ -1,8 +1,10 @@
 import { intro, log, outro, password, spinner, text } from "@clack/prompts"
+import { registerLocalDeviceWithServer } from "@mdevs/mai-auth"
 import { Effect, Option } from "effect"
 import { Commands } from "../../commands"
 import { Runtime } from "../../../framework/runtime"
 import { handlePromptErrors, prompt, requireInteractive } from "../../../ui/prompt"
+import { MAI_CODE_VERSION } from "../../../version"
 import {
   completeOtpAndTotp,
   createCliAuthClient,
@@ -89,10 +91,22 @@ const runRegister = Effect.fn("cli.auth.register.run")(function* (input: {
     verifyCode: (targetEmail, code) => client.verifyRegister(targetEmail, usernameInput, secret, code),
   })
 
+  const deviceReg = yield* Effect.promise(() =>
+    registerLocalDeviceWithServer({
+      apiBase: client.baseUrl,
+      cliVersion: MAI_CODE_VERSION,
+      fetchImpl: client.fetcher,
+      token: completed.step.token,
+    }),
+  )
+  if (deviceReg.ok) {
+    log.info(`Appareil enregistré : ${deviceReg.device.name} (${deviceReg.device.id}).`)
+  }
+
   if (completed.usage) {
     log.success(formatUsageReport(completed.usage))
   } else {
     log.success(`Compte mAI créé et connecté (@${usernameInput}).`)
   }
-  outro("Bienvenue sur mAI Code.")
+  outro("Bienvenue sur mAICLI.")
 })

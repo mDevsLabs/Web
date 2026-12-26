@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { BODY_LIMITS, readBoundedJsonBody } from "@/lib/api/bounded-body";
 import { errorResponse } from "@/lib/api/error-response";
 import {
   getPageRevision,
@@ -55,7 +56,17 @@ export async function POST(request: Request, { params }: Params) {
     if (!access || !canEditPage(access.role)) {
       return errorResponse("not_found", { message: "Page introuvable." });
     }
-    const body = restoreSchema.parse(await request.json().catch(() => ({})));
+    const bodyResult = await readBoundedJsonBody(
+      request,
+      BODY_LIMITS.STANDARD_CRUD,
+      {
+        fallbackOnInvalidJson: {},
+      }
+    );
+    if (!bodyResult.ok) {
+      return bodyResult.response;
+    }
+    const body = restoreSchema.parse(bodyResult.data);
     if (!body.restoreId) {
       const saved = await snapshotPage({
         createdBy: auth.userId,

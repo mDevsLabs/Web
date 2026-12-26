@@ -8,8 +8,7 @@
  * (CWE-476, oracle d'énumération).
  *
  * Le module est PUR : il reçoit la primitive de comparaison en paramètre afin
- * d'être importable et testable sans le runtime Deno (`npm:bcryptjs`) utilisé
- * par `auth.ts`.
+ * d'être importable et testable partout sans couplage à une lib native.
  */
 
 /**

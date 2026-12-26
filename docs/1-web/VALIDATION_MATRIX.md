@@ -2,16 +2,16 @@
 
 Couverture des interactions critiques des trois lots : fiabilisation de l'accès
 Agent (source de vérité `users.tier`), tool natif de photo de profil, et
-workflow Vercel. Chaque ligne indique où le comportement est vérifié
+workflow de déploiement CI. Chaque ligne indique où le comportement est vérifié
 (automatiquement par un test, ou manuellement en revue/CI).
 
 ## Légende
 
 - **Unitaire** : test Vitest (`pnpm test:unit`) — aucun réseau, aucune base réelle.
-- **Intégration PostgreSQL** : `pnpm test:integration` (`vitest.integration.config.ts`) — instance PostgreSQL locale ou conteneur CI éphémère (`PG_IT_DATABASE_URL`, budget borné 120 s/test, job CI 10 min, zéro coût Neon prod).
+- **Intégration** : `pnpm test:integration` (`vitest.integration.config.ts`) — base éphémère isolée de test (`PG_IT_DATABASE_URL`, budget borné 120 s/test, job CI 10 min).
 - **Typecheck** : `pnpm typecheck` (tsc --noEmit).
 - **Lint** : `pnpm check` (Ultracite/Biome) — hors diagnostics préexistants.
-- **Build** : `pnpm build` (Next).
+- **Build** : `pnpm build` (Next) — **exécuté par la CI uniquement**, jamais en local (`AGENTS.md` § 8.0).
 - **Revue** : vérifié par revue de code / contrainte d'architecture.
 
 ## Accès Agent — plan d'abonnement
@@ -52,15 +52,15 @@ workflow Vercel. Chaque ligne indique où le comportement est vérifié
 | 27 | Aucun cookie/token utilisateur transmis au domaine distant | Unitaire | `tests/unit/fetch-image.test.ts` (en-têtes de la requête) |
 | 28 | Le serveur rejette un modèle incompatible même si le client est modifié | Unitaire | `tests/unit/agent-gate.test.ts` (checkAgentModelAccess) |
 
-## Workflow Vercel
+## Workflow de déploiement CI
 
 | # | Interaction critique | Vérification | Où |
 |---|----------------------|--------------|----|
-| 29 | Typecheck retiré du workflow de déploiement, conservé en commande locale/CI | Revue | `.github/workflows/deploy-vercel.yml` |
-| 30 | Migration puis `vercel build` dans une seule étape, chaînées (arrêt si échec) | Revue | `.github/workflows/deploy-vercel.yml` |
-| 31 | `vercel pull` avant l'étape fusionnée (environnement Vercel disponible) | Revue | `.github/workflows/deploy-vercel.yml` |
-| 32 | `DATABASE_URL`/`POSTGRES_URL` uniquement dans l'étape migration/build | Revue | `.github/workflows/deploy-vercel.yml` |
-| 33 | Distinction production (`main`) / preview conservée ; pas de `--prebuilt` mélangé | Revue | `.github/workflows/deploy-vercel.yml` |
+| 29 | Typecheck retiré du workflow de déploiement, conservé en commande locale/CI | Revue | `.github/workflows/` |
+| 30 | Migration puis build chaînés dans une seule étape (arrêt si échec) | Revue | `.github/workflows/` |
+| 31 | Variables de déploiement récupérées avant l'étape fusionnée | Revue | `.github/workflows/` |
+| 32 | Variables de connexion limitées à l'étape migration/build | Revue | `.github/workflows/` |
+| 33 | Distinction production (`main`) / prévisualisation conservée | Revue | `.github/workflows/` |
 
 ## Catalogues (Plugins, MCP, Skills) et accueil unifié
 
@@ -92,14 +92,17 @@ workflow Vercel. Chaque ligne indique où le comportement est vérifié
 
 ## Commandes de validation réelles
 
+En local, les commandes lourdes (`check`, `typecheck`, tests) passent **une par
+une** par le lanceur `run2g`, plafonné à 2 Go de RAM : voir `AGENTS.md` § 8.0.
+
 ```bash
 pnpm check          # Ultracite/Biome : lint + format de tout le dépôt
 pnpm typecheck      # tsc --noEmit — Ne voit PAS les modules backend (hors tsconfig)
 pnpm test:unit      # Vitest : logique pure et garde-fous, sans réseau ni base
-pnpm test:integration # Vitest : intégration PostgreSQL éphémère (PG_IT_DATABASE_URL requis, max 120 s/test)
+pnpm test:integration # Vitest : intégration sur base éphémère (PG_IT_DATABASE_URL requis, max 120 s/test)
 pnpm plugins:gen    # régénération des catalogues de plugins dérivés
 pnpm plugins:check  # validation des catalogues de plugins générés
-pnpm build          # Next build (équivalent reproductible du build Vercel)
+pnpm build          # RÉSERVÉ À LA CI (build.yml, pr-audit.yml) : ne pas lancer en local
 ```
 
 **Cette section ne consigne plus de résultat daté ni de nombre de fichiers.** Un
@@ -109,9 +112,8 @@ commit. Ce qu'il faut retenir à la place :
 
 - `pnpm test:unit` est la référence ; le nombre de suites évolue à chaque lot, il
   ne se documente pas.
-- `deno check <module>.ts` est le seul typecheck du backend Val Town : un
-  `pnpm typecheck` ou `pnpm build` réussi ne dit **rien** de `main.ts`,
-  `config.ts`, `vibe-*.ts`… (ils sont hors `tsconfig.json`).
+- `pnpm typecheck` (`tsc --noEmit`) en local et `pnpm build` en CI vérifient
+  l'ensemble de l'application Next.js.
 - `pnpm check` ne doit **jamais** être remplacé par `pnpm fix` pendant un lot en
   cours : `fix` réécrit tout le dépôt, `*.sql` et `*.md` compris.
 
@@ -121,6 +123,6 @@ commit. Ce qu'il faut retenir à la place :
 `noStaticOnlyClass`, `useConsistentMemberAccessibility`, `noUnusedImports`…). La
 liste des règles éteintes est dans le fichier de configuration, pas ici : une liste
 recopiée dans ce document a déja renvoyé vers des règles qui ne s'appellent plus
-comme ça. Les zones concernées (`lib/db/queries.ts`, le backend à la racine, les
-portages Vibe) portent de la dette de typage `as any` **sans que ce soit
+comme ça. Les zones concernées (`lib/db/queries.ts`, les modules Vibe sous
+`lib/vibe/server/api/backend/`) portent de la dette de typage `as any` **sans que ce soit
 une erreur de lint** : cela ne doit pas être présenté comme un voyant rouge.

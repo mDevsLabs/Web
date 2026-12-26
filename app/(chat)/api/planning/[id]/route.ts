@@ -1,7 +1,9 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
+import { BODY_LIMITS, readBoundedJsonBody } from "@/lib/api/bounded-body";
 import { errorResponse, logError } from "@/lib/api/error-response";
 import { requireUser } from "@/lib/auth/require-user";
+import { resolveEffectiveUserTier } from "@/lib/chat/auth";
 import { planifierReveil } from "@/lib/cron/schedule";
 import {
   observeWakeScheduleResult,
@@ -38,7 +40,9 @@ const buildPatchSchema = (tier?: string | null) =>
     modelId: z.string().min(1).optional(),
     monthlyPolicy: z.enum(["clamp", "report", "skip"]).optional(),
     prompt: z.string().min(1).max(5000).optional(),
-    recurrence: z.enum(["none", "daily", "weekly", "monthly"]).optional(),
+    recurrence: z
+      .enum(["none", "hourly", "daily", "weekly", "monthly"])
+      .optional(),
     scheduledAt: z.string().datetime().optional(),
     status: z
       .enum(["pending", "processing", "completed", "failed", "cancelled"])
@@ -94,8 +98,19 @@ export async function PATCH(
   const { user, userId } = session;
 
   try {
-    const json = await request.json();
-    const parsed = buildPatchSchema(user.tier).parse(json);
+    const bodyResult = await readBoundedJsonBody(
+      request,
+      BODY_LIMITS.RICH_CONTENT
+    );
+    if (!bodyResult.ok) {
+      return bodyResult.response;
+    }
+    const json = bodyResult.data;
+    const tierResult = await resolveEffectiveUserTier(user);
+    if (!tierResult.ok) {
+      return tierResult.response;
+    }
+    const parsed = buildPatchSchema(tierResult.tier).parse(json);
 
     const existing = await getScheduledMessageById({ id, userId });
     if (!existing) {
@@ -133,7 +148,9 @@ export async function PATCH(
         userId,
       });
       if (!ownedAgent) {
-        return errorResponse("not_found", { message: "Bot introuvable." });
+        return errorResponse("not_found", {
+          message: "Modèle d'agent introuvable.",
+        });
       }
     }
 

@@ -1,14 +1,10 @@
 "use client";
 
 import {
-  BanIcon,
   CpuIcon,
   ExternalLinkIcon,
-  EyeOffIcon,
   Loader2Icon,
-  LockIcon,
   MessageSquareIcon,
-  SearchIcon,
   ShieldIcon,
   SparklesIcon,
   UserCheckIcon,
@@ -32,26 +28,16 @@ import { useAutosaveSection } from "@/hooks/use-autosave-section";
 import { ApiService } from "@/lib/vibe/services/api";
 import type { UserSettings } from "@/lib/vibe/types/vibe";
 
-const SYSTEM_VOICE_SENTINEL = "__system__";
-
-const VIBE_SETTINGS_KEY = "vibe_settings_cache";
-const VIBE_CIRCLE_KEY = "vibe_circle_cache";
-const VIBE_ME_KEY = "vibe_me_cache";
-const VIBE_BLOCKED_KEY = "vibe_blocked_cache";
-const VIBE_MUTED_KEY = "vibe_muted_cache";
-
-type VibeSettingsSectionProps = {
-  unifiedModel: string;
-  setUnifiedModel: (m: string) => void;
-  unifiedVoice: string;
-  setUnifiedVoice: (v: string) => void;
-  availableVoices: Array<{ id: string; name: string }>;
-  userPrefData?: {
-    defaultChatModel?: string | null;
-    defaultAudioVoice?: string | null;
-  } | null;
-  mutateUserPref: () => Promise<unknown>;
-};
+import { VibeCircleAndBlockedSections } from "./vibe-circle-and-blocked";
+import {
+  SYSTEM_VOICE_SENTINEL,
+  VIBE_BLOCKED_KEY,
+  VIBE_CIRCLE_KEY,
+  VIBE_ME_KEY,
+  VIBE_MUTED_KEY,
+  VIBE_SETTINGS_KEY,
+  type VibeSettingsSectionProps,
+} from "./vibe-section-moderation";
 
 export function VibeSettingsSection({
   unifiedModel,
@@ -598,7 +584,7 @@ export function VibeSettingsSection({
           >
             <div className="flex items-center gap-2 text-xs font-bold text-foreground">
               <CpuIcon className="size-4 text-primary" />
-              <span>Intelligence Artificielle mAI & Voix (Unifiées)</span>
+              <span>Intelligence Artificielle mAI & mAI Voice (Unifiées)</span>
             </div>
             <p className="text-xs text-muted-foreground">
               Ce modèle et cette voix sont partagés avec vos préférences
@@ -992,247 +978,22 @@ export function VibeSettingsSection({
             </div>
           </div>
 
-          <div
-            className="surface-card flex flex-col gap-4 p-5 scroll-mt-24"
-            id="vibe-circle"
-          >
-            <div className="flex items-center justify-between">
-              <div className="flex items-center gap-2 text-xs font-bold text-foreground">
-                <LockIcon className="size-4 text-primary" />
-                <span>Cercle Privé</span>
-              </div>
-              <span className="chip text-[11px]">
-                {circleMembers.length} membre
-                {circleMembers.length > 1 ? "s" : ""}
-              </span>
-            </div>
-            <p className="text-xs text-muted-foreground">
-              Partagez des publications exclusives visibles uniquement par les
-              personnes sélectionnées.
-            </p>
-
-            <div className="flex flex-col gap-1.5">
-              <Label
-                className="text-[11px] font-semibold text-muted-foreground uppercase tracking-wider"
-                htmlFor="vibe-default-audience"
-              >
-                Audience par défaut des nouvelles publications
-              </Label>
-              <Select
-                onValueChange={(value) =>
-                  setDefaultVibeAudience(
-                    value as "public" | "followers" | "circle"
-                  )
-                }
-                value={defaultVibeAudience}
-              >
-                <SelectTrigger
-                  className="w-full text-xs"
-                  id="vibe-default-audience"
-                  size="sm"
-                >
-                  <SelectValue />
-                </SelectTrigger>
-                <SelectContent position="popper">
-                  <SelectItem value="public">
-                    Publique (Tout le monde)
-                  </SelectItem>
-                  <SelectItem value="followers">Abonnés uniquement</SelectItem>
-                  <SelectItem value="circle">
-                    Cercle Privé uniquement
-                  </SelectItem>
-                </SelectContent>
-              </Select>
-            </div>
-
-            <div className="flex flex-col gap-2 pt-2">
-              <label className="text-[11px] font-semibold text-muted-foreground uppercase tracking-wider">
-                Ajouter un utilisateur au Cercle Privé
-              </label>
-              <div className="relative">
-                <SearchIcon className="pointer-events-none absolute left-3 top-1/2 z-10 -translate-y-1/2 size-3.5 text-muted-foreground" />
-                <input
-                  className="field-input text-xs w-full pl-8 pr-3 py-1.5 rounded-lg border border-border/70 bg-card text-foreground placeholder:text-muted-foreground"
-                  onChange={(e) => setCircleSearchQuery(e.target.value)}
-                  placeholder="Rechercher par pseudonyme (@pseudo)…"
-                  type="text"
-                  value={circleSearchQuery}
-                />
-                {isSearchingCircle && (
-                  <Loader2Icon className="absolute right-3 top-1/2 -translate-y-1/2 size-3.5 animate-spin text-muted-foreground" />
-                )}
-              </div>
-
-              {circleSearchResults.length > 0 && (
-                <div className="rounded-xl border border-border/60 bg-card p-2 flex flex-col gap-1 shadow-md">
-                  {circleSearchResults.slice(0, 5).map((u) => {
-                    const alreadyIn = circleMembers.some(
-                      (m) => m.username === u.username
-                    );
-                    return (
-                      <div
-                        className="flex items-center justify-between p-2 rounded-lg hover:bg-muted/30 transition-colors"
-                        key={u.id}
-                      >
-                        <div className="flex items-center gap-2">
-                          <span className="flex size-6 items-center justify-center rounded-full bg-primary/10 text-primary text-[10px] font-bold uppercase">
-                            {u.username[0]}
-                          </span>
-                          <div className="flex flex-col">
-                            <span className="text-xs font-semibold text-foreground">
-                              {u.display_name || u.username}
-                            </span>
-                            <span className="text-[10px] text-muted-foreground font-mono">
-                              @{u.username}
-                            </span>
-                          </div>
-                        </div>
-                        {alreadyIn ? (
-                          <span className="text-[11px] text-muted-foreground font-medium">
-                            Déjà membre
-                          </span>
-                        ) : (
-                          <button
-                            className="rounded-lg bg-primary/10 text-primary px-2.5 py-1 text-[11px] font-semibold hover:bg-primary/20 transition-colors cursor-pointer"
-                            disabled={circleActionLoading}
-                            onClick={() => handleAddToCircle(u.username)}
-                            type="button"
-                          >
-                            Ajouter
-                          </button>
-                        )}
-                      </div>
-                    );
-                  })}
-                </div>
-              )}
-
-              <div className="flex flex-wrap gap-2 pt-2">
-                {circleMembers.length === 0 ? (
-                  <span className="text-xs text-muted-foreground italic">
-                    Aucun membre dans le cercle privé.
-                  </span>
-                ) : (
-                  circleMembers.map((m) => (
-                    <span
-                      className="inline-flex items-center gap-1.5 rounded-full bg-muted/60 border border-border/60 px-2.5 py-1 text-xs text-foreground"
-                      key={m.username}
-                    >
-                      <span>@{m.username}</span>
-                      <button
-                        aria-label={`Retirer @${m.username}`}
-                        className="text-muted-foreground hover:text-destructive transition-colors cursor-pointer"
-                        onClick={() => handleRemoveFromCircle(m.username)}
-                        type="button"
-                      >
-                        ×
-                      </button>
-                    </span>
-                  ))
-                )}
-              </div>
-            </div>
-          </div>
-
-          <div
-            className="surface-card flex flex-col gap-4 p-5 scroll-mt-24"
-            id="vibe-blocked"
-          >
-            <div className="flex items-center justify-between">
-              <div className="flex items-center gap-2 text-xs font-bold text-foreground">
-                <BanIcon className="size-4 text-primary" />
-                <span>Comptes bloqués &amp; masqués sur Vibe</span>
-              </div>
-              <span className="chip text-[11px]">
-                {blockedAccounts.length} bloqué
-                {blockedAccounts.length > 1 ? "s" : ""} · {mutedAccounts.length}{" "}
-                masqué{mutedAccounts.length > 1 ? "s" : ""}
-              </span>
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
-              <div className="flex flex-col gap-2">
-                <span className="text-[11px] font-semibold text-muted-foreground uppercase tracking-wider flex items-center gap-1.5">
-                  <BanIcon className="size-3" />
-                  Bloqués ({blockedAccounts.length})
-                </span>
-                {blockedAccounts.length === 0 ? (
-                  <p className="text-xs text-muted-foreground italic">
-                    Aucun compte bloqué.
-                  </p>
-                ) : (
-                  <div className="divide-y divide-border/50 rounded-xl border border-border/60 max-h-40 overflow-y-auto">
-                    {blockedAccounts.map((b) => (
-                      <div
-                        className="flex items-center justify-between gap-2 p-2.5"
-                        key={b.id}
-                      >
-                        <div className="min-w-0">
-                          <p className="font-semibold text-foreground truncate">
-                            {b.blocked_display_name || b.blocked_username}
-                          </p>
-                          <p className="text-[11px] text-muted-foreground font-mono truncate">
-                            @{b.blocked_username}
-                          </p>
-                        </div>
-                        <button
-                          className="rounded-lg border border-border/60 px-2.5 py-1 text-[11px] font-medium hover:bg-muted/50 cursor-pointer shrink-0"
-                          onClick={() =>
-                            void handleUnblockVibeUser(
-                              b.blocked_user_id,
-                              b.blocked_username
-                            )
-                          }
-                          type="button"
-                        >
-                          Débloquer
-                        </button>
-                      </div>
-                    ))}
-                  </div>
-                )}
-              </div>
-
-              <div className="flex flex-col gap-2">
-                <span className="text-[11px] font-semibold text-muted-foreground uppercase tracking-wider flex items-center gap-1.5">
-                  <EyeOffIcon className="size-3" />
-                  Masqués ({mutedAccounts.length})
-                </span>
-                {mutedAccounts.length === 0 ? (
-                  <p className="text-xs text-muted-foreground italic">
-                    Aucun compte masqué.
-                  </p>
-                ) : (
-                  <div className="divide-y divide-border/50 rounded-xl border border-border/60 max-h-40 overflow-y-auto">
-                    {mutedAccounts.map((m) => (
-                      <div
-                        className="flex items-center justify-between gap-2 p-2.5"
-                        key={m.id}
-                      >
-                        <div className="min-w-0">
-                          <p className="font-semibold text-foreground truncate">
-                            {m.muted_display_name || m.muted_username}
-                          </p>
-                          <p className="text-[11px] text-muted-foreground font-mono truncate">
-                            @{m.muted_username}
-                          </p>
-                        </div>
-                        <button
-                          className="rounded-lg border border-border/60 px-2.5 py-1 text-[11px] font-medium hover:bg-muted/50 cursor-pointer shrink-0"
-                          onClick={() =>
-                            void handleUnmuteVibeUser(m.muted_username)
-                          }
-                          type="button"
-                        >
-                          Réactiver
-                        </button>
-                      </div>
-                    ))}
-                  </div>
-                )}
-              </div>
-            </div>
-          </div>
+          <VibeCircleAndBlockedSections
+            blockedAccounts={blockedAccounts}
+            circleActionLoading={circleActionLoading}
+            circleMembers={circleMembers}
+            circleSearchQuery={circleSearchQuery}
+            circleSearchResults={circleSearchResults}
+            defaultVibeAudience={defaultVibeAudience}
+            isSearchingCircle={isSearchingCircle}
+            mutedAccounts={mutedAccounts}
+            onAddToCircle={handleAddToCircle}
+            onChangeAudience={setDefaultVibeAudience}
+            onChangeSearchQuery={setCircleSearchQuery}
+            onRemoveFromCircle={handleRemoveFromCircle}
+            onUnblock={handleUnblockVibeUser}
+            onUnmute={handleUnmuteVibeUser}
+          />
         </div>
       )}
     </section>

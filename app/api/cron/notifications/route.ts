@@ -32,8 +32,10 @@
  * AUTHENTIFICATION : identique aux autres routes cron de l'hôte — `CRON_SECRET`
  * par en-tête uniquement, fail-closed en production.
  */
+import { BODY_LIMITS, readBoundedJsonBody } from "@/lib/api/bounded-body";
 import { errorResponse } from "@/lib/api/error-response";
 import { sendPendingEmailDigests } from "@/lib/notifications/digest";
+import { sendQuotaRefreshedNotifications } from "@/lib/notifications/quota-refresh";
 import {
   listVibeRecipients,
   replicateVibeNotifications,
@@ -71,6 +73,36 @@ async function isAuthorized(request: Request): Promise<boolean> {
 export async function POST(request: Request) {
   if (!(await isAuthorized(request))) {
     return errorResponse("auth_required", { message: "Non autorisé." });
+  }
+
+  const bodyResult = await readBoundedJsonBody<{ action?: string } | null>(
+    request,
+    BODY_LIMITS.STANDARD_CRUD,
+    { fallbackOnInvalidJson: null }
+  );
+  if (!bodyResult.ok) {
+    return bodyResult.response;
+  }
+  const body = bodyResult.data;
+
+  if (body?.action === "quota_refreshed") {
+    try {
+      const summary = await sendQuotaRefreshedNotifications();
+      return Response.json({
+        action: "quota_refreshed",
+        ...summary,
+        success: true,
+        timestamp: new Date().toISOString(),
+      });
+    } catch (error) {
+      console.error(
+        "[cron/notifications] échec quota_refreshed:",
+        causeEchec(error)
+      );
+      return errorResponse("internal_error", {
+        message: "L'envoi des notifications de quotas actualisés a échoué.",
+      });
+    }
   }
 
   let vibe = 0;

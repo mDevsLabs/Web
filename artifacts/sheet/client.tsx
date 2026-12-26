@@ -15,7 +15,7 @@ type Metadata = Record<string, never>;
 export const sheetArtifact = new Artifact<"sheet", Metadata>({
   actions: [
     {
-      description: "View Previous version",
+      description: "Voir la version précédente",
       icon: <UndoIcon size={18} />,
       isDisabled: ({ currentVersionIndex }) => {
         if (currentVersionIndex === 0) {
@@ -29,7 +29,7 @@ export const sheetArtifact = new Artifact<"sheet", Metadata>({
       },
     },
     {
-      description: "View Next version",
+      description: "Voir la version suivante",
       icon: <RedoIcon size={18} />,
       isDisabled: ({ isCurrentVersion }) => {
         if (isCurrentVersion) {
@@ -43,7 +43,7 @@ export const sheetArtifact = new Artifact<"sheet", Metadata>({
       },
     },
     {
-      description: "Copy as .csv",
+      description: "Copier au format .csv",
       icon: <CopyIcon />,
       onClick: ({ content }) => {
         const parsed = parse<string[]>(content, { skipEmptyLines: true });
@@ -55,7 +55,7 @@ export const sheetArtifact = new Artifact<"sheet", Metadata>({
         const cleanedCsv = unparse(nonEmptyRows);
 
         navigator.clipboard.writeText(cleanedCsv);
-        toast.success("Copied csv to clipboard!");
+        toast.success("CSV copié dans le presse-papiers !");
       },
     },
   ],
@@ -68,7 +68,7 @@ export const sheetArtifact = new Artifact<"sheet", Metadata>({
       status={status}
     />
   ),
-  description: "Useful for working with spreadsheets",
+  description: "Utile pour travailler avec des feuilles de calcul",
   initialize: () => null,
   kind: "sheet",
   onStreamPart: ({ setArtifact, streamPart }) => {
@@ -83,25 +83,28 @@ export const sheetArtifact = new Artifact<"sheet", Metadata>({
   },
   toolbar: [
     {
-      description: "Format and clean data",
+      description: "Mettre en forme et nettoyer les données",
       icon: <SparklesIcon />,
       onClick: ({ sendMessage }) => {
         sendMessage({
           parts: [
-            { text: "Can you please format and clean the data?", type: "text" },
+            {
+              text: "Peux-tu mettre en forme et nettoyer les données ?",
+              type: "text",
+            },
           ],
           role: "user",
         });
       },
     },
     {
-      description: "Analyze and visualize data",
+      description: "Analyser et visualiser les données",
       icon: <LineChartIcon />,
       onClick: ({ sendMessage }) => {
         sendMessage({
           parts: [
             {
-              text: "Can you please analyze and visualize the data by creating a new code artifact in python?",
+              text: "Peux-tu analyser et visualiser les données en créant un nouvel artefact de code en Python ?",
               type: "text",
             },
           ],

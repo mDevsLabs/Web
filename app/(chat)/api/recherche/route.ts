@@ -1,6 +1,7 @@
 import { z } from "zod";
 import { errorResponse, logError } from "@/lib/api/error-response";
 import { getMaiUser } from "@/lib/auth/session";
+import { resolveEffectiveUserTier } from "@/lib/chat/auth";
 import { searchIndex } from "@/lib/search/index-query";
 import { isSearchSourceKey, type SearchSourceKey } from "@/lib/search/types";
 
@@ -84,6 +85,11 @@ export async function GET(request: Request) {
     });
   }
 
+  const tierResult = await resolveEffectiveUserTier(user);
+  if (!tierResult.ok) {
+    return tierResult.response;
+  }
+
   try {
     const result = await searchIndex({
       limit: parsed.limit,
@@ -93,7 +99,7 @@ export async function GET(request: Request) {
       user: {
         email: user.email,
         id: user.id,
-        tier: user.tier,
+        tier: tierResult.tier,
         username: user.username,
       },
     });

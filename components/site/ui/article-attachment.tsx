@@ -23,7 +23,7 @@ export function ArticleAttachmentButton({
   return (
     <div className={`mb-10 ${className}`.trim()}>
       <a
-        className="inline-flex items-center gap-3 px-5 py-3 rounded-2xl bg-purple-600 text-white shadow-md hover:bg-purple-700 hover:shadow-lg focus-visible:ring-2 focus-visible:ring-purple-500 focus-visible:ring-offset-2 focus-visible:outline-none transition-all duration-300"
+        className="inline-flex items-center gap-3 px-5 py-3 rounded-2xl bg-zinc-900 text-white shadow-md hover:bg-zinc-800 hover:shadow-lg focus-visible:ring-2 focus-visible:ring-zinc-700 focus-visible:ring-offset-2 focus-visible:outline-none transition-all duration-300"
         download={attachment.fileName}
         href={attachment.url}
       >

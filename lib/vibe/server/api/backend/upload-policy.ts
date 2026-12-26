@@ -1,10 +1,6 @@
 // @ts-nocheck
 // ---------------------------------------------------------------------------
-// PORTAGE HÔTE — copie fidèle de upload-policy.ts (backend Val Town).
-// Transformations : imports .ts sans extension, npm:hono -> hono,
-// Deno.env -> process.env, KV SQLite remplacé par un stub (config.ts).
-// Ce code Deno n'était pas dans le périmètre de types du projet ; il est
-// exécuté tel quel par Next, sans réécriture métier.
+// BACKEND VIBE HÔTE — exécuté côté serveur Next.js (`local-app.ts`).
 // ---------------------------------------------------------------------------
 /**
  * Politique des uploads publics vers le stockage.
@@ -16,7 +12,7 @@
  * (images raster, audio, vidéo) en ligne. Un MIME absent n'est accepté que si
  * le contenu prouve qu'il s'agit d'une image raster connue.
  *
- * Module pur, sans import Deno/Next — testé unitairement.
+ * Module pur, sans dépendance serveur — testé unitairement.
  */
 
 export type UploadMode = "any" | "image";

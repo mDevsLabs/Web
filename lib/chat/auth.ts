@@ -7,13 +7,21 @@ import {
 } from "@/lib/auth/plan";
 import type { MaiUser } from "@/lib/auth/session";
 import { getMaiSessionToken, getMaiUser } from "@/lib/auth/session";
-import { getWeeklyAiTokenUsage } from "@/lib/db/queries/chats";
+import {
+  getWeeklyAiTokenUsage,
+  releaseWeeklyTokenUsage,
+  reserveWeeklyTokenUsage,
+} from "@/lib/db/queries/chats";
 import { getPersistedTier } from "@/lib/db/users";
 import { isDevPreviewEnabled, isDevPreviewUserId } from "@/lib/dev/preview";
 import { ChatbotError } from "@/lib/errors";
 import { getClientIp } from "@/lib/net/client-ip";
 import { getTierChatWeeklyLimit } from "@/lib/plans/tier-limits";
-import { checkIpRateLimit, RateLimitUnavailableError } from "@/lib/ratelimit";
+import {
+  type ChatRateLimitScope,
+  checkIpRateLimit,
+  RateLimitUnavailableError,
+} from "@/lib/ratelimit";
 
 export type ChatAuth = {
   sessionToken: string;
@@ -121,12 +129,14 @@ export async function authenticateChatRequest(): Promise<{
  * que `authenticateChatRequest`, sans BotID pour les routes `requireUser()`).
  * Fail-closed si le forfait en base est invalide ou si la base est injoignable.
  */
-export async function resolveEffectiveUserTier(
-  maiUser: MaiUser
-): Promise<
+export async function resolveEffectiveUserTier(maiUser: {
+  email?: string | null;
+  id?: string | null;
+  tier?: string | null;
+}): Promise<
   { ok: true; tier: CanonicalTier } | { ok: false; response: Response }
 > {
-  const userId = maiUser.id || maiUser.email;
+  const userId = maiUser.id || maiUser.email || "";
   if (isDevPreviewEnabled() && isDevPreviewUserId(userId)) {
     return { ok: true, tier: parseCanonicalTier(maiUser.tier) ?? "max" };
   }
@@ -240,12 +250,137 @@ export async function enforceWeeklyTokenQuota(params: {
   return null;
 }
 
+/**
+ * C-19 : Réserve atomiquement les jetons avant l'appel fournisseur et retourne
+ * une fonction de libération idempotente à appeler en cas d'échec ou d'annulation.
+ */
+export type WeeklyTokenQuotaReservation =
+  | {
+      markCommitted: () => void;
+      release: () => Promise<void>;
+      reservedTokens: number;
+      response: null;
+    }
+  | {
+      markCommitted: () => void;
+      release: () => Promise<void>;
+      reservedTokens: 0;
+      response: Response;
+    };
+
+export async function reserveWeeklyTokenQuota(params: {
+  tier: string;
+  userId: string;
+  reserveTokens: number;
+  tokensUsedHint?: number;
+  resetAt?: string | null;
+  message?: string;
+  upgradeUrl?: string;
+}): Promise<WeeklyTokenQuotaReservation> {
+  const noop = async () => undefined;
+  const noopCommit = () => undefined;
+  const canonicalTier = parseCanonicalTier(params.tier) ?? "free";
+  const limit = getTierChatWeeklyLimit(canonicalTier);
+
+  if (
+    params.tokensUsedHint !== undefined &&
+    limit > 0 &&
+    params.tokensUsedHint >= limit
+  ) {
+    return {
+      markCommitted: noopCommit,
+      release: noop,
+      reservedTokens: 0,
+      response: errorResponse("quota_exceeded", {
+        details: {
+          limit,
+          ...(params.resetAt ? { resetAt: params.resetAt } : {}),
+          ...(params.upgradeUrl ? { upgradeUrl: params.upgradeUrl } : {}),
+          used: params.tokensUsedHint,
+        },
+        message:
+          params.message ??
+          "Votre limite hebdomadaire de tokens est atteinte. Consultez la page des forfaits mAI pour continuer.",
+      }),
+    };
+  }
+
+  if (isDevPreviewEnabled() && isDevPreviewUserId(params.userId)) {
+    return {
+      markCommitted: noopCommit,
+      release: noop,
+      reservedTokens: 0,
+      response: null,
+    };
+  }
+
+  const reservation = await reserveWeeklyTokenUsage({
+    limit,
+    reserveTokens: params.reserveTokens,
+    userId: params.userId,
+  });
+
+  if (reservation.allowed === null) {
+    return {
+      markCommitted: noopCommit,
+      release: noop,
+      reservedTokens: 0,
+      response: errorResponse("service_unavailable", {
+        message:
+          "Impossible de vérifier votre quota hebdomadaire pour le moment. Veuillez réessayer.",
+      }),
+    };
+  }
+
+  if (!reservation.allowed) {
+    return {
+      markCommitted: noopCommit,
+      release: noop,
+      reservedTokens: 0,
+      response: errorResponse("quota_exceeded", {
+        details: {
+          limit,
+          ...(params.resetAt ? { resetAt: params.resetAt } : {}),
+          ...(params.upgradeUrl ? { upgradeUrl: params.upgradeUrl } : {}),
+          used: reservation.used,
+        },
+        message:
+          params.message ??
+          "Votre limite hebdomadaire de tokens est atteinte. Consultez la page des forfaits mAI pour continuer.",
+      }),
+    };
+  }
+
+  let settled = false;
+  const markCommitted = () => {
+    settled = true;
+  };
+  const release = async () => {
+    if (settled || reservation.reservedTokens <= 0) {
+      return;
+    }
+    settled = true;
+    await releaseWeeklyTokenUsage({
+      reservedTokens: reservation.reservedTokens,
+      userId: params.userId,
+    });
+  };
+
+  return {
+    markCommitted,
+    release,
+    reservedTokens: reservation.reservedTokens,
+    response: null,
+  };
+}
+
 export async function enforceChatRateLimit(
   request: Request,
-  userId: string
+  userId: string,
+  scope: ChatRateLimitScope = "chat"
 ): Promise<void> {
   try {
-    await checkIpRateLimit(getClientIp(request.headers), userId);
+    await checkIpRateLimit(getClientIp(request.headers), userId, scope);
   } catch (error) {
     // En production, l'absence de Redis ne bascule plus sur un seau mémoire
     // par instance (quota multiplié par N). Le chat IA répond 503.

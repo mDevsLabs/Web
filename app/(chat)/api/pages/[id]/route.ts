@@ -1,5 +1,6 @@
 import { revalidateTag } from "next/cache";
 import { z } from "zod";
+import { BODY_LIMITS, readBoundedJsonBody } from "@/lib/api/bounded-body";
 import { errorResponse } from "@/lib/api/error-response";
 import {
   deletePage,
@@ -106,9 +107,16 @@ export async function PATCH(request: Request, { params }: Params) {
     if (!access) {
       return errorResponse("not_found", { message: "Page introuvable." });
     }
-    const body = buildPatchSchema(auth.session.user.tier).parse(
-      await request.json().catch(() => ({}))
+    // Plafond 1 Mo justifié par PAGE_CONTENT_MAX = 200_000 caractères (~800 Ko UTF-8).
+    const bodyResult = await readBoundedJsonBody(
+      request,
+      BODY_LIMITS.RICH_CONTENT,
+      { fallbackOnInvalidJson: {} }
     );
+    if (!bodyResult.ok) {
+      return bodyResult.response;
+    }
+    const body = buildPatchSchema(auth.tier).parse(bodyResult.data);
     const editsContent =
       body.content !== undefined || body.title !== undefined || body.snapshot;
     const editsMeta =
@@ -121,13 +129,10 @@ export async function PATCH(request: Request, { params }: Params) {
     }
     if (
       body.customPrompt &&
-      customInstructionsLimitPayload(
-        auth.session.user.tier,
-        body.customPrompt.length
-      )
+      customInstructionsLimitPayload(auth.tier, body.customPrompt.length)
     ) {
       const payload = customInstructionsLimitPayload(
-        auth.session.user.tier,
+        auth.tier,
         body.customPrompt.length
       );
       if (payload) {

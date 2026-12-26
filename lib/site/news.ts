@@ -37,12 +37,12 @@ export type NewsArticle = {
   content: string;
 };
 
-const newsDirectory = path.join(process.cwd(), "apps/site/docs/news");
+const newsDirectory = path.join(process.cwd(), "content/site-docs/news");
 /**
  * Les documents joints sont des assets statiques, pas des fichiers lus par le
  * loader : ils vivent dans `public/site/news/<slug>/` et sont donc servis par
  * le serveur de fichiers. Les deux arbres sont parallèles par construction
- * (`apps/site/docs/news/<slug>/index.json` décrit, `public/site/news/<slug>/`
+ * (`content/site-docs/news/<slug>/index.json` décrit, `public/site/news/<slug>/`
  * expose), et seul le second est déployé.
  */
 const newsAssetsDirectory = path.join(process.cwd(), "public/site/news");

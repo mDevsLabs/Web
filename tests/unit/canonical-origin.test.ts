@@ -7,13 +7,13 @@ import {
 } from "@/lib/seo/canonical-origin";
 
 /**
- * F-52 — `metadataBase` pointait sur `https://mai.val.run`, le backend Val Town
- * en décommissionnement. Les prévisualiseurs de partage recevaient donc des
+ * F-52 — `metadataBase` pointait sur `https://mai.val.run`, l'ancien hôte API
+ * décommissionné. Les prévisualiseurs de partage recevaient donc des
  * URL absolues vers un service qui n'héberge pas les pages.
  */
 
 describe("Origine canonique", () => {
-  it("n'utilise jamais l'ancien backend Val Town", () => {
+  it("n'utilise jamais l'ancien hôte API décommissionné", () => {
     expect(resolveCanonicalOrigin({})).toBe(CANONICAL_ORIGIN_FALLBACK);
     expect(resolveCanonicalOrigin({ AUTH_URL: "https://mai.val.run" })).toBe(
       CANONICAL_ORIGIN_FALLBACK
