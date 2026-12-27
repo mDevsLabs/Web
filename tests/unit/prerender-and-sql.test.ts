@@ -1,7 +1,12 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
+import { isValidElement, type ReactElement, Suspense } from "react";
 import { describe, expect, it, vi } from "vitest";
 import { rethrowIfPrerenderError } from "@/lib/next/prerender";
+
+function FakeMusicShareClient() {
+  return null;
+}
 
 describe("app/layout.tsx — frontière Suspense autour de GlobalMusicPlayerBar", () => {
   it("enveloppe GlobalMusicPlayerBar dans <Suspense fallback={null}> pour usePathname()", () => {
@@ -12,6 +17,84 @@ describe("app/layout.tsx — frontière Suspense autour de GlobalMusicPlayerBar"
     expect(layout).toMatch(
       /<Suspense\s+fallback=\{null\}>\s*<GlobalMusicPlayerBar\s*\/>\s*<\/Suspense>/
     );
+  });
+});
+
+describe("app/music/share/[token]/page.tsx — frontière Suspense pour cacheComponents", () => {
+  it("isole connection(), params et la lecture DB sous <Suspense> et gère les jetons invalides/absents", async () => {
+    vi.resetModules();
+    const connectionSpy = vi.fn(async () => undefined);
+    const notFoundErr = new Error("NEXT_NOT_FOUND");
+    const notFoundSpy = vi.fn(() => {
+      throw notFoundErr;
+    });
+    const fakePlaylist = { id: "pl-1", title: "Mix partagé", tracks: [] };
+    const getSharedPlaylistSpy = vi.fn(async (token: string) =>
+      token === "AbCdEfGhIjKlMnOpQrSt1234" ? fakePlaylist : null
+    );
+
+    vi.doMock("next/server", () => ({ connection: connectionSpy }));
+    vi.doMock("next/navigation", () => ({ notFound: notFoundSpy }));
+    vi.doMock("@/lib/music/queries", () => ({
+      getSharedPlaylistByToken: getSharedPlaylistSpy,
+    }));
+    vi.doMock("@/components/music/music-share-client", () => ({
+      MusicShareClient: FakeMusicShareClient,
+    }));
+
+    try {
+      const { default: MusicSharePage } = await import(
+        "@/app/music/share/[token]/page"
+      );
+      const validToken = "AbCdEfGhIjKlMnOpQrSt1234";
+      const pageElement = await MusicSharePage({
+        params: Promise.resolve({ token: validToken }),
+      });
+
+      expect(isValidElement(pageElement)).toBe(true);
+      expect(pageElement.type).toBe(Suspense);
+      expect(connectionSpy).not.toHaveBeenCalled();
+      expect(getSharedPlaylistSpy).not.toHaveBeenCalled();
+
+      const innerElement = (
+        pageElement as ReactElement<{
+          children: ReactElement<{ params: Promise<{ token: string }> }>;
+          fallback: unknown;
+        }>
+      ).props.children;
+      expect(isValidElement(innerElement)).toBe(true);
+      const renderInner = innerElement.type as (props: {
+        params: Promise<{ token: string }>;
+      }) => Promise<ReactElement>;
+
+      const rendered = await renderInner({
+        params: Promise.resolve({ token: validToken }),
+      });
+      expect(connectionSpy).toHaveBeenCalledTimes(1);
+      expect(getSharedPlaylistSpy).toHaveBeenCalledWith(validToken);
+      expect(rendered.type).toBe(FakeMusicShareClient);
+      expect(rendered.props).toEqual({
+        playlist: fakePlaylist,
+        shareToken: validToken,
+      });
+
+      await expect(
+        renderInner({ params: Promise.resolve({ token: "court" }) })
+      ).rejects.toBe(notFoundErr);
+      expect(getSharedPlaylistSpy).toHaveBeenCalledTimes(1);
+
+      await expect(
+        renderInner({
+          params: Promise.resolve({ token: "ZyXwVuTsRqPoNmLkJiHg5678" }),
+        })
+      ).rejects.toBe(notFoundErr);
+      expect(getSharedPlaylistSpy).toHaveBeenCalledTimes(2);
+    } finally {
+      vi.doUnmock("next/server");
+      vi.doUnmock("next/navigation");
+      vi.doUnmock("@/lib/music/queries");
+      vi.doUnmock("@/components/music/music-share-client");
+    }
   });
 });
 
