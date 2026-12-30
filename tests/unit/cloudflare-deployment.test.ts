@@ -219,11 +219,13 @@ describe("Déploiement dual Vercel + Cloudflare Workers", () => {
           vars?: Record<string, string>;
         };
         services?: Array<{ binding?: string; service?: string }>;
+        upload_source_maps?: boolean;
       };
 
       expect(wrangler.name).toBe("mai");
       expect(wrangler.main).toBe(".open-next/worker.js");
       expect(wrangler.minify).toBe(true);
+      expect(wrangler.upload_source_maps).toBe(false);
       expect(wrangler.keep_vars).toBe(true);
       expect(wrangler.compatibility_flags).toContain("nodejs_compat");
       expect(wrangler.assets).toEqual({
