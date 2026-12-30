@@ -1,6 +1,6 @@
 # Notes de version
 
-## 1.0.0 (bêta 6.0.6)
+## 1.0.0
 
 ### Retraits
 
