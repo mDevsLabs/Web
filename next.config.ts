@@ -490,10 +490,15 @@ const nextConfig: NextConfig = {
             "./lib/content/**",
             "./lib/quizzly/curriculum/**",
             "./public/music/**",
+            "./node_modules/@ai-sdk/otel/**",
             "./node_modules/@img/**",
-            "./node_modules/sharp/**",
-            "./node_modules/pdfkit/**",
+            "./node_modules/@redis/**",
+            "./node_modules/@vercel/otel/**",
             "./node_modules/nodemailer/**",
+            "./node_modules/pdfkit/**",
+            "./node_modules/redis/**",
+            "./node_modules/resumable-stream/**",
+            "./node_modules/sharp/**",
           ]
         : []),
     ],
@@ -548,9 +553,13 @@ const nextConfig: NextConfig = {
     ? {
         turbopack: {
           resolveAlias: {
+            "@ai-sdk/otel": "./lib/runtime/cf-disabled-stub.ts",
+            "@vercel/otel": "./lib/runtime/cf-disabled-stub.ts",
             nodemailer: "./lib/runtime/cf-disabled-stub.ts",
             "pdf-parse": "./lib/runtime/cf-disabled-stub.ts",
             pdfkit: "./lib/runtime/cf-disabled-stub.ts",
+            redis: "./lib/runtime/cf-disabled-stub.ts",
+            "resumable-stream": "./lib/runtime/cf-disabled-stub.ts",
             sharp: "./lib/runtime/cf-disabled-stub.ts",
           },
         },

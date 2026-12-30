@@ -10,9 +10,10 @@
  * `.open-next/assets/`.
  */
 
-import { spawn } from "node:child_process";
-import { existsSync, readFileSync, statSync } from "node:fs";
+import { spawn, spawnSync } from "node:child_process";
+import { existsSync, readFileSync, rmSync, statSync } from "node:fs";
 import { createRequire } from "node:module";
+import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { gzipSync } from "node:zlib";
 
@@ -29,67 +30,140 @@ function formatMiB(bytes) {
   return `${(bytes / (1024 * 1024)).toFixed(2)} MiB`;
 }
 
+function logMetaBreakdown(label, filePath, maxFiles) {
+  if (!existsSync(filePath)) {
+    return;
+  }
+  const raw = readFileSync(filePath);
+  const gz = gzipSync(raw, { level: 6 });
+  console.log(
+    `[build-cloudflare] ${label} : ${formatMiB(raw.byteLength)} brut · ${formatMiB(gz.byteLength)} gzip`
+  );
+
+  const metaPath = `${filePath}.meta.json`;
+  if (!existsSync(metaPath)) {
+    return;
+  }
+  const meta = JSON.parse(readFileSync(metaPath, "utf8"));
+  const byPkg = new Map();
+  const byFile = new Map();
+  for (const output of Object.values(meta.outputs ?? {})) {
+    for (const [inputPath, info] of Object.entries(output.inputs ?? {})) {
+      const bytes = Number(info?.bytesInOutput ?? 0);
+      if (bytes <= 0) {
+        continue;
+      }
+      const normalized = inputPath.replace(/\\/g, "/");
+      const nmMatch = NODE_MODULE_RE.exec(normalized);
+      const key = nmMatch
+        ? nmMatch[1]
+        : normalized.split("/").slice(0, 3).join("/");
+      byPkg.set(key, (byPkg.get(key) ?? 0) + bytes);
+      byFile.set(normalized, (byFile.get(normalized) ?? 0) + bytes);
+    }
+  }
+  const top = [...byPkg.entries()].sort((a, b) => b[1] - a[1]).slice(0, 15);
+  if (top.length > 0) {
+    console.log(`[build-cloudflare] Top 15 contributeurs dans ${label} :`);
+    for (const [name, bytes] of top) {
+      console.log(`  - ${name}: ${formatMiB(bytes)}`);
+    }
+  }
+  const topFiles = [...byFile.entries()]
+    .sort((a, b) => b[1] - a[1])
+    .slice(0, maxFiles);
+  if (topFiles.length > 0) {
+    console.log(`[build-cloudflare] Top ${maxFiles} fichiers dans ${label} :`);
+    for (const [inputFile, bytes] of topFiles) {
+      console.log(`  - ${inputFile}: ${formatMiB(bytes)}`);
+    }
+  }
+}
+
 /**
- * Affiche le poids réel du Worker généré et les 15 plus gros paquets inclus
- * dans `.open-next/server-functions/default/handler.mjs.meta.json` afin de
- * diagnostiquer immédiatement tout dépassement de taille d'upload Cloudflare.
+ * Mesure localement le temps CPU de démarrage du Worker via `wrangler check startup`
+ * en CI Cloudflare (`WORKERS_CI=1`) pour diagnostiquer immédiatement tout
+ * dépassement `code: 10021` sans jamais bloquer le build.
+ */
+function logStartupProfile() {
+  if (process.env.WORKERS_CI !== "1") {
+    return;
+  }
+  const profilePath = join(tmpdir(), `cf-startup-${process.pid}.cpuprofile`);
+  try {
+    const wranglerPkgPath = require.resolve("wrangler/package.json");
+    const wranglerBin = join(dirname(wranglerPkgPath), "bin", "wrangler.js");
+    const check = spawnSync(
+      process.execPath,
+      [wranglerBin, "check", "startup", "--outfile", profilePath],
+      {
+        cwd: racine,
+        encoding: "utf8",
+        env: process.env,
+        timeout: 45_000,
+      }
+    );
+    if (check.stdout) {
+      for (const line of check.stdout.split("\n")) {
+        if (line.trim()) {
+          console.log(`[build-cloudflare:startup] ${line}`);
+        }
+      }
+    }
+    if (!existsSync(profilePath)) {
+      return;
+    }
+    const profile = JSON.parse(readFileSync(profilePath, "utf8"));
+    const nodes = new Map(
+      (profile.nodes ?? []).map((node) => [node.id, node.callFrame ?? {}])
+    );
+    const samples = profile.samples ?? [];
+    const deltas = profile.timeDeltas ?? [];
+    const byFrame = new Map();
+    for (let i = 0; i < samples.length; i += 1) {
+      const frame = nodes.get(samples[i]);
+      if (!frame) {
+        continue;
+      }
+      const fnName = frame.functionName || "(anonymous)";
+      const loc = frame.url ? `${frame.url}:${frame.lineNumber ?? 0}` : "";
+      const key = loc ? `${fnName} (${loc})` : fnName;
+      byFrame.set(key, (byFrame.get(key) ?? 0) + (deltas[i] ?? 0));
+    }
+    const topFrames = [...byFrame.entries()]
+      .sort((a, b) => b[1] - a[1])
+      .slice(0, 15);
+    if (topFrames.length > 0) {
+      console.log("[build-cloudflare:startup] Top 15 fonctions au démarrage :");
+      for (const [name, us] of topFrames) {
+        console.log(`  - ${(us / 1000).toFixed(1)} ms : ${name}`);
+      }
+    }
+  } catch (error) {
+    console.warn(
+      `[build-cloudflare:startup] Profilage indisponible : ${error instanceof Error ? error.message : String(error)}`
+    );
+  } finally {
+    rmSync(profilePath, { force: true });
+  }
+}
+
+/**
+ * Affiche le poids réel du Worker généré et les plus gros contributeurs
+ * dans `handler.mjs` et `middleware/handler.mjs`.
  */
 function logBundleSummary() {
   try {
-    const handlerPath = join(
-      racine,
-      ".open-next",
-      "server-functions",
-      "default",
-      "handler.mjs"
+    logMetaBreakdown(
+      "handler.mjs",
+      join(racine, ".open-next", "server-functions", "default", "handler.mjs"),
+      20
     );
-    if (!existsSync(handlerPath)) {
-      return;
-    }
-    const raw = readFileSync(handlerPath);
-    const gz = gzipSync(raw, { level: 6 });
-    console.log(
-      `[build-cloudflare] handler.mjs : ${formatMiB(raw.byteLength)} brut · ${formatMiB(gz.byteLength)} gzip`
+    logMetaBreakdown(
+      "middleware/handler.mjs",
+      join(racine, ".open-next", "middleware", "handler.mjs"),
+      10
     );
-
-    const metaPath = `${handlerPath}.meta.json`;
-    if (!existsSync(metaPath)) {
-      return;
-    }
-    const meta = JSON.parse(readFileSync(metaPath, "utf8"));
-    const byPkg = new Map();
-    const byFile = new Map();
-    for (const output of Object.values(meta.outputs ?? {})) {
-      for (const [inputPath, info] of Object.entries(output.inputs ?? {})) {
-        const bytes = Number(info?.bytesInOutput ?? 0);
-        if (bytes <= 0) {
-          continue;
-        }
-        const normalized = inputPath.replace(/\\/g, "/");
-        const nmMatch = NODE_MODULE_RE.exec(normalized);
-        const key = nmMatch
-          ? nmMatch[1]
-          : normalized.split("/").slice(0, 3).join("/");
-        byPkg.set(key, (byPkg.get(key) ?? 0) + bytes);
-        byFile.set(normalized, (byFile.get(normalized) ?? 0) + bytes);
-      }
-    }
-    const top = [...byPkg.entries()].sort((a, b) => b[1] - a[1]).slice(0, 15);
-    if (top.length > 0) {
-      console.log("[build-cloudflare] Top 15 contributeurs dans handler.mjs :");
-      for (const [name, bytes] of top) {
-        console.log(`  - ${name}: ${formatMiB(bytes)}`);
-      }
-    }
-    const topFiles = [...byFile.entries()]
-      .sort((a, b) => b[1] - a[1])
-      .slice(0, 20);
-    if (topFiles.length > 0) {
-      console.log("[build-cloudflare] Top 20 fichiers dans handler.mjs :");
-      for (const [filePath, bytes] of topFiles) {
-        console.log(`  - ${filePath}: ${formatMiB(bytes)}`);
-      }
-    }
 
     const workerPath = join(racine, ".open-next", "worker.js");
     if (existsSync(workerPath)) {
@@ -97,6 +171,7 @@ function logBundleSummary() {
         `[build-cloudflare] worker.js : ${formatMiB(statSync(workerPath).size)}`
       );
     }
+    logStartupProfile();
   } catch (error) {
     console.warn(
       `[build-cloudflare] Résumé de taille indisponible : ${error instanceof Error ? error.message : String(error)}`

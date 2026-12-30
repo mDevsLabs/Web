@@ -1,4 +1,4 @@
-import { createClient } from "redis";
+import type { createClient as createRedisClient } from "redis";
 import { sanitizeConnectionString } from "@/lib/db/connection-string";
 import { isCloudflareRuntime } from "@/lib/runtime/platform";
 
@@ -7,7 +7,16 @@ const REDIS_FAILURE_COOLDOWN_MS = 30_000;
 
 const TLS_REQUIRED_HOST_SUFFIXES = [".upstash.io", ".kv.vercel-storage.com"];
 
-function buildRedisClient(url: string) {
+export type AppRedisClient = ReturnType<typeof createRedisClient>;
+
+/**
+ * Charge le pilote `redis` de façon paresseuse : `proxy.ts` importe ce module
+ * via `maintenance-service.ts`, et charger `@redis/*` au niveau global coûtait
+ * du temps CPU au démarrage à froid (et sur Cloudflare Workers, où Redis TCP
+ * est désactivé).
+ */
+async function buildRedisClient(url: string): Promise<AppRedisClient> {
+  const { createClient } = await import("redis");
   return createClient({
     socket: {
       connectTimeout: REDIS_CONNECT_TIMEOUT_MS,
@@ -16,8 +25,6 @@ function buildRedisClient(url: string) {
     url,
   });
 }
-
-export type AppRedisClient = ReturnType<typeof buildRedisClient>;
 
 let sharedClient: AppRedisClient | null = null;
 let sharedUrl: string | null = null;
@@ -122,7 +129,7 @@ export async function getRedisClient(): Promise<AppRedisClient | null> {
 
   sharedUrl = url;
   connectPromise = (async () => {
-    const client = buildRedisClient(url);
+    const client = await buildRedisClient(url);
     let connecting = true;
     client.on("error", (error) => {
       if (sharedClient === client) {
@@ -168,7 +175,7 @@ export async function createRedisSubscriberClient(): Promise<AppRedisClient | nu
   if (!url || shouldSkipForCooldown(url)) {
     return null;
   }
-  const sub = buildRedisClient(url);
+  const sub = await buildRedisClient(url);
   let connecting = true;
   sub.on("error", (error) => {
     if (!connecting) {
