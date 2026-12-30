@@ -35,28 +35,46 @@ describe("Prompt 1/3 — Régressions sécurité web (SEC-35, SEC-36, SEC-40)", 
   });
 
   it("SEC-36 : aperçu dev refusé sans MAI_DEV_BIND_HOST loopback ni MAI_DEV_PREVIEW_SECRET", () => {
-    const prevPreview = process.env.MAI_DEV_PREVIEW;
-    const prevBind = process.env.MAI_DEV_BIND_HOST;
-    const prevSecret = process.env.MAI_DEV_PREVIEW_SECRET;
-    const prevDb = process.env.DATABASE_URL;
     try {
       vi.stubEnv("NODE_ENV", "development");
       vi.stubEnv("MAI_DEV_PREVIEW", "true");
       vi.stubEnv("DATABASE_URL", "postgres://user:pass@127.0.0.1:5432/mai");
-      delete process.env.VITEST;
-      delete process.env.MAI_DEV_BIND_HOST;
-      delete process.env.MAI_DEV_PREVIEW_SECRET;
+      // Neutralise tous les marqueurs de déploiement, CI, conteneur et test
+      // pour que le résultat ne dépende que de MAI_DEV_BIND_HOST / SECRET.
+      for (const envKey of [
+        "VERCEL",
+        "VERCEL_ENV",
+        "CLOUDFLARE",
+        "WORKERS_CI",
+        "CF_PAGES",
+        "BUILD_TARGET",
+        "CI",
+        "STAGING",
+        "RAILWAY_ENVIRONMENT",
+        "FLY_APP_NAME",
+        "RENDER",
+        "HEROKU_APP_NAME",
+        "K_SERVICE",
+        "KUBERNETES_SERVICE_HOST",
+        "ECS_CONTAINER_METADATA_URI",
+        "ECS_CONTAINER_METADATA_URI_V4",
+        "CONTAINER",
+        "DOCKER_CONTAINER",
+        "VITEST",
+        "PLAYWRIGHT",
+        "PLAYWRIGHT_TEST_BASE_URL",
+        "CI_PLAYWRIGHT",
+        "MAI_DEV_BIND_HOST",
+        "MAI_DEV_PREVIEW_SECRET",
+      ]) {
+        vi.stubEnv(envKey, "");
+      }
       expect(isDevPreviewEnabled()).toBe(false);
 
       vi.stubEnv("MAI_DEV_BIND_HOST", "127.0.0.1");
       expect(isDevPreviewEnabled()).toBe(true);
     } finally {
       vi.unstubAllEnvs();
-      if (prevPreview !== undefined) process.env.MAI_DEV_PREVIEW = prevPreview;
-      if (prevBind !== undefined) process.env.MAI_DEV_BIND_HOST = prevBind;
-      if (prevSecret !== undefined)
-        process.env.MAI_DEV_PREVIEW_SECRET = prevSecret;
-      if (prevDb !== undefined) process.env.DATABASE_URL = prevDb;
     }
   });
 

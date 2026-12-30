@@ -18,12 +18,12 @@ const UUID_V5_REGEX =
   /^[0-9a-f]{8}-[0-9a-f]{4}-5[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 
 describe("mAI Music — catalogue local public/music et priorité sur la base", () => {
-  it("détecte les 30 fichiers MP3 (dont les 12 nouveaux), durées réelles et 25 pochettes extraites", () => {
+  it("détecte les 35 fichiers MP3 (dont les 17 nouveaux), durées réelles et 30 pochettes", () => {
     const tracks = listLocalMusicTracks();
-    expect(tracks).toHaveLength(30);
+    expect(tracks).toHaveLength(35);
 
     const bySlug = new Map(tracks.map((track) => [track.slug, track]));
-    // Titres historiques + 12 nouveaux titres intégrés
+    // Titres historiques + 17 nouveaux titres intégrés
     for (const slug of [
       "bankroll",
       "deep-ocean-calm",
@@ -49,6 +49,11 @@ describe("mAI Music — catalogue local public/music et priorité sur la base", 
       "paradise",
       "souvenirs-d-enfance",
       "stellar-horizon",
+      "bay-from-above",
+      "euphoric-horizons",
+      "neon-skyline",
+      "skyward",
+      "velocity-shift",
     ]) {
       expect(bySlug.has(slug), `slug manquant : ${slug}`).toBe(true);
     }
@@ -67,7 +72,7 @@ describe("mAI Music — catalogue local public/music et priorité sur la base", 
       .filter((track) => !track.hasCover)
       .map((track) => track.slug)
       .sort();
-    expect(withCover).toHaveLength(25);
+    expect(withCover).toHaveLength(30);
     expect(withoutCover).toEqual([
       "celestial-drift",
       "cybernetic-decay",
