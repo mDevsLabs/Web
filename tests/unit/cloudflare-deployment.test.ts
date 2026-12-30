@@ -207,6 +207,7 @@ describe("Déploiement dual Vercel + Cloudflare Workers", () => {
         compatibility_flags?: string[];
         keep_vars?: boolean;
         main?: string;
+        minify?: boolean;
         name?: string;
         observability?: { enabled?: boolean; traces?: { enabled?: boolean } };
         previews?: {
@@ -222,6 +223,7 @@ describe("Déploiement dual Vercel + Cloudflare Workers", () => {
 
       expect(wrangler.name).toBe("mai");
       expect(wrangler.main).toBe(".open-next/worker.js");
+      expect(wrangler.minify).toBe(true);
       expect(wrangler.keep_vars).toBe(true);
       expect(wrangler.compatibility_flags).toContain("nodejs_compat");
       expect(wrangler.assets).toEqual({

@@ -20,6 +20,7 @@
 
 "use client";
 
+import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect } from "react";
@@ -32,9 +33,16 @@ import { MessagesPage } from "@/components/vibe/pages/MessagesPage";
 import { NotificationsPage } from "@/components/vibe/pages/NotificationsPage";
 import { PostDetailPage } from "@/components/vibe/pages/PostDetailPage";
 import { ProfilePage } from "@/components/vibe/pages/ProfilePage";
-import { StatsPage } from "@/components/vibe/pages/StatsPage";
 import { useNavigate, useParams } from "@/components/vibe/router";
 import type { Post, VibeHydrationSeed } from "@/lib/vibe/types/vibe";
+
+const StatsPage = dynamic(
+  () =>
+    import("@/components/vibe/pages/StatsPage").then(
+      (module) => module.StatsPage
+    ),
+  { ssr: false }
+);
 
 /**
  * Seed serveur optionnel, produit par `getVibeHydration` dans les pages

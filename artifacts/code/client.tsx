@@ -1,6 +1,8 @@
+"use client";
+
+import dynamic from "next/dynamic";
 import { toast } from "sonner";
 import { CodeDiffView } from "@/components/chat/code-diff-view";
-import { CodeEditor } from "@/components/chat/code-editor";
 import { Artifact } from "@/components/chat/create-artifact";
 import {
   CopyIcon,
@@ -10,6 +12,12 @@ import {
   RedoIcon,
   UndoIcon,
 } from "@/components/chat/icons";
+
+const CodeEditor = dynamic(
+  () =>
+    import("@/components/chat/code-editor").then((module) => module.CodeEditor),
+  { ssr: false }
+);
 
 type Metadata = {
   outputs: unknown[];

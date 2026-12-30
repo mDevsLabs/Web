@@ -309,13 +309,16 @@ const nextConfig: NextConfig = {
     NEXT_PUBLIC_VIBE_MEDIA_HOSTS: vibeMediaHosts,
   },
   experimental: {
-    cachedNavigations: true,
+    cachedNavigations: !isCloudflareTarget,
     // Plafond de mémoire : le nombre de processus de compilation est BORNE
     // par `MAI_BUILD_WORKERS` quand la variable est posée. Sans elle, Next.js
     // prend `cpus - 1` — sept compilations en parallèle sur un portable de
     // 6 Go, où le build se fait tuer avant d'arriver au bout.
     ...(buildWorkers ? { cpus: buildWorkers } : {}),
-    inlineCss: true,
+    // Sur Cloudflare Workers, le CSS est servi depuis le CDN d'assets statiques
+    // (`ASSETS`) plutôt qu'inliné dans les manifestes serveur (`load-manifest.js`),
+    // ce qui évite de gonfler le bundle Worker au-delà du plafond de 64 MiB.
+    inlineCss: !isCloudflareTarget,
     // Barils d'exports massivement importés : sans cette liste, chaque fichier
     // qui écrit `import { X } from "pkg"` tire la barre entière dans le graphe
     // de compilation. `@mdevs/icons` est importé par 315 fichiers, `sonner` par
@@ -345,12 +348,18 @@ const nextConfig: NextConfig = {
       "shiki",
       "sonner",
     ],
-    prefetchInlining: true,
+    prefetchInlining: !isCloudflareTarget,
     // CSP par hachage (Subresource Integrity) compatible avec le pré-rendu
     // statique (`cacheComponents: true`) sans `'unsafe-inline'`.
-    sri: {
-      algorithm: "sha256",
-    },
+    // Sur Cloudflare Workers, `proxy.ts` applique déjà un nonce CSP par requête
+    // et omettre le manifeste SRI allège `load-manifest.js` dans le Worker.
+    ...(isCloudflareTarget
+      ? {}
+      : {
+          sri: {
+            algorithm: "sha256" as const,
+          },
+        }),
     // Aucun cache .next restauré en CI ; option locale pour les disques contraints.
     turbopackFileSystemCacheForBuild:
       process.env.GITHUB_ACTIONS !== "true" &&
@@ -528,7 +537,7 @@ const nextConfig: NextConfig = {
         "/site/news": ["./lib/content/site/news/**"],
         "/site/news/[slug]": ["./lib/content/site/news/**"],
       },
-  partialPrefetching: true,
+  partialPrefetching: !isCloudflareTarget,
   poweredByHeader: false,
   reactCompiler: true,
   // Sur cible Cloudflare Workers uniquement, remplacer les modules serveur

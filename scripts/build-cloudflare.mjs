@@ -58,6 +58,7 @@ function logBundleSummary() {
     }
     const meta = JSON.parse(readFileSync(metaPath, "utf8"));
     const byPkg = new Map();
+    const byFile = new Map();
     for (const output of Object.values(meta.outputs ?? {})) {
       for (const [inputPath, info] of Object.entries(output.inputs ?? {})) {
         const bytes = Number(info?.bytesInOutput ?? 0);
@@ -70,6 +71,7 @@ function logBundleSummary() {
           ? nmMatch[1]
           : normalized.split("/").slice(0, 3).join("/");
         byPkg.set(key, (byPkg.get(key) ?? 0) + bytes);
+        byFile.set(normalized, (byFile.get(normalized) ?? 0) + bytes);
       }
     }
     const top = [...byPkg.entries()].sort((a, b) => b[1] - a[1]).slice(0, 15);
@@ -77,6 +79,15 @@ function logBundleSummary() {
       console.log("[build-cloudflare] Top 15 contributeurs dans handler.mjs :");
       for (const [name, bytes] of top) {
         console.log(`  - ${name}: ${formatMiB(bytes)}`);
+      }
+    }
+    const topFiles = [...byFile.entries()]
+      .sort((a, b) => b[1] - a[1])
+      .slice(0, 20);
+    if (topFiles.length > 0) {
+      console.log("[build-cloudflare] Top 20 fichiers dans handler.mjs :");
+      for (const [filePath, bytes] of topFiles) {
+        console.log(`  - ${filePath}: ${formatMiB(bytes)}`);
       }
     }
 

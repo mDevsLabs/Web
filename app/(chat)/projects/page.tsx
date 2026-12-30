@@ -10,6 +10,7 @@ import {
   SearchIcon,
   UsersIcon,
 } from "@mdevs/icons";
+import dynamic from "next/dynamic";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useTheme } from "next-themes";
 import { Suspense, useCallback, useEffect, useMemo, useState } from "react";
@@ -32,7 +33,6 @@ import { DeleteProjectDialog } from "@/components/projects/delete-project-dialog
 import { EditProjectDialog } from "@/components/projects/edit-project-dialog";
 import { JoinProjectDialog } from "@/components/projects/join-project-dialog";
 import { ProjectShareDialog } from "@/components/projects/project-share-dialog";
-import { ProjectsChatsDataGrid } from "@/components/projects/projects-chats-data-grid";
 import {
   ProjectsGridView,
   type ProjectViewItem,
@@ -50,6 +50,14 @@ import type { ModelCapabilities } from "@/lib/ai/models";
 import { extractApiErrorMessage } from "@/lib/api/client-error";
 import type { ProjectRole } from "@/lib/projects/permissions";
 import { fetcher } from "@/lib/utils";
+
+const ProjectsChatsDataGrid = dynamic(
+  () =>
+    import("@/components/projects/projects-chats-data-grid").then(
+      (module) => module.ProjectsChatsDataGrid
+    ),
+  { ssr: false }
+);
 
 type Project = {
   chatCount?: number;
