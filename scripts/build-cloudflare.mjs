@@ -34,6 +34,9 @@ const LAZY_SERVER_IMPORT_RE =
   /import\(\s*["']\.\/server-functions\/default\/handler\.mjs["']\s*\)/g;
 const LAZY_IMPORT_MARKER = "__MAI_LAZY_SERVER_HANDLER_IMPORT__";
 const LAZY_IMPORT_MARKER_CALL_RE = /__MAI_LAZY_SERVER_HANDLER_IMPORT__\(\s*\)/g;
+const INSTANT_EXPORT_LINE_RE = /^export const instant\s*=\s*false;\s*$/gm;
+const INSTANT_EXPORT_MASKED_LINE =
+  "// [cloudflare-build] export const instant = false;";
 
 const openNextPkgPath = require.resolve("@opennextjs/cloudflare/package.json");
 const openNextBin = join(dirname(openNextPkgPath), "dist", "cli", "index.js");
@@ -385,6 +388,74 @@ function logBundleSummary() {
   }
 }
 
+/**
+ * Masque temporairement `export const instant = false;` dans `app/` pendant
+ * le build Cloudflare (`cacheComponents: false` + `experimental.useCache: true`).
+ *
+ * Next.js 16 rejette la directive de segment `export const instant = false`
+ * lorsque `cacheComponents` est désactivé (`get-page-static-info.js`). Ce
+ * masquage est strictement limité à la durée du build Cloudflare et restauré
+ * à l'octet près dès la fin du processus (y compris sur erreur ou signal),
+ * sans jamais toucher au comportement Vercel (`cacheComponents: true`).
+ */
+const maskedInstantFiles = new Map();
+
+function maskInstantExportsForCloudflare() {
+  const appDir = join(racine, "app");
+  if (!existsSync(appDir)) {
+    return;
+  }
+  const visit = (dir) => {
+    for (const entry of readdirSync(dir, { withFileTypes: true })) {
+      const fullPath = join(dir, entry.name);
+      if (entry.isDirectory()) {
+        visit(fullPath);
+        continue;
+      }
+      if (!(entry.name.endsWith(".ts") || entry.name.endsWith(".tsx"))) {
+        continue;
+      }
+      const original = readFileSync(fullPath, "utf8");
+      if (!original.includes("export const instant")) {
+        continue;
+      }
+      const patched = original.replace(
+        INSTANT_EXPORT_LINE_RE,
+        INSTANT_EXPORT_MASKED_LINE
+      );
+      if (patched !== original) {
+        maskedInstantFiles.set(fullPath, original);
+        writeFileSync(fullPath, patched, "utf8");
+      }
+    }
+  };
+  visit(appDir);
+  if (maskedInstantFiles.size > 0) {
+    console.log(
+      `[build-cloudflare] ${maskedInstantFiles.size} exports \`instant = false\` masqués pour le build Cloudflare (cacheComponents désactivé).`
+    );
+  }
+}
+
+function restoreInstantExports() {
+  if (maskedInstantFiles.size === 0) {
+    return;
+  }
+  for (const [filePath, original] of maskedInstantFiles.entries()) {
+    try {
+      writeFileSync(filePath, original, "utf8");
+    } catch (error) {
+      console.error(
+        `[build-cloudflare] Restauration impossible pour ${filePath} : ${error instanceof Error ? error.message : String(error)}`
+      );
+    }
+  }
+  maskedInstantFiles.clear();
+}
+
+maskInstantExportsForCloudflare();
+process.on("exit", restoreInstantExports);
+
 const enfant = spawn(process.execPath, [openNextBin, "build", ...args], {
   cwd: racine,
   env: {
@@ -399,16 +470,19 @@ const relayer = (signal) => {
   if (!enfant.killed) {
     enfant.kill(signal);
   }
+  restoreInstantExports();
 };
 process.on("SIGINT", () => relayer("SIGINT"));
 process.on("SIGTERM", () => relayer("SIGTERM"));
 
 enfant.on("error", (erreur) => {
+  restoreInstantExports();
   console.error(`[build-cloudflare] Lancement impossible : ${erreur.message}`);
   process.exitCode = 1;
 });
 
 enfant.on("exit", (code, signal) => {
+  restoreInstantExports();
   const exitCode = signal ? 1 : (code ?? 1);
   if (exitCode === 0) {
     try {

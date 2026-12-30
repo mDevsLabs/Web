@@ -258,5 +258,14 @@ describe("Déploiement dual Vercel + Cloudflare Workers", () => {
       expect(wrangler.previews?.observability?.enabled).toBe(true);
       expect(wrangler.previews?.observability?.traces?.enabled).toBe(true);
     });
+
+    it("désactive cacheComponents sur Cloudflare tout en conservant useCache", () => {
+      const nextConfigRaw = readFileSync(
+        path.join(process.cwd(), "next.config.ts"),
+        "utf8"
+      );
+      expect(nextConfigRaw).toContain("cacheComponents: !isCloudflareTarget");
+      expect(nextConfigRaw).toContain("useCache: true");
+    });
   });
 });

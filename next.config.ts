@@ -299,7 +299,13 @@ const nextConfig: NextConfig = {
     }
     return assetRedirects;
   },
-  cacheComponents: true,
+  // Sur Cloudflare Workers (`workerd`), `cacheComponents: true` déclenche
+  // l'ordonnanceur `createAtomicTimerGroup` / `fast-set-immediate` qui dépend
+  // des timers Node.js (`_idleStart` libuv) et provoque un blocage de requête
+  // (« Worker's code had hung », opennextjs-cloudflare#1318 / #1542).
+  // On le désactive uniquement sur cible Cloudflare tout en conservant
+  // `experimental.useCache: true` pour les directives `"use cache"`.
+  cacheComponents: !isCloudflareTarget,
   devIndicators: false,
   env: {
     NEXT_PUBLIC_BASE_PATH: basePath,
@@ -373,6 +379,9 @@ const nextConfig: NextConfig = {
     // froids puis la premiere requete `/settings`. En cas de panic, reverter —
     // le cache corrompu survit au changement de code.
     turbopackFileSystemCacheForDev: false,
+    // Conserve `"use cache"`, `cacheLife()` et `cacheTag()` sur Cloudflare
+    // Workers alors que `cacheComponents` y est désactivé (voir ci-dessus).
+    ...(isCloudflareTarget ? { useCache: true } : {}),
   },
   async headers() {
     // La CSP n'est PLUS déclarée ici : elle est construite par requête dans
