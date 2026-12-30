@@ -8,11 +8,8 @@ import {
   CollapsibleTrigger,
 } from "@/components/ui/collapsible";
 import { cn } from "@/lib/utils";
-import { cjk } from "@streamdown/cjk";
-import { code } from "@streamdown/code";
-import { math } from "@streamdown/math";
-import { mermaid } from "@streamdown/mermaid";
 import { BrainIcon, ChevronDownIcon, CopyIcon } from "@mdevs/icons";
+import dynamic from "next/dynamic";
 import {
   createContext,
   memo,
@@ -23,9 +20,12 @@ import {
   useRef,
   useState,
 } from "react";
-import { Streamdown } from "streamdown";
 
 import { Shimmer } from "./shimmer";
+
+const StreamdownClient = dynamic(() => import("./streamdown-client"), {
+  ssr: false,
+});
 
 interface ReasoningContextValue {
   isStreaming: boolean;
@@ -224,8 +224,6 @@ export type ReasoningContentProps = HTMLAttributes<HTMLDivElement> & {
   children: string;
 };
 
-const streamdownPlugins = { cjk, code, math, mermaid };
-
 export const ReasoningContent = memo(
   ({ className, children, ...props }: ReasoningContentProps) => {
     const { isOpen } = useReasoning();
@@ -265,9 +263,7 @@ export const ReasoningContent = memo(
               </button>
             </div>
           ) : null}
-          <Streamdown plugins={streamdownPlugins}>
-            {children}
-          </Streamdown>
+          <StreamdownClient>{children}</StreamdownClient>
         </div>
       </div>
     );

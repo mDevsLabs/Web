@@ -531,6 +531,22 @@ const nextConfig: NextConfig = {
   partialPrefetching: true,
   poweredByHeader: false,
   reactCompiler: true,
+  // Sur cible Cloudflare Workers uniquement, remplacer les modules serveur
+  // natifs/disque désactivés (`pdfkit`, `pdf-parse`, `nodemailer`, `sharp`)
+  // par un stub léger afin de rester largement sous le plafond d'upload Worker.
+  // `turbopack.root` reste volontairement absent (voir commentaire ci-dessous).
+  ...(isCloudflareTarget
+    ? {
+        turbopack: {
+          resolveAlias: {
+            nodemailer: "./lib/runtime/cf-disabled-stub.ts",
+            "pdf-parse": "./lib/runtime/cf-disabled-stub.ts",
+            pdfkit: "./lib/runtime/cf-disabled-stub.ts",
+            sharp: "./lib/runtime/cf-disabled-stub.ts",
+          },
+        },
+      }
+    : {}),
   /**
    * Vibe nomme les profils `/@pseudo` : la barre latérale, les notifications,
    * la recherche et le partage construisent tous leurs liens ainsi, et la barre

@@ -1,6 +1,7 @@
 "use client";
 
 import type { UseChatHelpers } from "@ai-sdk/react";
+import dynamic from "next/dynamic";
 import {
   AgentUserInputCard,
   type AgentUserInputSubmit,
@@ -22,7 +23,6 @@ import { AskUserCard } from "./ask-user-card";
 import { CalendarReminderCard } from "./calendar-reminder-card";
 import { ChartCard } from "./chart-card";
 import { CurrencyConverterCard } from "./currency-converter-card";
-import { DiagramCard } from "./diagram-card";
 import { DocumentParserCard } from "./document-parser-card";
 import { HighlightedText, stripPlanSourceTags } from "./message-helpers";
 import { MessageReasoning } from "./message-reasoning";
@@ -34,6 +34,11 @@ import { ProfilePictureCard } from "./profile-picture-card";
 import { QrCodeCard } from "./qr-code-card";
 import { QuizCard } from "./quiz-card";
 import { WebCaptureCard } from "./web-capture-card";
+
+const DiagramCard = dynamic(
+  () => import("./diagram-card").then((mod) => mod.DiagramCard),
+  { ssr: false }
+);
 
 export type MergedReasoningState = {
   isStreaming: boolean;

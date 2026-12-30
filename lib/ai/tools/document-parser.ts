@@ -1,6 +1,7 @@
 import { tool } from "ai";
 import Papa from "papaparse";
 import { z } from "zod";
+import { isCloudflareRuntime } from "@/lib/runtime/platform";
 import { wrapUntrustedContent } from "@/lib/security/untrusted-content";
 import { DOCUMENT_MAX_BYTES, safeFetchBuffer } from "@/lib/web/safe-fetch";
 import { checkDocumentShape } from "@/lib/web/zip-guard";
@@ -139,6 +140,13 @@ export const documentParser = tool({
 
       // ---- PDF ----
       if (contentType === "application/pdf" || urlLower.endsWith(".pdf")) {
+        if (isCloudflareRuntime()) {
+          return {
+            error:
+              "L'extraction PDF n'est pas disponible sur cet environnement Cloudflare Workers.",
+            url,
+          };
+        }
         const { PDFParse } = await import("pdf-parse");
         const parser = new PDFParse({ data: new Uint8Array(buffer) });
         try {

@@ -3,7 +3,7 @@
 import { BarChart3Icon, DownloadIcon, ImageDownIcon } from "@mdevs/icons";
 import { useMemo, useState } from "react";
 import { toast } from "sonner";
-import { sanitizeSvg } from "./diagram-card";
+import { sanitizeSvg } from "./sanitize-svg";
 import {
   downloadBlob,
   ensureSvgXmlns,

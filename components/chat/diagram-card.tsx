@@ -11,9 +11,11 @@ import {
   WaypointsIcon,
   XIcon,
 } from "@mdevs/icons";
-import DOMPurify from "dompurify";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { cn } from "@/lib/utils";
+import { sanitizeSvg } from "./sanitize-svg";
+
+export { sanitizeSvg };
 
 type DiagramOutput = {
   code?: string;
@@ -87,49 +89,6 @@ function slugify(value: string) {
       .replace(/(^-|-$)/g, "")
       .slice(0, 60) || "diagramme"
   );
-}
-
-// Purifie le SVG (mermaid/kroki) : supprime scripts, event-handlers,
-// foreignObject — indispensable avant dangerouslySetInnerHTML.
-//
-// M-45 : `<style>` et l'attribut `style` sont interdits explicitement. Un SVG
-// injecté inline n'est pas un document isolé : sa feuille de style et ses
-// styles inline s'appliquent à TOUTE la page (un `<style>body{display:none}`
-// suffisait à la masquer). Les diagrammes n'ont pas besoin de styles propres :
-// mermaid et Kroki posent leurs attributs de présentation sur les éléments.
-export function sanitizeSvg(svg: string): string {
-  if (!svg) return "";
-  return DOMPurify.sanitize(svg, {
-    FORBID_ATTR: [
-      "style",
-      "class",
-      "id",
-      "onerror",
-      "onload",
-      "onclick",
-      "onmouseover",
-      "onfocus",
-    ],
-    FORBID_TAGS: [
-      "foreignObject",
-      "style",
-      "script",
-      "iframe",
-      "object",
-      "embed",
-      "form",
-      "a",
-      // Animation SVG et références externes : `animate`/`set` permettaient de
-      // faire varier un attribut (href, display) après la purification, et
-      // `image`/`use` de charger ou référencer une ressource distante. Mermaid
-      // et Kroki n'en ont pas besoin.
-      "animate",
-      "set",
-      "image",
-      "use",
-    ],
-    USE_PROFILES: { svg: true },
-  });
 }
 
 function prepareSvgForExport(svg: string): string {

@@ -17,7 +17,7 @@ import {
   SearchIcon,
   XIcon,
 } from "@mdevs/icons";
-import { CodeBlockContent } from "@/components/ai-elements/code-block";
+import dynamic from "next/dynamic";
 import { MessageResponse } from "@/components/ai-elements/message";
 import { Button } from "@/components/ui/button";
 import {
@@ -28,6 +28,14 @@ import {
 import { cn } from "@/lib/utils";
 import { HighlightedPlainCode } from "./highlighted-plain-code";
 import type { FileResponse } from "./types";
+
+const CodeBlockContent = dynamic(
+  () =>
+    import("@/components/ai-elements/code-block").then(
+      (mod) => mod.CodeBlockContent
+    ),
+  { ssr: false }
+);
 
 /**
  * Visionneuse lecture seule d'un fichier sélectionné : barre d'actions,
