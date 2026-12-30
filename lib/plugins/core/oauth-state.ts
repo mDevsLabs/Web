@@ -622,6 +622,37 @@ function trustedPreviewOrigins(): Set<string> {
   return origins;
 }
 
+/**
+ * Détecte un hôte de prévisualisation Cloudflare officiel (`*.workers.dev` ou
+ * `*.pages.dev` avec au moins 3 labels DNS, jamais un hôte tiers).
+ * Utilisé uniquement lorsque l'instance s'exécute explicitement en preview
+ * Cloudflare (`CLOUDFLARE=1` + `MAI_DEPLOY_ENV=preview`) et qu'aucune liste
+ * blanche `MAI_OAUTH_PREVIEW_ALLOWED_ORIGINS` plus restrictive n'est posée.
+ */
+function isCloudflarePreviewHostname(hostname: string): boolean {
+  const normalized = hostname.trim().toLowerCase();
+  const labels = normalized.split(".").filter(Boolean);
+  if (labels.length < 3) {
+    return false;
+  }
+  return (
+    normalized.endsWith(".workers.dev") || normalized.endsWith(".pages.dev")
+  );
+}
+
+function isAllowedCloudflareDynamicPreviewOrigin(candidate: URL): boolean {
+  if (!isCloudflarePreview()) {
+    return false;
+  }
+  if (readEnv("MAI_OAUTH_PREVIEW_ALLOWED_ORIGINS")) {
+    return false;
+  }
+  return (
+    candidate.protocol === "https:" &&
+    isCloudflarePreviewHostname(candidate.hostname)
+  );
+}
+
 function trustedOrigins(): Set<string> {
   const origins = new Set<string>();
   for (const key of TRUSTED_ORIGIN_ENV) {
@@ -726,7 +757,11 @@ export function callbackUriFor(params: {
   // `MAI_OAUTH_PREVIEW_ALLOWED_ORIGINS`), afin que le cookie nonce et le
   // callback partagent strictement la même origine sans faire confiance à Host.
   const previewOrigins = trustedPreviewOrigins();
-  if (forwardedUrl && previewOrigins.has(forwardedUrl.origin)) {
+  if (
+    forwardedUrl &&
+    (previewOrigins.has(forwardedUrl.origin) ||
+      isAllowedCloudflareDynamicPreviewOrigin(forwardedUrl))
+  ) {
     if (scheme !== "https:") {
       throw new OAuthRedirectConfigError(
         "Protocole de retour OAuth preview refusé : https est requis."
@@ -734,7 +769,10 @@ export function callbackUriFor(params: {
     }
     return `${scheme}//${forwardedUrl.host}${pathname}`;
   }
-  if (previewOrigins.has(url.origin)) {
+  if (
+    previewOrigins.has(url.origin) ||
+    isAllowedCloudflareDynamicPreviewOrigin(url)
+  ) {
     if (scheme !== "https:") {
       throw new OAuthRedirectConfigError(
         "Protocole de retour OAuth preview refusé : https est requis."

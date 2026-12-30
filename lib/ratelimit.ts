@@ -3,6 +3,7 @@ import { createHash } from "node:crypto";
 import { getRedisClient } from "@/lib/cache/redis-client";
 import { isProductionEnvironment } from "@/lib/constants";
 import { ChatbotError } from "@/lib/errors";
+import { isCloudflarePreview } from "@/lib/runtime/platform";
 
 const _MAX_MESSAGES = 10;
 const TTL_SECONDS = 60 * 60;
@@ -195,7 +196,7 @@ export async function checkIpRateLimit(
   const hasRedis = !!redis?.isReady;
 
   if (!hasRedis) {
-    if (isProductionEnvironment) {
+    if (isProductionEnvironment && !isCloudflarePreview()) {
       logRateLimitIncident(scope);
       throw new RateLimitUnavailableError();
     }
@@ -439,7 +440,7 @@ async function checkBucket(
   }
   if (isProductionEnvironment) {
     logRateLimitIncident(options?.scope ?? "bucket");
-    if (options?.critical) {
+    if (options?.critical && !isCloudflarePreview()) {
       throw new RateLimitUnavailableError();
     }
     return checkMemoryBucket(key, productionFallbackPolicy(policy), Date.now());

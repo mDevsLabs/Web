@@ -6,7 +6,12 @@
 import { type NeonQueryFunction, neon } from "@neondatabase/serverless";
 import postgres from "postgres";
 import { requireMaiJwtSecret } from "@/lib/auth/jwt-secret";
-import { resolveDatabaseUrl, withPooler } from "@/lib/db/connection-string";
+import {
+  resolveDatabaseUrl,
+  withoutChannelBinding,
+  withPooler,
+} from "@/lib/db/connection-string";
+import { isCloudflareRuntime } from "@/lib/runtime/platform";
 
 let _cachedDb: NeonQueryFunction<false, false> | null = null;
 let _lastDbUrl: string | null = null;
@@ -42,6 +47,20 @@ export async function withTransaction<T>(
   const url = withPooler(resolveDatabaseUrl() ?? "");
   if (!url) {
     throw new Error("DATABASE_URL not set");
+  }
+  if (isCloudflareRuntime()) {
+    const cfClient = postgres(withoutChannelBinding(url), {
+      channel_binding: "disable",
+      connect_timeout: 10,
+      idle_timeout: 1,
+      max: 2,
+      prepare: false,
+    });
+    try {
+      return await cfClient.begin(fn);
+    } finally {
+      await cfClient.end({ timeout: 1 }).catch(() => undefined);
+    }
   }
   if (!_cachedTxDb || _lastTxDbUrl !== url) {
     _cachedTxDb = postgres(url, {

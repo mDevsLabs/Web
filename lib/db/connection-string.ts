@@ -39,6 +39,27 @@ export function withPooler(rawUrl: string): string {
   return rawUrl;
 }
 
+/**
+ * Retire le paramètre `channel_binding` d'une URL PostgreSQL pour les pilotes
+ * sans accès au certificat TLS pair (notamment `postgres` sur `cloudflare:sockets`,
+ * qui échoue sinon en `CHANNEL_BINDING_REQUIRED` sur les URL Neon).
+ */
+export function withoutChannelBinding(rawUrl: string): string {
+  if (!rawUrl.includes("channel_binding")) {
+    return rawUrl;
+  }
+  try {
+    const parsed = new URL(rawUrl);
+    if (!parsed.searchParams.has("channel_binding")) {
+      return rawUrl;
+    }
+    parsed.searchParams.delete("channel_binding");
+    return parsed.toString();
+  } catch {
+    return rawUrl;
+  }
+}
+
 type DatabaseUrlEnv = {
   DATABASE_URL?: string;
   POSTGRES_URL?: string;

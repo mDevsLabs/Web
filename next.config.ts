@@ -20,6 +20,47 @@ const webBuildId =
   "local-build";
 
 /**
+ * Origines autorisées pour les Next.js Server Actions sur Cloudflare Workers.
+ *
+ * OpenNext relaie `x-forwarded-host` depuis Cloudflare Edge : déclarer les
+ * domaines de production et les sous-domaines preview (`*.workers.dev`,
+ * `*.pages.dev`) empêche Next.js de rejeter les Server Actions (`POST /login`,
+ * etc.) en `Invalid Server Actions request` (HTTP 500 côté client).
+ */
+const cloudflareServerActionAllowedOrigins = (() => {
+  const hosts = new Set<string>([
+    "*.workers.dev",
+    "*.pages.dev",
+    "m-ai.fr",
+    "*.m-ai.fr",
+  ]);
+  const addOriginHost = (raw?: string) => {
+    if (!raw) return;
+    for (const part of raw.split(",")) {
+      const trimmed = part.trim();
+      if (!trimmed) continue;
+      try {
+        const parsed = new URL(
+          trimmed.includes("://") ? trimmed : `https://${trimmed}`
+        );
+        if (parsed.host) {
+          hosts.add(parsed.host.toLowerCase());
+        }
+      } catch {
+        // Entrée illisible ignorée (fail-safe).
+      }
+    }
+  };
+  addOriginHost(process.env.APP_URL);
+  addOriginHost(process.env.NEXTAUTH_URL);
+  addOriginHost(process.env.NEXT_PUBLIC_APP_URL);
+  addOriginHost(process.env.MAI_OAUTH_REDIRECT_BASE_URL);
+  addOriginHost(process.env.MAI_OAUTH_PREVIEW_ALLOWED_ORIGINS);
+  addOriginHost(process.env.CF_PAGES_URL);
+  return [...hosts];
+})();
+
+/**
  * HÔTES MÉDIA VIBE EXPOSÉS AU CLIENT.
  *
  * Le navigateur ne peut pas lire `S3_PUBLIC_URL` (ni aucun secret de
@@ -355,6 +396,13 @@ const nextConfig: NextConfig = {
       "sonner",
     ],
     prefetchInlining: !isCloudflareTarget,
+    ...(isCloudflareTarget
+      ? {
+          serverActions: {
+            allowedOrigins: cloudflareServerActionAllowedOrigins,
+          },
+        }
+      : {}),
     // CSP par hachage (Subresource Integrity) compatible avec le pré-rendu
     // statique (`cacheComponents: true`) sans `'unsafe-inline'`.
     // Sur Cloudflare Workers, `proxy.ts` applique déjà un nonce CSP par requête

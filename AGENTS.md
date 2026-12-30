@@ -689,6 +689,63 @@ Cinq règles à ne pas contourner:
 - **Le nom affiché n'est pas sur le profil Quizzly** : il vient de
   `profiles.display_name` (Vibe).
 
+## 8.7 Déploiements Preview (Vercel & Cloudflare Workers)
+
+Le dépôt est configuré pour se déployer **simultanément** sur **Vercel**
+(Fluid Compute) et sur **Cloudflare Workers** (`@opennextjs/cloudflare`, nom de
+Worker `mai`), notamment en **Preview** sur la branche `canary`. Les migrations
+de base de données restent exécutées une seule fois hors du build Cloudflare.
+
+| Cible | Configuration | Build (CI) | Déploiement Preview (`canary`) | Déploiement Production (`main`) |
+|---|---|---|---|---|
+| **Vercel** | `vercel.json`, `next.config.ts` (`cacheComponents: true`) | `pnpm run build` | Automatique sur push/PR (`VERCEL_ENV=preview`) | Automatique sur `main` |
+| **Cloudflare Workers** | `wrangler.jsonc`, `open-next.config.ts`, `scripts/build-cloudflare.mjs` | `pnpm run build:cf` | `pnpm exec wrangler preview` | `pnpm exec wrangler deploy` |
+
+Règles et invariants des déploiements Preview :
+
+- **Isolation stricte des cibles dans `next.config.ts`** : les adaptations
+  Cloudflare sont conditionnées par `isCloudflareTarget` (`BUILD_TARGET=cloudflare`,
+  `WORKERS_CI=1` ou `CF_PAGES=1`) afin de ne jamais altérer le flux Vercel :
+  `cacheComponents: !isCloudflareTarget` (associé à `experimental.useCache: true`
+  sur Cloudflare pour contourner les blocages `workerd` de l'ordonnanceur
+  `createAtomicTimerGroup` / `fast-set-immediate`), `images.unoptimized: true`,
+  exclusion des binaires/modules Node non supportés via `cf-disabled-stub.ts`,
+  et `experimental.serverActions.allowedOrigins` couvrant les origines preview.
+- **Découpage du bundle Worker (`scripts/build-cloudflare.mjs`)** : le script
+  masque temporairement `export const instant = false;` dans `app/` pendant le
+  build Cloudflare (puis restaure à l'octet près), puis découpe la sortie
+  OpenNext en deux modules ESM dans `.open-next/cf-dist/` : `worker.js`
+  (point d'entrée léger + `proxy.ts`, évalué seul au démarrage) et
+  `server-handler.mjs` (gestionnaire Next.js chargé paresseusement dans
+  `fetch()`), avec `no_bundle: true`, `find_additional_modules: true`,
+  `keep_names: false` et `upload_source_maps: false` dans `wrangler.jsonc`.
+- **Plafond de variables Cloudflare Workers Free** : la limite est de **64
+  variables + secrets cumulés** par Worker (`previews.vars` dans
+  `wrangler.jsonc` en déclare 2 : `CLOUDFLARE` et `MAI_DEPLOY_ENV`, laissant
+  **62** emplacements côté tableau de bord). Modifier la *Base des
+  prévisualisations* ne met pas à jour une prévisualisation existante : pour
+  réinitialiser une prévisualisation figée, exécuter ponctuellement
+  `(pnpm exec wrangler preview delete --skip-confirmation || true) && pnpm exec wrangler preview`,
+  puis revenir à `pnpm exec wrangler preview`.
+- **Connexion et OAuth2 sur Preview Cloudflare** :
+  - `lib/auth/server/login.ts` et `lib/auth/verification.ts` utilisent le
+    pilote HTTP serverless sur Cloudflare, et `lib/db/queries/connection.ts`
+    désactive `channel_binding` pour les connexions `postgres` sur
+    `cloudflare:sockets`.
+  - L'authentification OAuth2 (`lib/auth/oauth/config.ts`) active chaque
+    fournisseur uniquement si `AUTH_<PROVIDER>_CLIENT_ID` et
+    `AUTH_<PROVIDER>_CLIENT_SECRET` sont présents (plus `MCP_ENCRYPTION_KEY`)
+    et si l'URL de retour preview `/api/auth/oauth/<provider>/callback` est
+    autorisée chez le fournisseur. En l'absence de Redis TCP sur Cloudflare,
+    `lib/auth/oauth/state.ts` bascule sur un cookie HttpOnly scellé AES-256-GCM
+    + HMAC (`v: 2`) avec garde anti-rejeu bornée, et `lib/plugins/core/oauth-state.ts`
+    autorise les origines `https://*.workers.dev` / `https://*.pages.dev`
+    uniquement en mode preview Cloudflare (`isCloudflarePreview()`), ou la liste
+    stricte `MAI_OAUTH_PREVIEW_ALLOWED_ORIGINS` si elle est définie.
+- **Vérification locale** : aucun build local (`pnpm build`, `pnpm run build:cf`)
+  ne doit être lancé sur le poste ; valider uniquement par `bun verify` (§ 8.0)
+  et laisser la CI / Cloudflare Workers Builds compiler.
+
 ## 9. Points d'attention historiques
 
 Des pièges déjà payés, à ne pas réintroduire:

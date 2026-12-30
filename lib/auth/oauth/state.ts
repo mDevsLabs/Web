@@ -6,6 +6,7 @@ import { getRedisClient } from "@/lib/cache/redis-client";
 import { decrypt, encrypt, isEncryptionConfigured } from "@/lib/mcp/encryption";
 import { createPkcePair } from "@/lib/mcp/oauth/shared";
 import { callbackUriFor } from "@/lib/plugins/core/oauth-state";
+import { isCloudflareRuntime } from "@/lib/runtime/platform";
 import { resoudreOrigineRequeteDepuisEntetes } from "@/lib/security/origine-confiance-pure";
 import { timingSafeCompare } from "@/lib/security/timing";
 import { readEnv } from "@/lib/utils/env";
@@ -31,6 +32,42 @@ const REAUTH_COOKIE_PREFIX = "mai_auth_oauth_reauth-";
 const NONCE_REDIS_PREFIX = "mai:auth:oauth:nonce:";
 const TXN_REDIS_PREFIX = "mai:auth:oauth:txn:";
 const REAUTH_REDIS_PREFIX = "mai:auth:oauth:reauth:";
+
+/**
+ * Garde anti-rejeu bornée en mémoire d'isolat pour Cloudflare Workers (où
+ * Redis TCP est indisponible). La transaction PKCE vit dans le cookie HttpOnly
+ * scellé AES-256-GCM + HMAC (`v: 2`) effacé au callback, et cette table bloque
+ * en plus toute réutilisation du même nonce dans l'isolat.
+ */
+const CF_REPLAY_CACHE_MAX = 2000;
+const consumedCloudflareNonces = new Map<string, number>();
+
+function markCloudflareNonceConsumed(
+  key: string,
+  expiresAtMs: number
+): boolean {
+  const now = Date.now();
+  const existing = consumedCloudflareNonces.get(key);
+  if (existing !== undefined && existing >= now) {
+    return false;
+  }
+  if (consumedCloudflareNonces.size >= CF_REPLAY_CACHE_MAX) {
+    for (const [candidate, exp] of consumedCloudflareNonces) {
+      if (exp < now) {
+        consumedCloudflareNonces.delete(candidate);
+      }
+    }
+    while (consumedCloudflareNonces.size >= CF_REPLAY_CACHE_MAX) {
+      const oldest = consumedCloudflareNonces.keys().next().value;
+      if (oldest === undefined) {
+        break;
+      }
+      consumedCloudflareNonces.delete(oldest);
+    }
+  }
+  consumedCloudflareNonces.set(key, expiresAtMs);
+  return true;
+}
 
 type SealedAuthState = {
   m: AuthOAuthFlowMode;
@@ -214,12 +251,14 @@ export async function buildAuthOAuthRedirect(params: {
   }
 
   const redis = await getRedisClient();
-  if (!redis?.isReady) {
+  const useCloudflareSealedCookie = !redis?.isReady && isCloudflareRuntime();
+  if (!(redis?.isReady || useCloudflareSealedCookie)) {
     return { ok: false, reason: "unavailable" };
   }
 
   const safeReturnTo = getSafeReturnTo(params.returnTo);
   const nonce = newRandomNonce();
+  const expiresAtMs = Date.now() + AUTH_OAUTH_STATE_TTL_S * 1000;
   const pkce = params.spec.usePkce ? createPkcePair() : null;
   const isBoundUserMode = params.mode === "link" || params.mode === "verify";
   const txn: StoredAuthTxn = {
@@ -241,38 +280,50 @@ export async function buildAuthOAuthRedirect(params: {
       : {}),
   };
 
+  const encryptedTxn = encrypt(
+    JSON.stringify(txn),
+    txnContext(params.spec.id, nonce)
+  );
   const nonceCookieValue = signCookiePayload(
-    {
-      m: params.mode,
-      n: nonce,
-      p: params.spec.id,
-      u: isBoundUserMode ? (params.userId ?? "") : "",
-      v: 1,
-    },
+    useCloudflareSealedCookie
+      ? {
+          e: encryptedTxn,
+          m: params.mode,
+          n: nonce,
+          p: params.spec.id,
+          u: isBoundUserMode ? (params.userId ?? "") : "",
+          v: 2,
+          x: expiresAtMs,
+        }
+      : {
+          m: params.mode,
+          n: nonce,
+          p: params.spec.id,
+          u: isBoundUserMode ? (params.userId ?? "") : "",
+          v: 1,
+        },
     "auth:oauth:nonce-cookie"
   );
   if (!nonceCookieValue) {
     return { ok: false, reason: "unavailable" };
   }
 
-  const nonceKey = `${NONCE_REDIS_PREFIX}${params.spec.id}:${nonce}`;
-  const txnKey = `${TXN_REDIS_PREFIX}${params.spec.id}:${nonce}`;
-  const encryptedTxn = encrypt(
-    JSON.stringify(txn),
-    txnContext(params.spec.id, nonce)
-  );
-  try {
-    const stored = await redis.set(nonceKey, "1", {
-      EX: AUTH_OAUTH_STATE_TTL_S,
-      NX: true,
-    });
-    if (stored !== "OK") {
+  if (!useCloudflareSealedCookie && redis) {
+    const nonceKey = `${NONCE_REDIS_PREFIX}${params.spec.id}:${nonce}`;
+    const txnKey = `${TXN_REDIS_PREFIX}${params.spec.id}:${nonce}`;
+    try {
+      const stored = await redis.set(nonceKey, "1", {
+        EX: AUTH_OAUTH_STATE_TTL_S,
+        NX: true,
+      });
+      if (stored !== "OK") {
+        return { ok: false, reason: "unavailable" };
+      }
+      await redis.set(txnKey, encryptedTxn, { EX: AUTH_OAUTH_STATE_TTL_S });
+    } catch {
+      await redis.del(nonceKey).catch(() => undefined);
       return { ok: false, reason: "unavailable" };
     }
-    await redis.set(txnKey, encryptedTxn, { EX: AUTH_OAUTH_STATE_TTL_S });
-  } catch {
-    await redis.del(nonceKey).catch(() => undefined);
-    return { ok: false, reason: "unavailable" };
   }
 
   const sealedStatePayload: SealedAuthState = {
@@ -281,7 +332,7 @@ export async function buildAuthOAuthRedirect(params: {
     p: params.spec.id,
     r: safeReturnTo,
     ...(isBoundUserMode && params.userId ? { u: params.userId } : {}),
-    x: Date.now() + AUTH_OAUTH_STATE_TTL_S * 1000,
+    x: expiresAtMs,
   };
   const state = encrypt(
     JSON.stringify(sealedStatePayload),
@@ -339,7 +390,7 @@ export async function consumeAuthOAuthCallbackState(params: {
     "auth:oauth:nonce-cookie"
   );
   if (
-    cookieData?.v !== 1 ||
+    (cookieData?.v !== 1 && cookieData?.v !== 2) ||
     cookieData.p !== params.provider ||
     typeof cookieData.n !== "string" ||
     !cookieData.n ||
@@ -378,17 +429,39 @@ export async function consumeAuthOAuthCallbackState(params: {
     }
   }
 
-  const redis = await getRedisClient();
-  if (!redis?.isReady) {
-    return { ok: false };
+  let encryptedTxn: string | null = null;
+  if (cookieData.v === 2) {
+    if (
+      !isCloudflareRuntime() ||
+      typeof cookieData.e !== "string" ||
+      !cookieData.e ||
+      typeof cookieData.x !== "number" ||
+      cookieData.x < Date.now()
+    ) {
+      return { ok: false };
+    }
+    if (
+      !markCloudflareNonceConsumed(
+        `oauth:${params.provider}:${state.n}`,
+        state.x
+      )
+    ) {
+      return { ok: false };
+    }
+    encryptedTxn = cookieData.e;
+  } else {
+    const redis = await getRedisClient();
+    if (!redis?.isReady) {
+      return { ok: false };
+    }
+    const nonceKey = `${NONCE_REDIS_PREFIX}${params.provider}:${state.n}`;
+    const txnKey = `${TXN_REDIS_PREFIX}${params.provider}:${state.n}`;
+    const deleted = await redis.del(nonceKey).catch(() => 0);
+    if (deleted !== 1) {
+      return { ok: false };
+    }
+    encryptedTxn = await redis.getDel(txnKey).catch(() => null);
   }
-  const nonceKey = `${NONCE_REDIS_PREFIX}${params.provider}:${state.n}`;
-  const txnKey = `${TXN_REDIS_PREFIX}${params.provider}:${state.n}`;
-  const deleted = await redis.del(nonceKey).catch(() => 0);
-  if (deleted !== 1) {
-    return { ok: false };
-  }
-  const encryptedTxn = await redis.getDel(txnKey).catch(() => null);
   if (!encryptedTxn) {
     return { ok: false };
   }
@@ -441,7 +514,8 @@ export async function issueLinkReauthCookie(params: {
     return null;
   }
   const redis = await getRedisClient();
-  if (!redis?.isReady) {
+  const useCloudflareSealedCookie = !redis?.isReady && isCloudflareRuntime();
+  if (!(redis?.isReady || useCloudflareSealedCookie)) {
     return null;
   }
   const nonce = newRandomNonce();
@@ -452,12 +526,18 @@ export async function issueLinkReauthCookie(params: {
       p: params.provider,
       t: totpVerified,
       u: params.userId,
-      v: 1,
+      v: useCloudflareSealedCookie ? 2 : 1,
       x: Date.now() + AUTH_OAUTH_REAUTH_TTL_S * 1000,
     },
     `auth:oauth:reauth:${params.provider}:${params.userId}`
   );
   if (!cookieValue) {
+    return null;
+  }
+  if (useCloudflareSealedCookie) {
+    return cookieValue;
+  }
+  if (!redis) {
     return null;
   }
   const key = `${REAUTH_REDIS_PREFIX}${params.provider}:${nonce}`;
@@ -482,7 +562,7 @@ export async function consumeLinkReauthCookie(params: {
     `auth:oauth:reauth:${params.provider}:${params.userId}`
   );
   if (
-    payload?.v !== 1 ||
+    (payload?.v !== 1 && payload?.v !== 2) ||
     payload.p !== params.provider ||
     typeof payload.n !== "string" ||
     !payload.n ||
@@ -495,6 +575,15 @@ export async function consumeLinkReauthCookie(params: {
   }
   if (params.requireTotpVerified && payload.t !== true) {
     return false;
+  }
+  if (payload.v === 2) {
+    if (!isCloudflareRuntime()) {
+      return false;
+    }
+    return markCloudflareNonceConsumed(
+      `reauth:${params.provider}:${payload.n}`,
+      payload.x
+    );
   }
   const redis = await getRedisClient();
   if (!redis?.isReady) {

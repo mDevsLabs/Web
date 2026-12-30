@@ -3,8 +3,41 @@
 // n'expose donc aucun OTP actif.
 import "server-only";
 
-import { dbReady, getRawClient } from "@/lib/db/queries/connection";
+import { dbReady, getHttpSql, getRawClient } from "@/lib/db/queries/connection";
+import { isCloudflareRuntime } from "@/lib/runtime/platform";
 import { hashVerificationCode } from "./verification-code-hash";
+
+type VerificationSqlRunner = <
+  T extends Record<string, unknown> = Record<string, unknown>,
+>(
+  strings: TemplateStringsArray,
+  ...values: unknown[]
+) => Promise<T[]>;
+
+async function resolveVerificationSql(): Promise<VerificationSqlRunner> {
+  if (isCloudflareRuntime()) {
+    try {
+      const httpSql = getHttpSql();
+      return (async (strings, ...values) =>
+        (await httpSql(
+          strings,
+          ...values
+        )) as unknown[]) as VerificationSqlRunner;
+    } catch {
+      // Repli vers le client Postgres éphémère si la configuration HTTP échoue.
+    }
+  }
+  await dbReady();
+  const raw = getRawClient();
+  if (!raw) throw new Error("Service momentanément indisponible.");
+  return (async <T extends Record<string, unknown>>(
+    strings: TemplateStringsArray,
+    ...values: unknown[]
+  ): Promise<T[]> => {
+    const result = await raw<T[]>(strings, ...(values as never[]));
+    return Array.from(result);
+  }) as VerificationSqlRunner;
+}
 
 export const MAX_VERIFICATION_ATTEMPTS = 5;
 
@@ -32,9 +65,7 @@ export async function generateVerificationCode(
   // `ERR_INVALID_ARG_TYPE`. On passe toujours une chaîne ISO + cast explicite.
   const expiresAtIso = new Date(Date.now() + 10 * 60_000).toISOString();
 
-  await dbReady();
-  const sql = getRawClient();
-  if (!sql) throw new Error("Service momentanément indisponible.");
+  const sql = await resolveVerificationSql();
 
   const cleanEmail = email.trim().toLowerCase();
   await sql`
@@ -57,12 +88,10 @@ export async function regenerateVerificationCode(
   email: string,
   action: string
 ): Promise<{ code: string; expiresAt: string } | null> {
-  await dbReady();
-  const sql = getRawClient();
-  if (!sql) throw new Error("Service momentanément indisponible.");
+  const sql = await resolveVerificationSql();
 
   const cleanEmail = email.trim().toLowerCase();
-  const rows = await sql<{ attempts: number; expires_at: Date }[]>`
+  const rows = await sql<{ attempts: number; expires_at: Date }>`
     SELECT attempts, expires_at FROM verification_codes
     WHERE email = ${cleanEmail} AND action = ${action}
     LIMIT 1
@@ -89,7 +118,7 @@ export async function regenerateVerificationCode(
   const expiresAt = new Date(Date.now() + 10 * 60_000);
   const expiresAtIso = expiresAt.toISOString();
 
-  const updated = await sql<{ email: string }[]>`
+  const updated = await sql<{ email: string }>`
     UPDATE verification_codes
     SET code = ${hashVerificationCode(cleanEmail, action, code)}, expires_at = ${expiresAtIso}::timestamptz
     WHERE email = ${cleanEmail} AND action = ${action} AND attempts = ${attempts}
@@ -108,9 +137,7 @@ export async function verifyVerificationCode(
   code: string,
   action: string
 ): Promise<boolean> {
-  await dbReady();
-  const sql = getRawClient();
-  if (!sql) throw new Error("Service momentanément indisponible.");
+  const sql = await resolveVerificationSql();
 
   const cleanEmail = email.trim().toLowerCase();
   const codeDigest = hashVerificationCode(cleanEmail, action, code);
@@ -118,7 +145,7 @@ export async function verifyVerificationCode(
 
   // Consommation atomique : la comparaison porte sur l'EMPREINTE, et le
   // `DELETE ... RETURNING` garantit qu'un code valide ne sert qu'une fois.
-  const accepted = await sql<{ email: string }[]>`
+  const accepted = await sql<{ email: string }>`
     DELETE FROM verification_codes
     WHERE email = ${cleanEmail}
       AND code = ${codeDigest}
@@ -133,7 +160,7 @@ export async function verifyVerificationCode(
   }
 
   // Si échec : incrémenter atomiquement le compteur de tentatives
-  const failedAttempt = await sql<{ attempts: number }[]>`
+  const failedAttempt = await sql<{ attempts: number }>`
     UPDATE verification_codes
     SET attempts = attempts + 1
     WHERE email = ${cleanEmail}

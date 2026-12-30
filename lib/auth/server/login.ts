@@ -16,10 +16,48 @@ import {
   generateVerificationCode,
   verifyVerificationCode,
 } from "@/lib/auth/verification";
-import { dbReady, getRawClient } from "@/lib/db/queries/connection";
+import { dbReady, getHttpSql, getRawClient } from "@/lib/db/queries/connection";
+import { isCloudflareRuntime } from "@/lib/runtime/platform";
 import { sendVerificationEmail } from "@/lib/site/email";
 import { signUserToken } from "./session";
 import type { AuthActionResult } from "./types";
+
+type AuthSqlRunner = <
+  T extends Record<string, unknown> = Record<string, unknown>,
+>(
+  strings: TemplateStringsArray,
+  ...values: unknown[]
+) => Promise<T[]>;
+
+/**
+ * Résout le client SQL pour les requêtes mono-instruction d'authentification.
+ * Sur Cloudflare Workers, préfère le pilote HTTP serverless (`getHttpSql()`)
+ * afin d'éviter l'ouverture de sockets TCP `cloudflare:sockets` et le calcul
+ * CPU SCRAM-SHA-256 à chaque connexion ; hors Cloudflare, conserve `getRawClient()`.
+ */
+async function resolveAuthSql(): Promise<AuthSqlRunner | null> {
+  if (isCloudflareRuntime()) {
+    try {
+      const httpSql = getHttpSql();
+      return (async (strings, ...values) =>
+        (await httpSql(strings, ...values)) as unknown[]) as AuthSqlRunner;
+    } catch {
+      // Repli vers le client Postgres éphémère si la configuration HTTP échoue.
+    }
+  }
+  await dbReady();
+  const raw = getRawClient();
+  if (!raw) {
+    return null;
+  }
+  return (async <T extends Record<string, unknown>>(
+    strings: TemplateStringsArray,
+    ...values: unknown[]
+  ): Promise<T[]> => {
+    const result = await raw<T[]>(strings, ...(values as never[]));
+    return Array.from(result);
+  }) as AuthSqlRunner;
+}
 
 function isMissingPgCryptoError(error: unknown): boolean {
   const err = error as { code?: unknown; cause?: { code?: unknown } };
@@ -47,8 +85,7 @@ export async function loginUser(params: {
     };
   }
 
-  await dbReady();
-  const sql = getRawClient();
+  const sql = await resolveAuthSql();
   if (!sql) {
     return {
       code: "service_unavailable",
@@ -78,7 +115,7 @@ export async function loginUser(params: {
     // `bcryptjs`) et le traite silencieusement en DES hérité, renvoyant `false`
     // sans erreur. Pour tout autre préfixe (`$2b$`, `$2y$`), on renvoie `NULL`
     // afin de basculer proprement sur `bcrypt.compare` côté Node.js.
-    rows = await sql<LoginUserRow[]>`
+    rows = await sql<LoginUserRow>`
       SELECT id::text, email, username, password_hash, tier, is_blocked,
              phone, avatar_url, COALESCE(token_version, 0) AS token_version,
              CASE
@@ -95,7 +132,7 @@ export async function loginUser(params: {
       throw error;
     }
     pgCryptoAvailable = false;
-    rows = await sql<LoginUserRow[]>`
+    rows = await sql<LoginUserRow>`
       SELECT id::text, email, username, password_hash, tier, is_blocked,
              phone, avatar_url, COALESCE(token_version, 0) AS token_version
       FROM users
@@ -177,7 +214,7 @@ export async function loginUser(params: {
   // jeton direct. Défaut sûr si la colonne est absente ou illisible.
   let requiresOtp = true;
   try {
-    const flags = await sql<{ require_login_verification: unknown }[]>`
+    const flags = await sql<{ require_login_verification: unknown }>`
       SELECT require_login_verification
       FROM users
       WHERE id::text = ${user.id}::text
@@ -304,8 +341,7 @@ export async function verifyLoginUser(params: {
     };
   }
 
-  await dbReady();
-  const sql = getRawClient();
+  const sql = await resolveAuthSql();
   if (!sql) {
     return {
       code: "service_unavailable",
@@ -314,18 +350,16 @@ export async function verifyLoginUser(params: {
     };
   }
 
-  const rows = await sql<
-    {
-      avatar_url?: string;
-      email: string;
-      id: string;
-      is_blocked?: boolean;
-      phone?: string;
-      tier?: string;
-      token_version?: number | string | null;
-      username: string;
-    }[]
-  >`
+  const rows = await sql<{
+    avatar_url?: string;
+    email: string;
+    id: string;
+    is_blocked?: boolean;
+    phone?: string;
+    tier?: string;
+    token_version?: number | string | null;
+    username: string;
+  }>`
     SELECT id::text, email, username, tier, phone, avatar_url, is_blocked,
            COALESCE(token_version, 0) AS token_version
     FROM users
@@ -419,8 +453,7 @@ export async function completeTotpLoginSession(params: {
   userAgent?: string;
   userId: string;
 }): Promise<AuthActionResult> {
-  await dbReady();
-  const sql = getRawClient();
+  const sql = await resolveAuthSql();
   if (!sql) {
     return {
       code: "service_unavailable",
@@ -429,18 +462,16 @@ export async function completeTotpLoginSession(params: {
     };
   }
 
-  const rows = await sql<
-    {
-      avatar_url?: string | null;
-      email: string;
-      id: string;
-      is_blocked?: boolean;
-      phone?: string | null;
-      tier?: string;
-      token_version?: number | string | null;
-      username: string;
-    }[]
-  >`
+  const rows = await sql<{
+    avatar_url?: string | null;
+    email: string;
+    id: string;
+    is_blocked?: boolean;
+    phone?: string | null;
+    tier?: string;
+    token_version?: number | string | null;
+    username: string;
+  }>`
     SELECT id::text, email, username, tier, phone, avatar_url, is_blocked,
            COALESCE(token_version, 0) AS token_version
     FROM users
@@ -494,16 +525,16 @@ export async function verifyUserPasswordById(
   if (!userId || !password) {
     return false;
   }
-  await dbReady();
-  const sql = getRawClient();
+  const sql = await resolveAuthSql();
   if (!sql) {
     return false;
   }
   let rows: { password_hash?: string | null; pg_valid?: boolean | null }[];
   try {
-    rows = await sql<
-      { password_hash?: string | null; pg_valid?: boolean | null }[]
-    >`
+    rows = await sql<{
+      password_hash?: string | null;
+      pg_valid?: boolean | null;
+    }>`
       SELECT password_hash,
              CASE
                WHEN password_hash IS NOT NULL AND password_hash LIKE '$2a$%'
@@ -518,7 +549,7 @@ export async function verifyUserPasswordById(
     if (!isMissingPgCryptoError(error)) {
       throw error;
     }
-    rows = await sql<{ password_hash?: string | null }[]>`
+    rows = await sql<{ password_hash?: string | null }>`
       SELECT password_hash
       FROM users
       WHERE id::text = ${userId}::text

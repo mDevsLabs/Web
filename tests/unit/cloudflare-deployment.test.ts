@@ -2,13 +2,19 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { isLocalDevFallbackAllowed } from "@/lib/auth/jwt-secret";
+import {
+  buildAuthOAuthRedirect,
+  consumeAuthOAuthCallbackState,
+} from "@/lib/auth/oauth/state";
 import { getRedisClient } from "@/lib/cache/redis-client";
 import { getCronBaseUrl } from "@/lib/cron/base-url";
+import { withoutChannelBinding } from "@/lib/db/connection-string";
 import { isDevPreviewEnabled } from "@/lib/dev/preview";
 import { markdownToPdf } from "@/lib/export/document-export/pdf";
 import { getFallbackBrowserDaemonBase64 } from "@/lib/may/computer/daemon-fallback";
 import { getClientIp } from "@/lib/net/client-ip";
 import { resolveRequestGeolocation } from "@/lib/net/geolocation";
+import { callbackUriFor } from "@/lib/plugins/core/oauth-state";
 import {
   hasCloudflareEnvMarker,
   isCloudflarePreview,
@@ -28,7 +34,9 @@ const MANAGED_ENV_KEYS = [
   "CLOUDFLARE",
   "MAI_DEPLOY_ENV",
   "MAI_DEV_PREVIEW",
+  "MAI_OAUTH_PREVIEW_ALLOWED_ORIGINS",
   "MAI_SITE_LIVE_FS_SCAN",
+  "MCP_ENCRYPTION_KEY",
   "REDIS_URL",
   "TRUST_CF_CONNECTING_IP",
   "VERCEL",
@@ -259,13 +267,96 @@ describe("Déploiement dual Vercel + Cloudflare Workers", () => {
       expect(wrangler.previews?.observability?.traces?.enabled).toBe(true);
     });
 
-    it("désactive cacheComponents sur Cloudflare tout en conservant useCache", () => {
+    it("désactive cacheComponents sur Cloudflare tout en conservant useCache et allowedOrigins", () => {
       const nextConfigRaw = readFileSync(
         path.join(process.cwd(), "next.config.ts"),
         "utf8"
       );
       expect(nextConfigRaw).toContain("cacheComponents: !isCloudflareTarget");
       expect(nextConfigRaw).toContain("useCache: true");
+      expect(nextConfigRaw).toContain("allowedOrigins");
+      expect(nextConfigRaw).toContain('"*.workers.dev"');
+    });
+
+    it("retire channel_binding des URL Postgres pour cloudflare:sockets", () => {
+      expect(
+        withoutChannelBinding(
+          "postgresql://user:pass@ep-demo-pooler.neon.tech/db?sslmode=require&channel_binding=require"
+        )
+      ).toBe(
+        "postgresql://user:pass@ep-demo-pooler.neon.tech/db?sslmode=require"
+      );
+      expect(
+        withoutChannelBinding("postgresql://user:pass@localhost:5432/db")
+      ).toBe("postgresql://user:pass@localhost:5432/db");
+    });
+
+    it("autorise les callbacks OAuth sur *.workers.dev en preview Cloudflare et scelle la transaction sans Redis", async () => {
+      process.env.CLOUDFLARE = "1";
+      process.env.MAI_DEPLOY_ENV = "preview";
+      process.env.MCP_ENCRYPTION_KEY =
+        "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef";
+
+      expect(
+        callbackUriFor({
+          protocol: "https:",
+          requestUrl:
+            "https://canary-mai.example.workers.dev/api/auth/oauth/google/connect",
+        })
+      ).toBe(
+        "https://canary-mai.example.workers.dev/api/auth/oauth/google/callback"
+      );
+
+      expect(() =>
+        callbackUriFor({
+          protocol: "https:",
+          requestUrl: "https://evil.example/api/auth/oauth/google/connect",
+        })
+      ).toThrow();
+
+      const built = await buildAuthOAuthRedirect({
+        forwardedHost: "canary-mai.example.workers.dev",
+        host: "canary-mai.example.workers.dev",
+        mode: "login",
+        protocol: "https",
+        requestUrl:
+          "https://canary-mai.example.workers.dev/api/auth/oauth/google/connect",
+        returnTo: "/",
+        spec: {
+          allowedHosts: ["accounts.google.com"],
+          authorizeUrl: "https://accounts.google.com/o/oauth2/v2/auth",
+          clientId: "test-client-id",
+          clientSecret: "test-client-secret",
+          id: "google",
+          scopes: ["openid", "email"],
+          tokenAuthMethod: "body",
+          tokenUrl: "https://oauth2.googleapis.com/token",
+          usePkce: true,
+        },
+      });
+      expect(built.ok).toBe(true);
+      if (!built.ok) {
+        return;
+      }
+      const stateParam = new URL(built.authorizeUrl).searchParams.get("state");
+      const firstConsume = await consumeAuthOAuthCallbackState({
+        provider: "google",
+        rawNonceCookie: built.nonceCookieValue,
+        rawState: stateParam,
+      });
+      expect(firstConsume.ok).toBe(true);
+      if (firstConsume.ok) {
+        expect(firstConsume.codeVerifier).toBeTruthy();
+        expect(firstConsume.mode).toBe("login");
+      }
+
+      // Anti-rejeu : la seconde consommation du même state doit échouer.
+      const replayConsume = await consumeAuthOAuthCallbackState({
+        provider: "google",
+        rawNonceCookie: built.nonceCookieValue,
+        rawState: stateParam,
+      });
+      expect(replayConsume.ok).toBe(false);
     });
   });
 });

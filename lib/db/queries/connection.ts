@@ -9,7 +9,11 @@ import { neon } from "@neondatabase/serverless";
 import { drizzle as drizzleHttp } from "drizzle-orm/neon-http";
 import { drizzle } from "drizzle-orm/postgres-js";
 import postgres from "postgres";
-import { resolveDatabaseUrl, withPooler } from "@/lib/db/connection-string";
+import {
+  resolveDatabaseUrl,
+  withoutChannelBinding,
+  withPooler,
+} from "@/lib/db/connection-string";
 import { isCloudflareRuntime } from "@/lib/runtime/platform";
 import {
   ensureChatAndProjectTables,
@@ -246,8 +250,11 @@ function createCloudflarePgClient(): postgres.Sql {
     );
   }
   // Sur Cloudflare Workers, une socket TCP ne peut pas être partagée entre
-  // requêtes isolées : on instancie un client éphémère non mis en cache global.
-  return postgres(withPooler(rawUrl), {
+  // requêtes isolées et `cloudflare:sockets` n'expose pas le certificat TLS
+  // pair requis par `channel_binding=require` (SCRAM-SHA-256-PLUS).
+  const connectionString = withoutChannelBinding(withPooler(rawUrl));
+  return postgres(connectionString, {
+    channel_binding: "disable",
     connect_timeout: 10,
     idle_timeout: 1,
     max: 2,
