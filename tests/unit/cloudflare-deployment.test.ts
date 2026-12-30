@@ -205,14 +205,24 @@ describe("Déploiement dual Vercel + Cloudflare Workers", () => {
       const wrangler = JSON.parse(wranglerRaw) as {
         assets?: { binding?: string; directory?: string };
         compatibility_flags?: string[];
+        keep_vars?: boolean;
         main?: string;
         name?: string;
         observability?: { enabled?: boolean; traces?: { enabled?: boolean } };
+        previews?: {
+          observability?: {
+            enabled?: boolean;
+            traces?: { enabled?: boolean };
+          };
+          services?: Array<{ binding?: string; service?: string }>;
+          vars?: Record<string, string>;
+        };
         services?: Array<{ binding?: string; service?: string }>;
       };
 
       expect(wrangler.name).toBe("mai");
       expect(wrangler.main).toBe(".open-next/worker.js");
+      expect(wrangler.keep_vars).toBe(true);
       expect(wrangler.compatibility_flags).toContain("nodejs_compat");
       expect(wrangler.assets).toEqual({
         binding: "ASSETS",
@@ -224,6 +234,16 @@ describe("Déploiement dual Vercel + Cloudflare Workers", () => {
       });
       expect(wrangler.observability?.enabled).toBe(true);
       expect(wrangler.observability?.traces?.enabled).toBe(true);
+      expect(wrangler.previews?.vars).toEqual({
+        CLOUDFLARE: "1",
+        MAI_DEPLOY_ENV: "preview",
+      });
+      expect(wrangler.previews?.services).toContainEqual({
+        binding: "WORKER_SELF_REFERENCE",
+        service: "mai",
+      });
+      expect(wrangler.previews?.observability?.enabled).toBe(true);
+      expect(wrangler.previews?.observability?.traces?.enabled).toBe(true);
     });
   });
 });

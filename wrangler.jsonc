@@ -4,6 +4,7 @@
   "main": ".open-next/worker.js",
   "compatibility_date": "2026-12-17",
   "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "keep_vars": true,
   "assets": {
     "directory": ".open-next/assets",
     "binding": "ASSETS"
@@ -18,6 +19,24 @@
     "enabled": true,
     "traces": {
       "enabled": true
+    }
+  },
+  "previews": {
+    "vars": {
+      "CLOUDFLARE": "1",
+      "MAI_DEPLOY_ENV": "preview"
+    },
+    "services": [
+      {
+        "binding": "WORKER_SELF_REFERENCE",
+        "service": "mai"
+      }
+    ],
+    "observability": {
+      "enabled": true,
+      "traces": {
+        "enabled": true
+      }
     }
   }
 }
