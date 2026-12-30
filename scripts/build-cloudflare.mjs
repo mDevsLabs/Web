@@ -204,7 +204,7 @@ function buildSplitWorkerModules() {
         compatibility_flags: wranglerConfig.compatibility_flags,
         keep_names: false,
         minify: true,
-        name: `${wranglerConfig.name ?? "mai"}-bundle-tmp`,
+        name: wranglerConfig.name ?? "mai",
         upload_source_maps: false,
       },
       null,
