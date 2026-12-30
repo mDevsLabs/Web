@@ -205,11 +205,12 @@ describe("Déploiement dual Vercel + Cloudflare Workers", () => {
       const wrangler = JSON.parse(wranglerRaw) as {
         assets?: { binding?: string; directory?: string };
         compatibility_flags?: string[];
+        find_additional_modules?: boolean;
         keep_names?: boolean;
         keep_vars?: boolean;
         main?: string;
-        minify?: boolean;
         name?: string;
+        no_bundle?: boolean;
         observability?: { enabled?: boolean; traces?: { enabled?: boolean } };
         previews?: {
           observability?: {
@@ -219,16 +220,22 @@ describe("Déploiement dual Vercel + Cloudflare Workers", () => {
           services?: Array<{ binding?: string; service?: string }>;
           vars?: Record<string, string>;
         };
+        rules?: Array<{ globs?: string[]; type?: string }>;
         services?: Array<{ binding?: string; service?: string }>;
         upload_source_maps?: boolean;
       };
 
       expect(wrangler.name).toBe("mai");
-      expect(wrangler.main).toBe(".open-next/worker.js");
-      expect(wrangler.minify).toBe(true);
+      expect(wrangler.main).toBe(".open-next/cf-dist/worker.js");
+      expect(wrangler.no_bundle).toBe(true);
+      expect(wrangler.find_additional_modules).toBe(true);
       expect(wrangler.keep_names).toBe(false);
       expect(wrangler.upload_source_maps).toBe(false);
       expect(wrangler.keep_vars).toBe(true);
+      expect(wrangler.rules).toContainEqual({
+        globs: ["**/*.mjs", "**/*.js"],
+        type: "ESModule",
+      });
       expect(wrangler.compatibility_flags).toContain("nodejs_compat");
       expect(wrangler.assets).toEqual({
         binding: "ASSETS",

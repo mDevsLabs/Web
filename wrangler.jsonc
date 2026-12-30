@@ -1,13 +1,20 @@
 {
   "$schema": "./node_modules/wrangler/config-schema.json",
   "name": "mai",
-  "main": ".open-next/worker.js",
+  "main": ".open-next/cf-dist/worker.js",
   "compatibility_date": "2026-12-17",
   "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
-  "minify": true,
+  "no_bundle": true,
+  "find_additional_modules": true,
   "keep_names": false,
   "upload_source_maps": false,
   "keep_vars": true,
+  "rules": [
+    {
+      "type": "ESModule",
+      "globs": ["**/*.mjs", "**/*.js"]
+    }
+  ],
   "assets": {
     "directory": ".open-next/assets",
     "binding": "ASSETS"
