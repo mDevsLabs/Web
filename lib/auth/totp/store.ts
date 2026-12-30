@@ -302,9 +302,9 @@ export async function verifyUserTotpOrBackupCode(params: {
       timestampMs: params.timestampMs,
       userId: params.userId,
     });
-    if (ok) {
-      return { method: "totp", valid: true };
-    }
+    // Un code de récupération fait 40 caractères (ou 10 en format historique) :
+    // court-circuiter sur 6 chiffres évite 10 dérivations `scrypt` inutiles.
+    return ok ? { method: "totp", valid: true } : { valid: false };
   }
   const backupOk = await verifyUserBackupCode({
     code: cleaned,

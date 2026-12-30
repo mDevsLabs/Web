@@ -196,7 +196,13 @@ export function VerificationMethodsPanel({
         success?: boolean;
       };
       if (!(res.ok && json.success)) {
-        toast.error(extractApiErrorMessage(json) || "Code invalide ou expiré.");
+        const apiMessage = extractApiErrorMessage(json);
+        toast.error(
+          apiMessage ||
+            (res.status >= 500
+              ? "Le service est momentanément indisponible. Réessayez."
+              : "Code invalide ou expiré.")
+        );
         return;
       }
       await onAuthenticated(json.returnTo);
@@ -243,9 +249,12 @@ export function VerificationMethodsPanel({
         success?: boolean;
       };
       if (!(res.ok && json.success)) {
+        const apiMessage = extractApiErrorMessage(json);
         toast.error(
-          extractApiErrorMessage(json) ||
-            "Code de vérification invalide ou expiré."
+          apiMessage ||
+            (res.status >= 500
+              ? "Le service est momentanément indisponible. Réessayez."
+              : "Code de vérification invalide ou expiré.")
         );
         return;
       }

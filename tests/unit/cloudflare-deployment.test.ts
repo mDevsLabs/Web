@@ -13,6 +13,12 @@ import {
 import { getRedisClient } from "@/lib/cache/redis-client";
 import { getCronBaseUrl } from "@/lib/cron/base-url";
 import { withoutChannelBinding } from "@/lib/db/connection-string";
+import {
+  dbReady,
+  getDb,
+  getRawClient,
+  resetDbClientsForTests,
+} from "@/lib/db/queries/connection";
 import { isDevPreviewEnabled } from "@/lib/dev/preview";
 import { markdownToPdf } from "@/lib/export/document-export/pdf";
 import { getFallbackBrowserDaemonBase64 } from "@/lib/may/computer/daemon-fallback";
@@ -36,6 +42,7 @@ const MANAGED_ENV_KEYS = [
   "CF_PAGES_BRANCH",
   "CF_PAGES_URL",
   "CLOUDFLARE",
+  "DATABASE_URL",
   "MAI_DEPLOY_ENV",
   "MAI_DEV_PREVIEW",
   "MAI_OAUTH_PREVIEW_ALLOWED_ORIGINS",
@@ -293,6 +300,25 @@ describe("Déploiement dual Vercel + Cloudflare Workers", () => {
       expect(
         withoutChannelBinding("postgresql://user:pass@localhost:5432/db")
       ).toBe("postgresql://user:pass@localhost:5432/db");
+    });
+
+    it("utilise Neon HTTP et un Pool WebSocket pour les transactions sur Cloudflare", async () => {
+      process.env.CLOUDFLARE = "1";
+      process.env.DATABASE_URL =
+        "postgresql://user:pass@ep-demo.eu-central-1.aws.neon.tech/neondb?sslmode=require";
+      resetDbClientsForTests();
+
+      const cfDb = getDb();
+      const cfReadyDb = await dbReady();
+      const cfRaw = getRawClient();
+
+      expect(cfDb).toBe(cfReadyDb);
+      expect(typeof cfDb.select).toBe("function");
+      expect(typeof cfDb.transaction).toBe("function");
+      expect(typeof cfRaw).toBe("function");
+      expect(typeof cfRaw?.unsafe).toBe("function");
+
+      resetDbClientsForTests();
     });
 
     it("autorise l'absence de REDIS_URL en production sur Cloudflare Workers mais reste strict hors Cloudflare", async () => {
