@@ -4,7 +4,7 @@
 
 Retrieve pending forms for a location.
 
-Returns: `{ location: Location.PublicRef; data: Form.Info[] }`
+Renvoie : `{ location: Location.PublicRef; data: Form.Info[] }`
 
 ## Types
 

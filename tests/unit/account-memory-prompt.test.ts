@@ -63,6 +63,7 @@ describe("mémoire partagée", () => {
       pendingPrompt: null,
       projectCustomInstructions: null,
       projectFilesPromptBlock: null,
+      projectPagesPromptBlock: null,
       skillInstructions: null,
       skillTools: [],
       userCustomEnabled: true,

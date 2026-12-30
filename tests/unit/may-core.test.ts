@@ -53,9 +53,21 @@ describe("May — Accès, modes et invariants produit", () => {
   });
 
   it("n'expose jamais de nom de modèle ou fournisseur dans les composants UI May", () => {
-    const mayUiDir = path.join(ROOT, "components/may");
+    const collectFiles = (dir: string): string[] => {
+      const results: string[] = [];
+      for (const entry of readdirSync(dir, { withFileTypes: true })) {
+        const fullPath = path.join(dir, entry.name);
+        if (entry.isDirectory()) {
+          results.push(...collectFiles(fullPath));
+        } else {
+          results.push(fullPath);
+        }
+      }
+      return results;
+    };
     const files = [
-      ...readdirSync(mayUiDir).map((f) => path.join(mayUiDir, f)),
+      ...collectFiles(path.join(ROOT, "components/may")),
+      ...collectFiles(path.join(ROOT, "components/settings/may")),
       path.join(ROOT, "components/settings/may-tab.tsx"),
     ];
     for (const file of files) {

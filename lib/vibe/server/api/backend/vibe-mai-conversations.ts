@@ -7,7 +7,7 @@
  * VIBE SOCIAL PLATFORM — mAI : CONVERSATIONS (vibe-mai-conversations.ts)
  * Historique persisté, nouvelle discussion, liste, renommage, suppression et
  * duplication des conversations mAI. Scindé de vibe-mai.ts (limite de taille
- * Val Town).
+ * découpage modulaire historique).
  * ============================================================================
  */
 

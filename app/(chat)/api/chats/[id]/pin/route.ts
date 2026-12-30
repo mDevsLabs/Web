@@ -178,7 +178,7 @@ export async function POST(
     if (error instanceof ChatbotError) {
       return error.toResponse();
     }
-    console.error("POST chat pin error:", error);
+    console.error("Erreur d'épinglage du chat :", error);
     return errorResponse("database_error");
   }
 }
@@ -261,7 +261,7 @@ export async function DELETE(
     if (error instanceof ChatbotError) {
       return error.toResponse();
     }
-    console.error("DELETE chat pin error:", error);
+    console.error("Erreur de désépinglage du chat :", error);
     return errorResponse("database_error");
   }
 }

@@ -6,7 +6,7 @@ import {
   TrashIcon,
   UploadIcon,
 } from "@mdevs/icons";
-import { Button, Input } from "@mdevs/ui";
+import { Button, Input } from "@mdevs/ui/primitives";
 import { type ChangeEvent, useRef, useState } from "react";
 import { toast } from "sonner";
 import { extractApiErrorMessage } from "@/lib/api/client-error";

@@ -28,6 +28,7 @@ import type {
   AgentExecutionBudget,
   RegisteredAgentTool,
 } from "@/lib/agent/types";
+import { resolveModelMaxOutput } from "@/lib/ai/models";
 import { fetchModelsForUser } from "@/lib/ai/models.server";
 import { getLanguageModel } from "@/lib/ai/providers";
 import {
@@ -37,7 +38,9 @@ import {
 } from "@/lib/ai/registry";
 import { toAgentToolId } from "@/lib/ai/tools/ids";
 import { isPaidTier } from "@/lib/auth/plan";
+import { reserveWeeklyTokenQuota } from "@/lib/chat/auth";
 import { buildMemoryContext } from "@/lib/chat/memory";
+import { estimateQuotaReservationTokens } from "@/lib/chat/quota-estimate";
 import { intersecterFiltres } from "@/lib/chat/skills";
 import { startOccurrence } from "@/lib/db/agent-foundation-queries";
 import {
@@ -216,7 +219,31 @@ export async function executeScheduledRun(params: {
       runId: null,
     };
   }
-  if (weeklyUsage >= getTierChatWeeklyLimit(tier)) {
+  const baseWeeklyLimit = getTierChatWeeklyLimit(tier);
+  let weeklyLimit = baseWeeklyLimit;
+  if (baseWeeklyLimit > 0) {
+    try {
+      const [{ getRawClient }, { getUserQuotaBoost }] = await Promise.all([
+        import("@/lib/db/queries/connection"),
+        import("@/lib/site/tiers"),
+      ]);
+      const sql = getRawClient();
+      if (sql) {
+        weeklyLimit =
+          baseWeeklyLimit +
+          Math.max(0, await getUserQuotaBoost(sql, userId, "mai"));
+      }
+    } catch (error) {
+      // Repli sur la limite de base sans boost si la lecture échoue.
+      console.warn(
+        JSON.stringify({
+          event: "agent_scheduler_quota_boost_unavailable",
+          message: error instanceof Error ? error.message : "unknown",
+        })
+      );
+    }
+  }
+  if (weeklyUsage >= weeklyLimit) {
     return {
       outcome: "no_tools",
       reason: "Quota hebdomadaire de tokens atteint.",
@@ -587,185 +614,257 @@ export async function executeScheduledRun(params: {
     );
   }
 
-  // 7. Run : création, ou remise en exécution du run repris.
-  const run =
-    activeRun ??
-    (await createAgentRun({
-      autonomy: schedule.config.autonomy,
-      budget,
-      chatId,
-      messageId: null,
-      model: resolvedModelId,
-      plan: null,
-      reasoningLevel: schedule.config.reasoningLevel,
-      status: "running",
-      toolPolicySnapshot: permissions.snapshot,
-      userId,
-    }));
-  const executionOwner = randomUUID();
-  if (!(await claimAgentRunExecution({ id: run.id, owner: executionOwner }))) {
-    throw new Error("Run planifié déjà réservé par une autre exécution.");
-  }
-  if (params.occurrence) {
-    await startOccurrence({
-      id: params.occurrence.id,
-      now: new Date(),
-      runId: run.id,
-      workerId: params.occurrence.claimedBy,
-    });
-  }
-
-  // 8. Contexte projet, mémoire et instructions du compte : mêmes sources
-  // que l'API interactive. Un run planifié sans ces instructions ignorait
-  // le vouvoiement ou le ton demandé dans les préférences.
-  const [projectContext, memoryContext, prefs] = await Promise.all([
-    loadAgentProjectContext({
-      modelId: resolvedModelId,
-      projectId: schedule.projectId,
-      userEmail: "",
-      userId,
+  // 7. Réservation atomique de quota + création/reprise du run.
+  const quotaReservation = await reserveWeeklyTokenQuota({
+    message: "Quota hebdomadaire de tokens atteint.",
+    reserveTokens: estimateQuotaReservationTokens({
+      modelMaxOutput: resolveModelMaxOutput(resolvedModelId, models),
+      prompt: task,
     }),
-    buildMemoryContext({
-      effectiveAgentId: schedule.agentId,
-      effectiveProjectId: schedule.projectId,
-      isGhostMode: false,
-      tier,
-      userId,
-    }),
-    getUserPreferences(userId).catch(() => null),
-  ]);
-  const instructionsCompte =
-    prefs?.enabled && prefs.customInstructions.trim().length > 0
-      ? prefs.customInstructions
-      : null;
-  const agentContext = await buildAgentContext({
-    assistantInstructions: null,
-    attachments: [],
-    autonomy: schedule.config.autonomy,
-    chatInstructions: schedule.instructions,
-    contextWindow: resolvedModelEntry.capabilities.contextWindow,
-    memoryBlock:
-      [memoryContext.userMemoryBlock, memoryContext.projectMemoryBlock]
-        .filter(Boolean)
-        .join("\n\n") || null,
-    memoryWritable: memoryContext.memoryAllowAdd,
-    messages: await convertToModelMessages(existingMessages),
-
-    plan: activeRun?.plan ?? null,
-    project: projectContext,
-    reasoningLevel: schedule.config.reasoningLevel,
-    reasoningSupported: resolvedModelEntry.capabilities.reasoning,
-    sessionToken: SCHEDULED_SESSION_SENTINEL,
-    skillInstructions: scheduledSkillInstructions.join("\n\n") || null,
-    task,
-    tools: describeTools(enabledTools),
-    toolsSupported: resolvedModelEntry.capabilities.tools,
-    userId,
-    userInstructions: instructionsCompte,
-  });
-
-  await updateAgentRunStatus({
-    executionOwner,
-    id: run.id,
-    status: "running",
-  });
-
-  // 9. Exécution par le runtime standard : toute la persistance (steps,
-  // checkpoints, messages, statut final, usage, événements métier) est celle
-  // du runtime — identique à un run interactif.
-  const stream = createAgentStream({
-    abortSignal: params.abortSignal,
-    agentId: schedule.agentId,
-    approvalRequiredToolIds,
-    budget,
-
-    chatId,
-    checkpoint: activeRun?.checkpoint?.duration ?? null,
-    context: agentContext,
-    executionOwner,
-    existingMessages,
-    firstUserMessageForTitle: null,
-    flags,
-    isContinuation,
-    model,
-    modelId: resolvedModelId,
-    plan: activeRun?.plan ?? null,
-    projectId: schedule.projectId,
-    reasoningLevel: schedule.config.reasoningLevel,
-    revision: activeRun?.revision ?? undefined,
-    runId: run.id,
-    sendReasoning: false,
-    sessionToken: SCHEDULED_SESSION_SENTINEL,
-    shouldRenameAfterFirst: false,
-    startedAt: Date.now(),
-    startStepIndex: activeRun?.stepCount ?? 0,
-    supportsToolChoice: resolvedModelEntry.capabilities.toolChoice,
-    task,
-    // Une tâche planifiée n'a pas d'utilisateur devant l'écran pour activer une
-    // option : la liste de tâches n'est jamais rendue pour ces runs.
-    tasksEnabled: activeRun?.tasksEnabled === true,
     tier,
-    tools: enabledTools,
-    userEmail: "",
-
     userId,
   });
-  await consumeStream({ onError: () => {}, stream }).catch(() => {});
-
-  // 10. Statut final relu depuis la base (jamais déduit du flux) : une
-  // attente (approbation, question) persiste son statut pour la reprise.
-  const finalRow = await getAgentRunById({ id: run.id, userId }).catch(
-    () => null
-  );
-  let finalStatus = finalRow?.status ?? "failed";
-  if (
-    params.abortSignal?.aborted &&
-    ["queued", "running", "waiting_for_tool"].includes(finalStatus)
-  ) {
-    finalStatus = "timed_out";
-    await updateAgentRunStatus({
-      completedAt: new Date(),
-      error: "Délai technique du planificateur dépassé.",
-      executionOwner,
-      id: run.id,
-      onlyIfActive: true,
-      status: "timed_out",
-      stopReason: "scheduler_deadline",
-    });
-    console.warn(
-      JSON.stringify({
-        event: "agent_schedule_run_timed_out",
-        occurrenceId: params.occurrence?.id ?? null,
-        runId: run.id,
-      })
-    );
-  }
-  if (["queued", "running", "waiting_for_tool"].includes(finalStatus)) {
-    finalStatus = "failed";
-    await updateAgentRunStatus({
-      completedAt: new Date(),
-      error: "Le flux planifié s'est interrompu avant la clôture du run.",
-      executionOwner,
-      id: run.id,
-      onlyIfActive: true,
-      status: "failed",
-      stopReason: "stream_incomplete",
-    });
-  }
-  await releaseAgentRunExecution({ id: run.id, owner: executionOwner }).catch(
-    () => {}
-  );
-  if (
-    finalStatus === "waiting_for_approval" ||
-    finalStatus === "waiting_for_user"
-  ) {
+  if (quotaReservation.response) {
     return {
-      outcome: "awaiting_resolution",
-      runId: run.id,
-      status: finalStatus,
+      outcome: "no_tools",
+      reason: "Quota hebdomadaire de tokens atteint.",
+      runId: activeRun?.id ?? null,
     };
   }
-  return { finalStatus, outcome: "executed", runId: run.id };
+
+  let run: Awaited<ReturnType<typeof createAgentRun>> | null = null;
+  let executionOwner: string | null = null;
+  let leaseClaimed = false;
+  let createdNewRun = false;
+  const previousRunStatus = activeRun?.status ?? null;
+  let streamConsumed = false;
+
+  try {
+    run =
+      activeRun ??
+      (await createAgentRun({
+        autonomy: schedule.config.autonomy,
+        budget,
+        chatId,
+        messageId: null,
+        model: resolvedModelId,
+        plan: null,
+        reasoningLevel: schedule.config.reasoningLevel,
+        status: "running",
+        toolPolicySnapshot: permissions.snapshot,
+        userId,
+      }));
+    if (!activeRun) {
+      createdNewRun = true;
+    }
+    executionOwner = randomUUID();
+    if (
+      !(await claimAgentRunExecution({ id: run.id, owner: executionOwner }))
+    ) {
+      if (createdNewRun) {
+        await updateAgentRunStatus({
+          completedAt: new Date(),
+          error: "Impossible de réserver le run planifié nouvellement créé.",
+          id: run.id,
+          onlyIfActive: true,
+          status: "failed",
+          stopReason: "startup_error",
+        }).catch(() => {});
+      }
+      throw new Error("Run planifié déjà réservé par une autre exécution.");
+    }
+    leaseClaimed = true;
+
+    if (params.occurrence) {
+      await startOccurrence({
+        id: params.occurrence.id,
+        now: new Date(),
+        runId: run.id,
+        workerId: params.occurrence.claimedBy,
+      });
+    }
+
+    // 8. Contexte projet, mémoire et instructions du compte : mêmes sources
+    // que l'API interactive. Un run planifié sans ces instructions ignorait
+    // le vouvoiement ou le ton demandé dans les préférences.
+    const [projectContext, memoryContext, prefs] = await Promise.all([
+      loadAgentProjectContext({
+        modelId: resolvedModelId,
+        projectId: schedule.projectId,
+        userEmail: "",
+        userId,
+      }),
+      buildMemoryContext({
+        effectiveAgentId: schedule.agentId,
+        effectiveProjectId: schedule.projectId,
+        isGhostMode: false,
+        tier,
+        userId,
+      }),
+      getUserPreferences(userId).catch(() => null),
+    ]);
+    const instructionsCompte =
+      prefs?.enabled && prefs.customInstructions.trim().length > 0
+        ? prefs.customInstructions
+        : null;
+    const agentContext = await buildAgentContext({
+      assistantInstructions: null,
+      attachments: [],
+      autonomy: schedule.config.autonomy,
+      chatInstructions: schedule.instructions,
+      contextWindow: resolvedModelEntry.capabilities.contextWindow,
+      memoryBlock:
+        [memoryContext.userMemoryBlock, memoryContext.projectMemoryBlock]
+          .filter(Boolean)
+          .join("\n\n") || null,
+      memoryWritable: memoryContext.memoryAllowAdd,
+      messages: await convertToModelMessages(existingMessages),
+
+      plan: activeRun?.plan ?? null,
+      project: projectContext,
+      reasoningLevel: schedule.config.reasoningLevel,
+      reasoningSupported: resolvedModelEntry.capabilities.reasoning,
+      sessionToken: SCHEDULED_SESSION_SENTINEL,
+      skillInstructions: scheduledSkillInstructions.join("\n\n") || null,
+      task,
+      tools: describeTools(enabledTools),
+      toolsSupported: resolvedModelEntry.capabilities.tools,
+      userId,
+      userInstructions: instructionsCompte,
+    });
+
+    await updateAgentRunStatus({
+      executionOwner,
+      id: run.id,
+      status: "running",
+    });
+
+    // 9. Exécution par le runtime standard : toute la persistance (steps,
+    // checkpoints, messages, statut final, usage, événements métier) est celle
+    // du runtime — identique à un run interactif.
+    const stream = createAgentStream({
+      abortSignal: params.abortSignal,
+      agentId: schedule.agentId,
+      approvalRequiredToolIds,
+      budget,
+
+      chatId,
+      checkpoint: activeRun?.checkpoint?.duration ?? null,
+      context: agentContext,
+      executionOwner,
+      existingMessages,
+      firstUserMessageForTitle: null,
+      flags,
+      isContinuation,
+      model,
+      modelId: resolvedModelId,
+      plan: activeRun?.plan ?? null,
+      projectId: schedule.projectId,
+      quotaReservation,
+      reasoningLevel: schedule.config.reasoningLevel,
+      revision: activeRun?.revision ?? undefined,
+      runId: run.id,
+      sendReasoning: false,
+      sessionToken: SCHEDULED_SESSION_SENTINEL,
+      shouldRenameAfterFirst: false,
+      startedAt: Date.now(),
+      startStepIndex: activeRun?.stepCount ?? 0,
+      supportsToolChoice: resolvedModelEntry.capabilities.toolChoice,
+      task,
+      // Une tâche planifiée n'a pas d'utilisateur devant l'écran pour activer une
+      // option : la liste de tâches n'est jamais rendue pour ces runs.
+      tasksEnabled: activeRun?.tasksEnabled === true,
+      tier,
+      tools: enabledTools,
+      userEmail: "",
+
+      userId,
+    });
+    streamConsumed = true;
+    await consumeStream({ onError: () => {}, stream }).catch(() => {});
+
+    // 10. Statut final relu depuis la base (jamais déduit du flux) : une
+    // attente (approbation, question) persiste son statut pour la reprise.
+    const finalRow = await getAgentRunById({ id: run.id, userId }).catch(
+      () => null
+    );
+    let finalStatus = finalRow?.status ?? "failed";
+    if (
+      params.abortSignal?.aborted &&
+      ["queued", "running", "waiting_for_tool"].includes(finalStatus)
+    ) {
+      finalStatus = "timed_out";
+      await updateAgentRunStatus({
+        completedAt: new Date(),
+        error: "Délai technique du planificateur dépassé.",
+        executionOwner,
+        id: run.id,
+        onlyIfActive: true,
+        status: "timed_out",
+        stopReason: "scheduler_deadline",
+      });
+      console.warn(
+        JSON.stringify({
+          event: "agent_schedule_run_timed_out",
+          occurrenceId: params.occurrence?.id ?? null,
+          runId: run.id,
+        })
+      );
+    }
+    if (["queued", "running", "waiting_for_tool"].includes(finalStatus)) {
+      finalStatus = "failed";
+      await updateAgentRunStatus({
+        completedAt: new Date(),
+        error: "Le flux planifié s'est interrompu avant la clôture du run.",
+        executionOwner,
+        id: run.id,
+        onlyIfActive: true,
+        status: "failed",
+        stopReason: "stream_incomplete",
+      });
+    }
+    if (
+      finalStatus === "waiting_for_approval" ||
+      finalStatus === "waiting_for_user"
+    ) {
+      return {
+        outcome: "awaiting_resolution",
+        runId: run.id,
+        status: finalStatus,
+      };
+    }
+    return { finalStatus, outcome: "executed", runId: run.id };
+  } catch (error) {
+    if (leaseClaimed && run && executionOwner && !streamConsumed) {
+      if (createdNewRun) {
+        await updateAgentRunStatus({
+          completedAt: new Date(),
+          error: "Le démarrage du run planifié a échoué avant l'exécution.",
+          executionOwner,
+          id: run.id,
+          onlyIfActive: true,
+          status: "failed",
+          stopReason: "startup_error",
+        }).catch(() => {});
+      } else if (previousRunStatus) {
+        await updateAgentRunStatus({
+          executionOwner,
+          id: run.id,
+          onlyIfActive: true,
+          status: previousRunStatus,
+        }).catch(() => {});
+      }
+    }
+    throw error;
+  } finally {
+    await quotaReservation.release().catch(() => {});
+    if (leaseClaimed && run && executionOwner) {
+      await releaseAgentRunExecution({
+        id: run.id,
+        owner: executionOwner,
+      }).catch(() => {});
+    }
+  }
 }
 
 // Export de confort pour les tests de contrat du scheduler.

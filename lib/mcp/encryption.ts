@@ -159,6 +159,19 @@ export function mcpOAuthDcrContext({
   return `mcp:oauth:dcr:${templateId}:${redirectUri}`;
 }
 
+/**
+ * Contexte d'une clé API de fournisseur promotionnel (`PromoApiProvider`).
+ * Lie le ciphertext à SON fournisseur via HKDF + AAD afin qu'aucune valeur
+ * chiffrée ne puisse être rejouée sur un autre fournisseur.
+ */
+export function promoApiProviderSecretContext({
+  providerId,
+}: {
+  providerId: string;
+}): string {
+  return `promo_provider:${providerId}`;
+}
+
 /** Format d'enveloppe + identifiant de clé + contexte, authentifiés par GCM. */
 function aadFor(keyId: string, context: string): Buffer {
   return Buffer.from(`${FORMAT_PREFIX}|${keyId}|${context}`, "utf8");

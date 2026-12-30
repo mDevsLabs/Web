@@ -1,6 +1,6 @@
 "use client";
 
-import { Button } from "@mdevs/ui";
+import { Button } from "@mdevs/ui/primitives";
 import { useRouter } from "next/navigation";
 import {
   type ChangeEvent,

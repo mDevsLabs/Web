@@ -183,7 +183,7 @@ export function globalForm(form: FormInfo, location: LocationRef): MiniFormReque
 }
 
 export function errorMessage(error: { message?: string; _tag?: string }) {
-  return error.message || error._tag || "Session execution failed"
+  return error.message || error._tag || "Échec de l'exécution de la session"
 }
 
 export function pendingPrompt(item: SessionInboxInfo): PendingPrompt | undefined {

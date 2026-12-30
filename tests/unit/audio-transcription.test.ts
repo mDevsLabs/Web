@@ -117,8 +117,22 @@ describe("Lot C — Transcription audio serveur (validation, catalogue, quota av
       enforceApiRateLimit: async () => null,
     }));
     vi.doMock("@/lib/db/queries/generations", () => ({
+      releaseDailyTranscriptionQuota: async () => {
+        events.push("release_daily_quota");
+      },
       releaseWeeklySpeechQuota: async () => {
         events.push("release_quota");
+      },
+      reserveDailyTranscriptionQuota: async () => {
+        events.push("reserve_daily_quota");
+        return allowQuota
+          ? {
+              limitSeconds: 600,
+              ok: true,
+              usageDate: "2026-12-07",
+              usedSeconds: 1,
+            }
+          : { limitSeconds: 600, ok: false, usedSeconds: 600 };
       },
       reserveWeeklySpeechQuota: async () => {
         events.push("reserve_quota");
@@ -183,15 +197,19 @@ describe("Lot C — Transcription audio serveur (validation, catalogue, quota av
     allowQuota = false;
     const quotaRes = await POST(buildReq(wavFile));
     expect(quotaRes.status).toBe(429);
-    expect(events).toEqual(["reserve_quota"]);
+    expect(events).toEqual(["reserve_daily_quota"]);
 
-    // 4. Succès -> reserve_quota PUIS call_provider
+    // 4. Succès -> reserve_daily_quota, reserve_quota PUIS call_provider
     events.length = 0;
     allowQuota = true;
     const okRes = await POST(buildReq(wavFile));
     expect(okRes.status).toBe(200);
     const json = (await okRes.json()) as { texte: string };
     expect(json.texte).toBe("Bonjour le monde");
-    expect(events).toEqual(["reserve_quota", "call_provider"]);
+    expect(events).toEqual([
+      "reserve_daily_quota",
+      "reserve_quota",
+      "call_provider",
+    ]);
   });
 });

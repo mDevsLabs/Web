@@ -32,6 +32,15 @@ export const LOCAL_TRACK_METADATA_BY_SLUG: Record<
     mood: "energie",
     tags: ["hip-hop", "rap", "ambition", "confiance", "energie"],
   },
+  "bay-from-above": {
+    album: "mAI Originals",
+    description:
+      "Une ballade indie pop lumineuse et apaisante contemplant une baie vue du ciel, entre marais côtiers, dunes mouvantes, oiseaux marins et voiliers s'éloignant vers le large.",
+    genre: "Indie Pop",
+    mood: "detente",
+    tags: ["indie-pop", "baie", "nature", "calme", "detente"],
+    title: "Bay from Above",
+  },
   "celestial-drift": {
     album: "mAI Originals",
     description:
@@ -56,6 +65,14 @@ export const LOCAL_TRACK_METADATA_BY_SLUG: Record<
     mood: "detente",
     tags: ["ambient", "ocean", "calme", "profond", "detente"],
   },
+  "digital-cosmos": {
+    album: "mAI Originals",
+    description:
+      "Une exploration électronique spatiale mêlant pulsations numériques et nappes cosmiques, conçue pour accompagner les longues sessions de concentration et de création.",
+    genre: "Électro",
+    mood: "focus",
+    tags: ["electro", "cosmos", "numerique", "spatial", "focus"],
+  },
   "direction-dubai": {
     album: "mAI Originals",
     description:
@@ -73,6 +90,49 @@ export const LOCAL_TRACK_METADATA_BY_SLUG: Record<
     mood: "chill",
     tags: ["lofi", "chill", "douceur", "focus", "detente"],
   },
+  "euphoria-rising": {
+    album: "mAI Originals",
+    description:
+      "Une montée électronique lumineuse et entraînante qui gagne en intensité mesure après mesure, taillée pour stimuler la motivation et l'énergie positive.",
+    genre: "Électro",
+    isFeatured: true,
+    mood: "energie",
+    tags: ["electro", "euphorie", "energie", "dynamique", "motivation"],
+  },
+  "euphoric-horizons": {
+    album: "mAI Originals",
+    description:
+      "Une fresque électronique solaire et ascendante portée par des synthés ouverts et une rythmique vibrante, idéale pour relancer l'élan créatif vers de nouveaux horizons.",
+    genre: "Électro",
+    mood: "energie",
+    tags: ["electro", "euphorie", "horizons", "energie", "positif"],
+    title: "Euphoric Horizons",
+  },
+  "furia-noturna": {
+    album: "mAI Originals",
+    description:
+      "Un morceau nocturne nerveux et intense aux accents brésiliens, porté par des basses incisives et un tempo soutenu pour les sessions nocturnes pleines d'adrénaline.",
+    genre: "Électro",
+    mood: "nuit",
+    tags: ["electro", "nuit", "intense", "adrenaline", "rythme"],
+    title: "Fúria Noturna",
+  },
+  "good-old-days": {
+    album: "mAI Originals",
+    description:
+      "Une chanson pop nostalgique et chaleureuse évoquant le retour dans les rues de son enfance et la beauté précieuse des instants que l'on regrettera un jour.",
+    genre: "Pop",
+    mood: "detente",
+    tags: ["pop", "nostalgie", "souvenirs", "melodie", "detente"],
+  },
+  "green-screen-door": {
+    album: "mAI Originals",
+    description:
+      "Une ballade indie pop sincère et intime autour des liens familiaux discrets et des petits détails du quotidien qui traversent les années sans s'effacer.",
+    genre: "Indie Pop",
+    mood: "chill",
+    tags: ["indie-pop", "chill", "intime", "emotion", "souvenirs"],
+  },
   "midnight-study": {
     album: "mAI Originals",
     description:
@@ -80,6 +140,22 @@ export const LOCAL_TRACK_METADATA_BY_SLUG: Record<
     genre: "Lo-Fi",
     mood: "focus",
     tags: ["lofi", "focus", "etude", "minuit", "concentration"],
+  },
+  "mirror-on-the-wall": {
+    album: "mAI Originals",
+    description:
+      "Un titre pop émouvant et introspectif sur le regard porté sur soi, les doutes face au miroir et la quête d'apaisement et de confiance intérieure.",
+    genre: "Pop",
+    mood: "nuit",
+    tags: ["pop", "introspection", "emotion", "confiance", "miroir"],
+  },
+  "neo-pulse": {
+    album: "mAI Originals",
+    description:
+      "Une impulsion synthwave électrique et rythmée aux sonorités futuristes, idéale pour garder un rythme constant pendant le code ou l'entraînement.",
+    genre: "Synthwave",
+    mood: "energie",
+    tags: ["synthwave", "futuriste", "pulse", "energie", "electro"],
   },
   "neon-drive": {
     album: "mAI Originals",
@@ -98,6 +174,31 @@ export const LOCAL_TRACK_METADATA_BY_SLUG: Record<
     mood: "focus",
     tags: ["synthwave", "neon", "retro", "focus", "nuit"],
   },
+  "neon-skyline": {
+    album: "mAI Originals",
+    description:
+      "Un panorama synthwave nocturne illuminé par les gratte-ciel et les reflets néon, mêlant pulsations rétro-futuristes et atmosphère urbaine immersive.",
+    genre: "Synthwave",
+    mood: "nuit",
+    tags: ["synthwave", "neon", "ville", "nuit", "retro"],
+    title: "Neon Skyline",
+  },
+  "night-pages": {
+    album: "mAI Originals",
+    description:
+      "Une parenthèse lo-fi calme et feutrée, taillée pour tourner des pages tard le soir, écrire au calme ou se concentrer dans une atmosphère douce.",
+    genre: "Lo-Fi",
+    mood: "focus",
+    tags: ["lofi", "lecture", "nuit", "focus", "calme"],
+  },
+  "obsidian-pulse": {
+    album: "mAI Originals",
+    description:
+      "Une pièce électronique sombre et magnétique aux textures d'obsidienne, soutenue par une pulsation profonde parfaite pour les ambiances nocturnes et immersives.",
+    genre: "Électro",
+    mood: "nuit",
+    tags: ["electro", "sombre", "nuit", "pulse", "atmospherique"],
+  },
   "one-in-space": {
     album: "mAI Originals",
     description:
@@ -106,6 +207,14 @@ export const LOCAL_TRACK_METADATA_BY_SLUG: Record<
     mood: "nuit",
     tags: ["espace", "nostalgie", "souvenirs", "cosmos", "emotion"],
   },
+  paradise: {
+    album: "mAI Originals",
+    description:
+      "Un morceau pop lumineux et libérateur où une rencontre illumine soudain les rues sombres de la ville et ouvre l'horizon vers un nouveau départ.",
+    genre: "Pop",
+    mood: "epique",
+    tags: ["pop", "lumiere", "espoir", "ville", "epique"],
+  },
   "problem-child": {
     album: "mAI Originals",
     description:
@@ -113,6 +222,24 @@ export const LOCAL_TRACK_METADATA_BY_SLUG: Record<
     genre: "Hip-Hop",
     mood: "energie",
     tags: ["hip-hop", "rap", "rebelle", "independant", "resilience"],
+  },
+  skyward: {
+    album: "mAI Originals",
+    description:
+      "Un titre hip-hop ambitieux et déterminé sur l'ascension par le travail acharné, l'envie de tout créer soi-même et de viser toujours plus haut.",
+    genre: "Hip-Hop",
+    mood: "energie",
+    tags: ["hip-hop", "rap", "ambition", "motivation", "energie"],
+    title: "Skyward",
+  },
+  "souvenirs-d-enfance": {
+    album: "mAI Originals",
+    description:
+      "Une chanson française tendre et lumineuse dédiée aux amis d'enfance, aux fous rires partagés et à l'insouciance des jeux d'autrefois qui restent gravés dans le cœur.",
+    genre: "Chanson FR",
+    mood: "detente",
+    tags: ["chanson-fr", "enfance", "souvenirs", "nostalgie", "detente"],
+    title: "Souvenirs D'enfance",
   },
   "sovereign-ascent": {
     album: "mAI Originals",
@@ -129,6 +256,14 @@ export const LOCAL_TRACK_METADATA_BY_SLUG: Record<
     genre: "Cinématique",
     mood: "epique",
     tags: ["cinematique", "etoiles", "odyssee", "spatial", "epique"],
+  },
+  "stellar-horizon": {
+    album: "mAI Originals",
+    description:
+      "Une fresque cinématique stellaire aux accents amples et contemplatifs, idéale pour prendre de la hauteur et s'évader vers les horizons lointains.",
+    genre: "Cinématique",
+    mood: "epique",
+    tags: ["cinematique", "spatial", "horizon", "epique", "evasion"],
   },
   "summer-gold": {
     album: "mAI Originals",
@@ -153,6 +288,15 @@ export const LOCAL_TRACK_METADATA_BY_SLUG: Record<
     genre: "Électro",
     mood: "nuit",
     tags: ["electro", "crepuscule", "reve", "nocturne", "atmospherique"],
+  },
+  "velocity-shift": {
+    album: "mAI Originals",
+    description:
+      "Une pièce électronique tendue et précise à l'accélération progressive, taillée pour maintenir un flux constant lors des sessions intenses de code et de conception.",
+    genre: "Électro",
+    mood: "focus",
+    tags: ["electro", "vitesse", "focus", "dynamique", "code"],
+    title: "Velocity Shift",
   },
   "voice-away": {
     album: "mAI Originals",

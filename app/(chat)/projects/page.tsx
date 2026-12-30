@@ -1,16 +1,18 @@
 "use client";
 
 import {
+  FileTextIcon,
   FolderKanbanIcon,
   LayoutGridIcon,
   ListIcon,
+  MessageSquareIcon,
   PlusIcon,
   SearchIcon,
+  UsersIcon,
 } from "@mdevs/icons";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useTheme } from "next-themes";
 import { Suspense, useCallback, useEffect, useMemo, useState } from "react";
-import { type RenderCheckboxProps, renderCheckbox } from "react-data-grid";
 import { toast } from "sonner";
 import useSWR from "swr";
 import useSWRInfinite from "swr/infinite";
@@ -21,12 +23,15 @@ import {
 } from "@/hooks/revalidate-chat-histories";
 import "react-data-grid/lib/styles.css";
 import { PageBackButton } from "@/components/chat/page-back-button";
-import { PROJECT_ICON_KEYS, ProjectIcon } from "@/components/chat/project-icon";
+import { ProjectIcon } from "@/components/chat/project-icon";
+import { PagesList } from "@/components/pages/pages-list";
 import { BulkActionBar } from "@/components/projects/bulk-action-bar";
 import { BulkTagDialog } from "@/components/projects/bulk-tag-dialog";
 import { CreateProjectDialog } from "@/components/projects/create-project-dialog";
 import { DeleteProjectDialog } from "@/components/projects/delete-project-dialog";
 import { EditProjectDialog } from "@/components/projects/edit-project-dialog";
+import { JoinProjectDialog } from "@/components/projects/join-project-dialog";
+import { ProjectShareDialog } from "@/components/projects/project-share-dialog";
 import { ProjectsChatsDataGrid } from "@/components/projects/projects-chats-data-grid";
 import {
   ProjectsGridView,
@@ -43,56 +48,46 @@ import {
 } from "@/components/ui/select";
 import type { ModelCapabilities } from "@/lib/ai/models";
 import { extractApiErrorMessage } from "@/lib/api/client-error";
+import type { ProjectRole } from "@/lib/projects/permissions";
 import { fetcher } from "@/lib/utils";
 
 type Project = {
-  id: string;
-  name: string;
-  description: string;
-  icon: string;
+  chatCount?: number;
   color: string;
+  createdAt: string;
   customInstructions?: string;
   defaultModel?: string | null;
+  description: string;
+  icon: string;
+  id: string;
   isArchived: boolean;
-  createdAt: string;
+  memberCount?: number;
+  name: string;
+  pageCount?: number;
+  role?: ProjectRole;
   updatedAt: string;
-  chatCount?: number;
 };
 
 type Chat = {
+  createdAt: string;
   id: string;
-  title: string;
-  projectId: string | null;
   isArchived: boolean;
   pinned: boolean;
+  projectId: string | null;
   tags: string[];
-  createdAt: string;
+  title: string;
   visibility: string;
 };
 
-const _PROJECT_COLORS = [
-  "#6366f1",
-  "#ec4899",
-  "#10b981",
-  "#f59e0b",
-  "#ef4444",
-  "#06b6d4",
-  "#8b5cf6",
-  "#84cc16",
-];
-const _PROJECT_ICONS = PROJECT_ICON_KEYS;
+type WorkspaceTab = "projects" | "pages" | "chats";
+type OwnershipFilter = "all" | "mine" | "shared";
 
-// Conserver la sélection et l’état indéterminé du tableau avec des libellés français.
-const _CHAT_GRID_RENDERERS = {
-  renderCheckbox: (props: RenderCheckboxProps) =>
-    renderCheckbox({
-      ...props,
-      "aria-label":
-        props["aria-label"] === "Select All"
-          ? "Sélectionner toutes les discussions"
-          : "Sélectionner cette discussion",
-    }),
-};
+function parseTab(raw: string | null): WorkspaceTab {
+  if (raw === "pages" || raw === "chats") {
+    return raw;
+  }
+  return "projects";
+}
 
 export default function ProjectsPage() {
   return (
@@ -114,7 +109,6 @@ function ProjectsPageInner() {
     capabilities?: Record<string, ModelCapabilities>;
     models: Array<{ id: string; name?: string }>;
   }>("/api/models", fetcher);
-  // Le sélecteur compact attend des modèles à nom obligatoire (SharedModel).
   const availableModels = useMemo(
     () =>
       (modelsData?.models ?? []).map((modele) => ({
@@ -124,6 +118,11 @@ function ProjectsPageInner() {
     [modelsData]
   );
 
+  const [activeTab, setActiveTab] = useState<WorkspaceTab>(() =>
+    parseTab(searchParams.get("tab"))
+  );
+  const [ownershipFilter, setOwnershipFilter] =
+    useState<OwnershipFilter>("all");
   const [viewMode, setViewMode] = useState<"grid" | "list">(
     (searchParams.get("view") as "grid" | "list") || "grid"
   );
@@ -131,18 +130,26 @@ function ProjectsPageInner() {
   const [selectedProjectFilter, setSelectedProjectFilter] = useState<string>(
     searchParams.get("project") || "all"
   );
-  const [includeArchived, _setIncludeArchived] = useState(
-    searchParams.get("archived") === "true"
-  );
+  const [includeArchived] = useState(searchParams.get("archived") === "true");
   const [tagFilter, setTagFilter] = useState(searchParams.get("tag") || "");
+  const [autoCreatePage, setAutoCreatePage] = useState(
+    searchParams.get("newPage") === "1"
+  );
   const [debouncedSearch] = useDebounceValue(search, 300);
   const [debouncedTag] = useDebounceValue(tagFilter, 300);
+
   const [createOpen, setCreateOpen] = useState(false);
+  const [joinOpen, setJoinOpen] = useState(false);
+  const [sharingProject, setSharingProject] = useState<ProjectViewItem | null>(
+    null
+  );
   const [editingProject, setEditingProject] = useState<ProjectViewItem | null>(
     null
   );
   const [deleteProjectId, setDeleteProjectId] = useState<string | null>(null);
   const [deleteWithChats, setDeleteWithChats] = useState(false);
+  const [creatingPage, setCreatingPage] = useState(false);
+
   const [newName, setNewName] = useState("");
   const [newDesc, setNewDesc] = useState("");
   const [newIcon, setNewIcon] = useState("folder");
@@ -155,9 +162,24 @@ function ProjectsPageInner() {
   const [bulkTagInput, setBulkTagInput] = useState("");
   const [showBulkTagDialog, setShowBulkTagDialog] = useState(false);
 
-  // Sync filters to URL (shareable)
+  // Réagit aux navigations rapides (ex. Ctrl+Shift+G → ?tab=pages&newPage=1)
+  useEffect(() => {
+    const paramTab = searchParams.get("tab");
+    if (paramTab) {
+      setActiveTab(parseTab(paramTab));
+    }
+    if (searchParams.get("newPage") === "1") {
+      setActiveTab("pages");
+      setAutoCreatePage(true);
+    }
+  }, [searchParams]);
+
+  // Synchronise les filtres dans l'URL (partageable)
   useEffect(() => {
     const params = new URLSearchParams();
+    if (activeTab !== "projects") {
+      params.set("tab", activeTab);
+    }
     if (debouncedSearch) {
       params.set("q", debouncedSearch);
     }
@@ -176,6 +198,7 @@ function ProjectsPageInner() {
     const qs = params.toString();
     router.replace(`/projects${qs ? `?${qs}` : ""}`, { scroll: false });
   }, [
+    activeTab,
     debouncedSearch,
     selectedProjectFilter,
     debouncedTag,
@@ -195,7 +218,18 @@ function ProjectsPageInner() {
     { dedupingInterval: 5000, keepPreviousData: true }
   );
   const projects: Project[] = projectsData?.projects ?? [];
-  const _unassignedCount: number = projectsData?.unassignedCount ?? 0;
+
+  const filteredProjects = useMemo(() => {
+    if (ownershipFilter === "mine") {
+      return projects.filter((p) => !p.role || p.role === "owner");
+    }
+    if (ownershipFilter === "shared") {
+      return projects.filter(
+        (p) => (p.memberCount ?? 1) > 1 || (p.role && p.role !== "owner")
+      );
+    }
+    return projects;
+  }, [ownershipFilter, projects]);
 
   const getChatKey = useCallback(
     (pageIndex: number, prev: { chats: Chat[]; hasMore: boolean } | null) => {
@@ -254,6 +288,33 @@ function ProjectsPageInner() {
     () => new Map(projects.map((p) => [p.id, p])),
     [projects]
   );
+
+  const handleQuickCreatePage = async () => {
+    setCreatingPage(true);
+    try {
+      const targetProjectId =
+        selectedProjectFilter !== "all" && selectedProjectFilter !== "none"
+          ? selectedProjectFilter
+          : undefined;
+      const res = await fetch("/api/pages", {
+        body: JSON.stringify(
+          targetProjectId ? { projectId: targetProjectId } : {}
+        ),
+        headers: { "Content-Type": "application/json" },
+        method: "POST",
+      });
+      const body = await res.json().catch(() => null);
+      if (!res.ok) {
+        toast.error(
+          extractApiErrorMessage(body) || "Impossible de créer la page."
+        );
+        return;
+      }
+      router.push(`/pages/${body.page.id}`);
+    } finally {
+      setCreatingPage(false);
+    }
+  };
 
   const handleCreateProject = async () => {
     if (!newName.trim()) {
@@ -333,18 +394,6 @@ function ProjectsPageInner() {
     await revalidateChatHistories();
   };
 
-  const _toggleChatSelection = (id: string) => {
-    setSelectedChatIds((prev) => {
-      const next = new Set(prev);
-      if (next.has(id)) {
-        next.delete(id);
-      } else {
-        next.add(id);
-      }
-      return next;
-    });
-  };
-
   const handleBulkAction = async (
     action:
       | "move"
@@ -379,7 +428,7 @@ function ProjectsPageInner() {
     });
     if (!res.ok) {
       const d = await res.json();
-      toast.error(extractApiErrorMessage(d) || "Erreur bulk");
+      toast.error(extractApiErrorMessage(d) || "Erreur lors de la mise à jour");
       return;
     }
     toast.success(`${chatIds.length} discussion(s) mise(s) à jour`);
@@ -432,10 +481,10 @@ function ProjectsPageInner() {
 
   return (
     <div className="flex h-full flex-col overflow-y-auto bg-background">
-      {/* En-tête Studio Projets — même design que Planification / Audio / Images */}
+      {/* En-tête unifié Projets & Pages */}
       <div className="border-b border-border/40 px-6 py-6 sm:px-8">
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
-          <div className="flex items-start gap-3 min-w-0">
+          <div className="flex min-w-0 items-start gap-3">
             <PageBackButton />
             <div className="min-w-0">
               <div className="flex items-center gap-2.5">
@@ -443,18 +492,35 @@ function ProjectsPageInner() {
                   <FolderKanbanIcon className="size-5" />
                 </span>
                 <h1 className="text-xl font-bold tracking-tight sm:text-2xl">
-                  Projets & Espaces de travail
+                  Projets &amp; Pages
                 </h1>
               </div>
               <p className="mt-1 text-sm text-muted-foreground">
-                Organisez vos discussions par thématique et configurez des
-                instructions dédiées.
+                Regroupez vos Pages Markdown, discussions et fichiers par thème,
+                partagez vos espaces et collaborez en équipe.
               </p>
             </div>
           </div>
-          <div className="flex items-center gap-2 flex-wrap shrink-0">
+          <div className="flex shrink-0 flex-wrap items-center gap-2">
             <Button
-              className="gap-2 shadow-xs"
+              className="gap-1.5"
+              onClick={() => setJoinOpen(true)}
+              size="sm"
+              variant="outline"
+            >
+              <UsersIcon className="size-4" /> Rejoindre
+            </Button>
+            <Button
+              className="gap-1.5"
+              disabled={creatingPage}
+              onClick={() => void handleQuickCreatePage()}
+              size="sm"
+              variant="outline"
+            >
+              <FileTextIcon className="size-4" /> Nouvelle page
+            </Button>
+            <Button
+              className="gap-1.5 shadow-xs"
               onClick={() => {
                 setNewName("");
                 setNewDesc("");
@@ -466,174 +532,264 @@ function ProjectsPageInner() {
             >
               <PlusIcon className="size-4" /> Nouveau projet
             </Button>
-            <div className="flex border rounded-md">
-              <Button
-                aria-label="Vue grille"
-                aria-pressed={viewMode === "grid"}
-                className="h-8 w-8 rounded-r-none"
-                onClick={() => setViewMode("grid")}
-                size="icon"
-                variant={viewMode === "grid" ? "secondary" : "ghost"}
-              >
-                <LayoutGridIcon className="size-4" />
-              </Button>
-              <Button
-                aria-label="Vue liste"
-                aria-pressed={viewMode === "list"}
-                className="h-8 w-8 rounded-l-none"
-                onClick={() => setViewMode("list")}
-                size="icon"
-                variant={viewMode === "list" ? "secondary" : "ghost"}
-              >
-                <ListIcon className="size-4" />
-              </Button>
-            </div>
+            {activeTab === "projects" ? (
+              <div className="flex rounded-md border">
+                <Button
+                  aria-label="Vue grille"
+                  aria-pressed={viewMode === "grid"}
+                  className="h-8 w-8 rounded-r-none"
+                  onClick={() => setViewMode("grid")}
+                  size="icon"
+                  variant={viewMode === "grid" ? "secondary" : "ghost"}
+                >
+                  <LayoutGridIcon className="size-4" />
+                </Button>
+                <Button
+                  aria-label="Vue liste"
+                  aria-pressed={viewMode === "list"}
+                  className="h-8 w-8 rounded-l-none"
+                  onClick={() => setViewMode("list")}
+                  size="icon"
+                  variant={viewMode === "list" ? "secondary" : "ghost"}
+                >
+                  <ListIcon className="size-4" />
+                </Button>
+              </div>
+            ) : null}
           </div>
         </div>
 
-        {/* Filtres & Recherche — même rangée que Planification */}
-        <div className="mt-6 flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
-          <div className="flex flex-wrap items-center gap-2">
-            <div className="relative">
-              <SearchIcon className="pointer-events-none absolute left-2.5 top-1/2 z-10 size-4 -translate-y-1/2 text-muted-foreground" />
-              <Input
-                aria-label="Rechercher une discussion"
-                className="h-8 w-[200px] pl-8 text-xs"
-                onChange={(e) => setSearch(e.target.value)}
-                placeholder="Rechercher..."
-                value={search}
-              />
-            </div>
-            <Input
-              aria-label="Filtrer les discussions par tag"
-              className="h-8 w-[120px] text-xs"
-              onChange={(e) => setTagFilter(e.target.value)}
-              placeholder="Tag..."
-              value={tagFilter}
-            />
+        {/* Onglets unifiés : Projets / Pages / Discussions */}
+        <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
+          <div className="flex flex-wrap items-center gap-1.5" role="tablist">
+            {(
+              [
+                {
+                  icon: FolderKanbanIcon,
+                  id: "projects" as const,
+                  label: `Projets (${projects.length})`,
+                },
+                {
+                  icon: FileTextIcon,
+                  id: "pages" as const,
+                  label: "Pages",
+                },
+                {
+                  icon: MessageSquareIcon,
+                  id: "chats" as const,
+                  label: "Discussions",
+                },
+              ] as const
+            ).map((tab) => {
+              const Icon = tab.icon;
+              return (
+                <button
+                  aria-selected={activeTab === tab.id}
+                  className="chip"
+                  data-active={activeTab === tab.id ? "true" : "false"}
+                  key={tab.id}
+                  onClick={() => setActiveTab(tab.id)}
+                  role="tab"
+                  type="button"
+                >
+                  <Icon className="size-3.5" />
+                  {tab.label}
+                </button>
+              );
+            })}
           </div>
 
-          <Select
-            onValueChange={setSelectedProjectFilter}
-            value={selectedProjectFilter}
-          >
-            <SelectTrigger
-              aria-label="Filtrer par projet"
-              className="h-8 w-[200px] text-xs"
-            >
-              <SelectValue placeholder="Filtrer projet" />
-            </SelectTrigger>
-            <SelectContent>
-              <SelectItem value="all">Tous les projets</SelectItem>
-              <SelectItem value="none">Sans dossier</SelectItem>
-              {projects.map((p) => (
-                <SelectItem key={p.id} value={p.id}>
-                  <div className="flex items-center gap-2">
-                    <ProjectIcon
-                      className="size-3.5 shrink-0"
-                      name={p.icon}
-                      style={{ color: p.color }}
-                    />
-                    <span>{p.name}</span>
-                  </div>
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
+          {activeTab === "projects" ? (
+            <div className="flex flex-wrap items-center gap-2">
+              <div className="relative">
+                <SearchIcon className="pointer-events-none absolute top-1/2 left-2.5 z-10 size-4 -translate-y-1/2 text-muted-foreground" />
+                <Input
+                  aria-label="Rechercher un projet"
+                  className="h-8 w-[190px] pl-8 text-xs"
+                  onChange={(e) => setSearch(e.target.value)}
+                  placeholder="Rechercher un projet…"
+                  value={search}
+                />
+              </div>
+              <div className="flex items-center gap-1">
+                {(
+                  [
+                    { id: "all", label: "Tous" },
+                    { id: "mine", label: "Mes projets" },
+                    { id: "shared", label: "Partagés" },
+                  ] as const
+                ).map((item) => (
+                  <button
+                    className="chip"
+                    data-active={ownershipFilter === item.id ? "true" : "false"}
+                    key={item.id}
+                    onClick={() => setOwnershipFilter(item.id)}
+                    type="button"
+                  >
+                    {item.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+          ) : null}
+
+          {activeTab === "chats" ? (
+            <div className="flex flex-wrap items-center gap-2">
+              <div className="relative">
+                <SearchIcon className="pointer-events-none absolute top-1/2 left-2.5 z-10 size-4 -translate-y-1/2 text-muted-foreground" />
+                <Input
+                  aria-label="Rechercher une discussion"
+                  className="h-8 w-[190px] pl-8 text-xs"
+                  onChange={(e) => setSearch(e.target.value)}
+                  placeholder="Rechercher…"
+                  value={search}
+                />
+              </div>
+              <Input
+                aria-label="Filtrer les discussions par tag"
+                className="h-8 w-[110px] text-xs"
+                onChange={(e) => setTagFilter(e.target.value)}
+                placeholder="Tag…"
+                value={tagFilter}
+              />
+              <Select
+                onValueChange={setSelectedProjectFilter}
+                value={selectedProjectFilter}
+              >
+                <SelectTrigger
+                  aria-label="Filtrer par projet"
+                  className="h-8 w-[180px] text-xs"
+                >
+                  <SelectValue placeholder="Filtrer projet" />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="all">Tous les projets</SelectItem>
+                  <SelectItem value="none">Hors projet</SelectItem>
+                  {projects.map((p) => (
+                    <SelectItem key={p.id} value={p.id}>
+                      <div className="flex items-center gap-2">
+                        <ProjectIcon
+                          className="size-3.5 shrink-0"
+                          name={p.icon}
+                          style={{ color: p.color }}
+                        />
+                        <span>{p.name}</span>
+                      </div>
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </div>
+          ) : null}
         </div>
       </div>
 
-      {/* Contenu principal */}
-      <div className="flex-1 p-6 sm:p-8 flex flex-col gap-6">
-        {/* Projects Grid/List */}
-        {isProjectsLoading ? (
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {[1, 2, 3].map((i) => (
-              <div
-                className="h-28 rounded-xl border bg-card p-4 animate-pulse flex flex-col justify-between"
-                key={i}
-              >
-                <div className="flex items-center gap-3">
-                  <div className="size-9 rounded-lg bg-muted" />
-                  <div className="flex flex-col gap-1.5 flex-1">
-                    <div className="h-4 w-28 bg-muted rounded" />
-                    <div className="h-3 w-40 bg-muted/60 rounded" />
+      {/* Contenu principal par onglet */}
+      <div className="flex flex-1 flex-col gap-6 p-6 sm:p-8">
+        {activeTab === "projects" ? (
+          isProjectsLoading ? (
+            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {[1, 2, 3].map((i) => (
+                <div
+                  className="flex h-28 animate-pulse flex-col justify-between rounded-xl border bg-card p-4"
+                  key={i}
+                >
+                  <div className="flex items-center gap-3">
+                    <div className="size-9 rounded-lg bg-muted" />
+                    <div className="flex flex-1 flex-col gap-1.5">
+                      <div className="h-4 w-28 rounded bg-muted" />
+                      <div className="h-3 w-40 rounded bg-muted/60" />
+                    </div>
                   </div>
+                  <div className="h-4 w-20 rounded bg-muted/40" />
                 </div>
-                <div className="h-4 w-20 bg-muted/40 rounded" />
-              </div>
-            ))}
-          </div>
-        ) : projectsError ? (
-          <div className="rounded-xl border border-destructive/30 bg-destructive/5 p-8 text-center">
-            <p className="text-sm text-destructive font-medium mb-3">
-              Impossible de charger les projets.
-            </p>
-            <Button
-              onClick={() => mutateProjects()}
-              size="sm"
-              variant="outline"
-            >
-              Réessayer
-            </Button>
-          </div>
-        ) : (
-          <ProjectsGridView
-            availableModels={availableModels}
-            onCreateClick={() => setCreateOpen(true)}
-            onDeleteClick={(id) => setDeleteProjectId(id)}
-            onEditClick={(p) => {
-              setEditingProject(p);
-              setNewName(p.name);
-              setNewDesc(p.description);
-              setNewIcon(p.icon || "folder");
-              setNewColor(p.color);
-              setNewInstructions(p.customInstructions || "");
-              setNewDefaultModel(p.defaultModel || "");
-            }}
-            onToggleArchive={async (p) => {
-              await fetch(`/api/projects/${p.id}`, {
-                body: JSON.stringify({ isArchived: !p.isArchived }),
-                headers: { "Content-Type": "application/json" },
-                method: "PATCH",
-              });
-              mutateProjects();
-            }}
-            projects={projects}
-            viewMode={viewMode}
+              ))}
+            </div>
+          ) : projectsError ? (
+            <div className="rounded-xl border border-destructive/30 bg-destructive/5 p-8 text-center">
+              <p className="mb-3 text-sm font-medium text-destructive">
+                Impossible de charger les projets.
+              </p>
+              <Button
+                onClick={() => mutateProjects()}
+                size="sm"
+                variant="outline"
+              >
+                Réessayer
+              </Button>
+            </div>
+          ) : (
+            <ProjectsGridView
+              availableModels={availableModels}
+              onCreateClick={() => setCreateOpen(true)}
+              onDeleteClick={(id) => setDeleteProjectId(id)}
+              onEditClick={(p) => {
+                setEditingProject(p);
+                setNewName(p.name);
+                setNewDesc(p.description);
+                setNewIcon(p.icon || "folder");
+                setNewColor(p.color);
+                setNewInstructions(p.customInstructions || "");
+                setNewDefaultModel(p.defaultModel || "");
+              }}
+              onShareClick={(p) => setSharingProject(p)}
+              onToggleArchive={async (p) => {
+                await fetch(`/api/projects/${p.id}`, {
+                  body: JSON.stringify({ isArchived: !p.isArchived }),
+                  headers: { "Content-Type": "application/json" },
+                  method: "PATCH",
+                });
+                mutateProjects();
+              }}
+              projects={filteredProjects}
+              viewMode={viewMode}
+            />
+          )
+        ) : null}
+
+        {activeTab === "pages" ? (
+          <PagesList
+            autoCreate={autoCreatePage}
+            embedded
+            initialProjectFilter={selectedProjectFilter}
+            initialQuery={search}
+            onAutoCreateHandled={() => setAutoCreatePage(false)}
           />
-        )}
+        ) : null}
 
-        {/* Bulk bar */}
-        <BulkActionBar
-          onBulkAction={handleBulkAction}
-          onClearSelection={() => setSelectedChatIds(new Set())}
-          onOpenBulkTagDialog={() => setShowBulkTagDialog(true)}
-          projects={projects}
-          selectedCount={selectedChatIds.size}
-        />
+        {activeTab === "chats" ? (
+          <>
+            <BulkActionBar
+              onBulkAction={handleBulkAction}
+              onClearSelection={() => setSelectedChatIds(new Set())}
+              onOpenBulkTagDialog={() => setShowBulkTagDialog(true)}
+              projects={projects}
+              selectedCount={selectedChatIds.size}
+            />
+            <ProjectsChatsDataGrid
+              chats={chats}
+              chatsError={chatsError}
+              chatsLoading={chatsLoading}
+              hasMore={hasMore}
+              mutateChats={mutateChats}
+              onOpenBulkTagForChat={(chatId) => {
+                setSelectedChatIds(new Set([chatId]));
+                setShowBulkTagDialog(true);
+              }}
+              onSelectedChatIdsChange={(ids) =>
+                setSelectedChatIds(new Set(ids))
+              }
+              onSingleAction={handleSingleAction}
+              projectMap={projectMap}
+              resolvedTheme={resolvedTheme}
+              selectedChatIds={selectedRows}
+              setSize={setSize}
+              size={size}
+            />
+          </>
+        ) : null}
 
-        {/* Chats DataGrid */}
-        <ProjectsChatsDataGrid
-          chats={chats}
-          chatsError={chatsError}
-          chatsLoading={chatsLoading}
-          hasMore={hasMore}
-          mutateChats={mutateChats}
-          onOpenBulkTagForChat={(chatId) => {
-            setSelectedChatIds(new Set([chatId]));
-            setShowBulkTagDialog(true);
-          }}
-          onSelectedChatIdsChange={(ids) => setSelectedChatIds(new Set(ids))}
-          onSingleAction={handleSingleAction}
-          projectMap={projectMap}
-          resolvedTheme={resolvedTheme}
-          selectedChatIds={selectedRows}
-          setSize={setSize}
-          size={size}
-        />
-
-        {/* Dialogs */}
+        {/* Modales */}
         <CreateProjectDialog
           availableModels={availableModels}
           color={newColor}
@@ -692,6 +848,34 @@ function ProjectsPageInner() {
           setTagInput={setBulkTagInput}
           tagInput={bulkTagInput}
         />
+
+        <JoinProjectDialog
+          onJoined={() => {
+            mutateProjects();
+          }}
+          onOpenChange={setJoinOpen}
+          open={joinOpen}
+        />
+
+        {sharingProject ? (
+          <ProjectShareDialog
+            onChanged={() => {
+              mutateProjects();
+            }}
+            onLeftProject={() => {
+              mutateProjects();
+            }}
+            onOpenChange={(open) => {
+              if (!open) {
+                setSharingProject(null);
+              }
+            }}
+            open={Boolean(sharingProject)}
+            projectId={sharingProject.id}
+            projectName={sharingProject.name}
+            role={sharingProject.role ?? "owner"}
+          />
+        ) : null}
       </div>
     </div>
   );

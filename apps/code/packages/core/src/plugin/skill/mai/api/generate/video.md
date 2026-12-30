@@ -1,10 +1,10 @@
 # generate/video
 
-## POST /api/experimental/generate/video (experimental)
+## POST /api/experimental/generate/video (expérimental)
 
 Submit a video job to a video model using the server's base configuration and return its ID once the provider accepted it. The server polls the job and stores the finished videos as blobs; read the job with GET /api/experimental/generate/video/:id and the video with GET /api/experimental/blob/:blobID/content.
 
-Body:
+Corps :
 
 - `model: Model.Ref`
 - `prompt: string`
@@ -16,13 +16,13 @@ Body:
 - `resolution?: Generate.VideoResolution`
 - `sound?: boolean`
 
-Returns: `GenerateVideoCreateResponse`
+Renvoie : `GenerateVideoCreateResponse`
 
-## GET /api/experimental/generate/video/{id} (experimental)
+## GET /api/experimental/generate/video/{id} (expérimental)
 
 Read a video job: running, completed with its videos' blobs, or error with a reason. Jobs survive a server restart, which resumes polling running ones. A job is not found 24 hours after it finished, or once none of its blobs remain.
 
-Returns: `GenerateVideoGetResponse`
+Renvoie : `GenerateVideoGetResponse`
 
 ## Types
 

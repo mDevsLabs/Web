@@ -7,7 +7,7 @@
  * VIBE SOCIAL PLATFORM — DMs: CONVERSATIONS & MESSAGES
  * (vibe-dms-conversations.ts)
  * Recherche d'utilisateurs, liste des conversations (1-1 + groupes), lecture
- * et envoi des messages. Scindé de vibe-dms.ts (limite de taille Val Town).
+ * et envoi des messages. Scindé de vibe-dms.ts (découpage modulaire historique).
  * ============================================================================
  */
 

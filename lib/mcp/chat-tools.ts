@@ -202,7 +202,10 @@ export function createMcpChatTools({
 
     tools[toolId] = tool<any, any, any>({
       description,
-      execute: async (args: Record<string, unknown>) => {
+      execute: async (
+        args: Record<string, unknown>,
+        options?: { abortSignal?: AbortSignal }
+      ) => {
         logMcpExecutionDecision({
           actionType,
           approvedByUser: requireUserApproval && approved,
@@ -221,7 +224,8 @@ export function createMcpChatTools({
             config,
             definition.name,
             args,
-            prefs
+            prefs,
+            options?.abortSignal
           );
 
           const durationMs = Date.now() - startTime;

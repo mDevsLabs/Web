@@ -58,6 +58,7 @@ export function resolveCanonicalOrigin(env: Env = process.env): string {
     originOf(env.AUTH_URL),
     vercelOrigin(env.VERCEL_PROJECT_PRODUCTION_URL),
     vercelOrigin(env.VERCEL_URL),
+    originOf(env.CF_PAGES_URL),
   ];
   for (const candidate of candidates) {
     if (candidate) {

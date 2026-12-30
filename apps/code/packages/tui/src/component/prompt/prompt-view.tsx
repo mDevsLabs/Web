@@ -22,7 +22,7 @@ export function PromptView(ctx: any) {
     setStore,
     disabled,
     muted,
-    dimensions,
+    paneWidth,
     theme,
     syntax,
     cursorStyle,
@@ -92,8 +92,8 @@ export function PromptView(ctx: any) {
           }}
         >
           <box
-            paddingLeft={dimensions().width < 44 ? 1 : 2}
-            paddingRight={dimensions().width < 44 ? 1 : 2}
+            paddingLeft={paneWidth() < 44 ? 1 : 2}
+            paddingRight={paneWidth() < 44 ? 1 : 2}
             paddingTop={1}
             flexShrink={0}
             backgroundColor={promptBg()}
@@ -375,7 +375,7 @@ export function PromptView(ctx: any) {
                     <Show when={locationLabelDisplay()} fallback={<text />}>
                       {(location) => (
                         <text
-                          id="prompt.footer.location"
+                          id={props.compact ? undefined : "prompt.footer.location"}
                           fg={!isChat() && locationActions.hovered() ? theme.text.base : theme.text.muted}
                           wrapMode="none"
                           truncate

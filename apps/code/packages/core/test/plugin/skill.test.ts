@@ -1,5 +1,6 @@
 import { describe, expect } from "bun:test"
 import { AppNodeBuilder } from "@mdevs/mai-core/effect/app-node-builder"
+import { CodeModeApi } from "@mdevs/mai-core/codemode/api"
 import { Config } from "@mdevs/mai-core/config"
 import { Environment } from "@mdevs/mai-core/environment/index"
 import { Workspace } from "@mdevs/mai-core/workspace"
@@ -21,6 +22,7 @@ const sandboxEnvironment = Layer.succeed(
   Environment.Service,
   Environment.workspace(Workspace.ID.make("wrk_skill"), Environment.makeMemoryDriver()),
 )
+const liveApi = Layer.succeed(CodeModeApi.Service, { fetch: () => Effect.succeed(new Response("ok")) })
 const config = (plugins: Info["plugins"] = []) =>
   Layer.succeed(
     Config.Service,
@@ -43,7 +45,12 @@ describe("SkillPlugin.Plugin", () => {
             reload: skill.reload,
           },
         }),
-      ).pipe(Effect.provide(config()), Effect.provide(Flag.testLayer()), Effect.provide(localEnvironment))
+      ).pipe(
+        Effect.provide(config()),
+        Effect.provide(Flag.testLayer()),
+        Effect.provide(localEnvironment),
+        Effect.provide(liveApi),
+      )
       const skills = yield* skill.list()
       const report = skills.find((item) => item.id === "report")
 
@@ -52,19 +59,19 @@ describe("SkillPlugin.Plugin", () => {
           id: "mai",
           name: "mAICLI",
           path: "skill://mai/SKILL.md",
-          description: expect.stringContaining("any question about mAICLI itself"),
+          description: expect.stringContaining("toute question sur mAICLI lui-même"),
         }),
       )
       expect(skills).toContainEqual(
         expect.objectContaining({
           id: "report",
-          name: "Report",
+          name: "Rapport",
           path: "skill://report/SKILL.md",
-          description: expect.stringContaining("mai issue"),
+          description: expect.stringContaining("signaler un problème"),
         }),
       )
-      expect(report?.content).toContain("- mai version: 1.2.3")
-      expect(report?.content).toContain("- install/channel: beta")
+      expect(report?.content).toContain("- version de mai : 1.2.3")
+      expect(report?.content).toContain("- canal d'installation : beta")
     }),
   )
 
@@ -81,13 +88,14 @@ describe("SkillPlugin.Plugin", () => {
         }),
       )
       const report = (yield* skill.list()).find((item) => item.id === "report")
-      expect(report?.content).toContain("- Active plugins: -disabled, local.ts, package-plugin, package-plugin")
+      expect(report?.content).toContain("- Plugins actifs : -disabled, local.ts, package-plugin, package-plugin")
     }).pipe(
       Effect.provide(
         config(["package-plugin", "-disabled", "local.ts", { package: "package-plugin", options: { enabled: true } }]),
       ),
       Effect.provide(Flag.testLayer()),
       Effect.provide(localEnvironment),
+      Effect.provide(liveApi),
     ),
   )
 
@@ -102,6 +110,7 @@ describe("SkillPlugin.Plugin", () => {
         Effect.provide(config()),
         Effect.provide(Flag.testLayer([], { app: { channel: "local" } })),
         Effect.provide(sandboxEnvironment),
+        Effect.provide(liveApi),
       )
       const mai = (yield* skill.list()).find((item) => item.id === "mai")
       expect(mai?.content).toBe(SkillPlugin.MaiCodeContent)
@@ -120,6 +129,7 @@ describe("SkillPlugin.Plugin", () => {
         Effect.provide(config()),
         Effect.provide(Flag.testLayer([], { app: { channel: "local" } })),
         Effect.provide(localEnvironment),
+        Effect.provide(liveApi),
       )
       const mai = (yield* skill.list()).find((item) => item.id === "mai")
       expect(mai?.content).toContain("mai-code://")

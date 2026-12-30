@@ -4,7 +4,7 @@ import {
   ArrowRightIcon as ArrowRight,
   GithubIcon as Github,
   InstagramIcon as Instagram,
-  TwitterIcon as Twitter,
+  XBrandIcon,
   YoutubeIcon as Youtube,
 } from "@mdevs/icons";
 import { HostLink } from "@/components/site/router";
@@ -20,7 +20,7 @@ function CommunityIcon({ id }: { id: CommunityLinkId }) {
     case "github":
       return <Github aria-hidden="true" className="h-4 w-4" />;
     case "x":
-      return <Twitter aria-hidden="true" className="h-4 w-4" />;
+      return <XBrandIcon aria-hidden="true" className="h-4 w-4" />;
     case "instagram":
       return <Instagram aria-hidden="true" className="h-4 w-4" />;
     case "youtube":

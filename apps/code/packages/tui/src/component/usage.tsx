@@ -577,7 +577,7 @@ function goNotice(error: NonNullable<SessionMessageAssistant["error"]>, resets: 
   // Console's free limit says the workspace has Go while this client is still on a free model: the fix is to pick a
   // Go model, not a step in Console's metadata.
   if (error.type === "provider.go-active")
-    return { title: "mAI Code Go is active", body: "Switch to an mAI Code Go model with" }
+    return { title: "Limite d’utilisation gratuite atteinte", body: "Changez de modèle mAI avec" }
   // Any provider can answer 402 with a body, so only mAI Code Console's own gets Go's wording.
   const funding = error.status === 402 && fromConsole
   if (!funding && error.type !== "provider.go-limit" && error.type !== "provider.go-access") return
@@ -591,41 +591,42 @@ function goNotice(error: NonNullable<SessionMessageAssistant["error"]>, resets: 
   const admin = (text: string) => (links.length > 0 ? "" : `${text} `)
   if (funding) {
     if (refusal.source === undefined || (links.length === 0 && refusal.workspace === undefined)) return
-    const title = refusal.source === "go_balance" ? "mAI Code Go limit used up" : "Your balance is empty"
-    const empty = refusal.source === "go_balance" ? "Your balance has run out. " : ""
+    const title = refusal.source === "go_balance" ? "Limite mAI Code Go épuisée" : "Votre solde est épuisé"
+    const empty = refusal.source === "go_balance" ? "Votre solde est épuisé. " : ""
     return {
       title,
-      body: `${empty}${admin("An owner or admin can add balance.")}Switch to a free model with`,
+      body: `${empty}${admin("Un propriétaire ou un administrateur peut recharger le solde.")}Passez à un modèle gratuit avec`,
       links,
     }
   }
   if (error.type === "provider.go-limit") {
-    const title = `mAI Code ${plan} ${[goWindowName(refusal.limitName), "limit reached"].filter(Boolean).join(" ")}`
+    const windowName = goWindowName(refusal.limitName)
+    const title = `Limite mAI Code ${plan}${windowName ? ` (${windowName})` : ""} atteinte`
     if (links.length === 0 && refusal.workspace === undefined) return
     return {
       title,
-      body: `${resets}${admin("An owner or admin can turn on Use balance.")}Switch to a free model with`,
+      body: `${resets}${admin("Un propriétaire ou un administrateur peut activer l’utilisation du solde.")}Passez à un modèle gratuit avec`,
       links,
     }
   }
   if (links.length === 0) return
-  const body = (text: string) => ({ body: `${text} Switch to a free model with`, links })
+  const body = (text: string) => ({ body: `${text} Passez à un modèle gratuit avec`, links })
   if (refusal.reason === "ended")
-    return { title: `mAI Code ${plan} has ended`, ...body("Your sessions and settings are unchanged.") }
+    return { title: `mAI Code ${plan} est terminé`, ...body("Vos sessions et paramètres restent inchangés.") }
   if (refusal.reason === "paused")
     return refusal.resumesAt === undefined
-      ? { title: `mAI Code ${plan} is paused`, ...body("It resumes on its own at the end of the pause.") }
+      ? { title: `mAI Code ${plan} est en pause`, ...body("Il reprendra automatiquement à la fin de la pause.") }
       : {
-          title: `mAI Code ${plan} is paused until ${formatDay(refusal.resumesAt)}`,
-          ...body("It resumes on its own then."),
+          title: `mAI Code ${plan} est en pause jusqu’au ${formatDay(refusal.resumesAt)}`,
+          ...body("Il reprendra automatiquement ensuite."),
         }
   if (refusal.reason === "lapsed")
     return {
-      title: `mAI Code ${plan} is waiting for its renewal`,
+      title: `mAI Code ${plan} est en attente de renouvellement`,
       ...body(
         refusal.action?.kind === "pay"
-          ? `${plan} comes back as soon as next month is paid.`
-          : `${plan} comes back once the payment method is updated.`,
+          ? `${plan} redeviendra actif dès le paiement du mois prochain.`
+          : `${plan} redeviendra actif une fois le moyen de paiement mis à jour.`,
       ),
     }
   return undefined

@@ -1,10 +1,12 @@
 import { createOpenAI } from "@ai-sdk/openai";
 import { stepCountIs, streamText, tool } from "ai";
+import { checkBotId } from "botid/server";
 import { z } from "zod";
 import { getInternalModelId } from "@/lib/ai/internal-models";
 import { BODY_LIMITS, readBoundedJsonBody } from "@/lib/api/bounded-body";
 import { getClientIp } from "@/lib/net/client-ip";
 import { checkKeyedRateLimit } from "@/lib/ratelimit";
+import { isCloudflareRuntime } from "@/lib/runtime/platform";
 import {
   createThinkSplitter,
   stripThinkTags,
@@ -41,9 +43,10 @@ const SITE_ASSISTANT_OVERLOAD_ERROR =
 /**
  * Chaîne de modèles de secours OpenRouter essayée automatiquement si le modèle
  * principal (`site_assistant`) échoue, expire ou renvoie un flux vide.
+ * Uniquement des modèles gratuits : une route publique sans session ne doit
+ * pas basculer sur un modèle de secours payant.
  */
 const SITE_ASSISTANT_FALLBACK_MODELS: readonly string[] = [
-  "google/gemini-2.5-flash",
   "google/gemma-4-31b-it:free",
 ];
 
@@ -51,6 +54,9 @@ const SITE_ASSISTANT_FALLBACK_MODELS: readonly string[] = [
 // cette route publique (2 tentatives rapides max dans un budget global de 25 s).
 const PER_MODEL_TIMEOUT_MS = 12_000;
 const GLOBAL_BUDGET_MS = 25_000;
+const MAX_MODEL_ATTEMPTS = 2;
+const MAX_OUTPUT_TOKENS = 1024;
+const MAX_TOOL_STEPS = 3;
 
 function buildCandidateModels(primaryModelId: string): string[] {
   const candidates = [
@@ -114,6 +120,10 @@ function buildLocalSiteFallback(question: string): string | null {
 
 const RATE_LIMIT_WINDOW_SECONDS = 60;
 const RATE_LIMIT_MAX_PER_IP = 30;
+// Plafonds globaux partagés (fail-closed) : protègent le budget fournisseur
+// même en cas de rotation d'adresses IP.
+const GLOBAL_SPEND_CAP_PER_MINUTE = 120;
+const GLOBAL_SPEND_CAP_PER_HOUR = 1500;
 
 const requestSchema = z.object({
   currentPath: z.string().max(180).optional(),
@@ -154,23 +164,111 @@ function encodeEvent(event: AssistantSseEvent): string {
 }
 
 export async function POST(request: Request) {
-  const clientIp = getClientIp(request.headers);
-  const rateCheck = await checkKeyedRateLimit({
-    key: `ip:${clientIp || "unknown"}`,
-    limit: RATE_LIMIT_MAX_PER_IP,
-    scope: "site-assistant",
-    windowSeconds: RATE_LIMIT_WINDOW_SECONDS,
-  });
-  if (!rateCheck.allowed) {
+  // 1. Protection anti-bot sur route publique (bordure Vercel + BotID).
+  // Sur Cloudflare Workers, BotID n'est pas injecté par la plateforme : on
+  // court-circuite son appel pour éviter toute latence CPU inutile.
+  if (request.headers.get("x-is-human") === "false") {
     return Response.json(
-      {
-        error:
-          "Trop de requêtes envoyées. Patientez quelques secondes avant de réessayer.",
-      },
-      {
-        headers: { "Retry-After": String(rateCheck.retryAfterSeconds) },
-        status: 429,
+      { error: "Requête automatisée refusée." },
+      { status: 403 }
+    );
+  }
+  if (!isCloudflareRuntime()) {
+    try {
+      const botCheck = await checkBotId();
+      if (botCheck.isBot) {
+        return Response.json(
+          { error: "Requête automatisée refusée." },
+          { status: 403 }
+        );
       }
+    } catch (error) {
+      console.warn(
+        "[site-assistant] Vérification BotID indisponible, poursuite avec plafonds actifs:",
+        error instanceof Error ? error.message : error
+      );
+    }
+  }
+
+  // 2. Limite par IP + plafonds globaux de dépense (fail-closed si Redis
+  // indisponible en production ou si un plafond est atteint).
+  const clientIp = getClientIp(request.headers);
+  let rateCheck: Awaited<ReturnType<typeof checkKeyedRateLimit>>;
+  let globalMinuteCheck: Awaited<ReturnType<typeof checkKeyedRateLimit>>;
+  let globalHourCheck: Awaited<ReturnType<typeof checkKeyedRateLimit>>;
+  try {
+    rateCheck = await checkKeyedRateLimit({
+      critical: true,
+      key: `ip:${clientIp || "unknown"}`,
+      limit: RATE_LIMIT_MAX_PER_IP,
+      scope: "site-assistant",
+      windowSeconds: RATE_LIMIT_WINDOW_SECONDS,
+    });
+    if (!rateCheck.allowed) {
+      return Response.json(
+        {
+          error:
+            "Trop de requêtes envoyées. Patientez quelques secondes avant de réessayer.",
+        },
+        {
+          headers: { "Retry-After": String(rateCheck.retryAfterSeconds) },
+          status: 429,
+        }
+      );
+    }
+
+    [globalMinuteCheck, globalHourCheck] = await Promise.all([
+      checkKeyedRateLimit({
+        critical: true,
+        key: "site-assistant:global:1m",
+        limit: GLOBAL_SPEND_CAP_PER_MINUTE,
+        scope: "site-assistant-global",
+        windowSeconds: 60,
+      }),
+      checkKeyedRateLimit({
+        critical: true,
+        key: "site-assistant:global:1h",
+        limit: GLOBAL_SPEND_CAP_PER_HOUR,
+        scope: "site-assistant-global",
+        windowSeconds: 3600,
+      }),
+    ]);
+    if (!globalMinuteCheck.allowed) {
+      return Response.json(
+        {
+          error:
+            "L'assistant public est temporairement saturé. Réessayez dans quelques instants.",
+        },
+        {
+          headers: {
+            "Retry-After": String(globalMinuteCheck.retryAfterSeconds),
+          },
+          status: 429,
+        }
+      );
+    }
+    if (!globalHourCheck.allowed) {
+      return Response.json(
+        {
+          error:
+            "L'assistant public a atteint son plafond horaire. Réessayez plus tard.",
+        },
+        {
+          headers: {
+            "Retry-After": String(globalHourCheck.retryAfterSeconds),
+          },
+          status: 429,
+        }
+      );
+    }
+  } catch (error) {
+    console.error(
+      "[site-assistant] Contrôle de plafond indisponible (rejet fail-closed):",
+      error instanceof Error ? error.message : String(error)
+    );
+    return Response.json(
+      { error: SITE_ASSISTANT_OVERLOAD_ERROR },
+      { status: 503 }
     );
   }
 
@@ -226,14 +324,24 @@ export async function POST(request: Request) {
     },
   });
 
+  const streamAbort = new AbortController();
+  const onRequestAbort = () => streamAbort.abort();
+  request.signal.addEventListener("abort", onRequestAbort, { once: true });
+
   const encoder = new TextEncoder();
   const stream = new ReadableStream<Uint8Array>({
+    cancel() {
+      streamAbort.abort();
+    },
     async start(controller) {
       const send = (event: AssistantSseEvent) => {
+        if (streamAbort.signal.aborted) {
+          return;
+        }
         try {
           controller.enqueue(encoder.encode(encodeEvent(event)));
         } catch {
-          // Flux fermé côté client.
+          streamAbort.abort();
         }
       };
 
@@ -385,8 +493,11 @@ export async function POST(request: Request) {
       const deadline = Date.now() + GLOBAL_BUDGET_MS;
       startThinking();
 
-      for (const candidateModelId of candidateModels.slice(0, 3)) {
-        if (request.signal.aborted) {
+      for (const candidateModelId of candidateModels.slice(
+        0,
+        MAX_MODEL_ATTEMPTS
+      )) {
+        if (streamAbort.signal.aborted) {
           break;
         }
         const remainingMs = deadline - Date.now();
@@ -397,19 +508,20 @@ export async function POST(request: Request) {
         let attemptHasText = false;
         let attemptFailed = false;
         const attemptSignal = AbortSignal.any([
-          request.signal,
+          streamAbort.signal,
           AbortSignal.timeout(Math.min(PER_MODEL_TIMEOUT_MS, remainingMs)),
         ]);
 
         try {
           const result = streamText({
             abortSignal: attemptSignal,
+            maxOutputTokens: MAX_OUTPUT_TOKENS,
             messages: parsed.messages.map((m) => ({
               content: m.content,
               role: m.role,
             })),
             model: openrouter.chat(candidateModelId),
-            stopWhen: stepCountIs(5),
+            stopWhen: stepCountIs(MAX_TOOL_STEPS),
             system: buildSiteAssistantSystemPrompt(parsed.currentPath),
             tools,
           });
@@ -472,7 +584,16 @@ export async function POST(request: Request) {
         }
       }
 
+      request.signal.removeEventListener("abort", onRequestAbort);
       closeThinking();
+      if (streamAbort.signal.aborted) {
+        try {
+          controller.close();
+        } catch {
+          // Flux déjà fermé côté client.
+        }
+        return;
+      }
       if (hasText) {
         send({ type: "done" });
       } else {
@@ -487,7 +608,11 @@ export async function POST(request: Request) {
           });
         }
       }
-      controller.close();
+      try {
+        controller.close();
+      } catch {
+        // Flux déjà fermé côté client.
+      }
     },
   });
 

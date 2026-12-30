@@ -8,7 +8,7 @@ import {
   LightbulbIcon,
   MoreHorizontalIcon,
 } from "@mdevs/icons";
-import { Badge } from "@mdevs/ui";
+import { Badge } from "@mdevs/ui/primitives";
 import { motion } from "framer-motion";
 import { MayAvatar } from "@/components/may/may-avatar";
 import {

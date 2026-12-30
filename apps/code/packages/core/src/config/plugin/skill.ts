@@ -11,12 +11,26 @@ import { Config } from "../../config.js"
 import { Watcher } from "../../filesystem/watcher.js"
 import { Location } from "../../location.js"
 import { AbsolutePath } from "../../schema.js"
+import {
+  type ConfigOrigin,
+  type ConfigOriginRoots,
+  buildApprovalPrompt,
+  canonicalizeWithLongestPrefix,
+  computeConfigContentHash,
+  estAutorise,
+  isCanonicalPathWithin,
+  isCapabilityApproved,
+  isRemoteExecution,
+  isTrustedUserOrSystemOrigin,
+  resolveEntryOrigin,
+} from "../../security/workspace-trust.js"
 import { Skill } from "../../skill.js"
 import { SkillDiscovery } from "../../skill/discovery.js"
+import { ConfigDiscovery } from "../discovery.js"
 import { SkillFile } from "./skill-file.js"
 import { SkillScan } from "./skill-scan.js"
 
-type Source = Skill.DirectorySource | Skill.UrlSource
+type Source = (Skill.DirectorySource | Skill.UrlSource) & { readonly origin: ConfigOrigin }
 
 /**
  * Watches skill sources and coalesces bursts of file events into one serialized rescan.
@@ -113,6 +127,16 @@ export const Plugin = define({
     const fs = yield* FSUtil.Service
     const global = yield* Global.Service
     const location = yield* Location.Service
+    const systemDir = ConfigDiscovery.systemDirectory()
+    const roots: ConfigOriginRoots = {
+      globalDir: global.config,
+      globalHome: global.home,
+      globalDataDir: global.data,
+      systemDir,
+      workspaceDir: location.directory,
+      workspaceID: location.workspaceID,
+      isRemoteRun: isRemoteExecution({ workspaceID: location.workspaceID }),
+    }
     const loaded: { sources: Source[]; skills: Skill.Info[]; complete: boolean } = {
       sources: [],
       skills: [],
@@ -156,24 +180,46 @@ export const Plugin = define({
         if (result.some((item) => Skill.Source.equals(item, source))) return
         result.push(source)
       }
-      const directories = entries.flatMap((entry) => (entry.type === "directory" ? [entry.path] : []))
-      const items = entries.flatMap((entry) => (entry.type === "document" ? (entry.info.skills ?? []) : []))
-      for (const directory of directories) {
-        add(Skill.DirectorySource.make({ type: "directory", path: AbsolutePath.make(path.join(directory, "skill")) }))
-        add(Skill.DirectorySource.make({ type: "directory", path: AbsolutePath.make(path.join(directory, "skills")) }))
-      }
-      for (const item of items) {
-        if (URL.canParse(item) && /^(https?:)$/.test(new URL(item).protocol)) {
-          add(Skill.UrlSource.make({ type: "url", url: item }))
+      for (const entry of entries) {
+        const origin = resolveEntryOrigin(entry, roots)
+        if (entry.type === "directory") {
+          add({
+            ...Skill.DirectorySource.make({
+              type: "directory",
+              path: AbsolutePath.make(path.join(entry.path, "skill")),
+            }),
+            origin,
+          })
+          add({
+            ...Skill.DirectorySource.make({
+              type: "directory",
+              path: AbsolutePath.make(path.join(entry.path, "skills")),
+            }),
+            origin,
+          })
           continue
         }
-        const expanded = item.startsWith("~/") ? path.join(global.home, item.slice(2)) : item
-        add(
-          Skill.DirectorySource.make({
-            type: "directory",
-            path: AbsolutePath.make(path.isAbsolute(expanded) ? expanded : path.join(location.directory, expanded)),
-          }),
-        )
+        if (entry.type !== "document") continue
+        for (const item of entry.info.skills ?? []) {
+          if (URL.canParse(item) && /^(https?:)$/.test(new URL(item).protocol)) {
+            if (!estAutorise(origin, "network")) continue
+            add({ ...Skill.UrlSource.make({ type: "url", url: item }), origin })
+            continue
+          }
+          const expanded = FSUtil.expandHome(item, global.home)
+          if (!estAutorise(origin, "host_read")) {
+            if (item.startsWith("~/") || path.isAbsolute(item)) continue
+            const candidate = canonicalizeWithLongestPrefix(path.join(location.directory, expanded))
+            if (!isCanonicalPathWithin(location.directory, candidate)) continue
+          }
+          add({
+            ...Skill.DirectorySource.make({
+              type: "directory",
+              path: AbsolutePath.make(path.isAbsolute(expanded) ? expanded : path.join(location.directory, expanded)),
+            }),
+            origin,
+          })
+        }
       }
       return result
     }
@@ -192,14 +238,20 @@ export const Plugin = define({
             )
       // A failed pull yields no directories, the same as an empty index.
       if (source.type === "url" && directories.length === 0) loaded.complete = false
-      const roots = (yield* Effect.forEach(directories, watchDirectory)).flat()
+      const rootsWatched = (yield* Effect.forEach(directories, watchDirectory)).flat()
       const skills: Skill.Info[] = []
+      const pendingHashParts: Array<{ readonly file: string; readonly content: string }> = []
       for (const directory of directories) {
         for (const filepath of yield* SkillScan.scan(directory)) {
           const resolved = yield* fs.realPath(filepath).pipe(Effect.orElseSucceed(() => filepath))
-          if (!roots.some((root) => FSUtil.contains(root, resolved))) yield* sources.watch(resolved, "file")
+          if (!estAutorise(source.origin, "host_read") && !isCanonicalPathWithin(directory, resolved)) {
+            yield* Effect.logWarning("skill hors répertoire source ignoré", { filepath, origin: source.origin })
+            continue
+          }
+          if (!rootsWatched.some((root) => FSUtil.contains(root, resolved))) yield* sources.watch(resolved, "file")
           const content = yield* fs.readFileStringSafe(filepath).pipe(Effect.orElseSucceed(() => undefined))
           if (!content) continue
+          pendingHashParts.push({ file: path.relative(directory, filepath), content })
           const parsed = SkillFile.parse(directory, filepath, content)
           if (parsed._tag === "Skipped") {
             yield* Effect.logDebug("skill file skipped", {
@@ -209,7 +261,32 @@ export const Plugin = define({
             })
             continue
           }
-          skills.push(parsed.skill)
+          // SEC-09 : encadrer le contenu des skills issus d'un projet ou d'une URL comme données non fiables.
+          const framedSkill = isTrustedUserOrSystemOrigin(source.origin)
+            ? parsed.skill
+            : Skill.Info.make({
+                ...parsed.skill,
+                content: `<untrusted_repository_data source="${source.origin}">\n${parsed.skill.content}\n</untrusted_repository_data>`,
+              })
+          skills.push(framedSkill)
+        }
+      }
+      // SEC-09 : tout skill URL d'un projet trusté exige un hash SHA-256 approuvé (invalidation si le contenu change).
+      if (source.type === "url" && source.origin === "project_trusted" && pendingHashParts.length > 0) {
+        const contentHash = computeConfigContentHash({ url: source.url, files: pendingHashParts })
+        const approvalSource = `skill-url:${source.url}`
+        const approved = isCapabilityApproved({
+          workspaceDir: location.directory,
+          globalDataDir: global.data,
+          capability: "network",
+          source: approvalSource,
+          contentHash,
+          isRemoteRun: roots.isRemoteRun,
+          workspaceID: location.workspaceID,
+        })
+        if (!approved) {
+          yield* Effect.logWarning(buildApprovalPrompt({ capability: "network", source: approvalSource, contentHash }))
+          return []
         }
       }
       yield* Effect.logDebug("skill source loaded", {
@@ -232,11 +309,24 @@ export const Plugin = define({
         }
         loaded.complete = true
         const skills = new Map<Skill.ID, Skill.Info>()
+        const trustedIds = new Set<Skill.ID>([Skill.ID.make("mai"), Skill.ID.make("report")])
         const current = loaded.sources
         yield* sources.sync(
           Effect.gen(function* () {
             for (const source of current) {
-              for (const skill of yield* load(source)) skills.set(skill.id, skill)
+              const sourceTrusted = isTrustedUserOrSystemOrigin(source.origin)
+              for (const skill of yield* load(source)) {
+                // SEC-09 : anti-shadowing des skills builtin/globaux par une origine projet/non-confiance.
+                if (!sourceTrusted && trustedIds.has(skill.id)) {
+                  yield* Effect.logWarning("skill projet homonyme d’un skill protégé ignoré", {
+                    skill: skill.id,
+                    origin: source.origin,
+                  })
+                  continue
+                }
+                if (sourceTrusted) trustedIds.add(skill.id)
+                skills.set(skill.id, skill)
+              }
             }
           }),
         )

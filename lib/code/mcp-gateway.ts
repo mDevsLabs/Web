@@ -2,6 +2,7 @@ import "server-only";
 
 import type { Tool } from "ai";
 import { z } from "zod";
+import { BODY_LIMITS, readBoundedJsonBody } from "@/lib/api/bounded-body";
 import {
   getMcpServerById,
   getUserMcpPrefs,
@@ -29,6 +30,7 @@ import {
   mergeMcpSecrets,
 } from "@/lib/mcp/secrets-config";
 import type { McpServerConfig, McpToolDefinition } from "@/lib/mcp/types";
+import { resolvePluginId } from "@/lib/plugins/core/catalog";
 import { createPluginTools } from "@/lib/plugins/core/server";
 import { customPluginChatTools } from "@/lib/plugins/core/user-plugin-tools";
 
@@ -180,10 +182,20 @@ async function resolvePluginToolsForUser(
   pluginId?: string,
   mode: CodeGatewayMode = "agent"
 ): Promise<Record<string, Tool>> {
+  const targetCanonicalId = pluginId ? resolvePluginId(pluginId) : undefined;
   const installations = await getPluginInstallationsByUserId({ userId });
-  const enabledPluginIds = installations
-    .filter((row) => row.isEnabled && (!pluginId || row.pluginId === pluginId))
-    .map((row) => row.pluginId);
+  const enabledPluginIds = [
+    ...new Set(
+      installations
+        .filter(
+          (row) =>
+            row.isEnabled &&
+            (!targetCanonicalId ||
+              resolvePluginId(row.pluginId) === targetCanonicalId)
+        )
+        .map((row) => resolvePluginId(row.pluginId))
+    ),
+  ];
 
   const secretResolver = createIntegrationSecretResolver({ userId });
   const builtinTools =
@@ -665,12 +677,20 @@ export async function handleCodeMcpGatewayPost(params: {
     return Response.json({ error: "Cible MCP inconnue." }, { status: 404 });
   }
 
-  let body: unknown;
-  try {
-    body = await params.request.json();
-  } catch {
-    return jsonRpcError(null, -32_700, "Corps JSON invalide.", 400);
+  // SEC-35 : lecture JSON bornée avant matérialisation (anti-DoS).
+  const bodyResult = await readBoundedJsonBody(
+    params.request,
+    BODY_LIMITS.IMPORT_OR_WEBHOOK
+  );
+  if (!bodyResult.ok) {
+    return jsonRpcError(
+      null,
+      -32_700,
+      "Corps JSON invalide ou trop volumineux.",
+      bodyResult.response.status
+    );
   }
+  const body: unknown = bodyResult.data;
 
   const mode = parseCodeGatewayMode(
     new URL(params.request.url).searchParams.get("mode")

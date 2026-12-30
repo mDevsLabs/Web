@@ -72,7 +72,7 @@ const runMigrate = async () => {
     }
   }
   if (!dbUrl) {
-    console.log("DATABASE_URL / POSTGRES_URL not defined, skipping migrations");
+    console.log("DATABASE_URL / POSTGRES_URL non défini, migrations ignorées");
     process.exit(0);
   }
 
@@ -817,6 +817,16 @@ const runMigrate = async () => {
   } catch (error) {
     noteIgnoredStep(error);
   }
+  try {
+    await connection`ALTER TABLE "ProjectInvite" ADD COLUMN IF NOT EXISTS "role" varchar(20) DEFAULT 'editor' NOT NULL`;
+  } catch (error) {
+    noteIgnoredStep(error);
+  }
+  try {
+    await connection`ALTER TABLE "user_notification_prefs" ADD COLUMN IF NOT EXISTS "planningTaskFailed" boolean DEFAULT true NOT NULL`;
+  } catch (error) {
+    noteIgnoredStep(error);
+  }
 
   // Un relais (pooler) peut rendre la session entre deux requêtes : on
   // répingle le schéma juste avant la phase Drizzle, qui ouvre sa propre
@@ -875,7 +885,7 @@ const runMigrate = async () => {
 };
 
 runMigrate().catch((err) => {
-  console.error("Migration failed");
+  console.error("Échec des migrations");
   console.error(err);
   process.exit(1);
 });

@@ -1,0 +1,229 @@
+import { readFileSync } from "node:fs";
+import path from "node:path";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { isLocalDevFallbackAllowed } from "@/lib/auth/jwt-secret";
+import { getRedisClient } from "@/lib/cache/redis-client";
+import { getCronBaseUrl } from "@/lib/cron/base-url";
+import { isDevPreviewEnabled } from "@/lib/dev/preview";
+import { markdownToPdf } from "@/lib/export/document-export/pdf";
+import { getFallbackBrowserDaemonBase64 } from "@/lib/may/computer/daemon-fallback";
+import { getClientIp } from "@/lib/net/client-ip";
+import { resolveRequestGeolocation } from "@/lib/net/geolocation";
+import {
+  hasCloudflareEnvMarker,
+  isCloudflarePreview,
+  isCloudflareRuntime,
+  isVercelRuntime,
+  resolveDeployTarget,
+} from "@/lib/runtime/platform";
+import { isDeployedRuntime } from "@/lib/security/cron-auth";
+import { resolveCanonicalOrigin } from "@/lib/seo/canonical-origin";
+import { getSiteContentManifest } from "@/lib/site/content-manifest";
+
+const MANAGED_ENV_KEYS = [
+  "BUILD_TARGET",
+  "CF_PAGES",
+  "CF_PAGES_BRANCH",
+  "CF_PAGES_URL",
+  "CLOUDFLARE",
+  "MAI_DEPLOY_ENV",
+  "MAI_DEV_PREVIEW",
+  "MAI_SITE_LIVE_FS_SCAN",
+  "REDIS_URL",
+  "TRUST_CF_CONNECTING_IP",
+  "VERCEL",
+  "VERCEL_ENV",
+  "WORKERS_CI",
+  "WORKERS_CI_BRANCH",
+] as const;
+
+const originalEnv = new Map<string, string | undefined>(
+  MANAGED_ENV_KEYS.map((key) => [key, process.env[key]])
+);
+
+function restoreEnv(): void {
+  for (const key of MANAGED_ENV_KEYS) {
+    const prev = originalEnv.get(key);
+    if (prev === undefined) {
+      delete process.env[key];
+    } else {
+      process.env[key] = prev;
+    }
+  }
+}
+
+afterEach(() => {
+  vi.unstubAllEnvs();
+  restoreEnv();
+});
+
+describe("Déploiement dual Vercel + Cloudflare Workers", () => {
+  describe("Détection de plateforme (lib/runtime/platform)", () => {
+    it("identifie Cloudflare via variables d'environnement ou userAgent", () => {
+      expect(hasCloudflareEnvMarker({ CLOUDFLARE: "1" })).toBe(true);
+      expect(hasCloudflareEnvMarker({ WORKERS_CI: "1" })).toBe(true);
+      expect(hasCloudflareEnvMarker({ CF_PAGES: "1" })).toBe(true);
+      expect(hasCloudflareEnvMarker({ BUILD_TARGET: "cloudflare" })).toBe(true);
+      expect(hasCloudflareEnvMarker({})).toBe(false);
+
+      expect(isCloudflareRuntime({}, "Cloudflare-Workers")).toBe(true);
+      expect(isCloudflareRuntime({}, "Node.js")).toBe(false);
+      expect(resolveDeployTarget({ CLOUDFLARE: "1" })).toBe("cloudflare");
+      expect(resolveDeployTarget({ VERCEL: "1" })).toBe("vercel");
+      expect(resolveDeployTarget({})).toBe("node");
+    });
+
+    it("distingue Vercel et les previews Cloudflare", () => {
+      expect(isVercelRuntime({ VERCEL: "1" })).toBe(true);
+      expect(isVercelRuntime({ VERCEL_ENV: "preview" })).toBe(true);
+      expect(isVercelRuntime({ CLOUDFLARE: "1" })).toBe(false);
+
+      expect(
+        isCloudflarePreview({ CLOUDFLARE: "1", MAI_DEPLOY_ENV: "preview" })
+      ).toBe(true);
+      expect(
+        isCloudflarePreview({ WORKERS_CI: "1", WORKERS_CI_BRANCH: "canary" })
+      ).toBe(true);
+      expect(
+        isCloudflarePreview({ WORKERS_CI: "1", WORKERS_CI_BRANCH: "main" })
+      ).toBe(false);
+    });
+  });
+
+  describe("IP client et géolocalisation", () => {
+    it("lit cf-connecting-ip uniquement sur Cloudflare ou opt-in explicite", () => {
+      const headers = new Headers({
+        "cf-connecting-ip": "203.0.113.42",
+        "x-forwarded-for": "198.51.100.7",
+      });
+
+      delete process.env.CLOUDFLARE;
+      delete process.env.TRUST_CF_CONNECTING_IP;
+      expect(getClientIp(headers)).toBe("198.51.100.7");
+
+      process.env.CLOUDFLARE = "1";
+      expect(getClientIp(headers)).toBe("203.0.113.42");
+    });
+
+    it("retombe sur x-forwarded-for si cf-connecting-ip est invalide", () => {
+      process.env.CLOUDFLARE = "1";
+      const headers = new Headers({
+        "cf-connecting-ip": "not-an-ip",
+        "x-forwarded-for": "198.51.100.9",
+      });
+      expect(getClientIp(headers)).toBe("198.51.100.9");
+    });
+
+    it("résout la géolocalisation depuis les en-têtes Cloudflare puis Vercel", () => {
+      const cfReq = new Request("https://canary-mai.example.workers.dev/", {
+        headers: {
+          "cf-ipcity": "Paris",
+          "cf-ipcountry": "FR",
+          "cf-iplatitude": "48.8566",
+          "cf-iplongitude": "2.3522",
+        },
+      });
+      expect(resolveRequestGeolocation(cfReq)).toEqual({
+        city: "Paris",
+        country: "FR",
+        latitude: "48.8566",
+        longitude: "2.3522",
+      });
+
+      const vercelReq = new Request("https://mai-preview.vercel.app/", {
+        headers: {
+          "x-vercel-ip-city": "Lyon",
+          "x-vercel-ip-country": "FR",
+        },
+      });
+      expect(resolveRequestGeolocation(vercelReq)).toMatchObject({
+        city: "Lyon",
+        country: "FR",
+      });
+    });
+  });
+
+  describe("Gardes de sécurité fail-closed sur Cloudflare", () => {
+    it("traite les marqueurs Cloudflare comme un environnement déployé", () => {
+      expect(
+        isDeployedRuntime({ CLOUDFLARE: "1", NODE_ENV: "development" })
+      ).toBe(true);
+      expect(
+        isDeployedRuntime({ WORKERS_CI: "1", NODE_ENV: "development" })
+      ).toBe(true);
+
+      vi.stubEnv("NODE_ENV", "development");
+      process.env.CLOUDFLARE = "1";
+      process.env.MAI_DEV_PREVIEW = "true";
+      expect(isLocalDevFallbackAllowed()).toBe(false);
+      expect(isDevPreviewEnabled()).toBe(false);
+    });
+
+    it("résout les origines canoniques et CRON avec URL Cloudflare", () => {
+      expect(
+        resolveCanonicalOrigin({
+          CF_PAGES_URL: "https://canary-mai.pages.dev",
+        })
+      ).toBe("https://canary-mai.pages.dev");
+      expect(
+        getCronBaseUrl({
+          CF_PAGES_URL: "https://canary-mai.pages.dev/",
+        })
+      ).toBe("https://canary-mai.pages.dev");
+    });
+  });
+
+  describe("Adaptations runtime Workers (sans disque ni socket TCP globale)", () => {
+    it("expose le manifeste Site précompilé sans accès disque", () => {
+      delete process.env.MAI_SITE_LIVE_FS_SCAN;
+      const manifest = getSiteContentManifest();
+      expect(manifest).not.toBeNull();
+      expect(manifest?.articles.length).toBeGreaterThan(0);
+      expect(manifest?.docs.length).toBeGreaterThan(0);
+      expect(manifest?.rootChangelogVersions.length).toBeGreaterThan(0);
+      expect(Object.keys(manifest?.modelReadmes ?? {}).length).toBeGreaterThan(
+        0
+      );
+    });
+
+    it("dégrade proprement Redis TCP, export PDF et daemon disque sur Cloudflare", async () => {
+      process.env.CLOUDFLARE = "1";
+      process.env.REDIS_URL = "redis://127.0.0.1:6379";
+
+      await expect(getRedisClient()).resolves.toBeNull();
+      expect(getFallbackBrowserDaemonBase64()).toBeNull();
+      await expect(markdownToPdf("# Test")).rejects.toThrow(
+        "Cloudflare Workers"
+      );
+    });
+
+    it("valide le contrat wrangler.jsonc pour le worker mai", () => {
+      const wranglerRaw = readFileSync(
+        path.join(process.cwd(), "wrangler.jsonc"),
+        "utf8"
+      );
+      const wrangler = JSON.parse(wranglerRaw) as {
+        assets?: { binding?: string; directory?: string };
+        compatibility_flags?: string[];
+        main?: string;
+        name?: string;
+        observability?: { enabled?: boolean; traces?: { enabled?: boolean } };
+        services?: Array<{ binding?: string; service?: string }>;
+      };
+
+      expect(wrangler.name).toBe("mai");
+      expect(wrangler.main).toBe(".open-next/worker.js");
+      expect(wrangler.compatibility_flags).toContain("nodejs_compat");
+      expect(wrangler.assets).toEqual({
+        binding: "ASSETS",
+        directory: ".open-next/assets",
+      });
+      expect(wrangler.services).toContainEqual({
+        binding: "WORKER_SELF_REFERENCE",
+        service: "mai",
+      });
+      expect(wrangler.observability?.enabled).toBe(true);
+      expect(wrangler.observability?.traces?.enabled).toBe(true);
+    });
+  });
+});

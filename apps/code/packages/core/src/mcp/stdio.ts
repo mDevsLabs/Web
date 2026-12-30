@@ -6,6 +6,8 @@ import { ChildProcess } from "effect/process"
 import type { ChildProcessHandle } from "effect/process/ChildProcessSpawner"
 import { Environment } from "../environment/index.js"
 import { FileAccess } from "../file-access.js"
+import { buildAllowlistedChildEnv } from "../security/child-env-sanitize.js"
+import { toError } from "./errors.js"
 
 /** Mirrors StdioClientTransport: wait this long for a graceful exit after stdin closes. */
 const CLOSE_GRACE = Duration.seconds(2)
@@ -105,8 +107,9 @@ export const make = Effect.fnUntraced(function* (options: Options) {
           const handle = yield* environment.spawner.spawn(
             ChildProcess.make(options.command, [...options.args], {
               cwd: options.cwd,
-              env: options.environment,
-              extendEnv: true,
+              // SEC-45 / SEC-48 : environnement minimal en allowlist, jamais extendEnv: true.
+              env: buildAllowlistedChildEnv(process.env, options.environment),
+              extendEnv: false,
               stdin: { stream: Stream.encodeText(Stream.fromQueue(outgoing)), endOnDone: true },
               stdout: "pipe",
               stderr: "pipe",
@@ -194,7 +197,7 @@ export const make = Effect.fnUntraced(function* (options: Options) {
           Effect.tapCause((cause) =>
             Effect.sync(() => {
               const error = Cause.squash(cause)
-              transport.onerror?.(error instanceof Error ? error : new Error(String(error)))
+              transport.onerror?.(toError(error))
             }),
           ),
           Effect.ignore,

@@ -12,12 +12,16 @@ le port est **généré** depuis certaines de ces sources (voir plus bas).
 
 ## Démarrer
 
-pnpm fait foi (`pnpm-lock.yaml` versionné, Node.js 24 via le `.nvmrc` racine) ;
-la CI lance `pnpm install --frozen-lockfile --ignore-workspace` puis le build.
+`apps/vibe` est membre du workspace pnpm racine (`pnpm-workspace.yaml` :
+`packages/*`, `apps/*`, `apps/code/packages/*`) et partage le lockfile unique
+`pnpm-lock.yaml` à la racine du dépôt (Node.js `^24.22.3` via le `.nvmrc`
+racine, pnpm `10.34.10`). La CI lance `pnpm install --frozen-lockfile` à la
+racine puis compile Vibe (`pnpm --dir apps/vibe run build`).
 
 ```sh
-pnpm install --ignore-workspace
-pnpm dev
+# Depuis la racine du dépôt
+pnpm install
+pnpm --dir apps/vibe run dev
 ```
 
 Le serveur Vite écoute sur le port **3000** en `strictPort` et mandate `/api`,

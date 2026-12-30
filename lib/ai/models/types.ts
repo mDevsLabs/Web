@@ -1,9 +1,28 @@
+import type { CanonicalTier } from "@/lib/auth/plan";
+
 export type ModelCapabilities = {
   tools: boolean;
   vision: boolean;
   image: boolean;
   file: boolean;
   reasoning: boolean;
+};
+
+/**
+ * Métadonnées publiques d'un modèle temporaire / promotionnel.
+ *
+ * Aucun champ sensible ou d'infrastructure (URL amont, clé API, en-têtes ou
+ * identifiant amont) ne figure ici : cet objet est exposé par `/api/models`.
+ */
+export type ChatModelPromo = {
+  /** Libellé court affiché sur le badge du sélecteur (ex. « Promo »). */
+  badgeLabel: string;
+  /** Horodatage ISO 8601 UTC de fin de disponibilité (exclusif). */
+  expiresAt: string;
+  /** Forfait minimal requis (`free`, `plus`, `pro`, `max`). */
+  minTier: CanonicalTier;
+  /** Horodatage ISO 8601 UTC de début de disponibilité (inclusif). */
+  startsAt: string;
 };
 
 /**
@@ -34,6 +53,7 @@ export type ChatModel = {
   maxContext?: number;
   maxOutput?: number;
   isFree?: boolean;
+  promo?: ChatModelPromo;
   architecture?: {
     modality?: string;
     input_modalities?: string[];

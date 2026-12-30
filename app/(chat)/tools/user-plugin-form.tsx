@@ -4,9 +4,6 @@ import { useRouter } from "next/navigation";
 import { useMemo, useState } from "react";
 import { toast } from "sonner";
 import { PageBackButton } from "@/components/chat/page-back-button";
-import { UserPluginAccountsPanel } from "@/components/plugins/user-plugin-accounts-panel";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
 import type { AgentMode } from "@/lib/agent/channel";
 import { PluginIcon } from "@/lib/plugins/core/icon";
 import type { UserPluginView } from "@/lib/plugins/core/user-plugin-input";
@@ -20,9 +17,13 @@ import {
   PluginUiEditor,
   toAppToolDeclarations,
 } from "./plugin-designer-sections";
+import {
+  UserPluginHttpSection,
+  UserPluginMcpSection,
+  UserPluginOauthSection,
+} from "./user-plugin-config-sections";
 import { UserPluginFormActions } from "./user-plugin-form-actions";
 import {
-  userPluginFieldClass as fieldClass,
   iconRefFromValue,
   initialDraftTools,
   initialIconString,
@@ -650,332 +651,66 @@ export function UserPluginForm({
       {/* Configuration technique */}
       {kind === "http" ? (
         <>
-          <div className="surface-card flex flex-col gap-3">
-            <h2 className="text-sm font-semibold text-foreground">
-              Connexion au service web
-            </h2>
-            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-              <label className="flex flex-col gap-1 text-sm">
-                URL HTTPS de base (optionnel)
-                <Input
-                  className={fieldClass}
-                  onChange={(event) => setUrl(event.target.value)}
-                  placeholder="https://api.exemple.com"
-                  type="url"
-                  value={url}
-                />
-              </label>
-              <label className="flex flex-col gap-1 text-sm">
-                Authentification
-                <select
-                  className={fieldClass}
-                  onChange={(event) =>
-                    setAuthType(
-                      event.target.value === "bearer" ||
-                        event.target.value === "custom_headers"
-                        ? event.target.value
-                        : "none"
-                    )
-                  }
-                  value={authType}
-                >
-                  <option value="none">Aucune (service public)</option>
-                  <option value="bearer">Jeton personnel (installateur)</option>
-                  <option value="custom_headers">En-tête personnalisé</option>
-                </select>
-              </label>
-            </div>
-            {authType === "custom_headers" ? (
-              <label className="flex flex-col gap-1 text-sm">
-                Nom de l&apos;en-tête attendu
-                <Input
-                  className={fieldClass}
-                  onChange={(event) => setHeaderName(event.target.value)}
-                  placeholder="X-Api-Key"
-                  value={headerName}
-                />
-              </label>
-            ) : null}
-            <label className="flex flex-col gap-1 text-sm">
-              Hôtes autorisés (séparés par des virgules, auto-déduit si vide)
-              <Input
-                className={fieldClass}
-                onChange={(event) => setHosts(event.target.value)}
-                placeholder="api.exemple.com"
-                value={hosts}
-              />
-            </label>
-            <div className="grid grid-cols-2 gap-3">
-              <label className="flex flex-col gap-1 text-sm">
-                Délai max (ms, ≤ 30 000)
-                <Input
-                  className={fieldClass}
-                  max={30_000}
-                  min={1000}
-                  onChange={(event) => setTimeoutMs(event.target.value)}
-                  type="number"
-                  value={timeoutMs}
-                />
-              </label>
-              <label className="flex flex-col gap-1 text-sm">
-                Plafond / min (≤ 60)
-                <Input
-                  className={fieldClass}
-                  max={60}
-                  min={1}
-                  onChange={(event) => setRateLimit(event.target.value)}
-                  type="number"
-                  value={rateLimit}
-                />
-              </label>
-            </div>
-          </div>
+          <UserPluginHttpSection
+            authType={authType}
+            headerName={headerName}
+            hosts={hosts}
+            onChangeAuthType={setAuthType}
+            onChangeHeaderName={setHeaderName}
+            onChangeHosts={setHosts}
+            onChangeRateLimit={setRateLimit}
+            onChangeTimeoutMs={setTimeoutMs}
+            onChangeUrl={setUrl}
+            rateLimit={rateLimit}
+            timeoutMs={timeoutMs}
+            url={url}
+          />
 
           <HttpToolsEditor onChange={setHttpTools} tools={httpTools} />
         </>
       ) : kind === "mcp" ? (
-        legacyTransport ? (
-          <p className="surface-muted text-sm">
-            Ce plugin historique utilise le transport {initial?.transport}. Le
-            nom, l&apos;icône, la version et l&apos;activation restent
-            modifiables.
-          </p>
-        ) : (
-          <div className="surface-card flex flex-col gap-3">
-            <h2 className="text-sm font-semibold text-foreground">
-              Configuration Serveur MCP
-            </h2>
-            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-              <label className="flex flex-col gap-1 text-sm">
-                Transport
-                <select
-                  className={fieldClass}
-                  onChange={(event) =>
-                    setTransport(event.target.value === "sse" ? "sse" : "http")
-                  }
-                  value={transport}
-                >
-                  <option value="http">HTTP</option>
-                  <option value="sse">SSE</option>
-                </select>
-              </label>
-              <label className="flex flex-col gap-1 text-sm">
-                Authentification
-                <select
-                  className={fieldClass}
-                  onChange={(event) =>
-                    setAuthType(
-                      event.target.value === "none" ||
-                        event.target.value === "custom_headers"
-                        ? event.target.value
-                        : "bearer"
-                    )
-                  }
-                  value={authType}
-                >
-                  <option value="none">Aucune</option>
-                  <option value="bearer">Jeton bearer</option>
-                  <option value="custom_headers">En-têtes</option>
-                </select>
-              </label>
-            </div>
-            <label className="flex flex-col gap-1 text-sm">
-              URL HTTPS
-              <Input
-                className={fieldClass}
-                onChange={(event) => setUrl(event.target.value)}
-                placeholder="https://mcp.exemple.com/sse"
-                value={url}
-              />
-            </label>
-            {authType === "bearer" ? (
-              <label className="flex flex-col gap-1 text-sm">
-                Jeton (reste strictement privé)
-                <Input
-                  className={fieldClass}
-                  onChange={(event) => setToken(event.target.value)}
-                  placeholder={
-                    initial?.hasSecret ? "Laisser vide pour conserver" : ""
-                  }
-                  type="password"
-                  value={token}
-                />
-              </label>
-            ) : null}
-            {authType === "custom_headers" ? (
-              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                <label className="flex flex-col gap-1 text-sm">
-                  Nom d&apos;en-tête
-                  <Input
-                    className={fieldClass}
-                    onChange={(event) => setHeaderName(event.target.value)}
-                    value={headerName}
-                  />
-                </label>
-                <label className="flex flex-col gap-1 text-sm">
-                  Valeur (reste strictement privée)
-                  <Input
-                    className={fieldClass}
-                    onChange={(event) => setHeaderValue(event.target.value)}
-                    type="password"
-                    value={headerValue}
-                  />
-                </label>
-              </div>
-            ) : null}
-            <label className="flex flex-col gap-1 text-sm">
-              Approbation
-              <select
-                className={fieldClass}
-                onChange={(event) => setRequireApproval(event.target.value)}
-                value={requireApproval}
-              >
-                <option value="write_only">Écritures seulement</option>
-                <option value="ask_permission">Toujours demander</option>
-                <option value="always_allow">Toujours autoriser</option>
-              </select>
-            </label>
-            <div className="grid grid-cols-2 gap-3">
-              <label className="flex flex-col gap-1 text-sm">
-                Délai (ms, ≤ 30 000)
-                <Input
-                  className={fieldClass}
-                  max={30_000}
-                  min={1000}
-                  onChange={(event) => setTimeoutMs(event.target.value)}
-                  type="number"
-                  value={timeoutMs}
-                />
-              </label>
-              <label className="flex flex-col gap-1 text-sm">
-                Plafond / min (≤ 60)
-                <Input
-                  className={fieldClass}
-                  max={60}
-                  min={1}
-                  onChange={(event) => setRateLimit(event.target.value)}
-                  type="number"
-                  value={rateLimit}
-                />
-              </label>
-            </div>
-          </div>
-        )
+        <UserPluginMcpSection
+          authType={authType}
+          headerName={headerName}
+          headerValue={headerValue}
+          initial={initial}
+          legacyTransport={legacyTransport}
+          onChangeAuthType={setAuthType}
+          onChangeHeaderName={setHeaderName}
+          onChangeHeaderValue={setHeaderValue}
+          onChangeRateLimit={setRateLimit}
+          onChangeRequireApproval={setRequireApproval}
+          onChangeTimeoutMs={setTimeoutMs}
+          onChangeToken={setToken}
+          onChangeTransport={setTransport}
+          onChangeUrl={setUrl}
+          rateLimit={rateLimit}
+          requireApproval={requireApproval}
+          timeoutMs={timeoutMs}
+          token={token}
+          transport={transport}
+          url={url}
+        />
       ) : (
-        <div className="surface-card flex flex-col gap-3">
-          <h2 className="text-sm font-semibold text-foreground">
-            Configuration OAuth 2.0
-          </h2>
-          <label className="flex flex-col gap-1 text-sm">
-            URL d&apos;autorisation
-            <Input
-              className={fieldClass}
-              onChange={(event) => setAuthorizeUrl(event.target.value)}
-              value={authorizeUrl}
-            />
-          </label>
-          <label className="flex flex-col gap-1 text-sm">
-            URL de jeton
-            <Input
-              className={fieldClass}
-              onChange={(event) => setTokenUrl(event.target.value)}
-              value={tokenUrl}
-            />
-          </label>
-          <label className="flex flex-col gap-1 text-sm">
-            URL d&apos;API
-            <Input
-              className={fieldClass}
-              onChange={(event) => setApiBaseUrl(event.target.value)}
-              value={apiBaseUrl}
-            />
-          </label>
-          <label className="flex flex-col gap-1 text-sm">
-            Identifiant client
-            <Input
-              className={fieldClass}
-              onChange={(event) => setClientId(event.target.value)}
-              value={clientId}
-            />
-          </label>
-          <label className="flex cursor-pointer items-start gap-2.5 rounded-xl border border-border/60 p-3 text-sm">
-            <input
-              checked={pkceEnabled}
-              className="mt-1 accent-foreground"
-              onChange={(event) => setPkceEnabled(event.target.checked)}
-              type="checkbox"
-            />
-            <span>
-              <span className="block font-medium">
-                Activer OAuth2 PKCE (S256)
-              </span>
-              <span className="block text-xs text-muted-foreground">
-                Recommandé pour les clients publics sans secret client.
-              </span>
-            </span>
-          </label>
-          <label className="flex flex-col gap-1 text-sm">
-            {pkceEnabled
-              ? "Secret client (optionnel avec PKCE, reste strictement privé)"
-              : "Secret client (reste strictement privé)"}
-            <Input
-              className={fieldClass}
-              onChange={(event) => setClientSecret(event.target.value)}
-              placeholder={
-                initial?.hasSecret
-                  ? "Laisser vide pour conserver"
-                  : pkceEnabled
-                    ? "Optionnel en mode PKCE"
-                    : ""
-              }
-              type="password"
-              value={clientSecret}
-            />
-          </label>
-          <label className="flex flex-col gap-1 text-sm">
-            Portées
-            <Input
-              className={fieldClass}
-              onChange={(event) => setScopes(event.target.value)}
-              value={scopes}
-            />
-          </label>
-          <label className="flex flex-col gap-1 text-sm">
-            Hôtes autorisés, séparés par des virgules
-            <Input
-              className={fieldClass}
-              onChange={(event) => setHosts(event.target.value)}
-              value={hosts}
-            />
-          </label>
-          {initial?.kind === "oauth" ? (
-            <UserPluginAccountsPanel
-              pkceEnabled={pkceEnabled}
-              pluginId={initial.id}
-              pluginName={initial.name}
-            />
-          ) : null}
-          {initial?.connected ? (
-            <p className="text-sm text-success">
-              Connecté
-              {initial.connectedAccount ? ` — ${initial.connectedAccount}` : ""}
-              .
-            </p>
-          ) : null}
-          {initial ? (
-            <Button
-              className="h-11 sm:h-9"
-              onClick={() => {
-                const suffix = pkceEnabled ? "?pkce=1" : "";
-                window.location.href = `/api/user-plugins/${initial.id}/connect${suffix}`;
-              }}
-              type="button"
-              variant="outline"
-            >
-              Connecter{pkceEnabled ? " (PKCE)" : ""}
-            </Button>
-          ) : null}
-        </div>
+        <UserPluginOauthSection
+          apiBaseUrl={apiBaseUrl}
+          authorizeUrl={authorizeUrl}
+          clientId={clientId}
+          clientSecret={clientSecret}
+          hosts={hosts}
+          initial={initial}
+          onChangeApiBaseUrl={setApiBaseUrl}
+          onChangeAuthorizeUrl={setAuthorizeUrl}
+          onChangeClientId={setClientId}
+          onChangeClientSecret={setClientSecret}
+          onChangeHosts={setHosts}
+          onChangePkceEnabled={setPkceEnabled}
+          onChangeScopes={setScopes}
+          onChangeTokenUrl={setTokenUrl}
+          pkceEnabled={pkceEnabled}
+          scopes={scopes}
+          tokenUrl={tokenUrl}
+        />
       )}
 
       {/* Interface optionnelle */}

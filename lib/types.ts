@@ -22,23 +22,29 @@ import type { codeExecution } from "./ai/tools/code-execution";
 import type { createDocument } from "./ai/tools/create-document";
 import type { cryptoTools } from "./ai/tools/crypto-tools";
 import type { currencyConverter } from "./ai/tools/currency-converter";
+import type { dataTableAnalyzer } from "./ai/tools/data-table-analyzer";
 import type { dateTime } from "./ai/tools/datetime";
+import type { designColorTools } from "./ai/tools/design-color-tools";
 import type { devToolbox } from "./ai/tools/dev-toolbox";
 import type { documentParser } from "./ai/tools/document-parser";
 import type { editDocument } from "./ai/tools/edit-document";
+import type { financeCalculator } from "./ai/tools/finance-calculator";
 import type { generateChart } from "./ai/tools/generate-chart";
 import type { generateDiagram } from "./ai/tools/generate-diagram";
 import type { getAccountUsage } from "./ai/tools/get-account-usage";
 import type { getUsageStatsTool } from "./ai/tools/get-usage-stats";
 import type { getWeather } from "./ai/tools/get-weather";
 import type { searchGithub } from "./ai/tools/github-search";
+import type { httpNetworkToolbox } from "./ai/tools/http-network-toolbox";
 import type { imageGenerate } from "./ai/tools/image-generate";
 import type { maiMusicTool } from "./ai/tools/mai-music";
+import type { markdownToolbox } from "./ai/tools/markdown-toolbox";
 import type { memory } from "./ai/tools/memory";
 import type { note } from "./ai/tools/note";
 import type { qrCodeGenerator } from "./ai/tools/qr-code-generator";
 import type { readUrl } from "./ai/tools/read-url";
 import type { requestSuggestions } from "./ai/tools/request-suggestions";
+import type { schemaFormatToolbox } from "./ai/tools/schema-format-toolbox";
 import type { unitFormatConverter } from "./ai/tools/unit-format-converter";
 import type { updateAccountProfile } from "./ai/tools/update-account-profile";
 import type { updateDocument } from "./ai/tools/update-document";
@@ -130,6 +136,12 @@ type getUsageStatsUiTool = InferUITool<ReturnType<typeof getUsageStatsTool>>;
 type maiMusicUiTool = InferUITool<ReturnType<typeof maiMusicTool>>;
 type unitFormatConverterUiTool = InferUITool<typeof unitFormatConverter>;
 type devToolboxUiTool = InferUITool<typeof devToolbox>;
+type dataTableAnalyzerUiTool = InferUITool<typeof dataTableAnalyzer>;
+type markdownToolboxUiTool = InferUITool<typeof markdownToolbox>;
+type httpNetworkToolboxUiTool = InferUITool<typeof httpNetworkToolbox>;
+type schemaFormatToolboxUiTool = InferUITool<typeof schemaFormatToolbox>;
+type designColorToolsUiTool = InferUITool<typeof designColorTools>;
+type financeCalculatorUiTool = InferUITool<typeof financeCalculator>;
 
 export type ChatTools = {
   getWeather: weatherTool;
@@ -166,6 +178,12 @@ export type ChatTools = {
   maiMusic: maiMusicUiTool;
   unitFormatConverter: unitFormatConverterUiTool;
   devToolbox: devToolboxUiTool;
+  dataTableAnalyzer: dataTableAnalyzerUiTool;
+  markdownToolbox: markdownToolboxUiTool;
+  httpNetworkToolbox: httpNetworkToolboxUiTool;
+  schemaFormatToolbox: schemaFormatToolboxUiTool;
+  designColorTools: designColorToolsUiTool;
+  financeCalculator: financeCalculatorUiTool;
 };
 
 export type WaitingStatusData = {

@@ -6,11 +6,8 @@ import { getAllDocs } from "@/lib/site/docs";
 import { getSearchIndex } from "@/lib/site/search-index";
 
 describe("Documentation du site, menu Plus et index de recherche", () => {
-  it("contient les guides essentiels (forfaits, installation, modèles, support, Tools) dans content/site-docs/documentation", () => {
-    const docsDir = path.resolve(
-      process.cwd(),
-      "content/site-docs/documentation"
-    );
+  it("contient les guides essentiels (forfaits, installation, modèles, support, Tools) dans lib/content/documentation", () => {
+    const docsDir = path.resolve(process.cwd(), "lib/content/documentation");
     expect(fs.existsSync(docsDir)).toBe(true);
 
     const expectedSlugs = [
@@ -79,5 +76,87 @@ describe("Documentation du site, menu Plus et index de recherche", () => {
         entry.href.includes("/docs?doc=forfaits-et-quotas")
       )
     ).toBe(true);
+  });
+
+  it("préserve le positionnement sticky de la barre latérale de Documentation (site.css sans overflow-x: hidden)", () => {
+    const siteCss = fs.readFileSync(
+      path.resolve(process.cwd(), "components/site/site.css"),
+      "utf8"
+    );
+    expect(siteCss).not.toMatch(/\.site-root\s*\{[^}]*overflow-x:\s*hidden/);
+    expect(siteCss).toMatch(/\.site-root\s*\{[^}]*overflow-x:\s*clip/);
+
+    const docsClient = fs.readFileSync(
+      path.resolve(process.cwd(), "app/(site)/site/docs/DocsClient.tsx"),
+      "utf8"
+    );
+    expect(docsClient).toContain("items-start");
+    expect(docsClient).toContain("lg:sticky");
+  });
+
+  it("élargit Actualités et Documentation, aligne partage/commentaires et maintient le sommaire sticky", () => {
+    const siteLayout = fs.readFileSync(
+      path.resolve(process.cwd(), "app/(site)/site/layout.tsx"),
+      "utf8"
+    );
+    expect(siteLayout).toContain("max-w-[90rem] 2xl:max-w-[100rem]");
+
+    const newsClient = fs.readFileSync(
+      path.resolve(process.cwd(), "app/(site)/site/news/NewsClient.tsx"),
+      "utf8"
+    );
+    expect(newsClient).not.toContain("max-w-6xl");
+
+    const articlePage = fs.readFileSync(
+      path.resolve(process.cwd(), "app/(site)/site/news/[slug]/page.tsx"),
+      "utf8"
+    );
+    expect(articlePage).not.toContain("max-w-6xl");
+    expect(articlePage).not.toContain("max-w-3xl");
+    expect(articlePage).toContain("lg:sticky");
+    expect(articlePage).toContain(
+      "lg:top-[calc(env(safe-area-inset-top,0px)+7.5rem)]"
+    );
+    expect(articlePage).toContain(
+      "lg:max-h-[calc(100dvh-env(safe-area-inset-top,0px)-8.5rem)]"
+    );
+    // Partage et commentaires doivent rester dans la colonne de l'article
+    // pour rester alignés et laisser la barre latérale sticky jusqu'en bas.
+    const articleCloseIdx = articlePage.indexOf("</article>");
+    const shareIdx = articlePage.indexOf("<ShareButtons");
+    const commentsIdx = articlePage.indexOf("<CommentSection");
+    const columnCloseIdx = articlePage.lastIndexOf("</div>\n      </div>");
+    expect(articleCloseIdx).toBeGreaterThan(0);
+    expect(shareIdx).toBeGreaterThan(articleCloseIdx);
+    expect(commentsIdx).toBeGreaterThan(shareIdx);
+    expect(columnCloseIdx).toBeGreaterThan(commentsIdx);
+
+    const articleToc = fs.readFileSync(
+      path.resolve(process.cwd(), "components/site/news/article-toc.tsx"),
+      "utf8"
+    );
+    expect(articleToc).toContain("overflow-y-auto");
+  });
+
+  it("remplace l'icône et le lien Twitter par X (XBrandIcon) dans les actualités et la communauté", () => {
+    const articleClient = fs.readFileSync(
+      path.resolve(
+        process.cwd(),
+        "app/(site)/site/news/[slug]/ArticleClient.tsx"
+      ),
+      "utf8"
+    );
+    expect(articleClient).toContain("XBrandIcon");
+    expect(articleClient).not.toContain("TwitterIcon");
+    expect(articleClient).toContain("https://x.com/intent/tweet");
+    expect(articleClient).not.toContain("twitter.com/intent/tweet");
+    expect(articleClient).not.toContain("Twitter/X");
+
+    const communitySection = fs.readFileSync(
+      path.resolve(process.cwd(), "components/site/home/community-section.tsx"),
+      "utf8"
+    );
+    expect(communitySection).toContain("XBrandIcon");
+    expect(communitySection).not.toContain("TwitterIcon");
   });
 });

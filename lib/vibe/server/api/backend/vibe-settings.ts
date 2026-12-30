@@ -163,7 +163,12 @@ export function registerVibeSettingsRoutes(
 
       return c.json({ logged: true, success: true });
     } catch (err: any) {
-      return c.json({ error: err.message, success: false });
+      // BUG-67 : retourner un vrai statut HTTP d'erreur au lieu de 200.
+      console.error("[Vibe Usage Log Error]:", err);
+      return c.json(
+        { error: err?.message || "Impossible d'enregistrer la consommation.", success: false },
+        500
+      );
     }
   };
 

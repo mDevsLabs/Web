@@ -17,6 +17,7 @@ import { RichContent, isRichHtml, htmlToPlainText } from '../../components/commo
 import { stripUrlsFromHtml } from '../../components/common/richTextUtils';
 import { sanitizeRichHtml } from '../../components/common/richSanitizer';
 import { MessageRichInput, MessageRichInputHandle } from '../../components/messages/MessageRichInput';
+import { REACTION_EMOJI_ICONS, REACTION_EMOJI_LABELS } from '../../components/messages/reaction-icons';
 import { REACTION_EMOJIS } from '../../components/messages/reactionEmojis';
 import { RenameConversationModal, ReportConversationModal, MessageInfoModal } from '../../components/messages/ConversationModals';
 import { CreateGroupModal, AddMembersModal } from '../../components/messages/GroupModals';
@@ -791,15 +792,26 @@ export function MessagesHeaderAndThread(props: any) {
                           } mb-2 p-1.5 rounded-2xl vibe-menu shadow-2xl flex flex-col gap-0.5 animate-fadeIn min-w-[210px]`}
                         >
                           <div className="flex items-center justify-between px-1.5 py-1">
-                            {REACTION_EMOJIS.map((emoji) => (
-                              <button
-                                key={emoji}
-                                onClick={() => handleToggleReaction(m, emoji)}
-                                className="p-1 rounded-lg hover:bg-zinc-200/60 dark:hover:bg-zinc-800/60 text-base transition-transform hover:scale-125"
-                              >
-                                {emoji}
-                              </button>
-                            ))}
+                            {REACTION_EMOJIS.map((emoji) => {
+                              const Icon = REACTION_EMOJI_ICONS[emoji];
+                              const label = REACTION_EMOJI_LABELS[emoji] ?? emoji;
+                              return (
+                                <button
+                                  key={emoji}
+                                  type="button"
+                                  aria-label={`Réagir : ${label}`}
+                                  title={label}
+                                  onClick={() => handleToggleReaction(m, emoji)}
+                                  className="p-1 rounded-lg hover:bg-zinc-200/60 dark:hover:bg-zinc-800/60 text-base transition-transform hover:scale-125"
+                                >
+                                  {Icon ? (
+                                    <Icon aria-hidden="true" className="size-4" />
+                                  ) : (
+                                    emoji
+                                  )}
+                                </button>
+                              );
+                            })}
                           </div>
                           <div className="w-full border-t border-zinc-200 dark:border-zinc-800 my-0.5" />
 
@@ -935,19 +947,29 @@ export function MessagesHeaderAndThread(props: any) {
                     {/* Réactions affichées sous la bulle */}
                     {Array.isArray((m as any).reactions) && (m as any).reactions.length > 0 && (
                       <div className="flex gap-1 mt-1">
-                        {(m as any).reactions.map((r: { emoji: string; count: number; mine: boolean }) => (
-                          <motion.button
-                            whileTap={animationsEnabled? { scale: 0.8 }: undefined}
-                            transition={{ type: 'spring', stiffness: 500, damping: 20 }}
-                            key={r.emoji}
-                            onClick={() => handleToggleReaction(m, r.emoji)}
-                            className={`vibe-chat-reaction-chip px-1.5 py-0.5 rounded-full text-[10px] border transition-colors ${animationsEnabled? 'animate-reactionPop': ''} ${
-                              r.mine? 'bg-zinc-500/20 border-zinc-400 text-zinc-600 dark:text-zinc-200': ''
-                            }`}
-                          >
-                            {r.emoji} {r.count}
-                          </motion.button>
-                        ))}
+                        {(m as any).reactions.map((r: { emoji: string; count: number; mine: boolean }) => {
+                          const Icon = REACTION_EMOJI_ICONS[r.emoji];
+                          return (
+                            <motion.button
+                              whileTap={animationsEnabled? { scale: 0.8 }: undefined}
+                              transition={{ type: 'spring', stiffness: 500, damping: 20 }}
+                              key={r.emoji}
+                              onClick={() => handleToggleReaction(m, r.emoji)}
+                              className={`vibe-chat-reaction-chip px-1.5 py-0.5 rounded-full text-[10px] border transition-colors ${animationsEnabled? 'animate-reactionPop': ''} ${
+                                r.mine? 'bg-zinc-500/20 border-zinc-400 text-zinc-600 dark:text-zinc-200': ''
+                              }`}
+                            >
+                              <span className="inline-flex items-center gap-1">
+                                {Icon ? (
+                                  <Icon aria-hidden="true" className="size-3" />
+                                ) : (
+                                  r.emoji
+                                )}
+                                {r.count}
+                              </span>
+                            </motion.button>
+                          );
+                        })}
                       </div>
                     )}
 

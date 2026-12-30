@@ -7,10 +7,9 @@ import { Service, type Endpoint } from "@mdevs/mai-client/effect/service"
 import { MaiCode, type SessionInfo } from "@mdevs/mai-client"
 import { Global } from "@mdevs/mai-util/global"
 import { noTimeoutFetch } from "@mdevs/mai-util/no-timeout-fetch"
-import { ClipboardProvider, useClipboard } from "./context/clipboard"
-import { LogProvider, type LogSink } from "./context/log"
-import { ExitProvider, useExit } from "./context/exit"
-import { EpilogueProvider } from "./context/epilogue"
+import { useClipboard } from "./context/clipboard"
+import { type LogSink } from "./context/log"
+import { useExit } from "./context/exit"
 import { epilogue, type SessionEpilogue } from "./util/presentation"
 import { Selection } from "./util/selection"
 import {
@@ -22,46 +21,21 @@ import {
   type CliRendererConfig,
   type ThemeMode,
 } from "@opentui/core"
-import { RouteProvider, useRoute } from "./context/route"
-import {
-  Switch,
-  Match,
-  createEffect,
-  createMemo,
-  ErrorBoundary,
-  createSignal,
-  onMount,
-  onCleanup,
-  batch,
-  Show,
-  on,
-} from "solid-js"
-import {
-  TuiLifecycleProvider,
-  TuiAppProvider,
-  TuiPathsProvider,
-  TuiStartupProvider,
-  TuiTerminalEnvironmentProvider,
-  useTuiApp,
-  useTuiStartup,
-  useTuiTerminalEnvironment,
-  type TuiApp,
-} from "./context/runtime"
-import { DialogProvider, useDialog } from "./ui/dialog"
-import { ErrorComponent } from "./component/error-component"
+import { useRoute } from "./context/route"
+import { Switch, Match, createEffect, createMemo, createSignal, onMount, onCleanup, batch, Show, on } from "solid-js"
+import { useTuiApp, useTuiStartup, useTuiTerminalEnvironment, type TuiApp } from "./context/runtime"
+import { useDialog } from "./ui/dialog"
 import { PluginRouteMissing } from "./component/plugin-route-missing"
-import { EditorContextProvider } from "./context/editor"
 import { useEvent } from "./context/event"
-import { ClientProvider, useClient } from "./context/client"
+import { useClient } from "./context/client"
 import { StartupLoading } from "./component/startup-loading"
 import { DevToolsBar } from "./component/devtools-bar"
 import { Reconnecting } from "./component/reconnecting"
 import { MigrationOverlay } from "./component/migration-overlay"
-import { DataProvider, useData } from "./context/data"
-import { SessionTabsProvider, useSessionTabs } from "./context/session-tabs"
-import { LocationProvider, useLocation } from "./context/location"
-import { LocalProvider, useLocal } from "./context/local"
-import { PermissionProvider } from "./context/permission"
+import { useData } from "./context/data"
+import { useSessionTabs } from "./context/session-tabs"
+import { useLocation } from "./context/location"
+import { useLocal } from "./context/local"
 import { useConnected } from "./component/use-connected"
 import { moveOpenSession } from "./component/dialog-open"
 import { SessionTabs } from "./component/session-tabs"
@@ -69,107 +43,37 @@ import { clampSessionTabsWidth, sessionTabsFitVertically, SESSION_SIDEBAR_WIDTH 
 import { createPaneResize } from "./ui/pane-resize"
 import { PaneResizeHandle } from "./ui/pane-resize-handle"
 import { clickedLink } from "./ui/link"
-import { ThemeErrorToast } from "./component/theme-error-toast"
-import { createThemeSource, ThemeProvider, useTheme, useThemes } from "./context/theme"
+import { useTheme, useThemes } from "./context/theme"
 import { Home } from "./routes/home"
-import { PromptHistoryProvider } from "./prompt/history"
-import { FrecencyProvider } from "./prompt/frecency"
-import { PromptStashProvider } from "./prompt/stash"
-import { Toast, ToastProvider, useToast } from "./ui/toast"
+import { Toast, useToast } from "./ui/toast"
 import { isFallbackTitle } from "@mdevs/mai-util/session-title-fallback"
 import * as Model from "./util/model"
-import { ArgsProvider, useArgs, type Args } from "./context/args"
+import { useArgs, type Args } from "./context/args"
 import { openUrl } from "@mdevs/mai-util/open"
-import { PromptRefProvider, usePromptRef } from "./context/prompt"
-import { Config, ConfigProvider, useConfig } from "./config"
-import { UpdateNotificationProvider, useUpdateNotification, type UpdateSource } from "./context/update-notification"
-import { PluginProvider, usePlugin, type PackageSource } from "./plugin/context"
+import { usePromptRef } from "./context/prompt"
+import { Config, useConfig } from "./config"
+import { useUpdateNotification, type UpdateSource } from "./context/update-notification"
+import { usePlugin, type PackageSource } from "./plugin/context"
 import { localPluginDirectories } from "./plugin/discovery"
 import { PluginRoute, Slot } from "./plugin/render"
 import { Keymap } from "./context/keymap"
 
 import { destroyRenderer, setTerminalTitle } from "./util/renderer"
 import { cliErrorMessage, errorFormat } from "./util/error"
-import { AttentionProvider } from "./context/attention"
-import { StorageProvider, useStorage } from "./context/storage"
-import { SessionTerminalsProvider } from "./context/session-terminals"
-import { ClientMcp } from "./context/client-mcp"
-import { PanelProvider, usePanel } from "./context/panel"
-import { MediaHost, MediaProvider, useMedia } from "./context/media"
+import { useStorage } from "./context/storage"
+import { usePanel } from "./context/panel"
+import { MediaHost, useMedia } from "./context/media"
 import { SessionFrame } from "./component/session-frame"
 import { createTuiClipboard } from "./clipboard"
 
-// Stopped while the media viewer is open: it shows one session's media, over that session.
 import { createAppCommands } from "./app-commands"
-
-const appGlobalBindingCommands = ["session.list", "session.new", "open.menu"] as const
-
-const sessionTabBindingCommands = [
-  "session.tab.next",
-  "session.tab.previous",
-  "session.tab.next_unread",
-  "session.tab.previous_unread",
-  "session.tab.close",
-  "session.tab.reopen",
-  "session.tab.select.1",
-  "session.tab.select.2",
-  "session.tab.select.3",
-  "session.tab.select.4",
-  "session.tab.select.5",
-  "session.tab.select.6",
-  "session.tab.select.7",
-  "session.tab.select.8",
-  "session.tab.select.9",
-  "session.tab.select.10",
-] as const
-
-const pinnedSessionBindingCommands = [
-  "session.quick_switch.1",
-  "session.quick_switch.2",
-  "session.quick_switch.3",
-  "session.quick_switch.4",
-  "session.quick_switch.5",
-  "session.quick_switch.6",
-  "session.quick_switch.7",
-  "session.quick_switch.8",
-  "session.quick_switch.9",
-] as const
-
-const appBindingCommands = [
-  "command.palette.show",
-  "model.list",
-  "model.cycle_recent",
-  "model.cycle_recent_reverse",
-  "model.cycle_favorite",
-  "model.cycle_favorite_reverse",
-  "agent.list",
-  "mcp.list",
-  "usage.show",
-  "agent.cycle",
-  "agent.cycle.reverse",
-  "variant.cycle",
-  "variant.list",
-  "provider.connect",
-  "mai.settings",
-  "mai.status",
-  "mai.update",
-  "service.restart",
-  "location.reload",
-  "mai.debug",
-  "theme.switch",
-  "theme.switch_mode",
-  "theme.mode.lock",
-  "help.show",
-  "docs.open",
-  "diff.open",
-  "app.debug",
-  "app.console",
-  "terminal.title.toggle",
-  "app.toggle.animations",
-  "app.toggle.file_context",
-  "app.toggle.diffwrap",
-  "app.toggle.paste_summary",
-] as const
+import {
+  TuiAppProviders,
+  appBindingCommands,
+  appGlobalBindingCommands,
+  pinnedSessionBindingCommands,
+  sessionTabBindingCommands,
+} from "./app-providers"
 
 export type TuiInput = {
   app: TuiApp
@@ -320,153 +224,34 @@ export const run = Effect.fn("Tui.run")(function* (input: TuiInput) {
 
         await render(() => {
           return (
-            <LogProvider log={log}>
-              <ExitProvider
-                exit={(reason, opts) => {
-                  if (renderer.isDestroyed) return
-                  exit.reason = reason
-                  if (opts?.restart) exit.restart = true
-                  destroyRenderer(renderer)
-                }}
-              >
-                <EpilogueProvider
-                  value={{
-                    session: (value) => (exit.session = value),
-                    updatedVersion: (version) => (exit.updatedVersion = version),
-                  }}
-                >
-                  <TuiAppProvider value={input.app}>
-                    <ErrorBoundary
-                      fallback={(error, reset) => (
-                        <ClipboardProvider value={clipboard}>
-                          <ErrorComponent error={error} reset={reset} mode={mode} />
-                        </ClipboardProvider>
-                      )}
-                    >
-                      <TuiPathsProvider
-                        value={{
-                          cwd: process.cwd(),
-                          home: global.home,
-                          state: global.state,
-                          worktree: global.data + "/worktree",
-                        }}
-                      >
-                        <StorageProvider serverKey={input.server.storageKey}>
-                          <TuiLifecycleProvider
-                            value={{
-                              add(finalizer) {
-                                finalizers.add(finalizer)
-                                return () => finalizers.delete(finalizer)
-                              },
-                            }}
-                          >
-                            <TuiTerminalEnvironmentProvider
-                              value={{
-                                platform: process.platform,
-                                variables: input.environment,
-                                localServer: input.server.local,
-                              }}
-                            >
-                              <TuiStartupProvider
-                                value={{
-                                  initialRoute: process.env.MAI_CODE_STORY
-                                    ? {
-                                        type: "plugin",
-                                        id: "mai.storybook",
-                                        name: "storybook",
-                                        // MAI_CODE_STORY=1 opens the index; any other value opens that story.
-                                        data:
-                                          process.env.MAI_CODE_STORY === "1"
-                                            ? undefined
-                                            : { story: process.env.MAI_CODE_STORY },
-                                      }
-                                    : process.env.MAI_CODE_ROUTE
-                                      ? JSON.parse(process.env.MAI_CODE_ROUTE)
-                                      : undefined,
-                                  skipInitialLoading: Boolean(process.env.MAI_CODE_FAST_BOOT),
-                                }}
-                              >
-                                <ClipboardProvider value={clipboard}>
-                                  <ArgsProvider {...input.args}>
-                                    <ConfigProvider
-                                      config={config}
-                                      service={input.config}
-                                      options={{ terminalSuspend: process.platform !== "win32" }}
-                                    >
-                                      <Keymap.Provider>
-                                        <ToastProvider>
-                                          <RouteProvider>
-                                            <ClientProvider
-                                              api={api}
-                                              url={input.server.endpoint.url}
-                                              headers={headers}
-                                              service={service}
-                                              reconnectDelay={input.reconnectDelay}
-                                            >
-                                              <PermissionProvider>
-                                                <DataProvider directory={directory}>
-                                                  <LocationProvider>
-                                                    <SessionTabsProvider>
-                                                      <SessionTerminalsProvider>
-                                                        <ThemeProvider
-                                                          mode={mode}
-                                                          source={createThemeSource(global.config)}
-                                                        >
-                                                          <ThemeErrorToast />
-                                                          <ClientMcp />
-                                                          <LocalProvider>
-                                                            <PromptStashProvider>
-                                                              <DialogProvider>
-                                                                <FrecencyProvider>
-                                                                  <PromptHistoryProvider>
-                                                                    <PromptRefProvider>
-                                                                      <EditorContextProvider>
-                                                                        <AttentionProvider>
-                                                                          <UpdateNotificationProvider
-                                                                            updater={input.updater}
-                                                                          >
-                                                                            <PanelProvider>
-                                                                              <MediaProvider directory={mediaDirectory}>
-                                                                                <PluginProvider
-                                                                                  packages={input.packages}
-                                                                                  directories={pluginDirectories}
-                                                                                >
-                                                                                  <App />
-                                                                                </PluginProvider>
-                                                                              </MediaProvider>
-                                                                            </PanelProvider>
-                                                                          </UpdateNotificationProvider>
-                                                                        </AttentionProvider>
-                                                                      </EditorContextProvider>
-                                                                    </PromptRefProvider>
-                                                                  </PromptHistoryProvider>
-                                                                </FrecencyProvider>
-                                                              </DialogProvider>
-                                                            </PromptStashProvider>
-                                                          </LocalProvider>
-                                                        </ThemeProvider>
-                                                      </SessionTerminalsProvider>
-                                                    </SessionTabsProvider>
-                                                  </LocationProvider>
-                                                </DataProvider>
-                                              </PermissionProvider>
-                                            </ClientProvider>
-                                          </RouteProvider>
-                                        </ToastProvider>
-                                      </Keymap.Provider>
-                                    </ConfigProvider>
-                                  </ArgsProvider>
-                                </ClipboardProvider>
-                              </TuiStartupProvider>
-                            </TuiTerminalEnvironmentProvider>
-                          </TuiLifecycleProvider>
-                        </StorageProvider>
-                      </TuiPathsProvider>
-                    </ErrorBoundary>
-                  </TuiAppProvider>
-                </EpilogueProvider>
-              </ExitProvider>
-            </LogProvider>
+            <TuiAppProviders
+              log={log}
+              renderer={renderer}
+              exit={exit}
+              app={input.app}
+              clipboard={clipboard}
+              mode={mode}
+              global={global}
+              storageKey={input.server.storageKey}
+              finalizers={finalizers}
+              environment={input.environment}
+              localServer={input.server.local}
+              args={input.args}
+              config={config}
+              configService={input.config}
+              api={api}
+              url={input.server.endpoint.url}
+              headers={headers}
+              service={service}
+              reconnectDelay={input.reconnectDelay}
+              directory={directory}
+              updater={input.updater}
+              mediaDirectory={mediaDirectory}
+              packages={input.packages}
+              pluginDirectories={pluginDirectories}
+            >
+              <App />
+            </TuiAppProviders>
           )
         }, renderer)
         if (handoff) {

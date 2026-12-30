@@ -1,0 +1,65 @@
+{
+  "author": "mAI",
+  "category": "data",
+  "description": "Portail ouvert de l'État français (data.gouv.fr) et API Géo (INSEE) sans clé API : recherche de jeux de données publics, ressources téléchargeables, communes, départements et régions.",
+  "icon": {
+    "name": "Landmark",
+    "type": "lucide"
+  },
+  "id": "data-gouv-geo",
+  "name": "data.gouv & Géo API",
+  "permissions": {
+    "network": "read-only",
+    "readsUserData": false,
+    "requiresApproval": false,
+    "writesUserData": false
+  },
+  "tags": [
+    "data.gouv",
+    "open data",
+    "france",
+    "communes",
+    "départements",
+    "régions",
+    "insee",
+    "public"
+  ],
+  "tools": [
+    {
+      "description": "Recherche des jeux de données publics sur data.gouv.fr (producteur, licence, formats et date de mise à jour).",
+      "effect": "read",
+      "id": "searchDataGouvDatasets",
+      "label": "Chercher sur data.gouv.fr",
+      "systemHint": "searchDataGouvDatasets (identifie les jeux de données publics français, leurs formats et producteurs)"
+    },
+    {
+      "description": "Consulte la fiche détaillée et les ressources téléchargeables d'un jeu de données data.gouv.fr.",
+      "effect": "read",
+      "id": "getDataGouvDataset",
+      "label": "Fiche jeu data.gouv.fr",
+      "systemHint": "getDataGouvDataset (affiche la licence, la description et les ressources bornées d'un dataset par id ou slug)"
+    },
+    {
+      "description": "Recherche des communes françaises par nom, code postal, département, région ou coordonnées GPS via geo.api.gouv.fr.",
+      "effect": "read",
+      "id": "searchFrenchCommunes",
+      "label": "Chercher une commune",
+      "systemHint": "searchFrenchCommunes (retourne code INSEE, codes postaux, population et centre géographique)"
+    },
+    {
+      "description": "Consulte la fiche complète d'une commune française à partir de son code INSEE.",
+      "effect": "read",
+      "id": "getFrenchCommune",
+      "label": "Fiche commune (INSEE)",
+      "systemHint": "getFrenchCommune (inclut EPCI, SIREN, surface, population et rattachement département/région)"
+    },
+    {
+      "description": "Liste les régions, les départements (tous ou d'une région) ou les principales communes d'un département.",
+      "effect": "read",
+      "id": "listFrenchTerritories",
+      "label": "Régions & départements",
+      "systemHint": "listFrenchTerritories (utile pour obtenir les codes officiels région/département avant d'affiner une requête)"
+    }
+  ],
+  "version": "1.0.0"
+}

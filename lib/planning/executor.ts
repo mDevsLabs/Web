@@ -71,9 +71,10 @@ import { generateUUID } from "@/lib/utils";
 
 export type { PlanningRecurrence };
 
+import { estimateQuotaReservationTokens } from "@/lib/chat/quota-estimate";
 import {
-  checkPlanningWeeklyQuota,
   isAbortDeadlineError,
+  reservePlanningWeeklyQuota,
 } from "./executor/quota";
 
 export { type PlanningTickReport, runPlanningTick } from "./executor/tick";
@@ -99,8 +100,15 @@ export async function executeScheduledMessage(
     };
   }
 
-  // Quota épuisé ou base de quotas illisible : on DIFFÈRE en fail-closed.
-  const quotaCheck = await checkPlanningWeeklyQuota(item.userId);
+  // Quota épuisé ou base de quotas illisible : réservation atomique fail-closed (BUG-03).
+  const quotaCheck = await reservePlanningWeeklyQuota(
+    item.userId,
+    estimateQuotaReservationTokens({
+      modelMaxOutput: 8192,
+      prompt: item.prompt,
+      systemPrompt: item.customInstructions ?? null,
+    })
+  );
   if (!quotaCheck.allowed) {
     await releaseScheduledMessageClaim({ id: item.id });
     console.warn(
@@ -115,6 +123,7 @@ export async function executeScheduledMessage(
     return { deferred: true, status: quotaCheck.reason };
   }
   const userTier = quotaCheck.tier;
+  const quotaReservation = quotaCheck.reservation;
 
   try {
     const userId = item.userId;
@@ -154,12 +163,21 @@ export async function executeScheduledMessage(
           chatId: existingChat.id,
         });
         if (security) {
+          const reason =
+            "Conversation sécurisée : déverrouillez-la ou retirez son PIN pour reprendre la planification.";
           await setScheduledMessageStatus({
             id: item.id,
-            lastError:
-              "Conversation sécurisée : déverrouillez-la ou retirez son PIN pour reprendre la planification.",
+            lastError: reason,
             status: "failed",
           });
+          await createNotification({
+            body: `Échec de la tâche planifiée « ${item.title} » : ${reason}`,
+            dedupeKey: `planning:err:${item.id}:${new Date(item.scheduledAt).toISOString()}`,
+            link: "/planning",
+            title: "Échec d'une tâche planifiée",
+            type: "planning_task_failed",
+            userId,
+          }).catch(() => {});
           console.warn(
             JSON.stringify({
               chatId: existingChat.id,
@@ -185,6 +203,14 @@ export async function executeScheduledMessage(
           lastError: briefing.message,
           status: "failed",
         });
+        await createNotification({
+          body: `Échec du briefing planifié « ${item.title} » : ${briefing.message.slice(0, 140)}`,
+          dedupeKey: `planning:err:${item.id}:${new Date(item.scheduledAt).toISOString()}`,
+          link: "/planning",
+          title: "Échec d'une tâche planifiée",
+          type: "planning_task_failed",
+          userId,
+        }).catch(() => {});
         return { error: briefing.message, status: "failed", success: false };
       }
       await setScheduledMessageStatus({
@@ -478,11 +504,15 @@ export async function executeScheduledMessage(
     const enabledPluginIds =
       toolMode === "none"
         ? []
-        : pluginInstallations.flatMap((installation) => {
-            if (!installation.isEnabled) return [];
-            const plugin = getPluginManifest(installation.pluginId);
-            return plugin ? [plugin.id] : [];
-          });
+        : [
+            ...new Set(
+              pluginInstallations.flatMap((installation) => {
+                if (!installation.isEnabled) return [];
+                const plugin = getPluginManifest(installation.pluginId);
+                return plugin ? [plugin.id] : [];
+              })
+            ),
+          ];
     // La planification n'est pas un canal interactif: `createPluginTools` n'y
     // sert que la lecture des connecteurs. Une écriture planifiée relève de
     // l'Agent, seule voie où le moteur de permissions peut la soumettre à
@@ -690,7 +720,7 @@ export async function executeScheduledMessage(
     });
 
     if (totalTokens > 0) {
-      await recordTokenUsage({
+      const debit = await recordTokenUsage({
         // La planification crée sa conversation cible avant l'appel: le lien
         // est donc disponible, contrairement à une exécution qui débiterait
         // avant la persistance du chat.
@@ -703,9 +733,18 @@ export async function executeScheduledMessage(
         model: effectiveModel,
         outputTokens,
         reasoningTokens,
+        reservedTokens: quotaReservation.reservedTokens,
         totalTokens,
         userId,
+        weekStart: quotaReservation.weekStart,
       });
+      if (debit && debit.ok === false) {
+        quotaReservation.markUnreconciled?.();
+      } else {
+        quotaReservation.markCommitted();
+      }
+    } else {
+      await quotaReservation.release();
     }
 
     if (outcome.status === "failed") {
@@ -716,10 +755,11 @@ export async function executeScheduledMessage(
         status: "failed",
       });
       await createNotification({
-        body: `Échec de l'envoi planifié « ${item.title}»: ${outcome.lastError}`,
+        body: `Échec de la tâche planifiée « ${item.title} » : ${outcome.lastError}`,
+        dedupeKey: `planning:err:${item.id}:${new Date(item.scheduledAt).toISOString()}`,
         link: `/chat/${targetChatId}`,
-        title: " Échec du message planifié",
-        type: "ai_response",
+        title: "Échec d'une tâche planifiée",
+        type: "planning_task_failed",
         userId,
       }).catch(() => {});
       return {
@@ -776,26 +816,29 @@ export async function executeScheduledMessage(
       }
     }
 
-    // Notification in-app
+    // Notification in-app (+ Web Push si activé) via le type dédié Planning.
     const recurrenceLabel: Record<string, string> = {
-      daily: "quotidien",
-      monthly: "mensuel",
+      daily: "quotidienne",
+      hourly: "horaire",
+      monthly: "mensuelle",
       none: "",
       weekly: "hebdomadaire",
     };
+    const recWord = recurrenceLabel[recurrence] ?? recurrence;
     const recurrenceText =
       recurrence === "none"
         ? ""
         : wakeScheduled === false
-          ? ` Prochaine exécution (${recurrenceLabel[recurrence]}) enregistrée.`
-          : ` Prochaine exécution automatique (${recurrenceLabel[recurrence]}) reprogrammée.`;
+          ? ` Prochaine exécution (${recWord}) enregistrée.`
+          : ` Prochaine exécution automatique (${recWord}) reprogrammée.`;
     await createNotification({
       body:
-        `Votre message planifié « ${item.title}» a été exécuté avec succès.` +
+        `Votre tâche planifiée « ${item.title} » s'est exécutée avec succès.` +
         recurrenceText,
+      dedupeKey: `planning:ok:${item.id}:${new Date(item.scheduledAt).toISOString()}`,
       link: `/chat/${targetChatId}`,
-      title: " Message planifié exécuté",
-      type: "ai_response",
+      title: "Tâche planifiée exécutée",
+      type: "planning_task_completed",
       userId,
     }).catch(() => {});
 
@@ -828,13 +871,18 @@ export async function executeScheduledMessage(
     });
 
     await createNotification({
-      body: `Échec de l'envoi planifié « ${item.title}»: ${errorMsg.slice(0, 100)}`,
+      body: `Échec de la tâche planifiée « ${item.title} » : ${errorMsg.slice(0, 140)}`,
+      dedupeKey: `planning:err:${item.id}:${new Date(item.scheduledAt).toISOString()}`,
       link: "/planning",
-      title: " Échec du message planifié",
-      type: "ai_response",
+      title: "Échec d'une tâche planifiée",
+      type: "planning_task_failed",
       userId: item.userId,
     }).catch(() => {});
 
     throw error;
+  } finally {
+    await quotaReservation.release().catch((relErr) => {
+      console.error("[planning/executor] Libération quota impossible:", relErr);
+    });
   }
 }

@@ -28,18 +28,45 @@ export const PtyHandler = HttpApiBuilder.group(Api, "server.pty", (handlers) =>
     const tickets = yield* PtyTicket.Service
     const cors = yield* CorsConfig
     const auth = yield* ServerAuth.Config
+    // SEC-61 : isolation par propriétaire (session/appareil) sur chaque PTY.
+    const ptyOwners = new Map<string, string>()
+    const callerKey = (request: HttpServerRequest.HttpServerRequest) => {
+      const raw = request.headers.authorization ?? "anonymous"
+      return `${raw.slice(0, 12)}:${raw.length}:${raw.slice(-8)}`
+    }
+    const isOwner = (ptyID: string, request: HttpServerRequest.HttpServerRequest) => {
+      const owner = ptyOwners.get(ptyID)
+      return !owner || owner === callerKey(request)
+    }
+    const assertOwner = (ptyID: string, request: HttpServerRequest.HttpServerRequest) => {
+      if (!isOwner(ptyID, request)) {
+        return Effect.fail(new ForbiddenError({ message: "Ce terminal appartient à un autre appareil ou session." }))
+      }
+      return Effect.void
+    }
 
     return handlers
       .handle(
         "pty.list",
         Effect.fnUntraced(function* () {
+          const request = yield* HttpServerRequest.HttpServerRequest
+          const caller = callerKey(request)
           const pty = yield* Pty.Service
-          return yield* response(pty.list())
+          const all = yield* pty.list()
+          return yield* response(
+            Effect.succeed(
+              all.filter((item) => {
+                const owner = ptyOwners.get(item.id)
+                return !owner || owner === caller
+              }),
+            ),
+          )
         }),
       )
       .handle(
         "pty.create",
         Effect.fnUntraced(function* (ctx) {
+          const request = yield* HttpServerRequest.HttpServerRequest
           const pty = yield* Pty.Service
           const location = yield* Location.Service
           return yield* response(
@@ -49,6 +76,7 @@ export const PtyHandler = HttpApiBuilder.group(Api, "server.pty", (handlers) =>
                 cwd: ctx.payload.cwd || location.directory,
               })
               .pipe(
+                Effect.tap((created) => Effect.sync(() => void ptyOwners.set(created.id, callerKey(request)))),
                 Effect.mapError((error) => new ServiceUnavailableError({ message: error.message, service: "pty" })),
               ),
           )
@@ -57,6 +85,8 @@ export const PtyHandler = HttpApiBuilder.group(Api, "server.pty", (handlers) =>
       .handle(
         "pty.get",
         Effect.fnUntraced(function* (ctx) {
+          const request = yield* HttpServerRequest.HttpServerRequest
+          if (!isOwner(ctx.params.ptyID, request)) return yield* notFound(ctx.params.ptyID)
           const pty = yield* Pty.Service
           return yield* response(
             pty.get(ctx.params.ptyID).pipe(Effect.catchTag("Pty.NotFoundError", () => notFound(ctx.params.ptyID))),
@@ -66,6 +96,8 @@ export const PtyHandler = HttpApiBuilder.group(Api, "server.pty", (handlers) =>
       .handle(
         "pty.update",
         Effect.fnUntraced(function* (ctx) {
+          const request = yield* HttpServerRequest.HttpServerRequest
+          if (!isOwner(ctx.params.ptyID, request)) return yield* notFound(ctx.params.ptyID)
           const pty = yield* Pty.Service
           return yield* response(
             pty
@@ -77,10 +109,13 @@ export const PtyHandler = HttpApiBuilder.group(Api, "server.pty", (handlers) =>
       .handle(
         "pty.remove",
         Effect.fnUntraced(function* (ctx) {
+          const request = yield* HttpServerRequest.HttpServerRequest
+          if (!isOwner(ctx.params.ptyID, request)) return yield* notFound(ctx.params.ptyID)
           const pty = yield* Pty.Service
           yield* pty
             .remove(ctx.params.ptyID)
             .pipe(Effect.catchTag("Pty.NotFoundError", () => notFound(ctx.params.ptyID)))
+          ptyOwners.delete(ctx.params.ptyID)
           return HttpApiSchema.NoContent.make()
         }),
       )
@@ -95,6 +130,7 @@ export const PtyHandler = HttpApiBuilder.group(Api, "server.pty", (handlers) =>
             !isAllowedRequestOrigin(request.headers.origin, request.headers.host, cors)
           )
             return yield* new ForbiddenError({ message: "Invalid PTY connect token request" })
+          yield* assertOwner(ctx.params.ptyID, request)
           const pty = yield* Pty.Service
           const location = yield* Location.Service
           yield* pty.get(ctx.params.ptyID).pipe(Effect.catchTag("Pty.NotFoundError", () => notFound(ctx.params.ptyID)))

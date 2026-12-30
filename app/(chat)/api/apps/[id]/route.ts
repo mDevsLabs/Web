@@ -6,6 +6,7 @@ import {
   logError,
   zodIssuesMessage,
 } from "@/lib/api/error-response";
+import { enforceApiRateLimit } from "@/lib/api/rate-limit";
 import { requireUser, unauthorizedResponse } from "@/lib/auth/require-user";
 import { getDb } from "@/lib/db/queries/connection";
 import { maiApp } from "@/lib/db/schema";
@@ -61,6 +62,14 @@ export async function PATCH(
   if (!session) {
     return unauthorizedResponse();
   }
+  const limited = await enforceApiRateLimit({
+    action: "apps_write",
+    request,
+    userId: session.userId,
+  });
+  if (limited) {
+    return limited;
+  }
   const { id } = await params;
   try {
     const bodyResult = await readBoundedJsonBody(
@@ -108,6 +117,14 @@ export async function DELETE(
   const session = await requireUser();
   if (!session) {
     return unauthorizedResponse();
+  }
+  const limited = await enforceApiRateLimit({
+    action: "apps_write",
+    request,
+    userId: session.userId,
+  });
+  if (limited) {
+    return limited;
   }
   const { id } = await params;
   try {

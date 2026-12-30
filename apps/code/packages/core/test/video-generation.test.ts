@@ -2,7 +2,7 @@ import path from "node:path"
 import { expect, test } from "bun:test"
 import { Duration, Effect, Fiber, Layer, Stream } from "effect"
 import { TestClock } from "effect/testing"
-import type { VideoStatus } from "@mdevs/mai-ai/effect"
+import type { JobStatus } from "@mdevs/mai-ai/effect"
 import { Database } from "@mdevs/mai-core/database/database"
 import { AppNodeBuilder } from "@mdevs/mai-core/effect/app-node-builder"
 import { Watcher } from "@mdevs/mai-core/filesystem/watcher"
@@ -32,7 +32,7 @@ const mp4 = Uint8Array.from([0, 0, 0, 0x14, ...new TextEncoder().encode("ftypmp4
 /** A provider the test drives: each submission gets the next remote ID, whose status the test sets. */
 const provider = () => ({
   submitted: 0,
-  status: new Map<string, VideoStatus>(),
+  status: new Map<string, JobStatus>(),
   refused: new Map<string, Generate.ProviderRequestError>(),
   downloads: [] as string[],
   cancelled: [] as string[],

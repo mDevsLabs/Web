@@ -14,6 +14,7 @@ import { toast } from "sonner";
 import useSWR, { useSWRConfig } from "swr";
 import { unstable_serialize } from "swr/infinite";
 import { useChatVisibility } from "@/hooks/use-chat-visibility";
+import { getChatHistoryPaginationKey } from "@/lib/chat/history-pagination";
 import type { Chat } from "@/lib/db/schema";
 import {
   DropdownMenu,
@@ -41,7 +42,6 @@ import {
   TrashIcon,
 } from "./icons";
 import { ProjectIcon } from "./project-icon";
-import { getChatHistoryPaginationKey } from "./sidebar-history";
 
 const PureChatItem = ({
   chat,

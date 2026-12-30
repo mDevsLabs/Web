@@ -1,7 +1,7 @@
 export * as SessionRunnerModel from "./model.js"
 
 import { makeLocationNode } from "@mdevs/mai-util/effect/app-node"
-import type { LanguageModel } from "@mdevs/mai-ai/effect"
+import type { Model as AIModel } from "@mdevs/mai-ai/effect"
 import { Model } from "@mdevs/mai-schema/model"
 import { Context, Effect, Layer, Schema } from "effect"
 import type { SessionRequestKind } from "@mdevs/mai-plugin/effect/session"
@@ -56,9 +56,13 @@ export interface Interface {
 
 export class Service extends Context.Service<Service, Interface>()("@mdevs/mai-SessionRunnerModel") {}
 
+/** Per pre-hook route (provider/model/baseURL), so state learned on one Session is shared by every Session on it. */
+export const routeKey = (resolved: Resolved) =>
+  `${resolved.ref.providerID}/${resolved.ref.id}/${typeof resolved.model.api.baseURL === "string" ? resolved.model.api.baseURL : ""}`
+
 /** Builds a Resolved whose catalog identity mirrors the route model. Test or embedding seam. */
 export const resolved = (
-  model: LanguageModel,
+  model: AIModel,
   options: {
     readonly capabilities: Model.Capabilities
     readonly variant?: Model.VariantID

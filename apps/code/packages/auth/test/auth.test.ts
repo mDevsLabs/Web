@@ -57,9 +57,20 @@ describe("@mdevs/mai-auth", () => {
     expect(getMaiCodeApiBase({})).toBe(DEFAULT_MAI_CODE_API_BASE)
     expect(getMaiCodeApiV1Base({})).toBe(`${DEFAULT_MAI_CODE_API_BASE}/v1`)
     expect(getMaiCodeApiBase({ MAI_CODE_API_BASE: "https://mai.example.test/api/code/" })).toBe(
-      "https://mai.example.test/api/code",
+      DEFAULT_MAI_CODE_API_BASE,
     )
-    expect(getMaiCodeApiBase({ MAI_API_BASE: "https://mai.example.test" })).toBe("https://mai.example.test/api/code")
+    expect(
+      getMaiCodeApiBase({
+        MAI_CODE_API_BASE: "https://mai.example.test/api/code/",
+        MAI_CODE_ALLOW_CUSTOM_API_ORIGIN: "1",
+      }),
+    ).toBe("https://mai.example.test/api/code")
+    expect(
+      getMaiCodeApiBase({
+        MAI_API_BASE: "https://mai.example.test",
+        MAI_CODE_ALLOW_CUSTOM_API_ORIGIN: "1",
+      }),
+    ).toBe("https://mai.example.test/api/code")
   })
 
   test("valide le JWT et lit le handoff par fichier 0600 ou env", () => {
@@ -274,8 +285,11 @@ describe("@mdevs/mai-auth", () => {
     expect(resolveMaiSyncEndpoint("/api/code/mcp/plugins", "https://mai.test/api/code")).toBe(
       "https://mai.test/api/code/mcp/plugins",
     )
-    expect(resolveMaiSyncEndpoint("https://custom.test/mcp", "https://mai.test/api/code")).toBe(
-      "https://custom.test/mcp",
+    expect(() => resolveMaiSyncEndpoint("https://custom.test/mcp", "https://mai.test/api/code")).toThrow(
+      /Origine sync refusée/,
+    )
+    expect(resolveMaiSyncEndpoint("https://mai.test/api/code/mcp/plugins", "https://mai.test/api/code")).toBe(
+      "https://mai.test/api/code/mcp/plugins",
     )
 
     const unauth = await fetchMaiSync("bad-token", {
@@ -549,7 +563,11 @@ describe("@mdevs/mai-auth", () => {
     })
 
     // Une variable d'env explicite prime toujours sur dev-api.json.
-    const envOverride = { ...devEnv, MAI_CODE_API_BASE: "https://override.example.test" }
+    const envOverride = {
+      ...devEnv,
+      MAI_CODE_ALLOW_CUSTOM_API_ORIGIN: "1",
+      MAI_CODE_API_BASE: "https://override.example.test",
+    }
     expect(getMaiCodeApiBase(envOverride)).toBe("https://override.example.test/api/code")
     expect(describeMaiCodeApiBase(envOverride)).toMatchObject({
       apiBase: "https://override.example.test/api/code",

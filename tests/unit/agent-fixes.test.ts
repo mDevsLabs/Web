@@ -202,15 +202,23 @@ describe("Planification — once, fuseaux et conversation dédiée", () => {
   it("traverse un changement d'heure sans dériver", () => {
     const beforeDst = resolveOnceDueAt({
       now: new Date("2026-03-20T10:00:00Z"),
-      rule: { kind: "once", runAt: "2026-03-29T02:30" },
+      rule: { kind: "once", runAt: "2026-03-29T02:00" },
       timezone: "Europe/Paris",
     });
-    // 02:30 n'existe pas ce jour-là (passage à 03:00) : la résolution reste
+    // 02:00 n'existe pas ce jour-là (passage à 03:00) : la résolution reste
     // déterministe et ne produit jamais `Invalid Date`.
     expect(beforeDst.ok).toBe(true);
     if (beforeDst.ok) {
       expect(Number.isNaN(beforeDst.dueAt.getTime())).toBe(false);
     }
+
+    // Les minutes non nulles sont refusées (cadence horaire minimum :00).
+    const withMinutes = resolveOnceDueAt({
+      now: new Date("2026-03-20T10:00:00Z"),
+      rule: { kind: "once", runAt: "2026-03-29T02:30" },
+      timezone: "Europe/Paris",
+    });
+    expect(withMinutes.ok).toBe(false);
   });
 
   it("refuse les dates passées, illisibles ou inexistantes", () => {

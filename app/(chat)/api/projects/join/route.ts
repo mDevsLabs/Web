@@ -117,8 +117,8 @@ export async function POST(request: Request) {
       }).catch(() => {});
     }
 
-    // Le rôle effectif (owner si déjà propriétaire, member sinon) est renvoyé
-    // pour que l'UI redirige directement vers l'espace.
+    // Le rôle effectif (owner / editor / viewer) est renvoyé pour que l'UI
+    // redirige directement vers l'espace partagé.
     const access = await getProjectAccess({
       projectId: invite.projectId,
       userEmail,
@@ -127,7 +127,8 @@ export async function POST(request: Request) {
     return Response.json({
       alreadyMember: result.alreadyMember,
       projectId: invite.projectId,
-      role: access?.role ?? "member",
+      projectName: project.name,
+      role: access?.role ?? "editor",
       success: true,
     });
   } catch (error) {
@@ -137,7 +138,7 @@ export async function POST(request: Request) {
     if (error instanceof z.ZodError) {
       return new ChatbotError("bad_request:api", error.message).toResponse();
     }
-    console.error("Join project error:", error);
+    console.error("Erreur d'adhésion au projet :", error);
     return new ChatbotError("bad_request:database").toResponse();
   }
 }

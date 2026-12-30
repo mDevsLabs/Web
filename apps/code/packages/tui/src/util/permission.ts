@@ -128,6 +128,31 @@ export function permissionPresentation(
     }
   }
 
+  if (action === "mai_api") {
+    const req = dict(metadata.input)
+    const target = text(req.method) && text(req.url) ? `${text(req.method)} ${text(req.url)}` : resources[0] || ""
+    const directory = text(req.directory)
+    const body = text(req.body)
+    return {
+      icon: "%",
+      title: target ? `API mAI Code ${target}` : "API mAI Code",
+      lines: [
+        ...(target ? [`Requête : ${target}`] : []),
+        ...(directory ? [`Répertoire : ${formatPath(directory)}`] : []),
+        ...(body ? [`Corps : ${body}`] : []),
+      ],
+    }
+  }
+
+  if (action === "handoff") {
+    const message = text(metadata.message) || text(input.message)
+    return {
+      icon: "→",
+      title: "Envoyer à l’agent principal",
+      lines: message ? message.split("\n") : [],
+    }
+  }
+
   if (action === "artifact_publish") {
     return {
       icon: "↑",

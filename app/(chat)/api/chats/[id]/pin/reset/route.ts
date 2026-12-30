@@ -19,6 +19,7 @@ import {
 } from "@/lib/db/queries";
 import { ChatbotError } from "@/lib/errors";
 import { checkChatPinResetSend, resetChatPinAttempt } from "@/lib/ratelimit";
+import { refuserMutationCrossOrigin } from "@/lib/security/origine-confiance";
 import { sendVerificationEmail } from "@/lib/site/email";
 
 const RESET_CODE_TTL_MS = 10 * 60 * 1000;
@@ -54,9 +55,13 @@ function maskEmail(email: string): string {
 // l'e-mail du compte. Le code est stocké haché, expire en 10 minutes et ne
 // peut être tenté que cinq fois.
 export async function POST(
-  _request: Request,
+  request: Request,
   { params }: { params: Promise<{ id: string }> }
 ) {
+  const crossOrigin = refuserMutationCrossOrigin(request);
+  if (crossOrigin) {
+    return crossOrigin;
+  }
   const { id } = await params;
   if (!z.string().uuid().safeParse(id).success) {
     return invalidId();
@@ -148,7 +153,7 @@ export async function POST(
     if (error instanceof ChatbotError) {
       return error.toResponse();
     }
-    console.error("POST chat pin reset error:", error);
+    console.error("Erreur de réinitialisation de l'épinglage du chat :", error);
     return errorResponse("database_error");
   }
 }
@@ -157,6 +162,10 @@ export async function PUT(
   request: Request,
   { params }: { params: Promise<{ id: string }> }
 ) {
+  const crossOrigin = refuserMutationCrossOrigin(request);
+  if (crossOrigin) {
+    return crossOrigin;
+  }
   const { id } = await params;
   if (!z.string().uuid().safeParse(id).success) {
     return invalidId();
@@ -262,7 +271,10 @@ export async function PUT(
     if (error instanceof ChatbotError) {
       return error.toResponse();
     }
-    console.error("PUT chat pin reset error:", error);
+    console.error(
+      "Erreur de mise à jour de la réinitialisation de l'épinglage du chat :",
+      error
+    );
     return errorResponse("database_error");
   }
 }

@@ -11,6 +11,7 @@ import { injectMaiIdentityPrompt } from "@/lib/ai/mai-identity";
 import type { ChatModel } from "@/lib/ai/models";
 import { fetchModelsForUser, fetchUserModels } from "@/lib/ai/models.server";
 import { isHiddenBackingModelId } from "@/lib/ai/openrouter-models";
+import { PROMO_FOURNISSEUR } from "@/lib/ai/promo-models-shared";
 import {
   extractAffordableMaxTokens,
   fetchWithModelCallTimeout,
@@ -161,10 +162,17 @@ export async function POST(request: Request) {
   }
 
   // Vérification du catalogue & du forfait en amont (fail-closed).
-  const [fullCatalog, userModels] = await Promise.all([
+  // Les modèles promotionnels Chat/Agent/Plan ne sont pas exposés sur mAI Code.
+  const [rawFullCatalog, rawUserModels] = await Promise.all([
     fetchUserModels({ tier: "max" }),
     fetchModelsForUser({ apiKey: null, userId: auth.userId }),
   ]);
+  const fullCatalog = rawFullCatalog.filter(
+    (model) => model.fournisseur !== PROMO_FOURNISSEUR && !model.promo
+  );
+  const userModels = rawUserModels.filter(
+    (model) => model.fournisseur !== PROMO_FOURNISSEUR && !model.promo
+  );
 
   const fullMatch = findModelInCatalog(fullCatalog, requestedModel);
   const userMatch = findModelInCatalog(userModels, requestedModel);

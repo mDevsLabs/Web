@@ -1,5 +1,7 @@
-import fs from "fs";
-import path from "path";
+import fs from "node:fs";
+import path from "node:path";
+import { cacheLife, cacheTag } from "next/cache";
+import { getSiteContentManifest } from "@/lib/site/content-manifest";
 import { formatFileSizeFr } from "@/lib/site/text-utils";
 
 const DEFAULT_IMAGE = "https://upload.fs.fr/6iSzjnfokS.png";
@@ -37,12 +39,12 @@ export type NewsArticle = {
   content: string;
 };
 
-const newsDirectory = path.join(process.cwd(), "content/site-docs/news");
+const newsDirectory = path.join(process.cwd(), "lib/content/site/news");
 /**
  * Les documents joints sont des assets statiques, pas des fichiers lus par le
  * loader : ils vivent dans `public/site/news/<slug>/` et sont donc servis par
  * le serveur de fichiers. Les deux arbres sont parallèles par construction
- * (`content/site-docs/news/<slug>/index.json` décrit, `public/site/news/<slug>/`
+ * (`lib/content/site/news/<slug>/index.json` décrit, `public/site/news/<slug>/`
  * expose), et seul le second est déployé.
  */
 const newsAssetsDirectory = path.join(process.cwd(), "public/site/news");
@@ -54,8 +56,8 @@ const newsAssetsDirectory = path.join(process.cwd(), "public/site/news");
  */
 const attachmentFilePattern = /^[A-Za-z0-9][A-Za-z0-9._-]*\.pdf$/i;
 
-function isSafeSlug(slug: string): boolean {
-  if (!slug) return false;
+export function isSafeNewsSlug(slug: string): boolean {
+  if (!slug || slug.length > 160) return false;
   if (
     slug.includes("/") ||
     slug.includes("\\") ||
@@ -116,13 +118,13 @@ function readAttachment(slug: string, raw: unknown): NewsAttachment | null {
       typeof label === "string" && label.trim()
         ? label.trim()
         : "Télécharger le PDF",
-    // `slug` a déjà été validé par `isSafeSlug`, `fileName` par le motif ci-dessus.
+    // `slug` a déjà été validé par `isSafeNewsSlug`, `fileName` par le motif ci-dessus.
     url: `/site/news/${encodeURIComponent(slug)}/${fileName}`,
   };
 }
 
 function readArticle(slug: string): NewsArticle | null {
-  if (!isSafeSlug(slug)) return null;
+  if (!isSafeNewsSlug(slug)) return null;
   const articlePath = path.join(newsDirectory, slug);
 
   if (!fs.existsSync(articlePath) || !fs.statSync(articlePath).isDirectory()) {
@@ -173,24 +175,50 @@ function loadAllNewsArticles(): NewsArticle[] {
   if (cachedArticles) {
     return cachedArticles;
   }
-  if (!fs.existsSync(newsDirectory)) {
+  const manifest = getSiteContentManifest();
+  if (manifest && manifest.articles.length > 0) {
+    cachedArticles = manifest.articles;
+    return cachedArticles;
+  }
+  try {
+    if (!fs.existsSync(newsDirectory)) {
+      cachedArticles = [];
+      return cachedArticles;
+    }
+
+    const articles: NewsArticle[] = [];
+    for (const slug of fs.readdirSync(newsDirectory)) {
+      const article = readArticle(slug);
+      if (article) articles.push(article);
+    }
+
+    // Tri STABLE : articles épinglés d'abord (« mise à l'avant »), puis date
+    // ISO décroissante. L'ordre relatif intra-groupe est préservé.
+    cachedArticles = articles.sort(
+      (a, b) =>
+        Number(b.pinned) - Number(a.pinned) || b.date.localeCompare(a.date)
+    );
+    return cachedArticles;
+  } catch {
     cachedArticles = [];
     return cachedArticles;
   }
+}
 
-  const articles: NewsArticle[] = [];
-  for (const slug of fs.readdirSync(newsDirectory)) {
-    const article = readArticle(slug);
-    if (article) articles.push(article);
+/**
+ * Indique si une date d'article ISO (`YYYY-MM-DD`) est publiable à l'instant
+ * donné (Q4 / NET-17 : pas d'affichage anticipé des articles futurs). Les dates
+ * invalides ou absentes restent considérées comme non filtrées.
+ */
+export function isPublishedNewsDate(
+  date: string,
+  now: Date = new Date()
+): boolean {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) {
+    return true;
   }
-
-  // Tri STABLE : articles épinglés d'abord (« mise à l'avant »), puis date
-  // ISO décroissante. L'ordre relatif intra-groupe est préservé.
-  cachedArticles = articles.sort(
-    (a, b) =>
-      Number(b.pinned) - Number(a.pinned) || b.date.localeCompare(a.date)
-  );
-  return cachedArticles;
+  const todayIso = now.toISOString().slice(0, 10);
+  return date <= todayIso;
 }
 
 /** Tous les articles, y compris les articles masqués (visibility: hidden). */
@@ -198,11 +226,22 @@ export function getAllNewsArticles(): NewsArticle[] {
   return loadAllNewsArticles();
 }
 
-/** Articles visibles dans les listes (les articles `hidden` sont exclus). */
-export function getNewsArticles(): NewsArticle[] {
+/** Articles visibles dans les listes (les articles `hidden` ou futurs sont exclus). */
+export function getNewsArticles(now: Date = new Date()): NewsArticle[] {
   return getAllNewsArticles().filter(
-    (article) => article.visibility !== "hidden"
+    (article) =>
+      article.visibility !== "hidden" && isPublishedNewsDate(article.date, now)
   );
+}
+
+/** Variante mise en cache Next `"use cache"` (profil `hours`, tag `news`). */
+export async function getCachedNewsArticles(): Promise<NewsArticle[]> {
+  "use cache";
+  if (!process.env.VITEST) {
+    cacheLife("hours");
+    cacheTag("news");
+  }
+  return getNewsArticles();
 }
 
 export function getNewsArticle(slug: string): NewsArticle | null {

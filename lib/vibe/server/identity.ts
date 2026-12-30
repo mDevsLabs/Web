@@ -73,7 +73,8 @@ async function resolveVibeIdentityOnce(): Promise<VibeIdentity | null> {
     // de l'ancien (ordre de tri inverse + absence de drapeau).
     const legacy = legacyIdentityMatchEnabled();
     const rows = await sql`
-      SELECT id::text AS id, username, tier FROM users
+      SELECT id::text AS id, username, tier, COALESCE(is_blocked, FALSE) AS is_blocked
+      FROM users
       WHERE LOWER(COALESCE(username, '')) NOT IN ('mai', 'bot')
         AND LOWER(COALESCE(email, '')) <> 'mai@vibe.ai'
         AND (
@@ -99,7 +100,7 @@ async function resolveVibeIdentityOnce(): Promise<VibeIdentity | null> {
 }
 
 function fromRow(row: any): VibeIdentity | null {
-  if (!row) {
+  if (!row || row.is_blocked === true) {
     return null;
   }
   return {

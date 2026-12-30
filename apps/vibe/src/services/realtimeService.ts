@@ -83,6 +83,8 @@ class RealtimeClient {
 
       for (const type of EVENT_TYPES) {
         es.addEventListener(type, (e: MessageEvent) => {
+          // BUG-69 : ignorer tout événement provenant d'un ancien EventSource remplacé.
+          if (this.es !== es) return;
           this.reconnectDelay = 1_000;
           let payload: any = e.data;
           try {
@@ -94,11 +96,17 @@ class RealtimeClient {
 
       es.onerror = () => {
         es.close();
+        // BUG-69 : ne nettoyer/replanifier que si cet EventSource est encore courant.
+        if (this.es !== es) return;
         this.es = null;
         if (this.manuallyStopped) return;
         // Reconnexion exponentielle (le backoff natif d'EventSource ne suffit
         // pas quand le serveur renvoie 401/429 en JSON sur le flux)
-        this.reconnectTimer = setTimeout(() => this.connect(), this.reconnectDelay);
+        if (this.reconnectTimer) clearTimeout(this.reconnectTimer);
+        this.reconnectTimer = setTimeout(() => {
+          this.reconnectTimer = null;
+          this.connect();
+        }, this.reconnectDelay);
         this.reconnectDelay = Math.min(this.reconnectDelay * 2, MAX_RECONNECT_DELAY);
       };
     } catch {

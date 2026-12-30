@@ -117,12 +117,13 @@ const REQUIRED_TABLES = [
   // Migration 0079 : sans ces tables, le Coach n'a pas d'historique.
   "QuizzlyCoachConversation",
   "QuizzlyCoachMessage",
-  // Migration 0155 : sous-application mAI Music.
+  // Migration 0155 & 0157 : sous-application mAI Music.
   "MusicTrack",
   "MusicPlaylist",
   "MusicPlaylistTrack",
   "MusicFavorite",
   "MusicPlayHistory",
+  "MusicUserPreference",
   // Migration 0082 & 0095 : catalogue boutique Quizzly.
   "QuizzlyShopItem",
   // Migration 0085 : fenêtres de maintenance et verrouillage du site.
@@ -178,6 +179,9 @@ const REQUIRED_TABLES = [
   "user_oauth_accounts",
   // Migration 0149 : anti-rejeu TOTP (RFC 6238 §5.2).
   "user_totp",
+  // Migration 0158 : clés d'accès WebAuthn (Passkeys) et état d'activation.
+  "user_passkey_settings",
+  "user_passkeys",
   // Migration 0150 : registre d'appareils CLI, racines, sessions 30 j et audit distant.
   "CliDevice",
   "CliDeviceRoot",
@@ -187,6 +191,26 @@ const REQUIRED_TABLES = [
   // Migration 0151 : artefacts synchronisés 90 j et tombstones CLI.
   "SyncedRunArtifact",
   "CliSyncTombstone",
+  // Migration 0159 : curriculum Quizzly stocké en base (zéro manifeste JSON au runtime).
+  "QuizzlyCurriculumChapter",
+  "QuizzlyCurriculumQuiz",
+  // Migration 0162 : compteurs dédiés (images, transcription) et files de réconciliation.
+  "mai_daily_image_usage",
+  "daily_transcription_usage",
+  "quota_reconciliation_queue",
+  "tier_change_outbox",
+  "weekly_usage",
+  "cloud_storage_usage",
+  "cloud_files",
+  "subscription_codes",
+  "subscription_code_redemptions",
+  "user_quota_boosts",
+  // Migration 0164 : commentaires persistants d'articles du site.
+  "SiteArticleComment",
+  "SiteArticleCommentVote",
+  // Migration 0165 : fournisseurs API tiers et modèles temporaires / promotionnels.
+  "PromoApiProvider",
+  "PromoModel",
 ];
 
 // Colonnes introduites par des migrations récentes : détecte une base partiellement migrée.
@@ -204,8 +228,15 @@ const REQUIRED_COLUMNS = [
   { column: "provider", table: "user_oauth_accounts" },
   { column: "provider_account_id", table: "user_oauth_accounts" },
   { column: "email_verified", table: "user_oauth_accounts" },
-  // Migration 0156 : pochette GIF animée sur les pistes mAI Music.
+  // Migration 0156 & 0157 : pochette GIF animée et préférences d'accueil mAI Music.
   { column: "coverGifUrl", table: "MusicTrack" },
+  { column: "homeLayout", table: "MusicUserPreference" },
+  { column: "pinnedPlaylistIds", table: "MusicUserPreference" },
+  // Migration 0161 : version de session du compte liée aux sessions CLI.
+  { column: "tokenVersion", table: "CliDeviceSession" },
+  // Migration 0162 : rattachement du jour de quota et heartbeat sur les images.
+  { column: "quota_date", table: "mprojects_image_generations" },
+  { column: "heartbeat_at", table: "mprojects_image_generations" },
   // Migration 0151 : lieu d'exécution figé et réconciliation CLI sur Chat.
   { column: "executionTarget", table: "Chat" },
   { column: "executionDeviceId", table: "Chat" },
@@ -532,6 +563,48 @@ const REQUIRED_COLUMNS = [
   { column: "openrouterModelId", table: "InternalModelConfig" },
   // Migration 0149 : anti-rejeu TOTP (RFC 6238 §5.2).
   { column: "last_used_step", table: "user_totp" },
+  // Migration 0158 : colonnes critiques des clés d'accès (Passkeys).
+  { column: "user_id", table: "user_passkey_settings" },
+  { column: "enabled", table: "user_passkey_settings" },
+  { column: "id", table: "user_passkeys" },
+  { column: "user_id", table: "user_passkeys" },
+  { column: "credential_id", table: "user_passkeys" },
+  { column: "public_key", table: "user_passkeys" },
+  { column: "algorithm", table: "user_passkeys" },
+  { column: "counter", table: "user_passkeys" },
+  { column: "name", table: "user_passkeys" },
+  // Migration 0159 : estimation de jetons sur Message_v2 et curriculum Quizzly en base.
+  { column: "estimatedTokens", table: "Message_v2" },
+  { column: "questions", table: "QuizzlyCurriculumQuiz" },
+  { column: "units", table: "QuizzlyCurriculumChapter" },
+  // Migration 0160 : rôle d'invitation de projet et préférence d'échec planifié.
+  { column: "role", table: "ProjectInvite" },
+  { column: "planningTaskFailed", table: "user_notification_prefs" },
+  // Migration 0164 : commentaires et votes d'articles du site.
+  { column: "articleSlug", table: "SiteArticleComment" },
+  { column: "parentId", table: "SiteArticleComment" },
+  { column: "userId", table: "SiteArticleComment" },
+  { column: "rating", table: "SiteArticleComment" },
+  { column: "helpfulCount", table: "SiteArticleComment" },
+  { column: "unhelpfulCount", table: "SiteArticleComment" },
+  { column: "editedAt", table: "SiteArticleComment" },
+  { column: "commentId", table: "SiteArticleCommentVote" },
+  { column: "vote", table: "SiteArticleCommentVote" },
+  // Migration 0165 : fournisseurs API tiers et modèles promotionnels temporaires.
+  { column: "slug", table: "PromoApiProvider" },
+  { column: "baseUrl", table: "PromoApiProvider" },
+  { column: "authMode", table: "PromoApiProvider" },
+  { column: "apiKeyEncrypted", table: "PromoApiProvider" },
+  { column: "apiKeyEnvVar", table: "PromoApiProvider" },
+  { column: "extraHeaders", table: "PromoApiProvider" },
+  { column: "isActive", table: "PromoApiProvider" },
+  { column: "providerId", table: "PromoModel" },
+  { column: "upstreamModelId", table: "PromoModel" },
+  { column: "minTier", table: "PromoModel" },
+  { column: "badgeLabel", table: "PromoModel" },
+  { column: "startsAt", table: "PromoModel" },
+  { column: "expiresAt", table: "PromoModel" },
+  { column: "isActive", table: "PromoModel" },
 ];
 
 // `mprojects_api_keys` (migrations 0040 et 0106) est créée hors Drizzle par
@@ -586,6 +659,18 @@ const REQUIRED_INDEXES = [
   "AppInstallation_userId_appKey_key",
   "AppInstallationSecret_installationId_secretKey_key",
   "AppAuthorSecret_appId_secretKey_key",
+  // Migration 0158 : unicité des identifiants WebAuthn et lookup par compte.
+  "user_passkeys_credential_id_key",
+  "user_passkeys_user_id_idx",
+  // Migration 0164 : index des commentaires d'articles du site.
+  "SiteArticleComment_slug_createdAt_idx",
+  "SiteArticleComment_parentId_idx",
+  "SiteArticleComment_userId_idx",
+  "SiteArticleCommentVote_userId_idx",
+  // Migration 0165 : index fournisseurs API tiers et modèles promotionnels.
+  "PromoApiProvider_slug_key",
+  "PromoModel_providerId_idx",
+  "PromoModel_window_idx",
 ];
 
 const envFiles =

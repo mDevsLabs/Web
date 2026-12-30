@@ -39,6 +39,10 @@ import {
   RichContent,
 } from "@/components/vibe/common/RichContent";
 import { stripUrlsFromHtml } from "@/components/vibe/common/richTextUtils";
+import {
+  REACTION_EMOJI_ICONS,
+  REACTION_EMOJI_LABELS,
+} from "@/components/vibe/messages/reaction-icons";
 import { REACTION_EMOJIS } from "@/components/vibe/messages/reactionEmojis";
 import {
   MESSAGE_BUBBLE_SHAPES,
@@ -572,16 +576,26 @@ export const MessageItem: React.FC<MessageItemProps> = ({
               } p-1.5 rounded-2xl vibe-menu shadow-2xl flex flex-col gap-0.5 animate-fadeIn min-w-[215px] max-h-72 overflow-y-auto`}
             >
               <div className="flex items-center justify-between px-1.5 py-1">
-                {REACTION_EMOJIS.map((emoji) => (
-                  <button
-                    className="p-1 rounded-lg hover:bg-zinc-200/60 vibe-dark:hover:bg-zinc-800/60 text-base transition-transform hover:scale-125"
-                    key={emoji}
-                    onClick={() => onToggleReaction(m, emoji)}
-                    type="button"
-                  >
-                    {emoji}
-                  </button>
-                ))}
+                {REACTION_EMOJIS.map((emoji) => {
+                  const Icon = REACTION_EMOJI_ICONS[emoji];
+                  const label = REACTION_EMOJI_LABELS[emoji] ?? emoji;
+                  return (
+                    <button
+                      aria-label={`Réagir : ${label}`}
+                      className="p-1 rounded-lg hover:bg-zinc-200/60 vibe-dark:hover:bg-zinc-800/60 text-base transition-transform hover:scale-125"
+                      key={emoji}
+                      onClick={() => onToggleReaction(m, emoji)}
+                      title={label}
+                      type="button"
+                    >
+                      {Icon ? (
+                        <Icon aria-hidden="true" className="size-4" />
+                      ) : (
+                        emoji
+                      )}
+                    </button>
+                  );
+                })}
               </div>
               <div className="w-full border-t border-zinc-200 vibe-dark:border-zinc-800 my-0.5" />
 
@@ -717,28 +731,38 @@ export const MessageItem: React.FC<MessageItemProps> = ({
           (m as any).reactions.length > 0 && (
             <div className="flex gap-1 mt-1">
               {(m as any).reactions.map(
-                (r: { emoji: string; count: number; mine: boolean }) => (
-                  <motion.button
-                    className={`vibe-chat-reaction-chip px-1.5 py-0.5 rounded-full text-[10px] border transition-colors ${
-                      animationsEnabled ? "animate-reactionPop" : ""
-                    } ${
-                      r.mine
-                        ? "bg-zinc-500/20 border-zinc-400 text-zinc-600 vibe-dark:text-zinc-200"
-                        : ""
-                    }`}
-                    key={r.emoji}
-                    onClick={() => onToggleReaction(m, r.emoji)}
-                    transition={{
-                      damping: 20,
-                      stiffness: 500,
-                      type: "spring",
-                    }}
-                    type="button"
-                    whileTap={animationsEnabled ? { scale: 0.8 } : undefined}
-                  >
-                    {r.emoji} {r.count}
-                  </motion.button>
-                )
+                (r: { emoji: string; count: number; mine: boolean }) => {
+                  const Icon = REACTION_EMOJI_ICONS[r.emoji];
+                  return (
+                    <motion.button
+                      className={`vibe-chat-reaction-chip px-1.5 py-0.5 rounded-full text-[10px] border transition-colors ${
+                        animationsEnabled ? "animate-reactionPop" : ""
+                      } ${
+                        r.mine
+                          ? "bg-zinc-500/20 border-zinc-400 text-zinc-600 vibe-dark:text-zinc-200"
+                          : ""
+                      }`}
+                      key={r.emoji}
+                      onClick={() => onToggleReaction(m, r.emoji)}
+                      transition={{
+                        damping: 20,
+                        stiffness: 500,
+                        type: "spring",
+                      }}
+                      type="button"
+                      whileTap={animationsEnabled ? { scale: 0.8 } : undefined}
+                    >
+                      <span className="inline-flex items-center gap-1">
+                        {Icon ? (
+                          <Icon aria-hidden="true" className="size-3" />
+                        ) : (
+                          r.emoji
+                        )}
+                        {r.count}
+                      </span>
+                    </motion.button>
+                  );
+                }
               )}
             </div>
           )}

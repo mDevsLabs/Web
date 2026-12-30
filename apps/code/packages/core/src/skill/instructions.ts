@@ -13,12 +13,20 @@ const Summary = Schema.Struct({
 })
 type Summary = typeof Summary.Type
 
+const escapeXmlText = (value: string) =>
+  value
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;")
+    .replaceAll("'", "&#39;")
+
 const entries = (skills: ReadonlyArray<Summary>) =>
   skills.flatMap((skill) => [
     "  <skill>",
-    `    <id>${skill.id}</id>`,
-    `    <name>${skill.name}</name>`,
-    `    <description>${skill.description}</description>`,
+    `    <id>${escapeXmlText(skill.id)}</id>`,
+    `    <name>${escapeXmlText(skill.name)}</name>`,
+    `    <description>${escapeXmlText(skill.description)}</description>`,
     "  </skill>",
   ])
 

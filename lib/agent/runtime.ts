@@ -48,6 +48,11 @@ import {
 } from "@/lib/agent/tool-controller";
 import { toProviderTools } from "@/lib/agent/tools/adapters/provider";
 import type { AgentPlan, AgentRunStatus } from "@/lib/agent/types";
+import {
+  readReasoningTokens,
+  resolveAbortedStreamUsage,
+  resolveBillableTotal,
+} from "@/lib/agent/usage";
 import { createReasoningChunkWriter } from "@/lib/ai/reasoning-stream";
 import { getRegenerateVariantInstruction } from "@/lib/ai/regenerate-variant";
 import { resolveReasoningProviderOptions } from "@/lib/ai/registry/reasoning";
@@ -55,6 +60,8 @@ import {
   formatStreamProviderError,
   MAI_SERVER_DIFFICULTIES_MESSAGE,
 } from "@/lib/ai/server-error-message";
+import { estimateTokensFromText } from "@/lib/ai/usage-accounting";
+import { estimateInputTokensFromPayload } from "@/lib/chat/quota-estimate";
 import { isModelStreamActivity } from "@/lib/chat/stream-context";
 import { saveAgentRunCheckpoint } from "@/lib/db/agent-foundation-queries";
 import {
@@ -269,6 +276,23 @@ export function createAgentStream(params: AgentStreamParams) {
           toolCallCount: state.toolCallCount,
         });
 
+      // Interruption réelle : une réorientation « arrête-toi » doit couper la
+      // génération en cours, pas seulement changer un état local. Le
+      // contrôleur interne est chaîné au signal de la requête HTTP et transmis
+      // aux outils ainsi qu'au modèle.
+      const internalController = new AbortController();
+      if (params.abortSignal) {
+        if (params.abortSignal.aborted) {
+          internalController.abort(params.abortSignal.reason);
+        } else {
+          params.abortSignal.addEventListener(
+            "abort",
+            () => internalController.abort(params.abortSignal?.reason),
+            { once: true }
+          );
+        }
+      }
+
       const controller = createAgentToolController({
         approvalRequiredToolIds: params.approvalRequiredToolIds,
         base: {
@@ -276,7 +300,7 @@ export function createAgentStream(params: AgentStreamParams) {
           chatId: params.chatId,
           projectId: params.projectId,
           sessionToken: params.sessionToken,
-          signal: params.abortSignal,
+          signal: internalController.signal,
           tier: params.tier,
           userEmail: params.userEmail,
           userId: params.userId,
@@ -324,24 +348,74 @@ export function createAgentStream(params: AgentStreamParams) {
         ? resolveReasoningProviderOptions(params.reasoningEffort)
         : undefined;
 
-      // Interruption réelle : une réorientation « arrête-toi » doit couper la
-      // génération en cours, pas seulement changer un état local. Le
-      // contrôleur interne est chaîné au signal de la requête HTTP.
-      const internalController = new AbortController();
-      if (params.abortSignal) {
-        if (params.abortSignal.aborted) {
-          internalController.abort();
-        } else {
-          params.abortSignal.addEventListener(
-            "abort",
-            () => internalController.abort(),
-            { once: true }
-          );
-        }
-      }
       // Baselines CUMULÉES : valeur persistée à l'entrée de cette invocation.
       const stepBaseline = state.stepIndex;
       const toolCallBaseline = state.toolCallCount;
+      const invocationUsageKey = `agent:${params.runId}:${params.revision ?? 0}`;
+      let usageAccountingDone = false;
+      let currentStepText = "";
+      let currentStepReasoning = "";
+      const completedStepUsage = {
+        inputTokens: 0,
+        outputTokens: 0,
+        reasoningTokens: 0,
+        totalTokens: 0,
+      };
+
+      const recordInvocationUsage = async (
+        usage: Record<string, unknown> | null
+      ) => {
+        const totals = await recordAgentUsage({
+          chatId: params.chatId,
+          idempotencyKey: invocationUsageKey,
+          model: params.modelId,
+          onReleaseReservation: params.quotaReservation?.release,
+          onReservationSettled: params.quotaReservation?.markCommitted,
+          onReservationUnreconciled: params.quotaReservation?.markUnreconciled,
+          projectId: params.projectId,
+          reservedTokens: params.quotaReservation?.reservedTokens,
+          sessionToken: params.sessionToken,
+          usage,
+          userEmail: params.userEmail,
+          userId: params.userId,
+          weekStart: params.quotaReservation?.weekStart,
+        });
+        if (totals.totalTokens > 0) {
+          try {
+            writer.write({
+              data: {
+                reasoningTokens: totals.reasoningTokens,
+                tokens: totals.totalTokens,
+                total: totals.totalTokens,
+              },
+              transient: true,
+              type: "data-usage",
+            });
+          } catch {
+            // Flux déjà fermé côté client après interruption.
+          }
+        }
+        usageTotals = {
+          inputTokens: totals.inputTokens,
+          outputTokens: totals.outputTokens,
+          reasoningTokens: totals.reasoningTokens,
+          totalTokens: totals.totalTokens,
+        };
+        await setAgentRunUsage({
+          executionOwner: params.executionOwner,
+          id: params.runId,
+          usage: {
+            durationMs: Date.now() - params.startedAt,
+            inputTokens: totals.inputTokens,
+            outputTokens: totals.outputTokens,
+            // Détail brut renvoyé par le fournisseur : le provider AI SDK
+            // l'ignore, il est donc capté par le tee SSE (providers.ts).
+            reasoningDetails: params.reasoningSink?.details ?? [],
+            reasoningTokens: totals.reasoningTokens,
+            totalTokens: totals.totalTokens,
+          },
+        }).catch(() => {});
+      };
 
       const variantInstruction = getRegenerateVariantInstruction(
         params.regenerateVariant
@@ -360,18 +434,53 @@ export function createAgentStream(params: AgentStreamParams) {
         maxRetries: params.budget.maxRetries,
         messages: params.context.messages,
         model: params.model,
-        onAbort: async () => {
+        onAbort: async (event) => {
           aborted = true;
           reasoningWriter?.finish();
+          if (usageAccountingDone) {
+            return;
+          }
+          usageAccountingDone = true;
+          const abortedUsage = resolveAbortedStreamUsage({
+            estimatedInputTokens: estimateInputTokensFromPayload({
+              messages: params.context.messages,
+              systemPrompt: effectiveBaseInstructions,
+            }),
+            fallbackStepUsage: completedStepUsage,
+            partialReasoningTokens:
+              currentStepReasoning.trim().length > 0
+                ? estimateTokensFromText(currentStepReasoning)
+                : 0,
+            partialTextTokens:
+              currentStepText.trim().length > 0
+                ? estimateTokensFromText(currentStepText)
+                : 0,
+            steps: event?.steps,
+          });
+          if (abortedUsage.totalTokens > 0) {
+            await recordInvocationUsage(abortedUsage);
+          } else {
+            await params.quotaReservation?.release().catch(() => undefined);
+          }
         },
         onChunk({ chunk }) {
+          if (chunk.type === "text-delta" && typeof chunk.text === "string") {
+            currentStepText += chunk.text;
+          } else if (
+            chunk.type === "reasoning-delta" &&
+            typeof chunk.text === "string"
+          ) {
+            currentStepReasoning += chunk.text;
+          }
           if (isModelStreamActivity(chunk) && !accountingStarted) {
             accountingStarted = true;
           }
         },
         onError: async ({ error }) => {
           reasoningWriter?.finish();
-          await params.quotaReservation?.release().catch(() => undefined);
+          if (!usageAccountingDone) {
+            await params.quotaReservation?.release().catch(() => undefined);
+          }
           console.error("Erreur du modèle en mode Agent :", error);
           const userError = formatStreamProviderError(error);
           failure = userError;
@@ -379,56 +488,41 @@ export function createAgentStream(params: AgentStreamParams) {
         },
         onFinish: async ({ usage }) => {
           reasoningWriter?.finish();
-          const totals = await recordAgentUsage({
-            chatId: params.chatId,
-            idempotencyKey: `agent:${params.runId}:${params.revision ?? 0}`,
-            model: params.modelId,
-            onReleaseReservation: params.quotaReservation?.release,
-            onReservationSettled: params.quotaReservation?.markCommitted,
-            projectId: params.projectId,
-            reservedTokens: params.quotaReservation?.reservedTokens,
-            sessionToken: params.sessionToken,
-            usage: usage as {
+          if (usageAccountingDone) {
+            return;
+          }
+          usageAccountingDone = true;
+          await recordInvocationUsage(
+            usage as {
               inputTokens?: number;
               outputTokens?: number;
               totalTokens?: number;
-            },
-            userEmail: params.userEmail,
-            userId: params.userId,
-          });
-          if (totals.totalTokens > 0) {
-            writer.write({
-              data: {
-                reasoningTokens: totals.reasoningTokens,
-                tokens: totals.totalTokens,
-                total: totals.totalTokens,
-              },
-              transient: true,
-              type: "data-usage",
-            });
-          }
-          usageTotals = {
-            inputTokens: totals.inputTokens,
-            outputTokens: totals.outputTokens,
-            reasoningTokens: totals.reasoningTokens,
-            totalTokens: totals.totalTokens,
-          };
-          await setAgentRunUsage({
-            executionOwner: params.executionOwner,
-            id: params.runId,
-            usage: {
-              durationMs: Date.now() - params.startedAt,
-              inputTokens: totals.inputTokens,
-              outputTokens: totals.outputTokens,
-              // Détail brut renvoyé par le fournisseur : le provider AI SDK
-              // l'ignore, il est donc capté par le tee SSE (providers.ts).
-              reasoningDetails: params.reasoningSink?.details ?? [],
-              reasoningTokens: totals.reasoningTokens,
-              totalTokens: totals.totalTokens,
-            },
-          }).catch(() => {});
+            }
+          );
         },
         onStepEnd: async (step) => {
+          const stepUsage = step?.usage as Record<string, unknown> | undefined;
+          if (stepUsage) {
+            const stepIn = Number(
+              stepUsage.inputTokens ?? stepUsage.promptTokens ?? 0
+            );
+            const stepOut = Number(
+              stepUsage.outputTokens ?? stepUsage.completionTokens ?? 0
+            );
+            const stepReasoning = readReasoningTokens(stepUsage);
+            const stepTotal = resolveBillableTotal({
+              inputTokens: stepIn,
+              outputTokens: stepOut,
+              reasoningTokens: stepReasoning,
+              totalTokens: Number(stepUsage.totalTokens ?? 0),
+            });
+            completedStepUsage.inputTokens += stepIn;
+            completedStepUsage.outputTokens += stepOut;
+            completedStepUsage.reasoningTokens += stepReasoning;
+            completedStepUsage.totalTokens += stepTotal;
+          }
+          currentStepText = "";
+          currentStepReasoning = "";
           const stepToolCalls = step.toolCalls?.length ?? 0;
           // Télémétrie ET budget : le nombre RÉEL d'appels d'outils est
           // persisté à chaque étape (l'ancien `toolCallDelta: 0` sous-comptait
@@ -900,6 +994,7 @@ export function createAgentStream(params: AgentStreamParams) {
       } catch (error) {
         console.error("Erreur persistance conversation Agent :", error);
       } finally {
+        await params.quotaReservation?.release().catch(() => undefined);
         if (params.executionOwner) {
           await releaseAgentRunExecution({
             id: params.runId,

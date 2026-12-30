@@ -13,10 +13,9 @@ import { CLI_INSTALL_METHODS } from "@/lib/site/downloads-data";
 /**
  * Bloc d'installation du CLI officiel mAI (`mai`) sur `/site/downloads`.
  *
- * Expose les méthodes cURL et npm / npx avec bouton de copie et version
- * synchronisée avec le `package.json` racine.
+ * Expose les méthodes cURL et npm / npx avec bouton de copie.
  */
-export function CliInstallSection({ version }: { version: string }) {
+export function CliInstallSection() {
   const [methodId, setMethodId] =
     useState<(typeof CLI_INSTALL_METHODS)[number]["id"]>("curl");
   const [copiedCommand, setCopiedCommand] = useState<string | null>(null);
@@ -55,9 +54,6 @@ export function CliInstallSection({ version }: { version: string }) {
             >
               mAI CLI
             </h2>
-            <span className="inline-flex items-center rounded-full border border-zinc-200 bg-zinc-50 px-2.5 py-0.5 text-xs font-semibold text-zinc-800">
-              v{version}
-            </span>
           </div>
           <p className="max-w-2xl text-sm text-zinc-600">
             Installez l&apos;outil en ligne de commande{" "}

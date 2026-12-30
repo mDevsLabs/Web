@@ -8,8 +8,7 @@ import { getRedisClient } from "@/lib/cache/redis-client";
 import {
   broadcastNewsNotification,
   createNotification,
-  getNotificationsByUserId,
-  getUnreadNotificationCount,
+  getNotificationsWithUnreadCount,
   markAllNotificationsRead,
 } from "@/lib/db/queries";
 import { ChatbotError } from "@/lib/errors";
@@ -98,14 +97,13 @@ export async function GET(request: Request) {
   }
   const { userId } = session;
   const { searchParams } = new URL(request.url);
-  const limit = Math.min(
-    Math.max(Number.parseInt(searchParams.get("limit") || "20", 10), 1),
-    50
-  );
-  const offset = Math.max(
-    Number.parseInt(searchParams.get("offset") || "0", 10),
-    0
-  );
+  // BUG-74 : valider que limit et offset sont finis (Number.isFinite) avant clamp.
+  const rawLimit = Number.parseInt(searchParams.get("limit") || "20", 10);
+  const limit = Number.isFinite(rawLimit)
+    ? Math.min(Math.max(rawLimit, 1), 50)
+    : 20;
+  const rawOffset = Number.parseInt(searchParams.get("offset") || "0", 10);
+  const offset = Number.isFinite(rawOffset) ? Math.max(rawOffset, 0) : 0;
   const unreadOnly = searchParams.get("unreadOnly") === "true";
   // Filtre par origine : la cloche mAI affiche les trois applications, mais
   // l'utilisateur peut n'en vouloir qu'une. Une origine inconnue est
@@ -120,14 +118,13 @@ export async function GET(request: Request) {
   if (!unreadOnly && offset === 0) {
     await maybeReplicateForUser(userId, session.user.email);
   }
-  const notifications = await getNotificationsByUserId({
+  const { notifications, unreadCount } = await getNotificationsWithUnreadCount({
     limit,
     offset,
     origins,
     unreadOnly,
     userId,
   });
-  const unreadCount = await getUnreadNotificationCount(userId, origins);
   return NextResponse.json({ notifications, unreadCount });
 }
 

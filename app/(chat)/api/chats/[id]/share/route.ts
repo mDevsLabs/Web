@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { errorResponse } from "@/lib/api/error-response";
+import { enforceApiRateLimit } from "@/lib/api/rate-limit";
 import { requireUser, unauthorizedResponse } from "@/lib/auth/require-user";
 import {
   createOrRotatePublicChatShare,
@@ -58,6 +59,14 @@ export async function POST(
   if (!session) {
     return unauthorizedResponse();
   }
+  const limited = await enforceApiRateLimit({
+    action: "chat_mutation",
+    request,
+    userId: session.userId,
+  });
+  if (limited) {
+    return limited;
+  }
   const { id } = await context.params;
   if (!UUID_RE.test(id)) {
     return errorResponse("not_found", {
@@ -104,6 +113,14 @@ export async function DELETE(
   const session = await requireUser();
   if (!session) {
     return unauthorizedResponse();
+  }
+  const limited = await enforceApiRateLimit({
+    action: "chat_mutation",
+    request,
+    userId: session.userId,
+  });
+  if (limited) {
+    return limited;
   }
   const { id } = await context.params;
   if (!UUID_RE.test(id)) {

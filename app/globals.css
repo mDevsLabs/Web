@@ -1,6 +1,5 @@
 @layer theme, base, mdevs, components, utilities;
 @import "tailwindcss";
-@import "katex/dist/katex.min.css";
 @import "./styles/editor-and-chrome.css";
 
 @source "../node_modules/streamdown/dist/index.js";
@@ -610,6 +609,16 @@ html.dark .md-root[data-md-variant="chatgpt"]:not(.light) {
   p {
     line-height: 1.6;
   }
+
+  /* Masque la croix native Chromium/WebKit sur les champs de recherche afin
+     d'éviter le doublon avec nos boutons d'effacement dédiés. */
+  input[type="search"]::-webkit-search-decoration,
+  input[type="search"]::-webkit-search-cancel-button,
+  input[type="search"]::-webkit-search-results-button,
+  input[type="search"]::-webkit-search-results-decoration {
+    -webkit-appearance: none;
+    appearance: none;
+  }
 }
 
 @layer base {
@@ -1054,7 +1063,7 @@ html.dark .md-root[data-md-variant="chatgpt"]:not(.light) {
  * Surface secondaire : encadré feutré avec bordure discrète.
  */
 @utility surface-muted {
-  @apply rounded-xl border border-border/45 bg-muted/35 p-4 backdrop-blur-sm;
+  @apply rounded-xl border border-border/55 bg-muted/45 p-4 backdrop-blur-sm;
 }
 
 /**
@@ -1069,6 +1078,8 @@ html.dark .md-root[data-md-variant="chatgpt"]:not(.light) {
   border-color: color-mix(in oklab, var(--border) 82%, transparent);
   -webkit-backdrop-filter: blur(8px);
   backdrop-filter: blur(8px);
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
   @apply inline-flex cursor-pointer items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] font-normal transition-all;
 
   &:hover {
@@ -1580,4 +1591,43 @@ html[data-economy="true"] *::after {
   .mai-voice-ripple {
     animation: none !important;
   }
+}
+
+/* Animations discrètes mAI Music (barres d'égaliseur et disque vinyle),
+   automatiquement coupées en mode économie ou prefers-reduced-motion. */
+@keyframes music-eq-bounce {
+  0%,
+  100% {
+    transform: scaleY(0.28);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes music-vinyl-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@utility music-eq-bar {
+  transform-origin: bottom;
+  @media (prefers-reduced-motion: no-preference) {
+    animation: music-eq-bounce 0.9s ease-in-out infinite;
+  }
+}
+
+@utility music-vinyl-spin {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: music-vinyl-spin 18s linear infinite;
+  }
+}
+
+html[data-economy="true"] .music-eq-bar,
+html[data-economy="true"] .music-vinyl-spin {
+  animation: none !important;
 }

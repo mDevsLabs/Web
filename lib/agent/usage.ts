@@ -40,14 +40,113 @@ export function resolveBillableTotal(input: {
     Math.max(0, input.inputTokens || 0) + Math.max(0, input.outputTokens || 0);
   const reported = Math.max(0, input.totalTokens || 0);
 
-  // Un total amont existe : il fait foi, réflexion comprise.
+  // BUG-53a : un total amont inférieur à entrée + sortie est incohérent
+  // (ou omet une partie de la sortie/réflexion) : on applique max(reported, base).
   if (reported > 0) {
-    return reported;
+    return Math.max(reported, base);
   }
   // Aucun total : entrée + sortie suffit. `outputTokens` inclut déjà la
   // réflexion dans le contrat de l'AI SDK, la retirer pour la réadditionner
   // serait un aller-retour inutile.
   return base;
+}
+
+export type AbortedUsageSummary = {
+  inputTokens: number;
+  outputTokens: number;
+  reasoningTokens: number;
+  totalTokens: number;
+};
+
+/**
+ * Agrège l'usage déjà confirmé des étapes terminées lors d'un abort, puis y
+ * ajoute l'estimation de la génération partielle de l'étape interrompue sans
+ * double comptage de la réflexion.
+ */
+export function resolveAbortedStreamUsage(params: {
+  fallbackStepUsage?: {
+    inputTokens: number;
+    outputTokens: number;
+    reasoningTokens: number;
+    totalTokens: number;
+  } | null;
+  partialReasoningTokens?: number;
+  partialTextTokens?: number;
+  estimatedInputTokens?: number;
+  steps?: readonly { usage?: unknown }[];
+}): AbortedUsageSummary {
+  let inputTokens = 0;
+  let outputTokens = 0;
+  let reasoningTokens = 0;
+  let totalTokens = 0;
+
+  if (Array.isArray(params.steps) && params.steps.length > 0) {
+    for (const step of params.steps) {
+      const usage =
+        step?.usage && typeof step.usage === "object"
+          ? (step.usage as Record<string, unknown>)
+          : null;
+      if (!usage) {
+        continue;
+      }
+      const stepIn = readNumber(usage.inputTokens ?? usage.promptTokens);
+      const stepOut = readNumber(usage.outputTokens ?? usage.completionTokens);
+      const stepReasoning = readReasoningTokens(usage);
+      const stepTotal = resolveBillableTotal({
+        inputTokens: stepIn,
+        outputTokens: stepOut,
+        reasoningTokens: stepReasoning,
+        totalTokens: readNumber(usage.totalTokens),
+      });
+      inputTokens += stepIn;
+      outputTokens += stepOut;
+      reasoningTokens += stepReasoning;
+      totalTokens += stepTotal;
+    }
+  } else if (params.fallbackStepUsage) {
+    inputTokens = Math.max(0, params.fallbackStepUsage.inputTokens);
+    outputTokens = Math.max(0, params.fallbackStepUsage.outputTokens);
+    reasoningTokens = Math.max(0, params.fallbackStepUsage.reasoningTokens);
+    totalTokens = resolveBillableTotal({
+      inputTokens,
+      outputTokens,
+      reasoningTokens,
+      totalTokens: params.fallbackStepUsage.totalTokens,
+    });
+  }
+
+  const partialText = Math.max(0, Math.floor(params.partialTextTokens ?? 0));
+  const partialReasoning = Math.max(
+    0,
+    Math.floor(params.partialReasoningTokens ?? 0)
+  );
+  const partialOut = partialText + partialReasoning;
+
+  if (partialOut > 0) {
+    if (inputTokens <= 0) {
+      const estimatedIn = Math.max(
+        0,
+        Math.floor(params.estimatedInputTokens ?? 0)
+      );
+      inputTokens += estimatedIn;
+      totalTokens += estimatedIn;
+    }
+    outputTokens += partialOut;
+    reasoningTokens += partialReasoning;
+    totalTokens += partialOut;
+  }
+
+  return {
+    inputTokens,
+    outputTokens,
+    reasoningTokens,
+    totalTokens: resolveBillableTotal({
+      inputTokens,
+      outputTokens,
+      reasoningTokens,
+      totalTokens,
+    }),
+  };
 }
 
 export function emptyNormalizedUsage(): NormalizedUsage {

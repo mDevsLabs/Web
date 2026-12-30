@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { io } from "next/cache";
+import { redirect } from "next/navigation";
 import { Suspense } from "react";
 import { RouteSkeleton } from "@/components/common/route-skeleton";
 import { getMaiUser } from "@/lib/auth/session";
@@ -42,6 +43,10 @@ async function PluginDetailContent({
     );
   }
 
+  if (pluginId !== manifest.id) {
+    redirect(`/tools/plugins/${manifest.id}`);
+  }
+
   let installed = false;
   let enabled = false;
   let installedVersion: string | null = null;
@@ -49,10 +54,16 @@ async function PluginDetailContent({
     const installations = await getPluginInstallationsByUserId({
       userId: user.id || user.email,
     });
-    const installation = installations.find((i) => i.pluginId === manifest.id);
-    installed = Boolean(installation);
-    enabled = installation?.isEnabled ?? false;
-    installedVersion = installation?.version ?? null;
+    const matched = installations.filter(
+      (i) =>
+        i.pluginId === manifest.id ||
+        getPluginManifest(i.pluginId)?.id === manifest.id
+    );
+    const primary =
+      matched.find((i) => i.pluginId === manifest.id) ?? matched[0];
+    installed = matched.length > 0;
+    enabled = matched.some((i) => i.isEnabled);
+    installedVersion = primary?.version ?? null;
   }
 
   return (

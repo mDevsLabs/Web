@@ -733,4 +733,70 @@ export const quizzlyCoachMessage = pgTable(
 
 export type QuizzlyCoachMessage = InferSelectModel<typeof quizzlyCoachMessage>;
 
+// Curriculum Quizzly stocké en base PostgreSQL (migration 0159) : supprime le
+// parsing du manifeste JSON de 4,6 Mo et des 72 Mo de fichiers au runtime.
+export const quizzlyCurriculumChapter = pgTable(
+  "QuizzlyCurriculumChapter",
+  {
+    chapterFile: varchar("chapterFile", { length: 4 }).notNull(),
+    id: text("id").primaryKey().notNull(),
+    order: integer("order").notNull(),
+    subjectId: varchar("subjectId", { length: 40 }).notNull(),
+    subjectLabel: varchar("subjectLabel", { length: 80 }).notNull(),
+    title: text("title").notNull(),
+    units: jsonb("units")
+      .$type<
+        Array<{
+          id: string;
+          quizzes: Array<{ id: string; title: string }>;
+          title: string;
+        }>
+      >()
+      .notNull()
+      .default([]),
+    updatedAt: timestamp("updatedAt").notNull().defaultNow(),
+    year: varchar("year", { length: 12 }).notNull(),
+  },
+  (table) => ({
+    yearSubjectOrderIdx: index(
+      "QuizzlyCurriculumChapter_year_subject_order_idx"
+    ).on(table.year, table.subjectId, table.order),
+  })
+);
+
+export type QuizzlyCurriculumChapterRow = InferSelectModel<
+  typeof quizzlyCurriculumChapter
+>;
+
+export const quizzlyCurriculumQuiz = pgTable(
+  "QuizzlyCurriculumQuiz",
+  {
+    chapterFile: varchar("chapterFile", { length: 4 }).notNull(),
+    chapterOrder: integer("chapterOrder").notNull(),
+    chapterTitle: text("chapterTitle").notNull(),
+    id: text("id").primaryKey().notNull(),
+    position: integer("position").notNull(),
+    questions: jsonb("questions").$type<unknown[]>().notNull().default([]),
+    quizKey: varchar("quizKey", { length: 8 }).notNull(),
+    subjectId: varchar("subjectId", { length: 40 }).notNull(),
+    subjectLabel: varchar("subjectLabel", { length: 80 }).notNull(),
+    title: text("title").notNull(),
+    unitId: varchar("unitId", { length: 8 }).notNull(),
+    unitTitle: text("unitTitle").notNull(),
+    updatedAt: timestamp("updatedAt").notNull().defaultNow(),
+    year: varchar("year", { length: 12 }).notNull(),
+  },
+  (table) => ({
+    yearSubjectPosIdx: index("QuizzlyCurriculumQuiz_year_subject_pos_idx").on(
+      table.year,
+      table.subjectId,
+      table.position
+    ),
+  })
+);
+
+export type QuizzlyCurriculumQuizRow = InferSelectModel<
+  typeof quizzlyCurriculumQuiz
+>;
+
 // ─────────────────────────────────────────────

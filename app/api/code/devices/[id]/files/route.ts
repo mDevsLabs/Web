@@ -6,9 +6,8 @@ import {
   MAX_EXPLORER_FILE_BYTES,
 } from "@/lib/code/bridge-config";
 import {
-  hasHiddenPathSegment,
-  isSecretEnvFile,
   isSensitiveBlockedPath,
+  validateExplorerRelativeFile,
 } from "@/lib/code/path-policy-pure";
 import { requireRemoteControlAccess } from "@/lib/code/remote-gate";
 import { relaySignedDeviceRequest } from "@/lib/code/remote-relay";
@@ -60,18 +59,14 @@ export async function GET(
   }
 
   if (relativeFile) {
-    if (
-      relativeFile.includes("..") ||
-      relativeFile.startsWith("/") ||
-      hasHiddenPathSegment(relativeFile)
-    ) {
+    const fileValidation = validateExplorerRelativeFile(relativeFile);
+    if (!fileValidation.allowed) {
       return errorResponse("access_denied", {
-        message:
-          "Accès refusé : les traversées de chemin et fichiers cachés ne sont pas autorisés dans l'explorateur Web.",
+        message: fileValidation.reason,
         status: 403,
       });
     }
-    if (isSecretEnvFile(relativeFile)) {
+    if (fileValidation.envProtected) {
       // CLI-D30 : seuls les noms de variables peuvent être retournés, jamais le contenu.
       const envRes = await relaySignedDeviceRequest<{
         variableNames?: string[];

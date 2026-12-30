@@ -6,13 +6,23 @@ import { Global } from "@mdevs/mai-util/global"
 import { containsDirectory } from "@mdevs/mai-util/path"
 import path from "path"
 import { Effect, FiberMap, PlatformError, PubSub, Result, Semaphore, Stream } from "effect"
-import { HttpClient, HttpClientRequest } from "effect/http"
 import { Config } from "../../config.js"
+import { ConfigDiscovery } from "../discovery.js"
 import { Environment } from "../../environment/index.js"
 import { Watcher } from "../../filesystem/watcher.js"
 import { InstructionDiscovery } from "../../instruction-discovery.js"
 import { Instructions } from "../../instructions/index.js"
 import { Location } from "../../location.js"
+import { safeEgressFetch } from "../../security/egress-fetch.js"
+import {
+  type ConfigOrigin,
+  type ConfigOriginRoots,
+  canonicalizeWithLongestPrefix,
+  estAutorise,
+  isCanonicalPathWithin,
+  isRemoteExecution,
+  resolveEntryOrigin,
+} from "../../security/workspace-trust.js"
 import { SessionInstructions } from "../../session/instructions.js"
 
 const decoder = new TextDecoder()
@@ -31,9 +41,18 @@ export const Plugin = define({
       const environment = yield* Environment.Service
       const fs = yield* FSUtil.Service
       const global = yield* Global.Service
-      const http = HttpClient.filterStatusOk(yield* HttpClient.HttpClient)
       const location = yield* Location.Service
       const watcher = yield* Watcher.Service
+      const systemDir = ConfigDiscovery.systemDirectory()
+      const roots: ConfigOriginRoots = {
+        globalDir: global.config,
+        globalHome: global.home,
+        globalDataDir: global.data,
+        systemDir,
+        workspaceDir: location.directory,
+        workspaceID: location.workspaceID,
+        isRemoteRun: isRemoteExecution({ workspaceID: location.workspaceID }),
+      }
       const changes = yield* PubSub.sliding<string>(1)
       const watches = yield* FiberMap.make<string>()
       const lock = Semaphore.makeUnsafe(1)
@@ -55,7 +74,10 @@ export const Plugin = define({
             ]
           : []
       const loaded: { current: Loaded } = { current: { type: "available", files: [] } }
-      const configured: { sources: string[]; remote: Map<string, InstructionDiscovery.File> } = {
+      const configured: {
+        sources: Array<{ readonly source: string; readonly origin: ConfigOrigin }>
+        remote: Map<string, InstructionDiscovery.File>
+      } = {
         sources: [],
         remote: new Map(),
       }
@@ -103,8 +125,19 @@ export const Plugin = define({
 
       // Relative patterns search upward from the location to the project root. Without
       // project discovery they resolve against the global config directory instead.
-      const match = Effect.fn("ConfigInstructionPlugin.match")(function* (source: string) {
-        const expanded = source.startsWith("~/") ? path.join(global.home, source.slice(2)) : source
+      const match = Effect.fn("ConfigInstructionPlugin.match")(function* (source: string, origin: ConfigOrigin) {
+        const allowHostRead = estAutorise(origin, "host_read")
+        if (
+          !allowHostRead &&
+          (source.startsWith("~/") || source === "~" || path.isAbsolute(source) || path.win32.isAbsolute(source))
+        ) {
+          yield* Effect.logWarning("instruction fichier hors dépôt refusée par la politique de confiance", {
+            source,
+            origin,
+          })
+          return [] as string[]
+        }
+        const expanded = FSUtil.expandHome(source, global.home)
         const options = { absolute: true, include: "file", dot: true } as const
         if (path.isAbsolute(expanded)) {
           // Keep literal directories working as before. When no literal parent exists, treat
@@ -118,8 +151,12 @@ export const Plugin = define({
             })
             .pipe(Effect.orElseSucceed(() => [] as string[]))
         }
-        if (project) return yield* fs.globUp(expanded, start, root)
-        if (!discovery.global) return []
+        if (project) {
+          const matches = yield* fs.globUp(expanded, start, root)
+          if (allowHostRead) return matches
+          return matches.filter((item) => isCanonicalPathWithin(root, canonicalizeWithLongestPrefix(item)))
+        }
+        if (!allowHostRead || !discovery.global) return []
         return yield* fs
           .scan(expanded, { ...options, cwd: global.config })
           .pipe(Effect.orElseSucceed(() => [] as string[]))
@@ -129,15 +166,21 @@ export const Plugin = define({
         const files: InstructionDiscovery.File[] = []
         const watched = new Set<string>()
         let unavailable = false
-        for (const source of configured.sources) {
+        for (const { source, origin } of configured.sources) {
           if (isUrl(source)) {
+            if (!estAutorise(origin, "network")) continue
             const file = configured.remote.get(source)
             if (file) files.push(file)
             continue
           }
           if (!environment.available) continue
-          for (const item of (yield* match(source)).toSorted()) {
+          const allowHostRead = estAutorise(origin, "host_read")
+          for (const item of (yield* match(source, origin)).toSorted()) {
             const resolved = yield* fs.resolve(item)
+            if (!allowHostRead && !isCanonicalPathWithin(root, canonicalizeWithLongestPrefix(resolved))) {
+              yield* Effect.logWarning("instruction résolue hors dépôt refusée", { source, resolved, origin })
+              continue
+            }
             if (watched.has(resolved)) continue
             watched.add(resolved)
             const found = yield* readHost(resolved)
@@ -166,16 +209,56 @@ export const Plugin = define({
       const reconfigure = Effect.fn("ConfigInstructionPlugin.reconfigure")(
         function* () {
           const entries = yield* config.entries()
-          const sources = Array.from(
-            new Set(entries.flatMap((entry) => (entry.type === "document" ? (entry.info.instructions ?? []) : []))),
+          const seen = new Set<string>()
+          const sources: Array<{ readonly source: string; readonly origin: ConfigOrigin }> = []
+          for (const entry of entries) {
+            if (entry.type !== "document") continue
+            const origin = resolveEntryOrigin(entry, roots)
+            for (const source of entry.info.instructions ?? []) {
+              const key = `${origin}\0${source}`
+              if (seen.has(key)) continue
+              seen.add(key)
+              sources.push({ source, origin })
+            }
+          }
+          const allowedUrls = Array.from(
+            new Set(
+              sources
+                .filter((item) => {
+                  if (!isUrl(item.source)) return false
+                  if (!estAutorise(item.origin, "network")) {
+                    return false
+                  }
+                  return true
+                })
+                .map((item) => item.source),
+            ),
           )
+          // SEC-06 : les URLs d'instructions bloquées par origine ne déclenchent aucun fetch.
+          for (const item of sources) {
+            if (isUrl(item.source) && !estAutorise(item.origin, "network")) {
+              yield* Effect.logWarning("URL d’instruction ignorée par la politique de confiance", {
+                url: item.source,
+                origin: item.origin,
+              })
+            }
+          }
           const fetched = yield* Effect.forEach(
-            sources.filter(isUrl),
+            allowedUrls,
             (url) =>
-              HttpClientRequest.get(url).pipe(
-                http.execute,
-                Effect.flatMap((response) => response.text),
-                Effect.timeout("5 seconds"),
+              Effect.tryPromise({
+                try: () =>
+                  safeEgressFetch(url, {
+                    timeoutMs: 5_000,
+                    maxBytes: SessionInstructions.MAX_BYTES,
+                  }).then((response) => {
+                    if (response.status < 200 || response.status >= 300) {
+                      throw new Error(`HTTP ${response.status}`)
+                    }
+                    return response.body.toString("utf8")
+                  }),
+                catch: (cause) => cause,
+              }).pipe(
                 Effect.map((content) => new InstructionDiscovery.File({ path: url, content })),
                 Effect.catchCause((cause) =>
                   Effect.logWarning("failed to fetch instruction url", { url, cause }).pipe(
@@ -220,7 +303,7 @@ export const Plugin = define({
               loaded.current.type === "available" ? loaded.current.files.map((item) => item.path) : "unavailable",
           })
         },
-        (effect, ..._args: [file?: string]) => lock.withPermit(effect),
+        (effect, _file?: string) => lock.withPermit(effect),
       )
 
       // Editor saves arrive as bursts of watcher events; settle before rescanning once. Subscribe

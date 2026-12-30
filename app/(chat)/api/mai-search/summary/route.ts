@@ -387,14 +387,25 @@ ${UNTRUSTED_SYSTEM_NOTICE}`;
 
     // Flux SSE : les sources précèdent le texte, puis un second événement
     // `sources` ajoute celles découvertes par les appels `webSearch` du tour.
+    const streamAbort = new AbortController();
+    const onRequestAbort = () => streamAbort.abort();
+    request.signal.addEventListener("abort", onRequestAbort, { once: true });
+    streamOptions.abortSignal = streamAbort.signal;
+
     const encoder = new TextEncoder();
     const stream = new ReadableStream<Uint8Array>({
+      cancel() {
+        streamAbort.abort();
+      },
       async start(controller) {
         const send = (event: Parameters<typeof encodeSummaryEvent>[0]) => {
+          if (streamAbort.signal.aborted) {
+            return;
+          }
           try {
             controller.enqueue(encoder.encode(encodeSummaryEvent(event)));
           } catch {
-            // Client parti : ne pas interrompre le comptage d'usage.
+            streamAbort.abort();
           }
         };
         send({ sources: initialSources, type: "sources" });
@@ -436,6 +447,9 @@ ${UNTRUSTED_SYSTEM_NOTICE}`;
         };
         try {
           for await (const part of result.fullStream) {
+            if (streamAbort.signal.aborted) {
+              break;
+            }
             if (part.type === "reasoning-delta" && part.text) {
               if (!sinkSawReasoning) {
                 noterReflexion(part.text);
@@ -443,6 +457,10 @@ ${UNTRUSTED_SYSTEM_NOTICE}`;
             } else if (part.type === "text-delta" && part.text) {
               emitPieces(splitter.push(part.text));
             }
+          }
+          if (streamAbort.signal.aborted) {
+            await quotaReservation?.release();
+            return;
           }
           emitPieces(splitter.flush());
           const answer = stripThinkTags(answerText);
@@ -471,6 +489,9 @@ ${UNTRUSTED_SYSTEM_NOTICE}`;
           send({ type: "done" });
         } catch (streamError) {
           await quotaReservation?.release();
+          if (streamAbort.signal.aborted) {
+            return;
+          }
           const requestId = randomUUID();
           console.error(
             `[mAI-Search-Summary] requestId=${requestId} Erreur de flux:`,
@@ -481,8 +502,13 @@ ${UNTRUSTED_SYSTEM_NOTICE}`;
             type: "error",
           });
         } finally {
+          request.signal.removeEventListener("abort", onRequestAbort);
           await quotaReservation?.release();
-          controller.close();
+          try {
+            controller.close();
+          } catch {
+            // Flux déjà fermé côté client.
+          }
         }
       },
     });

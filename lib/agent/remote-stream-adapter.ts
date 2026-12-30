@@ -8,7 +8,14 @@ import type {
   AgentStepEvent,
   AgentToolActivity,
 } from "@/lib/agent/types";
-import { normalizeReasoningLevel } from "@/lib/ai/registry/reasoning";
+import {
+  type ModelCapabilities,
+  resolveReasoningEffort,
+} from "@/lib/ai/registry/capabilities";
+import {
+  isReasoningLevel,
+  normalizeReasoningLevel,
+} from "@/lib/ai/registry/reasoning";
 import type { ChatMessage } from "@/lib/types";
 
 function mapRemoteStatusToAgentRunStatus(
@@ -47,9 +54,13 @@ function mapRemoteStatusToAgentRunStatus(
 export function remoteStreamToAgentState(
   stream: RemoteLiveStreamState,
   options: {
+    capabilities?: Pick<
+      ModelCapabilities,
+      "reasoning" | "reasoningDefault" | "reasoningLevels"
+    > | null;
     runId: string | null;
     fallbackModelId: string;
-    fallbackReasoningLevel: string;
+    fallbackReasoningLevel?: string | null;
     isPlanMode: boolean;
   }
 ): AgentStreamState {
@@ -178,20 +189,44 @@ export function remoteStreamToAgentState(
     stream.pendingForms.length > 0
   );
 
-  const reasoningLevel = normalizeReasoningLevel(
-    stream.activeReasoningLevel ?? options.fallbackReasoningLevel
+  const preferredLevel = normalizeReasoningLevel(
+    stream.activeReasoningLevel ?? options.fallbackReasoningLevel ?? undefined
   );
+  let effectiveReasoningLevel = isReasoningLevel(stream.activeReasoningLevel)
+    ? stream.activeReasoningLevel
+    : undefined;
+  let reasoningMode: AgentRunEvent["reasoningMode"] = "configurable";
+
+  if (options.capabilities) {
+    if (!options.capabilities.reasoning) {
+      reasoningMode = "unsupported";
+      effectiveReasoningLevel = undefined;
+    } else if (options.capabilities.reasoningLevels.length === 0) {
+      reasoningMode = "automatic";
+      effectiveReasoningLevel = undefined;
+    } else {
+      reasoningMode = "configurable";
+      const resolved = resolveReasoningEffort({
+        capabilities: options.capabilities,
+        preferred:
+          stream.activeReasoningLevel ?? options.fallbackReasoningLevel,
+      });
+      effectiveReasoningLevel = resolved.effort ?? undefined;
+    }
+  }
 
   return {
     artifacts: [],
     plan: null,
     run: {
       durationMs: stream.durationMs ?? undefined,
+      effectiveReasoningLevel,
       error: stream.error,
       inputTokens: stream.usage?.inputTokens,
       model: stream.activeModelId ?? options.fallbackModelId,
       outputTokens: stream.usage?.outputTokens,
-      reasoningLevel,
+      reasoningLevel: effectiveReasoningLevel ?? preferredLevel,
+      reasoningMode,
       reasoningTokens: stream.usage?.reasoningTokens,
       runId: effectiveRunId,
       status: runStatus,

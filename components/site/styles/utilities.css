@@ -506,6 +506,14 @@ html.dark .border-zinc-200 {
   border-color: #2a2a30;
 }
 
+html.dark .border-zinc-200\/80 {
+  border-color: rgba(42, 42, 48, 0.85);
+}
+
+html.dark .border-zinc-200\/60 {
+  border-color: rgba(42, 42, 48, 0.65);
+}
+
 html.dark .border-zinc-300 {
   border-color: #3f3f46;
 }
@@ -898,25 +906,25 @@ html.dark .bg-clip-text.to-zinc-700 {
 
 html.dark .prose {
   --tw-prose-body: #d4d4d8;
-  --tw-prose-headings: #f4f4f5;
+  --tw-prose-headings: #fafafa;
   --tw-prose-lead: #d4d4d8;
-  --tw-prose-links: #c084fc;
-  --tw-prose-bold: #f4f4f5;
+  --tw-prose-links: #fafafa;
+  --tw-prose-bold: #fafafa;
   --tw-prose-counters: #a1a1aa;
-  --tw-prose-bullets: #52525b;
+  --tw-prose-bullets: #71717a;
   --tw-prose-hr: #2a2a30;
   --tw-prose-quotes: #e4e4e7;
-  --tw-prose-quote-borders: rgba(168, 85, 247, 0.4);
+  --tw-prose-quote-borders: rgba(255, 255, 255, 0.25);
   --tw-prose-captions: #a1a1aa;
-  --tw-prose-code: #e9d5ff;
+  --tw-prose-code: #fafafa;
   --tw-prose-pre-code: #e4e4e7;
-  --tw-prose-pre-bg: #18181b;
-  --tw-prose-th-borders: #2a2a30;
-  --tw-prose-td-borders: #2a2a30;
+  --tw-prose-pre-bg: #141418;
+  --tw-prose-th-borders: #32323a;
+  --tw-prose-td-borders: #26262d;
 }
 
 html.dark .prose :is(h1, h2, h3, h4, h5, h6) {
-  color: #f4f4f5;
+  color: #fafafa;
 }
 
 html.dark .prose p,
@@ -926,22 +934,45 @@ html.dark .prose em {
 }
 
 html.dark .prose strong {
-  color: #f4f4f5;
+  color: #fafafa;
 }
 
 html.dark .prose a {
-  color: #c084fc;
+  color: #fafafa;
+  text-decoration-color: rgba(255, 255, 255, 0.35);
+}
+
+html.dark .prose a:hover {
+  text-decoration-color: #fafafa;
 }
 
 html.dark .prose code {
-  color: #e9d5ff;
-  background-color: rgba(168, 85, 247, 0.16);
+  color: #f4f4f5;
+  background-color: rgba(255, 255, 255, 0.09);
+}
+
+html.dark .prose pre code {
+  background-color: transparent;
 }
 
 html.dark .prose blockquote {
+  color: #e4e4e7;
+  background-color: #141418;
+  border-left-color: rgba(255, 255, 255, 0.3);
+}
+
+html.dark .prose th {
+  color: #fafafa;
+  background-color: rgba(255, 255, 255, 0.05);
+}
+
+html.dark .prose td {
   color: #d4d4d8;
-  background-color: #131316;
-  border-left-color: rgba(168, 85, 247, 0.45);
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+html.dark .prose hr {
+  border-color: rgba(255, 255, 255, 0.1);
 }
 
 

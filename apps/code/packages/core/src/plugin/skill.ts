@@ -7,9 +7,10 @@ import { Document } from "@mdevs/mai-schema/config"
 import { Effect } from "effect"
 import { AbsolutePath } from "../schema.js"
 import { Skill } from "../skill.js"
+import { CodeModeApi } from "../codemode/api.js"
 import { Config } from "../config.js"
 import { Environment } from "../environment/index.js"
-import { Flag } from "../flag.js"
+import { PermissionPolicy } from "../permission/policy.js"
 import { Global } from "@mdevs/mai-util/global"
 import os from "os"
 import maiContent from "./skill/mai.md" with { type: "text" }
@@ -21,17 +22,28 @@ export const MaiCodeContent = maiContent
 export const ReportContent = reportContent
 
 export const MaiCodeDescription =
-  "Use this skill for any question about mAICLI itself, including how mAICLI works, using or configuring it, migrating from V1 to V2, troubleshooting it, developing plugins or integrations, using the mAICLI SDK, clients, server, or API, and contributing to the mAICLI codebase. Also use it for mAICLI agents, commands, skills, tools, permissions, MCP servers, providers, models, themes, keybinds, formatters, the CLI, TUI, desktop app, and web app."
+  "Utilisez ce skill pour toute question sur mAICLI lui-même, y compris son fonctionnement, son utilisation ou sa configuration, la migration de V1 vers V2, le dépannage, le développement de plugins ou d'intégrations, l'utilisation du SDK, des clients, du serveur ou de l'API de mAICLI, et la contribution au code de mAICLI. Utilisez-le aussi pour les agents, commandes, skills, outils, permissions, serveurs MCP, fournisseurs, modèles, thèmes, raccourcis clavier, formateurs, la CLI, la TUI, l'application de bureau et l'application web de mAICLI."
 const REPORT_DESCRIPTION =
-  "Use when the user wants to report an mai issue or bug. Collect standard diagnostics, add user-specific reproduction context, and publish the issue with GitHub CLI."
+  "À utiliser quand l'utilisateur veut signaler un problème ou un bogue mAICLI. Collectez les diagnostics standard, ajoutez le contexte de reproduction propre à l'utilisateur et publiez l'issue avec GitHub CLI."
 
 export const Plugin = define({
   id: "mai.skill",
   effect: Effect.fn(function* (ctx) {
     const reportContent = yield* reportContentWithDiagnostics(ctx.app)
     const environment = yield* Environment.Service
-    // The API section and its files describe `mai-code://` fetch, which only a local environment has.
-    const api = environment.id === Environment.localID && (yield* Flag.enabled("mai_api"))
+    const codeModeApi = yield* CodeModeApi.Service
+    const config = yield* Config.Service
+    const policy = PermissionPolicy.fromRules(
+      (yield* config.entries())
+        .filter((entry): entry is Document => entry.type === "document")
+        .flatMap((entry) => entry.info.permissions ?? []),
+    )
+    // The API section and its files describe `mai-code://` fetch, which only a local server environment provides.
+    const api =
+      environment.id === Environment.localID &&
+      CodeModeApi.isAvailable(codeModeApi) &&
+      !PermissionPolicy.isActionDenied(policy, "execute") &&
+      !PermissionPolicy.isActionDenied(policy, "mai_api")
     const skills = yield* Skill.Service
     // Skill.Service rather than ctx.skill, whose editor can't add a skill's files.
     yield* skills.transform((editor) => {
@@ -41,15 +53,14 @@ export const Plugin = define({
           name: Skill.Name.make("mAICLI"),
           description: MaiCodeDescription,
           path: AbsolutePath.make("skill://mai/SKILL.md"),
-          // With mai-code:// fetch, its API section points there instead of the `mai api` command.
-          content: api ? MaiCodeContent.replace(/## \[API\][^]*?(?=## \[Client\])/, `${apiContent}\n`) : MaiCodeContent,
+          content: api ? MaiCodeContent.replace("## [Client]", `${apiContent}\n## [Client]`) : MaiCodeContent,
         }),
         api ? files : undefined,
       )
       editor.add(
         Skill.Info.make({
           id: Skill.ID.make("report"),
-          name: Skill.Name.make("Report"),
+          name: Skill.Name.make("Rapport"),
           description: REPORT_DESCRIPTION,
           path: AbsolutePath.make("skill://report/SKILL.md"),
           content: reportContent,
@@ -69,17 +80,17 @@ const reportContentWithDiagnostics = Effect.fn("SkillPlugin.reportContentWithDia
   return [
     ReportContent,
     "",
-    "## Runtime Diagnostics Snapshot",
+    "## Instantané des diagnostics d'exécution",
     "",
-    "These values were captured when the built-in report skill was registered. Verify them before publishing.",
+    "Ces valeurs ont été capturées lors de l'enregistrement du skill intégré de rapport. Vérifiez-les avant de publier.",
     "",
-    `- mai version: ${app.version}`,
-    `- install/channel: ${app.channel}`,
-    `- OS: ${os.type()} ${os.release()} (${os.platform()} ${os.arch()}${emulated ? ", emulated on ARM64" : ""})`,
-    `- Terminal: ${terminal()}`,
-    `- Shell: ${shell()}`,
-    `- Active plugins: ${plugins.length === 0 ? "None found in config" : plugins.join(", ")}`,
-    `- Log directory: ${Global.Path.log}`,
+    `- version de mai : ${app.version}`,
+    `- canal d'installation : ${app.channel}`,
+    `- OS : ${os.type()} ${os.release()} (${os.platform()} ${os.arch()}${emulated ? ", émulé sur ARM64" : ""})`,
+    `- Terminal : ${terminal()}`,
+    `- Shell : ${shell()}`,
+    `- Plugins actifs : ${plugins.length === 0 ? "Aucun trouvé dans la configuration" : plugins.join(", ")}`,
+    `- Répertoire des journaux : ${Global.Path.log}`,
   ].join("\n")
 })
 
@@ -100,7 +111,7 @@ function terminal() {
       process.env.COLORTERM ? `COLORTERM=${process.env.COLORTERM}` : undefined,
     ]
       .filter((item): item is string => item !== undefined)
-      .join(", ") || "Unavailable: terminal environment variables are not set"
+      .join(", ") || "Indisponible : les variables d'environnement du terminal ne sont pas définies"
   )
 }
 
@@ -109,6 +120,6 @@ function shell() {
     process.env.SHELL ??
     process.env.ComSpec ??
     process.env.COMSPEC ??
-    "Unavailable: shell environment variable is not set"
+    "Indisponible : la variable d'environnement du shell n'est pas définie"
   )
 }

@@ -6,7 +6,7 @@ import { Context, Effect, Exit, Fiber, Layer, Scope } from "effect"
 import type { ChildProcess } from "effect/process"
 import { AI } from "@mdevs/mai-ai/effect"
 import { ChatCompletions } from "@mdevs/mai-ai/apis"
-import { TestLLM } from "@mdevs/mai-ai/testing"
+import { TestLLM } from "../../ai/test/lib/testing"
 import { Agent } from "@mdevs/mai-core/agent"
 import { Database } from "@mdevs/mai-core/database/database"
 import { AppNodeBuilder } from "@mdevs/mai-core/effect/app-node-builder"
@@ -316,7 +316,7 @@ describe("shell commands across a graceful restart", () => {
       })
 
       const first = yield* Scope.make()
-      const one = yield* server(first, "full_codemode,subagent_join")
+      const one = yield* server(first, "full_codemode")
       const sessions = Context.get(one, Session.Service)
       const session = yield* sessions.create({
         location: { directory: AbsolutePath.make(project) },
@@ -362,7 +362,7 @@ describe("shell commands across a graceful restart", () => {
 
       const second = yield* Scope.make()
       yield* Effect.addFinalizer(() => Scope.close(second, Exit.void))
-      const two = yield* server(second, "full_codemode,subagent_join")
+      const two = yield* server(second, "full_codemode")
       yield* Context.get(two, SessionRestart.Service).resumeSuspendedSessions
       const restartedJobs = Context.get(two, Job.Service)
       for (let attempt = 0; attempt < 1_000; attempt++) {
@@ -385,7 +385,7 @@ describe("shell commands across a graceful restart", () => {
     Effect.gen(function* () {
       const { daemon, project, server } = yield* world
       const first = yield* Scope.make()
-      const one = yield* server(first, "subagent_join")
+      const one = yield* server(first)
       const sessions = Context.get(one, Session.Service)
       const session = yield* sessions.create({
         location: { directory: AbsolutePath.make(project) },
@@ -421,7 +421,7 @@ describe("shell commands across a graceful restart", () => {
       // A fresh server and Job.Service, with no restart sweep: wait must reconnect and register the job.
       const second = yield* Scope.make()
       yield* Effect.addFinalizer(() => Scope.close(second, Exit.void))
-      const two = yield* server(second, "subagent_join")
+      const two = yield* server(second)
       const services2 = Context.get(two, LocationServiceMap.Service).get(session.location)
       yield* Plugin.Service.use((plugins) => plugins.awaitActivation).pipe(Effect.provide(services2))
       const shellTool2 = yield* Tool.Service.use((tools) => tools.list()).pipe(

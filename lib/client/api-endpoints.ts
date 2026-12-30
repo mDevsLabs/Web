@@ -49,6 +49,8 @@ export const apiEndpoints = {
   chatPin: (chatId: string) => apiUrl(`/api/chats/${chatId}/pin`),
   /** Envoi du code OTP / vérification et nouveau PIN. */
   chatPinReset: (chatId: string) => apiUrl(`/api/chats/${chatId}/pin/reset`),
+  chatStop: (chatId: string) =>
+    apiUrl(`/api/chat/${encodeURIComponent(chatId)}/stop`),
   chatStream: (chatId: string) => apiUrl(`/api/chat/${chatId}/stream`),
   /** Déverrouille une conversation pour la session navigateur courante. */
   chatUnlock: (chatId: string) => apiUrl(`/api/chats/${chatId}/unlock`),

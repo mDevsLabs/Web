@@ -10,12 +10,15 @@
  *      méthode autre que GET n'est jamais mise en cache (network-only strict).
  *   2. Aucune page HTML authentifiée n'est mise en cache (évite toute fuite
  *      de données privées ou rejeu d'un nonce CSP périmé).
- *   3. Seuls les assets statiques immuables (`/_next/static/`, `/icons/`,
- *      `/models/`) et la page publique `/offline` sont mis en cache.
+ *   3. Seuls les assets statiques immuables (`/_next/static/` servis avec
+ *      `Cache-Control: immutable`, `/icons/`, `/models/`) et la page publique
+ *      `/offline` sont mis en cache. En développement (`no-cache, must-revalidate`),
+ *      les chunks `/_next/static/` ne sont jamais mis en cache afin d'éviter
+ *      toute désynchronisation des fabriques de modules Turbopack.
  *   4. Sur échec réseau d'une navigation, la page `/offline` est renvoyée.
  */
 
-const STATIC_CACHE = "mai-static-v1";
+const STATIC_CACHE = "mai-static-v2";
 const OFFLINE_URL = "/offline";
 const PRECACHE_URLS = [OFFLINE_URL, "/icons/icon-192.png"];
 
@@ -25,6 +28,29 @@ function isImmutableStaticAsset(pathname) {
     pathname.startsWith("/icons/") ||
     pathname.startsWith("/models/")
   );
+}
+
+function isCacheableStaticResponse(pathname, response) {
+  if (!response?.ok || response.type !== "basic") {
+    return false;
+  }
+  const cacheControl = (
+    response.headers.get("cache-control") || ""
+  ).toLowerCase();
+  if (
+    cacheControl.includes("no-store") ||
+    cacheControl.includes("no-cache") ||
+    cacheControl.includes("must-revalidate")
+  ) {
+    return false;
+  }
+  // En dev (`next dev`), `/_next/static/` est servi avec
+  // `no-cache, must-revalidate` : seuls les chunks marqués `immutable`
+  // (production) peuvent être stockés en cache-first.
+  if (pathname.startsWith("/_next/static/")) {
+    return cacheControl.includes("immutable");
+  }
+  return true;
 }
 
 function shouldBypassCache(request, url) {
@@ -99,7 +125,7 @@ self.addEventListener("fetch", (event) => {
           return cached;
         }
         return fetch(request).then((response) => {
-          if (response?.ok && response.type === "basic") {
+          if (isCacheableStaticResponse(url.pathname, response)) {
             const copy = response.clone();
             caches
               .open(STATIC_CACHE)

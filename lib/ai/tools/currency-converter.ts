@@ -2,11 +2,9 @@ import { tool } from "ai";
 import { z } from "zod";
 
 /**
- * Convertisseur de devises — aucune interpolation de saisie dans une URL.
- *
- * Les codes sont validés contre le seul forme autorisée (ISO 4217 à trois
- * lettres, ou crypto explicitement connue) puis encodés via `URLSearchParams` :
- * une entrée comme `USD/../admin` doit être refusée AVANT tout appel réseau.
+ * Convertisseur de devises — aucune interpolation de saisie dans une URL,
+ * délai maximal sur chaque appel réseau, pas de repli crypto → API fiduciaire,
+ * et cache mémoire borné à courte durée avec date/horodatage du taux.
  */
 
 // Principaux symboles de monnaies
@@ -23,6 +21,10 @@ const CURRENCY_SYMBOLS: Record<string, string> = {
   USD: "$",
 };
 
+const FETCH_TIMEOUT_MS = 8000;
+const RATE_CACHE_TTL_MS = 60_000;
+const RATE_CACHE_MAX_ENTRIES = 100;
+
 /** Seuls des codes ISO 4217 à trois lettres (ou BTC/ETH/SOL) sont acceptés. */
 const CODE_ISO_4217 = /^[A-Z]{3}$/;
 const CRYPTO_IDS: Record<string, string> = {
@@ -30,6 +32,71 @@ const CRYPTO_IDS: Record<string, string> = {
   ETH: "ethereum",
   SOL: "solana",
 };
+
+type CachedRateEntry = {
+  expiresAt: number;
+  fetchedAt: string;
+  rate: number;
+  rateDate: string;
+  source: "coingecko" | "frankfurter";
+};
+
+const rateCache = new Map<string, CachedRateEntry>();
+
+/** Vide le cache de taux (utile pour les tests unitaires). */
+export function clearCurrencyRateCache(): void {
+  rateCache.clear();
+}
+
+function getCachedRate(from: string, to: string): CachedRateEntry | null {
+  const key = `${from}:${to}`;
+  const entry = rateCache.get(key);
+  if (!entry) {
+    return null;
+  }
+  if (Date.now() >= entry.expiresAt) {
+    rateCache.delete(key);
+    return null;
+  }
+  return entry;
+}
+
+function setCachedRate(
+  from: string,
+  to: string,
+  entry: Omit<CachedRateEntry, "expiresAt">
+): void {
+  const now = Date.now();
+  if (rateCache.size >= RATE_CACHE_MAX_ENTRIES) {
+    for (const [k, v] of rateCache) {
+      if (now >= v.expiresAt) {
+        rateCache.delete(k);
+      }
+    }
+    if (rateCache.size >= RATE_CACHE_MAX_ENTRIES) {
+      const oldestKey = rateCache.keys().next().value;
+      if (oldestKey !== undefined) {
+        rateCache.delete(oldestKey);
+      }
+    }
+  }
+  rateCache.set(`${from}:${to}`, {
+    ...entry,
+    expiresAt: now + RATE_CACHE_TTL_MS,
+  });
+}
+
+function isTimeoutError(err: unknown): boolean {
+  return (
+    err instanceof Error &&
+    (err.name === "TimeoutError" || err.name === "AbortError")
+  );
+}
+
+function roundForCurrency(value: number, isCrypto: boolean): number {
+  const precision = isCrypto ? 8 : 4;
+  return Number(value.toFixed(precision));
+}
 
 /** Normalise et valide un code : `null` signale une entrée hostile. */
 function normalizeCurrencyCode(raw: string): string | null {
@@ -55,7 +122,7 @@ function buildApiUrl(
 
 export const currencyConverter = tool({
   description:
-    "Convertir des devises fiduciaires (EUR, USD, GBP, JPY, CAD, CHF, etc.) et cryptomonnaies courantes (BTC, ETH, SOL) en temps réel avec taux de change actualisés. Permet également de lister les taux de conversion d'une devise de base vers plusieurs devises cibles.",
+    "Convertir des devises fiduciaires (EUR, USD, GBP, JPY, CAD, CHF, etc.) et cryptomonnaies courantes (BTC, ETH, SOL) en temps réel avec taux de change actualisés (date et source incluses). Permet également d'éviter des appels répétés grâce à un cache court de 60 secondes.",
   execute: async (input) => {
     const from = normalizeCurrencyCode(input.from);
     const to = normalizeCurrencyCode(input.to);
@@ -73,66 +140,137 @@ export const currencyConverter = tool({
     }
 
     if (from === to) {
+      const nowIso = new Date().toISOString();
       return {
         amount,
-        date: new Date().toISOString().split("T")[0],
+        cached: false,
+        date: nowIso.slice(0, 10),
+        fetchedAt: nowIso,
         from,
         rate: 1,
         result: amount,
+        source: "identity" as const,
         symbol: CURRENCY_SYMBOLS[to] || to,
         to,
       };
     }
 
-    // Gestion de la crypto courante (BTC, ETH, SOL) via CoinGecko public API
-    if (CRYPTO_IDS[from] || CRYPTO_IDS[to]) {
-      try {
-        const cryptoKey = CRYPTO_IDS[from] ? CRYPTO_IDS[from] : CRYPTO_IDS[to];
-        const fiatKey = CRYPTO_IDS[from]
-          ? to.toLowerCase()
-          : from.toLowerCase();
+    const isFromCrypto = Boolean(CRYPTO_IDS[from]);
+    const isToCrypto = Boolean(CRYPTO_IDS[to]);
+    const isCryptoPair = isFromCrypto || isToCrypto;
 
-        const url = buildApiUrl(
-          "https://api.coingecko.com/api/v3/simple/price",
-          { ids: cryptoKey, vs_currencies: fiatKey }
-        );
-        if (!url) {
-          return { error: "URL de conversion invalide." };
-        }
+    const cachedEntry = getCachedRate(from, to);
+    if (cachedEntry) {
+      return {
+        amount,
+        cached: true,
+        date: cachedEntry.rateDate,
+        fetchedAt: cachedEntry.fetchedAt,
+        from,
+        rate: roundForCurrency(cachedEntry.rate, isCryptoPair),
+        result: roundForCurrency(amount * cachedEntry.rate, isCryptoPair),
+        source: cachedEntry.source,
+        symbol: CURRENCY_SYMBOLS[to] || to,
+        to,
+      };
+    }
+
+    // Gestion de la crypto courante (BTC, ETH, SOL) via CoinGecko public API.
+    // Ne jamais basculer vers Frankfurter (monnaies fiduciaires uniquement) en cas d'échec.
+    if (isCryptoPair) {
+      const cryptoKey = isFromCrypto ? CRYPTO_IDS[from] : CRYPTO_IDS[to];
+      const vsKey = isFromCrypto ? to.toLowerCase() : from.toLowerCase();
+
+      const url = buildApiUrl("https://api.coingecko.com/api/v3/simple/price", {
+        ids: cryptoKey,
+        include_last_updated_at: "true",
+        vs_currencies: vsKey,
+      });
+      if (!url) {
+        return { error: "URL de conversion cryptomonnaie invalide." };
+      }
+
+      try {
         const resp = await fetch(url, {
           headers: { Accept: "application/json" },
+          signal: AbortSignal.timeout(FETCH_TIMEOUT_MS),
         });
 
-        if (resp.ok) {
-          const data = await resp.json();
-          const cryptoPriceInFiat = data[cryptoKey]?.[fiatKey];
-          if (cryptoPriceInFiat) {
-            let result: number;
-            let rate: number;
-
-            if (CRYPTO_IDS[from]) {
-              // Crypto -> Fiat
-              rate = cryptoPriceInFiat;
-              result = amount * rate;
-            } else {
-              // Fiat -> Crypto
-              rate = 1 / cryptoPriceInFiat;
-              result = amount * rate;
-            }
-
+        if (!resp.ok) {
+          if (resp.status === 429) {
             return {
-              amount,
-              date: new Date().toISOString().split("T")[0],
-              from,
-              rate: Number(rate.toFixed(6)),
-              result: Number(result.toFixed(6)),
-              symbol: CURRENCY_SYMBOLS[to] || to,
-              to,
+              error:
+                "Le service de taux des cryptomonnaies est temporairement limité (trop de requêtes). Veuillez réessayer dans quelques instants.",
             };
           }
+          return {
+            error: `Le service de taux des cryptomonnaies est momentanément indisponible (HTTP ${resp.status}).`,
+          };
         }
-      } catch {
-        // Fallback ou continuation vers devises fiduciaires si échec
+
+        const data = (await resp.json()) as Record<
+          string,
+          Record<string, unknown> | undefined
+        >;
+        const coinData = data?.[cryptoKey];
+        const rawPrice = coinData?.[vsKey];
+
+        if (
+          typeof rawPrice !== "number" ||
+          !Number.isFinite(rawPrice) ||
+          rawPrice <= 0
+        ) {
+          return {
+            error: `Taux de change cryptomonnaie introuvable pour la paire ${from}/${to}.`,
+          };
+        }
+
+        const unitRate = isFromCrypto ? rawPrice : 1 / rawPrice;
+        if (!Number.isFinite(unitRate) || unitRate <= 0) {
+          return {
+            error: `Taux de change cryptomonnaie invalide pour la paire ${from}/${to}.`,
+          };
+        }
+
+        const lastUpdated = coinData?.last_updated_at;
+        const fetchedAt =
+          typeof lastUpdated === "number" &&
+          Number.isFinite(lastUpdated) &&
+          lastUpdated > 0
+            ? new Date(lastUpdated * 1000).toISOString()
+            : new Date().toISOString();
+        const rateDate = fetchedAt.slice(0, 10);
+
+        setCachedRate(from, to, {
+          fetchedAt,
+          rate: unitRate,
+          rateDate,
+          source: "coingecko",
+        });
+
+        return {
+          amount,
+          cached: false,
+          date: rateDate,
+          fetchedAt,
+          from,
+          rate: roundForCurrency(unitRate, true),
+          result: roundForCurrency(amount * unitRate, true),
+          source: "coingecko" as const,
+          symbol: CURRENCY_SYMBOLS[to] || to,
+          to,
+        };
+      } catch (err: unknown) {
+        if (isTimeoutError(err)) {
+          return {
+            error:
+              "Le service de taux des cryptomonnaies n'a pas répondu à temps. Veuillez réessayer dans quelques instants.",
+          };
+        }
+        return {
+          error:
+            "Impossible de joindre le service de taux des cryptomonnaies. Veuillez réessayer plus tard.",
+        };
       }
     }
 
@@ -148,35 +286,67 @@ export const currencyConverter = tool({
       }
       const response = await fetch(url, {
         headers: { Accept: "application/json" },
+        signal: AbortSignal.timeout(FETCH_TIMEOUT_MS),
       });
 
       if (!response.ok) {
         return {
-          error: `Conversion impossible entre "${from}" et "${to}". Vérifiez les codes de devises (ex: EUR, USD, GBP, JPY).`,
+          error: `Conversion impossible entre "${from}" et "${to}". Vérifiez les codes de devises (ex : EUR, USD, GBP, JPY).`,
         };
       }
 
-      const data = await response.json();
-      const convertedValue = data.rates?.[to];
+      const data = (await response.json()) as {
+        date?: unknown;
+        rates?: Record<string, unknown>;
+      };
+      const convertedValue = data?.rates?.[to];
 
-      if (typeof convertedValue !== "number") {
+      if (
+        typeof convertedValue !== "number" ||
+        !Number.isFinite(convertedValue)
+      ) {
         return { error: `Taux de change introuvable pour ${to}.` };
       }
 
       const unitRate = convertedValue / amount;
+      if (!Number.isFinite(unitRate) || unitRate <= 0) {
+        return { error: `Taux de change invalide pour ${to}.` };
+      }
+
+      const fetchedAt = new Date().toISOString();
+      const rateDate =
+        typeof data.date === "string" && data.date.trim().length > 0
+          ? data.date.trim()
+          : fetchedAt.slice(0, 10);
+
+      setCachedRate(from, to, {
+        fetchedAt,
+        rate: unitRate,
+        rateDate,
+        source: "frankfurter",
+      });
 
       return {
         amount,
-        date: data.date || new Date().toISOString().split("T")[0],
+        cached: false,
+        date: rateDate,
+        fetchedAt,
         from,
-        rate: Number(unitRate.toFixed(4)),
-        result: Number(convertedValue.toFixed(4)),
+        rate: roundForCurrency(unitRate, false),
+        result: roundForCurrency(convertedValue, false),
+        source: "frankfurter" as const,
         symbol: CURRENCY_SYMBOLS[to] || to,
         to,
       };
-    } catch (err: any) {
+    } catch (err: unknown) {
+      if (isTimeoutError(err)) {
+        return {
+          error:
+            "Le service de taux de change n'a pas répondu à temps. Veuillez réessayer dans quelques instants.",
+        };
+      }
       return {
-        error: `Erreur lors de la conversion de devise : ${err.message || "inconnue"}`,
+        error: `Erreur lors de la conversion de devise : ${err instanceof Error ? err.message : "inconnue"}`,
       };
     }
   },

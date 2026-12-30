@@ -32,7 +32,7 @@ paquets `apps/code/packages/*` en sont membres (`pnpm-workspace.yaml`) :
 | Aspect        | Racine mAI                | `apps/code`                                                                                         |
 | ------------- | ------------------------- | --------------------------------------------------------------------------------------------------- |
 | Gestionnaire  | pnpm                      | **pnpm** (`apps/code/packages/*` dans le workspace racine) + **Bun 1.4.4** (tests et builds natifs) |
-| Orchestration | Next.js                   | **Turbo** (`turbo.json`)                                                                            |
+| Orchestration | Next.js                   | Scripts workspace (`pnpm --filter`)                                                                 |
 | Lint / format | Biome (`ultracite`)       | **Biome local** (`apps/code/biome.jsonc`, `pnpm run check`)                                         |
 | Tests         | vitest + playwright       | `bun test` + playwright, **par paquet**                                                             |
 | Base          | PostgreSQL Neon (Drizzle) | **SQLite local** (Drizzle, `packages/core/src/database`)                                            |
@@ -94,7 +94,7 @@ Toutes se lancent depuis `apps/code` (les dépendances viennent du `pnpm install
 
 ```bash
 pnpm run check                 # Biome (apps/code/biome.jsonc)
-pnpm run typecheck             # turbo typecheck, 3 en parallèle
+pnpm run typecheck             # bun check sur ./packages/*, 3 en parallèle
 pnpm run typecheck:tsc         # même périmètre avec tsc
 bun run dev                    # CLI/TUI depuis les sources
 ```

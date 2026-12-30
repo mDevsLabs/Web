@@ -12,7 +12,7 @@ import {
   TriangleAlertIcon,
   XIcon,
 } from "@mdevs/icons";
-import { Badge, Button, Input } from "@mdevs/ui";
+import { Badge, Button, Input } from "@mdevs/ui/primitives";
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { useResumeQuizzly } from "@/components/quizzly/shell";

@@ -8,7 +8,10 @@ import { watch, type WatchListener } from "node:fs"
  * so both paths close the watch and log. Honors the server's disable switch.
  */
 export function safeWatch(target: string, listener: WatchListener<string>) {
-  const disabled = process.env.MAI_CODE_FILEWATCHER_DISABLE ?? process.env.MAI_CODE_DISABLE_FILEWATCHER
+  const disabled =
+    process.env.MAI_CODE_FILEWATCHER_DISABLE ??
+    process.env.MAI_CODE_DISABLE_FILEWATCHER ??
+    process.env.MAI_CODE_EXPERIMENTAL_DISABLE_FILEWATCHER
   if (disabled === "1" || disabled?.toLowerCase() === "true") return
   try {
     const watcher = watch(target, listener)
@@ -18,7 +21,7 @@ export function safeWatch(target: string, listener: WatchListener<string>) {
     })
     return watcher
   } catch (error) {
-    console.error("Failed to watch path, live-reload disabled", { target, error })
+    console.error("Échec de la surveillance du chemin, rechargement à chaud désactivé", { target, error })
     return
   }
 }

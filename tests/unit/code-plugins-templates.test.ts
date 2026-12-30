@@ -153,7 +153,7 @@ describe("Routes API mAI Code pour lib/plugins et lib/mcp-templates", () => {
     mockEnforceChatRateLimit.mockResolvedValue(undefined);
     mockEnforceApiRateLimit.mockResolvedValue(null);
     mockGetPluginInstallationsByUserId.mockResolvedValue([
-      { isEnabled: true, pluginId: "weather", version: "1.2.0" },
+      { isEnabled: true, pluginId: "meteo", version: "1.2.0" },
     ]);
     mockListUserPlugins.mockResolvedValue([
       {
@@ -238,12 +238,10 @@ describe("Routes API mAI Code pour lib/plugins et lib/mcp-templates", () => {
     expect(data.categories.length).toBeGreaterThan(3);
     expect(data.personal).toHaveLength(1);
 
-    const weather = data.catalog.find(
-      (p: { id: string }) => p.id === "weather"
-    );
+    const weather = data.catalog.find((p: { id: string }) => p.id === "meteo");
     expect(weather).toMatchObject({
       enabled: true,
-      id: "weather",
+      id: "meteo",
       installed: true,
     });
 
@@ -290,28 +288,28 @@ describe("Routes API mAI Code pour lib/plugins et lib/mcp-templates", () => {
     );
 
     const toggleRes = await patchPluginRoute(
-      new Request("https://mai.local/api/code/plugins/weather", {
+      new Request("https://mai.local/api/code/plugins/meteo", {
         body: JSON.stringify({ isEnabled: false }),
         method: "PATCH",
       }),
-      { params: Promise.resolve({ id: "weather" }) }
+      { params: Promise.resolve({ id: "meteo" }) }
     );
     expect(toggleRes.status).toBe(200);
     expect(mockSetPluginEnabled).toHaveBeenCalledWith({
       isEnabled: false,
-      pluginId: "weather",
+      pluginId: "meteo",
       userId: "user-1",
     });
 
     const deleteRes = await deletePluginRoute(
-      new Request("https://mai.local/api/code/plugins/weather", {
+      new Request("https://mai.local/api/code/plugins/meteo", {
         method: "DELETE",
       }),
-      { params: Promise.resolve({ id: "weather" }) }
+      { params: Promise.resolve({ id: "meteo" }) }
     );
     expect(deleteRes.status).toBe(200);
     expect(mockUninstallPlugin).toHaveBeenCalledWith({
-      pluginId: "weather",
+      pluginId: "meteo",
       userId: "user-1",
     });
   });

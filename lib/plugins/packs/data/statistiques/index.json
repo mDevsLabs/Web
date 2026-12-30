@@ -1,0 +1,72 @@
+{
+  "author": "mAI",
+  "category": "data",
+  "description": "Données macroéconomiques et démographiques publiques sans clé API : séries et métadonnées Eurostat (Europe) et Banque mondiale (monde), avec comparaison de pays.",
+  "icon": {
+    "name": "BarChart3",
+    "type": "lucide"
+  },
+  "id": "statistiques",
+  "name": "Statistiques (Eurostat & Banque mondiale)",
+  "permissions": {
+    "network": "read-only",
+    "readsUserData": false,
+    "requiresApproval": false,
+    "writesUserData": false
+  },
+  "tags": [
+    "statistiques",
+    "eurostat",
+    "banque mondiale",
+    "économie",
+    "démographie",
+    "pays",
+    "données",
+    "public"
+  ],
+  "tools": [
+    {
+      "id": "getEurostatData",
+      "label": "Lire des données",
+      "description": "Observations Eurostat bornées pour un jeu et des filtres, avec détail des dimensions réductible.",
+      "systemHint": "getEurostatData (lit des observations Eurostat pour un jeu, des pays, des indicateurs et une période ; dimensionsDetail permet de ne renvoyer que les codes utilisés)"
+    },
+    {
+      "id": "getEurostatDatasetMetadata",
+      "label": "Métadonnées d’un jeu",
+      "description": "Nom, description, couverture et licence d’un jeu Eurostat.",
+      "systemHint": "getEurostatDatasetMetadata (consulte les métadonnées publiques d’un jeu Eurostat)"
+    },
+    {
+      "id": "compareEurostatCountries",
+      "label": "Comparer des pays",
+      "description": "Compare un indicateur Eurostat entre deux à dix pays, avec rang et écart au leader.",
+      "systemHint": "compareEurostatCountries (compare un indicateur Eurostat entre 2 à 10 pays : valeur, rang, écart avec le leader, moyenne et évolution sur la période)"
+    },
+    {
+      "id": "listWorldBankCountries",
+      "label": "Pays",
+      "description": "Pays, régions et niveaux de revenu.",
+      "systemHint": "listWorldBankCountries (liste les pays et économies par nom ou code)"
+    },
+    {
+      "id": "searchWorldBankIndicators",
+      "label": "Indicateurs",
+      "description": "Recherche des indicateurs Banque mondiale.",
+      "systemHint": "searchWorldBankIndicators (recherche des indicateurs de la Banque mondiale)"
+    },
+    {
+      "id": "getWorldBankSeries",
+      "label": "Série chronologique",
+      "description": "Série d'un indicateur dans un pays.",
+      "systemHint": "getWorldBankSeries (valeurs annuelles d'un indicateur pour un pays et intervalle)"
+    },
+    {
+      "id": "compareWorldBankCountries",
+      "label": "Comparer des pays",
+      "description": "Compare un indicateur entre plusieurs pays.",
+      "systemHint": "compareWorldBankCountries (compare 2 à 5 pays pour un indicateur et une période)"
+    }
+  ],
+  "version": "1.0.0"
+}

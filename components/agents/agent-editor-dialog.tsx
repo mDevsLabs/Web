@@ -12,6 +12,7 @@ import {
   XIcon,
 } from "@mdevs/icons";
 import type React from "react";
+import { useRef } from "react";
 import { AgentIcon } from "@/components/agents/agent-icon";
 import { AGENT_COLORS, AGENT_ICONS } from "@/components/agents/agent-presets";
 import {
@@ -158,6 +159,14 @@ export function AgentEditorDialog({
         ]
       : [];
   });
+  const starterPromptKeysRef = useRef<string[]>([]);
+  const nextStarterKeyRef = useRef(0);
+  while (starterPromptKeysRef.current.length < formStarterPrompts.length) {
+    starterPromptKeysRef.current.push(`starter-${nextStarterKeyRef.current++}`);
+  }
+  if (starterPromptKeysRef.current.length > formStarterPrompts.length) {
+    starterPromptKeysRef.current.length = formStarterPrompts.length;
+  }
   return (
     <Dialog onOpenChange={onOpenChange} open={open}>
       <DialogContent className="max-w-5xl sm:max-w-4xl lg:max-w-6xl w-[95vw] max-h-[90vh] overflow-y-auto">
@@ -452,7 +461,12 @@ export function AgentEditorDialog({
                   Messages de démarrage (max 10)
                 </Label>
                 {formStarterPrompts.map((p, idx) => (
-                  <div className="flex items-center gap-2" key={idx}>
+                  <div
+                    className="flex items-center gap-2"
+                    key={
+                      starterPromptKeysRef.current[idx] ?? `starter-fb-${idx}`
+                    }
+                  >
                     <Input
                       aria-label={`Message de démarrage ${idx + 1}`}
                       className="h-8 text-xs"
@@ -464,7 +478,10 @@ export function AgentEditorDialog({
                     <Button
                       aria-label={`Supprimer le message ${idx + 1}`}
                       className="size-8 p-0 text-muted-foreground hover:text-destructive"
-                      onClick={() => removeStarterPrompt(idx)}
+                      onClick={() => {
+                        starterPromptKeysRef.current.splice(idx, 1);
+                        removeStarterPrompt(idx);
+                      }}
                       size="sm"
                       type="button"
                       variant="ghost"
@@ -476,7 +493,12 @@ export function AgentEditorDialog({
                 <Button
                   className="h-7 text-xs"
                   disabled={formStarterPrompts.length >= 10}
-                  onClick={addStarterPrompt}
+                  onClick={() => {
+                    starterPromptKeysRef.current.push(
+                      `starter-${nextStarterKeyRef.current++}`
+                    );
+                    addStarterPrompt();
+                  }}
                   size="sm"
                   type="button"
                   variant="outline"

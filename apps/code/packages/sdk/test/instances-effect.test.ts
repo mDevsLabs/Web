@@ -1,7 +1,7 @@
 import { expect } from "bun:test"
 import path from "path"
 import { ChatCompletions } from "@mdevs/mai-ai/apis"
-import { TestAI, TestLLM } from "@mdevs/mai-ai/testing"
+import { TestAI, TestLLM } from "../../ai/test/lib/testing"
 import { aiClient } from "@mdevs/mai-core/effect/app-node-platform"
 import { makeMemoryDriver } from "@mdevs/mai-core/environment/index"
 import { SessionRunnerModel } from "@mdevs/mai-core/session/runner/model"

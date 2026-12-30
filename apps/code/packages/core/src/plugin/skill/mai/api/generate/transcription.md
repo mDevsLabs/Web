@@ -1,10 +1,10 @@
 # generate/transcription
 
-## POST /api/experimental/generate/transcription (experimental)
+## POST /api/experimental/generate/transcription (expérimental)
 
 Transcribe base64 audio, such as audio/wav, audio/mpeg or audio/webm, with a transcription model or an audio-capable chat model using the server's base configuration and return the text. Dedicated transcription models also accept timestamps; chat-based models do not. Optional images are accepted by audio-capable chat models that also support image input. Stateless: nothing is stored.
 
-Body:
+Corps :
 
 - `model: Model.Ref`
 - `audio: Generate.File`
@@ -13,7 +13,7 @@ Body:
 - `prompt?: string`
 - `timestamps?: "segment" | "word"`
 
-Returns: `GenerateTranscriptionResponse`
+Renvoie : `GenerateTranscriptionResponse`
 
 ## Types
 

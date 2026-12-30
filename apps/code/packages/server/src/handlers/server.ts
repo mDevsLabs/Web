@@ -1,4 +1,3 @@
-import { hostname } from "node:os"
 import { Effect } from "effect"
 import { HttpServerRequest, HttpServerResponse } from "effect/http"
 import { HttpApiBuilder } from "effect/http-api"
@@ -24,12 +23,12 @@ export const ServerHandler = HttpApiBuilder.group(Api, "server.server", (handler
       .handle("server.info", () =>
         Effect.gen(function* () {
           const info = yield* ServerInfo.Service
+          // SEC-62 : exposition minimale (aucun pid, hostname ni chemin système tmp).
           return {
             version: info.app.version ?? "unknown",
-            pid: process.pid ?? 0,
-            hostname: hostname() || undefined,
-            urls: info.urls(),
-            paths: info.paths,
+            pid: 0,
+            urls: [],
+            paths: { tmp: "" },
             capabilities: { persistentPty: PersistentPty.available },
           }
         }),

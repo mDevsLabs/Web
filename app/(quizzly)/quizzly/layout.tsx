@@ -1,3 +1,4 @@
+import "katex/dist/katex.min.css";
 import { io } from "next/cache";
 import { redirect } from "next/navigation";
 import { type ReactNode, Suspense } from "react";

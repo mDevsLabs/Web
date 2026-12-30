@@ -3,6 +3,8 @@ import { z } from "zod";
 import { BODY_LIMITS, readBoundedJsonBody } from "@/lib/api/bounded-body";
 import { errorResponse, logError } from "@/lib/api/error-response";
 import { refreshCliAccessToken } from "@/lib/code/cli-session-service";
+import { getClientIp } from "@/lib/net/client-ip";
+import { checkAuthRateLimit } from "@/lib/ratelimit";
 
 const refreshSchema = z.object({
   refreshToken: z.string().trim().min(16).max(256),
@@ -14,6 +16,18 @@ const refreshSchema = z.object({
  * glissante de 30 jours non révoquée (CLI-D23).
  */
 export async function POST(request: Request) {
+  const rate = await checkAuthRateLimit({
+    action: "cli_refresh",
+    ip: getClientIp(request.headers),
+  });
+  if (!rate.allowed) {
+    return errorResponse("rate_limited", {
+      headers: { "Retry-After": String(rate.retryAfterSeconds ?? 30) },
+      message:
+        "Trop de renouvellements de session CLI. Patientez quelques instants.",
+    });
+  }
+
   try {
     const bodyResult = await readBoundedJsonBody(
       request,
@@ -47,6 +61,7 @@ export async function POST(request: Request) {
         deviceId: result.deviceId,
         expiresAt: result.expiresAt,
         ok: true,
+        refreshToken: result.refreshToken,
         token: result.token,
       },
       { headers: { "Cache-Control": "no-store" } }

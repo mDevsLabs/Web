@@ -6,6 +6,7 @@ import {
   logError,
   zodIssuesMessage,
 } from "@/lib/api/error-response";
+import { enforceApiRateLimit } from "@/lib/api/rate-limit";
 import { requireUser, unauthorizedResponse } from "@/lib/auth/require-user";
 import {
   deleteUserPlaylist,
@@ -16,11 +17,13 @@ import { refuserMutationCrossOrigin } from "@/lib/security/origine-confiance";
 
 const patchPlaylistSchema = z.object({
   addTrackId: z.string().uuid().optional(),
+  addTrackIds: z.array(z.string().uuid()).max(100).optional(),
   description: z.string().trim().max(500).nullable().optional(),
   isPublic: z.boolean().optional(),
   orderedTrackIds: z.array(z.string().uuid()).max(200).optional(),
   regenerateShareToken: z.boolean().optional(),
   removeTrackId: z.string().uuid().optional(),
+  removeTrackIds: z.array(z.string().uuid()).max(100).optional(),
   title: z.string().trim().min(1).max(120).optional(),
 });
 
@@ -64,6 +67,14 @@ export async function PATCH(
   const auth = await requireUser();
   if (!auth) {
     return unauthorizedResponse();
+  }
+  const limited = await enforceApiRateLimit({
+    action: "music_write",
+    request,
+    userId: auth.userId,
+  });
+  if (limited) {
+    return limited;
   }
   const { id } = await context.params;
   try {
@@ -114,6 +125,14 @@ export async function DELETE(
   const auth = await requireUser();
   if (!auth) {
     return unauthorizedResponse();
+  }
+  const limited = await enforceApiRateLimit({
+    action: "music_write",
+    request,
+    userId: auth.userId,
+  });
+  if (limited) {
+    return limited;
   }
   const { id } = await context.params;
   try {

@@ -24,7 +24,10 @@ export const Plugin = define({
       }),
     )
     const loaded = yield* ConfigEntryObserver.observe(config, ctx.event, reload)
-    // Défense en profondeur : seule l'utilisation du fournisseur souverain `mai` est autorisée.
+    const runSync = Effect.runSyncWith(yield* Effect.context())
+    // SEC-02 : politique souveraine évaluée EN DERNIER (`findLast` gagnant),
+    // afin qu'aucune config projet ou utilisateur ne puisse réactiver un fournisseur tiers.
+    // Lit la config courante plutôt que `loaded` afin qu'un autre observateur voie la nouvelle politique aussitôt.
     const defaultProviderPolicies = [
       {
         action: "provider.use" as const,
@@ -38,9 +41,7 @@ export const Plugin = define({
         effect: "allow" as const,
       },
     ]
-    // Documents reverse so earlier-loaded policy wins: managed policy, then a Console config document, then user
-    // and project files.
-    const policies = () => [...defaultProviderPolicies, ...ManagedPolicy.statements(loaded.entries)]
+    const policies = () => [...ManagedPolicy.statements(runSync(config.entries())), ...defaultProviderPolicies]
     // `integration.use` names the account behind each integration's active connection. Reading stored metadata
     // never refreshes a credential.
     const current = { accounts: ManagedPolicy.accounts(yield* credentials.all()) }
@@ -65,7 +66,6 @@ export const Plugin = define({
         "integration.use",
         ManagedPolicy.integrationResource(integrationID, current.accounts.get(integrationID)),
       ) === "deny"
-    const runSync = Effect.runSyncWith(yield* Effect.context())
     yield* ctx.provider.transform((providers) => {
       const statements = policies()
       // A provider a well-known origin defines belongs to that origin; others to their own integration.

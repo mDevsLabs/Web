@@ -1,6 +1,10 @@
 import { CheckIcon, ImagesIcon, SparklesIcon, XIcon } from "@mdevs/icons";
 import type React from "react";
 import {
+  describeStorySticker,
+  StoryStickerGlyph,
+} from "@/components/vibe/stories/story-sticker-glyphs";
+import {
   BACKGROUND_PRESETS,
   MEDIA_FILTERS,
   STICKER_CATEGORIES,
@@ -583,9 +587,10 @@ export function StoryToolsColumn(props: StoryToolsColumnProps) {
                     ? "Heure"
                     : st === "DATE_JOUR"
                       ? "Date"
-                      : st;
+                      : describeStorySticker(st);
                 return (
                   <button
+                    aria-label={label}
                     className={`rounded-xl border border-white/10 bg-white/5 px-3 py-2 text-sm transition hover:bg-white/15 active:scale-110 disabled:opacity-30 ${
                       estBadge ? "vibe-story-badge" : "text-2xl"
                     }`}
@@ -594,7 +599,11 @@ export function StoryToolsColumn(props: StoryToolsColumnProps) {
                     onClick={() => ajouterSticker(st)}
                     type="button"
                   >
-                    {label}
+                    {estBadge ? (
+                      label
+                    ) : (
+                      <StoryStickerGlyph className="size-6" value={st} />
+                    )}
                   </button>
                 );
               })}
@@ -612,9 +621,9 @@ export function StoryToolsColumn(props: StoryToolsColumnProps) {
                       className="flex items-center gap-1.5 rounded-lg border border-white/15 bg-white/5 px-2 py-1 text-xs text-white"
                       key={i}
                     >
-                      <span>{st.emoji}</span>
+                      <StoryStickerGlyph className="size-4" value={st.emoji} />
                       <button
-                        aria-label={`Retirer le sticker ${st.emoji}`}
+                        aria-label={`Retirer le sticker ${describeStorySticker(st.emoji)}`}
                         className="flex min-h-11 min-w-11 items-center justify-center text-white/50 hover:text-white text-xs"
                         onClick={() => retirerSticker(i)}
                         type="button"

@@ -7,17 +7,41 @@ import {
   DEFAULT_IMAGE_MODEL,
 } from "@/lib/ai/catalog/media-defaults";
 import {
+  dailyTranscriptionUsage,
   type MprojectsImageGenerations,
   type MprojectsSpeechGenerations,
+  maiDailyImageUsage,
   mprojectsImageGenerations,
   mprojectsSpeechGenerations,
   weeklySpeechUsage,
 } from "../schema";
 import { dbReady } from "./connection";
 
-// Une réservation `pending` qui survit plus de 5 min correspond à un worker
-// interrompu : elle ne doit pas bloquer définitivement le quota de l'utilisateur.
+// Une réservation `pending` qui survit plus de 5 min sans heartbeat correspond
+// à un worker interrompu : tant qu'elle est en `confirming` ou dotée d'un
+// heartbeat récent, elle reste protégée (BUG-07).
 const IMAGE_RESERVATION_TTL_MS = 5 * 60 * 1000;
+
+/** Jour courant explicite en UTC (`YYYY-MM-DD`), indépendant du fuseau DB. */
+export function utcDayKey(now: Date = new Date()): string {
+  return now.toISOString().slice(0, 10);
+}
+
+/**
+ * Acquiert un verrou consultatif transactionnel dans un ordre déterministe
+ * pour toutes les formes d'identité d'un même compte (BUG-06).
+ */
+async function acquireSortedQuotaLocks(
+  tx: { execute: (query: ReturnType<typeof sql>) => Promise<unknown> },
+  prefix: string,
+  keys: string[]
+): Promise<void> {
+  const sorted = [...new Set(keys)].sort();
+  for (const key of sorted) {
+    const lockKey = `${prefix}:${key}`;
+    await tx.execute(sql`SELECT pg_advisory_xact_lock(hashtext(${lockKey}))`);
+  }
+}
 
 // Pagination bornée et entière : un `page=1.5` produisait un OFFSET décimal,
 // donc une erreur SQL.
@@ -89,11 +113,13 @@ function normalizeUserKeys(
   return keys;
 }
 
-// Filtre partagé entre le comptage d'usage et la réservation atomique d'images.
-function buildTodayImageUsageFilter(keys: string[]) {
-  const today = new Date();
-  today.setUTCHours(0, 0, 0, 0);
-  const staleCutoff = new Date(Date.now() - IMAGE_RESERVATION_TTL_MS);
+// Filtre historique conservé pour les diagnostics/backfill : inclut `confirming`
+// et les réservations `pending` avec heartbeat récent (BUG-07).
+function _buildTodayImageUsageFilter(keys: string[], now: Date = new Date()) {
+  const today = new Date(
+    Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate())
+  );
+  const staleCutoff = new Date(now.getTime() - IMAGE_RESERVATION_TTL_MS);
   const ownerFilter =
     keys.length === 1
       ? eq(mprojectsImageGenerations.userId, keys[0])
@@ -104,9 +130,13 @@ function buildTodayImageUsageFilter(keys: string[]) {
     gte(mprojectsImageGenerations.createdAt, today),
     or(
       eq(mprojectsImageGenerations.status, "completed"),
+      eq(mprojectsImageGenerations.status, "confirming"),
       and(
         eq(mprojectsImageGenerations.status, "pending"),
-        gte(mprojectsImageGenerations.createdAt, staleCutoff)
+        or(
+          gte(mprojectsImageGenerations.heartbeatAt, staleCutoff),
+          gte(mprojectsImageGenerations.createdAt, staleCutoff)
+        )
       )
     )
   );
@@ -191,17 +221,13 @@ export async function reserveWeeklySpeechQuota(params: {
 }): Promise<SpeechQuotaReservationResult> {
   const db = await dbReady();
   const weekStart = weekStartKey();
-  const keys = [
-    ...new Set(
-      [params.userId, ...params.userKeys].filter((key): key is string =>
-        Boolean(key)
-      )
-    ),
-  ];
-  const lockKey = `speech_quota:${params.userId}`;
+  const keys = normalizeUserKeys([params.userId, ...params.userKeys]);
+  if (keys.length === 0) {
+    keys.push(params.userId);
+  }
 
   return db.transaction(async (tx) => {
-    await tx.execute(sql`SELECT pg_advisory_xact_lock(hashtext(${lockKey}))`);
+    await acquireSortedQuotaLocks(tx, "speech_quota", keys);
 
     const rows = await tx
       .select({
@@ -260,14 +286,15 @@ export async function reserveWeeklySpeechQuota(params: {
 export async function releaseWeeklySpeechQuota(params: {
   tokens: number;
   userId: string;
+  userKeys?: Array<string | null | undefined>;
   weekStart?: string;
 }): Promise<void> {
   const db = await dbReady();
   const weekStart = params.weekStart ?? weekStartKey();
-  const lockKey = `speech_quota:${params.userId}`;
+  const keys = normalizeUserKeys([params.userId, ...(params.userKeys ?? [])]);
 
   await db.transaction(async (tx) => {
-    await tx.execute(sql`SELECT pg_advisory_xact_lock(hashtext(${lockKey}))`);
+    await acquireSortedQuotaLocks(tx, "speech_quota", keys);
     await tx
       .update(weeklySpeechUsage)
       .set({
@@ -279,6 +306,128 @@ export async function releaseWeeklySpeechQuota(params: {
         and(
           eq(weeklySpeechUsage.userId, params.userId),
           eq(weeklySpeechUsage.weekStart, weekStart)
+        )
+      );
+  });
+}
+
+export type TranscriptionQuotaReservationResult =
+  | {
+      limitSeconds: number;
+      ok: true;
+      usageDate: string;
+      usedSeconds: number;
+    }
+  | {
+      limitSeconds: number;
+      ok: false;
+      usageDate: string;
+      usedSeconds: number;
+    };
+
+/**
+ * Réservation atomique du quota journalier de secondes transcrites (BUG-08),
+ * jour UTC explicite, indépendant de l'historique et verrouillé sur l'ensemble
+ * trié des clés d'identité.
+ */
+export async function reserveDailyTranscriptionQuota(params: {
+  dailyLimitMinutes: number;
+  seconds: number;
+  userId: string;
+  userKeys?: Array<string | null | undefined>;
+  now?: Date;
+}): Promise<TranscriptionQuotaReservationResult> {
+  const db = await dbReady();
+  const usageDate = utcDayKey(params.now);
+  const safeSeconds = Math.max(1, Math.ceil(params.seconds));
+  const limitSeconds = Math.max(0, Math.floor(params.dailyLimitMinutes * 60));
+  const keys = normalizeUserKeys([params.userId, ...(params.userKeys ?? [])]);
+  if (keys.length === 0) {
+    keys.push(params.userId);
+  }
+
+  return db.transaction(async (tx) => {
+    await acquireSortedQuotaLocks(tx, "transcription_quota", keys);
+
+    const rows = await tx
+      .select({
+        secondsUsed: sql<string>`coalesce(sum(${dailyTranscriptionUsage.secondsUsed}), 0)`,
+      })
+      .from(dailyTranscriptionUsage)
+      .where(
+        and(
+          inArray(dailyTranscriptionUsage.userId, keys),
+          eq(dailyTranscriptionUsage.usageDate, usageDate)
+        )
+      );
+
+    const usedSeconds = Number(rows[0]?.secondsUsed ?? 0);
+    if (limitSeconds > 0 && usedSeconds + safeSeconds > limitSeconds) {
+      return {
+        limitSeconds,
+        ok: false as const,
+        usageDate,
+        usedSeconds,
+      };
+    }
+
+    await tx
+      .insert(dailyTranscriptionUsage)
+      .values({
+        secondsUsed: safeSeconds,
+        updatedAt: new Date(),
+        usageDate,
+        userId: params.userId,
+      })
+      .onConflictDoUpdate({
+        set: {
+          secondsUsed: sql`${dailyTranscriptionUsage.secondsUsed} + ${safeSeconds}`,
+          updatedAt: new Date(),
+        },
+        target: [
+          dailyTranscriptionUsage.userId,
+          dailyTranscriptionUsage.usageDate,
+        ],
+      });
+
+    return {
+      limitSeconds,
+      ok: true as const,
+      usageDate,
+      usedSeconds: usedSeconds + safeSeconds,
+    };
+  });
+}
+
+/**
+ * Libère une réservation de secondes de transcription sur son jour UTC d'origine.
+ */
+export async function releaseDailyTranscriptionQuota(params: {
+  seconds: number;
+  usageDate?: string;
+  userId: string;
+  userKeys?: Array<string | null | undefined>;
+}): Promise<void> {
+  const safeSeconds = Math.max(0, Math.ceil(params.seconds));
+  if (safeSeconds <= 0) {
+    return;
+  }
+  const db = await dbReady();
+  const usageDate = params.usageDate ?? utcDayKey();
+  const keys = normalizeUserKeys([params.userId, ...(params.userKeys ?? [])]);
+
+  await db.transaction(async (tx) => {
+    await acquireSortedQuotaLocks(tx, "transcription_quota", keys);
+    await tx
+      .update(dailyTranscriptionUsage)
+      .set({
+        secondsUsed: sql`GREATEST(0, ${dailyTranscriptionUsage.secondsUsed} - ${safeSeconds})`,
+        updatedAt: new Date(),
+      })
+      .where(
+        and(
+          eq(dailyTranscriptionUsage.userId, params.userId),
+          eq(dailyTranscriptionUsage.usageDate, usageDate)
         )
       );
   });
@@ -317,19 +466,28 @@ export async function getImageGenerations(params: {
 }
 
 export async function countTodayImageGenerations(
-  userIdOrKeys: string | Array<string | null | undefined>
+  userIdOrKeys: string | Array<string | null | undefined>,
+  now?: Date
 ): Promise<number> {
   const keys = normalizeUserKeys(userIdOrKeys);
   if (keys.length === 0) {
     return 0;
   }
   const db = await dbReady();
+  const usageDate = utcDayKey(now);
   const res = await db
-    .select({ count: count() })
-    .from(mprojectsImageGenerations)
-    .where(buildTodayImageUsageFilter(keys));
+    .select({
+      imagesUsed: sql<string>`coalesce(sum(${maiDailyImageUsage.imagesUsed}), 0)`,
+    })
+    .from(maiDailyImageUsage)
+    .where(
+      and(
+        inArray(maiDailyImageUsage.userId, keys),
+        eq(maiDailyImageUsage.usageDate, usageDate)
+      )
+    );
 
-  return Number(res[0]?.count ?? 0);
+  return Number(res[0]?.imagesUsed ?? 0);
 }
 
 export type ImageQuotaReservationResult =
@@ -337,25 +495,28 @@ export type ImageQuotaReservationResult =
       limit: number;
       ok: true;
       reservationId: string;
+      usageDate: string;
       used: number;
     }
   | {
       limit: number;
       ok: false;
+      usageDate: string;
       used: number;
     };
 
 /**
  * Réservation atomique d'une unité de quota d'image journalier AVANT l'appel
- * externe (BUG-001 & BUG-003). Une ligne `status = 'pending'` est insérée sous
- * verrou consultatif transactionnel, confirmée après succès ou supprimée en cas
- * d'échec fournisseur.
+ * externe (BUG-01, BUG-06, BUG-07). Le compteur vit dans `mai_daily_image_usage`
+ * (jamais décrémenté par la suppression d'historique) et porte explicitement
+ * son jour UTC (`usageDate`).
  */
 export async function reserveDailyImageQuota(params: {
   dailyLimit: number;
   height?: number;
   model?: string;
   negativePrompt?: string | null;
+  now?: Date;
   prompt: string;
   title?: string;
   userId: string;
@@ -363,37 +524,69 @@ export async function reserveDailyImageQuota(params: {
   width?: number;
 }): Promise<ImageQuotaReservationResult> {
   const db = await dbReady();
+  const now = params.now ?? new Date();
+  const usageDate = utcDayKey(now);
   const keys = normalizeUserKeys([params.userId, ...(params.userKeys ?? [])]);
   if (keys.length === 0) {
     keys.push(params.userId);
   }
-  const lockKey = `image_quota:${params.userId}`;
 
   return db.transaction(async (tx) => {
-    await tx.execute(sql`SELECT pg_advisory_xact_lock(hashtext(${lockKey}))`);
+    await acquireSortedQuotaLocks(tx, "image_quota", keys);
 
     const res = await tx
-      .select({ count: count() })
-      .from(mprojectsImageGenerations)
-      .where(buildTodayImageUsageFilter(keys));
+      .select({
+        creditBonus: sql<string>`coalesce(sum(${maiDailyImageUsage.creditBonus}), 0)`,
+        imagesUsed: sql<string>`coalesce(sum(${maiDailyImageUsage.imagesUsed}), 0)`,
+      })
+      .from(maiDailyImageUsage)
+      .where(
+        and(
+          inArray(maiDailyImageUsage.userId, keys),
+          eq(maiDailyImageUsage.usageDate, usageDate)
+        )
+      );
 
-    const usedToday = Number(res[0]?.count ?? 0);
-    if (params.dailyLimit > 0 && usedToday >= params.dailyLimit) {
+    const usedToday = Number(res[0]?.imagesUsed ?? 0);
+    const creditBonus = Number(res[0]?.creditBonus ?? 0);
+    const effectiveLimit =
+      params.dailyLimit > 0 ? params.dailyLimit + creditBonus : 0;
+    if (effectiveLimit > 0 && usedToday >= effectiveLimit) {
       return {
         limit: params.dailyLimit,
         ok: false as const,
+        usageDate,
         used: usedToday,
       };
     }
 
+    await tx
+      .insert(maiDailyImageUsage)
+      .values({
+        creditBonus: 0,
+        imagesUsed: 1,
+        updatedAt: now,
+        usageDate,
+        userId: params.userId,
+      })
+      .onConflictDoUpdate({
+        set: {
+          imagesUsed: sql`${maiDailyImageUsage.imagesUsed} + 1`,
+          updatedAt: now,
+        },
+        target: [maiDailyImageUsage.userId, maiDailyImageUsage.usageDate],
+      });
+
     const inserted = await tx
       .insert(mprojectsImageGenerations)
       .values({
+        heartbeatAt: now,
         height: params.height ?? 1024,
         imageUrl: "",
         model: params.model ?? DEFAULT_IMAGE_MODEL,
         negativePrompt: params.negativePrompt ?? null,
         prompt: params.prompt,
+        quotaDate: usageDate,
         status: "pending",
         title: params.title ?? null,
         userId: params.userId,
@@ -410,47 +603,116 @@ export async function reserveDailyImageQuota(params: {
       limit: params.dailyLimit,
       ok: true as const,
       reservationId,
+      usageDate,
       used: usedToday + 1,
     };
   });
 }
 
-/** Confirme une réservation d'image après succès du fournisseur. */
+/**
+ * Met à jour le heartbeat d'une réservation d'image en cours pour empêcher
+ * son expiration pendant un traitement long (BUG-07).
+ */
+export async function touchImageGenerationReservation(params: {
+  reservationId: string;
+  status?: "confirming" | "pending";
+  userId: string;
+}): Promise<boolean> {
+  const db = await dbReady();
+  const updated = await db
+    .update(mprojectsImageGenerations)
+    .set({
+      heartbeatAt: new Date(),
+      ...(params.status ? { status: params.status } : {}),
+    })
+    .where(
+      and(
+        eq(mprojectsImageGenerations.id, params.reservationId),
+        eq(mprojectsImageGenerations.userId, params.userId),
+        inArray(mprojectsImageGenerations.status, ["pending", "confirming"])
+      )
+    )
+    .returning({ id: mprojectsImageGenerations.id });
+  return updated.length > 0;
+}
+
+/**
+ * Confirme une réservation d'image après succès du fournisseur.
+ * Vérifie le nombre de lignes mises à jour (`confirmed`) : même si la
+ * confirmation échoue après livraison, le compteur `mai_daily_image_usage`
+ * reste incrémenté (BUG-07).
+ */
 export async function confirmImageGenerationReservation(params: {
   imageUrl: string;
   reservationId: string;
   userId: string;
-}): Promise<void> {
+}): Promise<{ confirmed: boolean }> {
   const db = await dbReady();
-  await db
+  const updated = await db
     .update(mprojectsImageGenerations)
     .set({
+      heartbeatAt: new Date(),
       imageUrl: params.imageUrl,
       status: "completed",
     })
     .where(
       and(
         eq(mprojectsImageGenerations.id, params.reservationId),
-        eq(mprojectsImageGenerations.userId, params.userId)
+        eq(mprojectsImageGenerations.userId, params.userId),
+        inArray(mprojectsImageGenerations.status, ["pending", "confirming"])
       )
-    );
+    )
+    .returning({ id: mprojectsImageGenerations.id });
+  return { confirmed: updated.length > 0 };
 }
 
-/** Libère une réservation `pending` en cas d'échec fournisseur. */
+/**
+ * Libère une réservation `pending` en cas d'échec fournisseur AVANT livraison.
+ * Idempotent : le compteur `mai_daily_image_usage` n'est décrémenté que si la
+ * ligne `pending` a réellement été supprimée, et sur le jour UTC de réservation.
+ */
 export async function releaseImageGenerationReservation(params: {
   reservationId: string;
+  usageDate?: string;
   userId: string;
+  userKeys?: Array<string | null | undefined>;
 }): Promise<void> {
   const db = await dbReady();
-  await db
-    .delete(mprojectsImageGenerations)
-    .where(
-      and(
-        eq(mprojectsImageGenerations.id, params.reservationId),
-        eq(mprojectsImageGenerations.userId, params.userId),
-        eq(mprojectsImageGenerations.status, "pending")
+  const keys = normalizeUserKeys([params.userId, ...(params.userKeys ?? [])]);
+  await db.transaction(async (tx) => {
+    await acquireSortedQuotaLocks(tx, "image_quota", keys);
+    const deleted = await tx
+      .delete(mprojectsImageGenerations)
+      .where(
+        and(
+          eq(mprojectsImageGenerations.id, params.reservationId),
+          eq(mprojectsImageGenerations.userId, params.userId),
+          eq(mprojectsImageGenerations.status, "pending")
+        )
       )
-    );
+      .returning({
+        id: mprojectsImageGenerations.id,
+        quotaDate: mprojectsImageGenerations.quotaDate,
+      });
+
+    if (deleted.length === 0) {
+      return;
+    }
+
+    const targetDate = deleted[0]?.quotaDate ?? params.usageDate ?? utcDayKey();
+    await tx
+      .update(maiDailyImageUsage)
+      .set({
+        imagesUsed: sql`GREATEST(0, ${maiDailyImageUsage.imagesUsed} - 1)`,
+        updatedAt: new Date(),
+      })
+      .where(
+        and(
+          eq(maiDailyImageUsage.userId, params.userId),
+          eq(maiDailyImageUsage.usageDate, targetDate)
+        )
+      );
+  });
 }
 
 export async function recordImageGeneration(params: {
@@ -489,26 +751,28 @@ export async function deleteImageGeneration(params: {
 }) {
   const db = await dbReady();
   if (params.purgeAll) {
-    await db
+    const deleted = await db
       .delete(mprojectsImageGenerations)
-      .where(eq(mprojectsImageGenerations.userId, params.userId));
-    return { count: -1, success: true };
+      .where(eq(mprojectsImageGenerations.userId, params.userId))
+      .returning({ id: mprojectsImageGenerations.id });
+    return { count: deleted.length, success: true };
   }
 
   if (!params.id) {
     return { count: 0, success: false };
   }
 
-  await db
+  const deleted = await db
     .delete(mprojectsImageGenerations)
     .where(
       and(
         eq(mprojectsImageGenerations.id, params.id),
         eq(mprojectsImageGenerations.userId, params.userId)
       )
-    );
+    )
+    .returning({ id: mprojectsImageGenerations.id });
 
-  return { count: 1, success: true };
+  return { count: deleted.length, success: deleted.length > 0 };
 }
 
 export async function updateImageGeneration(params: {
@@ -610,24 +874,26 @@ export async function deleteSpeechGeneration(params: {
 }) {
   const db = await dbReady();
   if (params.purgeAll) {
-    await db
+    const deleted = await db
       .delete(mprojectsSpeechGenerations)
-      .where(eq(mprojectsSpeechGenerations.userId, params.userId));
-    return { count: -1, success: true };
+      .where(eq(mprojectsSpeechGenerations.userId, params.userId))
+      .returning({ id: mprojectsSpeechGenerations.id });
+    return { count: deleted.length, success: true };
   }
 
   if (!params.id) {
     return { count: 0, success: false };
   }
 
-  await db
+  const deleted = await db
     .delete(mprojectsSpeechGenerations)
     .where(
       and(
         sql`${mprojectsSpeechGenerations.id}::text = ${String(params.id)}`,
         eq(mprojectsSpeechGenerations.userId, params.userId)
       )
-    );
+    )
+    .returning({ id: mprojectsSpeechGenerations.id });
 
-  return { count: 1, success: true };
+  return { count: deleted.length, success: deleted.length > 0 };
 }

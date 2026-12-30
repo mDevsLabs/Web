@@ -118,7 +118,7 @@ export async function GET() {
     const prefs = await getUserPreferences(session.userId);
     return NextResponse.json(prefs);
   } catch (e) {
-    console.error("GET user preferences error", e);
+    console.error("Erreur GET des préférences utilisateur", e);
     return NextResponse.json({
       autoCompactEnabled: true,
       autoCompactThresholdPct: 80,
@@ -199,7 +199,7 @@ export async function POST(request: Request) {
     const updated = await upsertUserPreferences(userId, parsed.data);
     return NextResponse.json({ preferences: updated, success: true });
   } catch (e) {
-    console.error("POST user preferences error", e);
+    console.error("Erreur POST des préférences utilisateur", e);
     return new ChatbotError("bad_request:database").toResponse();
   }
 }

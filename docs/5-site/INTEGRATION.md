@@ -39,7 +39,8 @@ app/(chat)/
 components/site/             # Composants UI, navigation, CommandMenu, Header, Footer
 ├── globals.source.css       # Feuille CSS source (compilée vers site.css)
 └── styles/utilities.css     # Utilitaires importés par globals.source.css
-content/site-docs/           # Documentation, actualités, changelogs et fiches modèles
+lib/content/site/            # Actualités, changelogs et fiches modèles
+lib/content/documentation/   # Documentation technique du Site
 lib/site/                    # Logique métier, données de catalogue, adaptateur e-mail
 public/site/                 # Ressources statiques (logos, icônes, illustrations, PDF)
 scripts/
@@ -83,4 +84,4 @@ Dans `app/(chat)/site/layout.tsx` :
 Le dépôt ne possède qu'**un** workflow de construction, `.github/workflows/build.yml`. Le Site est vérifié et compilé avec le reste de l'application :
 - **La feuille de style** est régénérée par `node scripts/build-site-css.mjs` lors du script `build` racine.
 - **Le code intégré** (`components/site/`, `lib/site/`, `app/(chat)/site/`, `app/(chat)/api/site/`) est inclus dans `tsconfig.json`, analysé par `biome.jsonc` (hors CSS source/généré) et couvert par les tests unitaires `tests/unit/site-*.test.ts`.
-- **Les données éditoriales** (`content/site-docs/`) sont validées avant build par `node scripts/validate-site-news.mjs` et incluses dans le traçage de `next.config.ts`.
+- **Les données éditoriales** (`lib/content/site/` et `lib/content/documentation/`) sont validées avant build par `node scripts/validate-site-news.mjs` et incluses dans le traçage de `next.config.ts`.

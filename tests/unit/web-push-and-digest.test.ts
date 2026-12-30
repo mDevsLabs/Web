@@ -116,15 +116,17 @@ describe("Lot B2 — Web Push RFC 8291/8292, purge 410 et digest e-mail opt-in",
         select: () => ({
           from: () => ({
             where: () => ({
-              limit: async () => [
-                {
-                  disabledAt: null,
-                  endpoint: sub.endpoint,
-                  id: "sub-1",
-                  keysEncrypted: encryptedKeys,
-                  userId: "user-1",
-                },
-              ],
+              orderBy: () => ({
+                limit: async () => [
+                  {
+                    disabledAt: null,
+                    endpoint: sub.endpoint,
+                    id: "sub-1",
+                    keysEncrypted: encryptedKeys,
+                    userId: "user-1",
+                  },
+                ],
+              }),
             }),
           }),
         }),

@@ -681,7 +681,7 @@ export function RevertMessage(props: {
             (error) => error,
           )
           if (error) toast.show({ message: errorMessage(error), variant: "error", duration: 5000 })
-          if (!error) clearRestoredSessionPrompt(route.sessionID, renderer.widthMethod)
+          if (!error) clearRestoredSessionPrompt(ctx.sessionID, renderer.widthMethod)
         })()
       }}
       flexShrink={0}
@@ -695,10 +695,18 @@ export function RevertMessage(props: {
         paddingBottom={1}
         paddingLeft={2}
         paddingRight={2}
-        backgroundColor={hover() ? theme.decrease(theme.background.raised.base) : theme.background.raised.base}
+        backgroundColor={
+          ctx.raised?.()
+            ? hover()
+              ? theme.decrease(theme.background.raised.base, 2)
+              : theme.decrease(theme.background.raised.base)
+            : hover()
+              ? theme.decrease(theme.background.raised.base)
+              : theme.background.raised.base
+        }
       >
         <text fg={theme.text.muted}>
-          {props.count} message{props.count === 1 ? "" : "s"} reverted
+          {props.count} message{props.count === 1 ? "" : "s"} rétabli{props.count === 1 ? "" : "s"}
         </text>
         <Show when={props.files.length > 0}>
           <box paddingTop={1} paddingBottom={1} flexDirection="column">

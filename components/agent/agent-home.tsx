@@ -22,12 +22,14 @@ import {
 } from "@/lib/agent/channel";
 import type { AgentFlags } from "@/lib/agent/flags";
 import type { ModelCapabilities } from "@/lib/ai/registry/capabilities";
+import type { ReasoningLevel } from "@/lib/ai/registry/reasoning";
 
 // Page d'accueil d'Agent : une seule intention, une seule zone de saisie. Les
 // réglages secondaires (projet, fichiers, outils, modèle, réflexion) vivent
 // dans des menus du composer, jamais encombrés sur l'écran.
 export function AgentHome({
   capabilities,
+  defaultReasoningLevel,
   executionTarget,
   executionTargetLocked,
   flags,
@@ -38,6 +40,7 @@ export function AgentHome({
   modelIsCompatible,
   modelId,
   models,
+  modelsCapabilities,
   onExecutionTargetChange,
   onModelChange,
   onOptionsChange,
@@ -49,6 +52,7 @@ export function AgentHome({
   project,
 }: {
   capabilities: ModelCapabilities;
+  defaultReasoningLevel?: ReasoningLevel;
   executionTarget?: SelectedExecutionTarget;
   executionTargetLocked?: boolean;
   flags: AgentFlags;
@@ -63,6 +67,7 @@ export function AgentHome({
   modelIsCompatible: boolean;
   modelId: string;
   models: SharedModel[];
+  modelsCapabilities?: Record<string, ModelCapabilities>;
   onExecutionTargetChange?: (next: SelectedExecutionTarget) => void;
   onModelChange: (id: string) => void;
   onOptionsChange: (patch: Partial<AgentRequestOptions>) => void;
@@ -111,6 +116,7 @@ export function AgentHome({
         <AgentHomeSuggestions mode={mode} />
         <AgentComposer
           capabilities={capabilities}
+          defaultReasoningLevel={defaultReasoningLevel}
           executionTarget={executionTarget}
           executionTargetLocked={executionTargetLocked}
           flags={flags}
@@ -119,6 +125,7 @@ export function AgentHome({
           modelId={modelId}
           modelIsCompatible={modelIsCompatible || !modelCompatibilityKnown}
           models={models}
+          modelsCapabilities={modelsCapabilities}
           onExecutionTargetChange={onExecutionTargetChange}
           onModelChange={onModelChange}
           onOptionsChange={onOptionsChange}

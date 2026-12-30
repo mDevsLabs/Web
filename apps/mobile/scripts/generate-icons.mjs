@@ -4,7 +4,8 @@
  * - resources/icon.png (1024 source pour capacitor-assets)
  * - resources/splash.png (2732x2732 fond #0a0a0a)
  * - www/icon.png (copie pour fallback Web)
- * Fallback pur-JS : copie simple. Si `sharp` dispo : resize propre + splash.
+ * Fallback pur-JS : copie simple. Si `sharp` est disponible (dépendance
+ * optionnelle héritée de la racine, non déclarée ici) : resize propre + splash.
  */
 import fs from "node:fs";
 import path from "node:path";

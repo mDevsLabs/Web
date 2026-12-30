@@ -15,7 +15,7 @@ import {
   TrophyIcon,
   ZapIcon,
 } from "@mdevs/icons";
-import { Badge, Button } from "@mdevs/ui";
+import { Badge, Button } from "@mdevs/ui/primitives";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { toast } from "sonner";

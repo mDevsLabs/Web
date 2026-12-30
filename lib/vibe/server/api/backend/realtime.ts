@@ -38,7 +38,8 @@ const SSE_TOKEN_TYPE = "sse_stream";
 const SSE_TOKEN_KEY_PREFIX = "sse:stream:token:";
 
 // Repli par isolate quand Redis est absent : le jeton reste à usage unique et
-// expire après 60 s, mais la garantie n'est plus partagée entre instances.
+// expire après 60 s, borné en taille et purgé à chaque ajout (BUG-76).
+const MEMORY_SSE_TOKENS_MAX = 5_000;
 const memorySseTokens = new Map<string, number>();
 
 async function storeSseJti(jti: string, expiresAt: number): Promise<void> {
@@ -55,6 +56,18 @@ async function storeSseJti(jti: string, expiresAt: number): Promise<void> {
     }
   } catch {
     // Repli mémoire ci-dessous.
+  }
+  const now = Date.now();
+  if (memorySseTokens.size >= MEMORY_SSE_TOKENS_MAX) {
+    for (const [k, exp] of memorySseTokens) {
+      if (exp <= now) {
+        memorySseTokens.delete(k);
+      }
+    }
+    if (memorySseTokens.size >= MEMORY_SSE_TOKENS_MAX) {
+      const oldest = memorySseTokens.keys().next().value;
+      if (oldest !== undefined) memorySseTokens.delete(oldest);
+    }
   }
   memorySseTokens.set(jti, expiresAt);
 }
@@ -323,8 +336,30 @@ export function registerRealtimeRoutes(app: Hono) {
     const sql = getDb();
 
     const seenNotificationIds = new Set<string>();
-    let notifCursor = new Date(Date.now() - 3000).toISOString();
-    let lastEventId = 0;
+    // BUG-38 : curseurs initialisés à `now` et au dernier `id` courant (ou
+    // `Last-Event-ID` fourni à la reconnexion) pour éviter le rejeu et le
+    // blocage au-delà de 50 événements.
+    let notifCursor = new Date().toISOString();
+    const rawLastEventId = Number(c.req.header("Last-Event-ID") ?? "");
+    let lastEventId =
+      Number.isSafeInteger(rawLastEventId) && rawLastEventId > 0
+        ? rawLastEventId
+        : 0;
+    if (lastEventId === 0) {
+      try {
+        const maxRows = await sql`
+          SELECT COALESCE(MAX(id), 0)::bigint AS max_id
+          FROM realtime_events
+          WHERE user_id = ${userId}
+        `;
+        lastEventId = Number(maxRows[0]?.max_id ?? 0);
+      } catch (initErr) {
+        console.warn(
+          "[realtime] Lecture max(id) impossible:",
+          initErr instanceof Error ? initErr.message : initErr
+        );
+      }
+    }
 
     return streamSSE(c, async (sse: any) => {
       let aborted = false;
@@ -433,19 +468,23 @@ export function registerRealtimeRoutes(app: Hono) {
           }
 
           try {
-            // 1. Événements transitoires poussés (dm_message, post_stats, etc.)
-            const events = await sql`
-              SELECT id, type, payload FROM realtime_events
-              WHERE user_id = ${userId} AND id > ${lastEventId}
-              ORDER BY id ASC LIMIT 50
-            `;
-            for (const ev of events) {
-              lastEventId = Number(ev.id);
-              lastEventAt = Date.now();
-              await sse.writeSSE({
-                data: JSON.stringify(ev.payload ?? {}),
-                event: ev.type,
-              });
+            // 1. Événements transitoires poussés (paginés par curseur id, BUG-38)
+            while (!aborted) {
+              const events = await sql`
+                SELECT id, type, payload FROM realtime_events
+                WHERE user_id = ${userId} AND id > ${lastEventId}
+                ORDER BY id ASC LIMIT 50
+              `;
+              for (const ev of events) {
+                lastEventId = Number(ev.id);
+                lastEventAt = Date.now();
+                await sse.writeSSE({
+                  data: JSON.stringify(ev.payload ?? {}),
+                  event: ev.type,
+                  id: String(ev.id),
+                });
+              }
+              if (events.length < 50) break;
             }
           } catch (pollErr) {
             console.warn(
@@ -549,6 +588,121 @@ export function registerRealtimeRoutes(app: Hono) {
       "/realtime/stream",
     ],
     handleStream
+  );
+
+  // GET /v1/realtime/poll — Polling adaptatif ultra-court (1 requête SQL
+  // `vibe_realtime_poll`) remplaçant les connexions SSE longues de 55 s afin
+  // d'éliminer l'occupation Fluid Compute active/mémoire par onglet ouvert.
+  const handlePoll = async (c: any) => {
+    const token = extractToken(c.req.raw);
+    if (!token) {
+      return c.json({ error: "Non authentifié." }, 401);
+    }
+    let userId: number;
+    try {
+      const payload = await verifyToken(token);
+      userId = Number(payload.sub || (payload as any).id);
+      if (!userId || Number.isNaN(userId)) {
+        return c.json({ error: "Token invalide." }, 401);
+      }
+    } catch {
+      return c.json({ error: "Token invalide." }, 401);
+    }
+
+    const rawLastEventId = Number(c.req.query("last_event_id") || 0);
+    const lastEventId =
+      Number.isFinite(rawLastEventId) && rawLastEventId > 0
+        ? Math.floor(rawLastEventId)
+        : 0;
+    const rawNotifSince = (c.req.query("notif_since") || "").trim();
+    const notifSince =
+      rawNotifSince && !Number.isNaN(Date.parse(rawNotifSince))
+        ? new Date(rawNotifSince).toISOString()
+        : null;
+
+    const sql = getDb();
+    try {
+      const rows = await sql`
+        SELECT vibe_realtime_poll(
+          ${userId}::bigint,
+          ${lastEventId}::bigint,
+          ${notifSince}::timestamptz
+        ) AS payload
+      `;
+      const payload = rows?.[0]?.payload;
+      if (payload && typeof payload === "object") {
+        return c.json(payload);
+      }
+    } catch {
+      // Repli transparent vers les requêtes parallèles si la fonction SQL
+      // `vibe_realtime_poll` n'est pas encore déployée.
+    }
+
+    try {
+      const fallbackSince =
+        notifSince ?? new Date(Date.now() - 30_000).toISOString();
+      const [events, notifications, counts] = await Promise.all([
+        sql`
+          SELECT id, type, payload FROM realtime_events
+          WHERE user_id = ${userId} AND id > ${lastEventId}
+          ORDER BY id ASC LIMIT 50
+        `.catch(() => []),
+        sql`
+          SELECT n.id, n.type, n.post_id, n.comment_id, n.message, n.is_read, n.created_at,
+                 a.username AS actor_username, p.display_name AS actor_display_name, p.avatar_url AS actor_avatar_url
+          FROM notifications n
+          LEFT JOIN users a ON a.id = n.actor_id
+          LEFT JOIN profiles p ON p.user_id = n.actor_id
+          WHERE n.recipient_id = ${userId} AND n.created_at > ${fallbackSince}
+          ORDER BY n.created_at ASC LIMIT 20
+        `.catch(() => []),
+        sql`
+          SELECT
+            (SELECT COUNT(*) FROM notifications WHERE recipient_id = ${userId} AND is_read = FALSE) AS unread_notifications,
+            (
+              (SELECT COUNT(*) FROM direct_messages m
+                WHERE m.recipient_id = ${userId} AND m.is_read = FALSE
+                  AND NOT EXISTS (
+                    SELECT 1 FROM dm_conv_meta meta
+                    WHERE meta.user_id = ${userId}
+                      AND meta.partner_id = m.sender_id
+                      AND meta.deleted_before IS NOT NULL
+                      AND m.created_at <= meta.deleted_before
+                  )) +
+              (SELECT COUNT(*) FROM direct_messages m
+                JOIN dm_group_members gm ON gm.conversation_id = m.conversation_id AND gm.user_id = ${userId}
+                WHERE m.sender_id <> ${userId}
+                  AND NOT COALESCE((m.read_by ? ${userId}::text), FALSE))
+            ) AS unread_messages
+        `.catch(() => [{ unread_messages: 0, unread_notifications: 0 }]),
+      ]);
+
+      return c.json({
+        events,
+        notifications,
+        server_time: new Date().toISOString(),
+        unread_counts: {
+          unread_messages: Number(counts[0]?.unread_messages || 0),
+          unread_notifications: Number(counts[0]?.unread_notifications || 0),
+        },
+      });
+    } catch (err: any) {
+      return c.json(
+        { error: err?.message || "Erreur synchronisation temps réel." },
+        500
+      );
+    }
+  };
+
+  registerMulti(
+    "get",
+    [
+      "/api/vibe/realtime/poll",
+      "/vibe/realtime/poll",
+      "/v1/realtime/poll",
+      "/realtime/poll",
+    ],
+    handlePoll
   );
 
   // Indicateur de frappe : diffusé uniquement par Redis pub/sub (aucune écriture DB).

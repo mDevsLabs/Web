@@ -1,7 +1,7 @@
 "use client";
 
 import { ChevronRightIcon, FlameIcon, GemIcon, ZapIcon } from "@mdevs/icons";
-import { Badge } from "@mdevs/ui";
+import { Badge } from "@mdevs/ui/primitives";
 import Link from "next/link";
 import { ConfettisBonneReponse } from "@/components/quizzly/confetti";
 import { poseDuScore } from "@/components/quizzly/quizzy";

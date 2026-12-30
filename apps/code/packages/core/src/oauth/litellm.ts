@@ -2,7 +2,7 @@ import type { Credential } from "@mdevs/mai-schema/credential"
 import { Option, Schema } from "effect"
 import { gatewayURL } from "../util/gateway-url.js"
 
-export const providerID = "litellm"
+const providerID = "litellm"
 
 // What renewing and revoking a sign-in need, kept on its credential.
 const SignIn = Schema.Struct({

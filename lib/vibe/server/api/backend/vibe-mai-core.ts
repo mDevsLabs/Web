@@ -8,7 +8,7 @@
  * Modèles OpenRouter, formatage des réponses d'outils, contexte de post
  * joint (vision), clé API, persistance des conversations/messages mAI,
  * détection des commandes / et @, et auto-approbation.
- * Scindé de vibe-mai.ts (limite de taille Val Town).
+ * Scindé de vibe-mai.ts (découpage modulaire historique).
  * ============================================================================
  */
 

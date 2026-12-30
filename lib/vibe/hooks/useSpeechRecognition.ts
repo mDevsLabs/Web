@@ -116,7 +116,7 @@ export function useSpeechRecognition(
     try {
       recognitionRef.current.start();
     } catch (err: any) {
-      console.warn("SpeechRecognition start error:", err);
+      console.warn("Erreur de démarrage de SpeechRecognition :", err);
     }
   }, []);
 

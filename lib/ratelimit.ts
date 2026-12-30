@@ -108,6 +108,77 @@ function enforceMemoryChatRateLimit(
   }
 }
 
+function unwrapRedisEntry(entry: unknown): unknown {
+  if (Array.isArray(entry) && entry.length >= 2) {
+    if (entry[0] !== null && entry[0] !== undefined) {
+      throw entry[0];
+    }
+    return entry[1];
+  }
+  return entry;
+}
+
+function toRedisNumber(value: unknown): number | null {
+  if (typeof value === "number" && Number.isFinite(value)) {
+    return value;
+  }
+  if (typeof value === "string" && /^-?\d+$/.test(value.trim())) {
+    return Number(value.trim());
+  }
+  return null;
+}
+
+/**
+ * Parse par position d'émission le MULTI `[INCR user, EXPIRE user, INCR ip, EXPIRE ip]`
+ * (BUG-13) : l'ancien parsing ignorait la position et lisait le retour 0/1
+ * d'EXPIRE comme compteur IP.
+ */
+export function parseIpMultiResults(
+  rawResults: unknown,
+  hasUser: boolean,
+  hasIp: boolean
+): { ipCount: number | null; userCount: number | null } {
+  if (!Array.isArray(rawResults)) {
+    return { ipCount: null, userCount: null };
+  }
+  if (hasUser && hasIp) {
+    return {
+      ipCount: toRedisNumber(unwrapRedisEntry(rawResults[2])),
+      userCount: toRedisNumber(unwrapRedisEntry(rawResults[0])),
+    };
+  }
+  if (hasUser) {
+    return {
+      ipCount: null,
+      userCount: toRedisNumber(unwrapRedisEntry(rawResults[0])),
+    };
+  }
+  if (hasIp) {
+    return {
+      ipCount: toRedisNumber(unwrapRedisEntry(rawResults[0])),
+      userCount: null,
+    };
+  }
+  return { ipCount: null, userCount: null };
+}
+
+/**
+ * Parse par position d'émission le MULTI `[INCR key, EXPIRE key, TTL key]`
+ * (BUG-13) : `TTL` est à l'index 2, pas 1.
+ */
+export function parseBucketMultiResults(
+  rawResults: unknown,
+  fallbackWindowSeconds: number
+): { count: number; ttl: number } {
+  if (!Array.isArray(rawResults)) {
+    return { count: 0, ttl: fallbackWindowSeconds };
+  }
+  const count = toRedisNumber(unwrapRedisEntry(rawResults[0])) ?? 0;
+  const rawTtl = toRedisNumber(unwrapRedisEntry(rawResults[2]));
+  const ttl = rawTtl !== null && rawTtl > 0 ? rawTtl : fallbackWindowSeconds;
+  return { count, ttl };
+}
+
 export async function checkIpRateLimit(
   ip: string | undefined,
   userId?: string,
@@ -146,66 +217,11 @@ export async function checkIpRateLimit(
       multi.expire(ipKey, TTL_SECONDS, "NX" as any);
     }
     const rawResults = (await multi.exec()) as unknown as unknown[];
-
-    // rawResults is array of [error, result] tuples OR flat results depending on redis client version.
-    // Robust parsing: flatten and extract numeric incr results in order added.
-    const incrResults: (number | null)[] = [];
-    if (Array.isArray(rawResults)) {
-      for (const entry of rawResults as any[]) {
-        if (Array.isArray(entry) && entry.length >= 2) {
-          // tuple [err, value]
-          const val = entry[1];
-          if (typeof val === "number") {
-            incrResults.push(val);
-          } else if (val === null) {
-            incrResults.push(null);
-          }
-          // "OK" or 0/1 from expire are ignored for counting
-          else if (typeof val === "string" && !Number.isNaN(Number(val))) {
-            incrResults.push(Number(val));
-          }
-        } else if (typeof entry === "number") {
-          incrResults.push(entry);
-        } else if (typeof entry === "string" && !Number.isNaN(Number(entry))) {
-          incrResults.push(Number(entry));
-        }
-      }
-    }
-
-    // incrResults order: [userIncr?, ipIncr?] — only incr values, expire results filtered out
-    // Fallback if parsing yielded nothing (older client returns flat numbers + "OK" strings)
-    let userCount: number | null = null;
-    let ipCount: number | null = null;
-    if (userId && ip) {
-      userCount = incrResults[0] ?? null;
-      ipCount = incrResults[1] ?? null;
-      // If only one numeric found but both expected, try alternative flat parsing from rawResults
-      if (userCount === null && ipCount === null && rawResults.length >= 2) {
-        const flatNums = (rawResults as any[]).filter(
-          (v) => typeof v === "number"
-        );
-        if (flatNums.length >= 2) {
-          userCount = flatNums[0];
-          ipCount = flatNums[1];
-        }
-      }
-    } else if (userId) {
-      userCount = incrResults[0] ?? null;
-      if (userCount === null) {
-        const flatNums = (rawResults as any[]).filter(
-          (v) => typeof v === "number"
-        );
-        userCount = flatNums[0] ?? null;
-      }
-    } else if (ip) {
-      ipCount = incrResults[0] ?? null;
-      if (ipCount === null) {
-        const flatNums = (rawResults as any[]).filter(
-          (v) => typeof v === "number"
-        );
-        ipCount = flatNums[0] ?? null;
-      }
-    }
+    const { ipCount, userCount } = parseIpMultiResults(
+      rawResults,
+      Boolean(userId),
+      Boolean(ip)
+    );
 
     if (typeof userCount === "number" && userCount > limits.user) {
       throw new ChatbotError("rate_limit:chat");
@@ -243,8 +259,10 @@ export type AuthRateLimitAction =
   | "cli_browser_approve"
   | "cli_browser_poll"
   | "cli_browser_start"
+  | "cli_refresh"
   | "login"
   | "oauth_start"
+  | "passkey_verify"
   | "verify_login"
   | "verify_totp"
   | "register"
@@ -269,6 +287,10 @@ const AUTH_RATE_LIMITS: Record<
     identifier: { limit: 20, windowSeconds: 900 },
     ip: { limit: 20, windowSeconds: 900 },
   },
+  cli_refresh: {
+    identifier: { limit: 120, windowSeconds: 900 },
+    ip: { limit: 120, windowSeconds: 900 },
+  },
   login: {
     identifier: { limit: 5, windowSeconds: 600 },
     ip: { limit: 20, windowSeconds: 3600 },
@@ -276,6 +298,10 @@ const AUTH_RATE_LIMITS: Record<
   oauth_start: {
     identifier: { limit: 20, windowSeconds: 900 },
     ip: { limit: 40, windowSeconds: 900 },
+  },
+  passkey_verify: {
+    identifier: { limit: 10, windowSeconds: 600 },
+    ip: { limit: 30, windowSeconds: 3600 },
   },
   register: {
     identifier: { limit: 3, windowSeconds: 3600 },
@@ -385,13 +411,10 @@ async function checkRedisBucket(
     multi.expire(key, policy.windowSeconds, "NX" as any);
     multi.ttl(key);
     const results = (await multi.exec()) as unknown as unknown[];
-    const numbers = (results ?? [])
-      .map((entry) =>
-        Array.isArray(entry) && entry.length >= 2 ? entry[1] : entry
-      )
-      .filter((v): v is number => typeof v === "number");
-    const count = numbers[0] ?? 0;
-    const ttl = numbers[1] ?? policy.windowSeconds;
+    const { count, ttl } = parseBucketMultiResults(
+      results,
+      policy.windowSeconds
+    );
     if (count > policy.limit) {
       return { allowed: false, retryAfterSeconds: Math.max(1, ttl) };
     }
@@ -558,6 +581,8 @@ export async function checkChatPinResetSend({
 // Même mécanique que l'authentification : deux seaux (utilisateur, IP), Redis
 // avec repli mémoire borné, seuils regroupés ici pour rester lisibles.
 export type ApiRateLimitAction =
+  | "article_comment"
+  | "article_comment_vote"
   | "image_generation"
   | "image_proxy"
   | "audio_generation"
@@ -568,6 +593,7 @@ export type ApiRateLimitAction =
   | "mcp_create"
   | "mcp_test"
   | "file_upload"
+  | "github_proxy"
   | "chat_bulk"
   | "connector_sync"
   | "deep_research"
@@ -575,8 +601,12 @@ export type ApiRateLimitAction =
   | "quizzly_report"
   | "plan_upgrade_code"
   | "plan_downgrade"
+  | "passkey_manage"
   | "profile_credentials"
-  | "totp_manage";
+  | "totp_manage"
+  | "music_write"
+  | "chat_mutation"
+  | "apps_write";
 
 type ApiRateLimitResult =
   { allowed: true } | { allowed: false; retryAfterSeconds: number };
@@ -597,6 +627,16 @@ const API_RATE_LIMITS: Record<
   ApiRateLimitAction,
   { user: BucketPolicy; ip: BucketPolicy }
 > = {
+  // Publication / modification / suppression de commentaires d'articles du site.
+  article_comment: {
+    ip: { limit: 40, windowSeconds: 3600 },
+    user: { limit: 20, windowSeconds: 3600 },
+  },
+  // Votes « Utile » / « Inutile » sur les commentaires d'articles du site.
+  article_comment_vote: {
+    ip: { limit: 240, windowSeconds: 3600 },
+    user: { limit: 120, windowSeconds: 3600 },
+  },
   audio_generation: {
     ip: { limit: 90, windowSeconds: 3600 },
     user: { limit: 30, windowSeconds: 3600 },
@@ -619,6 +659,12 @@ const API_RATE_LIMITS: Record<
   file_upload: {
     ip: { limit: 100, windowSeconds: 3600 },
     user: { limit: 30, windowSeconds: 3600 },
+  },
+  // Proxys publics GitHub du site vitrine (/api/site/github/*) : protège le
+  // quota anonyme amont (60 req/h par IP serveur) et la mémoire/CPU du BFF.
+  github_proxy: {
+    ip: { limit: 60, windowSeconds: 3600 },
+    user: { limit: 60, windowSeconds: 3600 },
   },
   // Génération d'image : la dépense la plus unitaire du produit.
   image_generation: {
@@ -685,11 +731,31 @@ const API_RATE_LIMITS: Record<
     ip: { limit: 30, windowSeconds: 900 },
     user: { limit: 10, windowSeconds: 900 },
   },
+  // Activation, ajout, renommage et suppression des clés d'accès (Passkeys).
+  passkey_manage: {
+    ip: { limit: 30, windowSeconds: 900 },
+    user: { limit: 15, windowSeconds: 900 },
+  },
   // Signalement Quizzly : écrit une ligne que l'équipe doit modérer. Une
   // rafale pollue la file même sans dépense IA ; déduplication côté requête.
   quizzly_report: {
     ip: { limit: 20, windowSeconds: 3600 },
     user: { limit: 5, windowSeconds: 600 },
+  },
+  // Mutations mAI Music (playlists, favoris, préférences, import partage).
+  music_write: {
+    ip: { limit: 240, windowSeconds: 3600 },
+    user: { limit: 120, windowSeconds: 3600 },
+  },
+  // Duplication, partage et exécution de plans de conversation.
+  chat_mutation: {
+    ip: { limit: 120, windowSeconds: 3600 },
+    user: { limit: 60, windowSeconds: 3600 },
+  },
+  // Gestion et banc de test d'applications communautaires mAI Tools.
+  apps_write: {
+    ip: { limit: 120, windowSeconds: 3600 },
+    user: { limit: 60, windowSeconds: 3600 },
   },
   // Recherche Web publique : chaque appel engage les clés You.com de la
   // plateforme et plusieurs requêtes sortantes de repli.
@@ -774,14 +840,13 @@ async function incrementBucket(
       multi.expire(key, policy.windowSeconds, "NX" as any);
       multi.ttl(key);
       const results = (await multi.exec()) as unknown as unknown[];
-      const numbers = (results ?? [])
-        .map((entry) =>
-          Array.isArray(entry) && entry.length >= 2 ? entry[1] : entry
-        )
-        .filter((value): value is number => typeof value === "number");
+      const { count, ttl } = parseBucketMultiResults(
+        results,
+        policy.windowSeconds
+      );
       return {
-        count: numbers[0] ?? 1,
-        retryAfterSeconds: Math.max(1, numbers[1] ?? policy.windowSeconds),
+        count: count > 0 ? count : 1,
+        retryAfterSeconds: Math.max(1, ttl),
       };
     } catch (error) {
       if (isProductionEnvironment) {

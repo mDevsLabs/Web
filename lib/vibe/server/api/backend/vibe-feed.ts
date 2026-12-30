@@ -193,10 +193,12 @@ export function registerVibeFeedRoutes(
           `;
         }
 
-        await fetchPostMedia(posts);
-        await attachQuotedPosts(posts, currentUserId);
-        await attachBookRefs(posts, currentUserId).catch(() => {});
-        await attachPollsAndCollabs(posts, currentUserId).catch(() => {});
+        await Promise.all([
+          fetchPostMedia(posts),
+          attachQuotedPosts(posts, currentUserId),
+          attachBookRefs(posts, currentUserId).catch(() => {}),
+          attachPollsAndCollabs(posts, currentUserId).catch(() => {}),
+        ]);
 
         // Filtrage mute/block (après pagination OFFSET — les trous éventuels
         // sont acceptables pour un classement de tendances).
@@ -254,10 +256,12 @@ export function registerVibeFeedRoutes(
           posts = [];
         }
 
-        await fetchPostMedia(posts);
-        await attachQuotedPosts(posts, currentUserId);
-        await attachBookRefs(posts, currentUserId).catch(() => {});
-        await attachPollsAndCollabs(posts, currentUserId).catch(() => {});
+        await Promise.all([
+          fetchPostMedia(posts),
+          attachQuotedPosts(posts, currentUserId),
+          attachBookRefs(posts, currentUserId).catch(() => {}),
+          attachPollsAndCollabs(posts, currentUserId).catch(() => {}),
+        ]);
 
         // Filtrage mute/block dans le flux Abonnements
         const visibleStream = posts.filter(
@@ -277,7 +281,50 @@ export function registerVibeFeedRoutes(
         });
       }
 
-      // "Pour Vous" — Algorithme de recommandation sophistiqué
+      // "Pour Vous" — Chemin rapide 100 % PostgreSQL (`vibe_for_you_feed`) :
+      // filtrage (mute/block/mots-clés/reposts), scoring, diversification et
+      // hydratation des médias/sondages/citations/livres en 1 aller-retour SQL.
+      const rankOffset = rawCursor ? (parseRank(rawCursor) ?? 0) : 0;
+      try {
+        const sqlFeedRows = await sql`
+          SELECT vibe_for_you_feed(
+            ${currentUserId}::bigint,
+            ${PAGE_SIZE}::int,
+            ${rankOffset}::int
+          ) AS payload
+        `;
+        const sqlPayload = sqlFeedRows?.[0]?.payload;
+        if (
+          sqlPayload &&
+          typeof sqlPayload === "object" &&
+          Array.isArray(sqlPayload.posts)
+        ) {
+          const totalRanked = Number(sqlPayload.total || 0);
+          return c.json({
+            count: sqlPayload.posts.length,
+            mode: "for_you",
+            nextCursor:
+              sqlPayload.posts.length === PAGE_SIZE &&
+              rankOffset + PAGE_SIZE < totalRanked
+                ? `rank:${rankOffset + PAGE_SIZE}`
+                : null,
+            posts: sqlPayload.posts,
+            title: "Pour Vous",
+          });
+        }
+      } catch (sqlFeedErr: any) {
+        // Repli transparent vers le moteur JS si la fonction SQL n'est pas
+        // encore déployée (42883) ou en environnement de test mocké.
+        const code = String(sqlFeedErr?.code ?? sqlFeedErr?.cause?.code ?? "");
+        if (code && code !== "42883" && code !== "42P01") {
+          console.warn(
+            "[Vibe API] Repli JS pour vibe_for_you_feed:",
+            sqlFeedErr?.message ?? String(sqlFeedErr)
+          );
+        }
+      }
+
+      // Repli JS : Algorithme de recommandation local
       let followedAuthorIds = new Set<number>();
       const affinityByAuthor = new Map<number, number>();
       let blockedKeywords: string[] = [];
@@ -546,11 +593,12 @@ export function registerVibeFeedRoutes(
       }
       const ranked = diversified.concat(deferred);
 
-      const rankOffset = rawCursor ? (parseRank(rawCursor) ?? 0) : 0;
       const page = ranked.slice(rankOffset, rankOffset + PAGE_SIZE);
-      await attachQuotedPosts(page, currentUserId);
-      await attachBookRefs(page, currentUserId).catch(() => {});
-      await attachPollsAndCollabs(page, currentUserId).catch(() => {});
+      await Promise.all([
+        attachQuotedPosts(page, currentUserId),
+        attachBookRefs(page, currentUserId).catch(() => {}),
+        attachPollsAndCollabs(page, currentUserId).catch(() => {}),
+      ]);
 
       return c.json({
         count: page.length,

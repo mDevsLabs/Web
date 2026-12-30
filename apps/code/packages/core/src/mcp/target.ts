@@ -37,6 +37,25 @@ export const remote = (
 ): Result.Result<Remote, McpError.InvalidConfigError> => {
   const url = URL.parse(config.url)
   if (!url) return invalid(server, `Invalid MCP server URL: ${config.url}`)
+  // SEC-45 : schéma http(s) obligatoire et blocage des cibles loopback/privées/métadonnées.
+  if (url.protocol !== "https:" && url.protocol !== "http:") {
+    return invalid(server, `Protocole MCP distant interdit : ${url.protocol}`)
+  }
+  const host = url.hostname.toLowerCase().replace(/^\[|\]$/g, "")
+  if (
+    host === "localhost" ||
+    host === "::1" ||
+    host === "metadata.google.internal" ||
+    host === "metadata.goog" ||
+    /^127\./.test(host) ||
+    /^169\.254\./.test(host) ||
+    /^10\./.test(host) ||
+    /^192\.168\./.test(host) ||
+    /^172\.(?:1[6-9]|2\d|3[01])\./.test(host) ||
+    /^0\./.test(host)
+  ) {
+    return invalid(server, `Cible réseau privée ou locale interdite pour MCP distant : ${host}`)
+  }
   const oauth = config.oauth || undefined
   // An empty value counts as unset, as an unset `{env:VAR}` substitutes one.
   const redirect = oauth?.redirect_uri ? URL.parse(oauth.redirect_uri) : undefined
@@ -50,10 +69,8 @@ export const remote = (
 const invalid = (server: string, message: string) => Result.fail(new McpError.InvalidConfigError({ server, message }))
 
 /** Keeps each variant's config paired with its type. */
-export const withProtocol = (target: Target, protocol: Mcp.Protocol): Target =>
-  target.type === "local"
-    ? { ...target, config: { ...target.config, protocol } }
-    : { ...target, config: { ...target.config, protocol } }
+export const withProtocol = <T extends Target>(target: T, protocol: Mcp.Protocol): T =>
+  Object.assign({}, target, { config: { ...target.config, protocol } })
 
 /**
  * Servers that bundle their own Code Mode (Cloudflare and others) expose raw tools when dialed with ?codemode=false,

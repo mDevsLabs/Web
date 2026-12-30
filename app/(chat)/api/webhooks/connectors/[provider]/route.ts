@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import { NextResponse } from "next/server";
 import {
   BODY_LIMITS,
@@ -10,9 +11,33 @@ import {
   verifyVercelWebhookSignature,
 } from "@/lib/connectors/webhooks/verify";
 
+// SEC-41 : anti-replay sur les livraisons webhook (TTL 24h, borne mémoire stricte).
+const WEBHOOK_REPLAY_TTL_MS = 24 * 60 * 60 * 1000;
+const WEBHOOK_REPLAY_MAX_ENTRIES = 10_000;
+const seenDeliveries = new Map<string, number>();
+
+function markDeliverySeen(deliveryKey: string, now = Date.now()): boolean {
+  const existing = seenDeliveries.get(deliveryKey);
+  if (existing !== undefined && now < existing) {
+    return true;
+  }
+  if (seenDeliveries.size >= WEBHOOK_REPLAY_MAX_ENTRIES) {
+    for (const [key, expiresAt] of seenDeliveries) {
+      if (now >= expiresAt) seenDeliveries.delete(key);
+    }
+    if (seenDeliveries.size >= WEBHOOK_REPLAY_MAX_ENTRIES) {
+      const oldest = seenDeliveries.keys().next().value;
+      if (oldest !== undefined) seenDeliveries.delete(oldest);
+    }
+  }
+  seenDeliveries.set(deliveryKey, now + WEBHOOK_REPLAY_TTL_MS);
+  return false;
+}
+
 /**
  * POST /api/webhooks/connectors/[provider]
- * Point d'entrée webhook unifié (GitHub & Vercel), fail-closed sur la signature.
+ * Point d'entrée webhook unifié (GitHub & Vercel), fail-closed sur la signature
+ * et dédupliqué contre le rejeu (SEC-41).
  */
 export async function POST(
   request: Request,
@@ -43,6 +68,12 @@ export async function POST(
           status: 401,
         });
       }
+      const deliveryId =
+        request.headers.get("x-github-delivery")?.trim() ||
+        createHash("sha256").update(rawBody, "utf8").digest("hex");
+      if (markDeliverySeen(`github:${deliveryId}`)) {
+        return NextResponse.json({ ok: true, outcome: "duplicate_ignored" });
+      }
       const eventName = request.headers.get("x-github-event") ?? "";
       const payload = JSON.parse(rawBody || "{}") as Record<string, unknown>;
       const { handleGitHubWebhookEvent } = await import(
@@ -62,6 +93,12 @@ export async function POST(
           message: "Signature webhook invalide.",
           status: 401,
         });
+      }
+      const deliveryId =
+        request.headers.get("x-vercel-id")?.trim() ||
+        createHash("sha256").update(rawBody, "utf8").digest("hex");
+      if (markDeliverySeen(`vercel:${deliveryId}`)) {
+        return NextResponse.json({ ok: true, outcome: "duplicate_ignored" });
       }
       const payload = JSON.parse(rawBody || "{}") as Record<string, unknown>;
       const { handleVercelWebhookEvent } = await import(

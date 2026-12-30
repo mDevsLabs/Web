@@ -1,7 +1,7 @@
 "use client";
 
 import { XIcon } from "@mdevs/icons";
-import { Button } from "@mdevs/ui";
+import { Button } from "@mdevs/ui/primitives";
 import { useEffect, useMemo, useState } from "react";
 import {
   type CarteProfil,

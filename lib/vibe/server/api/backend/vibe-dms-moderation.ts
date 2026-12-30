@@ -6,7 +6,7 @@
  * ============================================================================
  * VIBE SOCIAL PLATFORM — DMs : MODÉRATION & GESTION (vibe-dms-moderation.ts)
  * Blocage/déblocage, signalements, renommage, suppression de conversation,
- * suppression et édition de message. Scindé de vibe-dms.ts (limite Val Town).
+ * suppression et édition de message. Scindé de vibe-dms.ts (découpage modulaire historique).
  * ============================================================================
  */
 

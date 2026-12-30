@@ -65,7 +65,9 @@ const MaiLoginParams = {
     Flag.optional,
   ),
   code: Flag.String("code").pipe(
-    Flag.withDescription("Code de vérification OTP par e-mail ou TOTP 2FA"),
+    Flag.withDescription(
+      "Code OTP/TOTP (déconseillé en argument : visible dans l’historique shell ; préférez la saisie interactive masquée)",
+    ),
     Flag.optional,
   ),
 }
@@ -77,7 +79,12 @@ const MaiRegisterParams = {
     Flag.withDescription("Nom d’utilisateur mAI"),
     Flag.optional,
   ),
-  code: Flag.String("code").pipe(Flag.withDescription("Code de vérification OTP par e-mail"), Flag.optional),
+  code: Flag.String("code").pipe(
+    Flag.withDescription(
+      "Code OTP (déconseillé en argument : visible dans l’historique shell ; préférez la saisie interactive masquée)",
+    ),
+    Flag.optional,
+  ),
 }
 
 const OutputFormatFlag = Flag.Literals("format", ["default", "json"]).pipe(

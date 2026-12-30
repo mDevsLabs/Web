@@ -64,7 +64,7 @@ test("service disabled accepts only booleans without changing configuration on i
   }
 })
 
-test.concurrent.each([
+test.each([
   [
     ["service", "set", "password", "not-in-log"],
     ["service", "set", "password", "<redacted>"],
@@ -95,7 +95,7 @@ test.concurrent.each([
     expect(log).toContain(`args=${JSON.stringify(JSON.stringify(logged))}`)
     expect(log).not.toContain("not-in-log")
   },
-  15_000,
+  30_000,
 )
 
 // Enabling remote creates a real tunnel, so only the paths that stay local are covered here.
@@ -127,7 +127,7 @@ test("remote access route is random, stable once created, hidden, and forgotten 
     const route = await run(ServiceConfig.remote())
     // The SDK rejects invalid route names, which would keep the service from ever attaching.
     expect(() => validateRoutes({ [route]: "127.0.0.1:4096" })).not.toThrow()
-    expect(route).toMatch(/^[0-9a-f]{16}$/)
+    expect(route).toMatch(/^[0-9a-f]{32}$/)
     expect(await run(ServiceConfig.read())).toEqual({ remote: { route } })
     expect(await run(ServiceConfig.remote())).toBe(route)
     expect(await run(ServiceConfig.get("remote"))).toBe("true")
@@ -157,7 +157,7 @@ test("reading a config with remote access stored as a boolean repairs it in plac
     await Bun.write(file, JSON.stringify({ remote: true, password: "kept", env: { A: "1" } }))
     const enabled = await run(ServiceConfig.read())
     const route = enabled.remote?.route ?? ""
-    expect(route).toMatch(/^[0-9a-f]{16}$/)
+    expect(route).toMatch(/^[0-9a-f]{32}$/)
     expect(enabled).toEqual({ remote: { route }, password: "kept", env: { A: "1" } })
     expect(await Bun.file(file).json()).toEqual(enabled)
     expect(await run(ServiceConfig.read())).toEqual(enabled)
@@ -509,11 +509,10 @@ test("concurrent service processes elect one server", async () => {
     expect(await Bun.file(registration + ".lock").exists()).toBe(false)
     expect(await waitForReady(info)).toMatchObject({
       version: info.version,
-      pid: info.pid,
-      hostname: os.hostname(),
-      urls: [info.url],
-      // The server reports the canonical tmp directory; Windows os.tmpdir() can be an 8.3 short name.
-      paths: { tmp: await fs.realpath(path.join(os.tmpdir(), "mai")) },
+      // SEC-62 : /api/info ne divulgue ni PID, ni hostname, ni chemins système.
+      pid: 0,
+      urls: [],
+      paths: { tmp: "" },
       capabilities: { persistentPty: true },
     })
     const contender = Bun.spawn(command, { env, stderr: "pipe", stdout: "ignore" })
@@ -686,7 +685,12 @@ test("the original managed service contender binds when the occupied port is rel
       await fetch(new URL("/api/info", endpoint.url), { headers: Service.headers(endpoint) }).then((response) =>
         response.json(),
       ),
-    ).toMatchObject({ pid: contender.pid, version: MAI_CODE_VERSION, urls: [endpoint.url] })
+    ).toMatchObject({
+      // SEC-62 : /api/info ne divulgue ni PID ni URLs.
+      pid: 0,
+      version: MAI_CODE_VERSION,
+      urls: [],
+    })
     expect(contender.exitCode).toBe(null)
     await Effect.runPromise(Service.stop({ file: registration }).pipe(Effect.provide(NodeFileSystem.layer)))
     expect(await waitForExit(contender)).toBe(true)

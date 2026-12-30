@@ -482,7 +482,7 @@ export function buildMayExtraTools(params: {
 
     manage_schedules: tool({
       description:
-        "Gère les tâches planifiées récurrentes ou ponctuelles de May (lister, créer, modifier, pause/reprendre, exécuter maintenant, supprimer). Récurrences : once, hourly, daily, weekly, monthly.",
+        "Gère les tâches planifiées récurrentes ou ponctuelles de May (lister, créer, modifier, pause/reprendre, exécuter maintenant, supprimer). Cadence horaire minimum uniquement : heures pleines (:00), jamais en minutes. Récurrences : once, hourly, daily, weekly, monthly.",
       execute: async (input) => {
         if (input.action === "list") {
           const schedules = await listMaySchedules(userId);
@@ -508,9 +508,11 @@ export function buildMayExtraTools(params: {
           return launchMayBackgroundTask({
             chatId,
             instructions: target.instructions,
+            isScheduled: true,
             kind: target.kind,
             label: target.title,
             notifyUrgent: target.notifyUrgent,
+            scheduleId: target.id,
             tier,
             userId,
           });
@@ -567,7 +569,7 @@ export function buildMayExtraTools(params: {
             paramsPayload: {
               hour: input.hour,
               id: input.id,
-              minute: input.minute,
+              minute: 0,
               recurrence: input.recurrence,
               title: input.title,
             },
@@ -583,7 +585,7 @@ export function buildMayExtraTools(params: {
             id: input.id,
             instructions: input.instructions,
             kind: input.kind,
-            minute: input.minute,
+            minute: 0,
             notifyUrgent: input.notifyUrgent,
             recurrence: input.recurrence,
             title: input.title,
@@ -598,7 +600,7 @@ export function buildMayExtraTools(params: {
           effectDescription: "Création d'une tâche planifiée dans May",
           paramsPayload: {
             hour: input.hour ?? 9,
-            minute: input.minute ?? 0,
+            minute: 0,
             recurrence: input.recurrence ?? "daily",
             title: input.title,
           },
@@ -613,7 +615,7 @@ export function buildMayExtraTools(params: {
           hour: input.hour ?? 9,
           instructions: input.instructions ?? input.title ?? "Tâche May",
           kind: input.kind ?? "watch",
-          minute: input.minute ?? 0,
+          minute: 0,
           notifyUrgent: Boolean(input.notifyUrgent),
           recurrence: input.recurrence ?? "daily",
           timezone,
@@ -637,7 +639,6 @@ export function buildMayExtraTools(params: {
         id: z.string().uuid().optional(),
         instructions: z.string().max(4000).optional(),
         kind: z.enum(["reminder", "watch", "background_task"]).optional(),
-        minute: z.number().int().min(0).max(59).optional(),
         notifyUrgent: z.boolean().optional(),
         recurrence: z
           .enum(["once", "hourly", "daily", "weekly", "monthly"])

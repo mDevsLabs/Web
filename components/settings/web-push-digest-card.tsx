@@ -197,12 +197,19 @@ export function WebPushDigestCard({
 
       // Active aussi `enabled` pour que `createNotification()` ne filtre pas
       // les notifications mAI nouvellement souscrites.
-      await fetch("/api/notifications/preferences", {
+      const prefsRes = await fetch("/api/notifications/preferences", {
         body: JSON.stringify({ enabled: true, pushEnabled: true }),
         credentials: "same-origin",
         headers: { "Content-Type": "application/json" },
         method: "PATCH",
-      }).catch(() => undefined);
+      });
+      if (!prefsRes.ok) {
+        toast.error(
+          "Abonnement enregistré mais l'activation des préférences a échoué."
+        );
+        await mutate();
+        return;
+      }
 
       dispatchNotificationPermissionChanged();
       toast.success("Notifications push activées.");
@@ -228,12 +235,21 @@ export function WebPushDigestCard({
           await sub.unsubscribe().catch(() => undefined);
         }
       }
-      await fetch("/api/notifications/push", {
+      const delRes = await fetch("/api/notifications/push", {
         body: JSON.stringify(endpoint ? { endpoint } : {}),
         credentials: "same-origin",
         headers: { "Content-Type": "application/json" },
         method: "DELETE",
       });
+      if (!delRes.ok) {
+        const err = (await delRes.json().catch(() => ({}))) as {
+          message?: string;
+        };
+        toast.error(
+          err.message || "Impossible de désactiver les notifications push."
+        );
+        return;
+      }
       toast.success("Notifications push désactivées.");
       await mutate();
     } catch {

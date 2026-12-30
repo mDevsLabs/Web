@@ -119,7 +119,7 @@ export function registerUploadFileRoutes(app: Hono) {
       c.header("X-Content-Type-Options", "nosniff");
       return c.json({ avatarUrl: publicUrl, success: true });
     } catch (err: any) {
-      console.error("Upload Avatar Error:", err);
+      console.error("Erreur de téléversement de l'avatar :", err);
       return c.json({ error: "L'envoi a échoué. Réessayez." }, 500);
     }
   };
@@ -330,7 +330,7 @@ export function registerUploadFileRoutes(app: Hono) {
         url: insertedFileId ? buildPrivateFileDownloadUrl(insertedFileId) : null,
       });
     } catch (err: any) {
-      console.error("Upload File S3 Error:", err);
+      console.error("Erreur de téléversement de fichier S3 :", err);
       return c.json({ error: "L'envoi a échoué. Réessayez." }, 500);
     }
   };

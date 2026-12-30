@@ -100,6 +100,7 @@ export type MayQuotaStatus = {
   mayUsedTokens: number;
   percentUsed: number;
   resetAt: string;
+  unavailable?: boolean;
   usedTokens: number;
   weekStart: string;
 };
@@ -130,13 +131,33 @@ export async function getMayQuotaStatus(params: {
             )
           );
         return Number(row?.total ?? 0);
-      } catch {
+      } catch (err) {
+        console.warn(
+          "[may/quota] Lecture usageEvent impossible:",
+          err instanceof Error ? err.message : err
+        );
         return 0;
       }
     })(),
   ]);
 
-  const usedTokens = Math.max(0, Number(weeklyUsed ?? 0));
+  // BUG-03 (invariant fail-closed) : base injoignable (weeklyUsed === null)
+  // ne doit JAMAIS devenir 0 token utilisé. On refuse/met en pause (503).
+  if (weeklyUsed === null) {
+    return {
+      alertPercent: settingsRow?.quotaAlertPercent ?? 80,
+      exhausted: true,
+      limitTokens,
+      mayUsedTokens: Math.max(0, mayUsageRow),
+      percentUsed: 0,
+      resetAt: nextResetAt.toISOString(),
+      unavailable: true,
+      usedTokens: 0,
+      weekStart,
+    };
+  }
+
+  const usedTokens = Math.max(0, Number(weeklyUsed));
   const percentUsed =
     limitTokens > 0
       ? Math.min(100, Math.round((usedTokens / limitTokens) * 100))
@@ -165,6 +186,10 @@ export async function checkMayQuotaAlertThreshold(params: {
   userId: string;
 }): Promise<MayQuotaStatus> {
   const status = await getMayQuotaStatus(params);
+  if (status.unavailable) {
+    // Base temporairement indisponible : ne pas émettre d'alerte « épuisé ».
+    return status;
+  }
   if (status.exhausted) {
     await handleMayQuotaExhausted({
       resetAt: status.resetAt,

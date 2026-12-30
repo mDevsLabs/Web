@@ -63,6 +63,12 @@ describe("mAI Desktop — intégration CLI (@mdevs/cli)", () => {
       resolveCodeApiBase({
         MAI_CODE_API_BASE: "http://127.0.0.1:3000/api/code/",
       })
+    ).toBe("https://mai-officiel.vercel.app/api/code");
+    expect(
+      resolveCodeApiBase({
+        MAI_CODE_API_BASE: "http://127.0.0.1:3000/api/code/",
+        MAI_CODE_LOCAL: "1",
+      })
     ).toBe("http://127.0.0.1:3000/api/code");
   });
 

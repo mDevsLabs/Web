@@ -85,6 +85,7 @@ vi.mock("@/lib/db/queries", () => ({
   getGlobalMemories: (...args: unknown[]) => getGlobalMemoriesMock(...args),
   getProjectById: vi.fn(async () => null),
   getProjectMemories: vi.fn(async () => []),
+  getProjectsByUserId: vi.fn(async () => []),
   getUserMemoriesWithScope: vi.fn(async () => []),
 }));
 

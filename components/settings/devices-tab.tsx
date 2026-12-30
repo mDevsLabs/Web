@@ -3,7 +3,6 @@
 import {
   ActivityIcon,
   AlertTriangleIcon,
-  ArrowUpIcon,
   CheckIcon,
   CopyIcon,
   FolderIcon,
@@ -16,97 +15,25 @@ import {
   ShieldAlertIcon,
   Trash2Icon,
 } from "@mdevs/icons";
-import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useCallback, useState } from "react";
 import { toast } from "sonner";
 import useSWR from "swr";
 import { Button } from "@/components/ui/button";
 import { fetcher } from "@/lib/utils";
-
-type DeviceRootDTO = {
-  id: string;
-  canonicalPath: string;
-  label: string | null;
-  status: "pending_device_approval" | "approved" | "revoked";
-  requestedFrom: "cli" | "web";
-  approvedAt: string | null;
-};
-
-type CliDeviceDTO = {
-  id: string;
-  name: string;
-  fingerprintShort: string;
-  platform: string;
-  arch: string;
-  cliVersion: string;
-  protocolCompatible: boolean;
-  updateRecommended: boolean;
-  availabilityMode: "background_service" | "cli_open_only";
-  serviceInstalled: boolean;
-  status: "online" | "offline" | "cli_open_only";
-  autoApproveMode: "off" | "auto" | "yolo";
-  lastSeenAt: string;
-  roots: DeviceRootDTO[];
-};
-
-type DevicesResponse = {
-  devices: CliDeviceDTO[];
-  limit: number;
-  remoteControlEnabled: boolean;
-};
-
-type DirectoryCandidate = {
-  name: string;
-  path: string;
-};
-
-type DirectoryBrowseState = {
-  base: string;
-  directories: DirectoryCandidate[];
-  error: string | null;
-  home: string | null;
-  loading: boolean;
-  mode: "live" | "suggestions";
-  open: boolean;
-  parent: string | null;
-  query: string;
-  truncated: boolean;
-};
-
-type DeviceDiagnosticsState = {
-  loading: boolean;
-  open: boolean;
-  error: string | null;
-  health?: {
-    ok: boolean;
-    latencyMs: number | null;
-    activeRunCount?: number;
-    activeSessionCount?: number;
-    uptimeSeconds?: number | null;
-    error?: string;
-  };
-  linkedChats?: Array<{
-    id: string;
-    title: string;
-    mode: string;
-    directory: string | null;
-    lastMessageAt: string;
-  }>;
-  recentAudits?: Array<{
-    id: string;
-    action: string;
-    result: string;
-    surface: string;
-    createdAt: string;
-  }>;
-};
+import { DeviceDiagnosticsPanel } from "./devices/device-diagnostics-panel";
+import { DeviceDirectoryBrowser } from "./devices/device-directory-browser";
+import type {
+  CliDeviceDTO,
+  DeviceDiagnosticsState,
+  DevicesResponse,
+  DirectoryBrowseState,
+  DirectoryCandidate,
+} from "./devices/types";
 
 /**
- * Écran « Appareils » dans les réglages mAI Web (WEB-3, WEB-4, CLI-D5, D6, D8, D22, D25, D27, D34).
- *
- * Aucune URL OpenTunnel ni secret d'appareil n'est jamais affiché ni reçu par
- * ce composant (SEC-4).
+ * Écran « Appareils » dans les réglages mAI Web. Aucune URL de tunnel ni
+ * secret d'appareil n'est jamais affiché ni reçu par ce composant.
  */
 export function DevicesTab() {
   const searchParams = useSearchParams();
@@ -389,9 +316,7 @@ export function DevicesTab() {
     try {
       const res = await fetch(
         `/api/code/devices/${encodeURIComponent(device.id)}`,
-        {
-          method: "DELETE",
-        }
+        { method: "DELETE" }
       );
       if (!res.ok) {
         toast.error("Impossible de révoquer cet appareil.");
@@ -501,7 +426,6 @@ export function DevicesTab() {
         )}
       </div>
 
-      {/* Approbation connexion CLI par navigateur (CLI-D22) */}
       <div className="surface-card space-y-3">
         <h3 className="text-sm font-medium">
           Approuver une connexion CLI depuis le navigateur
@@ -633,110 +557,15 @@ export function DevicesTab() {
               </div>
 
               {diag?.open ? (
-                <div className="space-y-3 rounded-xl border border-border/60 bg-muted/20 p-3 text-xs">
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="font-medium text-foreground">
-                      Diagnostics tunnel &amp; activité récente
-                    </span>
-                    <button
-                      className="cursor-pointer text-[11px] text-muted-foreground hover:text-foreground"
-                      onClick={() =>
-                        setDiagnosticsByDevice((prev) => ({
-                          ...prev,
-                          [device.id]: { ...diag, open: false },
-                        }))
-                      }
-                      type="button"
-                    >
-                      Fermer
-                    </button>
-                  </div>
-
-                  {diag.loading ? (
-                    <div className="flex items-center gap-2 text-muted-foreground">
-                      <Loader2Icon className="size-3.5 animate-spin" />
-                      Test de latence via le tunnel sécurisé…
-                    </div>
-                  ) : diag.error ? (
-                    <p className="text-destructive">{diag.error}</p>
-                  ) : (
-                    <>
-                      <div className="flex flex-wrap gap-2">
-                        <span
-                          className={`rounded-full px-2.5 py-0.5 font-medium ${
-                            diag.health?.ok
-                              ? "bg-success/15 text-success"
-                              : "bg-warning/15 text-warning"
-                          }`}
-                        >
-                          {diag.health?.ok
-                            ? `Tunnel joignable (${diag.health.latencyMs ?? 0} ms)`
-                            : (diag.health?.error ?? "Hors ligne")}
-                        </span>
-                        {diag.health?.ok ? (
-                          <>
-                            <span className="rounded-full bg-muted px-2.5 py-0.5 text-muted-foreground">
-                              {diag.health.activeRunCount ?? 0} run(s) actif(s)
-                            </span>
-                            <span className="rounded-full bg-muted px-2.5 py-0.5 text-muted-foreground">
-                              {diag.health.activeSessionCount ?? 0} session(s)
-                            </span>
-                            {diag.health.uptimeSeconds !== null &&
-                            diag.health.uptimeSeconds !== undefined ? (
-                              <span className="rounded-full bg-muted px-2.5 py-0.5 text-muted-foreground">
-                                Uptime :{" "}
-                                {Math.floor(diag.health.uptimeSeconds / 60)} min
-                              </span>
-                            ) : null}
-                          </>
-                        ) : null}
-                      </div>
-
-                      {diag.linkedChats && diag.linkedChats.length > 0 ? (
-                        <div className="space-y-1">
-                          <p className="text-[11px] font-medium text-muted-foreground">
-                            Conversations liées à cet appareil
-                          </p>
-                          <div className="flex flex-wrap gap-1.5">
-                            {diag.linkedChats.map((c) => (
-                              <Link
-                                className="chip text-[11px]"
-                                href={`/chat/${c.id}`}
-                                key={c.id}
-                              >
-                                {c.title}
-                              </Link>
-                            ))}
-                          </div>
-                        </div>
-                      ) : null}
-
-                      {diag.recentAudits && diag.recentAudits.length > 0 ? (
-                        <div className="space-y-1">
-                          <p className="text-[11px] font-medium text-muted-foreground">
-                            Dernières actions relayées
-                          </p>
-                          <ul className="max-h-28 space-y-1 overflow-y-auto font-mono text-[11px] text-muted-foreground">
-                            {diag.recentAudits.slice(0, 6).map((audit) => (
-                              <li
-                                className="flex items-center justify-between gap-2"
-                                key={audit.id}
-                              >
-                                <span className="truncate">{audit.action}</span>
-                                <span className="shrink-0">
-                                  {audit.result} ·{" "}
-                                  {new Date(audit.createdAt).toLocaleTimeString(
-                                    "fr-FR"
-                                  )}
-                                </span>
-                              </li>
-                            ))}
-                          </ul>
-                        </div>
-                      ) : null}
-                    </>
-                  )}
-                </div>
+                <DeviceDiagnosticsPanel
+                  diag={diag}
+                  onClose={() =>
+                    setDiagnosticsByDevice((prev) => ({
+                      ...prev,
+                      [device.id]: { ...diag, open: false },
+                    }))
+                  }
+                />
               ) : null}
 
               {(!device.protocolCompatible || device.updateRecommended) && (
@@ -750,7 +579,6 @@ export function DevicesTab() {
                 </div>
               )}
 
-              {/* Renommage et mode de disponibilité (CLI-D5 / CLI-D6) */}
               <div className="grid gap-3 sm:grid-cols-2">
                 <form
                   className="flex items-center gap-2"
@@ -822,7 +650,6 @@ export function DevicesTab() {
                 </div>
               </div>
 
-              {/* Racines autorisées (CLI-D8) */}
               <div className="space-y-2 border-t border-border/60 pt-3">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <p className="text-xs font-medium text-foreground">
@@ -963,159 +790,30 @@ export function DevicesTab() {
                   </Button>
                 </form>
 
-                {/* Explorateur / recherche de dossiers de l'appareil */}
                 {dirBrowser?.open && (
-                  <div className="space-y-2.5 rounded-xl border border-border/60 bg-muted/20 p-3 text-xs">
-                    <div className="flex flex-wrap items-center justify-between gap-2">
-                      <div className="flex min-w-0 items-center gap-1.5">
-                        <FolderSearchIcon className="size-3.5 shrink-0 text-muted-foreground" />
-                        <span className="font-medium text-foreground">
-                          {dirBrowser.mode === "live"
-                            ? "Dossiers sur l'appareil"
-                            : "Suggestions de dossiers (appareil hors ligne)"}
-                        </span>
-                        {dirBrowser.base && (
-                          <code className="max-w-56 truncate text-muted-foreground">
-                            {dirBrowser.base}
-                          </code>
-                        )}
-                      </div>
-                      <div className="flex items-center gap-1.5">
-                        {dirBrowser.parent && dirBrowser.mode === "live" && (
-                          <Button
-                            disabled={dirBrowser.loading}
-                            onClick={() =>
-                              void fetchDirectories(
-                                device.id,
-                                dirBrowser.parent ?? "",
-                                ""
-                              )
-                            }
-                            size="sm"
-                            type="button"
-                            variant="outline"
-                          >
-                            <ArrowUpIcon className="mr-1 size-3" />
-                            Parent
-                          </Button>
-                        )}
-                        {dirBrowser.base && dirBrowser.mode === "live" && (
-                          <Button
-                            disabled={busyId === device.id}
-                            onClick={() => {
-                              setRootDraftByDevice((prev) => ({
-                                ...prev,
-                                [device.id]: dirBrowser.base,
-                              }));
-                              void handleRequestRoot(
-                                device.id,
-                                dirBrowser.base
-                              );
-                            }}
-                            size="sm"
-                            type="button"
-                          >
-                            Demander ce dossier
-                          </Button>
-                        )}
-                      </div>
-                    </div>
-
-                    <div className="flex items-center gap-2">
-                      <div className="relative flex-1">
-                        <SearchIcon className="pointer-events-none absolute top-1/2 left-2.5 size-3.5 -translate-y-1/2 text-muted-foreground" />
-                        <input
-                          aria-label="Rechercher un dossier sur l'appareil"
-                          className="field-input w-full pl-8 text-xs"
-                          onChange={(e) => {
-                            const nextQ = e.target.value;
-                            void fetchDirectories(
-                              device.id,
-                              dirBrowser.base,
-                              nextQ
-                            );
-                          }}
-                          placeholder="Rechercher un dossier…"
-                          type="search"
-                          value={dirBrowser.query}
-                        />
-                      </div>
-                    </div>
-
-                    {dirBrowser.error && (
-                      <p className="text-destructive">{dirBrowser.error}</p>
-                    )}
-
-                    {dirBrowser.loading ? (
-                      <div className="flex items-center gap-2 py-2 text-muted-foreground">
-                        <Loader2Icon className="size-3.5 animate-spin" />
-                        Recherche des dossiers…
-                      </div>
-                    ) : dirBrowser.directories.length === 0 ? (
-                      <p className="py-1 text-muted-foreground">
-                        {dirBrowser.mode === "live"
-                          ? "Aucun sous-dossier visible dans ce répertoire."
-                          : "Appareil hors ligne : saisissez un chemin ci-dessus ou lancez « mai dossiers chercher » directement sur l'appareil."}
-                      </p>
-                    ) : (
-                      <ul className="max-h-52 space-y-1 overflow-y-auto">
-                        {dirBrowser.directories.map((entry) => (
-                          <li
-                            className="flex items-center justify-between gap-2 rounded-lg border border-border/40 bg-background/70 px-2.5 py-1.5"
-                            key={entry.path}
-                          >
-                            <button
-                              className="flex min-w-0 flex-1 cursor-pointer items-center gap-2 text-left hover:text-foreground"
-                              onClick={() => {
-                                if (dirBrowser.mode === "live") {
-                                  void fetchDirectories(
-                                    device.id,
-                                    entry.path,
-                                    ""
-                                  );
-                                } else {
-                                  setRootDraftByDevice((prev) => ({
-                                    ...prev,
-                                    [device.id]: entry.path,
-                                  }));
-                                }
-                              }}
-                              type="button"
-                            >
-                              <FolderIcon className="size-3.5 shrink-0 text-muted-foreground" />
-                              <span className="truncate font-mono">
-                                {dirBrowser.mode === "live"
-                                  ? `${entry.name}/`
-                                  : entry.path}
-                              </span>
-                            </button>
-                            <Button
-                              disabled={busyId === device.id}
-                              onClick={() => {
-                                setRootDraftByDevice((prev) => ({
-                                  ...prev,
-                                  [device.id]: entry.path,
-                                }));
-                                void handleRequestRoot(device.id, entry.path);
-                              }}
-                              size="sm"
-                              type="button"
-                              variant="outline"
-                            >
-                              Choisir
-                            </Button>
-                          </li>
-                        ))}
-                      </ul>
-                    )}
-
-                    {dirBrowser.truncated && (
-                      <p className="text-[11px] text-muted-foreground">
-                        Affichage limité aux 100 premiers dossiers. Affinez la
-                        recherche ci-dessus.
-                      </p>
-                    )}
-                  </div>
+                  <DeviceDirectoryBrowser
+                    busy={busyId === device.id}
+                    dirBrowser={dirBrowser}
+                    onNavigate={(base) =>
+                      void fetchDirectories(device.id, base, "")
+                    }
+                    onRequestRoot={(path) => {
+                      setRootDraftByDevice((prev) => ({
+                        ...prev,
+                        [device.id]: path,
+                      }));
+                      void handleRequestRoot(device.id, path);
+                    }}
+                    onSearchChange={(q) =>
+                      void fetchDirectories(device.id, dirBrowser.base, q)
+                    }
+                    onSelectSuggestionDraft={(path) =>
+                      setRootDraftByDevice((prev) => ({
+                        ...prev,
+                        [device.id]: path,
+                      }))
+                    }
+                  />
                 )}
               </div>
             </div>

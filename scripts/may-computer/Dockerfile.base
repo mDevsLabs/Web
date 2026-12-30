@@ -5,7 +5,7 @@
 
 # C-12 : références strictement immuables (aucun tag flottant par défaut).
 # Fournir obligatoirement :
-#   NODE_BASE_IMAGE="node:22-bookworm-slim@sha256:<64 hex>"
+#   NODE_BASE_IMAGE="node:24-bookworm-slim@sha256:<64 hex>"  (aligné sur .nvmrc ; digest réel à fournir au build, non figé dans le dépôt)
 #   DEBIAN_SNAPSHOT="<YYYYMMDDTHHMMSSZ>"
 #   PLAYWRIGHT_CORE_VERSION="<x.y.z>"
 ARG NODE_BASE_IMAGE

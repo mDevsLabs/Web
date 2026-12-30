@@ -19,7 +19,7 @@ import {
   UsersIcon,
   XIcon,
 } from "@mdevs/icons";
-import { Button } from "@mdevs/ui";
+import { Button } from "@mdevs/ui/primitives";
 import { AnimatePresence, MotionConfig, motion } from "framer-motion";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";

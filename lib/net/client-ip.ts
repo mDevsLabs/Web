@@ -14,6 +14,8 @@
  * Module pur (aucun import serveur) pour être partagé et testé.
  */
 
+import { isCloudflareRuntime } from "@/lib/runtime/platform";
+
 const IPV4_RE = /^(?:\d{1,3}\.){3}\d{1,3}$/;
 const IPV6_RE = /^[0-9a-f:]+$/i;
 
@@ -82,6 +84,14 @@ export function getClientIp(
   headers: HeaderSource,
   trustedProxyCount: number = resolveTrustedProxyCount()
 ): string {
+  // Sur Cloudflare Workers (ou derrière Cloudflare explicitement approuvé),
+  // `cf-connecting-ip` est injecté par la bordure et non falsifiable par le client.
+  if (isCloudflareRuntime() || process.env.TRUST_CF_CONNECTING_IP === "1") {
+    const cfIp = normalizeIp(headers.get("cf-connecting-ip"));
+    if (cfIp) {
+      return cfIp;
+    }
+  }
   const depth =
     Number.isSafeInteger(trustedProxyCount) && trustedProxyCount >= 1
       ? trustedProxyCount

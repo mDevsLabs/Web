@@ -7,7 +7,7 @@ import { fetchOpenRouter } from "./openrouter-fetch";
  * ============================================================================
  * VIBE SOCIAL PLATFORM — DMs: SOCLE PARTAGÉ (vibe-dms-core.ts)
  * Tables DM (ensureDMTables), compte officiel mAI, helpers SSE et requêtes
- * communes aux routes DMs. Scindé de vibe-dms.ts (limite de taille Val Town).
+ * communes aux routes DMs. Scindé de vibe-dms.ts (découpage modulaire historique).
  * ============================================================================
  */
 

@@ -193,6 +193,26 @@ export const ADMIN_COMMANDS: readonly AdminCommandDef[] = [
     optionalUsage: true,
     usage: "[set <cle> <openrouter_id> | reset <cle>]",
   },
+  {
+    aliases: [
+      "promos",
+      "api-promo",
+      "modeles-promo",
+      "promo-models",
+      "temporaires",
+    ],
+    cmd: "modeles promo",
+    description:
+      "Gérer des fournisseurs API OpenAI-compatibles, découvrir leurs modèles (/models) et publier des modèles temporaires / promotionnels",
+    flag: "--promo-models",
+    flagAliases: ["--promo"],
+    group: "Modèles IA",
+    id: "29",
+    label: "Modèles promotionnels & APIs tierces",
+    optionalUsage: true,
+    usage:
+      "[list | discover <slug> [filtre] | test <id> | extend <id> <durée> | toggle <id> | delete <id>]",
+  },
 
   // ── Applications ───────────────────────────────────────────────────────────
   {

@@ -44,6 +44,17 @@
       // Manifestes Quizzly générés par scripts/build-quizzly-manifest.ts (> 1 Mio).
       "!lib/quizzly/curriculum-manifest.generated.json",
       "!lib/quizzly/syntheses-manifest.generated.json",
+      "!lib/quizzly/syntheses-manifest.generated.mjs",
+      "!lib/quizzly/syntheses-manifest.generated.d.mts",
+      // Manifeste mAI Music généré par scripts/build-music-manifest.ts.
+      "!lib/music/local-catalog.generated.json",
+      // Manifeste du Site généré par scripts/build-site-manifest.ts.
+      "!lib/site/content-manifest.generated.mjs",
+      "!lib/site/content-manifest.generated.d.mts",
+      // Artefacts de build Cloudflare / OpenNext / Wrangler.
+      "!.open-next",
+      "!.wrangler",
+      "!cloudflare-env.d.ts",
       // Feuille de style Vibe : sortie de scripts/build-vibe-css.mjs (source :
       // apps/vibe/src/index.css). Comme les catalogues générés ci-dessus, elle
       // n'est pas écrite à la main — la corriger ici serait perdu à la
@@ -123,6 +134,7 @@
         "components/site/**",
         "lib/site/**",
         "app/(chat)/site/**",
+        "app/(site)/site/**",
         "app/(chat)/api/site/**"
       ],
       "linter": {

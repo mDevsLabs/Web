@@ -1,7 +1,7 @@
-import { TestAI } from "@mdevs/mai-ai/testing"
+import { TestAI } from "../../ai/test/lib/testing"
 import type { FileSystem } from "@mdevs/mai-core/filesystem"
 import { describe, expect } from "bun:test"
-import { StreamEvent, type LLMRequest } from "@mdevs/mai-ai/effect"
+import { StreamEvent, type TextRequest } from "@mdevs/mai-ai/effect"
 import { ChatCompletions } from "@mdevs/mai-ai/apis"
 import { Config } from "@mdevs/mai-core/config"
 import { Database } from "@mdevs/mai-core/database/database"
@@ -33,9 +33,9 @@ const model = languageModel({
   provider: "test",
   api: ChatCompletions.with({ baseURL: "https://api.openai.com/v1", metadataKey: "openai" }),
 })
-let requests: LLMRequest[] = []
+let requests: TextRequest[] = []
 const client = TestAI.layer({
-  stream: (request: LLMRequest) => {
+  stream: (request: TextRequest) => {
     requests.push(request)
     return Stream.make(StreamEvent.textDelta({ id: "summary", text: "manual session summary" }))
   },

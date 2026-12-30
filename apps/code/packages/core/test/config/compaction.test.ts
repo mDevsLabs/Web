@@ -1,4 +1,4 @@
-import { TestAI } from "@mdevs/mai-ai/testing"
+import { TestAI } from "../../../ai/test/lib/testing"
 import { describe, expect } from "bun:test"
 import { StreamEvent } from "@mdevs/mai-ai/effect"
 import { ChatCompletions } from "@mdevs/mai-ai/apis"

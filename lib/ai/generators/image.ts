@@ -149,7 +149,9 @@ export async function generateImageViaMai(params: {
       try {
         await releaseImageGenerationReservation({
           reservationId: reservation.reservationId,
+          usageDate: reservation.usageDate,
           userId: params.userId,
+          userKeys: [user?.id, user?.email, params.userId],
         });
         invalidateSettingsCache(token);
       } catch (releaseError) {
@@ -186,16 +188,36 @@ export async function generateImageViaMai(params: {
     }
     const imageUrl = formatImageSrc(rawUrl);
 
-    // Confirmation de la réservation dans la table Neon mprojects_image_generations
+    // Confirmation de la réservation dans la table Neon mprojects_image_generations.
+    // Le compteur `mai_daily_image_usage` reste incrémenté même si la
+    // confirmation d'historique échoue après livraison (BUG-07).
     try {
-      await confirmImageGenerationReservation({
+      const confirmation = await confirmImageGenerationReservation({
         imageUrl,
         reservationId: reservation.reservationId,
         userId: params.userId,
       });
+      if (!confirmation?.confirmed) {
+        logError(
+          "Image livrée (outil) mais confirmation d'historique introuvable (quota maintenu)",
+          {
+            reservationId: reservation.reservationId,
+            usageDate: reservation.usageDate,
+            userId: params.userId,
+          }
+        );
+      }
       invalidateSettingsCache(token);
     } catch (dbErr) {
-      logError("Erreur confirmation réservation image en base", dbErr);
+      logError(
+        "Erreur confirmation réservation image en base après livraison (quota maintenu)",
+        {
+          error: dbErr instanceof Error ? dbErr.message : String(dbErr),
+          reservationId: reservation.reservationId,
+          usageDate: reservation.usageDate,
+          userId: params.userId,
+        }
+      );
     }
 
     params.onImage?.(imageUrl);

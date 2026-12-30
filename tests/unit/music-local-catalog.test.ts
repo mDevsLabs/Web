@@ -1,3 +1,5 @@
+import fs from "node:fs";
+import path from "node:path";
 import { describe, expect, it } from "vitest";
 import {
   type DbMusicTrackLike,
@@ -10,48 +12,84 @@ import {
   resolveFileNameFromLocalSentinel,
 } from "@/lib/music/local-catalog";
 import { deriveDeterministicMusicTrackId } from "@/lib/music/mp3-metadata";
+import { DEFAULT_MUSIC_COVER_SRC } from "@/lib/music/types";
 
 const UUID_V5_REGEX =
   /^[0-9a-f]{8}-[0-9a-f]{4}-5[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 
 describe("mAI Music — catalogue local public/music et priorité sur la base", () => {
-  it("détecte les 18 fichiers MP3 avec durées réelles, descriptions et pochettes APIC", () => {
+  it("détecte les 30 fichiers MP3 (dont les 12 nouveaux), durées réelles et 25 pochettes extraites", () => {
     const tracks = listLocalMusicTracks();
-    expect(tracks).toHaveLength(18);
+    expect(tracks).toHaveLength(30);
 
     const bySlug = new Map(tracks.map((track) => [track.slug, track]));
-    expect(bySlug.has("bankroll")).toBe(true);
-    expect(bySlug.has("deep-ocean-calm")).toBe(true);
-    expect(bySlug.has("direction-dubai")).toBe(true);
-    expect(bySlug.has("midnight-study")).toBe(true);
-    expect(bySlug.has("neon-drive")).toBe(true);
-    expect(bySlug.has("neon-horizons")).toBe(true);
-    expect(bySlug.has("one-in-space")).toBe(true);
-    expect(bySlug.has("sovereign-ascent")).toBe(true);
-    expect(bySlug.has("starlight-odyssey")).toBe(true);
-    expect(bySlug.has("summer-gold")).toBe(true);
-    expect(bySlug.has("voice-away")).toBe(true);
-    expect(bySlug.has("we-are-free")).toBe(true);
+    // Titres historiques + 12 nouveaux titres intégrés
+    for (const slug of [
+      "bankroll",
+      "deep-ocean-calm",
+      "direction-dubai",
+      "midnight-study",
+      "neon-drive",
+      "neon-horizons",
+      "one-in-space",
+      "sovereign-ascent",
+      "starlight-odyssey",
+      "summer-gold",
+      "voice-away",
+      "we-are-free",
+      "digital-cosmos",
+      "euphoria-rising",
+      "furia-noturna",
+      "good-old-days",
+      "green-screen-door",
+      "mirror-on-the-wall",
+      "neo-pulse",
+      "night-pages",
+      "obsidian-pulse",
+      "paradise",
+      "souvenirs-d-enfance",
+      "stellar-horizon",
+    ]) {
+      expect(bySlug.has(slug), `slug manquant : ${slug}`).toBe(true);
+    }
 
     for (const track of tracks) {
       expect(track.id).toMatch(UUID_V5_REGEX);
       expect(track.id).toBe(deriveDeterministicMusicTrackId(track.slug));
-      expect(track.durationSeconds).toBeGreaterThan(170);
-      expect(track.durationSeconds).toBeLessThan(260);
+      expect(track.durationSeconds).toBeGreaterThan(60);
+      expect(track.durationSeconds).toBeLessThan(480);
       expect(track.description.length).toBeGreaterThan(40);
       expect("artist" in track).toBe(false);
     }
 
     const withCover = tracks.filter((track) => track.hasCover);
-    const withoutCover = tracks.filter((track) => !track.hasCover);
-    expect(withCover).toHaveLength(14);
-    expect(withoutCover).toHaveLength(4);
+    const withoutCover = tracks
+      .filter((track) => !track.hasCover)
+      .map((track) => track.slug)
+      .sort();
+    expect(withCover).toHaveLength(25);
+    expect(withoutCover).toEqual([
+      "celestial-drift",
+      "cybernetic-decay",
+      "dreamy",
+      "neon-horizons",
+      "souvenirs-d-enfance",
+    ]);
 
-    // Vérifie l'extraction réelle de pochettes JPEG intégrées.
-    for (const slug of ["bankroll", "midnight-study", "summer-gold"]) {
+    // Vérifie que les pochettes extraites JPEG sont servies en priorité.
+    for (const slug of [
+      "bankroll",
+      "midnight-study",
+      "summer-gold",
+      "digital-cosmos",
+      "furia-noturna",
+      "obsidian-pulse",
+      "stellar-horizon",
+    ]) {
       const entry = bySlug.get(slug);
       expect(entry).toBeDefined();
       if (entry) {
+        expect(entry.extractedCoverPath).not.toBeNull();
         const cover = readLocalMusicCover(entry);
         expect(cover).not.toBeNull();
         expect(cover?.mimeType).toBe("image/jpeg");
@@ -60,6 +98,14 @@ describe("mAI Music — catalogue local public/music et priorité sur la base", 
         expect(cover?.data[2]).toBe(0xff);
       }
     }
+
+    // Vérifie la compression de public/music.png (pochette par défaut).
+    expect(DEFAULT_MUSIC_COVER_SRC).toBe("/music.png");
+    const defaultCoverStat = fs.statSync(
+      path.join(process.cwd(), "public", "music.png")
+    );
+    expect(defaultCoverStat.size).toBeGreaterThan(10_000);
+    expect(defaultCoverStat.size).toBeLessThan(500_000);
   });
 
   it("priorise le dossier public/music sur les lignes DB portant le même slug", () => {

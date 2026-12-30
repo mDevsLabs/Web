@@ -18,6 +18,23 @@ describe("ShellParse", () => {
     })
   })
 
+  test("scopes mai api saved prefixes to the method or subcommand", async () => {
+    const result = await Effect.runPromise(
+      ShellParse.scan(
+        "mai api get /api/info && mai api post /api/session && mai api session.list && mai api --help && mai api get",
+        "/bin/bash",
+        "/workspace",
+      ),
+    )
+    expect(result.commands).toEqual([
+      { resource: "mai api get /api/info", save: "mai api get *" },
+      { resource: "mai api post /api/session", save: "mai api post *" },
+      { resource: "mai api session.list", save: "mai api session.list *" },
+      { resource: "mai api --help", save: "mai api --help *" },
+      { resource: "mai api get", save: "mai api get *" },
+    ])
+  })
+
   test("rejects malformed syntax with an explicit scanner error", async () => {
     const malformed = await Effect.runPromiseExit(ShellParse.scan('echo "', "/bin/bash", "/workspace"))
     expect(malformed).toMatchObject({

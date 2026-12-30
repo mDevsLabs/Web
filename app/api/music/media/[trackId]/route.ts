@@ -58,6 +58,37 @@ export async function GET(
     if (kind !== "gif") {
       const localEntry = findLocalMusicTrackBySentinel(targetUrl);
       if (localEntry) {
+        const disableCdnRedirect =
+          process.env.MAI_MUSIC_DISABLE_CDN_REDIRECT === "1";
+        const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+        // Déporte le transfert des fichiers statiques MP3 et pochettes extraites
+        // sur le CDN same-origin (`public/music/`) afin d'éviter de streamer
+        // des Mo via le CPU serverless Fluid Compute.
+        if (!disableCdnRedirect && kind === "audio") {
+          const cdnUrl = `${basePath}/music/${encodeURIComponent(localEntry.fileName)}`;
+          return new Response(null, {
+            headers: {
+              "Cache-Control": "private, max-age=3600",
+              Location: cdnUrl,
+            },
+            status: 307,
+          });
+        }
+        if (
+          !disableCdnRedirect &&
+          kind === "cover" &&
+          localEntry.extractedCoverFileName
+        ) {
+          const cdnUrl = `${basePath}/music/covers/${encodeURIComponent(localEntry.extractedCoverFileName)}`;
+          return new Response(null, {
+            headers: {
+              "Cache-Control":
+                "public, max-age=86400, stale-while-revalidate=3600",
+              Location: cdnUrl,
+            },
+            status: 307,
+          });
+        }
         return serveLocalMusicMedia({
           entry: localEntry,
           kind,

@@ -43,9 +43,9 @@ export const remoteDeviceExecutor: AgentExecutor = {
         mode: input.mode,
         ...(input.modelId ? { modelId: input.modelId } : {}),
         prompt: input.prompt,
-        ...(input.reasoningLevel
-          ? { reasoningLevel: input.reasoningLevel }
-          : {}),
+        ...(input.reasoningLevel === undefined
+          ? {}
+          : { reasoningLevel: input.reasoningLevel }),
       },
       chatId: input.chatId,
       deviceId: input.deviceId,

@@ -1,7 +1,7 @@
 import { deflateSync, gzipSync } from "node:zlib";
 import { describe, expect, it } from "vitest";
 
-import { readBoundedBody } from "@/lib/api/bounded-body";
+import { readBoundedBody, readBoundedJson } from "@/lib/api/bounded-body";
 
 describe("readBoundedBody", () => {
   it("lit un corps JSON brut sans compression", async () => {
@@ -103,6 +103,51 @@ describe("readBoundedBody", () => {
     expect(await readBoundedBody(unsupported, 1024)).toEqual({
       ok: false,
       reason: "read_error",
+    });
+  });
+
+  it("rejette une séquence d'octets UTF-8 invalide en mode strict", async () => {
+    const invalidUtf8 = new Uint8Array([0x7b, 0x22, 0xc3, 0x28, 0x22, 0x7d]);
+    const req = new Request(
+      "https://example.test/api/code/v1/chat/completions",
+      {
+        body: invalidUtf8,
+        headers: { "content-type": "application/json" },
+        method: "POST",
+      }
+    );
+    expect(await readBoundedBody(req, 1024)).toEqual({
+      ok: false,
+      reason: "read_error",
+    });
+
+    const jsonReq = new Request(
+      "https://example.test/api/code/v1/chat/completions",
+      {
+        body: new Uint8Array([0xff, 0xfe]),
+        headers: { "content-type": "application/json" },
+        method: "POST",
+      }
+    );
+    expect(await readBoundedJson(jsonReq, 1024)).toEqual({
+      ok: false,
+      reason: "read_error",
+    });
+  });
+
+  it("accepte les caractères UTF-8 valides (accents français)", async () => {
+    const payload = JSON.stringify({ message: "Été à Québec — déjà prêt" });
+    const req = new Request(
+      "https://example.test/api/code/v1/chat/completions",
+      {
+        body: new TextEncoder().encode(payload),
+        headers: { "content-type": "application/json" },
+        method: "POST",
+      }
+    );
+    expect(await readBoundedBody(req, 1024)).toEqual({
+      ok: true,
+      text: payload,
     });
   });
 });

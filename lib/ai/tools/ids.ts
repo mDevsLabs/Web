@@ -67,6 +67,12 @@ export const TOOL_IDS = [
   "maiMusic",
   "unitFormatConverter",
   "devToolbox",
+  "dataTableAnalyzer",
+  "markdownToolbox",
+  "httpNetworkToolbox",
+  "schemaFormatToolbox",
+  "designColorTools",
+  "financeCalculator",
 ] as const;
 
 export type ChatToolId = (typeof TOOL_IDS)[number];
@@ -145,6 +151,12 @@ export const CHAT_AGENT_TOOL_PAIRS = [
   { agent: "mai_music", chat: "maiMusic" },
   { agent: "unit_format_converter", chat: "unitFormatConverter" },
   { agent: "dev_toolbox", chat: "devToolbox" },
+  { agent: "data_table_analyzer", chat: "dataTableAnalyzer" },
+  { agent: "markdown_toolbox", chat: "markdownToolbox" },
+  { agent: "http_network_toolbox", chat: "httpNetworkToolbox" },
+  { agent: "schema_format_toolbox", chat: "schemaFormatToolbox" },
+  { agent: "design_color_tools", chat: "designColorTools" },
+  { agent: "finance_calculator", chat: "financeCalculator" },
 ] as const satisfies ReadonlyArray<{
   agent: string;
   chat: ChatToolId;

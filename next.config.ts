@@ -5,10 +5,17 @@ import { buildImageRemotePatterns } from "./lib/security/image-hosts";
 
 const basePath = process.env.IS_DEMO === "1" ? "/demo" : "";
 const isProd = process.env.NODE_ENV === "production";
+const isCloudflareTarget =
+  process.env.BUILD_TARGET?.trim().toLowerCase() === "cloudflare" ||
+  process.env.WORKERS_CI === "1" ||
+  process.env.CF_PAGES === "1";
+const deployTarget = isCloudflareTarget ? "cloudflare" : "vercel";
 // Identifiant déterministe commun au bundle client et au serveur hors Vercel.
 const webBuildId =
   process.env.VERCEL_DEPLOYMENT_ID ||
   process.env.VERCEL_GIT_COMMIT_SHA ||
+  process.env.WORKERS_CI_COMMIT_SHA ||
+  process.env.CF_PAGES_COMMIT_SHA ||
   process.env.GITHUB_SHA ||
   "local-build";
 
@@ -97,20 +104,206 @@ const nextConfig: NextConfig = {
     ? {
         assetPrefix: "/demo-assets",
         basePath,
-        redirects: async () => [
-          {
-            basePath: false,
-            destination: basePath,
-            permanent: false,
-            source: "/",
-          },
-        ],
       }
     : {}),
+  async redirects() {
+    const assetRedirects = [
+      // Q1 (NET-03 / NET-05) : redirections permanentes des anciennes URL PNG
+      // du Site vers leur équivalent WebP dédupliqué (liens externes / cache).
+      {
+        destination: "/site/icon-25.webp",
+        permanent: true,
+        source: "/site/icon-25.png",
+      },
+      {
+        destination: "/site/mai-3-oss/mAI-3-OSS.webp",
+        permanent: true,
+        source: "/site/icon-3.png",
+      },
+      {
+        destination: "/site/mai-3-oss/mAI-3-OSS.webp",
+        permanent: true,
+        source: "/site/mai-3-oss/mAI-3-OSS.png",
+      },
+      {
+        destination: "/site/mai-3-oss/mAI-3-OSS-Coder.webp",
+        permanent: true,
+        source: "/site/mai-3-oss/mAI-3-OSS-Coder.png",
+      },
+      {
+        destination: "/site/mai-3-omni/icon.webp",
+        permanent: true,
+        source: "/site/mai-3-oss/mAI-3-OSS-Omni.png",
+      },
+      {
+        destination: "/site/mai-3-omni/icon.webp",
+        permanent: true,
+        source: "/site/mai-3-omni/mAI-3-Omni.png",
+      },
+      {
+        destination: "/site/mai-3-omni/icon.webp",
+        permanent: true,
+        source: "/site/mai-3-omni/icon.png",
+      },
+      {
+        destination: "/site/mai-3-opal/icon.webp",
+        permanent: true,
+        source: "/site/mai-3-opal/mAI-3-Opal.png",
+      },
+      {
+        destination: "/site/mai-3-opal/icon.webp",
+        permanent: true,
+        source: "/site/mai-3-opal/icon.png",
+      },
+      {
+        destination: "/site/mai-3-apex/icon.webp",
+        permanent: true,
+        source: "/site/mai-3-apex/mAI-3-Apex.png",
+      },
+      {
+        destination: "/site/mai-3-apex/icon.webp",
+        permanent: true,
+        source: "/site/mai-3-apex/icon.png",
+      },
+      {
+        destination: "/site/mai-2.5-opal/icon.webp",
+        permanent: true,
+        source: "/site/mai-2.5-opal/mAI-2.5-Opal.png",
+      },
+      {
+        destination: "/site/mai-2.5-opal/icon.webp",
+        permanent: true,
+        source: "/site/mai-2.5-opal/icon.png",
+      },
+      {
+        destination: "/site/mai-2.5-apex/icon.webp",
+        permanent: true,
+        source: "/site/mai-2.5-apex/mAI-2.5-Apex.png",
+      },
+      {
+        destination: "/site/mai-2.5-apex/icon.webp",
+        permanent: true,
+        source: "/site/mai-2.5-apex/icon.png",
+      },
+      {
+        destination: "/site/mai-2.5-omni/icon.webp",
+        permanent: true,
+        source: "/site/mai-2.5-omni/mAI-2.5-Omni.png",
+      },
+      {
+        destination: "/site/mai-2.5-omni/icon.webp",
+        permanent: true,
+        source: "/site/mai-2.5-omni/icon.png",
+      },
+      {
+        destination: "/site/mai-2/mai-2-169.webp",
+        permanent: true,
+        source: "/site/mai-2/mai-2-169.png",
+      },
+      {
+        destination: "/site/mai-2/icon.webp",
+        permanent: true,
+        source: "/site/mai-2/icon.png",
+      },
+      {
+        destination: "/site/mai-2/mai-galaxy.webp",
+        permanent: true,
+        source: "/site/mai-2/mai-galaxy.png",
+      },
+      {
+        destination: "/site/mai-1.5-light/mAI-1.5-Light.webp",
+        permanent: true,
+        source: "/site/mai-1.5-light/mAI-1.5-Light.png",
+      },
+      {
+        destination: "/site/mai-1.5-apex/mAI-1.5-Apex.webp",
+        permanent: true,
+        source: "/site/mai-1.5-apex/mAI-1.5-Apex.png",
+      },
+      {
+        destination: "/site/mai-1.5-opal/mAI-1.5-Opal.webp",
+        permanent: true,
+        source: "/site/mai-1.5-opal/mAI-1.5-Opal.png",
+      },
+      {
+        destination: "/site/mai-1.2-light/mai-1.2-light.webp",
+        permanent: true,
+        source: "/site/mai-1.2-light/mai-1.2-light.png",
+      },
+      {
+        destination: "/site/mai-1.2-apex/mai-1.2-apex.webp",
+        permanent: true,
+        source: "/site/mai-1.2-apex/mai-1.2-apex.png",
+      },
+      {
+        destination: "/site/mai-1.2-opal/mai-1.2-opal.webp",
+        permanent: true,
+        source: "/site/mai-1.2-opal/mai-1.2-opal.png",
+      },
+      {
+        destination: "/site/mai-1/mai-1-carre.webp",
+        permanent: true,
+        source: "/site/mai-1/mai-1-carre.png",
+      },
+      {
+        destination: "/site/mai-1/mai-1.webp",
+        permanent: true,
+        source: "/site/mai-1/mai-1.png",
+      },
+      {
+        destination: "/site/mai-1/mai-1-benchmark-1.webp",
+        permanent: true,
+        source: "/site/mai-1/mai-1-benchmark-1.png",
+      },
+      {
+        destination: "/site/mai-1/mai-1-benchmark-2.webp",
+        permanent: true,
+        source: "/site/mai-1/mai-1-benchmark-2.png",
+      },
+      {
+        destination: "/site/mai-1-light/mai-1-light-carre.webp",
+        permanent: true,
+        source: "/site/mai-1-light/mai-1-light-carre.png",
+      },
+      {
+        destination: "/site/mai-1-light/mai-1-light.webp",
+        permanent: true,
+        source: "/site/mai-1-light/mai-1-light.png",
+      },
+      {
+        destination: "/site/mai-1-light/mai-1-light-benchmark-1.webp",
+        permanent: true,
+        source: "/site/mai-1-light/mai-1-light-benchmark-1.png",
+      },
+      {
+        destination: "/site/mai-1-light/mai-1-light-benchmark-2.webp",
+        permanent: true,
+        source: "/site/mai-1-light/mai-1-light-benchmark-2.png",
+      },
+      {
+        destination: "/site/snob.webp",
+        permanent: true,
+        source: "/site/snob.png",
+      },
+    ];
+    if (basePath) {
+      return [
+        {
+          basePath: false,
+          destination: basePath,
+          permanent: false,
+          source: "/",
+        },
+        ...assetRedirects,
+      ];
+    }
+    return assetRedirects;
+  },
   cacheComponents: true,
   devIndicators: false,
   env: {
     NEXT_PUBLIC_BASE_PATH: basePath,
+    NEXT_PUBLIC_DEPLOY_TARGET: deployTarget,
     NEXT_PUBLIC_MAI_WEB_BUILD_ID: webBuildId,
     // Hôtes média acceptés par le rendu Vibe (voir `lib/vibe/media-url.ts`).
     NEXT_PUBLIC_VIBE_MEDIA_HOSTS: vibeMediaHosts,
@@ -216,6 +409,27 @@ const nextConfig: NextConfig = {
         ],
         source: "/models/:path*.svg",
       },
+      // Pistes audio et pochettes pré-extraites de mAI Music : servies
+      // directement par le CDN statique avec un cache long, sans mobiliser le
+      // CPU serverless.
+      {
+        headers: [
+          {
+            key: "Cache-Control",
+            value: "public, max-age=604800, stale-while-revalidate=86400",
+          },
+        ],
+        source: "/music/:path*.mp3",
+      },
+      {
+        headers: [
+          {
+            key: "Cache-Control",
+            value: "public, max-age=604800, stale-while-revalidate=86400",
+          },
+        ],
+        source: "/music/covers/:path*",
+      },
     ];
   },
   images: {
@@ -230,6 +444,9 @@ const nextConfig: NextConfig = {
     // Aligné sur l'`img-src` de la CSP : les deux listes sont construites par
     // `lib/security/image-hosts.ts`, avec un `pathname` borné pour chaque hôte.
     remotePatterns: buildImageRemotePatterns(),
+    // Sur Cloudflare Workers, le binaire natif `sharp` est indisponible et le
+    // budget CPU Free (10 ms) interdit l'optimisation d'image dans le Worker.
+    ...(isCloudflareTarget ? { unoptimized: true } : {}),
   },
   logging: {
     fetches: {
@@ -256,9 +473,23 @@ const nextConfig: NextConfig = {
       "./docs/**",
       "./tests/**",
       "./tools/mai-rename/**",
+      // Sur Cloudflare Workers, alléger au maximum le graphe serveur :
+      // le contenu Site est précompilé en manifeste, Quizzly lit PostgreSQL,
+      // et les modules natifs/disque (sharp, pdfkit, nodemailer) sont exclus.
+      ...(isCloudflareTarget
+        ? [
+            "./lib/content/**",
+            "./lib/quizzly/curriculum/**",
+            "./public/music/**",
+            "./node_modules/@img/**",
+            "./node_modules/sharp/**",
+            "./node_modules/pdfkit/**",
+            "./node_modules/nodemailer/**",
+          ]
+        : []),
     ],
     "/api/code/**": [
-      "./content/**",
+      "./lib/content/**",
       "./lib/quizzly/**",
       "./public/**",
       "./scripts/**",
@@ -269,29 +500,34 @@ const nextConfig: NextConfig = {
   // l'exécution : les actualités (lib/site/news.ts), les fiches modèles
   // (lib/site/models.ts) et les journaux de version (lib/site/changelog.ts).
   // Sans ces entrées, un build tracé (standalone) les oublierait et les
-  // pages seraient vides. Les clés sont triées : Biome l'exige.
-  outputFileTracingIncludes: {
-    "/api/agent": ["./scripts/may-computer/browser-daemon.mjs"],
-    "/api/computer/input": ["./scripts/may-computer/browser-daemon.mjs"],
-    "/api/computer/live": ["./scripts/may-computer/browser-daemon.mjs"],
-    "/api/may/computer/input": ["./scripts/may-computer/browser-daemon.mjs"],
-    "/api/may/computer/live": ["./scripts/may-computer/browser-daemon.mjs"],
-    "/api/music/**": ["./public/music/**"],
-    "/api/search/**": ["./public/music/**"],
-    "/api/site/search": ["./content/site-docs/**/*"],
-    "/changelog": ["./CHANGELOG.md"],
-    "/music/**": ["./public/music/**"],
-    "/site": ["./content/site-docs/news/**"],
-    "/site/changelog": ["./content/site-docs/*/changelog/CHANGELOG.md"],
-    "/site/changelog/mai": ["./content/site-docs/*/changelog/CHANGELOG.md"],
-    "/site/changelog/msearch": ["./content/site-docs/*/changelog/CHANGELOG.md"],
-    "/site/docs": ["./content/site-docs/documentation/**/*"],
-    // Fiches des modèles (lib/site/models.ts), lues à l'exécution.
-    "/site/models": ["./content/site-docs/*/README.md"],
-    "/site/models/[id]": ["./content/site-docs/*/README.md"],
-    "/site/news": ["./content/site-docs/news/**"],
-    "/site/news/[slug]": ["./content/site-docs/news/**"],
-  },
+  // pages seraient vides. Sur Cloudflare Workers, le contenu provient du
+  // manifeste précompilé (`lib/site/content-manifest.generated.json`).
+  // Les clés sont triées : Biome l'exige.
+  outputFileTracingIncludes: isCloudflareTarget
+    ? {}
+    : {
+        "/api/agent": ["./scripts/may-computer/browser-daemon.mjs"],
+        "/api/computer/input": ["./scripts/may-computer/browser-daemon.mjs"],
+        "/api/computer/live": ["./scripts/may-computer/browser-daemon.mjs"],
+        "/api/may/computer/input": [
+          "./scripts/may-computer/browser-daemon.mjs",
+        ],
+        "/api/may/computer/live": ["./scripts/may-computer/browser-daemon.mjs"],
+        "/api/site/search": ["./lib/content/**/*"],
+        "/changelog": ["./CHANGELOG.md"],
+        "/site": ["./lib/content/site/news/**"],
+        "/site/changelog": ["./lib/content/site/*/changelog/CHANGELOG.md"],
+        "/site/changelog/mai": ["./lib/content/site/*/changelog/CHANGELOG.md"],
+        "/site/changelog/msearch": [
+          "./lib/content/site/*/changelog/CHANGELOG.md",
+        ],
+        "/site/docs": ["./lib/content/documentation/**/*"],
+        // Fiches des modèles (lib/site/models.ts), lues à l'exécution.
+        "/site/models": ["./lib/content/site/*/README.md"],
+        "/site/models/[id]": ["./lib/content/site/*/README.md"],
+        "/site/news": ["./lib/content/site/news/**"],
+        "/site/news/[slug]": ["./lib/content/site/news/**"],
+      },
   partialPrefetching: true,
   poweredByHeader: false,
   reactCompiler: true,
@@ -335,7 +571,7 @@ const nextConfig: NextConfig = {
    *   « Next.js ignored pnpm-lock.yaml in C:\Users\<user> because it is outside
    *     the current Git repository. To use this directory, set turbopack.root »
    *
-   * Le définir (`root: process.cwd()`, le motif de apps/site/next.config.ts)
+   * Le définir (`root: process.cwd()`)
    * casse la résolution des polices : `app/layout.tsx` ne charge plus, et le
    * journal de dev remplit « Module not found: Can't resolve
    * '@vercel/turbopack-next/internal/font/google/font' » — l'import mapping
@@ -349,4 +585,4 @@ const nextConfig: NextConfig = {
    */
 };
 
-export default withBotId(nextConfig);
+export default isCloudflareTarget ? nextConfig : withBotId(nextConfig);

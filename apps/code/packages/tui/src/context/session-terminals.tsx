@@ -81,7 +81,7 @@ export const { use: useSessionTerminals, provider: SessionTerminalsProvider } = 
           })
           .catch((error) => {
             setAvailable(false)
-            console.error("Failed to read server terminal support", error)
+            console.error("Échec de la lecture de la prise en charge des terminaux du serveur", error)
           })
           .finally(initial.resolve)
       }),

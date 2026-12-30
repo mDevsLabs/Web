@@ -1,14 +1,9 @@
 "use client";
 
-import {
-  HandIcon,
-  LockIcon,
-  PlayIcon,
-  RefreshCwIcon,
-  SquareIcon,
-} from "@mdevs/icons";
+import { HandIcon, LockIcon, PlayIcon, RefreshCwIcon } from "@mdevs/icons";
 import Link from "next/link";
 import { useEffect } from "react";
+import { AiStopIcon } from "@/components/common/ai-action-icons";
 import { ComputerStatusBadge } from "@/components/computer/computer-status-badge";
 import { ComputerTerminalView } from "@/components/computer/computer-terminal-view";
 import { Button } from "@/components/ui/button";
@@ -164,7 +159,7 @@ export function ComputerWorkspacePanel({
               type="button"
               variant="ghost"
             >
-              <SquareIcon className="size-3.5 text-destructive" />
+              <AiStopIcon className="size-3 text-destructive" />
             </Button>
           ) : null}
           <Button

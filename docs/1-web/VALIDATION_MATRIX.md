@@ -83,9 +83,9 @@ workflow de déploiement CI. Chaque ligne indique où le comportement est vérif
 | 48 | `mcpServerNames` résolus contre les serveurs réellement installés ; serveurs manquants signalés | Unitaire | `tests/unit/skill-templates.test.ts`, `lib/skill-templates/install.ts` |
 | 49 | Skill exploitant MCP jamais offert au forfait gratuit (`minTier` réellement appliqué) | Unitaire | `tests/unit/skill-templates.test.ts` |
 | 50 | Installation d'un Skill idempotente, persistée (`templateId`) et vérifiée en base ; désinstallation réversible | Unitaire + Revue | `lib/skill-templates/install.ts`, `app/(chat)/api/skills/templates/route.ts` |
-| 51 | Un seul sélecteur Chat | Agent à l'écran, construit par un composant partagé unique | Unitaire + e2e | `tests/unit/home-mode-switcher.test.ts`, `tests/e2e/agent.test.ts` |
-| 52 | Sélecteur retiré de l'en-tête Agent et placé au même endroit sur les deux accueils | Unitaire + e2e | `tests/unit/home-mode-switcher.test.ts`, `tests/e2e/agent.test.ts` |
-| 53 | Écart sélecteur → titre identique (32 px) et même largeur de pile d'accueil | Unitaire + e2e | `tests/unit/home-mode-switcher.test.ts`, `tests/e2e/agent.test.ts` |
+| 51 | Un seul sélecteur Chat | Agent à l'écran, construit par un composant partagé unique | e2e | `tests/e2e/agent.test.ts`, `tests/e2e/mobile-agent-ui.test.ts` |
+| 52 | Sélecteur retiré de l'en-tête Agent et placé au même endroit sur les deux accueils | e2e | `tests/e2e/agent.test.ts`, `tests/e2e/mobile-agent-ui.test.ts` |
+| 53 | Écart sélecteur → titre identique (32 px) et même largeur de pile d'accueil | e2e | `tests/e2e/agent.test.ts`, `tests/e2e/mobile-agent-ui.test.ts` |
 | 54 | Rôles ARIA (tablist/tab), navigation clavier (flèches, Origine/Fin) et responsive mobile conservés | e2e + Revue | `tests/e2e/agent.test.ts`, `components/ui/pill-switcher.tsx` |
 | 55 | Fonctions propres à chaque mode conservées (timeline, plan, autonomie côté Agent ; mentions, pièces jointes, dictée, plugins, MCP, Skills côté Chat) | Revue | `components/agent/agent-shell.tsx`, `components/chat/shell.tsx` |
 | 56 | Migrations `0019` idempotentes (colonnes `templateId` texte + index uniques partiels) | Revue | `lib/db/migrations/0019_template_links.sql`, `lib/db/migrate.ts` |

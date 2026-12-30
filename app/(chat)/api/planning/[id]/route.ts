@@ -17,6 +17,10 @@ import {
 } from "@/lib/db/queries";
 import { requireOwnedPlanningChat } from "@/lib/planning/chat-access";
 import {
+  HOURLY_ONLY_ERROR_MESSAGE,
+  isFullHourDate,
+} from "@/lib/planning/hourly-policy";
+import {
   isValidIANATimezone,
   type MonthlyPolicy,
 } from "@/lib/planning/recurrence";
@@ -36,7 +40,10 @@ const buildPatchSchema = (tier?: string | null) =>
     // Obsolète : accepté pour compat, plus lu par l'exécuteur.
     enabledTools: z.array(z.string()).optional(),
     hour: z.number().int().min(0).max(23).nullable().optional(),
-    minute: z.number().int().min(0).max(59).nullable().optional(),
+    minute: z
+      .literal(0, { message: HOURLY_ONLY_ERROR_MESSAGE })
+      .nullable()
+      .optional(),
     modelId: z.string().min(1).optional(),
     monthlyPolicy: z.enum(["clamp", "report", "skip"]).optional(),
     prompt: z.string().min(1).max(5000).optional(),
@@ -162,6 +169,20 @@ export async function PATCH(
       (terminalStatuses.includes(existing.status) ? "pending" : undefined);
     const isReset =
       effectiveStatus === "pending" && existing.status !== "pending";
+
+    const effectiveTimezone =
+      parsed.timezone === undefined ? existing.timezone : parsed.timezone;
+    if (parsed.scheduledAt) {
+      const nextScheduled = new Date(parsed.scheduledAt);
+      if (
+        Number.isNaN(nextScheduled.getTime()) ||
+        !isFullHourDate(nextScheduled, effectiveTimezone)
+      ) {
+        return errorResponse("invalid_request", {
+          message: HOURLY_ONLY_ERROR_MESSAGE,
+        });
+      }
+    }
 
     const updated = await updateScheduledMessage({
       agentId: parsed.agentId,

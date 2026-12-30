@@ -49,6 +49,10 @@ export function useChatAttachments({
   const committedFilesRef = useRef(0);
   const reservedFilesRef = useRef(0);
   const reservedBytesRef = useRef(0);
+  // BUG-22 : compteur de lots en vol + jeton de génération invalidé par la
+  // purge modèle ou la réinitialisation à l'envoi.
+  const uploadGenerationRef = useRef(0);
+  const activeBatchesRef = useRef(0);
   const [uploadQueue, setUploadQueue] = useState<string[]>([]);
   // Échecs d'envoi VISIBLES : un fichier dont l'envoi échoue ne doit pas
   // disparaître comme s'il avait été retiré volontairement (issue #47). Il
@@ -80,8 +84,14 @@ export function useChatAttachments({
   // Vider les pièces jointes si le modèle sélectionné ne supporte pas les fichiers
   useEffect(() => {
     if (!hasStrictCaps) return;
-    if (!hasVisionSupport && attachments.length > 0) {
+    if (
+      !hasVisionSupport &&
+      (attachments.length > 0 || activeBatchesRef.current > 0)
+    ) {
+      uploadGenerationRef.current += 1;
+      activeBatchesRef.current = 0;
       setAttachments([]);
+      setUploadQueue([]);
       uploadedBytesRef.current = 0;
       uploadedFileSizesRef.current.clear();
       committedFilesRef.current = 0;
@@ -190,10 +200,13 @@ export function useChatAttachments({
       }
 
       const acceptedBytes = plan.acceptedBytes;
+      const batchGeneration = uploadGenerationRef.current;
+      const batchNames = accepted.map((file) => file.name);
       reservedFilesRef.current += accepted.length;
       reservedBytesRef.current += acceptedBytes;
+      activeBatchesRef.current += 1;
 
-      setUploadQueue(accepted.map((file) => file.name));
+      setUploadQueue((prev) => [...prev, ...batchNames]);
       try {
         const results = await Promise.all(
           accepted.map(async (file) => ({
@@ -201,6 +214,11 @@ export function useChatAttachments({
             file,
           }))
         );
+        // BUG-22 : si le modèle a été changé ou l'envoi déjà effectué entre-temps,
+        // ignorer ce lot périmé au lieu de ré-injecter les fichiers.
+        if (batchGeneration !== uploadGenerationRef.current) {
+          return;
+        }
         const successfullyUploaded = results.flatMap(({ attachment, file }) => {
           if (!attachment) {
             return [];
@@ -218,19 +236,30 @@ export function useChatAttachments({
           ]);
         }
       } catch {
-        toast.error("Échec lors du téléversement des fichiers");
+        if (batchGeneration === uploadGenerationRef.current) {
+          toast.error("Échec lors du téléversement des fichiers");
+        }
       } finally {
-        // La réservation est rendue dans TOUS les cas ; les octets des fichiers
-        // réellement confirmés sont déjà dans le budget confirmé.
-        reservedFilesRef.current = Math.max(
-          0,
-          reservedFilesRef.current - accepted.length
-        );
-        reservedBytesRef.current = Math.max(
-          0,
-          reservedBytesRef.current - acceptedBytes
-        );
-        setUploadQueue([]);
+        if (batchGeneration === uploadGenerationRef.current) {
+          reservedFilesRef.current = Math.max(
+            0,
+            reservedFilesRef.current - accepted.length
+          );
+          reservedBytesRef.current = Math.max(
+            0,
+            reservedBytesRef.current - acceptedBytes
+          );
+          activeBatchesRef.current = Math.max(0, activeBatchesRef.current - 1);
+          setUploadQueue((prev) => {
+            if (activeBatchesRef.current === 0) return [];
+            const remaining = [...prev];
+            for (const name of batchNames) {
+              const idx = remaining.indexOf(name);
+              if (idx !== -1) remaining.splice(idx, 1);
+            }
+            return remaining;
+          });
+        }
       }
     },
     [setAttachments, uploadFile]
@@ -390,11 +419,14 @@ export function useChatAttachments({
   }, []);
 
   const resetUploadedBytes = useCallback(() => {
+    uploadGenerationRef.current += 1;
+    activeBatchesRef.current = 0;
     uploadedBytesRef.current = 0;
     uploadedFileSizesRef.current.clear();
     committedFilesRef.current = 0;
     reservedFilesRef.current = 0;
     reservedBytesRef.current = 0;
+    setUploadQueue([]);
   }, []);
 
   return {

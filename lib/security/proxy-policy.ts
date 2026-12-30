@@ -34,6 +34,9 @@ export const PREFIXES_API_AUTONOMES = [
   // des lectures côté serveur précisément pour que le navigateur n'ait pas à
   // déclarer d'origine externe dans la CSP.
   "/api/site/github/",
+  // Commentaires d'articles publics (/site/news/[slug]) : lecture anonyme
+  // autorisée ; mutations gardées par CSRF dans le proxy + requireUser côté handler.
+  "/api/site/news/",
   "/api/skills/share/",
   // Partages publics et proxy média mAI Music (chaque handler contrôle
   // en base que la piste/playlist est publiée ou autorisée par jeton).
@@ -42,6 +45,9 @@ export const PREFIXES_API_AUTONOMES = [
   // Endpoints dédiés à mAI CLI et mAI Code : authentification par Bearer JWT
   // (ou routes /api/code/auth/* pour la connexion OTP), jamais par cookie.
   "/api/code/",
+  // Webhooks externes signés (GitHub, Vercel) : authentifiés par signature HMAC
+  // côté handler, sans cookie de session navigateur.
+  "/api/webhooks/",
 ] as const;
 
 /**
@@ -102,6 +108,8 @@ export const PREFIXES_STATIQUES_PUBLICS = [
   // Catalogue de modèles téléchargés par le client (exclu du matcher avant
   // cette refonte : le retirer casserait leur chargement hors session).
   "/models/",
+  // Pochettes pré-extraites de mAI Music (répertoire d'assets statiques).
+  "/music/covers/",
   "/api/auth/",
 ] as const;
 
@@ -112,6 +120,9 @@ export const CHEMINS_STATIQUES_PUBLICS = [
   "/install.sh",
   "/logo.png",
   "/manifest.webmanifest",
+  // Logo public de mAI Music (illustre l'actualité /site/news/introducing-mai-music
+  // et sert de pochette par défaut pour les pistes/playlists sans couverture).
+  "/music.png",
   "/offline",
   // Vidéo d'illustration de /login et /register : asset public, pas une route
   // applicative. Sans cette entrée exacte, le proxy redirigeait la requête
@@ -180,4 +191,101 @@ export function cheminSansBasePath(pathname: string, base: string): string {
  */
 export function estRouteApiAutonome(pathname: string, base: string): boolean {
   return estPrefixeApiAutonome(cheminSansBasePath(pathname, base));
+}
+
+const METHODES_LECTURE = new Set(["GET", "HEAD", "OPTIONS"]);
+
+/**
+ * Préfixes de routes API exemptés de la garde CSRF du proxy :
+ * - crons (secret `CRON_SECRET` / signature QStash),
+ * - webhooks signés (HMAC côté handler),
+ * - connexion CLI OTP (`/api/code/auth/*`, jamais de cookie navigateur).
+ */
+export const PREFIXES_EXEMPTION_CSRF_API = [
+  "/api/cron/",
+  "/api/webhooks/",
+  "/api/code/auth/",
+] as const;
+
+/** Chemins exacts exemptés de la garde CSRF du proxy. */
+export const CHEMINS_EXEMPTION_CSRF_API = [
+  "/api/security/csp-report",
+  "/api/security/csp-report/",
+  "/api/site/cron/purge-support",
+  "/api/site/cron/purge-support/",
+  "/api/notifications/digest/unsubscribe",
+] as const;
+
+/** Préfixes/chemins où un appel Bearer sans cookie contourne le CSRF navigateur. */
+const PREFIXES_BEARER_SANS_COOKIE = ["/api/code/"] as const;
+const CHEMINS_BEARER_SANS_COOKIE = ["/api/admin/cache/revalidate"] as const;
+
+/**
+ * Indique si `proxy.ts` doit imposer la garde d'origine CSRF sur une requête
+ * API mutante (`POST`, `PUT`, `PATCH`, `DELETE`).
+ *
+ * Fail-closed par défaut : toute mutation `/api/*` est vérifiée, sauf les
+ * endpoints explicitement non-navigateurs (crons, webhooks signés, rapports
+ * CSP, ou appels machine-à-machine `Authorization: Bearer ...` sans cookie de
+ * session sur `/api/code/*` et `/api/admin/cache/revalidate`).
+ */
+export function doitAppliquerGardeCsrfProxy(params: {
+  hasBearerAuthorization: boolean;
+  hasSessionCookie: boolean;
+  method: string;
+  normalizedPath: string;
+}): boolean {
+  const { hasBearerAuthorization, hasSessionCookie, method, normalizedPath } =
+    params;
+
+  if (METHODES_LECTURE.has(method.toUpperCase())) {
+    return false;
+  }
+
+  if (normalizedPath !== "/api" && !normalizedPath.startsWith("/api/")) {
+    return false;
+  }
+
+  // Chemin traversé/encodé : jamais exempté.
+  if (normalizedPath.includes("..") || normalizedPath.includes("%")) {
+    return true;
+  }
+
+  if (CHEMINS_EXEMPTION_CSRF_API.some((chemin) => normalizedPath === chemin)) {
+    return false;
+  }
+
+  if (
+    PREFIXES_EXEMPTION_CSRF_API.some((prefixe) =>
+      normalizedPath.startsWith(prefixe)
+    )
+  ) {
+    return false;
+  }
+
+  // Appel CLI / automation en Bearer explicite sans cookie navigateur : le
+  // navigateur n'injecte jamais `Authorization: Bearer` automatiquement.
+  if (hasBearerAuthorization && !hasSessionCookie) {
+    if (
+      CHEMINS_BEARER_SANS_COOKIE.some((chemin) => normalizedPath === chemin) ||
+      PREFIXES_BEARER_SANS_COOKIE.some((prefixe) =>
+        normalizedPath.startsWith(prefixe)
+      )
+    ) {
+      return false;
+    }
+  }
+
+  return true;
+}
+
+/**
+ * Seules les routes qui montent `CommunityAppSandbox` (`/tools/**`) ont besoin
+ * d'autoriser les iframes HTTPS tierces sandboxées dans `frame-src`. Toutes
+ * les autres pages gardent une liste stricte sans wildcard `https:`.
+ */
+export function routeAutoriseFramesAppsCommunaute(
+  normalizedPath: string
+): boolean {
+  return normalizedPath === "/tools" || normalizedPath.startsWith("/tools/");
 }

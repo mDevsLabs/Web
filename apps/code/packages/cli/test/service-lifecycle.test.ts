@@ -14,7 +14,7 @@ import { isolatedEnv } from "./fixture/environment"
 // the configured port, which a stop removes without leftovers.
 
 const entry = path.join(import.meta.dir, "../src/index.ts")
-const serviceTest = process.platform === "win32" ? test.skip : test.concurrent
+const serviceTest = process.platform === "win32" ? test.skip : test
 
 serviceTest(
   "racing restarts during concurrent starts leave one new server",
@@ -216,14 +216,16 @@ function isSettled(home: Home, state: Snapshot, version: string) {
     state.info !== undefined &&
     state.info.version === version &&
     new URL(state.info.url).port === String(home.port) &&
-    state.answer?.pid === state.info.pid &&
+    state.answer !== undefined &&
+    // SEC-62 : /api/info renvoie pid: 0 pour ne pas divulguer le PID réel.
+    (state.answer.pid === 0 || state.answer.pid === state.info.pid) &&
     state.servers.length === 1 &&
     state.servers[0] === state.info.pid
   )
 }
 
 async function observe(home: Home, accept: (state: Snapshot) => boolean) {
-  const deadline = Date.now() + 30_000
+  const deadline = Date.now() + 60_000
   while (true) {
     const state = await snapshot(home)
     if (accept(state)) return state

@@ -30,7 +30,9 @@ function registerAboutIpc(): void {
   if (ipcRegistered) return;
   ipcRegistered = true;
 
-  ipcMain.handle("about:get-info", () => {
+  ipcMain.handle("about:get-info", (event) => {
+    // SEC-30 : contrôle d'expéditeur sur tous les handlers IPC de la fenêtre À propos.
+    if (!isTrustedAboutSender(event)) return null;
     const channel = (process.env.MAI_DESKTOP_CHANNEL || "").toLowerCase().trim();
     return {
       version: app.getVersion(),
@@ -44,7 +46,10 @@ function registerAboutIpc(): void {
     };
   });
 
-  ipcMain.handle("about:check-updates", async () => {
+  ipcMain.handle("about:check-updates", async (event) => {
+    if (!isTrustedAboutSender(event)) {
+      return { hasUpdate: false, error: "Requête refusée." };
+    }
     return checkForUpdates();
   });
 
@@ -88,8 +93,18 @@ function registerAboutIpc(): void {
 
   ipcMain.handle("about:open-external", async (event, url: string) => {
     if (!isTrustedAboutSender(event)) return;
-    if (typeof url === "string" && url.startsWith("https://")) {
-      await shell.openExternal(url);
+    if (typeof url !== "string") return;
+    // SEC-30 : allowlist stricte des liens externes affichés dans À propos.
+    try {
+      const parsed = new URL(url);
+      if (parsed.protocol !== "https:") return;
+      const allowedHost =
+        parsed.hostname === "mai-officiel.vercel.app" ||
+        (parsed.hostname === "github.com" && parsed.pathname.startsWith("/mDevsLabs/Web"));
+      if (!allowedHost) return;
+      await shell.openExternal(parsed.href);
+    } catch {
+      // URL malformée ignorée.
     }
   });
 }

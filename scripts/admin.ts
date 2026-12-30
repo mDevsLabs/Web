@@ -33,6 +33,7 @@ import {
   runNotificationManager,
   sendNewsNotificationToEligibleUsers,
 } from "./admin-notifications.ts";
+import { runPromoModelsManager } from "./admin-promo-models.ts";
 import {
   crediterQuizzly,
   runQuizzlyCreditManager,
@@ -203,6 +204,13 @@ async function executeDirectCommand(
     return;
   }
 
+  if (command.flag === "--promo-models") {
+    if (params.length > 0 || !isTtyInteractive()) {
+      await runPromoModelsManager(sql, undefined, params);
+      return;
+    }
+  }
+
   if (command.flag === "--code-api") {
     if (params.length > 0) {
       await runCodeApiManager(undefined, params);
@@ -343,6 +351,9 @@ async function dispatchWithRl(
       break;
     case "28":
       await runDiagnosticManager(rl);
+      break;
+    case "29":
+      await runPromoModelsManager(sql, rl);
       break;
     case "8":
       await runNewsletterStudio();

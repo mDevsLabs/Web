@@ -4,11 +4,11 @@
 
 Change the model the session uses from its next model call on.
 
-Body:
+Corps :
 
 - `model: Model.Ref`
 
-Returns: nothing
+Renvoie : rien
 
 ## Types
 

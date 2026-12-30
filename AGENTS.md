@@ -138,10 +138,11 @@ components/
 ├── vibe/ Vibe portée (vibe.css généré) + router.tsx
 │ └── stories/ rail, anneau, lecteur et compositeur de stories
 └── ui/ primitives Radix (exclus du lint)
-content/
-└── site-docs/ documentation, news, changelogs et fiches modèles du Site (lus à l'exécution)
 lib/
 ├── agent/ ai/ auth/ chat/ commands/ db/ editor/ integrations/ mcp/ plans/ plugins/
+├── content/
+│   ├── documentation/ documentation technique du Site (lue à l'exécution)
+│   └── site/ news, changelogs et fiches modèles du Site (lus à l'exécution)
 ├── projects/ prompts/ security/ skill-templates/ notifications/
 ├── vibe/ services, hooks et contextes de Vibe (api, theme)
 └── constants.ts errors.ts ratelimit.ts types.ts utils.ts
@@ -542,6 +543,19 @@ types, tests, build de Vibe et génération de son CSS, étape par étape.
 - Node doit correspondre à `.nvmrc` ; vérifier `node --version` en cas d'erreur
   inattendue.
 
+### Gestionnaires autorisés
+
+`pnpm`, `npm` et `bun` (ainsi que `npx` et `bunx`) sont autorisés dans tout le
+dépôt et s'appellent par leur nom, via le `PATH`, sans chemin absolu.
+
+- **Scripts** : `pnpm run`, `npm run` et `bun run` sont acceptés. Les interdits
+  (builds locaux, `db:push`, `fix`) valent pour les trois.
+- **Dépendances** : installer, ajouter ou retirer un paquet avec `pnpm`
+  uniquement. `pnpm-lock.yaml` fait foi ; ne pas créer de `package-lock.json`
+  ni de `bun.lock`.
+- **Commande introuvable** : son dossier doit être dans le `PATH` des shells non
+  interactifs. `.bashrc` s'arrête souvent avant la fin dans ce cas.
+
 ### Référence des scripts
 
 ```bash
@@ -607,8 +621,9 @@ Six règles à ne pas contourner:
 - **`components/site/site.css` est généré** (`scripts/build-site-css.mjs`,
   source: `components/site/globals.source.css` + `components/site/styles/utilities.css`).
   Ne jamais modifier `site.css` directement.
-- **Contenu & assets uniques**: le Markdown/JSON (docs, news, changelogs, fiches
-  modèles) vit dans `content/site-docs/` (tracé via `outputFileTracingIncludes`
+- **Contenu & assets uniques**: le Markdown/JSON éditorial du Site vit dans
+  `lib/content/site/` (news, changelogs, fiches modèles) et la documentation
+  dans `lib/content/documentation/` (tracés via `outputFileTracingIncludes`
   dans `next.config.ts`, hors `./docs/**` exclu), et les médias statiques dans
   `public/site/`.
 - **Tout le site vit sous `.site-root`**, préservant le thème sombre et le
@@ -702,27 +717,56 @@ Des pièges déjà payés, à ne pas réintroduire:
 - `Notification.permission` ne peut être demandée que depuis un geste
   utilisateur — d'où la modale au chargement avec un bouton explicite.
 
-## 10. Sobriété des appels et mise en cache
+## 10. Sobriété des appels, mise en cache et économie du Fluid CPU Vercel
 
-Afin de limiter la charge d'exécution et les requêtes répétitives :
+L'application s'exécute sur **Vercel Fluid Compute** (`"fluid": true` dans
+`vercel.json`), où le temps d'attente I/O (requêtes réseau, base de données,
+flux LLM) est mutualisé mais où chaque milliseconde de **CPU actif** (calcul
+JS synchrone, sérialisation, parsing disque/JSON, rendu SSR dynamique inutile,
+boucles de polling) est directement consommée et facturée.
 
-1. **Interception légère** : `proxy.ts` exempte `/ping`, BotID (`x-is-human: false`),
-   `/api/cron/*`, `/api/app-version` et `/api/health`, et consulte l'état de
-   maintenance via `getMaintenanceState()` avec cache prioritaire.
-2. **Connexions centralisées** : toutes les lectures et écritures passent par
-   les helpers dédiés (`lib/db/queries/connection.ts`, `lib/vibe/server/db.ts`).
-   `DB_RUNTIME_DDL_REPAIR` reste absent en production (jamais de DDL au runtime).
-3. **Temps réel & polling** : le flux SSE Vibe applique un repli progressif
-   (1 s → 5 s → 15 s) et se ferme au bout de 5 min (`stream_end`) ; les
-   indicateurs éphémères (`dm_typing`) ne sont jamais persistés en base. Côté
-   client, tout polling utilise `usePageVisible()` + `useIdle(600_000)` (aucun
-   appel quand onglet masqué ou utilisateur inactif ≥ 10 min ; pause complète si
-   `RealtimeService.isConnected`).
-4. **Un seul CRON périodique** : `cron-hourly.yml` regroupe tous les ticks en un
+Règles impératives pour économiser le Fluid CPU :
+
+1. **Interception minimale dans `proxy.ts`** : exempter les assets statiques
+   dans `config.matcher` ainsi que `/ping`, BotID (`x-is-human: false`),
+   `/api/cron/*`, `/api/app-version` et `/api/health`. Ne jamais déclencher de
+   fetch réseau externe sur chemin chaud ; utiliser une CSP statique minimale
+   sur `/api/*` sans génération de nonce CSPRNG par requête API.
+2. **Isoler les pages cachables hors layouts dynamiques** : toute page publique
+   ou éditoriale (`/site/**`) vit hors des layouts appelant `connection()` ou
+   `cookies()`. Utiliser `"use cache"` (`cacheLife`, `cacheTag`) avec
+   invalidation explicite (`POST /api/admin/cache/revalidate`) plutôt qu'un SSR
+   dynamique par visite.
+3. **Déporter les calculs lourds hors du runtime JS** :
+   - Préférer le filtrage, tri, agrégation et pagination directement côté base
+     de données plutôt que de charger des collections entières en mémoire Node.
+   - Servir les médias volumineux et manifestes précompilés (audio, pochettes,
+     icônes) depuis `public/` et le CDN statique avec un `Cache-Control` long,
+     sans les tracer dans `outputFileTracingIncludes` ni les relire depuis une
+     route API.
+4. **Propager l'annulation (`supportsCancellation: true`)** : déclarer
+   `supportsCancellation: true` dans `vercel.json` pour les routes longues ou
+   en streaming et transmettre `request.signal` aux appels amont afin de libérer
+   immédiatement le CPU actif dès qu'un client interrompt ou ferme sa requête.
+5. **Éviter tout travail synchrone répété par requête** :
+   - Mettre en cache en mémoire de processus les lectures de fichiers immuables
+     (`lib/content/**`, catalogues, manifestes) — jamais de `fs.readdirSync` ni
+     de re-parsing Markdown/JSON à chaque appel.
+   - Borner la taille de tout corps entrant (`readBoundedJsonBody` /
+     `readBoundedBody`) avant parsing JSON ou validation Zod.
+   - `DB_RUNTIME_DDL_REPAIR` reste absent en production (zéro DDL au runtime).
+6. **Temps réel & polling strictement bornés** : le flux SSE Vibe applique un
+   repli progressif (1 s → 5 s → 15 s) et se ferme au bout de 5 min
+   (`stream_end`) ; les indicateurs éphémères (`dm_typing`) ne sont jamais
+   persistés. Côté client, tout polling utilise `usePageVisible()` +
+   `useIdle(600_000)` (aucun appel quand l'onglet est masqué ou l'utilisateur
+   inactif ≥ 10 min ; pause complète si `RealtimeService.isConnected`). Ne
+   jamais créer de `setInterval` ni de boucle active d'attente côté serveur.
+7. **Un seul CRON périodique** : `cron-hourly.yml` regroupe tous les ticks en un
    réveil par heure. Ne pas augmenter sa cadence ni ajouter d'autre planificateur.
    Les échéances exactes passent par le mécanisme événementiel
    (`lib/cron/schedule.ts`, `CRON_EVENT_DRIVEN=on`).
-5. **Sessions et caches publics** : `getMaiUser()` / `resolveSessionIdentity()`
+8. **Sessions et caches publics** : `getMaiUser()` / `resolveSessionIdentity()`
    valident les JWT HS256 localement et vérifient la révocation ainsi que l'état
    du compte avec un cache local de 60 s (`ACCOUNT_STATE_TTL_MS = 60_000`). Les
    mutations de compte (`bumpAccountTokenVersion`, connexion, inscription,
@@ -730,6 +774,10 @@ Afin de limiter la charge d'exécution et les requêtes répétitives :
    `requireSensitiveUser()` restent stricts. Les catalogues publics (`models`,
    `changelog`, `plugins`) utilisent `"use cache"` (`cacheLife("hours")`,
    `cacheTag`) avec invalidation via `POST /api/admin/cache/revalidate`.
+9. **Outils IA légers et bornés** : tout outil IA natif déterministe doit
+   borner la taille de ses entrées, éviter les regex catastrophiques
+   (`checkRegexPatternSafety`) et s'exécuter en quelques millisecondes sans
+   bloquer la boucle d'événements.
 
 ## 11. Invariants de sécurité au déploiement
 

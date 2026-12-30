@@ -26,12 +26,19 @@ export const DEFAULT_MAX_BYTES = 2_000_000;
 export const DOCUMENT_MAX_BYTES = 8_000_000;
 export const DEFAULT_TIMEOUT_MS = 15_000;
 
-export type SafeFetchFailure = { error: string; ok: false; status?: number };
+export type SafeFetchFailure = {
+  error: string;
+  errorBody?: string;
+  headers?: Record<string, string>;
+  ok: false;
+  status?: number;
+};
 
 export type SafeFetchSuccess = {
   bytes: number;
   contentType: string;
   finalUrl: string;
+  headers?: Record<string, string>;
   ok: true;
   status: number;
   text: string;
@@ -58,6 +65,8 @@ export type SafeFetchOptions = {
   /** Délai maximal, connexion et lecture du corps incluses. */
   allowedContentTypes?: Array<string | RegExp>;
   headers?: Record<string, string>;
+  /** Si vrai, lit un court corps d'erreur (max 8 Ko) sur réponse non-2xx. */
+  includeErrorBody?: boolean;
   maxBytes?: number;
   maxRedirects?: number;
   resolver?: (hostname: string) => Promise<string[]>;
@@ -368,18 +377,41 @@ function requestOnce(params: {
   });
 }
 
-function contentTypeAllowed(
+/**
+ * Extrait uniquement le type MIME normalisé (`type/subtype`), sans paramètres
+ * (`; charset=…`, `; x=image/png`) afin qu'un serveur ne puisse jamais tromper
+ * le filtre en glissant un type autorisé dans un paramètre.
+ */
+export function parseMimeType(contentType: string): string {
+  const semi = contentType.indexOf(";");
+  const raw = semi >= 0 ? contentType.slice(0, semi) : contentType;
+  return raw.trim().toLowerCase();
+}
+
+export function contentTypeAllowed(
   contentType: string,
   allowed?: Array<string | RegExp>
 ): boolean {
   if (!allowed || allowed.length === 0) {
     return true;
   }
-  return allowed.some((rule) =>
-    typeof rule === "string"
-      ? contentType.toLowerCase().includes(rule.toLowerCase())
-      : rule.test(contentType)
-  );
+  const mime = parseMimeType(contentType);
+  if (!mime) {
+    return false;
+  }
+  return allowed.some((rule) => {
+    if (typeof rule === "string") {
+      const normalized = rule.trim().toLowerCase();
+      if (!normalized) {
+        return false;
+      }
+      if (normalized.endsWith("/")) {
+        return mime.startsWith(normalized);
+      }
+      return mime === normalized;
+    }
+    return rule.test(mime);
+  });
 }
 
 type RawResult =
@@ -522,10 +554,33 @@ async function fetchCapped(
       }
 
       if (response.status < 200 || response.status >= 300) {
+        const responseHeaders: Record<string, string> = {};
+        for (const [key, value] of Object.entries(response.headers)) {
+          if (typeof value === "string") {
+            responseHeaders[key.toLowerCase()] = value;
+          } else if (Array.isArray(value) && value.length > 0) {
+            responseHeaders[key.toLowerCase()] = value.join(", ");
+          }
+        }
+        let errorBody: string | undefined;
+        if (options.includeErrorBody) {
+          try {
+            const body = await readStreamCapped(
+              response.stream,
+              Math.min(maxBytes, 8192),
+              effectiveSignal
+            );
+            errorBody = body.buffer.toString("utf8");
+          } catch {
+            // Le statut HTTP reste exploitable même si le corps échoue.
+          }
+        }
         response.stream.destroy?.();
         return {
           failure: {
             error: `HTTP ${response.status}`,
+            ...(errorBody === undefined ? {} : { errorBody }),
+            headers: responseHeaders,
             ok: false,
             status: response.status,
           },
@@ -559,10 +614,19 @@ async function fetchCapped(
         };
       }
 
+      const responseHeaders: Record<string, string> = {};
+      for (const [key, value] of Object.entries(response.headers)) {
+        if (typeof value === "string") {
+          responseHeaders[key.toLowerCase()] = value;
+        } else if (Array.isArray(value) && value.length > 0) {
+          responseHeaders[key.toLowerCase()] = value.join(", ");
+        }
+      }
       const success: SafeFetchSuccess = {
         bytes: body.bytes,
         contentType,
         finalUrl: url.toString(),
+        headers: responseHeaders,
         ok: true,
         status: response.status,
         text: body.buffer.toString("utf8"),

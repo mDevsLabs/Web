@@ -1,62 +1,100 @@
 "use client";
 
 import { CopyIcon, Loader2Icon, PlayIcon } from "@mdevs/icons";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
+import { useActiveChat } from "@/hooks/use-active-chat";
 import {
   buildJsWorkerSource,
+  clampCodeExecutionTimeoutMs,
   JS_SANDBOX_MAX_CODE,
   JS_SANDBOX_MAX_OUTPUT,
 } from "@/lib/security/js-sandbox";
 
-type Props = {
-  code: string;
+type CodeExecutionRawOutput = {
+  code?: string;
+  durationMs?: number;
+  error?: string;
+  executedAt?: string;
+  executionStatus?: "success" | "error";
   language?: string;
+  length?: number;
+  message?: string;
+  needsClientExecution?: boolean;
+  output?: string;
+  timeoutMs?: number;
 };
 
-const JS_TIMEOUT_MS = 10_000;
-const PYTHON_TIMEOUT_MS = 60_000;
+type Props = {
+  code: string;
+  isAgent?: boolean;
+  isReadonly?: boolean;
+  language?: string;
+  rawOutput?: CodeExecutionRawOutput;
+  timeoutMs?: number;
+  toolCallId?: string;
+};
+
 const PYTHON_LOAD_TIMEOUT_MS = 120_000;
 const MAX_CODE_LENGTH = JS_SANDBOX_MAX_CODE;
 const MAX_OUTPUT_LENGTH = JS_SANDBOX_MAX_OUTPUT;
+const MAX_REPORTED_OUTPUT = 20_000;
+const MAX_REPORTED_ERROR = 2000;
+
+function formatReportedOutput(value: string): string {
+  if (value.length <= MAX_REPORTED_OUTPUT) {
+    return value;
+  }
+  return `${value.slice(0, MAX_REPORTED_OUTPUT)}\n\n[... sortie tronquée à ${MAX_REPORTED_OUTPUT} caractères sur ${value.length}]`;
+}
+
+function formatReportedError(value: string): string {
+  if (value.length <= MAX_REPORTED_ERROR) {
+    return value;
+  }
+  return `${value.slice(0, MAX_REPORTED_ERROR)}…`;
+}
 
 /**
  * Exécute le JavaScript dans un Worker dont le script EST le code utilisateur.
  * Aucun `eval`/`new Function` : la realm est créée par le navigateur, et
  * `buildJsWorkerSource` en retire les capacités dangereuses avant exécution.
  */
-function runJsInSandbox(
-  code: string,
-  timeoutMs = JS_TIMEOUT_MS
-): Promise<string> {
+function runJsInSandbox(code: string, timeoutMs: number): Promise<string> {
   if (code.length > MAX_CODE_LENGTH) {
     return Promise.reject(new Error("Code trop long."));
   }
+  const safeTimeoutMs = clampCodeExecutionTimeoutMs(timeoutMs);
   const workerSrc = buildJsWorkerSource(code);
   return new Promise((resolve, reject) => {
     let settled = false;
     const blob = new Blob([workerSrc], { type: "text/javascript" });
     const url = URL.createObjectURL(blob);
     const worker = new Worker(url);
+    let timer = 0;
     const finish = (fn: () => void) => {
       if (settled) return;
       settled = true;
+      window.clearTimeout(timer);
       worker.terminate();
       URL.revokeObjectURL(url);
       fn();
     };
-    const timer = window.setTimeout(() => {
+    timer = window.setTimeout(() => {
       finish(() =>
-        reject(new Error("L'exécution JS a dépassé le délai autorisé."))
+        reject(
+          new Error(
+            `L'exécution JS a dépassé le délai autorisé (${Math.round(safeTimeoutMs / 1000)} s).`
+          )
+        )
       );
-    }, timeoutMs);
+    }, safeTimeoutMs);
     worker.onmessage = (event: MessageEvent) => {
       const data = event.data as { ok?: boolean; out?: unknown; err?: unknown };
       if (!data || typeof data.ok !== "boolean") {
         return;
       }
-      window.clearTimeout(timer);
       if (data.ok) {
         finish(() =>
           resolve(String(data.out ?? "").slice(0, MAX_OUTPUT_LENGTH))
@@ -66,7 +104,6 @@ function runJsInSandbox(
       }
     };
     worker.onerror = (event) => {
-      window.clearTimeout(timer);
       finish(() => reject(new Error(event.message || "Erreur du Worker JS")));
     };
     // Le script du worker s'exécute au chargement ; aucun message n'est requis.
@@ -135,14 +172,119 @@ function createPythonEntry(): PythonEntry {
   return entry;
 }
 
-export function CodeExecution({ code, language = "python" }: Props) {
-  const [output, setOutput] = useState<string>("");
-  const [error, setError] = useState<string>("");
+export function CodeExecution({
+  code,
+  isAgent = false,
+  isReadonly = false,
+  language = "python",
+  rawOutput,
+  timeoutMs,
+  toolCallId,
+}: Props) {
+  const { addToolOutput, messages } = useActiveChat();
+  const normalizedLang = language.toLowerCase();
+  const isPython = normalizedLang === "python";
+  const effectiveTimeoutMs = clampCodeExecutionTimeoutMs(
+    timeoutMs ?? rawOutput?.timeoutMs
+  );
+  const alreadyReportedOnLoad =
+    rawOutput?.executionStatus === "success" ||
+    rawOutput?.executionStatus === "error";
+
+  const [output, setOutput] = useState<string>(
+    rawOutput?.executionStatus === "success" ? (rawOutput.output ?? "") : ""
+  );
+  const [error, setError] = useState<string>(
+    rawOutput?.executionStatus === "error" ? (rawOutput.error ?? "") : ""
+  );
+  const [durationMs, setDurationMs] = useState<number | null>(
+    typeof rawOutput?.durationMs === "number" ? rawOutput.durationMs : null
+  );
   const [isRunning, setIsRunning] = useState(false);
+  const [reported, setReported] = useState(alreadyReportedOnLoad);
+  const [hasUnreportedLocalResult, setHasUnreportedLocalResult] =
+    useState(false);
   const [pythonState, setPythonState] = useState<
     "idle" | "loading" | "ready" | "error"
   >("idle");
   const pythonRef = useRef<PythonEntry | null>(null);
+  const hasAutoReportedRef = useRef(alreadyReportedOnLoad);
+
+  const isInLastMessage = useMemo(() => {
+    if (!toolCallId) {
+      return false;
+    }
+    const last = messages.at(-1);
+    return Boolean(
+      last?.parts?.some(
+        (part: unknown) =>
+          (part as { toolCallId?: string }).toolCallId === toolCallId
+      )
+    );
+  }, [messages, toolCallId]);
+
+  const canReportToAssistant = Boolean(
+    toolCallId && isInLastMessage && !isReadonly && !isAgent
+  );
+
+  const sendResultToAssistant = useCallback(
+    async (payload: {
+      durationMs: number;
+      error?: string;
+      executionStatus: "success" | "error";
+      output?: string;
+    }) => {
+      if (!toolCallId || !canReportToAssistant) {
+        return;
+      }
+      const resultPayload = {
+        ...rawOutput,
+        code,
+        durationMs: payload.durationMs,
+        error:
+          payload.executionStatus === "error" && payload.error
+            ? formatReportedError(payload.error)
+            : undefined,
+        executedAt: new Date().toISOString(),
+        executionStatus: payload.executionStatus,
+        language: normalizedLang,
+        length: rawOutput?.length ?? code.length,
+        message:
+          payload.executionStatus === "success"
+            ? "Exécution terminée côté navigateur."
+            : "L'exécution côté navigateur a échoué.",
+        needsClientExecution: false,
+        output:
+          payload.executionStatus === "success" && payload.output !== undefined
+            ? formatReportedOutput(payload.output)
+            : undefined,
+        timeoutMs: effectiveTimeoutMs,
+      };
+      try {
+        await addToolOutput({
+          output: resultPayload,
+          state: "output-available",
+          tool: "codeExecution",
+          toolCallId,
+        });
+        setReported(true);
+        setHasUnreportedLocalResult(false);
+      } catch {
+        hasAutoReportedRef.current = false;
+        setHasUnreportedLocalResult(true);
+        toast.error("Impossible de transmettre le résultat à l'assistant.");
+      }
+    },
+    [
+      addToolOutput,
+      canReportToAssistant,
+      code,
+      effectiveTimeoutMs,
+      normalizedLang,
+      rawOutput,
+      toolCallId,
+    ]
+  );
 
   const disposePython = useCallback(() => {
     const entry = pythonRef.current;
@@ -198,9 +340,13 @@ export function CodeExecution({ code, language = "python" }: Props) {
           if (entry.pending) {
             entry.pending = null;
             disposePython();
-            reject(new Error("L'exécution a dépassé le délai autorisé."));
+            reject(
+              new Error(
+                `L'exécution Python a dépassé le délai autorisé (${Math.round(effectiveTimeoutMs / 1000)} s).`
+              )
+            );
           }
-        }, PYTHON_TIMEOUT_MS);
+        }, effectiveTimeoutMs);
         entry.pending = {
           reject: (runError) => {
             window.clearTimeout(timer);
@@ -214,26 +360,79 @@ export function CodeExecution({ code, language = "python" }: Props) {
         entry.worker.postMessage({ code: source, type: "run" });
       });
     },
-    [disposePython]
+    [disposePython, effectiveTimeoutMs]
   );
 
   const run = async () => {
     setIsRunning(true);
     setOutput("");
     setError("");
+    setDurationMs(null);
+    setHasUnreportedLocalResult(false);
+    const startedAt = performance.now();
     try {
-      if (language === "python") {
-        const result = await runPythonSandbox(code);
-        setOutput(result.trim() || "(exécution réussie — pas de sortie)");
-      } else {
-        const result = await runJsInSandbox(code, JS_TIMEOUT_MS);
-        setOutput(result.trim() || "(exécution JS réussie)");
+      const result = isPython
+        ? await runPythonSandbox(code)
+        : await runJsInSandbox(code, effectiveTimeoutMs);
+      const elapsedMs = Math.max(0, Math.round(performance.now() - startedAt));
+      const formatted =
+        result.trim() ||
+        (isPython
+          ? "(exécution réussie — pas de sortie)"
+          : "(exécution JS réussie — pas de sortie)");
+      setOutput(formatted);
+      setDurationMs(elapsedMs);
+
+      if (canReportToAssistant && !hasAutoReportedRef.current) {
+        hasAutoReportedRef.current = true;
+        await sendResultToAssistant({
+          durationMs: elapsedMs,
+          executionStatus: "success",
+          output: formatted,
+        });
+      } else if (canReportToAssistant) {
+        setHasUnreportedLocalResult(true);
       }
     } catch (runError) {
-      setError(runError instanceof Error ? runError.message : String(runError));
+      const elapsedMs = Math.max(0, Math.round(performance.now() - startedAt));
+      const message =
+        runError instanceof Error ? runError.message : String(runError);
+      setError(message);
+      setDurationMs(elapsedMs);
+
+      if (canReportToAssistant && !hasAutoReportedRef.current) {
+        hasAutoReportedRef.current = true;
+        await sendResultToAssistant({
+          durationMs: elapsedMs,
+          error: message,
+          executionStatus: "error",
+        });
+      } else if (canReportToAssistant) {
+        setHasUnreportedLocalResult(true);
+      }
     } finally {
       setIsRunning(false);
     }
+  };
+
+  const handleManualSend = async () => {
+    if (!canReportToAssistant || durationMs === null) {
+      return;
+    }
+    hasAutoReportedRef.current = true;
+    await sendResultToAssistant(
+      error
+        ? {
+            durationMs,
+            error,
+            executionStatus: "error",
+          }
+        : {
+            durationMs,
+            executionStatus: "success",
+            output,
+          }
+    );
   };
 
   const copyCode = async () => {
@@ -250,15 +449,21 @@ export function CodeExecution({ code, language = "python" }: Props) {
           ? "• erreur de chargement"
           : "• chargement à la demande";
 
+  const timeoutLabel = `délai max ${Math.round(effectiveTimeoutMs / 1000)} s`;
+
   return (
     <div className="w-[min(100%,600px)] rounded-xl border border-border/60 bg-card overflow-hidden">
-      <div className="flex items-center justify-between px-3 py-2 bg-muted/30 border-b border-border/40">
-        <span className="text-[12px] font-semibold flex items-center gap-1.5">
-          <PlayIcon className="size-3.5" />{" "}
-          {language === "python"
-            ? "Python (Pyodide, worker isolé)"
-            : "JavaScript (worker isolé)"}{" "}
-          {language === "python" ? pythonLabel : "• prêt"}
+      <div className="flex flex-wrap items-center justify-between gap-2 px-3 py-2 bg-muted/30 border-b border-border/40">
+        <span className="text-[12px] font-semibold flex flex-wrap items-center gap-1.5">
+          <PlayIcon className="size-3.5 shrink-0" />
+          <span>
+            {isPython
+              ? "Python (Pyodide, worker isolé)"
+              : "JavaScript (worker isolé)"}
+          </span>
+          <span className="font-normal text-muted-foreground">
+            {isPython ? pythonLabel : "• prêt"} · {timeoutLabel}
+          </span>
         </span>
         <div className="flex items-center gap-1">
           <Button
@@ -291,11 +496,31 @@ export function CodeExecution({ code, language = "python" }: Props) {
         <div
           className={`px-3 py-2 border-t ${error ? "bg-destructive/10 border-destructive/30" : "bg-muted/20 border-border/40"}`}
         >
-          <div className="text-[11px] font-semibold mb-1">
-            {error ? "Erreur:" : "Sortie:"}
+          <div className="mb-1 flex flex-wrap items-center justify-between gap-2 text-[11px]">
+            <span className="font-semibold">
+              {error ? "Erreur :" : "Sortie :"}
+              {durationMs === null ? null : (
+                <span className="ml-1.5 font-normal text-muted-foreground">
+                  ({durationMs} ms)
+                </span>
+              )}
+            </span>
+            {reported && !hasUnreportedLocalResult ? (
+              <span className="text-success font-medium">
+                Transmis à l&apos;assistant
+              </span>
+            ) : hasUnreportedLocalResult && canReportToAssistant ? (
+              <button
+                className="font-medium text-info underline underline-offset-2 hover:opacity-80"
+                onClick={handleManualSend}
+                type="button"
+              >
+                Transmettre ce nouveau résultat
+              </button>
+            ) : null}
           </div>
           <pre
-            className={`text-[12px] font-mono whitespace-pre-wrap ${error ? "text-destructive" : "text-foreground"}`}
+            className={`text-[12px] font-mono whitespace-pre-wrap break-words ${error ? "text-destructive" : "text-foreground"}`}
           >
             {error || output}
           </pre>

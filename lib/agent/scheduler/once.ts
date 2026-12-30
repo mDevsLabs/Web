@@ -1,4 +1,5 @@
 import { isValidIanaTimezone, type ScheduleRule } from "@/lib/agent/contracts";
+import { HOURLY_ONLY_ERROR_MESSAGE } from "@/lib/planning/hourly-policy";
 import { zonedTimeToUtc } from "./occurrence";
 
 // Résolution d'une planification « once ».
@@ -57,6 +58,9 @@ export function resolveOnceDueAt(params: {
   };
   if (numeric.hour > 23 || numeric.minute > 59) {
     return { error: "Heure d'exécution invalide.", ok: false };
+  }
+  if (numeric.minute !== 0) {
+    return { error: HOURLY_ONLY_ERROR_MESSAGE, ok: false };
   }
   // Une date impossible (31 février) est normalisée par Date.UTC : on la refuse
   // plutôt que de planifier une exécution à une date que l'utilisateur n'a pas

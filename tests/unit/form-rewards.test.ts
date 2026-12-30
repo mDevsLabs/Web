@@ -8,7 +8,7 @@ describe("Récompenses de formulaire — application réelle", () => {
   it("réussit pour chaque type de récompense quand l'exécuteur répond", async () => {
     for (const rewardType of REWARD_TYPES) {
       const execute = vi.fn(async () => ({ rows: [] }));
-      const result = await applyQuotaReset("user-1", rewardType, { execute });
+      const result = await applyQuotaReset("42", rewardType, { execute });
       expect(result.success).toBe(true);
       expect(execute).toHaveBeenCalledTimes(1);
     }
@@ -18,7 +18,7 @@ describe("Récompenses de formulaire — application réelle", () => {
     const execute = vi.fn(async () => {
       throw new Error("SQL indisponible");
     });
-    await expect(applyQuotaReset("user-1", "mai", { execute })).rejects.toThrow(
+    await expect(applyQuotaReset("42", "mai", { execute })).rejects.toThrow(
       "SQL indisponible"
     );
   });

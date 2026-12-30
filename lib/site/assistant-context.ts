@@ -133,9 +133,10 @@ export function getSiteDocsSummary(query?: string, limit = 12) {
 
 export function getSiteDownloadsSummary() {
   const version = getAppVersion();
-  const platforms = getDesktopPlatforms(version);
+  const platforms = getDesktopPlatforms();
   return {
     app: DESKTOP_APP.name,
+    channels: ["stable", "beta"],
     cli: {
       curlCommand:
         "curl -fsSL https://mai-officiel.vercel.app/install.sh | bash",

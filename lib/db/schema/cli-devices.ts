@@ -149,6 +149,9 @@ export const cliDeviceSession = pgTable(
       .defaultNow(),
     revokedAt: timestamp("revokedAt", { withTimezone: true }),
     tokenHash: varchar("tokenHash", { length: 64 }).notNull(),
+    // `users.token_version` à l'émission. `null` : session antérieure à la
+    // migration 0161, rattachée à la version courante au premier refresh.
+    tokenVersion: integer("tokenVersion"),
     userId: text("userId").notNull(),
   },
   (table) => ({

@@ -1,16 +1,16 @@
 # generate/decisions
 
-## POST /api/experimental/generate/decisions (experimental)
+## POST /api/experimental/generate/decisions (expérimental)
 
 Ask a decision model typed predicate, choice and score questions about the input and return one probability-bearing answer per question, in question order. Stateless: nothing is stored.
 
-Body:
+Corps :
 
 - `model: Model.Ref`
 - `input: Generate.DecisionPart[]` The evidence every question is asked about, in order
 - `questions: Generate.DecisionQuestion[]` Question names must be unique; duplicates fail with InvalidRequestError
 
-Returns: `GenerateDecisionsResponse`
+Renvoie : `GenerateDecisionsResponse`
 
 ## Types
 

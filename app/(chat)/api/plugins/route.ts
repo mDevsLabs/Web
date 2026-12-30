@@ -15,8 +15,10 @@ import {
 import {
   buildCatalogEntries,
   getPluginManifest,
+  indexInstallationsByCanonicalId,
 } from "@/lib/plugins/core/catalog";
 import { getCachedPluginManifests } from "@/lib/plugins/core/catalog-cache";
+import { refuserMutationCrossOrigin } from "@/lib/security/origine-confiance";
 
 const installPluginSchema = z.object({
   pluginId: z.string().min(1).max(64),
@@ -34,7 +36,13 @@ export async function GET() {
       getPluginInstallationsByUserId({ userId }),
       getCachedPluginManifests(),
     ]);
-    const byId = new Map(installations.map((i) => [i.pluginId, i]));
+    const byId = indexInstallationsByCanonicalId(
+      installations.map((i) => ({
+        isEnabled: i.isEnabled,
+        pluginId: i.pluginId,
+        version: i.version,
+      }))
+    );
     const plugins = manifests.map((manifest) => {
       const installation = byId.get(manifest.id);
       return {
@@ -61,6 +69,10 @@ export async function GET() {
 }
 
 export async function POST(request: Request) {
+  const crossOrigin = refuserMutationCrossOrigin(request);
+  if (crossOrigin) {
+    return crossOrigin;
+  }
   const user = await getMaiUser();
   if (!user) {
     return errorResponse("auth_required");

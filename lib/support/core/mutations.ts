@@ -7,10 +7,11 @@ import {
 import {
   type CreateSupportTicketInput,
   isTicketOwner,
+  isValidSupportUuid,
   mapTicketRow,
   type SupportServiceDeps,
   type SupportTicketEmailPayload,
-  UUID_REGEX,
+  supportOwnerLegacyAllowed,
 } from "./mappers";
 
 export function createSupportTicketActions(deps: SupportServiceDeps) {
@@ -29,6 +30,25 @@ export function createSupportTicketActions(deps: SupportServiceDeps) {
           error: "Le titre doit contenir entre 3 et 120 caractères.",
           success: false as const,
         };
+      }
+
+      const validatedAttachmentIds: string[] = [];
+      if (data.attachmentIds && data.attachmentIds.length > 0) {
+        for (const rawId of data.attachmentIds.slice(
+          0,
+          SUPPORT_ATTACHMENT_LIMITS.MAX_FILES_PER_ROLE_PER_TICKET
+        )) {
+          if (!isValidSupportUuid(rawId)) {
+            return {
+              error: "Identifiant de pièce jointe invalide.",
+              success: false as const,
+            };
+          }
+          const cleanId = rawId.trim();
+          if (!validatedAttachmentIds.includes(cleanId)) {
+            validatedAttachmentIds.push(cleanId);
+          }
+        }
       }
 
       // 1. Insertion du ticket
@@ -86,27 +106,37 @@ export function createSupportTicketActions(deps: SupportServiceDeps) {
       `;
       const createdMsgId = msgRes[0]?.id;
 
-      // 2b. Lier les attachments pré-uploadés (si fournis) au message créé
-      if (data.attachmentIds && data.attachmentIds.length > 0 && createdMsgId) {
-        for (const attId of data.attachmentIds.slice(
-          0,
-          SUPPORT_ATTACHMENT_LIMITS.MAX_FILES_PER_ROLE_PER_TICKET
-        )) {
+      // 2b. Lier les attachments pré-uploadés (si fournis) au message créé.
+      // Identité canonique (AGENTS.md § 6.3) : en écriture, seul `uploader_id = actor.id`
+      // est accepté par défaut ; la tolérance e-mail reste strictement gatée par
+      // `CHAT_OWNER_LEGACY_MATCH=true`.
+      if (validatedAttachmentIds.length > 0 && createdMsgId) {
+        const allowLegacy = supportOwnerLegacyAllowed(actor);
+        for (const attId of validatedAttachmentIds) {
           try {
-            await sql`
-              UPDATE support_ticket_attachments
-              SET message_id = ${createdMsgId}::uuid
-              WHERE id = ${attId}::uuid AND ticket_id IS NULL
-                AND (uploader_id = ${actor.id} OR uploader_id = ${actor.email} OR uploader_email = ${actor.email})
-            `;
-            // fallback si ticket_id était déjà set en attente (upload via /api/support/upload sans ticket)
-            await sql`
-              UPDATE support_ticket_attachments
-              SET ticket_id = ${ticket.id}::uuid, message_id = ${createdMsgId}::uuid
-              WHERE id = ${attId}::uuid AND (ticket_id = ${ticket.id}::uuid OR ticket_id IS NULL)
-                AND (uploader_id = ${actor.id} OR uploader_id = ${actor.email} OR uploader_email = ${actor.email})
-            `;
-          } catch {}
+            if (allowLegacy) {
+              await sql`
+                UPDATE support_ticket_attachments
+                SET ticket_id = ${ticket.id}::uuid, message_id = ${createdMsgId}::uuid
+                WHERE id = ${attId}::uuid
+                  AND (ticket_id = ${ticket.id}::uuid OR ticket_id IS NULL)
+                  AND (uploader_id = ${actor.id} OR uploader_id = ${actor.email} OR uploader_email = ${actor.email})
+              `;
+            } else {
+              await sql`
+                UPDATE support_ticket_attachments
+                SET ticket_id = ${ticket.id}::uuid, message_id = ${createdMsgId}::uuid
+                WHERE id = ${attId}::uuid
+                  AND (ticket_id = ${ticket.id}::uuid OR ticket_id IS NULL)
+                  AND uploader_id = ${actor.id}
+              `;
+            }
+          } catch (attachErr) {
+            console.warn(
+              "[SUPPORT] Échec rattachement pièce jointe à la création:",
+              attachErr
+            );
+          }
         }
       }
 
@@ -141,9 +171,7 @@ export function createSupportTicketActions(deps: SupportServiceDeps) {
     } catch (error: any) {
       console.error("Erreur lors de la création du ticket:", error);
       return {
-        error:
-          error?.message ||
-          "Une erreur est survenue lors de la création du ticket.",
+        error: "Une erreur est survenue lors de la création du ticket.",
         success: false as const,
       };
     }
@@ -163,6 +191,9 @@ export function createSupportTicketActions(deps: SupportServiceDeps) {
     attachmentIds?: string[];
   }) {
     try {
+      if (!isValidSupportUuid(ticketId)) {
+        return { error: "Ticket introuvable.", success: false as const };
+      }
       const isAdmin = actor.isAdmin;
       const role = isAdmin ? "admin" : "user";
 
@@ -212,13 +243,13 @@ export function createSupportTicketActions(deps: SupportServiceDeps) {
       const validatedAttachmentIds: string[] = [];
       if (hasAttachments) {
         for (const rawId of attachmentIds || []) {
-          const cleanId = typeof rawId === "string" ? rawId.trim() : "";
-          if (!UUID_REGEX.test(cleanId)) {
+          if (!isValidSupportUuid(rawId)) {
             return {
               error: "Identifiant de pièce jointe invalide.",
               success: false as const,
             };
           }
+          const cleanId = rawId.trim();
           if (!validatedAttachmentIds.includes(cleanId)) {
             validatedAttachmentIds.push(cleanId);
           }
@@ -271,27 +302,51 @@ export function createSupportTicketActions(deps: SupportServiceDeps) {
         `;
         newMessageId = inserted[0]?.id || null;
 
-        // Lier attachments au nouveau message (seulement non rattachés ou déjà sur ce ticket)
+        // Lier attachments au nouveau message (seulement non rattachés ou déjà sur ce ticket).
+        // Identité canonique : `uploader_id = actor.id` par défaut ; variante e-mail
+        // uniquement sous `CHAT_OWNER_LEGACY_MATCH=true`.
         if (newMessageId && validatedAttachmentIds.length > 0) {
+          const allowLegacy = supportOwnerLegacyAllowed(actor);
           for (const attId of validatedAttachmentIds) {
-            await sql`
-              WITH _lock AS (
-                SELECT pg_advisory_xact_lock(hashtext(${`support-attach:${ticketId}:${role}`}))
-              ),
-              cnt AS (
-                SELECT COUNT(*)::int AS total FROM support_ticket_attachments, _lock
-                WHERE ticket_id = ${ticketId}::uuid AND uploader_role = ${role}
-              )
-              UPDATE support_ticket_attachments
-              SET message_id = ${newMessageId}::uuid, ticket_id = ${ticketId}::uuid
-              WHERE id = ${attId}::uuid
-                AND (ticket_id IS NULL OR ticket_id = ${ticketId}::uuid)
-                AND (uploader_id = ${actor.id} OR uploader_id = ${actor.email} OR uploader_email = ${actor.email})
-                AND (
-                  ticket_id = ${ticketId}::uuid
-                  OR (SELECT total FROM cnt) < ${SUPPORT_ATTACHMENT_LIMITS.MAX_FILES_PER_ROLE_PER_TICKET}
+            if (allowLegacy) {
+              await sql`
+                WITH _lock AS (
+                  SELECT pg_advisory_xact_lock(hashtext(${`support-attach:${ticketId}:${role}`}))
+                ),
+                cnt AS (
+                  SELECT COUNT(*)::int AS total FROM support_ticket_attachments, _lock
+                  WHERE ticket_id = ${ticketId}::uuid AND uploader_role = ${role}
                 )
-            `;
+                UPDATE support_ticket_attachments
+                SET message_id = ${newMessageId}::uuid, ticket_id = ${ticketId}::uuid
+                WHERE id = ${attId}::uuid
+                  AND (ticket_id IS NULL OR ticket_id = ${ticketId}::uuid)
+                  AND (uploader_id = ${actor.id} OR uploader_id = ${actor.email} OR uploader_email = ${actor.email})
+                  AND (
+                    ticket_id = ${ticketId}::uuid
+                    OR (SELECT total FROM cnt) < ${SUPPORT_ATTACHMENT_LIMITS.MAX_FILES_PER_ROLE_PER_TICKET}
+                  )
+              `;
+            } else {
+              await sql`
+                WITH _lock AS (
+                  SELECT pg_advisory_xact_lock(hashtext(${`support-attach:${ticketId}:${role}`}))
+                ),
+                cnt AS (
+                  SELECT COUNT(*)::int AS total FROM support_ticket_attachments, _lock
+                  WHERE ticket_id = ${ticketId}::uuid AND uploader_role = ${role}
+                )
+                UPDATE support_ticket_attachments
+                SET message_id = ${newMessageId}::uuid, ticket_id = ${ticketId}::uuid
+                WHERE id = ${attId}::uuid
+                  AND (ticket_id IS NULL OR ticket_id = ${ticketId}::uuid)
+                  AND uploader_id = ${actor.id}
+                  AND (
+                    ticket_id = ${ticketId}::uuid
+                    OR (SELECT total FROM cnt) < ${SUPPORT_ATTACHMENT_LIMITS.MAX_FILES_PER_ROLE_PER_TICKET}
+                  )
+              `;
+            }
           }
         }
       }
@@ -452,9 +507,7 @@ export function createSupportTicketActions(deps: SupportServiceDeps) {
     } catch (error: any) {
       console.error("Erreur lors de l'ajout de la réponse:", error);
       return {
-        error:
-          error?.message ||
-          "Une erreur est survenue lors de l'envoi de la réponse.",
+        error: "Une erreur est survenue lors de l'envoi de la réponse.",
         success: false as const,
       };
     }
@@ -468,6 +521,9 @@ export function createSupportTicketActions(deps: SupportServiceDeps) {
     newTitle: string;
   }) {
     try {
+      if (!isValidSupportUuid(ticketId)) {
+        return { error: "Ticket introuvable.", success: false as const };
+      }
       const trimmed = newTitle.trim();
       if (trimmed.length < 3 || trimmed.length > 120) {
         return {
@@ -498,7 +554,7 @@ export function createSupportTicketActions(deps: SupportServiceDeps) {
     } catch (error: any) {
       console.error("Erreur rename ticket:", error);
       return {
-        error: error?.message || "Impossible de renommer le ticket.",
+        error: "Impossible de renommer le ticket.",
         success: false as const,
       };
     }
@@ -512,6 +568,9 @@ export function createSupportTicketActions(deps: SupportServiceDeps) {
     archive: boolean;
   }) {
     try {
+      if (!isValidSupportUuid(ticketId)) {
+        return { error: "Ticket introuvable.", success: false as const };
+      }
       const rows =
         await sql`SELECT * FROM support_tickets WHERE id = ${ticketId}::uuid LIMIT 1`;
       if (rows.length === 0)
@@ -550,7 +609,7 @@ export function createSupportTicketActions(deps: SupportServiceDeps) {
     } catch (error: any) {
       console.error("Erreur archive ticket:", error);
       return {
-        error: error?.message || "Impossible d'archiver le ticket.",
+        error: "Impossible d'archiver le ticket.",
         success: false as const,
       };
     }
@@ -558,6 +617,9 @@ export function createSupportTicketActions(deps: SupportServiceDeps) {
 
   async function deleteTicket({ ticketId }: { ticketId: string }) {
     try {
+      if (!isValidSupportUuid(ticketId)) {
+        return { error: "Ticket introuvable.", success: false as const };
+      }
       const rows =
         await sql`SELECT * FROM support_tickets WHERE id = ${ticketId}::uuid LIMIT 1`;
       if (rows.length === 0)
@@ -618,9 +680,9 @@ export function createSupportTicketActions(deps: SupportServiceDeps) {
 
       return { purgedFileKeys: fileKeys, success: true as const };
     } catch (error: any) {
-      console.error("Erreur delete ticket:", error);
+      console.error("Erreur de suppression du ticket :", error);
       return {
-        error: error?.message || "Impossible de supprimer le ticket.",
+        error: "Impossible de supprimer le ticket.",
         success: false as const,
       };
     }

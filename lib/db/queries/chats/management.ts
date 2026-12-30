@@ -1,5 +1,5 @@
 import "server-only";
-import { and, eq, inArray, ne, type SQL, sql } from "drizzle-orm";
+import { and, asc, eq, inArray, ne, type SQL, sql } from "drizzle-orm";
 import { legacyIdentityMatchEnabled } from "@/lib/auth/identity-scope";
 import type { VisibilityType } from "@/lib/chat/visibility";
 import { ChatbotError } from "@/lib/errors";
@@ -267,16 +267,29 @@ async function listChatHistoryPage({
     }
   }
 
+  // BUG-51 : en direction `after`, inverser le tri SQL pour obtenir les lignes
+  // les plus proches du curseur puis re-trier en ordre décroissant d'affichage.
+  const isAfter = Boolean(startingAfter && !endingBefore);
   const rows = await db
     .select(chatHistorySelection)
     .from(chat)
     .leftJoin(agent, eq(chat.agentId, agent.id))
     .where(and(...where))
-    .orderBy(...chatHistoryOrder)
+    .orderBy(
+      ...(isAfter
+        ? [
+            asc(chat.pinned),
+            asc(chat.lastMessageAt),
+            asc(chat.createdAt),
+            asc(chat.id),
+          ]
+        : chatHistoryOrder)
+    )
     .limit(limit + 1);
 
   const hasMore = rows.length > limit;
-  return { chats: hasMore ? rows.slice(0, limit) : rows, hasMore };
+  const page = hasMore ? rows.slice(0, limit) : rows;
+  return { chats: isAfter ? page.reverse() : page, hasMore };
 }
 
 export async function getChatsByUserId({

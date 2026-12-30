@@ -72,6 +72,7 @@ type MaiNotificationPreferences = {
   mcpCreated: boolean;
   news: boolean;
   planningTaskCompleted: boolean;
+  planningTaskFailed: boolean;
   projectCreated: boolean;
   quotaWarning: boolean;
 };
@@ -86,6 +87,7 @@ const MAI_DEFAULTS: MaiNotificationPreferences = {
   mcpCreated: true,
   news: true,
   planningTaskCompleted: true,
+  planningTaskFailed: true,
   projectCreated: true,
   quotaWarning: true,
 };
@@ -175,6 +177,7 @@ export function NotificationsTab() {
       mcpCreated: lu("mcpCreated", true),
       news: lu("news", true),
       planningTaskCompleted: lu("planningTaskCompleted", true),
+      planningTaskFailed: lu("planningTaskFailed", true),
       projectCreated: lu("projectCreated", true),
       quotaWarning: lu("quotaWarning", true),
     });
@@ -525,9 +528,14 @@ export function NotificationsTab() {
               label: "Actualités mAI",
             },
             {
-              desc: "Lorsqu'une tâche de planification automatique se termine avec succès",
+              desc: "Lorsqu'une tâche planifiée mAI ou May se termine avec succès",
               key: "planningTaskCompleted" as const,
-              label: "Tâche planifiée terminée",
+              label: "Tâches planifiées réussies",
+            },
+            {
+              desc: "Lorsqu'une tâche planifiée mAI ou May échoue ou ne peut pas s'exécuter",
+              key: "planningTaskFailed" as const,
+              label: "Échecs de tâches planifiées",
             },
             {
               desc: "Alerte en cas d'atteinte de 90% ou 100% de votre quota mAI",

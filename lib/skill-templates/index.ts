@@ -427,7 +427,7 @@ export const SKILL_TEMPLATES: SkillTemplateDefinition[] = [
           type: "string",
         },
       ],
-      pluginIds: ["openalex"],
+      pluginIds: ["recherche-scientifique"],
       tags: ["Recherche", "Académie", "OpenAlex", "Bibliographie"],
       tools: [
         "searchOpenAlexWorks",
@@ -480,7 +480,7 @@ export const SKILL_TEMPLATES: SkillTemplateDefinition[] = [
           type: "string",
         },
       ],
-      pluginIds: ["eurostat"],
+      pluginIds: ["statistiques"],
       tags: ["Europe", "Statistiques", "Eurostat", "Données"],
       tools: [
         "getEurostatData",
@@ -525,7 +525,7 @@ export const SKILL_TEMPLATES: SkillTemplateDefinition[] = [
           type: "string",
         },
       ],
-      pluginIds: ["gitlab-public"],
+      pluginIds: ["dev-opensource"],
       strictMcp: true,
       tags: ["Release", "GitLab", "DevOps", "Checklist"],
       tools: [
@@ -576,7 +576,7 @@ export const SKILL_TEMPLATES: SkillTemplateDefinition[] = [
           type: "string",
         },
       ],
-      pluginIds: ["wikidata"],
+      pluginIds: ["wikimedia"],
       strictMcp: true,
       tags: ["Curation", "Connaissances", "Wikidata", "Organisation"],
       tools: [

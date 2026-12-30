@@ -4,6 +4,8 @@ import { NextResponse } from "next/server";
 import { z } from "zod";
 import { remoteDeviceExecutor } from "@/lib/agent/remote-device-executor";
 import { fetchModelsForUser } from "@/lib/ai/models.server";
+import { getModelCapabilitiesFor } from "@/lib/ai/registry";
+import { resolveReasoningEffort } from "@/lib/ai/registry/capabilities";
 import { REASONING_LEVELS } from "@/lib/ai/registry/reasoning";
 import { isModelAllowedForTier } from "@/lib/ai/registry/tiers";
 import { BODY_LIMITS, readBoundedJsonBody } from "@/lib/api/bounded-body";
@@ -30,7 +32,8 @@ const startRunSchema = z
       .optional(),
     modelId: z.string().trim().min(1).max(160).optional(),
     prompt: z.string().trim().max(20_000).optional(),
-    reasoningLevel: z.enum(REASONING_LEVELS).optional(),
+    reasoningLevel: z.enum(REASONING_LEVELS).nullable().optional(),
+    skipPersistUserMessage: z.boolean().optional(),
   })
   .refine(
     (data) => Boolean(data.prompt?.trim() || data.command?.name?.trim()),
@@ -110,6 +113,8 @@ export async function POST(request: Request) {
     }
 
     let validatedModelId: string | undefined;
+    let effectiveReasoningLevel: string | null | undefined =
+      parsed.data.reasoningLevel;
     if (parsed.data.modelId) {
       const userModels = await fetchModelsForUser({
         apiKey: null,
@@ -135,6 +140,15 @@ export async function POST(request: Request) {
         });
       }
       validatedModelId = matched.id;
+      // Recadrage serveur impératif sur les niveaux réellement acceptés par le
+      // modèle : empêche d'envoyer un variant inexistant (ex. `max` sur un
+      // modèle qui n'expose que `high/medium/low` ou aucun palier).
+      const caps = getModelCapabilitiesFor(matched.id, userModels);
+      const resolved = resolveReasoningEffort({
+        capabilities: caps,
+        preferred: parsed.data.reasoningLevel ?? undefined,
+      });
+      effectiveReasoningLevel = resolved.effort;
     }
 
     const effectivePrompt =
@@ -151,9 +165,9 @@ export async function POST(request: Request) {
       mode: conv.mode,
       ...(validatedModelId ? { modelId: validatedModelId } : {}),
       prompt: effectivePrompt,
-      ...(parsed.data.reasoningLevel
-        ? { reasoningLevel: parsed.data.reasoningLevel }
-        : {}),
+      ...(effectiveReasoningLevel === undefined
+        ? {}
+        : { reasoningLevel: effectiveReasoningLevel }),
       userId: auth.userId,
     });
 
@@ -182,22 +196,33 @@ export async function POST(request: Request) {
     }
 
     // Persiste immédiatement le message utilisateur pour que l'historique Web
-    // reflète la demande dès l'envoi et survive au rechargement.
-    const userMessage = {
-      createdAt: new Date().toISOString(),
-      id: randomUUID(),
-      parts: [{ text: effectivePrompt, type: "text" as const }],
-      role: "user" as const,
-    };
-    await syncConversationEventsBatch({
-      chatId: conv.id,
-      deviceId: conv.executionDeviceId,
-      messages: [userMessage],
-      userId: auth.userId,
-    }).catch(() => undefined);
+    // reflète la demande dès l'envoi et survive au rechargement (sauf relance
+    // d'un message déjà persisté, par ex. exécution auto d'un Plan ou réessai).
+    let userMessage:
+      | {
+          createdAt: string;
+          id: string;
+          parts: Array<{ text: string; type: "text" }>;
+          role: "user";
+        }
+      | undefined;
+    if (!parsed.data.skipPersistUserMessage) {
+      userMessage = {
+        createdAt: new Date().toISOString(),
+        id: randomUUID(),
+        parts: [{ text: effectivePrompt, type: "text" as const }],
+        role: "user" as const,
+      };
+      await syncConversationEventsBatch({
+        chatId: conv.id,
+        deviceId: conv.executionDeviceId,
+        messages: [userMessage],
+        userId: auth.userId,
+      }).catch(() => undefined);
+    }
 
     return NextResponse.json(
-      { ...result, userMessage },
+      { ...result, ...(userMessage ? { userMessage } : {}) },
       {
         headers: { "Cache-Control": "no-store" },
         status: 201,

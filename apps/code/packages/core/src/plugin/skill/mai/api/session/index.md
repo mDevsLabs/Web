@@ -4,7 +4,7 @@
 
 Retrieve sessions in the requested order. Items keep that order across pages; use cursor.next or cursor.previous to move through the ordered list.
 
-Parameters:
+Paramètres :
 
 - `limit?: string` Maximum number of sessions to return. Defaults to the newest 50 sessions.
 - `order?: "asc" | "desc"` Session order for the first page. Use desc for newest first or asc for oldest first.
@@ -16,13 +16,13 @@ Parameters:
 - `subpath?: string` With project, only sessions at this path relative to the project directory.
 - `cursor?: string` Opaque cursor from a previous page's cursor.next or cursor.previous. It carries that page's filters and order, so other filters are ignored.
 
-Returns: `SessionsResponse`
+Renvoie : `SessionsResponse`
 
 ## POST /api/session
 
 Create a session at the requested location. A parentID creates a linked child session at its parent's location.
 
-Body:
+Corps :
 
 - `id?: string` If a session with this ID already exists, it is returned unchanged, so retries are safe.
 - `parentID?: string` Creates a child session at the parent's location. Each time the child finishes running, it sends its last reply to the parent as a `<background-result kind="subagent">` message and wakes the parent, unless the parent has a staged revert.
@@ -33,26 +33,32 @@ Body:
 - `metadata?: Record<string, unknown>` Opaque to MaiCode. Child sessions inherit the parent's metadata unless you pass your own.
 - `permissions?: Permission.Ruleset` Applied on top of the agent's rules. Child sessions inherit the parent's rules unless you pass your own.
 
-Returns: `{ data: Session.Info }`
+Renvoie : `{ data: Session.Info }`
 
 ## GET /api/session/{sessionID}
 
 Retrieve a session by ID.
 
-Returns: `{ data: Session.Info }`
+Renvoie : `{ data: Session.Info }`
 
 ## PATCH /api/session/{sessionID}
 
 Update mutable session properties.
 
-Body:
+Corps :
 
 - `title?: string`
 - `metadata?: Record<string, unknown>`
 - `permissions?: Permission.Ruleset`
 - `archived?: boolean` Archive the session with true or restore it with false. Repeating the current state is a no-op.
 
-Returns: nothing
+Renvoie : rien
+
+## DELETE /api/session/{sessionID}
+
+Delete a session and its child sessions.
+
+Renvoie : rien
 
 ## Types
 

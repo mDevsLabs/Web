@@ -3,7 +3,7 @@ import {
   isValidIanaTimezone,
   scheduleIntentSchema,
 } from "@/lib/agent/contracts";
-import { checkAgentAccess } from "@/lib/agent/gate";
+import { checkAgentAccess, checkAgentWeeklyQuota } from "@/lib/agent/gate";
 import { nextOccurrenceFromRule } from "@/lib/agent/scheduler/occurrence";
 import { resolveOnceDueAt } from "@/lib/agent/scheduler/once";
 import {
@@ -100,6 +100,10 @@ export async function POST(request: Request) {
   const access = checkAgentAccess(auth);
   if (!access.allowed) {
     return access.response;
+  }
+  const quotaError = await checkAgentWeeklyQuota(auth);
+  if (quotaError) {
+    return quotaError;
   }
 
   // Les références sont validées DÈS la création, pas à la première exécution :

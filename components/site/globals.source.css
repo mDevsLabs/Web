@@ -94,13 +94,23 @@
   a, button, [role="button"], summary, label {
     touch-action: manipulation;
   }
+
+  /* Supprime la croix native Chromium/WebKit sur les champs de recherche :
+     nos composants rendent déjà un bouton d'effacement dédié et accessible. */
+  input[type="search"]::-webkit-search-decoration,
+  input[type="search"]::-webkit-search-cancel-button,
+  input[type="search"]::-webkit-search-results-button,
+  input[type="search"]::-webkit-search-results-decoration {
+    -webkit-appearance: none;
+    appearance: none;
+  }
 }
 
 body {
   background-color: #fafafa;
   color: #0f172a;
   font-family: var(--font-sans);
-  overflow-x: hidden;
+  overflow-x: clip;
   /* Ressenti tactile natif : supprime le flash de surbrillance au tap */
   -webkit-tap-highlight-color: transparent;
   -webkit-text-size-adjust: 100%;

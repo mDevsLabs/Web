@@ -53,7 +53,10 @@ export async function GET(
   try {
     const db = await dbReady();
     const [conv] = await db
-      .select()
+      .select({
+        executionDeviceId: chat.executionDeviceId,
+        executionTarget: chat.executionTarget,
+      })
       .from(chat)
       .where(and(eq(chat.id, chatId), eq(chat.userId, auth.userId)))
       .limit(1);

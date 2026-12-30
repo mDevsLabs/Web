@@ -22,7 +22,21 @@ import {
  */
 
 type RateBucket = { count: number; resetAt: number };
+const MAX_RATE_LIMIT_BUCKETS = 10_000;
 const rateLimitBuckets = new Map<string, RateBucket>();
+
+function pruneRateLimitBuckets(now: number): void {
+  for (const [k, v] of rateLimitBuckets) {
+    if (v.resetAt <= now) {
+      rateLimitBuckets.delete(k);
+    }
+  }
+  while (rateLimitBuckets.size >= MAX_RATE_LIMIT_BUCKETS) {
+    const oldest = rateLimitBuckets.keys().next().value;
+    if (oldest === undefined) break;
+    rateLimitBuckets.delete(oldest);
+  }
+}
 
 async function consumeRateLimit(
   key: string,
@@ -48,6 +62,10 @@ async function consumeRateLimit(
   const now = Date.now();
   const bucket = rateLimitBuckets.get(key);
   if (!bucket || bucket.resetAt <= now) {
+    // BUG-76 : purger les buckets expirés et borner la taille de la Map.
+    if (rateLimitBuckets.size >= MAX_RATE_LIMIT_BUCKETS) {
+      pruneRateLimitBuckets(now);
+    }
     rateLimitBuckets.set(key, { count: 1, resetAt: now + 60_000 });
     return true;
   }

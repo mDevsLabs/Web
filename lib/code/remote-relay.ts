@@ -215,7 +215,38 @@ export async function relaySignedDeviceRequest<
       };
     }
 
-    const data = (await response.json().catch(() => ({}))) as T;
+    const MAX_RELAY_RESPONSE_BYTES = 2 * 1024 * 1024;
+    const rawBody = await response.text();
+    if (Buffer.byteLength(rawBody, "utf8") > MAX_RELAY_RESPONSE_BYTES) {
+      await recordCliRemoteAudit({
+        action: `${params.auditAction}:response_too_large`,
+        chatId: params.chatId,
+        deviceId: params.deviceId,
+        metadata: {
+          bytes: Buffer.byteLength(rawBody, "utf8"),
+          status: response.status,
+        },
+        result: "denied",
+        runId: params.runId,
+        surface: "web",
+        userId: params.userId,
+      });
+      return {
+        code: "relay_error",
+        message:
+          "La réponse de l'appareil dépasse la taille maximale autorisée.",
+        ok: false,
+        status: 502,
+      };
+    }
+    let data = {} as T;
+    if (rawBody.trim()) {
+      try {
+        data = JSON.parse(rawBody) as T;
+      } catch {
+        data = {} as T;
+      }
+    }
     await recordCliRemoteAudit({
       action: params.auditAction,
       chatId: params.chatId,

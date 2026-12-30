@@ -134,17 +134,14 @@
         Réessayer
       </button>
     </div>
+    <meta
+      content="default-src 'self'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; frame-src https://mai-officiel.vercel.app; connect-src https://mai-officiel.vercel.app;"
+      http-equiv="Content-Security-Policy"
+    >
     <iframe
-      allow="
-        clipboard-read;
-        clipboard-write;
-        fullscreen;
-        geolocation;
-        camera;
-        microphone;
-      "
+      allow="clipboard-write; fullscreen"
       id="app"
-      sandbox="allow-same-origin allow-scripts allow-forms allow-popups allow-popups-to-escape-sandbox"
+      sandbox="allow-same-origin allow-scripts allow-forms allow-popups"
       src="https://mai-officiel.vercel.app"
       title="mAI"
     ></iframe>

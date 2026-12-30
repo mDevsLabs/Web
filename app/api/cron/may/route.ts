@@ -4,6 +4,7 @@ import { BODY_LIMITS, readBoundedJsonBody } from "@/lib/api/bounded-body";
 import { errorResponse } from "@/lib/api/error-response";
 import { isPaidTier } from "@/lib/auth/plan";
 import { dbReady } from "@/lib/db/queries/connection";
+import { createNotification } from "@/lib/db/queries/notifications";
 import { agentSchedule, maySettings } from "@/lib/db/schema";
 import { getPersistedTier } from "@/lib/db/users";
 import { runScheduledMayBriefings } from "@/lib/may/briefing";
@@ -123,15 +124,33 @@ async function handleMayCron(request: Request) {
           ? cfg.taskKind
           : "background_task";
 
-      await launchMayBackgroundTask({
+      const launchRes = await launchMayBackgroundTask({
         chatId: chatRow.id,
         instructions: sched.instructions,
+        isScheduled: true,
         kind: taskKind,
         label: sched.title,
         notifyUrgent: Boolean(cfg.notifyUrgent),
+        scheduleId: sched.id,
         tier,
         userId: sched.userId,
       });
+
+      if (!launchRes.ok) {
+        await db
+          .update(agentSchedule)
+          .set({ lastError: launchRes.message, updatedAt: now })
+          .where(eq(agentSchedule.id, sched.id))
+          .catch(() => {});
+        await createNotification({
+          body: `La tâche planifiée May « ${sched.title} » n'a pas pu démarrer : ${launchRes.message}`,
+          dedupeKey: `may:sched:err:${sched.id}:${now.toISOString().slice(0, 13)}`,
+          link: "/may",
+          title: "May — Échec de tâche planifiée",
+          type: "may_task_failed",
+          userId: sched.userId,
+        }).catch(() => {});
+      }
 
       const rawRecurrence = String(rule.kind ?? "once");
       const recurrence: MayScheduleRecurrence =

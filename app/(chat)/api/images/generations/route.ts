@@ -268,7 +268,9 @@ export async function POST(req: NextRequest) {
       try {
         await releaseImageGenerationReservation({
           reservationId: reservation.reservationId,
+          usageDate: reservation.usageDate,
           userId,
+          userKeys: [user.id, user.email],
         });
         if (token) {
           invalidateSettingsCache(token);
@@ -349,19 +351,39 @@ export async function POST(req: NextRequest) {
     }
     const imageUrl = persisted.url;
 
-    // Confirmation de la réservation existante : même si cette mise à jour
-    // échoue, la ligne `pending` reste comptabilisée (aucun contournement).
+    // Confirmation de la réservation existante : `mai_daily_image_usage` a déjà
+    // comptabilisé l'unité sur le jour UTC de réservation. Même si la mise à
+    // jour de l'historique échoue ou ne touche aucune ligne après livraison,
+    // le quota reste compté et l'anomalie est journalisée (BUG-07).
     try {
-      await confirmImageGenerationReservation({
+      const confirmation = await confirmImageGenerationReservation({
         imageUrl,
         reservationId: reservation.reservationId,
         userId,
       });
+      if (!confirmation?.confirmed) {
+        logError(
+          "Image livrée mais confirmation d'historique introuvable (quota maintenu)",
+          {
+            reservationId: reservation.reservationId,
+            usageDate: reservation.usageDate,
+            userId,
+          }
+        );
+      }
       if (token) {
         invalidateSettingsCache(token);
       }
     } catch (dbErr) {
-      logError("Erreur confirmation réservation image en base", dbErr);
+      logError(
+        "Erreur confirmation réservation image en base après livraison (quota maintenu)",
+        {
+          error: dbErr instanceof Error ? dbErr.message : String(dbErr),
+          reservationId: reservation.reservationId,
+          usageDate: reservation.usageDate,
+          userId,
+        }
+      );
     }
 
     // Projection minimale : l'URL renvoyée est celle que la galerie

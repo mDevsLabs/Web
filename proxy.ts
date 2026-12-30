@@ -26,29 +26,59 @@ import {
   buildContentSecurityPolicy,
   generateCspNonce,
 } from "./lib/security/csp";
+import { origineConfiance } from "./lib/security/origine-confiance-pure";
 import {
+  cheminSansBasePath,
+  doitAppliquerGardeCsrfProxy,
   estCheminStatiquePublic,
   estRouteApiAutonome,
+  routeAutoriseFramesAppsCommunaute,
 } from "./lib/security/proxy-policy";
+
+/** Politique CSP minimale pour les réponses API JSON (aucun document HTML). */
+const API_CONTENT_SECURITY_POLICY =
+  "default-src 'none'; frame-ancestors 'none'";
 
 export async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
   const base = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+  const normalizedPath = cheminSansBasePath(pathname, base);
+  const isApiPath =
+    normalizedPath === "/api" || normalizedPath.startsWith("/api/");
 
-  // CSP construite par requête : le nonce est unique, et Next.js l'applique
-  // automatiquement à ses scripts dès qu'il le lit dans l'en-tête CSP de la
-  // requête. C'est ce qui permet de retirer `'unsafe-inline'` de `script-src`.
-  const nonce = generateCspNonce();
-  const csp = buildContentSecurityPolicy({ nonce });
   const cspHeaderKey =
     process.env.CSP_REPORT_ONLY === "1"
       ? "Content-Security-Policy-Report-Only"
       : "Content-Security-Policy";
 
+  // Sur `/api/*` (JSON/flux, jamais HTML), inutile de générer un nonce crypto
+  // CSPRNG ni d'assembler la grande CSP HTML ou de cloner les en-têtes.
+  let cachedHtmlCsp: { csp: string; nonce: string } | null = null;
+  const getHtmlCsp = () => {
+    if (!cachedHtmlCsp) {
+      const nonce = generateCspNonce();
+      cachedHtmlCsp = {
+        csp: buildContentSecurityPolicy({
+          allowCommunityAppFrames:
+            routeAutoriseFramesAppsCommunaute(normalizedPath),
+          nonce,
+        }),
+        nonce,
+      };
+    }
+    return cachedHtmlCsp;
+  };
+
   // Toute réponse du proxy porte la politique. Les documents rendus y gagnent
   // aussi le nonce côté REQUÊTE : c'est ce que Next.js lit pour estampiller
   // ses scripts inline.
   const continueWithCsp = () => {
+    if (isApiPath) {
+      const response = NextResponse.next();
+      response.headers.set(cspHeaderKey, API_CONTENT_SECURITY_POLICY);
+      return response;
+    }
+    const { csp, nonce } = getHtmlCsp();
     const requestHeaders = new Headers(request.headers);
     requestHeaders.set("Content-Security-Policy", csp);
     requestHeaders.set("x-nonce", nonce);
@@ -60,7 +90,10 @@ export async function proxy(request: NextRequest) {
   };
 
   const withCsp = <T extends Response>(response: T): T => {
-    response.headers.set(cspHeaderKey, csp);
+    response.headers.set(
+      cspHeaderKey,
+      isApiPath ? API_CONTENT_SECURITY_POLICY : getHtmlCsp().csp
+    );
     return response;
   };
 
@@ -72,6 +105,37 @@ export async function proxy(request: NextRequest) {
 
   if (pathname === "/ping" || pathname === "/ping/") {
     return withCsp(new Response("pong", { status: 200 }));
+  }
+
+  // Garde CSRF centralisée pour toutes les mutations `/api/*` non exemptées
+  // (évaluée avant maintenance, DB ou handler : 0 requête base sur CSRF rejeté).
+  if (isApiPath) {
+    const hasBearerAuthorization = /^bearer\s+\S+/i.test(
+      request.headers.get("authorization") ?? ""
+    );
+    const hasSessionCookie = MAI_SESSION_COOKIE_NAMES.some((name) =>
+      Boolean(request.cookies.get(name)?.value)
+    );
+    if (
+      doitAppliquerGardeCsrfProxy({
+        hasBearerAuthorization,
+        hasSessionCookie,
+        method: request.method,
+        normalizedPath,
+      }) &&
+      !origineConfiance(request)
+    ) {
+      return withCsp(
+        NextResponse.json(
+          {
+            code: "access_denied",
+            message: "Origine de la requête non autorisée.",
+            status: API_ERROR_STATUS.access_denied,
+          },
+          { status: API_ERROR_STATUS.access_denied }
+        )
+      );
+    }
   }
 
   // Exemptions avant toute lecture de maintenance (NEON) :
@@ -312,6 +376,6 @@ export const config = {
     // Aucune exemption par EXTENSION : une route applicative nommée
     // `/chat/mon-id.png` doit traverser le proxy comme n'importe quelle page
     // privée. Seuls les répertoires d'assets déclarés sont exclus.
-    "/((?!_next/static|_next/image|favicon\\.ico|favicon\\.png|logo\\.png|may\\.png|download\\.png|manifest\\.webmanifest|sw\\.js|theme-init\\.js|preview\\.mp4|coder/logo\\.png|vibe/logo\\.png|site/(?:[^/]+\\.(?:ico|png|jpg|JPG|jpeg|webp|svg)|(?:devices|mai-[^/]+|news|sounds)/)|quizzly/[^/]+\\.(?:gif|webp)$|sitemap\\.xml|robots\\.txt|models/|images/|icons/|plugins/|voice/|workers/|demo-assets/|may/avatar-(?:32|64|192|512)\\.(?:png|webp)$|may/may-(?:contente|coucou|idee|pc|recherche)\\.gif$).*)",
+    "/((?!_next/static|_next/image|favicon\\.ico|favicon\\.png|logo\\.png|may\\.png|music\\.png|download\\.png|apple\\.png|windows\\.png|android\\.png|linux\\.png|manifest\\.webmanifest|sw\\.js|theme-init\\.js|preview\\.mp4|coder/logo\\.png|vibe/logo\\.png|music/covers/|music/[^/]+\\.mp3$|site/(?:[^/]+\\.(?:ico|png|jpg|JPG|jpeg|webp|svg)|(?:devices|mai-[^/]+|news|sounds)/)|quizzly/[^/]+\\.(?:gif|webp)$|sitemap\\.xml|robots\\.txt|models/|images/|icons/|plugins/|voice/|workers/|demo-assets/|may/avatar-(?:32|64|192|512)\\.(?:png|webp)$|may/may-(?:contente|coucou|idee|pc|recherche)\\.gif$).*)",
   ],
 };

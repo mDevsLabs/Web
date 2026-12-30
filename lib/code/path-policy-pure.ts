@@ -274,6 +274,76 @@ export function hasHiddenPathSegment(relativePath: string): boolean {
 }
 
 /**
+ * Valide un chemin relatif de fichier demandé dans l'explorateur Web distant
+ * (CLI-D28 / CLI-D29 / CLI-D30).
+ *
+ * Particularité importante : les fichiers `.env` / `.env.*` (hors dossiers
+ * parents cachés) sont routés vers l'endpoint `env-names` afin d'exposer
+ * uniquement les noms de variables sans valeur. L'ordre des contrôles évite
+ * qu'un `.env` soit rejeté à tort comme fichier caché avant ce routage.
+ */
+export function validateExplorerRelativeFile(
+  relativeFile: string
+):
+  | { allowed: true; envProtected: boolean }
+  | { allowed: false; reason: string } {
+  const trimmed = relativeFile.trim();
+  if (!trimmed || trimmed.includes("\0")) {
+    return { allowed: false, reason: "Chemin de fichier invalide." };
+  }
+  const normalized = normalizePosixLikePath(trimmed);
+  if (
+    normalized.startsWith("/") ||
+    WINDOWS_DRIVE_PREFIX_RE.test(normalized) ||
+    normalized.split("/").some((segment) => segment === "..")
+  ) {
+    return {
+      allowed: false,
+      reason:
+        "Accès refusé : les traversées de chemin ne sont pas autorisées dans l'explorateur Web.",
+    };
+  }
+
+  const sensitive = isSensitiveBlockedPath(normalized);
+  if (sensitive.blocked) {
+    return {
+      allowed: false,
+      reason:
+        sensitive.reason ??
+        "Ce fichier est interdit par la politique de sécurité.",
+    };
+  }
+
+  if (isSecretEnvFile(normalized)) {
+    const segments = normalized.split("/").filter(Boolean);
+    const parentSegments = segments.slice(0, -1);
+    if (
+      parentSegments.some(
+        (segment) =>
+          segment.startsWith(".") && segment !== "." && segment !== ".."
+      )
+    ) {
+      return {
+        allowed: false,
+        reason:
+          "Accès refusé : les fichiers situés dans des dossiers cachés ne sont pas autorisés dans l'explorateur Web.",
+      };
+    }
+    return { allowed: true, envProtected: true };
+  }
+
+  if (hasHiddenPathSegment(normalized)) {
+    return {
+      allowed: false,
+      reason:
+        "Accès refusé : les fichiers et dossiers cachés ne sont pas autorisés dans l'explorateur Web.",
+    };
+  }
+
+  return { allowed: true, envProtected: false };
+}
+
+/**
  * Vérification lexicale côté serveur Cloud (sans `node:fs`) qu'une cible
  * absolue reste dans une racine autorisée et hors denylist sensible.
  * L'appareil local revalide systématiquement les liens symboliques via

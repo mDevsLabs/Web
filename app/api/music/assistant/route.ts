@@ -31,6 +31,8 @@ export const maxDuration = 60;
 const assistantBodySchema = z.object({
   activePlaylistId: z.string().uuid().optional(),
   currentTrackId: z.string().uuid().optional(),
+  mentionedPlaylistIds: z.array(z.string().uuid()).max(10).optional(),
+  mentionedTrackIds: z.array(z.string().uuid()).max(20).optional(),
   messages: z
     .array(
       z.object({
@@ -174,6 +176,8 @@ export async function POST(request: Request) {
       activePlaylistId: parsed.data.activePlaylistId,
       catalogue: userModels,
       currentTrackId: parsed.data.currentTrackId,
+      mentionedPlaylistIds: parsed.data.mentionedPlaylistIds,
+      mentionedTrackIds: parsed.data.mentionedTrackIds,
       messages: parsed.data.messages,
       modelId: effectiveModelId,
       reasoningLevel: prefs?.reasoningLevel,
@@ -224,6 +228,7 @@ export async function POST(request: Request) {
       ok: true,
       playerCommands: outcome.playerCommands,
       playlists: outcome.playlists,
+      ...(outcome.preferencesUpdated ? { preferencesUpdated: true } : {}),
       ...(outcome.reasoning ? { reasoning: outcome.reasoning } : {}),
       reply: outcome.reply,
       tracks: outcome.tracks,

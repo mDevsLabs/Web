@@ -2,6 +2,7 @@ import "server-only";
 
 import { readFileSync } from "node:fs";
 import path from "node:path";
+import { isCloudflareRuntime } from "@/lib/runtime/platform";
 
 /**
  * Repli runtime léger du démon navigateur : si l'image Docker active sur la VM
@@ -18,6 +19,9 @@ export function getFallbackDaemonPath(): string {
 }
 
 export function getFallbackBrowserDaemonBase64(): string | null {
+  if (isCloudflareRuntime()) {
+    return null;
+  }
   if (cachedBase64 !== undefined) {
     return cachedBase64;
   }

@@ -10,6 +10,7 @@ import {
   CameraIcon,
   CloudSunIcon,
   CoinsIcon,
+  FileJsonIcon,
   FileSearchIcon,
   FileTextIcon,
   GaugeIcon,
@@ -447,6 +448,48 @@ export const TOOLS_META: Record<ToolId, ToolMeta> = {
     icon: WrenchIcon as any,
     id: "devToolbox",
     label: "Boîte à outils Dev",
+  },
+  dataTableAnalyzer: {
+    description:
+      "Analyse des données structurées JSON ou CSV : profil statistique par colonne (min, max, moyenne, médiane, uniques), filtrage, tri et agrégations group-by.",
+    icon: BarChart3Icon as any,
+    id: "dataTableAnalyzer",
+    label: "Analyse de tableaux JSON/CSV",
+  },
+  markdownToolbox: {
+    description:
+      "Extraction et transformation Markdown : sommaire (outline), liens/images, conversion tableaux Markdown ↔ JSON, blocs de code et nettoyage vers texte brut.",
+    icon: FileTextIcon as any,
+    id: "markdownToolbox",
+    label: "Boîte à outils Markdown",
+  },
+  httpNetworkToolbox: {
+    description:
+      "Boîte à outils réseau & HTTP hors ligne : parsing/construction d'URL, explication des codes statut HTTP, calcul IPv4/CIDR et conversion cURL ↔ fetch.",
+    icon: GlobeIcon as any,
+    id: "httpNetworkToolbox",
+    label: "Outils HTTP & réseau",
+  },
+  schemaFormatToolbox: {
+    description:
+      "Validation JSON Schema (anti-ReDoS), inférence d'interfaces TypeScript depuis un échantillon JSON et conversions JSON ↔ YAML ↔ TOML.",
+    icon: FileJsonIcon as any,
+    id: "schemaFormatToolbox",
+    label: "Schémas & formats (YAML/TOML/TS)",
+  },
+  designColorTools: {
+    description:
+      "Accessibilité & design couleur : ratio de contraste WCAG 2.1 (AA/AAA + teinte accessible), harmonies chromatiques et échelles 50→950 en variables CSS.",
+    icon: SparklesIcon as any,
+    id: "designColorTools",
+    label: "Couleurs & contraste WCAG",
+  },
+  financeCalculator: {
+    description:
+      "Calculatrice financière exacte : TVA (HT ↔ TTC), marges et taux de marque, intérêts composés, amortissement de prêt et répartition budgétaire.",
+    icon: CoinsIcon as any,
+    id: "financeCalculator",
+    label: "Calculatrice financière",
   },
 };
 

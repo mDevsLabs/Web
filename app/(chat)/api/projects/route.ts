@@ -6,6 +6,7 @@ import {
   countProjectMembers,
   createProject,
   getProjectChatCounts,
+  getProjectPageCounts,
   getProjectsByUserId,
 } from "@/lib/db/queries";
 import { ChatbotError } from "@/lib/errors";
@@ -43,19 +44,23 @@ export async function GET(request: Request) {
   ]);
 
   const countMap = new Map(counts.map((c) => [c.projectId, c.count]));
-  const memberCounts = await Promise.all(
-    projects.map(
-      async (p) =>
-        [p.id, await countProjectMembers({ projectId: p.id })] as const
-    )
-  );
+  const projectIds = projects.map((p) => p.id);
+  const [memberCounts, pageCountMap] = await Promise.all([
+    Promise.all(
+      projects.map(
+        async (p) =>
+          [p.id, await countProjectMembers({ projectId: p.id })] as const
+      )
+    ),
+    getProjectPageCounts({ projectIds }),
+  ]);
   const memberCountMap = new Map(memberCounts);
   const withCounts = projects.map((p) => ({
     ...p,
-    // Compte TOUTES les conversations du projet (shared included) : getProjectChatCounts
-    // filtre sur les projets accessibles via getProjectAccess (owner ou membre).
+    // Compte TOUTES les conversations et pages du projet (partagé inclus).
     chatCount: p.id ? (countMap.get(p.id) ?? 0) : 0,
     memberCount: p.id ? (memberCountMap.get(p.id) ?? 0) + 1 : 1,
+    pageCount: p.id ? (pageCountMap.get(p.id) ?? 0) : 0,
   }));
 
   // Also count unassigned chats
@@ -127,7 +132,7 @@ export async function POST(request: Request) {
     if (error instanceof z.ZodError) {
       return new ChatbotError("bad_request:api", error.message).toResponse();
     }
-    console.error("Create project error:", error);
+    console.error("Erreur de création du projet :", error);
     return new ChatbotError("bad_request:database").toResponse();
   }
 }

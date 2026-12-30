@@ -61,7 +61,7 @@ const makeLayer = () =>
     PluginTestLayer,
     AppNodeBuilder.build(LayerNode.group([SessionContext.node, FileMutation.node, FileWrite.node, Formatter.node]), [
       Location.node.replace(Location.boundNode({ directory: AbsolutePath.make("/project") })),
-      CodeModeApi.node.replace(Layer.succeed(CodeModeApi.Service, CodeModeApi.disabled)),
+      CodeModeApi.node.replace(Layer.succeed(CodeModeApi.Service, CodeModeApi.unavailable)),
       Flag.node.replace(Flag.testLayer([], { app: { channel: "local" }, overrides: "full_codemode" })),
       WebSearch.node.replace(
         Layer.mock(WebSearch.Service, {

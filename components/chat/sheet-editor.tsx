@@ -2,7 +2,7 @@
 
 import { useTheme } from "next-themes";
 import { parse, unparse } from "papaparse";
-import { memo, useCallback, useEffect, useMemo, useState } from "react";
+import { memo, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { DataGrid, renderTextEditor } from "react-data-grid";
 import { cn } from "@/lib/utils";
 
@@ -89,10 +89,20 @@ const PureSpreadsheetEditor = ({ content, saveContent }: SheetEditorProps) => {
   );
 
   const [localRows, setLocalRows] = useState(initialRows);
+  const lastEmittedCsvRef = useRef<string | null>(null);
 
   useEffect(() => {
+    // BUG-54 : ne pas écraser les frappes en cours avec l'écho de notre propre
+    // sauvegarde débouncée.
+    if (
+      lastEmittedCsvRef.current !== null &&
+      content === lastEmittedCsvRef.current
+    ) {
+      return;
+    }
+    lastEmittedCsvRef.current = null;
     setLocalRows(initialRows);
-  }, [initialRows]);
+  }, [content, initialRows]);
 
   const generateCsv = (data: string[][]) => unparse(data);
 
@@ -104,6 +114,7 @@ const PureSpreadsheetEditor = ({ content, saveContent }: SheetEditorProps) => {
     );
 
     const newCsvContent = generateCsv(updatedData);
+    lastEmittedCsvRef.current = newCsvContent;
     saveContent(newCsvContent, true);
   };
 

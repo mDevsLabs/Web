@@ -228,12 +228,22 @@ download_file() {
   local url="$1"
   local dest="$2"
   local label="$3"
+  # SEC-24 : validation stricte URL (https + hôtes officiels, pas d'injection d'options).
+  if [[ "$url" != https://* || "$url" == -* ]]; then
+    fail "URL refusée par sécurité : @DOLLAR@{url}"
+  fi
+  local host
+  host="$(printf "%s" "$url" | sed -E 's|^https://([^/:?#]+).*|\1|' | tr '[:upper:]' '[:lower:]')"
+  case "$host" in
+    api.github.com|github.com|objects.githubusercontent.com|release-assets.githubusercontent.com) ;;
+    *) fail "Hôte de téléchargement non autorisé : @DOLLAR@{host}" ;;
+  esac
   if [[ "@DOLLAR@{IS_TTY}" -eq 1 ]]; then
     info "Téléchargement de @DOLLAR@{label}…"
-    curl -fL --retry 3 --retry-delay 2 --progress-bar -o "@DOLLAR@{dest}" "@DOLLAR@{url}" \
+    curl --proto '=https' --proto-redir '=https' --max-time 300 --max-filesize 262144000 -fL --retry 3 --retry-delay 2 --progress-bar -o "@DOLLAR@{dest}" -- "@DOLLAR@{url}" \
       || fail "Impossible de télécharger @DOLLAR@{label}" "URL : @DOLLAR@{url}"
   else
-    curl -fsSL --retry 3 --retry-delay 2 -o "@DOLLAR@{dest}" "@DOLLAR@{url}" \
+    curl --proto '=https' --proto-redir '=https' --max-time 300 --max-filesize 262144000 -fsSL --retry 3 --retry-delay 2 -o "@DOLLAR@{dest}" -- "@DOLLAR@{url}" \
       || fail "Impossible de télécharger @DOLLAR@{label}" "URL : @DOLLAR@{url}"
   fi
 }
@@ -409,12 +419,16 @@ add_to_path() {
     return 0
   fi
 
+  # SEC-24 : refuser tout métacaractère shell dans MAI_INSTALL_DIR avant écriture dans le profil shell.
+  if [[ "@DOLLAR@{MAI_INSTALL_DIR}" =~ [\"\'\`\$\;\|\&\<\>\\] ]]; then
+    fail "MAI_INSTALL_DIR contient des caractères interdits : @DOLLAR@{MAI_INSTALL_DIR}"
+  fi
   local shell_name config_file path_line
   shell_name="$(basename "@DOLLAR@{SHELL:-bash}")"
   if [[ "@DOLLAR@{MAI_INSTALL_DIR}" == "$HOME/.mai/bin" ]]; then
     path_line='export PATH="$HOME/.mai/bin:$PATH"'
   else
-    path_line="export PATH=\"@DOLLAR@{MAI_INSTALL_DIR}:\$PATH\""
+    path_line="export PATH='@DOLLAR@{MAI_INSTALL_DIR}':\"\$PATH\""
   fi
 
   case "@DOLLAR@{shell_name}" in
@@ -557,6 +571,14 @@ install_desktop() {
             legacy_dest="$HOME/Applications/mAI Code.app"
             mkdir -p "$HOME/Applications"
           fi
+          if [[ -e "@DOLLAR@{app_dest}" && "@DOLLAR@{ASSUME_YES}" -ne 1 ]]; then
+            printf "Remplacer @DOLLAR@{app_dest} ? (o/N) "
+            read -r confirm_replace
+            case "$confirm_replace" in
+              o|O|oui|OUI|y|Y) ;;
+              *) hdiutil detach "@DOLLAR@{mount_point}" -quiet || true; fail "Remplacement annulé par l'utilisateur." ;;
+            esac
+          fi
           rm -rf "@DOLLAR@{app_dest}" "@DOLLAR@{legacy_dest}"
           cp -R "@DOLLAR@{app_src}" "@DOLLAR@{app_dest}"
           hdiutil detach "@DOLLAR@{mount_point}" -quiet || true
@@ -571,8 +593,25 @@ install_desktop() {
           zip_dest="$HOME/Applications"
           mkdir -p "@DOLLAR@{zip_dest}"
         fi
-        unzip -oq "@DOLLAR@{installer_path}" -d "@DOLLAR@{zip_dest}"
-        ok "Application mAICLI extraite dans @DOLLAR@{zip_dest}"
+        # SEC-27 : extraction dans un temporaire vérifié avant déplacement.
+        local zip_stage="@DOLLAR@{TMP_DIR}/desktop-zip"
+        mkdir -p "@DOLLAR@{zip_stage}"
+        unzip -oq "@DOLLAR@{installer_path}" -d "@DOLLAR@{zip_stage}"
+        local app_bundle
+        app_bundle="$(find "@DOLLAR@{zip_stage}" -maxdepth 2 -name "*.app" | head -n1)"
+        [[ -n "@DOLLAR@{app_bundle}" ]] || fail "Aucun bundle .app trouvé dans @DOLLAR@{asset_name}."
+        local final_app="@DOLLAR@{zip_dest}/$(basename "@DOLLAR@{app_bundle}")"
+        if [[ -e "@DOLLAR@{final_app}" && "@DOLLAR@{ASSUME_YES}" -ne 1 ]]; then
+          printf "Remplacer @DOLLAR@{final_app} ? (o/N) "
+          read -r confirm_replace
+          case "$confirm_replace" in
+            o|O|oui|OUI|y|Y) ;;
+            *) fail "Remplacement annulé par l'utilisateur." ;;
+          esac
+        fi
+        rm -rf "@DOLLAR@{final_app}"
+        mv "@DOLLAR@{app_bundle}" "@DOLLAR@{final_app}"
+        ok "Application mAICLI installée dans @DOLLAR@{final_app}"
       fi
       ;;
     linux)

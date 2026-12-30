@@ -222,11 +222,15 @@ export async function listInstalledPluginAgentTools(params: {
   const installations = await getPluginInstallationsByUserId({
     userId: params.userId,
   });
-  const pluginIds = installations.flatMap((installation) => {
-    if (!installation.isEnabled) return [];
-    const plugin = getPluginManifest(installation.pluginId);
-    return plugin ? [plugin.id] : [];
-  });
+  const pluginIds = [
+    ...new Set(
+      installations.flatMap((installation) => {
+        if (!installation.isEnabled) return [];
+        const plugin = getPluginManifest(installation.pluginId);
+        return plugin ? [plugin.id] : [];
+      })
+    ),
+  ];
   return {
     pluginIds,
     tools: [
@@ -364,6 +368,46 @@ const TOOL_INTENT_TERMS: Record<string, string[]> = {
     "meilleur moment pour sortir",
     "prévision qualité de l'air",
   ],
+  getDataGouvDataset: [
+    "jeu de données data.gouv",
+    "dataset data.gouv",
+    "ressources data.gouv",
+  ],
+  getEducationEstablishment: [
+    "code uai",
+    "fiche lycée",
+    "fiche collège",
+    "fiche école",
+    "annuaire éducation",
+  ],
+  getFrenchCommune: [
+    "code insee",
+    "fiche commune",
+    "epci commune",
+    "population commune",
+  ],
+  getGallicaDocument: [
+    "ark gallica",
+    "notice gallica",
+    "document bnf",
+    "ark:/12148",
+  ],
+  getParcoursupFormationStats: [
+    "statistiques parcoursup",
+    "taux d'accès parcoursup",
+    "mentions admis parcoursup",
+    "sélectivité parcoursup",
+  ],
+  getPubmedArticle: [
+    "pmid",
+    "abstract pubmed",
+    "résumé pubmed",
+    "article pubmed",
+  ],
+  getPubmedRelatedArticles: [
+    "articles similaires pubmed",
+    "articles liés pubmed",
+  ],
   getAuthorBooks: ["livres de", "ouvrages de", "bibliographie de", "auteur"],
   getBookWork: ["détails de l'œuvre", "fiche d'œuvre", "ouvrage olid"],
   getEurostatData: [
@@ -470,6 +514,12 @@ const TOOL_INTENT_TERMS: Record<string, string[]> = {
   linearGetIssue: ["détail issue linear", "fiche issue linear"],
   linearListIssues: ["issues linear", "tickets linear"],
   linearListTeams: ["équipes linear", "teams linear"],
+  listFrenchTerritories: [
+    "régions françaises",
+    "départements français",
+    "codes régions",
+    "communes du département",
+  ],
   listGithubBranches: ["branches github", "branches du dépôt"],
   listGithubCommits: [
     "commits github",
@@ -563,10 +613,41 @@ const TOOL_INTENT_TERMS: Record<string, string[]> = {
     "livres sur",
     "catalogue de livres",
   ],
+  searchDataGouvDatasets: [
+    "data.gouv",
+    "données publiques france",
+    "open data france",
+    "jeu de données public",
+  ],
+  searchEducationEstablishments: [
+    "annuaire éducation",
+    "trouver un lycée",
+    "trouver un collège",
+    "écoles de la ville",
+    "établissement scolaire",
+  ],
   searchFoodProducts: [
     "rechercher un aliment",
     "chercher un produit",
     "produits alimentaires",
+  ],
+  searchFrenchCommunes: [
+    "commune française",
+    "communes du département",
+    "code postal commune",
+    "api géo",
+  ],
+  searchGallicaDocuments: [
+    "gallica",
+    "bnf",
+    "archives historiques",
+    "manuscrit ancien",
+    "source historique",
+  ],
+  searchGallicaFullText: [
+    "plein texte gallica",
+    "citation historique bnf",
+    "ocr gallica",
   ],
   searchGithubCode: ["rechercher code github", "chercher dans le code github"],
   searchGithubRepositories: ["rechercher dépôt github", "trouver repo github"],
@@ -590,6 +671,19 @@ const TOOL_INTENT_TERMS: Record<string, string[]> = {
     "publication scientifique openalex",
     "recherche openalex",
     "travaux scientifiques openalex",
+  ],
+  searchParcoursupFormations: [
+    "parcoursup",
+    "orientation post-bac",
+    "formation post-bac",
+    "licence bts but cpge",
+  ],
+  searchPubmedArticles: [
+    "pubmed",
+    "étude médicale",
+    "article biomédical",
+    "biologie",
+    "littérature médicale",
   ],
   searchPublications: [
     "publication scientifique",

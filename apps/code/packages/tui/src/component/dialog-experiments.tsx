@@ -43,13 +43,13 @@ export const experiments: Experiment[] = [
   },
   {
     id: "compaction_fold",
-    title: "Fold compactions",
-    description: "Show a finished compaction as one line that opens its summary",
+    title: "Replier les compactions",
+    description: "Afficher une compaction terminée sur une ligne qui ouvre son résumé",
   },
   {
     id: "terminal-results",
-    title: "Terminal result badges",
-    description: "Report unread completions and errors to terminals that support OSC 7501",
+    title: "Badges de résultat du terminal",
+    description: "Signaler les achèvements et erreurs non lus aux terminaux qui prennent en charge OSC 7501",
   },
   {
     id: "rich_media",

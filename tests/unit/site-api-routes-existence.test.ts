@@ -123,6 +123,21 @@ const SENTINELLE = "z9-SENTINELLE";
 
 const CHEMINS: { attentes: string[]; nom: string; chemin: string }[] = [
   {
+    attentes: ["GET", "POST"],
+    chemin: SITE_API_ROUTES.articleComments(SENTINELLE),
+    nom: "articleComments(slug)",
+  },
+  {
+    attentes: ["PATCH", "DELETE"],
+    chemin: SITE_API_ROUTES.articleComment(SENTINELLE, SENTINELLE),
+    nom: "articleComment(slug, commentId)",
+  },
+  {
+    attentes: ["POST"],
+    chemin: SITE_API_ROUTES.articleCommentVote(SENTINELLE, SENTINELLE),
+    nom: "articleCommentVote(slug, commentId)",
+  },
+  {
     attentes: ["POST"],
     chemin: SITE_API_ROUTES.accountPlan,
     nom: "accountPlan",
@@ -145,23 +160,8 @@ const CHEMINS: { attentes: string[]; nom: string; chemin: string }[] = [
   },
   {
     attentes: ["GET"],
-    chemin: SITE_API_ROUTES.githubActivity(SENTINELLE),
-    nom: "githubActivity(repo)",
-  },
-  {
-    attentes: ["GET"],
-    chemin: SITE_API_ROUTES.githubActivity(),
-    nom: "githubActivity()",
-  },
-  {
-    attentes: ["GET"],
-    chemin: SITE_API_ROUTES.githubReleases(SENTINELLE, true),
-    nom: "githubReleases(repo, pre)",
-  },
-  {
-    attentes: ["GET"],
-    chemin: SITE_API_ROUTES.githubStats(SENTINELLE),
-    nom: "githubStats(repo)",
+    chemin: SITE_API_ROUTES.githubReleasesCatalog(SENTINELLE),
+    nom: "githubReleasesCatalog(repo)",
   },
 ];
 
@@ -175,7 +175,12 @@ const CHEMINS: { attentes: string[]; nom: string; chemin: string }[] = [
  * Site — parcourir tout le dépôt ferait en plus dépendre ce test des fichiers que
  * d'autres suites écrivent pendant la même exécution.
  */
-const SOURCES_SITE = ["app/(chat)/site", "components/site", "lib/site"]
+const SOURCES_SITE = [
+  "app/(chat)/site",
+  "app/(site)/site",
+  "components/site",
+  "lib/site",
+]
   .flatMap((dossier) => marcher(resolve(ROOT, dossier)))
   .filter((fichier) => /\.(ts|tsx)$/.test(fichier))
   .map((fichier) => lire(fichier))
@@ -211,7 +216,7 @@ describe("Site — le registre ne promet aucune route fantôme", () => {
     // Une clé sans consommateur est un contrat que personne ne teste et que la
     // prochaine revue prendra pour une route.
     const cles = Object.keys(SITE_API_ROUTES);
-    expect(cles.length).toBeGreaterThanOrEqual(8);
+    expect(cles.length).toBeGreaterThanOrEqual(6);
     for (const cle of cles) {
       expect(
         SOURCES_SITE.includes(`SITE_API_ROUTES.${cle}`),

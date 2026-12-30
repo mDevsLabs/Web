@@ -254,11 +254,18 @@ export default function SkillsClient({
   // Épinglage rapide
   const handleTogglePin = async (s: Skill) => {
     try {
-      await fetch(`/api/skills/${s.id}`, {
+      const res = await fetch(`/api/skills/${s.id}`, {
         body: JSON.stringify({ togglePin: true }),
         headers: { "Content-Type": "application/json" },
         method: "PATCH",
       });
+      if (!res.ok) {
+        const err = (await res.json().catch(() => ({}))) as {
+          message?: string;
+        };
+        toast.error(err.message ?? "Impossible de modifier l'épinglage");
+        return;
+      }
       toast.success(
         s.pinned
           ? `Skill "${s.name}" désépinglé`

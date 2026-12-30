@@ -32,9 +32,6 @@ describe("version Node.js épinglée", () => {
       packageManager?: string;
     };
     for (const app of readdirSync(join(root, "apps"))) {
-      if (app === "cli") {
-        continue;
-      }
       const path = join("apps", app, "package.json");
       if (!existsSync(join(root, path))) {
         continue;
@@ -43,9 +40,19 @@ describe("version Node.js épinglée", () => {
         packageManager?: string;
         engines?: { node?: string };
       };
-      // Chaque application et le fork apps/code utilisent le même pnpm@10.32.1.
+      // Chaque application et le fork apps/code utilisent le même pnpm (champ packageManager racine).
       expect(pkg.packageManager, path).toBe(rootPkg.packageManager);
       expect(pkg.engines?.node, path).toMatch(/^(>=|\^)24\b/);
+    }
+  });
+
+  it("le README mentionne le bon packageManager s'il cite un numéro de version", () => {
+    const rootPkg = JSON.parse(read("package.json")) as {
+      packageManager?: string;
+    };
+    const matches = read("README.md").match(/pnpm@\d+\.\d+\.\d+/g) ?? [];
+    for (const match of matches) {
+      expect(match, "README.md").toBe(rootPkg.packageManager);
     }
   });
 
@@ -78,15 +85,48 @@ describe("version Node.js épinglée", () => {
   });
 
   it("les workflows lisent .nvmrc au lieu d'une version en dur", () => {
-    const dir = ".github/workflows";
-    for (const file of readdirSync(join(root, dir))) {
-      if (!file.endsWith(".yml")) {
-        continue;
+    const hardcodedNodeVersionRe = /^\s+node-version:\s*["']?[\dv.x]+["']?/i;
+    // Vérifie aussi la détection sur une ligne entre guillemets (ex. CFG-01).
+    expect(hardcodedNodeVersionRe.test('          node-version: "24"')).toBe(
+      true
+    );
+    expect(hardcodedNodeVersionRe.test("          node-version: '20'")).toBe(
+      true
+    );
+    expect(hardcodedNodeVersionRe.test("          node-version: 22")).toBe(
+      true
+    );
+    const yamlFiles: string[] = [];
+    for (const file of readdirSync(join(root, ".github/workflows"))) {
+      if (file.endsWith(".yml")) {
+        yamlFiles.push(join(".github/workflows", file));
       }
-      const hardcoded = read(join(dir, file))
-        .split("\n")
-        .filter((line) => /^\s+node-version:\s*(?:22|24)\b/.test(line));
+    }
+    const actionsDir = join(root, ".github/actions");
+    if (existsSync(actionsDir)) {
+      for (const action of readdirSync(actionsDir)) {
+        const candidate = join(".github/actions", action, "action.yml");
+        if (existsSync(join(root, candidate))) {
+          yamlFiles.push(candidate);
+        }
+      }
+    }
+    for (const file of yamlFiles) {
+      const content = read(file);
+      const lines = content.split("\n");
+      const hardcoded = lines.filter((line) =>
+        hardcodedNodeVersionRe.test(line)
+      );
       expect(hardcoded, file).toEqual([]);
+      // Chaque action `actions/setup-node` doit pointer sur `node-version-file: .nvmrc`.
+      for (let i = 0; i < lines.length; i += 1) {
+        if (/uses:\s*actions\/setup-node@/.test(lines[i])) {
+          const block = lines.slice(i, i + 8).join("\n");
+          expect(block, `${file}:${i + 1}`).toMatch(
+            /node-version-file:\s*\.nvmrc/
+          );
+        }
+      }
     }
   });
 

@@ -11,7 +11,6 @@ import {
   MessageCircleIcon,
   NewspaperIcon,
   PlayIcon,
-  SendIcon,
   SparklesIcon,
   UserIcon,
   XIcon,
@@ -19,6 +18,7 @@ import {
 import { AnimatePresence, motion } from "framer-motion";
 import { useEffect, useRef } from "react";
 import { Streamdown } from "streamdown";
+import { AiSendIcon } from "@/components/common/ai-action-icons";
 import {
   AnswerReasoning,
   SummarySources,
@@ -282,14 +282,14 @@ export function SearchDrawerConversation({
                 />
                 <button
                   aria-label="Envoyer"
-                  className="p-2 rounded-lg bg-primary text-primary-foreground hover:opacity-90 active:scale-95 disabled:opacity-40 transition-all cursor-pointer shrink-0"
+                  className="flex size-8 items-center justify-center rounded-full bg-foreground text-background hover:opacity-85 active:scale-95 disabled:opacity-40 transition-all cursor-pointer shrink-0"
                   disabled={
                     !followupInput.trim() || targetConversation.isLoading
                   }
                   title="Envoyer la question"
                   type="submit"
                 >
-                  <SendIcon className="size-3.5" />
+                  <AiSendIcon className="size-4" />
                 </button>
               </div>
 

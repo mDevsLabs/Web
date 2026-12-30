@@ -5,6 +5,8 @@ import { and, desc, eq, inArray, isNotNull, ne } from "drizzle-orm";
 import { getInternalModelId } from "@/lib/ai/internal-models";
 import { getLanguageModel } from "@/lib/ai/providers";
 import { type CanonicalTier, isPaidTier } from "@/lib/auth/plan";
+import { reserveWeeklyTokenQuota } from "@/lib/chat/auth";
+import { estimateQuotaReservationTokens } from "@/lib/chat/quota-estimate";
 import { recordTokenUsage } from "@/lib/db/queries/chats";
 import { dbReady, getRawClient } from "@/lib/db/queries/connection";
 import { getUserPreferences } from "@/lib/db/queries/users";
@@ -111,11 +113,22 @@ export async function handleMayDailyOpen(params: {
   const now = new Date();
   const localDate = alertDayKey(now, timezone);
 
-  // Vérifie le quota avant de réclamer le briefing
+  // Vérifie le quota en fail-closed avant de réclamer le briefing (BUG-03)
   const quota = await getMayQuotaStatus({
     tier: params.tier,
     userId: params.userId,
   });
+  if (quota.unavailable) {
+    return Response.json(
+      {
+        code: "service_unavailable",
+        created: false,
+        message: "Impossible de vérifier votre quota pour le moment.",
+        reason: "quota_unavailable",
+      },
+      { status: 503 }
+    );
+  }
   if (quota.exhausted) {
     await handleMayQuotaExhausted({
       resetAt: quota.resetAt,
@@ -429,6 +442,24 @@ export async function handleMayDailyOpen(params: {
     .filter(Boolean)
     .join("\n\n");
 
+  const briefingReservation = await reserveWeeklyTokenQuota({
+    reserveTokens: estimateQuotaReservationTokens({
+      modelMaxOutput: Math.min(maxTokensBudget, 1800),
+      prompt,
+      systemPrompt: briefingSystemPrompt,
+    }),
+    tier: params.tier,
+    userId: params.userId,
+  });
+  if (briefingReservation.response) {
+    await db
+      .update(mayBriefing)
+      .set({ status: "failed", updatedAt: new Date() })
+      .where(eq(mayBriefing.id, briefingId))
+      .catch(() => {});
+    return briefingReservation.response;
+  }
+
   const stream = new ReadableStream<Uint8Array>({
     async start(controller) {
       let accumulated = "";
@@ -454,15 +485,22 @@ export async function handleMayDailyOpen(params: {
 
         const usage = await Promise.resolve(result.usage).catch(() => null);
         totalTokens = usage?.totalTokens ?? 0;
-        await recordTokenUsage({
+        const debit = await recordTokenUsage({
           chatId: chatRow.id,
           chatMode: "may",
           inputTokens: usage?.inputTokens ?? 0,
           model: mayMainModelId,
           outputTokens: usage?.outputTokens ?? 0,
+          reservedTokens: briefingReservation.reservedTokens,
           totalTokens,
           userId: params.userId,
-        }).catch(() => {});
+          weekStart: briefingReservation.weekStart,
+        });
+        if (debit && debit.ok === false) {
+          briefingReservation.markUnreconciled?.();
+        } else {
+          briefingReservation.markCommitted();
+        }
 
         const cardPart: MayCardPart = isCatchup
           ? {
@@ -585,6 +623,10 @@ export async function handleMayDailyOpen(params: {
             })}\n\n`
           )
         );
+      } finally {
+        await briefingReservation.release().catch((relErr) => {
+          console.error("[may/briefing] Libération quota impossible:", relErr);
+        });
       }
 
       controller.enqueue(encoder.encode("data: [DONE]\n\n"));

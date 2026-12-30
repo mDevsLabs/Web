@@ -1,5 +1,10 @@
 .vercel/*
 .vercel
+.open-next
+.open-next/*
+.wrangler
+.wrangler/*
+cloudflare-env.d.ts
 node_modules*
 .next
 .next/*
@@ -20,14 +25,13 @@ tests/debug/
 # Ces fichiers sont des variantes LOCALES de la racine du dépôt.
 # Les motifs sont ANCRÉS (`/` initial) pour ne jamais ignorer un fichier
 # portant le même nom dans un sous-dossier.
-# Le point d'entrée `/main.ts` est versionné (exigé par root-modules-graph.test.ts).
+# Le point d'entrée `/main.ts` n'existe plus à la racine (commentaire historique retiré).
 /main-projects.ts
 /aiModels.ts
 /maiModels.ts
 /.neon
 
-# AI Agent Docs
-docs/AI_AGENTS_API.md
+# AI Agent Docs (anciens emplacements racine ; docs/1-web/AI_AGENTS_API.md est versionné)
 docs/llms-api.md
 *.agent-doc.md
 
@@ -45,8 +49,7 @@ test-results/
 .sbom/
 sbom.json
 
-# Builds Electron Desktop
-apps/coder/release/
+# (apps/coder/release/ retiré : application supprimée, remplacée par apps/desktop)
 
 # Secrets et sauvegardes de bases : jamais versionnés, même par accident.
 *.pem
@@ -59,8 +62,9 @@ credentials*.json
 *.sql
 *.dump
 *.sql.gz
-# Les migrations Drizzle versionnées restent suivies par Git.
+# Les migrations Drizzle versionnées restent suivies par Git (Web et Vibe).
 !lib/db/migrations/*.sql
+!apps/vibe/lib/db/migrations/*.sql
 *.log
 coverage/
 

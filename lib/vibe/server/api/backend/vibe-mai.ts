@@ -5,7 +5,7 @@
  * ============================================================================
  * VIBE SOCIAL PLATFORM — mAI CHAT & QUOTAS (vibe-mai.ts)
  * Point d'entrée : orchestration des routes mAI + réexports du socle partagé.
- * Le module est scindé (limite de taille Val Town) en :
+ * Le module est scindé par responsabilité métier en :
  *  - vibe-mai-core.ts           socle partagé (tables, helpers, détection, formatage)
  *  - vibe-mai-chat.ts           chat mAI + réponse /mai en commentaire
  *  - vibe-mai-conversations.ts  historique et CRUD des conversations

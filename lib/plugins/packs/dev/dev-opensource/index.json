@@ -1,0 +1,94 @@
+{
+  "author": "mAI",
+  "category": "dev",
+  "description": "Écosystème développeur public sans clé API : projets, issues, releases et fichiers GitLab publics, registres PyPI et Crates.io, questions Stack Exchange et veille Hacker News.",
+  "icon": {
+    "name": "GitBranch",
+    "type": "lucide"
+  },
+  "id": "dev-opensource",
+  "name": "Dev Open Source & Veille",
+  "permissions": {
+    "network": "read-only",
+    "readsUserData": false,
+    "requiresApproval": false,
+    "writesUserData": false
+  },
+  "tags": [
+    "open source",
+    "gitlab",
+    "pypi",
+    "crates",
+    "rust",
+    "python",
+    "stack overflow",
+    "hacker news",
+    "veille",
+    "public"
+  ],
+  "tools": [
+    {
+      "id": "getGitlabProjectSummary",
+      "label": "Résumé d’un projet",
+      "description": "Résumé public d’un projet GitLab.",
+      "systemHint": "getGitlabProjectSummary (résumé d'un projet PUBLIC uniquement ; ne pas l'utiliser pour un projet privé ou pour écrire. Citer l'URL du projet)"
+    },
+    {
+      "id": "listGitlabIssues",
+      "label": "Issues",
+      "description": "Issues publiques récentes d’un projet GitLab.",
+      "systemHint": "listGitlabIssues (issues publiques récentes ; filtrer par état et paginer avec page. Citer le numéro iid et l'URL, sans prétendre que la liste est exhaustive)"
+    },
+    {
+      "id": "listGitlabReleases",
+      "label": "Releases",
+      "description": "Releases publiques d’un projet GitLab.",
+      "systemHint": "listGitlabReleases (releases publiques ; paginer avec page. Citer le tag et la date de publication)"
+    },
+    {
+      "id": "readGitlabFile",
+      "label": "Lire un fichier",
+      "description": "Lit un fichier texte d’un projet GitLab public.",
+      "systemHint": "readGitlabFile (lit un fichier texte d'un projet public à une référence précise ; ne pas deviner un chemin. Citer le projet, la référence et le chemin)"
+    },
+    {
+      "id": "getPypiPackage",
+      "label": "Fiche paquet PyPI",
+      "description": "Consulte la fiche, la dernière version, la licence et les dépendances d'un paquet Python sur PyPI.",
+      "systemHint": "getPypiPackage (métadonnées, version, Python requis et dépendances d'un paquet PyPI)"
+    },
+    {
+      "id": "getCratesPackage",
+      "label": "Fiche crate Rust",
+      "description": "Consulte la fiche d'une bibliothèque Rust sur Crates.io (version, téléchargements, dépôt).",
+      "systemHint": "getCratesPackage (métadonnées, version, téléchargements et documentation d'un crate Rust)"
+    },
+    {
+      "description": "Recherche des questions Stack Exchange par mots-clés et site.",
+      "effect": "read",
+      "id": "searchStackExchange",
+      "label": "Rechercher une question",
+      "systemHint": "searchStackExchange (cherche des questions Stack Overflow/Stack Exchange ; privilégier les réponses acceptées et vérifier la date et la version concernées)"
+    },
+    {
+      "description": "Lit une question Stack Exchange et ses meilleures réponses.",
+      "effect": "read",
+      "id": "getStackExchangeQuestion",
+      "label": "Lire une question",
+      "systemHint": "getStackExchangeQuestion (lit la question et ses meilleures réponses ; signaler la réponse acceptée et le score, et ne jamais recopier de code sans le vérifier)"
+    },
+    {
+      "id": "getHackerNewsFrontPage",
+      "label": "Une de Hacker News",
+      "description": "Récupère les articles actuellement en une de Hacker News.",
+      "systemHint": "getHackerNewsFrontPage (top stories actuelles de Hacker News avec points et commentaires)"
+    },
+    {
+      "id": "searchHackerNews",
+      "label": "Rechercher sur Hacker News",
+      "description": "Recherche des discussions, annonces et articles techniques sur Hacker News.",
+      "systemHint": "searchHackerNews (recherche d'articles et discussions tech sur Hacker News via Algolia)"
+    }
+  ],
+  "version": "1.0.0"
+}

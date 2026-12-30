@@ -7,7 +7,7 @@
  * VIBE SOCIAL PLATFORM — OUTILS CRÉATIFS & ANALYTIQUES (vibe-mai-creative.ts)
  * ============================================================================
  *
- * Module séparé de `vibe-mai-fleet.ts` pour une raison prosaïque : Val Town
+ * Module séparé de `vibe-mai-fleet.ts` par découpage modulaire historique (l'ancienne contrainte
  * impose une limite de taille de fichier, et la flotte approchait déjà de
  * ses 2000 lignes. Les outils d'écriture et d'analyse y vivent désormais,
  * mais la flotte reste le point d'entrée unique : elle délègue.

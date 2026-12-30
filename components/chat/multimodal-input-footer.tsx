@@ -60,7 +60,7 @@ export function MultimodalFooterBar({
   uploadQueueCount: number;
 }) {
   return (
-    <PromptInputFooter className="flex flex-wrap items-center justify-between gap-2 px-1 pb-1 pt-0">
+    <PromptInputFooter className="flex flex-wrap items-center justify-between gap-1.5 px-1 pb-1 pt-0 sm:gap-2">
       <div className="flex min-w-0 items-center gap-1">
         <PlusMenuButton
           fileInputRef={fileInputRef}
@@ -72,7 +72,7 @@ export function MultimodalFooterBar({
         />
       </div>
 
-      <div className="flex min-w-0 flex-wrap items-center justify-end gap-1 sm:shrink-0 sm:flex-nowrap">
+      <div className="flex min-w-0 max-w-full flex-wrap items-center justify-end gap-1 sm:shrink-0 sm:flex-nowrap">
         <AgentSelectorCompact />
         <ModelSelectorCompact
           fallbackModels={chatModels}

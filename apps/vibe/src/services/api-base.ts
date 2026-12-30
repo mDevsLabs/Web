@@ -166,6 +166,9 @@ export function browserToDeepLCode(tag: string): string {
 // Toute écriture invalide le cache pour rester cohérent.
 // ─────────────────────────────────────────────
 const GET_CACHE_TTL = 15000;
+const GET_CACHE_MAX_ENTRIES = 200;
+const DEFAULT_REQUEST_TIMEOUT_MS = 20000;
+const DEFAULT_UPLOAD_TIMEOUT_MS = 120000;
 const OFFLINE_FEED_KEYS = [
   'vibe_offline_feed_for_you',
   'vibe_offline_feed_stream',
@@ -173,6 +176,46 @@ const OFFLINE_FEED_KEYS = [
 ] as const;
 
 interface CacheEntry { data: any; ts: number }
+
+function setBoundedCacheEntry(cache: Map<string, CacheEntry>, key: string, entry: CacheEntry): void {
+  if (cache.has(key)) cache.delete(key);
+  cache.set(key, entry);
+  while (cache.size > GET_CACHE_MAX_ENTRIES) {
+    const oldest = cache.keys().next().value;
+    if (oldest === undefined) break;
+    cache.delete(oldest);
+  }
+}
+
+function buildFetchSignal(callerSignal: AbortSignal | null | undefined, timeoutMs: number): { cleanup: () => void; signal: AbortSignal } {
+  const controller = new AbortController();
+  const timer = setTimeout(() => {
+    controller.abort(new DOMException("Délai d'attente de la requête dépassé.", 'TimeoutError'));
+  }, timeoutMs);
+  const onAbort = () => controller.abort(callerSignal?.reason);
+  if (callerSignal) {
+    if (callerSignal.aborted) controller.abort(callerSignal.reason);
+    else callerSignal.addEventListener('abort', onAbort, { once: true });
+  }
+  return {
+    cleanup: () => {
+      clearTimeout(timer);
+      callerSignal?.removeEventListener('abort', onAbort);
+    },
+    signal: controller.signal,
+  };
+}
+
+async function parseTolerantJsonResponse<T>(response: Response): Promise<T> {
+  if (response.status === 204 || response.status === 205) return {} as T;
+  const text = await response.text();
+  if (!text.trim()) return {} as T;
+  try {
+    return JSON.parse(text) as T;
+  } catch {
+    return {} as T;
+  }
+}
 
 
 export class ApiServiceBase {
@@ -199,7 +242,7 @@ export class ApiServiceBase {
     const p: Promise<T> = this.request<T>(endpoint)
       .then((data) => {
         if (generation === this.cacheGeneration) {
-          this.cache.set(endpoint, { data, ts: Date.now() });
+          setBoundedCacheEntry(this.cache, endpoint, { data, ts: Date.now() });
         }
         return data;
       })
@@ -335,62 +378,84 @@ export class ApiServiceBase {
 
     delete headers['Authorization'];
 
-    const url = endpoint.startsWith('http') ? endpoint : `${API_BASE}${endpoint}`;
+    let url: string;
+    if (endpoint.startsWith('http://') || endpoint.startsWith('https://')) {
+      // SEC-31 : toute URL absolue avec credentials exige HTTPS et une origine autorisée.
+      const parsed = new URL(endpoint);
+      const baseOrigin = new URL(API_BASE, typeof window !== 'undefined' ? window.location.origin : 'https://mai-officiel.vercel.app').origin;
+      const allowedOrigins = new Set([baseOrigin, 'https://mai-officiel.vercel.app']);
+      if (parsed.protocol !== 'https:' || !allowedOrigins.has(parsed.origin)) {
+        throw new Error(`Origine refusée pour une requête authentifiée (${parsed.origin}).`);
+      }
+      url = parsed.href;
+    } else {
+      url = `${API_BASE}${endpoint}`;
+    }
     const method = (options.method || 'GET').toUpperCase();
     const isReadRequest = method === 'GET' || method === 'HEAD';
-    const response = await fetch(url, {
-      ...options,
-      credentials: 'include',
-      headers,
-    });
+    // BUG-41 : timeout par défaut + parse tolérant (204/corps vide) +
+    // invalidation systématique du cache en finally pour les mutations.
+    const { cleanup, signal } = buildFetchSignal(options.signal, DEFAULT_REQUEST_TIMEOUT_MS);
+    let mutationCompleted = false;
+    try {
+      const response = await fetch(url, {
+        ...options,
+        credentials: 'include',
+        headers,
+        signal,
+      });
 
-    if (!response.ok) {
-      const errJson = (await response.json().catch(() => ({}))) || {};
-      const err = new Error(errJson.error || `Erreur (${response.status})`) as any;
-      err.status = response.status;
-      // Code machine optionnel renvoyé par le backend (ex. 'PIN_LIMIT')
-      if (errJson.code) err.code = errJson.code;
-      err.body = errJson;
-      throw err;
+      if (!response.ok) {
+        const errJson = (await parseTolerantJsonResponse<Record<string, any>>(response)) || {};
+        const err = new Error(errJson.error || `Erreur (${response.status})`) as any;
+        err.status = response.status;
+        // Code machine optionnel renvoyé par le backend (ex. 'PIN_LIMIT')
+        if (errJson.code) err.code = errJson.code;
+        err.body = errJson;
+        throw err;
+      }
+
+      mutationCompleted = !isReadRequest;
+
+      // Les GET sont déjà couverts par !isReadRequest. Exclure aussi les trackers
+      // de vue POST : une visite simple ne doit pas créer elle-même un usage API.
+      // TEST: viewPost/trackProfileView => aucun POST /v1/usage/log.
+      const SKIP_LOG_PATTERNS = ['/usage/log', '/log-usage', '/v1/log-usage', '/like', '/repost', '/bookmark', '/notifications/read', '/models'];
+      const isViewEvent = /\/view\/?(?:\?|$)/.test(endpoint);
+      const shouldLog = !isReadRequest && !isViewEvent && !SKIP_LOG_PATTERNS.some(p => endpoint.includes(p));
+
+      const json = (await parseTolerantJsonResponse<any>(response)) as any;
+
+      if (shouldLog) {
+        const actualTokens =
+          typeof json?.tokensUsed === "number"
+            ? json.tokensUsed
+            : typeof json?.usage?.total_tokens === "number"
+              ? json.usage.total_tokens
+              : typeof json?.tokens === "number"
+                ? json.tokens
+                : 10;
+        const inputTokens =
+          typeof json?.inputTokens === "number"
+            ? json.inputTokens
+            : json?.usage?.prompt_tokens;
+        const outputTokens =
+          typeof json?.outputTokens === "number"
+            ? json.outputTokens
+            : json?.usage?.completion_tokens;
+        this.logUsage(endpoint, actualTokens, {
+          inputTokens,
+          outputTokens,
+        }).catch(() => {});
+      }
+
+      return json as T;
+    } finally {
+      cleanup();
+      if (mutationCompleted) {
+        this.invalidateCache();
+      }
     }
-
-    // Les GET sont déjà couverts par !isReadRequest. Exclure aussi les trackers
-    // de vue POST : une visite simple ne doit pas créer elle-même un usage API.
-    // TEST: viewPost/trackProfileView => aucun POST /v1/usage/log.
-    const SKIP_LOG_PATTERNS = ['/usage/log', '/log-usage', '/v1/log-usage', '/like', '/repost', '/bookmark', '/notifications/read', '/models'];
-    const isViewEvent = /\/view\/?(?:\?|$)/.test(endpoint);
-    const shouldLog = !isReadRequest && !isViewEvent && !SKIP_LOG_PATTERNS.some(p => endpoint.includes(p));
-
-    const json = await response.json();
-
-    if (shouldLog) {
-      const actualTokens =
-        typeof json?.tokensUsed === "number"
-          ? json.tokensUsed
-          : typeof json?.usage?.total_tokens === "number"
-            ? json.usage.total_tokens
-            : typeof json?.tokens === "number"
-              ? json.tokens
-              : 10;
-      const inputTokens =
-        typeof json?.inputTokens === "number"
-          ? json.inputTokens
-          : json?.usage?.prompt_tokens;
-      const outputTokens =
-        typeof json?.outputTokens === "number"
-          ? json.outputTokens
-          : json?.usage?.completion_tokens;
-      this.logUsage(endpoint, actualTokens, {
-        inputTokens,
-        outputTokens,
-      }).catch(() => {});
-    }
-
-    if (!isReadRequest) {
-      this.invalidateCache();
-    }
-
-    return json;
   }
 
   protected static async request<T>(endpoint: string, options: RequestInit = {}): Promise<T> {
@@ -412,8 +477,10 @@ export class ApiServiceBase {
     tokens: number = 10,
     details?: { inputTokens?: number; outputTokens?: number }
   ): Promise<void> {
+    // BUG-67 : un seul appel vers l'endpoint réel `/v1/usage/log`.
+    const { cleanup, signal } = buildFetchSignal(undefined, DEFAULT_REQUEST_TIMEOUT_MS);
     try {
-      await fetch(`${API_BASE}/log-usage`, {
+      const res = await fetch(`${API_BASE}/v1/usage/log`, {
         method: 'POST',
         credentials: 'include',
         headers: {
@@ -427,18 +494,16 @@ export class ApiServiceBase {
           tokens,
           tokensUsed: tokens,
         }),
+        signal,
       });
-    } catch {}
-    try {
-      await fetch(`${API_BASE}/v1/usage/log`, {
-        method: 'POST',
-        credentials: 'include',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({ endpoint, tokens, tokensUsed: tokens, action_type: 'api_query' }),
-      });
-    } catch {}
+      if (!res.ok) {
+        console.warn(`[Vibe logUsage] HTTP ${res.status} pour ${endpoint}`);
+      }
+    } catch (error) {
+      console.warn('[Vibe logUsage] Échec envoi usage:', error);
+    } finally {
+      cleanup();
+    }
   }
 
   /**
@@ -458,13 +523,19 @@ export class ApiServiceBase {
       const formData = new FormData();
       formData.append(field, file);
       const headers: Record<string, string> = { Accept: 'application/json' };
-      // Une exception réseau est propagée telle quelle : aucune écriture n'est rejouée.
-      return fetch(`${API_BASE}${endpoint}`, {
-        method: 'POST',
-        credentials: 'include',
-        headers,
-        body: formData,
-      });
+      const { cleanup, signal } = buildFetchSignal(undefined, DEFAULT_UPLOAD_TIMEOUT_MS);
+      try {
+        // Une exception réseau est propagée telle quelle : aucune écriture n'est rejouée.
+        return await fetch(`${API_BASE}${endpoint}`, {
+          method: 'POST',
+          credentials: 'include',
+          headers,
+          body: formData,
+          signal,
+        });
+      } finally {
+        cleanup();
+      }
     };
 
     const toError = async (response: Response): Promise<any> => {

@@ -10,6 +10,7 @@ import { drizzle as drizzleHttp } from "drizzle-orm/neon-http";
 import { drizzle } from "drizzle-orm/postgres-js";
 import postgres from "postgres";
 import { resolveDatabaseUrl, withPooler } from "@/lib/db/connection-string";
+import { isCloudflareRuntime } from "@/lib/runtime/platform";
 import {
   ensureChatAndProjectTables,
   ensureCoreAndAuthTables,
@@ -237,7 +238,28 @@ export function resetDbClientsForTests() {
   _migrationRan = false;
 }
 
+function createCloudflarePgClient(): postgres.Sql {
+  const rawUrl = resolveDatabaseUrl();
+  if (!rawUrl) {
+    throw new Error(
+      "La variable DATABASE_URL ou POSTGRES_URL est absente. Vérifiez la configuration de l'environnement."
+    );
+  }
+  // Sur Cloudflare Workers, une socket TCP ne peut pas être partagée entre
+  // requêtes isolées : on instancie un client éphémère non mis en cache global.
+  return postgres(withPooler(rawUrl), {
+    connect_timeout: 10,
+    idle_timeout: 1,
+    max: 2,
+    max_lifetime: 5,
+    prepare: false,
+  });
+}
+
 export function getDb() {
+  if (isCloudflareRuntime()) {
+    return drizzle(createCloudflarePgClient());
+  }
   if (!_db) {
     initDb();
   }
@@ -250,6 +272,9 @@ export function getDb() {
 // Client Postgres brut, pour les modules voisins (lib/db/users.ts) qui ont
 // besoin de SQL paramétré direct. Toujours appeler après dbReady().
 export function getRawClient() {
+  if (isCloudflareRuntime()) {
+    return createCloudflarePgClient();
+  }
   return _rawClient;
 }
 
@@ -257,6 +282,9 @@ export function getRawClient() {
 // modules de requêtes voisins (agent-queries.ts), qui doivent bénéficier du
 // même init paresseux et de la même attente des migrations de types.
 export async function dbReady() {
+  if (isCloudflareRuntime()) {
+    return drizzle(createCloudflarePgClient());
+  }
   if (!_db) {
     initDb();
   }

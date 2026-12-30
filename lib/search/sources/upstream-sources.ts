@@ -4,7 +4,7 @@ import { inArray } from "drizzle-orm";
 import { normalizeModelDisplayName } from "@/lib/ai/models";
 import { fetchUserModels } from "@/lib/ai/models.server";
 import * as queries from "@/lib/db/queries";
-import { getUserCloudFiles } from "@/lib/db/queries/storage";
+import { searchUserCloudFiles } from "@/lib/db/queries/storage";
 import { pluginInstallation } from "@/lib/db/schema";
 import { PLUGIN_MANIFEST_LIST } from "@/lib/plugins/core/catalog";
 import type { SearchHit } from "@/lib/search/types";
@@ -127,53 +127,28 @@ const pluginSource: SourceResolver = {
   },
 };
 
-// ── Fichiers Cloud (amont) ─────────────────────────────────────────────────
-
-type CloudFile = {
-  id: string;
-  mime_type: string;
-  original_name: string;
-  url: string;
-};
-
-/**
- * Fichiers Cloud : aucune ligne en base, le compte est chez l'amont.
- *
- * La liste est intégralement téléchargée puis filtrée ici : c'est le prix d'une
- * source non indexable, et la raison pour laquelle elle n'a pas de curseur —
- * son total est la longueur de la liste.
- */
-async function listCloudFiles(userId: string): Promise<CloudFile[]> {
-  try {
-    const files = await getUserCloudFiles(userId, 200);
-    return files as unknown as CloudFile[];
-  } catch {
-    return [];
-  }
-}
+// ── Fichiers Cloud (filtrage SQL indexé sur `cloud_files`) ─────────────────
 
 const cloudFileSource: SourceResolver = {
   key: "file",
   search: async (ctx, terms) => {
-    const files = await listCloudFiles(ctx.user.id || "");
-    const lower = terms.map((term) => term.raw.toLowerCase());
-    const hits = files
-      .filter((file) => {
-        const haystack =
-          `${file.original_name} ${file.mime_type}`.toLowerCase();
-        return lower.every((token) => haystack.includes(token));
-      })
-      .map((file) => ({
-        external: true,
-        // L'objet est privé : le résultat pointe vers le proxy authentifié.
-        href: buildPrivateFileDownloadUrl(String(file.id)),
-        id: file.id,
-        meta: file.mime_type,
-        source: "file" as const,
-        title: file.original_name,
-      }));
+    const { files, total } = await searchUserCloudFiles({
+      limit: ctx.limit,
+      offset: ctx.offset,
+      terms: terms.map((term) => term.raw),
+      userId: ctx.user.id || "",
+    });
+    const hits = files.map((file) => ({
+      external: true,
+      // L'objet est privé : le résultat pointe vers le proxy authentifié.
+      href: buildPrivateFileDownloadUrl(String(file.id)),
+      id: file.id,
+      meta: file.mime_type,
+      source: "file" as const,
+      title: file.original_name,
+    }));
 
-    return { capped: false, hits, total: hits.length };
+    return { capped: total > ctx.offset + hits.length, hits, total };
   },
 };
 
@@ -287,7 +262,7 @@ const vibeSource: SourceResolver = {
       // les publications publiques et publiées sont cherchables : la recherche
       // d'un compte ne doit jamais exposer le contenu privé d'un autre.
       const rows = await sql`
-        SELECT p.id, p.content, u.username AS author_username, p.created_at,
+        SELECT p.id, LEFT(COALESCE(p.content, ''), 240) AS content, u.username AS author_username, p.created_at,
                count(*) OVER () AS total_count
         FROM posts p
         LEFT JOIN users u ON u.id = p.author_id

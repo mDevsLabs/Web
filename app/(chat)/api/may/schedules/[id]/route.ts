@@ -7,13 +7,17 @@ import {
 } from "@/lib/api/error-response";
 import { requireMayAccess } from "@/lib/may/access";
 import { deleteMaySchedule, updateMaySchedule } from "@/lib/may/tasks";
+import {
+  HOURLY_ONLY_ERROR_MESSAGE,
+  isFullHourDate,
+} from "@/lib/planning/hourly-policy";
 
 const patchSchema = z.object({
   dayOfMonth: z.number().int().min(1).max(31).nullable().optional(),
   hour: z.number().int().min(0).max(23).optional(),
   instructions: z.string().trim().min(1).max(4000).optional(),
   kind: z.enum(["reminder", "watch", "background_task"]).optional(),
-  minute: z.number().int().min(0).max(59).optional(),
+  minute: z.literal(0, { message: HOURLY_ONLY_ERROR_MESSAGE }).optional(),
   nextDueAt: z.string().datetime().optional(),
   notifyUrgent: z.boolean().optional(),
   recurrence: z
@@ -51,16 +55,22 @@ export async function PATCH(
         message: zodIssuesMessage(parsed.error),
       });
     }
+    const nextDueDate = parsed.data.nextDueAt
+      ? new Date(parsed.data.nextDueAt)
+      : undefined;
+    if (nextDueDate && !isFullHourDate(nextDueDate, parsed.data.timezone)) {
+      return errorResponse("invalid_request", {
+        message: HOURLY_ONLY_ERROR_MESSAGE,
+      });
+    }
     const updated = await updateMaySchedule({
       dayOfMonth: parsed.data.dayOfMonth,
       hour: parsed.data.hour,
       id,
       instructions: parsed.data.instructions,
       kind: parsed.data.kind,
-      minute: parsed.data.minute,
-      nextDueAt: parsed.data.nextDueAt
-        ? new Date(parsed.data.nextDueAt)
-        : undefined,
+      minute: 0,
+      nextDueAt: nextDueDate,
       notifyUrgent: parsed.data.notifyUrgent,
       recurrence: parsed.data.recurrence,
       status: parsed.data.status,

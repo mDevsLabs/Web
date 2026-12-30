@@ -98,19 +98,22 @@ export function formatDay(at: number) {
 
 /** A Go usage window as people say it: 5-hour, weekly or monthly. */
 export function goWindowName(limitName: string | undefined) {
-  return limitName === "5 hour" ? "5-hour" : limitName
+  if (limitName === "5 hour") return "5 heures"
+  if (limitName === "weekly") return "hebdomadaire"
+  if (limitName === "monthly") return "mensuelle"
+  return limitName
 }
 
 /** The label for a next step MaiCode Console offers on a Go refusal, naming `plan` where it renews or resumes. */
 export function goActionLabel(kind: GoRefusal.ActionKind, plan = "Go") {
   return {
-    renew: `Renew ${plan}`,
-    pay: "Pay for next month",
-    update_payment: "Update payment method",
-    resume: `Resume ${plan}`,
-    extra_usage: "Turn on Use balance",
-    upgrade: "Upgrade to Go Plus",
-    add_balance: "Add balance",
+    renew: `Renouveler ${plan}`,
+    pay: "Payer le mois prochain",
+    update_payment: "Mettre à jour le moyen de paiement",
+    resume: `Reprendre ${plan}`,
+    extra_usage: "Activer l’utilisation du solde",
+    upgrade: "Passer à Go Plus",
+    add_balance: "Recharger le solde",
   }[kind]
 }
 

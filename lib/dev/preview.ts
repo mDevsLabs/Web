@@ -27,6 +27,7 @@
  */
 
 import { getClientIp, normalizeIp } from "@/lib/net/client-ip";
+import { hasCloudflareEnvMarker } from "@/lib/runtime/platform";
 import { timingSafeCompare } from "@/lib/security/timing";
 
 export const DEV_PREVIEW_SESSION_TOKEN = "mai_dev_preview_session_token";
@@ -106,6 +107,7 @@ export function isDevPreviewEnabled(): boolean {
   if (
     process.env.VERCEL ||
     process.env.VERCEL_ENV ||
+    hasCloudflareEnvMarker() ||
     process.env.CI ||
     process.env.STAGING ||
     process.env.RAILWAY_ENVIRONMENT ||
@@ -125,10 +127,15 @@ export function isDevPreviewEnabled(): boolean {
   ) {
     return false;
   }
-  // Si le serveur dev a été démarré sur 0.0.0.0 ou une IP LAN (`--host`),
-  // l'aperçu sans connexion est strictement désactivé.
+  // SEC-36 : exiger une preuve explicite de bind loopback (`MAI_DEV_BIND_HOST`)
+  // ou un secret obligatoire (`MAI_DEV_PREVIEW_SECRET`) lorsque le bind est inconnu.
   const bindHost = process.env.MAI_DEV_BIND_HOST?.trim();
-  if (bindHost && !isAllowedDevPreviewHost(bindHost)) {
+  const hasPreviewSecret = Boolean(process.env.MAI_DEV_PREVIEW_SECRET?.trim());
+  if (bindHost) {
+    if (!isAllowedDevPreviewHost(bindHost)) {
+      return false;
+    }
+  } else if (!hasPreviewSecret) {
     return false;
   }
   if (!isLocalDatabaseUrl(process.env.DATABASE_URL)) {

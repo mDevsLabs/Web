@@ -30,7 +30,7 @@ export function useDirectoryRecents() {
     remove(projectID: string, directory: string) {
       void updateStore((draft) => {
         draft.projects[projectID] = (draft.projects[projectID] ?? []).filter((item) => item.directory !== directory)
-      }).catch((error) => console.error("Failed to remove directory recent", error))
+      }).catch((error) => console.error("Échec de la suppression du répertoire récent", error))
     },
   }
 }

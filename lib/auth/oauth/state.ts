@@ -6,6 +6,7 @@ import { getRedisClient } from "@/lib/cache/redis-client";
 import { decrypt, encrypt, isEncryptionConfigured } from "@/lib/mcp/encryption";
 import { createPkcePair } from "@/lib/mcp/oauth/shared";
 import { callbackUriFor } from "@/lib/plugins/core/oauth-state";
+import { resoudreOrigineRequeteDepuisEntetes } from "@/lib/security/origine-confiance-pure";
 import { timingSafeCompare } from "@/lib/security/timing";
 import { readEnv } from "@/lib/utils/env";
 import type { AuthOAuthProviderSpec } from "./config";
@@ -19,7 +20,7 @@ import type { AuthOAuthProviderId } from "./providers";
  * les contextes HKDF/AAD et les préfixes Redis de ceux des connecteurs plugins.
  */
 
-export type AuthOAuthFlowMode = "link" | "login";
+export type AuthOAuthFlowMode = "link" | "login" | "verify";
 
 export const AUTH_OAUTH_STATE_TTL_S = 5 * 60;
 export const AUTH_OAUTH_COOKIE_MAX_AGE_S = 10 * 60;
@@ -47,6 +48,10 @@ type StoredAuthTxn = {
   /** Preuve que le step-up TOTP a été validé avant le démarrage du flux `link` (R-02c). */
   stepUpTotpVerified?: boolean;
   userId?: string;
+  /** Contexte du challenge d'étape 2 porté en mode `verify` (liaison différée R-02b). */
+  verifyHasPendingOAuthLink?: boolean;
+  verifyJti?: string;
+  verifyLoginMethod?: string;
 };
 
 function stateContext(provider: AuthOAuthProviderId): string {
@@ -144,11 +149,13 @@ function newRandomNonce(): string {
 }
 
 export function authCallbackUrl(params: {
+  forwardedHost?: string | null;
   protocol: string | null;
   provider: AuthOAuthProviderId;
   requestUrl: string;
 }): string | null {
   const baseCallback = callbackUriFor({
+    forwardedHost: params.forwardedHost,
     protocol: params.protocol,
     requestUrl: params.requestUrl,
   });
@@ -163,6 +170,8 @@ export function authCallbackUrl(params: {
 }
 
 export async function buildAuthOAuthRedirect(params: {
+  forwardedHost?: string | null;
+  host?: string | null;
   mode: AuthOAuthFlowMode;
   protocol: string | null;
   requestUrl: string;
@@ -170,6 +179,9 @@ export async function buildAuthOAuthRedirect(params: {
   spec: AuthOAuthProviderSpec;
   stepUpTotpVerified?: boolean;
   userId?: string;
+  verifyHasPendingOAuthLink?: boolean;
+  verifyJti?: string;
+  verifyLoginMethod?: string;
 }): Promise<
   | {
       authorizeUrl: string;
@@ -183,6 +195,7 @@ export async function buildAuthOAuthRedirect(params: {
     return { ok: false, reason: "unavailable" };
   }
   const redirectUri = authCallbackUrl({
+    forwardedHost: params.forwardedHost,
     protocol: params.protocol,
     provider: params.spec.id,
     requestUrl: params.requestUrl,
@@ -190,8 +203,13 @@ export async function buildAuthOAuthRedirect(params: {
   if (!redirectUri) {
     return { ok: false, reason: "unavailable" };
   }
-  const requestOrigin = new URL(params.requestUrl).origin;
-  if (new URL(redirectUri).origin !== requestOrigin) {
+  const requestOrigin = resoudreOrigineRequeteDepuisEntetes({
+    forwardedHost: params.forwardedHost,
+    host: params.host,
+    protocol: params.protocol,
+    requestUrl: params.requestUrl,
+  });
+  if (!requestOrigin || new URL(redirectUri).origin !== requestOrigin) {
     return { ok: false, reason: "origin_mismatch" };
   }
 
@@ -203,6 +221,7 @@ export async function buildAuthOAuthRedirect(params: {
   const safeReturnTo = getSafeReturnTo(params.returnTo);
   const nonce = newRandomNonce();
   const pkce = params.spec.usePkce ? createPkcePair() : null;
+  const isBoundUserMode = params.mode === "link" || params.mode === "verify";
   const txn: StoredAuthTxn = {
     ...(pkce ? { codeVerifier: pkce.codeVerifier } : {}),
     mode: params.mode,
@@ -210,8 +229,15 @@ export async function buildAuthOAuthRedirect(params: {
     ...(params.mode === "link" && params.stepUpTotpVerified
       ? { stepUpTotpVerified: true }
       : {}),
-    ...(params.mode === "link" && params.userId
-      ? { userId: params.userId }
+    ...(isBoundUserMode && params.userId ? { userId: params.userId } : {}),
+    ...(params.mode === "verify" && params.verifyHasPendingOAuthLink
+      ? { verifyHasPendingOAuthLink: true }
+      : {}),
+    ...(params.mode === "verify" && params.verifyJti
+      ? { verifyJti: params.verifyJti }
+      : {}),
+    ...(params.mode === "verify" && params.verifyLoginMethod
+      ? { verifyLoginMethod: params.verifyLoginMethod }
       : {}),
   };
 
@@ -220,7 +246,7 @@ export async function buildAuthOAuthRedirect(params: {
       m: params.mode,
       n: nonce,
       p: params.spec.id,
-      u: params.mode === "link" ? (params.userId ?? "") : "",
+      u: isBoundUserMode ? (params.userId ?? "") : "",
       v: 1,
     },
     "auth:oauth:nonce-cookie"
@@ -254,7 +280,7 @@ export async function buildAuthOAuthRedirect(params: {
     n: nonce,
     p: params.spec.id,
     r: safeReturnTo,
-    ...(params.mode === "link" && params.userId ? { u: params.userId } : {}),
+    ...(isBoundUserMode && params.userId ? { u: params.userId } : {}),
     x: Date.now() + AUTH_OAUTH_STATE_TTL_S * 1000,
   };
   const state = encrypt(
@@ -298,6 +324,9 @@ export async function consumeAuthOAuthCallbackState(params: {
       returnTo: string;
       stepUpTotpVerified?: boolean;
       userId?: string;
+      verifyHasPendingOAuthLink?: boolean;
+      verifyJti?: string;
+      verifyLoginMethod?: string;
     }
   | { ok: false }
 > {
@@ -314,7 +343,9 @@ export async function consumeAuthOAuthCallbackState(params: {
     cookieData.p !== params.provider ||
     typeof cookieData.n !== "string" ||
     !cookieData.n ||
-    (cookieData.m !== "login" && cookieData.m !== "link")
+    (cookieData.m !== "login" &&
+      cookieData.m !== "link" &&
+      cookieData.m !== "verify")
   ) {
     return { ok: false };
   }
@@ -340,7 +371,7 @@ export async function consumeAuthOAuthCallbackState(params: {
   ) {
     return { ok: false };
   }
-  if (state.m === "link") {
+  if (state.m === "link" || state.m === "verify") {
     const cookieUser = typeof cookieData.u === "string" ? cookieData.u : "";
     if (!(state.u && cookieUser && timingSafeCompare(state.u, cookieUser))) {
       return { ok: false };
@@ -371,7 +402,7 @@ export async function consumeAuthOAuthCallbackState(params: {
       return { ok: false };
     }
     if (
-      txn.mode === "link" &&
+      (txn.mode === "link" || txn.mode === "verify") &&
       !(txn.userId && state.u && timingSafeCompare(txn.userId, state.u))
     ) {
       return { ok: false };
@@ -383,6 +414,13 @@ export async function consumeAuthOAuthCallbackState(params: {
       returnTo: getSafeReturnTo(txn.returnTo),
       ...(txn.stepUpTotpVerified ? { stepUpTotpVerified: true } : {}),
       userId: txn.userId,
+      ...(txn.verifyHasPendingOAuthLink
+        ? { verifyHasPendingOAuthLink: true }
+        : {}),
+      ...(txn.verifyJti ? { verifyJti: txn.verifyJti } : {}),
+      ...(txn.verifyLoginMethod
+        ? { verifyLoginMethod: txn.verifyLoginMethod }
+        : {}),
     };
   } catch {
     return { ok: false };

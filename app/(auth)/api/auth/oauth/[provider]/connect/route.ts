@@ -2,7 +2,10 @@ import { type NextRequest, NextResponse } from "next/server";
 import { logError } from "@/lib/api/error-response";
 import { getAuthOAuthProviderSpec } from "@/lib/auth/oauth/config";
 import { isAuthOAuthProviderId } from "@/lib/auth/oauth/providers";
-import { hasLocalPassword } from "@/lib/auth/oauth/repository";
+import {
+  hasLocalPassword,
+  listUserOAuthAccounts,
+} from "@/lib/auth/oauth/repository";
 import {
   AUTH_OAUTH_COOKIE_MAX_AGE_S,
   type AuthOAuthFlowMode,
@@ -15,6 +18,7 @@ import {
 import { requireSensitiveUser } from "@/lib/auth/require-user";
 import { getSafeReturnTo } from "@/lib/auth/return-to";
 import { isUserTotpEnabled } from "@/lib/auth/totp";
+import { resolveActiveVerificationChallenge } from "@/lib/auth/verification-challenge";
 import { isProductionEnvironment } from "@/lib/constants";
 import { internalUrl } from "@/lib/integrations/redirect";
 import { isEncryptionConfigured } from "@/lib/mcp/encryption";
@@ -32,7 +36,8 @@ export async function GET(
 ) {
   const { provider } = await params;
   const rawMode = request.nextUrl.searchParams.get("mode");
-  const mode: AuthOAuthFlowMode = rawMode === "link" ? "link" : "login";
+  const mode: AuthOAuthFlowMode =
+    rawMode === "link" ? "link" : rawMode === "verify" ? "verify" : "login";
   const base = request.nextUrl.basePath ?? "";
   const cookiePath = authOAuthCookiePath(base);
 
@@ -45,6 +50,14 @@ export async function GET(
       target.hash = "profile-linked-accounts";
       return NextResponse.redirect(target);
     }
+    if (mode === "verify") {
+      return NextResponse.redirect(
+        internalUrl(request.nextUrl, "/login", {
+          oauthError: errorCode,
+          verify: "1",
+        })
+      );
+    }
     return NextResponse.redirect(
       internalUrl(request.nextUrl, "/login", { oauthError: errorCode })
     );
@@ -55,9 +68,13 @@ export async function GET(
   }
 
   const ip = getClientIp(request.headers);
-  let linkUserId: string | undefined;
+  let boundUserId: string | undefined;
   let clearReauthCookie = false;
   let stepUpTotpVerified = false;
+  let verifyHasPendingOAuthLink = false;
+  let verifyJti: string | undefined;
+  let verifyLoginMethod: string | undefined;
+  let verifyReturnTo: string | undefined;
 
   if (mode === "link") {
     const auth = await requireSensitiveUser();
@@ -68,7 +85,7 @@ export async function GET(
         })
       );
     }
-    linkUserId = auth.userId;
+    boundUserId = auth.userId;
 
     const rateCheck = await checkAuthRateLimit({
       action: "oauth_start",
@@ -115,6 +132,48 @@ export async function GET(
       logError(`GET /api/auth/oauth/${provider}/connect (reauth)`, error);
       return errorRedirect("service_unavailable");
     }
+  } else if (mode === "verify") {
+    const challenge = await resolveActiveVerificationChallenge();
+    if (!challenge) {
+      return NextResponse.redirect(
+        internalUrl(request.nextUrl, "/login", {
+          oauthError: "verify_session_expired",
+        })
+      );
+    }
+
+    const rateCheck = await checkAuthRateLimit({
+      action: "oauth_start",
+      identifier: challenge.userId,
+      ip,
+    });
+    if (!rateCheck.allowed) {
+      return errorRedirect("rate_limited");
+    }
+
+    // Empêche d'utiliser le fournisseur déjà employé au facteur 1.
+    if (challenge.loginMethod === provider) {
+      return errorRedirect("verify_account_mismatch");
+    }
+
+    try {
+      const linkedAccounts = await listUserOAuthAccounts(challenge.userId);
+      const isLinked = linkedAccounts.some(
+        (account) => account.provider === provider
+      );
+      if (!isLinked) {
+        return errorRedirect("verify_account_mismatch");
+      }
+    } catch (error) {
+      logError(`GET /api/auth/oauth/${provider}/connect (verify)`, error);
+      return errorRedirect("service_unavailable");
+    }
+
+    boundUserId = challenge.userId;
+    verifyHasPendingOAuthLink = Boolean(challenge.hasPendingOAuthLink);
+    verifyJti = challenge.jti;
+    verifyLoginMethod = challenge.loginMethod;
+    verifyReturnTo = challenge.returnTo;
   } else {
     const rateCheck = await checkAuthRateLimit({
       action: "oauth_start",
@@ -136,20 +195,33 @@ export async function GET(
   const returnTo =
     mode === "link"
       ? "/settings?tab=profile#profile-linked-accounts"
-      : getSafeReturnTo(
-          request.nextUrl.searchParams.get("redirectUrl") ??
-            request.nextUrl.searchParams.get("next")
-        );
+      : mode === "verify"
+        ? getSafeReturnTo(
+            verifyReturnTo ??
+              request.nextUrl.searchParams.get("redirectUrl") ??
+              request.nextUrl.searchParams.get("next")
+          )
+        : getSafeReturnTo(
+            request.nextUrl.searchParams.get("redirectUrl") ??
+              request.nextUrl.searchParams.get("next")
+          );
 
   try {
     const built = await buildAuthOAuthRedirect({
+      forwardedHost: request.headers.get("x-forwarded-host"),
+      host: request.headers.get("host"),
       mode,
       protocol: request.headers.get("x-forwarded-proto"),
       requestUrl: request.url,
       returnTo,
       spec,
       stepUpTotpVerified,
-      userId: linkUserId,
+      userId: boundUserId,
+      ...(mode === "verify" && verifyHasPendingOAuthLink
+        ? { verifyHasPendingOAuthLink: true }
+        : {}),
+      ...(mode === "verify" && verifyJti ? { verifyJti } : {}),
+      ...(mode === "verify" && verifyLoginMethod ? { verifyLoginMethod } : {}),
     });
     if (!built.ok) {
       return errorRedirect(

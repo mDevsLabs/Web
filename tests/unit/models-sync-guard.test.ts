@@ -133,7 +133,9 @@ describe("Garde-fous de synchronisation des modèles (updateModels)", () => {
     const pkg = JSON.parse(
       readFileSync(join(process.cwd(), "package.json"), "utf8")
     ) as { scripts?: Record<string, string> };
-    expect(pkg.scripts?.["models:update"]).toBe("tsx scripts/updateModels.ts");
+    expect(pkg.scripts?.["models:update"]).toBe(
+      "pnpm exec tsx scripts/updateModels.ts"
+    );
 
     const scriptMod = await loadUpdateModels();
     expect(typeof scriptMod.updateModels).toBe("function");

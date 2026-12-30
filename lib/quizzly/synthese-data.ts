@@ -5,7 +5,7 @@
  * compilés dans `syntheses-manifest.generated.json` (plus aucune source parallèle).
  */
 
-import manifesteSyntheses from "./syntheses-manifest.generated.json";
+import { synthesesManifest } from "./syntheses-manifest.generated.mjs";
 
 export type FicheSyntheseFlashcard = {
   answer: string;
@@ -30,8 +30,7 @@ export type FicheSynthese = {
   title: string;
 };
 
-export const FICHES_SYNTHESE: readonly FicheSynthese[] =
-  manifesteSyntheses as readonly FicheSynthese[];
+export const FICHES_SYNTHESE: readonly FicheSynthese[] = synthesesManifest;
 
 export function fichesPourNiveau(niveau: string): FicheSynthese[] {
   return FICHES_SYNTHESE.filter((f) => f.schoolYears.includes(niveau));

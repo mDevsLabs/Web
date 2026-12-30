@@ -25,6 +25,21 @@
 
 export const JS_SANDBOX_MAX_OUTPUT = 100_000;
 export const JS_SANDBOX_MAX_CODE = 200_000;
+export const CODE_EXECUTION_MIN_TIMEOUT_MS = 1000;
+export const CODE_EXECUTION_MAX_TIMEOUT_MS = 60_000;
+export const CODE_EXECUTION_DEFAULT_TIMEOUT_MS = 10_000;
+
+/** Borne le délai maximal d'exécution client entre 1 s et 60 s (défaut 10 s). */
+export function clampCodeExecutionTimeoutMs(raw?: unknown): number {
+  const num =
+    typeof raw === "number" && Number.isFinite(raw)
+      ? Math.round(raw)
+      : CODE_EXECUTION_DEFAULT_TIMEOUT_MS;
+  return Math.min(
+    Math.max(num, CODE_EXECUTION_MIN_TIMEOUT_MS),
+    CODE_EXECUTION_MAX_TIMEOUT_MS
+  );
+}
 
 const REMOVED_CAPABILITIES = [
   "fetch",

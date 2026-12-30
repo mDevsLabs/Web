@@ -124,7 +124,7 @@ export async function PATCH(request: Request, { params }: Params) {
     const editsProject = body.projectId !== undefined;
     if ((editsContent || editsMeta) && !canEditPage(access.role)) {
       return errorResponse("access_denied", {
-        message: "Seul l'auteur peut modifier cette page.",
+        message: "Vous n'avez pas les droits d'édition sur cette page.",
       });
     }
     if (
@@ -153,8 +153,10 @@ export async function PATCH(request: Request, { params }: Params) {
       }
       current = detached;
     } else if (editsProject && body.projectId) {
-      if (!canEditPage(access.role)) {
-        return errorResponse("access_denied");
+      if (access.role !== "author") {
+        return errorResponse("access_denied", {
+          message: "Seul l'auteur peut rattacher cette page à un autre projet.",
+        });
       }
       const projectAccess = await getProjectAccess({
         projectId: body.projectId,

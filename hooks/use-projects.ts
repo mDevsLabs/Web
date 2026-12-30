@@ -1,19 +1,19 @@
 "use client";
 
 import useSWR from "swr";
+import type { ProjectRole } from "@/lib/projects/permissions";
 import { fetcher } from "@/lib/utils";
 
 export type ProjectLite = {
-  id: string;
-  name: string;
-  icon: string;
+  chatCount?: number;
   color: string;
   defaultModel?: string | null;
-  chatCount?: number;
-  // Projets partagés : rôle de l'utilisateur courant ("owner" par défaut pour
-  // les projets créés avant la migration, la ligne owner est implicite).
-  role?: "member" | "owner";
+  icon: string;
+  id: string;
   memberCount?: number;
+  name: string;
+  pageCount?: number;
+  role?: ProjectRole;
 };
 
 export function useProjects() {

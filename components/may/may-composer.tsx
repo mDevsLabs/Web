@@ -1,14 +1,12 @@
 "use client";
 
 import {
-  ArrowUpIcon,
   CornerUpLeftIcon,
   MicIcon,
   MicOffIcon,
   PaperclipIcon,
   PlusIcon,
   SearchIcon,
-  SquareIcon,
   WifiOffIcon,
   XIcon,
 } from "@mdevs/icons";
@@ -21,6 +19,7 @@ import {
   useState,
 } from "react";
 import { toast } from "sonner";
+import { AiSendIcon, AiStopIcon } from "@/components/common/ai-action-icons";
 import { DeepResearchDialogHost } from "@/components/research/deep-research-dialog-host";
 import { Button } from "@/components/ui/button";
 import {
@@ -90,6 +89,27 @@ export function MayComposer({
   const fileInputRef = useRef<HTMLInputElement>(null);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
   const recognitionRef = useRef<{ stop: () => void } | null>(null);
+  const uploadInFlightRef = useRef(0);
+  const mountedRef = useRef(true);
+  const attachmentsCountRef = useRef(0);
+
+  useEffect(() => {
+    attachmentsCountRef.current = attachments.length;
+  }, [attachments.length]);
+
+  useEffect(() => {
+    mountedRef.current = true;
+    return () => {
+      // BUG-19 & BUG-60a : arrêter la reconnaissance vocale au démontage.
+      mountedRef.current = false;
+      try {
+        recognitionRef.current?.stop();
+      } catch {
+        // Déjà arrêté
+      }
+      recognitionRef.current = null;
+    };
+  }, []);
 
   useEffect(() => {
     if (externalTextareaRef) {
@@ -131,16 +151,26 @@ export function MayComposer({
 
   const handleUploadFiles = useCallback(async (files: FileList | null) => {
     if (!files || files.length === 0) return;
+    // BUG-60a : limite cumulée de 6 pièces jointes + garde de démontage + compteur de lots.
+    const remainingSlots = Math.max(0, 6 - attachmentsCountRef.current);
+    if (remainingSlots === 0) {
+      toast.info("Vous pouvez joindre au maximum 6 fichiers par message.");
+      if (fileInputRef.current) fileInputRef.current.value = "";
+      return;
+    }
+    const batch = Array.from(files).slice(0, remainingSlots);
+    uploadInFlightRef.current += 1;
     setUploading(true);
     try {
       const uploaded: MayAttachment[] = [];
-      for (const file of Array.from(files).slice(0, 6)) {
+      for (const file of batch) {
         const formData = new FormData();
         formData.append("file", file);
         const res = await fetch("/api/files/upload", {
           body: formData,
           method: "POST",
         });
+        if (!mountedRef.current) return;
         if (!res.ok) {
           toast.error(`Impossible d'envoyer « ${file.name} ».`);
           continue;
@@ -159,13 +189,18 @@ export function MayComposer({
           });
         }
       }
-      if (uploaded.length > 0) {
-        setAttachments((prev) => [...prev, ...uploaded]);
+      if (mountedRef.current && uploaded.length > 0) {
+        setAttachments((prev) => [...prev, ...uploaded].slice(0, 6));
       }
     } catch {
-      toast.error("Échec lors de l'ajout de la pièce jointe.");
+      if (mountedRef.current) {
+        toast.error("Échec lors de l'ajout de la pièce jointe.");
+      }
     } finally {
-      setUploading(false);
+      uploadInFlightRef.current = Math.max(0, uploadInFlightRef.current - 1);
+      if (mountedRef.current && uploadInFlightRef.current === 0) {
+        setUploading(false);
+      }
       if (fileInputRef.current) fileInputRef.current.value = "";
     }
   }, []);
@@ -237,8 +272,14 @@ export function MayComposer({
       setIsListening(false);
     };
     recognitionRef.current = rec;
-    setIsListening(true);
-    rec.start();
+    try {
+      rec.start();
+      setIsListening(true);
+    } catch {
+      recognitionRef.current = null;
+      setIsListening(false);
+      toast.error("Impossible de démarrer la dictée vocale.");
+    }
   }, [isListening]);
 
   const handleSubmit = async () => {
@@ -481,7 +522,7 @@ export function MayComposer({
                         title="Arrêter"
                         type="button"
                       >
-                        <SquareIcon className="size-3 fill-current" />
+                        <AiStopIcon className="size-3.5" />
                       </Button>
                     </motion.div>
                   ) : canSend ? (
@@ -504,7 +545,7 @@ export function MayComposer({
                         size="icon-sm"
                         type="button"
                       >
-                        <ArrowUpIcon className="size-4" />
+                        <AiSendIcon className="size-4" />
                       </Button>
                     </motion.div>
                   ) : (

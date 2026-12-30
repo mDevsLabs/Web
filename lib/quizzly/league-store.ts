@@ -179,11 +179,11 @@ async function cloreProchaine(courante: string): Promise<string | null> {
             target: [quizzlyLeagueSeat.userId, quizzlyLeagueSeat.weekKey],
           });
       }
-      for (const userId of ids) {
+      if (ids.length > 0) {
         await tx
           .update(quizzlyProfile)
           .set({ league, updatedAt: maintenant })
-          .where(eq(quizzlyProfile.userId, userId));
+          .where(inArray(quizzlyProfile.userId, ids));
       }
     }
     await tx
@@ -210,8 +210,10 @@ async function cloreProchaine(courante: string): Promise<string | null> {
     return null;
   }
 
-  for (const notif of outcome.notifications) {
-    await notifierClotureLigueQuizzly(notif);
+  const NOTIF_CHUNK_SIZE = 10;
+  for (let i = 0; i < outcome.notifications.length; i += NOTIF_CHUNK_SIZE) {
+    const chunk = outcome.notifications.slice(i, i + NOTIF_CHUNK_SIZE);
+    await Promise.all(chunk.map((notif) => notifierClotureLigueQuizzly(notif)));
   }
   return outcome.weekKey;
 }

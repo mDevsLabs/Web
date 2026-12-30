@@ -2,6 +2,7 @@ import "server-only";
 
 import { bumpAccountTokenVersion } from "@/lib/auth/account-state";
 import { getTierRank } from "@/lib/auth/plan";
+import { revokeAllCliSessionsAfterAccountChange } from "@/lib/code/cli-session-service";
 import { dbReady, getRawClient } from "@/lib/db/queries/connection";
 import { invalidatePersistedTierAsync } from "@/lib/db/users";
 import type { VerificationBillingSummary } from "@/lib/email/templates";
@@ -71,10 +72,14 @@ async function runInSqlTransaction<T>(
       begin?: (cb: (tx: SqlQueryRunner) => Promise<T>) => Promise<T>;
     }
   ).begin;
-  if (typeof maybeBegin === "function") {
-    return await maybeBegin.call(sql, fn);
+  // BUG-12 : jamais d'exécution non transactionnelle en repli silencieux.
+  if (typeof maybeBegin !== "function") {
+    throw new PlanActionError(
+      "service_unavailable",
+      "Transactions SQL indisponibles : opération de forfait refusée."
+    );
   }
-  return await fn(sql);
+  return await maybeBegin.call(sql, fn);
 }
 
 type UpdatedUserRow = {
@@ -82,37 +87,67 @@ type UpdatedUserRow = {
   email: string;
   id: string;
   phone?: string | null;
+  tier?: string | null;
   username: string;
 };
 
 async function updateUserTierRow(
   runner: SqlQueryRunner,
-  params: { email?: string; tier: PlanTierLabel; userId: string }
+  params: {
+    email?: string;
+    preventDowngrade?: boolean;
+    tier: PlanTierLabel;
+    userId: string;
+  }
 ): Promise<UpdatedUserRow | null> {
-  const byId = await runner<UpdatedUserRow[]>`
-    UPDATE users
-    SET tier = ${params.tier}
+  // BUG-11 : verrou de ligne FOR UPDATE pour empêcher toute course de
+  // rétrogradation concurrente (ex. upgrade Max vs rachat Plus).
+  let lockedRows = await runner<UpdatedUserRow[]>`
+    SELECT id::text AS id, email, username, phone, avatar_url, tier
+    FROM users
     WHERE id::text = ${params.userId}::text
-    RETURNING id::text AS id, email, username, phone, avatar_url
+    FOR UPDATE
   `;
-  if (byId.length > 0) {
-    return byId[0];
+  if (lockedRows.length === 0) {
+    const cleanEmail = (params.email || "").trim().toLowerCase();
+    if (cleanEmail) {
+      const byEmail = await runner<UpdatedUserRow[]>`
+        SELECT id::text AS id, email, username, phone, avatar_url, tier
+        FROM users
+        WHERE email IS NOT NULL AND LOWER(email) = ${cleanEmail}
+        FOR UPDATE
+      `;
+      if (byEmail.length > 1) {
+        throw new PlanActionError(
+          "ambiguous_user",
+          "Plusieurs comptes correspondent à cette adresse e-mail."
+        );
+      }
+      lockedRows = byEmail;
+    }
+  }
+  const locked = lockedRows[0];
+  if (!locked) {
+    return null;
   }
 
-  const cleanEmail = (params.email || "").trim().toLowerCase();
-  if (cleanEmail) {
-    const byEmail = await runner<UpdatedUserRow[]>`
-      UPDATE users
-      SET tier = ${params.tier}
-      WHERE email IS NOT NULL AND LOWER(email) = ${cleanEmail}
-      RETURNING id::text AS id, email, username, phone, avatar_url
-    `;
-    if (byEmail.length > 0) {
-      return byEmail[0];
+  if (params.preventDowngrade) {
+    const currentTier = normalizePlanTierLabel(locked.tier);
+    if (currentTier && getTierRank(params.tier) < getTierRank(currentTier)) {
+      throw new PlanActionError(
+        "downgrade_refused",
+        `Ce code débloque le forfait ${params.tier}, inférieur à votre forfait actuel (${currentTier}).`
+      );
     }
   }
 
-  return null;
+  const updated = await runner<UpdatedUserRow[]>`
+    UPDATE users
+    SET tier = ${params.tier}
+    WHERE id::text = ${locked.id}::text
+    RETURNING id::text AS id, email, username, phone, avatar_url, tier
+  `;
+  return updated[0] ?? null;
 }
 
 /**
@@ -140,55 +175,46 @@ async function upsertBillingProfile(
 ): Promise<void> {
   const b = params.billing;
   const priceLabel = formatTierBillingLabel(params.tier, b.currency);
-  try {
-    await runner`
-      INSERT INTO subscription_billing_profiles (
-        user_id, full_name, contact_email, phone, company, tax_id,
-        address_line_1, address_line_2, postal_code, city, country,
-        currency, payment_method, last_plan, last_price_label, updated_at
-      ) VALUES (
-        ${params.userId}::text,
-        ${b.fullName},
-        ${b.contactEmail},
-        ${b.phone || null},
-        ${b.company || null},
-        ${b.taxId || null},
-        ${b.addressLine1},
-        ${b.addressLine2 || null},
-        ${b.postalCode},
-        ${b.city},
-        ${b.country || "France"},
-        ${b.currency || "EUR"},
-        'code',
-        ${params.tier},
-        ${priceLabel},
-        NOW()
-      )
-      ON CONFLICT (user_id) DO UPDATE SET
-        full_name = EXCLUDED.full_name,
-        contact_email = EXCLUDED.contact_email,
-        phone = EXCLUDED.phone,
-        company = EXCLUDED.company,
-        tax_id = EXCLUDED.tax_id,
-        address_line_1 = EXCLUDED.address_line_1,
-        address_line_2 = EXCLUDED.address_line_2,
-        postal_code = EXCLUDED.postal_code,
-        city = EXCLUDED.city,
-        country = EXCLUDED.country,
-        currency = EXCLUDED.currency,
-        payment_method = 'code',
-        last_plan = EXCLUDED.last_plan,
-        last_price_label = EXCLUDED.last_price_label,
-        updated_at = NOW()
-    `;
-  } catch (err) {
-    if (!isUndefinedTableError(err)) {
-      console.warn(
-        "[auth] sauvegarde profil facturation impossible:",
-        err instanceof Error ? err.message : err
-      );
-    }
-  }
+  await runner`
+    INSERT INTO subscription_billing_profiles (
+      user_id, full_name, contact_email, phone, company, tax_id,
+      address_line_1, address_line_2, postal_code, city, country,
+      currency, payment_method, last_plan, last_price_label, updated_at
+    ) VALUES (
+      ${params.userId}::text,
+      ${b.fullName},
+      ${b.contactEmail},
+      ${b.phone || null},
+      ${b.company || null},
+      ${b.taxId || null},
+      ${b.addressLine1},
+      ${b.addressLine2 || null},
+      ${b.postalCode},
+      ${b.city},
+      ${b.country || "France"},
+      ${b.currency || "EUR"},
+      'code',
+      ${params.tier},
+      ${priceLabel},
+      NOW()
+    )
+    ON CONFLICT (user_id) DO UPDATE SET
+      full_name = EXCLUDED.full_name,
+      contact_email = EXCLUDED.contact_email,
+      phone = EXCLUDED.phone,
+      company = EXCLUDED.company,
+      tax_id = EXCLUDED.tax_id,
+      address_line_1 = EXCLUDED.address_line_1,
+      address_line_2 = EXCLUDED.address_line_2,
+      postal_code = EXCLUDED.postal_code,
+      city = EXCLUDED.city,
+      country = EXCLUDED.country,
+      currency = EXCLUDED.currency,
+      payment_method = 'code',
+      last_plan = EXCLUDED.last_plan,
+      last_price_label = EXCLUDED.last_price_label,
+      updated_at = NOW()
+  `;
 }
 
 function buildEmailBillingSummary(
@@ -277,6 +303,47 @@ export async function readBillingProfileForUser(
   }
 }
 
+async function enqueueTierOutbox(
+  sql: SqlQueryRunner,
+  params: {
+    action: "freeze_may" | "invalidate_tier_cache" | "unfreeze_may";
+    error: unknown;
+    tier: PlanTierLabel;
+    userId: string;
+  }
+): Promise<boolean> {
+  const message =
+    params.error instanceof Error ? params.error.message : String(params.error);
+  console.error(`[auth] Échec ${params.action}, mise en outbox:`, {
+    error: message,
+    tier: params.tier,
+    userId: params.userId,
+  });
+  try {
+    await sql`
+      INSERT INTO tier_change_outbox (user_id, target_tier, action, last_error, status)
+      VALUES (${params.userId}::text, ${params.tier}, ${params.action}, ${message.slice(0, 500)}, 'pending')
+    `;
+    return true;
+  } catch (outboxErr) {
+    console.error(
+      "[auth] Impossible d'enregistrer dans tier_change_outbox:",
+      outboxErr instanceof Error ? outboxErr.message : outboxErr
+    );
+    return false;
+  }
+}
+
+async function syncApiKeysPlanInTx(
+  runner: SqlQueryRunner,
+  userId: string,
+  tier: PlanTierLabel
+): Promise<void> {
+  await runner`
+    UPDATE mprojects_api_keys SET plan = ${tier} WHERE user_id = ${userId}::text
+  `;
+}
+
 async function finalizeTierChange(params: {
   billing?: BillingProfileInput | null;
   notifyUpgradeEmail: boolean;
@@ -284,19 +351,42 @@ async function finalizeTierChange(params: {
   tier: PlanTierLabel;
   user: UpdatedUserRow;
 }): Promise<AuthActionResult> {
-  await params.sql`
-    UPDATE mprojects_api_keys SET plan = ${params.tier} WHERE user_id = ${params.user.id}::text
-  `.catch(() => {});
+  // F-07 / BUG-12 : invalidation du cache local + Redis ; si échec, outbox durable.
+  try {
+    await invalidatePersistedTierAsync(params.user.id);
+  } catch (cacheErr) {
+    await enqueueTierOutbox(params.sql, {
+      action: "invalidate_tier_cache",
+      error: cacheErr,
+      tier: params.tier,
+      userId: params.user.id,
+    });
+  }
 
-  // F-07 : invalider le cache de forfait local et Redis dès la mutation.
-  await invalidatePersistedTierAsync(params.user.id);
-
-  // Cycle de vie May : gel immédiat sur retour Free (délai de grâce 30 j),
-  // dégel et reprise propre sur réabonnement Plus/Pro/Max.
+  // Cycle de vie May : gel immédiat sur retour Free, dégel sur réabonnement.
+  // Tout échec est journalisé et placé dans `tier_change_outbox` (BUG-12).
   if (params.tier === "Free") {
-    await freezeMayAccountOnDowngrade(params.user.id).catch(() => {});
+    try {
+      await freezeMayAccountOnDowngrade(params.user.id);
+    } catch (freezeErr) {
+      await enqueueTierOutbox(params.sql, {
+        action: "freeze_may",
+        error: freezeErr,
+        tier: params.tier,
+        userId: params.user.id,
+      });
+    }
   } else {
-    await unfreezeMayAccountOnUpgrade(params.user.id).catch(() => {});
+    try {
+      await unfreezeMayAccountOnUpgrade(params.user.id);
+    } catch (unfreezeErr) {
+      await enqueueTierOutbox(params.sql, {
+        action: "unfreeze_may",
+        error: unfreezeErr,
+        tier: params.tier,
+        userId: params.user.id,
+      });
+    }
   }
 
   if (params.notifyUpgradeEmail && params.user.email) {
@@ -338,6 +428,7 @@ async function finalizeTierChange(params: {
   // quoi que ce soit. Le jeton retourné porte la nouvelle version.
   const tokenVersion =
     (await bumpAccountTokenVersion(params.user.id)) ?? undefined;
+  await revokeAllCliSessionsAfterAccountChange(params.user.id);
 
   const token = await trySignRefreshedToken({
     avatarUrl: params.user.avatar_url,
@@ -523,6 +614,7 @@ export async function redeemUpgradeCodeForUser(params: {
 
         const userRow = await updateUserTierRow(tx, {
           email: params.email,
+          preventDowngrade: true,
           tier: targetTier,
           userId: params.userId,
         });
@@ -533,6 +625,16 @@ export async function redeemUpgradeCodeForUser(params: {
           );
         }
 
+        // BUG-12 : clés API et profil de facturation dans la transaction principale.
+        await syncApiKeysPlanInTx(tx, userRow.id || params.userId, targetTier);
+        if (params.billing) {
+          await upsertBillingProfile(tx, {
+            billing: params.billing,
+            tier: targetTier,
+            userId: userRow.id || params.userId,
+          });
+        }
+
         return userRow;
       });
     } catch (err) {
@@ -540,14 +642,6 @@ export async function redeemUpgradeCodeForUser(params: {
         return { code: err.code, error: err.message, success: false };
       }
       throw err;
-    }
-
-    if (params.billing) {
-      await upsertBillingProfile(sql, {
-        billing: params.billing,
-        tier: targetTier,
-        userId: updatedUser.id || params.userId,
-      });
     }
 
     return finalizeTierChange({
@@ -591,33 +685,35 @@ export async function redeemUpgradeCodeForUser(params: {
             "Vous avez déjà débloqué votre forfait avec ce code."
           );
         }
-        return updateUserTierRow(tx, {
+        const userRow = await updateUserTierRow(tx, {
           email: params.email,
+          preventDowngrade: true,
           tier: envTier,
           userId: params.userId,
         });
+        // BUG-11 : lever dans la transaction pour annuler le rachat si introuvable.
+        if (!userRow) {
+          throw new PlanActionError(
+            "user_not_found",
+            "Compte utilisateur introuvable."
+          );
+        }
+        // BUG-12 : clés API et profil de facturation dans la transaction principale.
+        await syncApiKeysPlanInTx(tx, userRow.id || params.userId, envTier);
+        if (params.billing) {
+          await upsertBillingProfile(tx, {
+            billing: params.billing,
+            tier: envTier,
+            userId: userRow.id || params.userId,
+          });
+        }
+        return userRow;
       });
     } catch (err) {
       if (err instanceof PlanActionError) {
         return { code: err.code, error: err.message, success: false };
       }
       throw err;
-    }
-
-    if (!updatedUser) {
-      return {
-        code: "user_not_found",
-        error: "Compte utilisateur introuvable.",
-        success: false,
-      };
-    }
-
-    if (params.billing) {
-      await upsertBillingProfile(sql, {
-        billing: params.billing,
-        tier: envTier,
-        userId: updatedUser.id || params.userId,
-      });
     }
 
     return finalizeTierChange({
@@ -653,10 +749,17 @@ export async function downgradeUserToFree(params: {
     };
   }
 
-  const updatedUser = await updateUserTierRow(sql, {
-    email: params.email,
-    tier: "Free",
-    userId: params.userId,
+  const updatedUser = await runInSqlTransaction(sql, async (tx) => {
+    const row = await updateUserTierRow(tx, {
+      email: params.email,
+      tier: "Free",
+      userId: params.userId,
+    });
+    if (!row) {
+      return null;
+    }
+    await syncApiKeysPlanInTx(tx, row.id || params.userId, "Free");
+    return row;
   });
 
   if (!updatedUser) {
@@ -696,10 +799,17 @@ export async function applyAdminTierChange(params: {
     };
   }
 
-  const updatedUser = await updateUserTierRow(sql, {
-    email: params.email,
-    tier: params.tier,
-    userId: params.userId,
+  const updatedUser = await runInSqlTransaction(sql, async (tx) => {
+    const row = await updateUserTierRow(tx, {
+      email: params.email,
+      tier: params.tier,
+      userId: params.userId,
+    });
+    if (!row) {
+      return null;
+    }
+    await syncApiKeysPlanInTx(tx, row.id || params.userId, params.tier);
+    return row;
   });
 
   if (!updatedUser) {

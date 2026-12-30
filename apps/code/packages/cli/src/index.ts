@@ -151,7 +151,19 @@ if (requiresCliMaiAuthentication(args)) {
 }
 const set = args.findIndex((arg, index) => arg === "service" && args[index + 1] === "set")
 const kept = set === -1 ? args.length : set + (args[set + 2] === "env" ? 4 : 3)
-const loggedArgs = args.map((arg, index) => (index < kept ? arg : "<redacted>"))
+const secret = ["--answer", "--header", "--env", "--data", "-H", "-d", "--H", "--d"]
+const urls = ["--url", "--server"]
+const loggedUrl = (url: string) => url.replace(/\?.*$/s, "?<redacted>").replace(/^((?:[^/?]*:\/\/)?)[^/?]*@/, "$1")
+const loggedArgs = args.map((arg, index) => {
+  const previous = args[index - 1] ?? ""
+  if (index >= kept || secret.includes(previous)) return "<redacted>"
+  if (urls.includes(previous)) return loggedUrl(arg)
+  const equals = arg.indexOf("=")
+  const flag = arg.slice(0, equals)
+  if (equals > 0 && secret.includes(flag)) return `${flag}=<redacted>`
+  if (equals > 0 && urls.includes(flag)) return `${flag}=${loggedUrl(arg.slice(equals + 1))}`
+  return arg
+})
 
 const Handlers = Runtime.handlers(Commands, {
   $: () => import("./commands/handlers/default"),

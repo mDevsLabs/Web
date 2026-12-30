@@ -108,7 +108,7 @@ export async function DELETE(req: NextRequest) {
       invalidateSettingsCache(token);
     }
 
-    return NextResponse.json({ success: res.success });
+    return NextResponse.json({ count: res.count, success: res.success });
   } catch (error) {
     logError("Erreur suppression image", error);
     return errorResponse("internal_error", {

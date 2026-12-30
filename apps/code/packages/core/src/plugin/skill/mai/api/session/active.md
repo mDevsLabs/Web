@@ -4,4 +4,4 @@
 
 List the sessions whose agent is running right now in this server process. Sessions missing from the result are idle.
 
-Returns: `{ data: Record<string, unknown> }`
+Renvoie : `{ data: Record<string, unknown> }`

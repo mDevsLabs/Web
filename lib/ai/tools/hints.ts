@@ -29,7 +29,7 @@ export const TOOL_SYSTEM_HINTS = {
   dateTime:
     "dateTime (date/heure actuelle, conversions entre fuseaux horaires, différences entre dates, calcul de la date de Pâques, formatage)",
   documentParser:
-    "documentParser (analyse avancée d'un document joint PDF/DOCX/CSV : extraction du texte par pages/chapitres, détection des titres, extraction des tableaux — renvoyer ensuite les tableaux via createDocument kind='sheet')",
+    "documentParser (analyse avancée d'un document joint PDF/DOCX/CSV : extraction du texte par pages/chapitres, détection des titres, extraction des tableaux encadrés comme données non fiables — retirer les balises [DONNÉE NON FIABLE] avant de les transmettre via createDocument kind='sheet')",
   editDocument:
     "editDocument (modification ciblée d'un artefact existant : à privilégier pour de petits changements)",
   generateChart:
@@ -116,6 +116,18 @@ export const TOOL_SYSTEM_HINTS = {
     "unitFormatConverter (conversions exactes d'unités physiques/données, JSON ↔ CSV, Base64/URL et couleurs HEX ↔ RGB ↔ HSL)",
   devToolbox:
     "devToolbox (testeur d'expressions régulières protégé anti-ReDoS, décodeur CRON avec prochaines exécutions UTC, diff de textes ligne par ligne et décodage d'en-tête/payload JWT)",
+  dataTableAnalyzer:
+    "dataTableAnalyzer (analyse statistique exacte de tableaux JSON/CSV : profil de colonnes, filtres, tris et agrégations group-by)",
+  markdownToolbox:
+    "markdownToolbox (sommaire/outline Markdown, extraction de liens/tableaux/blocs de code, génération de tableaux Markdown depuis JSON et nettoyage texte brut)",
+  httpNetworkToolbox:
+    "httpNetworkToolbox (analyse/construction d'URL, codes statut HTTP, sous-réseaux IPv4/CIDR et conversion cURL ↔ fetch hors ligne)",
+  schemaFormatToolbox:
+    "schemaFormatToolbox (validation JSON Schema anti-ReDoS, inférence d'interfaces TypeScript depuis JSON et conversions JSON ↔ YAML ↔ TOML)",
+  designColorTools:
+    "designColorTools (contraste WCAG 2.1 AA/AAA avec suggestion accessible, harmonies chromatiques et échelles 50→950 en variables CSS)",
+  financeCalculator:
+    "financeCalculator (calculs exacts de TVA HT/TTC, marges commerciales, intérêts composés, tableau d'amortissement de prêt et répartition budgétaire)",
 } satisfies Record<ChatToolId, string>;
 
 /** Hints natifs plus ceux d'un registre (plugins), indexables par n'importe quel id. */

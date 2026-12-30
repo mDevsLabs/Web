@@ -47,9 +47,11 @@ export function generateCspNonce(): string {
 }
 
 export function buildContentSecurityPolicy({
+  allowCommunityAppFrames = false,
   nonce,
   isDev = process.env.NODE_ENV === "development",
 }: {
+  allowCommunityAppFrames?: boolean;
   nonce?: string;
   isDev?: boolean;
 } = {}): string {
@@ -92,9 +94,9 @@ export function buildContentSecurityPolicy({
     "frame-src": [
       "'self'",
       "blob:",
-      // Interfaces isolées des Applications de la communauté mAI Tools (toujours
-      // HTTPS + `<iframe sandbox="allow-scripts allow-forms">` + consentement explicite).
-      "https:",
+      // Interfaces isolées des Applications de la communauté mAI Tools (uniquement
+      // sur `/tools/**`, toujours HTTPS + `<iframe sandbox>` + consentement).
+      ...(allowCommunityAppFrames ? ["https:"] : []),
       "https://*.public.blob.vercel-storage.com",
       // Les vidéos de présentation des modèles et la carte d'actualité mAI-2
       // sont des embeds YouTube : sans ces origines, l'iframe resterait blanche.

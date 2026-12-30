@@ -6,6 +6,7 @@ import { resolveEffectiveUserTier } from "@/lib/chat/auth";
 import { assertComputerAccess } from "@/lib/may/computer/broker";
 import { MAY_COMPUTER_ERASE_CONFIRMATION } from "@/lib/may/computer/constants";
 import { eraseUserComputerWorkspace } from "@/lib/may/computer/workspace";
+import { refuserMutationCrossOrigin } from "@/lib/security/origine-confiance";
 
 const eraseSchema = z.object({
   confirmation: z.string(),
@@ -17,6 +18,10 @@ const eraseSchema = z.object({
  * après confirmation forte (`EFFACER ORDINATEUR`).
  */
 export async function POST(request: Request) {
+  const crossOrigin = refuserMutationCrossOrigin(request);
+  if (crossOrigin) {
+    return crossOrigin;
+  }
   const session = await requireUser();
   if (!session) {
     return unauthorizedResponse();

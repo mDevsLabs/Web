@@ -14,6 +14,10 @@ import {
 } from "@/lib/db/queries";
 import { requireOwnedPlanningChat } from "@/lib/planning/chat-access";
 import {
+  HOURLY_ONLY_ERROR_MESSAGE,
+  isFullHourDate,
+} from "@/lib/planning/hourly-policy";
+import {
   isValidIANATimezone,
   type MonthlyPolicy,
 } from "@/lib/planning/recurrence";
@@ -34,7 +38,10 @@ const buildCreateSchema = (tier?: string | null) =>
     // l'exécuteur (le périmètre est désormais porté par `toolMode`).
     enabledTools: z.array(z.string()).default([]),
     hour: z.number().int().min(0).max(23).nullable().optional(),
-    minute: z.number().int().min(0).max(59).nullable().optional(),
+    minute: z
+      .literal(0, { message: HOURLY_ONLY_ERROR_MESSAGE })
+      .nullable()
+      .optional(),
     modelId: z.string().min(1).default(DEFAULT_CHAT_MODEL),
     monthlyPolicy: z.enum(["clamp", "report", "skip"]).optional(),
     prompt: z.string().min(1).max(5000),
@@ -135,6 +142,12 @@ export async function POST(request: Request) {
       });
     }
 
+    if (!isFullHourDate(scheduledDate, parsed.timezone)) {
+      return errorResponse("invalid_request", {
+        message: HOURLY_ONLY_ERROR_MESSAGE,
+      });
+    }
+
     // Une tâche non récurrente programmée dans le passé ne partirait qu'à la
     // prochaine saisie du cron et n'a aucune utilité : refus explicite.
     if (parsed.recurrence === "none" && scheduledDate.getTime() <= Date.now()) {
@@ -165,7 +178,7 @@ export async function POST(request: Request) {
       dayOfMonth: parsed.dayOfMonth ?? null,
       enabledTools: parsed.enabledTools,
       hour: parsed.hour ?? null,
-      minute: parsed.minute ?? null,
+      minute: parsed.recurrence === "none" ? (parsed.minute ?? null) : 0,
       modelId: parsed.modelId,
       monthlyPolicy:
         (parsed.monthlyPolicy as MonthlyPolicy | undefined) ?? null,

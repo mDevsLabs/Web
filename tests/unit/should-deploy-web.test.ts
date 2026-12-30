@@ -27,9 +27,7 @@ describe("détection de déploiement web (Vercel)", () => {
 
   it("inclut l'application web, la config racine, le workflow et apps/code/patches", () => {
     expect(isWebRelevantPath("app/page.tsx")).toBe(true);
-    expect(isWebRelevantPath("content/site-docs/documentation/intro.md")).toBe(
-      true
-    );
+    expect(isWebRelevantPath("lib/content/documentation/intro.md")).toBe(true);
     expect(isWebRelevantPath("lib/AGENTS.md")).toBe(true);
     expect(isWebRelevantPath("apps/code/patches/foo.patch")).toBe(true);
     expect(isWebRelevantPath("apps/code/patches-extra/foo.ts")).toBe(false);

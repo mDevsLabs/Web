@@ -1,5 +1,6 @@
 export * from "./schema/agent-runtime-and-apps";
 export * from "./schema/auth-oauth";
+export * from "./schema/auth-passkeys";
 export * from "./schema/cli-devices";
 export * from "./schema/cli-sync";
 export * from "./schema/connectors";
@@ -9,4 +10,6 @@ export * from "./schema/integrations-and-prefs";
 export * from "./schema/may";
 export * from "./schema/may-computer";
 export * from "./schema/music";
+export * from "./schema/promo-models";
 export * from "./schema/quizzly";
+export * from "./schema/site-comments";

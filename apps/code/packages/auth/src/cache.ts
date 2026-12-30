@@ -141,17 +141,37 @@ export function writeMaiCacheEntry<T>(
       updatedAt: options?.now ?? Date.now(),
       value,
     }
-    fs.writeFileSync(filePath, JSON.stringify(envelope, null, 2), {
-      encoding: "utf8",
-      mode: 0o600,
-    })
-    if (process.platform !== "win32") {
-      try {
-        fs.chmodSync(filePath, 0o600)
-      } catch {
-        // Ignore les systèmes de fichiers qui ne supportent pas chmod.
-      }
+    // BUG-45 : écriture atomique tmp+fsync+rename en 0600 (refus des symlinks).
+    try {
+      const existing = fs.lstatSync(filePath)
+      if (existing.isSymbolicLink() || !existing.isFile()) return
+    } catch (error) {
+      if ((error as NodeJS.ErrnoException).code !== "ENOENT") throw error
     }
+    const tmpFile = path.join(
+      dir,
+      `.${path.basename(filePath)}.${process.pid}.${Date.now()}.${Math.random().toString(16).slice(2)}.tmp`,
+    )
+    const flags = fs.constants.O_WRONLY | fs.constants.O_CREAT | fs.constants.O_EXCL | (fs.constants.O_NOFOLLOW ?? 0)
+    const fd = fs.openSync(tmpFile, flags, 0o600)
+    try {
+      if (process.platform !== "win32") {
+        try {
+          fs.fchmodSync(fd, 0o600)
+        } catch {
+          // Ignore les systèmes de fichiers qui ne supportent pas chmod.
+        }
+      }
+      fs.writeFileSync(fd, JSON.stringify(envelope, null, 2), "utf8")
+      try {
+        fs.fsyncSync(fd)
+      } catch {
+        // Ignore les systèmes de fichiers qui ne supportent pas fsync.
+      }
+    } finally {
+      fs.closeSync(fd)
+    }
+    fs.renameSync(tmpFile, filePath)
   } catch {
     // Le cache disque ne doit jamais interrompre la CLI.
   }

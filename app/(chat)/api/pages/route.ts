@@ -1,7 +1,7 @@
 import { z } from "zod";
 import { BODY_LIMITS, readBoundedJsonBody } from "@/lib/api/bounded-body";
 import { errorResponse } from "@/lib/api/error-response";
-import { getUserPreferences } from "@/lib/db/queries";
+import { getProjectsByUserId, getUserPreferences } from "@/lib/db/queries";
 import {
   countPagesByOwner,
   createPageWithinLimit,
@@ -12,7 +12,11 @@ import { resolveNewPageDefaults } from "@/lib/pages/defaults";
 import { pageErrorResponse, requirePageSession } from "@/lib/pages/http";
 import { isPageAuthor } from "@/lib/pages/identity";
 import { PAGE_CONTENT_MAX, PAGE_TITLE_MAX } from "@/lib/pages/limits";
-import { canAttachPage, canDetachPage } from "@/lib/pages/permissions";
+import {
+  canAttachPage,
+  canDetachPage,
+  resolvePageRole,
+} from "@/lib/pages/permissions";
 import { presentSummary } from "@/lib/pages/present";
 import {
   getTierPageLimit,
@@ -20,6 +24,7 @@ import {
   pageQuotaMessage,
 } from "@/lib/plans/tier-limits";
 import { getProjectAccess } from "@/lib/projects/access";
+import type { ProjectRole } from "@/lib/projects/permissions";
 
 const createSchema = z.object({
   content: z.string().max(PAGE_CONTENT_MAX).optional(),
@@ -37,9 +42,9 @@ export async function GET(request: Request) {
     const { searchParams } = new URL(request.url);
     const rawProject = searchParams.get("projectId");
     const query = searchParams.get("q") ?? undefined;
-    let scope: "owned" | "project" | "unassigned" = "owned";
+    let scope: "accessible" | "owned" | "project" | "unassigned" = "accessible";
     let projectId: string | undefined;
-    let projectRole: "member" | "owner" | null = null;
+    const projectRoleById = new Map<string, ProjectRole>();
 
     if (rawProject === "none") {
       scope = "unassigned";
@@ -59,11 +64,24 @@ export async function GET(request: Request) {
       }
       scope = "project";
       projectId = rawProject;
-      projectRole = access.role;
+      projectRoleById.set(rawProject, access.role);
+    } else {
+      // Vue globale unifiée : inclut les pages personnelles et les pages des
+      // projets partagés accessibles (rôle résolu par projet).
+      const accessibleProjects = await getProjectsByUserId({
+        includeArchived: true,
+        userEmail: auth.email ?? undefined,
+        userId: auth.userId,
+      }).catch(() => []);
+      for (const proj of accessibleProjects) {
+        projectRoleById.set(proj.id, proj.role);
+      }
     }
 
     const [rows, used] = await Promise.all([
       listPages({
+        accessibleProjectIds:
+          scope === "accessible" ? Array.from(projectRoleById.keys()) : [],
         ownerIds: auth.ownerIds,
         projectId,
         query,
@@ -74,24 +92,29 @@ export async function GET(request: Request) {
 
     return Response.json({
       limit: getTierPageLimit(auth.tier),
-      pages: rows.map((row) =>
-        presentSummary(
+      pages: rows.map((row) => {
+        const isAuthor = isPageAuthor(row.userId, auth.userId, auth.email);
+        const rowProjectRole = row.projectId
+          ? (projectRoleById.get(row.projectId) ?? null)
+          : null;
+        const pageRole =
+          resolvePageRole({
+            isAuthor,
+            projectRole: rowProjectRole,
+          }) ?? "viewer";
+        return presentSummary(
           row,
           { email: auth.email, userId: auth.userId },
           {
             canDetach: canDetachPage({
               hasProject: Boolean(row.projectId),
-              pageRole: isPageAuthor(row.userId, auth.userId, auth.email)
-                ? "author"
-                : "viewer",
-              projectRole:
-                scope === "project" && row.projectId === projectId
-                  ? projectRole
-                  : null,
+              pageRole,
+              projectRole: rowProjectRole,
             }),
+            pageRole,
           }
-        )
-      ),
+        );
+      }),
       used,
     });
   } catch (error) {

@@ -6,11 +6,17 @@ import { Npm } from "@mdevs/mai-util/npm"
 import { AppProcess } from "@mdevs/mai-util/process"
 import { which } from "../util/which.js"
 
+import type { ConfigOrigin } from "../security/workspace-trust.js"
+
 export interface Info {
   readonly name: string
   readonly environment?: Record<string, string>
   readonly extensions: readonly string[]
   readonly enabled: Effect.Effect<string[] | false>
+  /** Origine du formatter personnalisé (SEC-04 : bloqué en mode Plan et hors approbation projet). */
+  readonly origin?: ConfigOrigin
+  readonly source?: string
+  readonly contentHash?: string
 }
 
 // Prettier and Biome format the same web languages.

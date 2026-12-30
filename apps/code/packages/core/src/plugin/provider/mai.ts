@@ -17,12 +17,11 @@ const MAI_INTEGRATION_ID = Integration.ID.make("mai")
 
 function toCoreModel(entry: MaiModelEntry): Model.Info {
   const base = Model.Info.default(Provider.ID.mai, Model.ID.make(entry.id))
-  const efforts =
-    entry.reasoningLevels && entry.reasoningLevels.length > 0
-      ? entry.reasoningLevels
-      : entry.reasoning
-        ? (["low", "medium", "high", "xhigh"] as const)
-        : []
+  // N'expose des variants d'effort que lorsque le catalogue déclare réellement
+  // des paliers acceptés (`supported_efforts` / `reasoning_effort`). Un modèle
+  // à raisonnement automatique sans paliers (ex. Nemotron 3.5 Super VL) reste
+  // sans variants artificiels afin d'éviter tout `VariantUnavailableError`.
+  const efforts = entry.reasoningLevels && entry.reasoningLevels.length > 0 ? entry.reasoningLevels : []
   const reasoningVariants: Model.Variant[] = efforts.map((effort) => ({
     id: Model.VariantID.make(effort),
     settings: { reasoningEffort: effort },
@@ -84,8 +83,17 @@ export const MaiCodePlugin = define({
     })
 
     yield* ctx.provider.transform((providers) => {
+      // BUG-44 : re-résoudre dynamiquement la session active (ex. /login après démarrage)
+      // sans figer `hasSession` sur la valeur observée au boot du processus.
       const currentToken = resolveActiveMaiToken()
-      const hasSession = Boolean(currentToken && activeToken)
+      const hasSession = Boolean(currentToken)
+      if (hasSession && currentToken !== activeToken) {
+        activeToken = currentToken
+        activeModels = DEFAULT_MAI_MODELS
+      } else if (!hasSession && activeToken) {
+        activeToken = ""
+        activeModels = []
+      }
       const resolvedModels = hasSession ? (activeModels.length > 0 ? activeModels : DEFAULT_MAI_MODELS) : []
       const info: ProviderSchema.Info = {
         id: Provider.ID.mai,
@@ -93,9 +101,10 @@ export const MaiCodePlugin = define({
         name: "mAI",
         activation: hasSession ? "enabled" : "auto",
         package: "@mdevs/mai-ai/providers/mai",
+        // SEC-02 : le JWT mAI n'est jamais stocké dans des settings sérialisables ou clonables ;
+        // il est résolu dynamiquement à la requête dans ModelResolver pour la seule origine officielle.
         settings: {
           baseURL: getMaiCodeApiV1Base(),
-          ...(hasSession ? { apiKey: currentToken } : {}),
         },
       }
       providers.add({

@@ -9,6 +9,7 @@ import { FileSystem } from "../../filesystem.js"
 import { Location } from "../../location.js"
 import { FileAccess } from "../../file-access.js"
 import { Permission } from "../../permission.js"
+import { isSensitiveWorkspaceFilePath } from "../../security/protected-actions.js"
 import { Ripgrep } from "../../ripgrep.js"
 import { ToolOutput } from "../../tool-output.js"
 import { RelativePath } from "../../schema.js"
@@ -132,15 +133,18 @@ export const Plugin = {
                 }),
               )
               return {
-                matches: result.items.map((match) =>
-                  FileSystem.Match.make({
-                    ...match,
-                    entry: FileSystem.Entry.make({
-                      ...match.entry,
-                      path: RelativePath.make(path.relative(location.directory, path.resolve(cwd, match.entry.path))),
+                // SEC-46 : ne jamais divulguer le contenu de fichiers sensibles (.env, clés, secrets) via grep.
+                matches: result.items
+                  .filter((match) => !isSensitiveWorkspaceFilePath(path.resolve(cwd, match.entry.path)))
+                  .map((match) =>
+                    FileSystem.Match.make({
+                      ...match,
+                      entry: FileSystem.Entry.make({
+                        ...match.entry,
+                        path: RelativePath.make(path.relative(location.directory, path.resolve(cwd, match.entry.path))),
+                      }),
                     }),
-                  }),
-                ),
+                  ),
                 truncated: result.truncated,
                 maxBytes: Config.latest(yield* config.entries(), "tool_output")?.max_bytes,
               }

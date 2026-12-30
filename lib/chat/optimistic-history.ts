@@ -5,7 +5,7 @@ import { unstable_serialize } from "swr/infinite";
 import {
   type ChatHistory,
   getChatHistoryPaginationKey,
-} from "@/components/chat/sidebar-history";
+} from "@/lib/chat/history-pagination";
 import { deriveInitialChatTitle } from "@/lib/chat/initial-title";
 import type { Chat } from "@/lib/db/schema";
 

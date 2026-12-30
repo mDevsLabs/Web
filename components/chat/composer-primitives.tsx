@@ -1,7 +1,8 @@
 "use client";
 
-import { ArrowUpIcon, Loader2Icon, SquareIcon, XIcon } from "@mdevs/icons";
+import { Loader2Icon, XIcon } from "@mdevs/icons";
 import type { ComponentProps, ReactNode } from "react";
+import { AiSendIcon, AiStopIcon } from "@/components/common/ai-action-icons";
 import { cn } from "@/lib/utils";
 
 // Primitive de présentation partagées par les deux barres de message (Chat et
@@ -103,7 +104,7 @@ export function ComposerSendButton({
         title={stopTitle}
         type="button"
       >
-        <SquareIcon className="size-4 fill-current" />
+        <AiStopIcon className="size-3.5" />
       </button>
     );
   }
@@ -132,7 +133,7 @@ export function ComposerSendButton({
       ) : error ? (
         <XIcon className="size-4" />
       ) : (
-        <ArrowUpIcon className="size-4" />
+        <AiSendIcon className="size-4" />
       )}
     </button>
   );

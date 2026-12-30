@@ -93,7 +93,7 @@ describe("authenticateChatRequest (tier = users.tier, jamais le JWT)", () => {
     expect(auth?.isFreeUser).toBe(true);
   });
 
-  it("un abonné Plus absent de users est autorisé avec le tier de sa session", async () => {
+  it("un abonné Plus absent de users retombe sur free (SEC-37 fail-closed)", async () => {
     const { getMaiUser } = await import("@/lib/auth/session");
     (getMaiUser as ReturnType<typeof vi.fn>).mockResolvedValue({
       avatarUrl: null,
@@ -110,11 +110,11 @@ describe("authenticateChatRequest (tier = users.tier, jamais le JWT)", () => {
 
     expect(error).toBeUndefined();
     expect(tierFailure).toBeUndefined();
-    expect(auth?.maiUser.tier).toBe("plus");
-    expect(auth?.isFreeUser).toBe(false);
+    expect(auth?.maiUser.tier).toBe("free");
+    expect(auth?.isFreeUser).toBe(true);
   });
 
-  it("un utilisateur absent de users avec un tier de session inconnu est refusé", async () => {
+  it("un utilisateur absent de users avec un tier de session inconnu retombe sur free (SEC-37)", async () => {
     const { getMaiUser } = await import("@/lib/auth/session");
     (getMaiUser as ReturnType<typeof vi.fn>).mockResolvedValue({
       avatarUrl: null,
@@ -129,9 +129,10 @@ describe("authenticateChatRequest (tier = users.tier, jamais le JWT)", () => {
 
     const { auth, error, tierFailure } = await authenticateChatRequest();
 
-    expect(auth).toBeUndefined();
-    expect(error).toBe("unauthorized");
-    expect(tierFailure).toBe("invalid");
+    expect(error).toBeUndefined();
+    expect(tierFailure).toBeUndefined();
+    expect(auth?.maiUser.tier).toBe("free");
+    expect(auth?.isFreeUser).toBe(true);
   });
 
   it("un tier inconnu dans users est refusé (invalid) — aucun privilège implicite", async () => {

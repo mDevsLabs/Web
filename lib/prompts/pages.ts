@@ -17,6 +17,8 @@ export type PagePromptInput = {
   intent: "edit" | "propose";
   pagePrompt: string | null;
   projectInstructions: string | null;
+  /** Autres pages du même projet (sous budget), ou null. */
+  projectPagesBlock?: string | null;
   /** Bloc déjà composé par buildMemoryContext, ou null. */
   memoryBlock?: string | null;
   selection: string | null;
@@ -100,6 +102,10 @@ export function buildPageSystemPrompt(input: PagePromptInput): string {
     {
       body: input.projectInstructions,
       label: "CONTEXTE DU PROJET",
+    },
+    {
+      body: input.projectPagesBlock ?? null,
+      label: "PAGES DU PROJET",
     },
     {
       body: input.memoryBlock ?? null,

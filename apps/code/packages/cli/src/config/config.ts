@@ -111,7 +111,7 @@ export const layer = Layer.effect(
           last = merge(config, content)
           return last
         }),
-      ).pipe(Effect.mapError((cause) => new Error("Failed to update CLI config", { cause }))),
+      ).pipe(Effect.mapError((cause) => new Error("Échec de la mise à jour de la configuration CLI", { cause }))),
     )
 
     return Service.of({ path: file, get, update })

@@ -128,7 +128,7 @@ describe("toSessionError", () => {
     expect(goActive.isRetryable).toBe(false)
     expect(toSessionError(goActive)).toEqual({
       type: "provider.go-active",
-      message: "mAI Code Go is active. Switch to an mAI Code Go model to keep going.",
+      message: "Free usage limit reached. Switch to an mAI Code Go model to keep going.",
       status: 429,
       response: { body: JSON.stringify(goActiveBody) },
       retryAfterMs: 3_600_000,

@@ -1,45 +1,64 @@
-# Code Mode agents
+# Agents du Code Mode
 
-Inside `execute`, `agent` and `llm` let one script run many model calls:
+Dans `execute`, `agent` et `llm` permettent à un script d'exécuter de nombreux
+appels de modèle :
 
-| Call                      | What it does                                                                                   | Cost                |
-| ------------------------- | ---------------------------------------------------------------------------------------------- | ------------------- |
-| `agent(prompt, options?)` | Starts a subagent in its own child session, with tools, waits for its result, and closes it    | A full subagent run |
-| `agent.start(options?)`   | Starts a reusable worker handle for multi-turn `ask()` calls in one script, with clean closure | A full subagent run |
-| `llm(prompt, options?)`   | One model call: no tools, no conversation history                                              | One request         |
+| Appel                     | Ce qu'il fait                                                                                                           | Coût                                 |
+| ------------------------- | ----------------------------------------------------------------------------------------------------------------------- | ------------------------------------ |
+| `agent(prompt, options?)` | Lance un sous-agent dans sa propre session enfant, avec des outils, attend son résultat puis le ferme                   | Une exécution complète de sous-agent |
+| `agent.start(options?)`   | Lance une poignée de travailleur réutilisable pour des appels `ask()` multi-tours dans un script, avec fermeture propre | Une exécution complète de sous-agent |
+| `llm(prompt, options?)`   | Un appel de modèle : sans outils, sans historique de conversation                                                       | Une requête                          |
 
-Use `agent()` when a step needs tools or its own child session, `agent.start()` when one child should keep its history across turns, and `llm()` when the script already has the text.
+Utilisez `agent()` quand une étape a besoin d'outils ou de sa propre session
+enfant, `agent.start()` quand un enfant doit garder son historique entre les
+tours, et `llm()` quand le script possède déjà le texte.
 
 ## agent()
 
 ```js
-const text = await agent("Summarize how auth works in src/auth. Cite files.")
-const review = await agent(`Review ${file} for bugs`, { schema: Findings, label: `review ${file}` })
+const text = await agent("Résume le fonctionnement de l'authentification dans src/auth. Cite les fichiers.")
+const review = await agent(`Relis ${file} à la recherche de bogues`, { schema: Findings, label: `relecture ${file}` })
 ```
 
-Options (anything else is an error):
+Options (toute autre clé est une erreur) :
 
-- `schema`: return a value checked against this schema instead of text. See Schemas.
-- `agent`: the subagent role, default `"general"`. Use `"explore"` for read-only research.
-- `model`: `"providerID/modelID"`, or `"providerID/modelID#variant"` to pick a variant (for example `#low` for fast mechanical workers). Look ids and variants up with `tools.mai.models`. Omit it to use the agent's or the session's model.
-- `label`: a short title for the child session and the progress row, not part of the prompt.
-- `retries`: 0 to 3 extra attempts after a failure that is not a usage or rate limit. Default 0.
+- `schema` : renvoie une valeur vérifiée contre ce schéma au lieu d'un texte.
+  Voyez Schémas.
+- `agent` : le rôle du sous-agent, `"general"` par défaut. Utilisez `"explore"`
+  pour une recherche en lecture seule.
+- `model` : `"providerID/modelID"`, ou `"providerID/modelID#variant"` pour
+  choisir une variante (par exemple `#low` pour des travailleurs mécaniques
+  rapides). Consultez les identifiants et variantes avec `tools.mai.models`.
+  Omettez-le pour utiliser le modèle de l'agent ou de la session.
+- `label` : un titre court pour la session enfant et la ligne de progression,
+  qui ne fait pas partie du prompt.
+- `retries` : 0 à 3 tentatives supplémentaires après un échec qui n'est ni une
+  limite d'utilisation ni une limite de débit. Par défaut 0.
 
-The child starts with no context: put everything it needs in the prompt (paths, what to look for, what to return). It gets the project's instructions files itself. Its result goes to your script, not to a person, so ask for data, not prose.
+L'enfant démarre sans contexte : mettez tout ce dont il a besoin dans le prompt
+(chemins, ce qu'il faut chercher, ce qu'il faut renvoyer). Il reçoit lui-même
+les fichiers d'instructions du projet. Son résultat va à votre script, pas à une
+personne : demandez des données, pas de la prose.
 
-Each child stays readable in history and the UI once closed, but cannot be prompted after it closes. `agent()` rejects when the child fails, and stopping or finishing the script stops its children and any background jobs they left running.
+Chaque enfant reste lisible dans l'historique et dans l'interface une fois
+fermé, mais ne peut plus recevoir de prompt après sa fermeture. `agent()` échoue
+quand l'enfant échoue, et l'arrêt ou la fin du script arrête ses enfants ainsi
+que les tâches d'arrière-plan qu'ils ont laissées en cours.
 
 ## agent.start()
 
-Use `agent.start()` when one worker should keep its conversation history across several turns in the same script (for example implement, run tests in the script, and ask the same worker to fix failures):
+Utilisez `agent.start()` quand un travailleur doit garder son historique de
+conversation sur plusieurs tours dans le même script (par exemple implémenter,
+lancer les tests dans le script et demander au même travailleur de corriger les
+échecs) :
 
 ```js
-const worker = await agent.start({ agent: "general", label: "fix auth" })
+const worker = await agent.start({ agent: "general", label: "corriger auth" })
 try {
-  await worker.ask("Implement the fix in src/auth.ts")
+  await worker.ask("Implémente la correction dans src/auth.ts")
   const check = await tools.shell({ command: "bun test test/auth.test.ts" })
   if (check.exitCode !== 0) {
-    const verdict = await worker.ask(`Tests failed:\n${check.output}\nFix them.`, {
+    const verdict = await worker.ask(`Les tests ont échoué :\n${check.output}\nCorrige-les.`, {
       schema: {
         type: "object",
         properties: { fixed: { type: "boolean" }, summary: { type: "string" } },
@@ -49,28 +68,43 @@ try {
     })
     return verdict
   }
-  return { fixed: true, summary: "Tests passed on first try" }
+  return { fixed: true, summary: "Tests réussis du premier coup" }
 } finally {
   await worker.close()
 }
 ```
 
-Start options (anything else is an error): `agent`, `model`, `label`.
+Options de démarrage (toute autre clé est une erreur) : `agent`, `model`,
+`label`.
 
-Handle properties and methods:
+Propriétés et méthodes de la poignée :
 
-- `worker.id`: the child session ID.
-- `await worker.ask(message, { schema?, retries? })`: runs a turn on the worker's transcript and returns its reply (or a value checked against `schema`, scoped to that turn only). Multiple `ask()` calls on the same handle run one at a time in FIFO order.
-- `await worker.jobs()`: returns currently running background `shell` and `codemode` jobs owned by the worker (`{ id, kind, title, command?, status: "running", startedAt }`).
-- `await worker.stop()`: cancels the worker's active `ask()` turn and any queued `ask()` calls without closing the handle, so you can call `worker.ask()` again afterwards.
-- `await worker.close()`: idempotently closes the worker, cancels any background jobs and child sessions it started, and leaves its transcript readable in history and the UI, not promptable.
+- `worker.id` : l'identifiant de la session enfant.
+- `await worker.ask(message, { schema?, retries? })` : exécute un tour sur la
+  transcription du travailleur et renvoie sa réponse (ou une valeur vérifiée
+  contre `schema`, limitée à ce tour uniquement). Plusieurs appels `ask()` sur
+  la même poignée s'exécutent un à la fois dans l'ordre FIFO.
+- `await worker.jobs()` : renvoie les tâches d'arrière-plan `shell` et
+  `codemode` en cours appartenant au travailleur
+  (`{ id, kind, title, command?, status: "running", startedAt }`).
+- `await worker.stop()` : annule le tour `ask()` actif du travailleur et tout
+  appel `ask()` en attente sans fermer la poignée, pour pouvoir rappeler
+  `worker.ask()` ensuite.
+- `await worker.close()` : ferme la poignée de façon idempotente, annule les
+  tâches d'arrière-plan et les sessions enfants qu'elle a lancées, et laisse sa
+  transcription lisible dans l'historique et l'interface, sans possibilité de
+  nouveau prompt.
 
-Handles close automatically when the script that started them ends, including on a throw or interruption. A script that moves to the background keeps running with its workers until it finishes. Put multi-turn `worker.ask()` calls in that script; a closed worker stays readable in history and the UI, but it cannot be prompted.
+Les poignées se ferment automatiquement à la fin du script qui les a lancées,
+y compris en cas d'exception ou d'interruption. Un script passé en arrière-plan
+continue avec ses travailleurs jusqu'à sa fin. Placez les appels `worker.ask()`
+multi-tours dans ce script ; un travailleur fermé reste lisible dans
+l'historique et l'interface, mais ne peut plus recevoir de prompt.
 
 ## llm()
 
 ```js
-const label = await llm(`Is this a bug report or a feature request?\n\n${issue.body}`, {
+const label = await llm(`Est-ce un rapport de bogue ou une demande de fonctionnalité ?\n\n${issue.body}`, {
   schema: {
     type: "object",
     properties: {
@@ -83,11 +117,22 @@ const label = await llm(`Is this a bug report or a feature request?\n\n${issue.b
 })
 ```
 
-Options: `schema`, `system`, `model`, `label`, `retries`; `label` titles the call, not the prompt. Without a `#variant` it uses the model's `low` variant when it has one; pass `model: "providerID/modelID#high"` for harder steps. It sees only `system` and `prompt`, so include the text it should work on. Use it to classify, extract, summarize, deduplicate or judge text the script already has. If the step needs to read files or run commands, use `agent()` or `agent.start()`.
+Options : `schema`, `system`, `model`, `label`, `retries` ; `label` titre
+l'appel, pas le prompt. Sans `#variant`, il utilise la variante `low` du modèle
+quand il en a une ; passez `model: "providerID/modelID#high"` pour les étapes
+plus difficiles. Il ne voit que `system` et `prompt`, incluez donc le texte sur
+lequel travailler. Utilisez-le pour classifier, extraire, résumer, dédupliquer
+ou juger un texte que le script possède déjà. Si l'étape doit lire des fichiers
+ou exécuter des commandes, utilisez `agent()` ou `agent.start()`.
 
-## Schemas
+## Schémas
 
-With `schema`, the model must return a value that matches; `agent()`, `worker.ask()`, and `llm()` check it and give the model the exact problems to fix, so the script gets a value it can use without parsing. Repair is bounded: `agent()` and `worker.ask()` allow one reminder per attempt, and `retries` (0–3) adds another attempt; `llm()` makes up to three schema attempts each time it runs.
+Avec `schema`, le modèle doit renvoyer une valeur qui correspond ; `agent()`,
+`worker.ask()` et `llm()` la vérifient et donnent au modèle les problèmes exacts
+à corriger, pour que le script reçoive une valeur utilisable sans analyse. La
+réparation est bornée : `agent()` et `worker.ask()` accordent un rappel par
+tentative, et `retries` (0–3) ajoute une autre tentative ; `llm()` fait jusqu'à
+trois tentatives de schéma à chaque exécution.
 
 ```js
 const Findings = {
@@ -101,7 +146,7 @@ const Findings = {
           file: { type: "string" },
           line: { type: "integer", minimum: 1 },
           severity: { enum: ["low", "medium", "high"] },
-          summary: { type: "string", description: "One sentence" },
+          summary: { type: "string", description: "Une phrase" },
         },
         required: ["file", "severity", "summary"],
         additionalProperties: false,
@@ -113,34 +158,46 @@ const Findings = {
 }
 ```
 
-- Pass standard JSON Schema (Draft 2020-12).
-- `pattern` is shown to the model as guidance but is not enforced during validation; check regexes in the script if they matter.
-- A root that is not an object works: `{ type: "array", items: { type: "string" } }` returns an array directly.
+- Passez un schéma JSON standard (Draft 2020-12).
+- `pattern` est montré au modèle comme indication mais n'est pas appliqué lors
+  de la validation ; vérifiez les expressions régulières dans le script si elles
+  comptent.
+- Une racine qui n'est pas un objet fonctionne :
+  `{ type: "array", items: { type: "string" } }` renvoie directement un tableau.
 
-Describe fields whose meaning is not obvious from the name: the model reads the descriptions.
+Décrivez les champs dont le sens n'est pas évident d'après le nom : le modèle
+lit les descriptions.
 
-## Running calls together
+## Exécuter des appels ensemble
 
-Calls run concurrently when you start them before awaiting:
+Les appels s'exécutent en parallèle quand vous les lancez avant de les attendre :
 
 ```js
-const results = await Promise.all(files.map((file) => agent(`Review ${file}`, { schema: Findings })))
+const results = await Promise.all(files.map((file) => agent(`Relis ${file}`, { schema: Findings })))
 ```
 
-- `Promise.all` rejects on the first failure. Use `Promise.allSettled` when some may fail and the rest are still useful, and map results back by index so each failure stays tied to its item. Skip that item's dependent work and return the requested failure value or propagate it; never substitute an earlier answer for a required later step that failed.
-- After any call hits a usage or rate limit, no more calls start: they would fail the same way.
+- `Promise.all` échoue au premier échec. Utilisez `Promise.allSettled` quand
+  certains peuvent échouer et que les autres restent utiles, et rattachez les
+  résultats par index pour que chaque échec reste lié à son élément. Ignorez le
+  travail dépendant de cet élément et renvoyez la valeur d'échec demandée ou
+  propagez-la ; ne remplacez jamais par une réponse antérieure une étape
+  ultérieure requise qui a échoué.
+- Après qu'un appel a atteint une limite d'utilisation ou de débit, aucun autre
+  appel ne démarre : ils échoueraient de la même manière.
 
-Chain each item's steps inside one async function, so an item moves on as soon as its own step finishes instead of waiting for the slowest item:
+Enchaînez les étapes de chaque élément dans une même fonction asynchrone, pour
+qu'un élément avance dès que sa propre étape se termine au lieu d'attendre
+l'élément le plus lent :
 
 ```js
 const verified = await Promise.all(
   files.map(async (file) => {
-    const review = await agent(`Review ${file} for bugs`, { schema: Findings })
+    const review = await agent(`Relis ${file} à la recherche de bogues`, { schema: Findings })
     return Promise.all(
       review.findings.map(async (finding) => ({
         ...finding,
         verdict: await agent(
-          `Try to disprove this finding. Default to real: false if unsure.\n${JSON.stringify(finding)}`,
+          `Essaie de réfuter ce constat. Par défaut, si tu doutes : real = false.\n${JSON.stringify(finding)}`,
           {
             schema: Verdict,
           },
@@ -151,21 +208,45 @@ const verified = await Promise.all(
 )
 ```
 
-Wait for every result first only when the next step needs all of them, such as deduplicating across all findings or stopping early when there are none.
+N'attendez d'abord tous les résultats que si l'étape suivante a besoin de tous,
+par exemple pour dédupliquer entre tous les constats ou s'arrêter tôt quand il
+n'y en a aucun.
 
-## Patterns
+## Modèles d'usage
 
-- **Fan out, then verify.** Finders return candidates; independent agents try to disprove each one; keep what survives. Verifiers that try to refute catch more than ones that confirm.
-- **Different lenses.** For one claim, ask a few agents to check it from different angles (correctness, security, does it reproduce) and take the majority.
-- **Several attempts, then judge.** Have a few agents solve the same problem different ways, then score them with `llm()` or an agent and keep the best.
-- **Iterative worker loop.** Start a worker with `agent.start()`, have it make a change, run tests in the script, and `ask()` the same worker to fix any failures before `close()`.
-- **Loop until nothing new.** Repeat a finding round until two rounds in a row find nothing you haven't seen. Deduplicate against everything seen, including rejected items, or the loop never ends.
-- **Cheap steps with llm().** Use `llm()` to triage, deduplicate or merge agent results instead of another agent.
+- **Diffuser, puis vérifier.** Les chercheurs renvoient des candidats ; des
+  agents indépendants essaient de réfuter chacun ; gardez ceux qui survivent.
+  Les vérificateurs qui essaient de réfuter trouvent plus que ceux qui
+  confirment.
+- **Points de vue différents.** Pour une affirmation, demandez à quelques
+  agents de la vérifier sous différents angles (correction, sécurité,
+  reproduction) et prenez la majorité.
+- **Plusieurs tentatives, puis jugement.** Faites résoudre le même problème de
+  plusieurs façons par quelques agents, puis évaluez-les avec `llm()` ou un
+  agent et gardez le meilleur.
+- **Boucle de travailleur itérative.** Démarrez un travailleur avec
+  `agent.start()`, faites-lui faire une modification, lancez les tests dans le
+  script, puis `ask()` au même travailleur de corriger les échecs avant
+  `close()`.
+- **Boucler jusqu'à ce qu'il n'y ait plus de nouveau.** Répétez un tour de
+  constats jusqu'à deux tours consécutifs sans rien de nouveau. Dédupliquez
+  contre tout ce qui a été vu, y compris les éléments rejetés, sinon la boucle ne
+  s'arrête jamais.
+- **Étapes économiques avec llm().** Utilisez `llm()` pour trier, dédupliquer ou
+  fusionner les résultats d'agents au lieu d'un autre agent.
 
-## Rules of thumb
+## Règles pratiques
 
-- A script can scout, pipeline per-item work, run multi-turn `worker.ask()` loops, and write final files in one run; intermediate results need not go back to the main session between turns.
-- Keep each agent's task small and specific, with a clear result. One agent per file or per finding beats one agent for everything.
-- Agents that edit files at the same time can overwrite each other. Give them separate files, or have them return changes and apply them yourself.
-- Return the summary the user needs from the script, not every raw result: the script's return value is what you read next.
-- Scripts are JavaScript, not TypeScript, and have no timers. `console.log` lines come back with the result.
+- Un script peut explorer, traiter les éléments en pipeline, exécuter des
+  boucles `worker.ask()` multi-tours et écrire les fichiers finaux en une seule
+  exécution ; les résultats intermédiaires n'ont pas besoin de revenir à la
+  session principale entre les tours.
+- Gardez la tâche de chaque agent petite et précise, avec un résultat clair. Un
+  agent par fichier ou par constat vaut mieux qu'un seul agent pour tout.
+- Des agents qui modifient les fichiers en même temps peuvent s'écraser. Donnez-
+  leur des fichiers distincts, ou faites-leur renvoyer les modifications et
+  appliquez-les vous-même.
+- Renvoyez depuis le script le résumé dont l'utilisateur a besoin, pas chaque
+  résultat brut : la valeur de retour du script est ce que vous lisez ensuite.
+- Les scripts sont en JavaScript, pas en TypeScript, et n'ont pas de minuteurs.
+  Les lignes `console.log` reviennent avec le résultat.

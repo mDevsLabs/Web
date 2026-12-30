@@ -217,10 +217,14 @@ export async function readBoundedBody(
   if (!lecture.ok) {
     return lecture;
   }
-  return {
-    ok: true,
-    text: new TextDecoder("utf-8", { fatal: false }).decode(lecture.bytes),
-  };
+  try {
+    return {
+      ok: true,
+      text: new TextDecoder("utf-8", { fatal: true }).decode(lecture.bytes),
+    };
+  } catch {
+    return { ok: false, reason: "read_error" };
+  }
 }
 
 export type BoundedMultipartResult =

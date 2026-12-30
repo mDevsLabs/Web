@@ -9,7 +9,6 @@
  * depuis un composant client (utiliser `import type` pour les types).
  */
 
-import { getAppVersion } from "./app-version";
 import { getChangelogs } from "./changelog";
 import { getAllDocs } from "./docs";
 import { DESKTOP_APP, getDesktopPlatforms } from "./downloads-data";
@@ -123,7 +122,7 @@ export function getSearchIndex(): SearchEntry[] {
   entries.push({
     description: DESKTOP_APP.tagline,
     href: "/downloads",
-    meta: getDesktopPlatforms(getAppVersion())
+    meta: getDesktopPlatforms()
       .map((platform) => platform.label)
       .join(" · "),
     title: DESKTOP_APP.name,

@@ -4,13 +4,13 @@
 
 Retrieve pending permission requests owned by a session.
 
-Returns: `{ data: Permission.Request[] }`
+Renvoie : `{ data: Permission.Request[] }`
 
 ## GET /api/session/{sessionID}/permission/{requestID}
 
 Retrieve a pending permission request owned by a session.
 
-Returns: `{ data: Permission.Request }`
+Renvoie : `{ data: Permission.Request }`
 
 ## Types
 

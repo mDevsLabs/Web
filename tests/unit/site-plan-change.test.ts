@@ -17,13 +17,21 @@ vi.mock("@/lib/auth/verification", () => ({
 const queries: string[] = [];
 let nextRows: unknown[][] = [];
 
-vi.mock("@/lib/db/queries/connection", () => ({
-  dbReady: vi.fn().mockResolvedValue(undefined),
-  getRawClient: () => (strings: TemplateStringsArray) => {
-    queries.push(strings.join("?"));
-    return Promise.resolve(nextRows.shift() ?? []);
-  },
-}));
+vi.mock("@/lib/db/queries/connection", () => {
+  const client = Object.assign(
+    (strings: TemplateStringsArray) => {
+      queries.push(strings.join("?"));
+      return Promise.resolve(nextRows.shift() ?? []);
+    },
+    {
+      begin: async <T>(fn: (tx: typeof client) => Promise<T>) => fn(client),
+    }
+  );
+  return {
+    dbReady: vi.fn().mockResolvedValue(undefined),
+    getRawClient: () => client,
+  };
+});
 
 import {
   downgradeUserToFree,
@@ -74,17 +82,29 @@ describe("changements de forfait Neon (redeemUpgradeCodeForUser & downgradeUserT
       [{ id: 1 }],
       // 5. UPDATE subscription_codes RETURNING id
       [{ id: 7 }],
-      // 6. UPDATE users RETURNING id, email, username, phone, avatar_url
+      // 6. SELECT ... FROM users ... FOR UPDATE (BUG-11)
       [
         {
           avatar_url: null,
           email: "alice@example.com",
           id: "42",
           phone: "",
+          tier: "Free",
           username: "alice",
         },
       ],
-      // 7. UPDATE mprojects_api_keys
+      // 7. UPDATE users RETURNING id, email, username, phone, avatar_url, tier
+      [
+        {
+          avatar_url: null,
+          email: "alice@example.com",
+          id: "42",
+          phone: "",
+          tier: "Pro",
+          username: "alice",
+        },
+      ],
+      // 8. UPDATE mprojects_api_keys
       [],
     ];
 
@@ -210,17 +230,29 @@ describe("changements de forfait Neon (redeemUpgradeCodeForUser & downgradeUserT
       [{ tier: "Free" }],
       // 3. INSERT subscription_code_redemptions (code d'environnement)
       [{ id: 1 }],
-      // 4. UPDATE users
+      // 4. SELECT ... FROM users ... FOR UPDATE (BUG-11)
       [
         {
           avatar_url: null,
           email: "bob@example.com",
           id: "99",
           phone: "",
+          tier: "Free",
           username: "bob",
         },
       ],
-      // 5. UPDATE mprojects_api_keys
+      // 5. UPDATE users
+      [
+        {
+          avatar_url: null,
+          email: "bob@example.com",
+          id: "99",
+          phone: "",
+          tier: "Pro",
+          username: "bob",
+        },
+      ],
+      // 6. UPDATE mprojects_api_keys
       [],
     ];
 
@@ -240,12 +272,25 @@ describe("changements de forfait Neon (redeemUpgradeCodeForUser & downgradeUserT
 
   it("repasse au forfait Free sans code et rafraîchit le jeton JWT", async () => {
     nextRows = [
+      // SELECT ... FROM users ... FOR UPDATE (BUG-11)
       [
         {
           avatar_url: null,
           email: "alice@example.com",
           id: "42",
           phone: "",
+          tier: "Pro",
+          username: "alice",
+        },
+      ],
+      // UPDATE users RETURNING ...
+      [
+        {
+          avatar_url: null,
+          email: "alice@example.com",
+          id: "42",
+          phone: "",
+          tier: "Free",
           username: "alice",
         },
       ],

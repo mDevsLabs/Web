@@ -263,19 +263,14 @@ export function SearchDialog() {
     return { chats, files, messages, music, projects, tools };
   }, [data]);
 
+  // `Ctrl/⌘+K` est centralisé dans `SuiteCommandBarHost` (instance unique) :
+  // `SearchDialog` ne répond plus qu'à l'événement explicite `open-search-dialog`
+  // (commande `/search` du chat), évitant l'ouverture de deux modales superposées.
   useEffect(() => {
     const handleOpen = () => setOpen(true);
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
-        e.preventDefault();
-        setOpen((o) => !o);
-      }
-    };
     window.addEventListener("open-search-dialog", handleOpen);
-    window.addEventListener("keydown", handleKeyDown);
     return () => {
       window.removeEventListener("open-search-dialog", handleOpen);
-      window.removeEventListener("keydown", handleKeyDown);
     };
   }, []);
 

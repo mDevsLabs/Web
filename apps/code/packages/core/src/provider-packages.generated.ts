@@ -2,11 +2,13 @@
 // Regenerate with: bun run --cwd packages/core script/provider-packages.ts
 
 export type AuthKind = "api-key" | "auth-token" | "access-token" | "sigv4"
+export type PackageKind = "language" | "image" | "video" | "decision" | "embedding" | "speech" | "transcription"
 
 export interface GeneratedProviderPackage {
   readonly load: () => Promise<unknown>
   readonly provider: string
   readonly api: string
+  readonly kind: PackageKind
   readonly auth: AuthKind
 }
 
@@ -15,54 +17,63 @@ export const GENERATED_PROVIDER_PACKAGES: Readonly<Record<string, GeneratedProvi
     load: () => import("@mdevs/mai-ai/providers/mai"),
     provider: "mai",
     api: "chat-completions",
+    kind: "language",
     auth: "api-key",
   },
   "@mdevs/mai-ai/providers/mai/speech": {
     load: () => import("@mdevs/mai-ai/providers/mai/speech"),
     provider: "mai",
     api: "openai-speech",
+    kind: "speech",
     auth: "api-key",
   },
   "@mdevs/mai-ai/providers/openai-compatible": {
     load: () => import("@mdevs/mai-ai/providers/openai-compatible"),
     provider: "openai-compatible",
     api: "chat-completions",
+    kind: "language",
     auth: "api-key",
   },
   "@mdevs/mai-ai/providers/openai-compatible/decisions": {
     load: () => import("@mdevs/mai-ai/providers/openai-compatible/decisions"),
     provider: "openai-compatible",
     api: "system-one",
+    kind: "decision",
     auth: "api-key",
   },
   "@mdevs/mai-ai/providers/openai-compatible/embeddings": {
     load: () => import("@mdevs/mai-ai/providers/openai-compatible/embeddings"),
     provider: "openai-compatible",
     api: "openai-embeddings",
+    kind: "embedding",
     auth: "api-key",
   },
   "@mdevs/mai-ai/providers/openai-compatible/images": {
     load: () => import("@mdevs/mai-ai/providers/openai-compatible/images"),
     provider: "openai-compatible",
     api: "openai-images",
+    kind: "image",
     auth: "api-key",
   },
   "@mdevs/mai-ai/providers/openai-compatible/responses": {
     load: () => import("@mdevs/mai-ai/providers/openai-compatible/responses"),
     provider: "openai-compatible",
     api: "responses",
+    kind: "language",
     auth: "api-key",
   },
   "@mdevs/mai-ai/providers/openai-compatible/speech": {
     load: () => import("@mdevs/mai-ai/providers/openai-compatible/speech"),
     provider: "openai-compatible",
     api: "openai-speech",
+    kind: "speech",
     auth: "api-key",
   },
   "@mdevs/mai-ai/providers/openai-compatible/transcriptions": {
     load: () => import("@mdevs/mai-ai/providers/openai-compatible/transcriptions"),
     provider: "openai-compatible",
     api: "openai-transcription",
+    kind: "transcription",
     auth: "api-key",
   },
 }

@@ -107,17 +107,86 @@ export function logMcpExecutionDecision(entry: McpExecutionDecisionLog): void {
   );
 }
 
+const DELETE_ACTION_WORDS = new Set([
+  "cancel",
+  "delete",
+  "destroy",
+  "drop",
+  "erase",
+  "purge",
+  "remove",
+  "revoke",
+  "truncate",
+  "unlink",
+]);
+
+const WRITE_ACTION_WORDS = new Set([
+  "add",
+  "append",
+  "create",
+  "edit",
+  "insert",
+  "modify",
+  "patch",
+  "post",
+  "publish",
+  "push",
+  "save",
+  "send",
+  "set",
+  "update",
+  "write",
+]);
+
+const EXECUTE_ACTION_WORDS = new Set([
+  "bash",
+  "command",
+  "eval",
+  "exec",
+  "execute",
+  "invoke",
+  "run",
+  "shell",
+  "trigger",
+]);
+
+const READ_ACTION_WORDS = new Set([
+  "check",
+  "describe",
+  "fetch",
+  "find",
+  "get",
+  "inspect",
+  "list",
+  "query",
+  "read",
+  "search",
+  "show",
+  "view",
+]);
+
+/** Découpe un nom d'outil snake_case / kebab-case / camelCase en mots entiers. */
+export function tokenizeToolName(toolName: string): string[] {
+  return toolName
+    .replace(/([a-z0-9])([A-Z])/g, "$1 $2")
+    .replace(/([A-Z]+)([A-Z][a-z])/g, "$1 $2")
+    .toLowerCase()
+    .split(/[^a-z0-9]+/)
+    .filter(Boolean);
+}
+
 /**
  * Classification d'un outil MCP.
  *
- * Le nom et la description ne sont pas une preuve : `lookup` ou `query_db`
- * pouvaient être classés « read » et auto-exécutés. Les annotations MCP
- * priment ; à défaut d'annotation prouvant la lecture seule, l'outil est
- * classé « other » (et donc soumis à approbation).
+ * Les annotations MCP priment. Sans annotation décisive, on ne découpe que le
+ * NOM de l'outil en mots entiers (snake_case et camelCase) afin d'éviter les
+ * faux positifs sur les sous-chaînes (`settings`, `datasets`, `address`,
+ * `posts`, `dropdowns`) et dans la description. À défaut de preuve de lecture
+ * seule par un serveur de confiance, l'outil reste classé « other » (fail-closed).
  */
 export function classifyToolAction(
   toolName: string,
-  description?: string,
+  _description?: string,
   annotations?: McpToolAnnotations,
   options?: McpClassifyOptions
 ): McpActionType {
@@ -128,30 +197,20 @@ export function classifyToolAction(
     // Le serveur déclare explicitement que l'outil modifie l'état.
     return "write";
   }
-  const normalized = `${toolName} ${description ?? ""}`.toLowerCase();
+  const words = tokenizeToolName(toolName);
 
   // 1. Suppression / Destructif
-  if (
-    /delete|remove|drop|destroy|purge|truncate|unlink|erase|cancel|revoke/.test(
-      normalized
-    )
-  ) {
+  if (words.some((word) => DELETE_ACTION_WORDS.has(word))) {
     return "delete";
   }
 
   // 2. Écriture / Modification / Création
-  if (
-    /create|write|update|insert|modify|patch|set|add|push|append|edit|post|save|send|publish/.test(
-      normalized
-    )
-  ) {
+  if (words.some((word) => WRITE_ACTION_WORDS.has(word))) {
     return "write";
   }
 
   // 3. Exécution de commande ou de script
-  if (
-    /execute|run|eval|exec|bash|shell|command|invoke|trigger/.test(normalized)
-  ) {
+  if (words.some((word) => EXECUTE_ACTION_WORDS.has(word))) {
     return "execute";
   }
 
@@ -160,9 +219,7 @@ export function classifyToolAction(
   if (
     options?.trustedServer === true &&
     annotations?.readOnlyHint === true &&
-    /get|list|read|fetch|search|find|query|describe|inspect|view|show|check/.test(
-      normalized
-    )
+    words.some((word) => READ_ACTION_WORDS.has(word))
   ) {
     return "read";
   }

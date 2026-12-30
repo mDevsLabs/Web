@@ -140,6 +140,7 @@ export const Definitions = {
   "session.child.next": keybind("right", "Aller à la session enfant suivante"),
   "session.child.previous": keybind("left", "Aller à la session enfant précédente"),
   "session.parent": keybind("up", "Aller à la session parente"),
+  "session.side.back": keybind("escape", "Revenir à la session principale depuis un fil /btw"),
   "session.pin.toggle": keybind("ctrl+f", "Épingler ou désépingler la session"),
   "session.quick_switch.1": keybind("<leader>1", "Aller à la session rapide 1"),
   "session.quick_switch.2": keybind("<leader>2", "Aller à la session rapide 2"),
@@ -164,7 +165,8 @@ export const Definitions = {
   "stash.delete": keybind("ctrl+d", "Supprimer l’entrée du brouillon"),
   "model.dialog.provider": keybind("ctrl+a", "Ouvrir le compte mAI depuis le dialogue modèle"),
   "model.dialog.favorite": keybind("ctrl+f", "Basculer le statut favori du modèle"),
-  "model.dialog.usage": keybind("ctrl+u", "Ouvrir les limites d’utilisation depuis le dialogue modèle"),
+  // Conservation du nom de configuration existant ; la consommation est déplacée vers /usage.
+  "model.dialog.usage": keybind("none", "Obsolète : la consommation a été déplacée vers /usage"),
   "model.list": keybind("<leader>m", "Lister les modèles disponibles"),
   "model.cycle_recent": keybind("f2", "Modèle utilisé récemment suivant"),
   "model.cycle_recent_reverse": keybind("shift+f2", "Modèle utilisé récemment précédent"),

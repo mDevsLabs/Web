@@ -206,6 +206,11 @@ export class LocalRemoteRunCoordinator {
     }
   }
 
+  hasRevertibleCheckpoint(chatId: string): boolean {
+    const cp = this.lastCheckpointByChat.get(chatId)
+    return Boolean(cp && cp.beforeSnapshots.size > 0)
+  }
+
   /**
    * CLI-D37 : annule uniquement le dernier run entier. Signale les conflits
    * si des fichiers ont été modifiés depuis la fin du run (aucun écrasement silencieux).

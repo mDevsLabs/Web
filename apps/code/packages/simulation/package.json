@@ -58,13 +58,12 @@
   },
   "dependencies": {
     "@mdevs/mai-core": "workspace:*",
-    "@mdevs/mai-ai": "workspace:*",
     "@mdevs/mai-plugin": "workspace:*",
     "@mdevs/mai-protocol": "workspace:*",
     "@mdevs/mai-util": "workspace:*",
     "@opentui/core": "catalog:",
     "effect": "catalog:",
-    "ws": "8.23.4"
+    "ws": "catalog:"
   },
   "devDependencies": {
     "@tsconfig/bun": "catalog:",

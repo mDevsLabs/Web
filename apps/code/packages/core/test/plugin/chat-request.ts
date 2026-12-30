@@ -1,4 +1,4 @@
-import { AI, ai, type LanguageModel } from "@mdevs/mai-ai/effect"
+import { AI, ai, type Model as AIModel } from "@mdevs/mai-ai/effect"
 import { Agent } from "@mdevs/mai-core/agent"
 import { Model } from "@mdevs/mai-core/model"
 import { ModelResolver } from "@mdevs/mai-core/model-resolver"
@@ -42,7 +42,7 @@ export const chatRequest = Effect.fn(function* (providerID: Provider.ID, modelID
 export const chatHeaders = (providerID: Provider.ID, modelID: string) =>
   chatRequest(providerID, modelID).pipe(Effect.map((request) => request.headers))
 
-const sent = Effect.fnUntraced(function* (model: LanguageModel) {
+const sent = Effect.fnUntraced(function* (model: AIModel) {
   const requests: Array<HttpClientRequest.HttpClientRequest> = []
   const http = Layer.succeed(
     HttpClient.HttpClient,

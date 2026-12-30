@@ -38,6 +38,14 @@ import {
 } from "@/lib/agent/tools/internal/mai-music-and-dev";
 import { manageMemoryTool } from "@/lib/agent/tools/internal/manage-memory";
 import {
+  dataTableAnalyzerAgentTool,
+  designColorToolsAgentTool,
+  financeCalculatorAgentTool,
+  httpNetworkToolboxAgentTool,
+  markdownToolboxAgentTool,
+  schemaFormatToolboxAgentTool,
+} from "@/lib/agent/tools/internal/productivity-and-tech-tools";
+import {
   quizzlyCreateQuizAgentTool,
   quizzlyProfileAgentTool,
   quizzlyQuestsAgentTool,
@@ -141,6 +149,12 @@ export function registerBuiltinAgentTools(): void {
   registerAgentTool(maiMusicAgentTool);
   registerAgentTool(unitFormatConverterAgentTool);
   registerAgentTool(devToolboxAgentTool);
+  registerAgentTool(dataTableAnalyzerAgentTool);
+  registerAgentTool(markdownToolboxAgentTool);
+  registerAgentTool(httpNetworkToolboxAgentTool);
+  registerAgentTool(schemaFormatToolboxAgentTool);
+  registerAgentTool(designColorToolsAgentTool);
+  registerAgentTool(financeCalculatorAgentTool);
 }
 
 export function getRegisteredAgentTool(

@@ -61,12 +61,12 @@ type SessionID = SessionSchema.ID
 const sessionID = (value: string) => SessionSchema.ID.make(value)
 const encodeMessage = Schema.encodeSync(SessionMessage.Info)
 
-describe("subagent_join held subagent restart recovery", () => {
+describe("held subagent restart recovery", () => {
   const buildRestart = (
     scope: Scope.Closeable,
     drain: (input: Parameters<SessionRunner.Interface["drain"]>[0]) => Effect.Effect<void>,
     drains: SessionID[] = [],
-    flagOverrides = "subagent_join",
+    flagOverrides?: string,
     resumeScript?: Effect.Effect<Tool.NormalizedResult, Tool.Error>,
   ) =>
     Effect.gen(function* () {
@@ -338,6 +338,50 @@ describe("subagent_join held subagent restart recovery", () => {
     }),
   )
 
+  it.effect("reports only the latest assistant message when an unclaimed held row has no afterSeq", () =>
+    Effect.gen(function* () {
+      const database = yield* Database.Service
+      const parent = sessionID("ses_restart_missing_cursor_parent")
+      const child = sessionID("ses_restart_missing_cursor_child")
+      yield* seedSessions(database, [parent])
+      yield* seedSessions(database, [child], { parent_id: parent, agent: "explore", title: "Missing cursor" })
+      yield* seedAssistant(database, child, 1, "First delegation answer")
+      yield* seedIdle(database, child, 2, "succeeded")
+      yield* seedAssistant(database, child, 3, "Second delegation answer")
+      yield* seedIdle(database, child, 4, "succeeded")
+      yield* seedAssistant(database, child, 5, "Latest delegation answer")
+      yield* seedIdle(database, child, 6, "succeeded")
+      const notificationID = SessionMessage.ID.create()
+      yield* seedSubagentRow(database, {
+        parent,
+        child,
+        notificationID,
+        status: "running",
+        description: "Missing cursor",
+        timeCreated: 2,
+      })
+
+      const scope = yield* Scope.make()
+      yield* Effect.addFinalizer(() => Scope.close(scope, Exit.void))
+      const context = yield* buildRestart(scope, () => Effect.void)
+      const restart = Context.get(context, SessionRestart.Service)
+      const execution = Context.get(context, SessionExecution.Service)
+      const store = yield* SessionStore.Service
+      yield* restart.resumeSuspendedSessions
+      yield* execution.awaitIdle(parent)
+
+      const messages = (yield* store.messages({ sessionID: parent, order: "asc" })).filter(
+        (message) => message.type === "synthetic",
+      )
+      expect(messages).toHaveLength(1)
+      const body = messageText(messages[0])
+      expect(body).toContain("Latest delegation answer")
+      expect(body).not.toContain("First delegation answer")
+      expect(body).not.toContain("Second delegation answer")
+      expect(yield* jobRows(database, child)).toEqual([])
+    }),
+  )
+
   it.effect("resumes a claimed reused subagent with the saved afterSeq cursor so earlier held turns report", () =>
     Effect.gen(function* () {
       const database = yield* Database.Service
@@ -548,7 +592,7 @@ describe("subagent_join held subagent restart recovery", () => {
           scope,
           ({ sessionID: id }) => (id === grandchild ? Effect.never : Effect.void),
           drains,
-          "full_codemode,subagent_join",
+          "full_codemode",
           resumeScript,
         )
         yield* Context.get(context, SessionRestart.Service).resumeSuspendedSessions
@@ -649,7 +693,7 @@ describe("subagent_join held subagent restart recovery", () => {
       const drains: SessionID[] = []
       const scope = yield* Scope.make()
       yield* Effect.addFinalizer(() => Scope.close(scope, Exit.void))
-      const context = yield* buildRestart(scope, () => Effect.void, drains, "full_codemode,subagent_join", resumeScript)
+      const context = yield* buildRestart(scope, () => Effect.void, drains, "full_codemode", resumeScript)
       const execution = Context.get(context, SessionExecution.Service)
       yield* Context.get(context, SessionRestart.Service).resumeSuspendedSessions
       yield* execution.awaitIdle(child)

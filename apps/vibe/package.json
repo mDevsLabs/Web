@@ -4,7 +4,7 @@
   "version": "1.0.0",
   "type": "module",
   "engines": {
-    "node": ">=24"
+    "node": "^24.22.3"
   },
   "scripts": {
     "dev": "vite",
@@ -17,6 +17,9 @@
     "migrate:ci": "node scripts/migrate.js"
   },
   "dependencies": {
+    "@capacitor/android": "catalog:",
+    "@capacitor/core": "catalog:",
+    "@capacitor/ios": "catalog:",
     "@mdevs/icons": "workspace:*",
     "@mdevs/ui": "workspace:*",
     "@neondatabase/serverless": "^1.2.2",
@@ -34,18 +37,13 @@
     "recharts": "^3.11.3"
   },
   "devDependencies": {
-    "@capacitor/android": "9.2.0",
-    "@capacitor/cli": "9.2.0",
-    "@capacitor/core": "9.2.0",
-    "@capacitor/ios": "9.2.0",
-    "@tailwindcss/vite": "^4.3.5",
-    "@types/node": "^26.6.12",
-    "@types/nodemailer": "^8.0.2",
+    "@capacitor/cli": "catalog:",
+    "@tailwindcss/vite": "catalog:",
+    "@types/node": "catalog:",
     "@types/qrcode": "^1.5.6",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.4.0",
-    "nodemailer": "^10.6.11",
     "oxlint": "^1.99.0",
     "tailwindcss": "^4.3.5",
     "typescript": "~7.0.2",

@@ -6,6 +6,7 @@ import {
   logError,
   zodIssuesMessage,
 } from "@/lib/api/error-response";
+import { enforceApiRateLimit } from "@/lib/api/rate-limit";
 import { requireUser, unauthorizedResponse } from "@/lib/auth/require-user";
 import { createUserPlaylist, listVisiblePlaylists } from "@/lib/music/queries";
 import { refuserMutationCrossOrigin } from "@/lib/security/origine-confiance";
@@ -44,6 +45,14 @@ export async function POST(request: Request) {
   const auth = await requireUser();
   if (!auth) {
     return unauthorizedResponse();
+  }
+  const limited = await enforceApiRateLimit({
+    action: "music_write",
+    request,
+    userId: auth.userId,
+  });
+  if (limited) {
+    return limited;
   }
   try {
     const bodyResult = await readBoundedJsonBody(

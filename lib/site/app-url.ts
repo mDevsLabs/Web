@@ -15,6 +15,8 @@ export function getAppUrl(reqHeaders?: Headers): string {
   const configured = process.env.NEXT_PUBLIC_APP_URL;
   if (configured) return configured.replace(/\/$/, "");
   if (process.env.VERCEL_URL) return `https://${process.env.VERCEL_URL}`;
+  if (process.env.CF_PAGES_URL)
+    return process.env.CF_PAGES_URL.replace(/\/$/, "");
 
   if (reqHeaders) {
     const host =

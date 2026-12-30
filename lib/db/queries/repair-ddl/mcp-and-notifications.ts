@@ -84,6 +84,9 @@ export async function ensureMcpAndNotificationTables(
     client`ALTER TABLE "user_notification_prefs" ADD COLUMN IF NOT EXISTS "planningTaskCompleted" boolean DEFAULT true NOT NULL`
   );
   await run(
+    client`ALTER TABLE "user_notification_prefs" ADD COLUMN IF NOT EXISTS "planningTaskFailed" boolean DEFAULT true NOT NULL`
+  );
+  await run(
     client`ALTER TABLE "user_notification_prefs" ADD COLUMN IF NOT EXISTS "quotaWarning" boolean DEFAULT true NOT NULL`
   );
   await run(

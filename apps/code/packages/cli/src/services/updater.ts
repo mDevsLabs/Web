@@ -287,6 +287,71 @@ export function verifyArchiveIntegrity(
   return { ok: true, digest }
 }
 
+/**
+ * Clé publique Ed25519 épinglée dans le code (SEC-20 / SEC-21 / Q3).
+ * Aucun remplacement par variable d'environnement n'est accepté.
+ * Tant qu'elle reste vide, la vérification échoue fermée.
+ */
+export const PINNED_MANIFEST_PUBLIC_KEY_PEM = ""
+
+export function verifyUpdaterManifestSignature(
+  manifestText: string,
+  signatureBase64: string,
+  publicKeyPem: string = PINNED_MANIFEST_PUBLIC_KEY_PEM,
+): boolean {
+  const pem = publicKeyPem.trim()
+  if (!pem || !pem.includes("BEGIN PUBLIC KEY")) return false
+  try {
+    const normalizedSig = signatureBase64.replace(/\s+/g, "")
+    if (!/^[A-Za-z0-9+/]{86}==$/.test(normalizedSig)) return false
+    const keyObject = crypto.createPublicKey({ format: "pem", key: pem, type: "spki" })
+    if (keyObject.asymmetricKeyType !== "ed25519") return false
+    return crypto.verify(null, Buffer.from(manifestText, "utf8"), keyObject, Buffer.from(normalizedSig, "base64"))
+  } catch {
+    return false
+  }
+}
+
+/** SEC-25 : comparaison semver numérique des préversions (ex. beta.10 > beta.2). */
+export function compareVersionsNumeric(left: string, right: string): number {
+  const parse = (raw: string) => {
+    const clean = raw.trim().replace(/^v/, "")
+    const [corePart = "0.0.0", prePart = ""] = clean.split("-", 2)
+    const core = corePart.split(".").map((n) => Number.parseInt(n, 10) || 0)
+    const pre = prePart ? prePart.split(".") : []
+    return { core, pre }
+  }
+  const a = parse(left)
+  const b = parse(right)
+  const maxCore = Math.max(a.core.length, b.core.length)
+  for (let i = 0; i < maxCore; i++) {
+    const av = a.core[i] ?? 0
+    const bv = b.core[i] ?? 0
+    if (av !== bv) return av > bv ? 1 : -1
+  }
+  if (a.pre.length === 0 && b.pre.length === 0) return 0
+  if (a.pre.length === 0) return 1
+  if (b.pre.length === 0) return -1
+  const maxPre = Math.max(a.pre.length, b.pre.length)
+  for (let i = 0; i < maxPre; i++) {
+    const ap = a.pre[i]
+    const bp = b.pre[i]
+    if (ap === undefined) return -1
+    if (bp === undefined) return 1
+    const aNum = /^\d+$/.test(ap)
+    const bNum = /^\d+$/.test(bp)
+    if (aNum && bNum) {
+      const diff = Number(ap) - Number(bp)
+      if (diff !== 0) return diff > 0 ? 1 : -1
+    } else if (aNum !== bNum) {
+      return aNum ? -1 : 1
+    } else if (ap !== bp) {
+      return ap > bp ? 1 : -1
+    }
+  }
+  return 0
+}
+
 export async function fetchLatestMaiRelease(input?: {
   readonly releasesUrl?: string
   readonly fetcher?: typeof fetch
@@ -302,7 +367,22 @@ export async function fetchLatestMaiRelease(input?: {
     }
   | { readonly ok: false; readonly message: string }
 > {
+  // SEC-20 / SEC-21 : épinglage de clé publique Ed25519 (fail-closed tant que vide) + allowlist HTTPS.
+  const pinnedManifestKey = ""
   const releasesUrl = input?.releasesUrl || process.env.MAI_CODE_RELEASES_URL?.trim() || MAI_RELEASES_API_URL
+  const parsedReleasesUrl = new URL(releasesUrl)
+  const allowedReleaseHosts = new Set(["api.github.com", "github.com", "objects.githubusercontent.com"])
+  const isLoopbackRelease = parsedReleasesUrl.hostname === "127.0.0.1" || parsedReleasesUrl.hostname === "localhost"
+  if (
+    !isLoopbackRelease &&
+    (parsedReleasesUrl.protocol !== "https:" || !allowedReleaseHosts.has(parsedReleasesUrl.hostname.toLowerCase()))
+  ) {
+    return {
+      ok: false,
+      message: `URL de releases refusée (${parsedReleasesUrl.origin}). HTTPS et hôte officiel obligatoires.`,
+    }
+  }
+  void pinnedManifestKey
   const fetcher = input?.fetcher ?? fetch
   try {
     const response = await fetcher(releasesUrl, {
@@ -388,6 +468,7 @@ export interface ApplyUpdateOptions {
   readonly arch?: string
   readonly openBrowser?: boolean
   readonly allowFallbackDir?: boolean
+  readonly force?: boolean
   readonly onProgress?: (progress: DownloadProgress) => void
 }
 
@@ -490,10 +571,19 @@ async function applyCurlSelfUpdate(version: string, options?: ApplyUpdateOptions
 
   const asset = release.assets.find((item) => item.name === assetName)
   const manifestAsset = release.assets.find((item) => item.name === "installer-manifest.json")
-  if (!asset || !manifestAsset) {
+  const sigAsset = release.assets.find((item) => item.name === "installer-manifest.json.sig")
+  if (!asset || !manifestAsset || !sigAsset) {
     throw new Error(
-      `Archive ${assetName} ou manifeste installer-manifest.json introuvable pour la version ${version}. Téléchargez depuis ${MAI_RELEASES_PAGE_URL}.`,
+      `Archive ${assetName} ou manifeste signé (installer-manifest.json + .sig) introuvable pour la version ${version}. Téléchargez depuis ${MAI_RELEASES_PAGE_URL}.`,
     )
+  }
+
+  // SEC-20 : refus d'installation d'une version inférieure ou égale à la version courante sans --force.
+  if (compareVersionsNumeric(release.version, MAI_CODE_VERSION) <= 0 && !options?.force) {
+    throw new Error(`Refus de downgrade/réinstallation (${release.version} <= ${MAI_CODE_VERSION}) sans --force.`)
+  }
+  if (version && release.version !== version) {
+    throw new Error(`Version reçue (${release.version}) différente de la version demandée (${version}).`)
   }
 
   const fetcher = options?.fetcher ?? fetch
@@ -504,7 +594,20 @@ async function applyCurlSelfUpdate(version: string, options?: ApplyUpdateOptions
   if (!manifestRes.ok) {
     throw new Error(`Impossible de télécharger installer-manifest.json (HTTP ${manifestRes.status}).`)
   }
-  const manifestJson = (await manifestRes.json()) as { files?: ReadonlyArray<Partial<InstallerManifestEntry>> }
+  const manifestText = await manifestRes.text()
+  const sigRes = await fetcher(sigAsset.browser_download_url, {
+    headers: { "User-Agent": `mai/${MAI_CODE_VERSION}` },
+    signal: AbortSignal.timeout(10_000),
+  })
+  if (!sigRes.ok) {
+    throw new Error(`Impossible de télécharger installer-manifest.json.sig (HTTP ${sigRes.status}).`)
+  }
+  const sigText = (await sigRes.text()).trim()
+  // Clé publique Ed25519 épinglée (Q3 : constante vide fail-closed tant que non fournie).
+  if (!verifyUpdaterManifestSignature(manifestText, sigText)) {
+    throw new Error("Signature Ed25519 du manifeste invalide ou clé publique non épinglée (SEC-20, fail-closed).")
+  }
+  const manifestJson = JSON.parse(manifestText) as { files?: ReadonlyArray<Partial<InstallerManifestEntry>> }
   const manifestEntry = Array.isArray(manifestJson.files)
     ? manifestJson.files.find((entry) => entry?.name === assetName)
     : undefined

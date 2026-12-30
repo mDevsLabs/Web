@@ -50,6 +50,7 @@ export async function getUserNotificationPrefs(userId: string) {
     mcpCreated: true,
     news: true,
     planningTaskCompleted: true,
+    planningTaskFailed: true,
     projectCreated: true,
     quotaWarning: true,
     regenerateMode: "truncate" as const,
@@ -68,6 +69,7 @@ export async function upsertUserNotificationPrefs(
     mcpAccessRequest: boolean;
     news: boolean;
     planningTaskCompleted: boolean;
+    planningTaskFailed: boolean;
     pushEnabled: boolean;
     emailDigestFrequency: "off" | "daily" | "weekly";
     quotaWarning: boolean;
@@ -96,6 +98,8 @@ export async function upsertUserNotificationPrefs(
   if (data.news !== undefined) updateSet.news = data.news;
   if (data.planningTaskCompleted !== undefined)
     updateSet.planningTaskCompleted = data.planningTaskCompleted;
+  if (data.planningTaskFailed !== undefined)
+    updateSet.planningTaskFailed = data.planningTaskFailed;
   if (data.pushEnabled !== undefined) updateSet.pushEnabled = data.pushEnabled;
   if (data.emailDigestFrequency !== undefined)
     updateSet.emailDigestFrequency = data.emailDigestFrequency;
@@ -126,6 +130,7 @@ export async function upsertUserNotificationPrefs(
       mcpCreated: data.mcpCreated ?? true,
       news: data.news ?? true,
       planningTaskCompleted: data.planningTaskCompleted ?? true,
+      planningTaskFailed: data.planningTaskFailed ?? true,
       projectCreated: data.projectCreated ?? true,
       pushEnabled: data.pushEnabled ?? false,
       quotaWarning: data.quotaWarning ?? true,
@@ -191,11 +196,15 @@ export async function createNotification(data: {
       agent_run_finished: (prefs as any).agentRunFinished ?? true,
       agent_user_input_required: (prefs as any).agentUserInputRequired ?? true,
       ai_response: prefs.aiResponse,
+      may_task_completed: (prefs as any).planningTaskCompleted ?? true,
+      may_task_failed: (prefs as any).planningTaskFailed ?? true,
       mcp_access_request: prefs.mcpAccessRequest,
       mcp_created: prefs.mcpCreated,
       news: prefs.news,
       planning_task_completed: (prefs as any).planningTaskCompleted ?? true,
+      planning_task_failed: (prefs as any).planningTaskFailed ?? true,
       project_created: prefs.projectCreated,
+      project_invited: prefs.projectCreated,
       // Pas de colonne dédiée : la participation à un projet est un événement
       // factuel, governed par projectCreated.
       project_member_joined: prefs.projectCreated,
@@ -417,6 +426,82 @@ export async function getUnreadNotificationCount(
     .from(notification)
     .where(and(...conditions));
   return Number(row?.count ?? 0);
+}
+
+/**
+ * Lit la page de notifications ET le total non lu en UNE seule requête SQL
+ * (évite deux allers-retours séquentiels à chaque ouverture de la cloche).
+ */
+export async function getNotificationsWithUnreadCount({
+  userId,
+  limit = 20,
+  offset = 0,
+  unreadOnly = false,
+  origins,
+}: {
+  userId: string;
+  limit?: number;
+  offset?: number;
+  unreadOnly?: boolean;
+  origins?: NotificationOrigin[];
+}) {
+  const db = await resolveNotificationReadDb();
+  const conditions = [eq(notification.userId, userId)];
+  if (unreadOnly) {
+    conditions.push(eq(notification.isRead, false));
+  }
+  if (origins && origins.length > 0) {
+    conditions.push(inArray(notification.origin, origins));
+  }
+
+  const unreadSubqueryConditions = [
+    sql`n2."userId" = ${userId}`,
+    sql`n2."isRead" = false`,
+  ];
+  if (origins && origins.length > 0) {
+    const originsList = sql.join(
+      origins.map((origin) => sql`${origin}`),
+      sql`, `
+    );
+    unreadSubqueryConditions.push(sql`n2."origin" IN (${originsList})`);
+  }
+
+  const rows = await db
+    .select({
+      body: notification.body,
+      createdAt: notification.createdAt,
+      dedupeKey: notification.dedupeKey,
+      id: notification.id,
+      isRead: notification.isRead,
+      link: notification.link,
+      origin: notification.origin,
+      sourceId: notification.sourceId,
+      sourceMeta: notification.sourceMeta,
+      title: notification.title,
+      type: notification.type,
+      unreadCount: sql<number>`(
+        SELECT count(*)::int FROM "Notification" n2
+        WHERE ${sql.join(unreadSubqueryConditions, sql` AND `)}
+      )`,
+      userId: notification.userId,
+    })
+    .from(notification)
+    .where(and(...conditions))
+    .orderBy(desc(notification.createdAt))
+    .limit(Math.min(limit, 50))
+    .offset(offset);
+
+  if (rows.length === 0) {
+    if (offset === 0 && unreadOnly) {
+      return { notifications: [], unreadCount: 0 };
+    }
+    const unreadCount = await getUnreadNotificationCount(userId, origins);
+    return { notifications: [], unreadCount };
+  }
+
+  const unreadCount = Number(rows[0]?.unreadCount ?? 0);
+  const notifications = rows.map(({ unreadCount: _ignored, ...rest }) => rest);
+  return { notifications, unreadCount };
 }
 
 export async function markNotificationRead({

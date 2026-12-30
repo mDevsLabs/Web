@@ -1,7 +1,7 @@
 import { describe, expect } from "bun:test"
 import { ai, StreamEvent } from "@mdevs/mai-ai/effect"
 import { ChatCompletions } from "@mdevs/mai-ai/apis"
-import { TestLLM } from "@mdevs/mai-ai/testing"
+import { TestLLM } from "../../../ai/test/lib/testing"
 import { Agent } from "@mdevs/mai-core/agent"
 import { Bus } from "@mdevs/mai-core/bus"
 import { AppNodeBuilder } from "@mdevs/mai-core/effect/app-node-builder"

@@ -1,16 +1,18 @@
 ## [API](https://mai-officiel.vercel.app/docs/build/api)
 
-mAICLI exposes an HTTP API from its server.
+mAICLI expose une API HTTP depuis son serveur.
 
-Use your built-in tools first (including `tools.mai.*` and other Code Mode
-namespaces in `search(...)`). Only fall back to `fetch("mai-code:///api/...")`
-for things they do not cover. It reaches this mAICLI server,
-already signed in, and uses the session's directory. `current` in place of a
-session ID names the calling session:
+Utilisez d'abord vos outils intégrés (y compris `tools.mai.*` et les autres
+espaces de noms du Code Mode dans `search(...)`). Ne vous repliez sur
+`fetch("mai-code:///api/...")` que pour ce qu'ils ne couvrent pas. Il atteint ce
+serveur mAICLI, déjà authentifié, et utilise le répertoire de la session.
+`current` à la place d'un identifiant de session désigne la session appelante :
 
 ```js
 const session = await (await fetch("mai-code:///api/session/current")).json()
 ```
 
-Read `skill://mai/api.md` for the available endpoints, then the file it
-points to for the group you need.
+Lisez `skill://mai/api.md` pour les points de terminaison disponibles, puis le
+fichier vers lequel il pointe pour le groupe dont vous avez besoin. Seul le
+sous-ensemble sélectionné listé ici est exposé par `mai-code://`, et les corps
+de requête en chaîne utilisent par défaut `Content-Type: application/json`.

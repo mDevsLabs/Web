@@ -28,7 +28,7 @@ export function NewsImage({
     return (
       <div
         aria-label={alt}
-        className={`${layout} flex items-center justify-center bg-zinc-100 p-6`}
+        className={`${layout} flex items-center justify-center bg-zinc-100 p-6 dark:bg-zinc-900`}
         role="img"
       >
         <img

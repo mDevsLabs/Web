@@ -85,7 +85,14 @@ export function nextOccurrenceFromRule(
     return null;
   }
 
-  const [hour, minute] = rule.time.split(":").map(Number);
+  if (rule.frequency === "hourly") {
+    const nextUtc = new Date(from.getTime());
+    nextUtc.setUTCMinutes(0, 0, 0);
+    nextUtc.setUTCHours(nextUtc.getUTCHours() + 1);
+    return nextUtc;
+  }
+
+  const [hour, minute] = (rule.time ?? "00:00").split(":").map(Number);
   const offset = timezoneOffsetMs(timezone, from);
   const local = new Date(from.getTime() + offset);
 

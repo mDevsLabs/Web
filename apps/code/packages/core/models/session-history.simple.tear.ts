@@ -1,6 +1,6 @@
 import { assert, choice, host, test, type Choice, type HostCtx } from "@anomaly/tear/mbt"
 import { ChatCompletions } from "@mdevs/mai-ai/apis"
-import { TestLLM } from "@mdevs/mai-ai/testing"
+import { TestLLM } from "../../ai/test/lib/testing"
 import { Agent } from "@mdevs/mai-core/agent"
 import { BlobStore } from "@mdevs/mai-core/blob-store"
 import { Bus } from "@mdevs/mai-core/bus"

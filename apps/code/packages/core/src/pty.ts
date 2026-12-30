@@ -8,6 +8,7 @@ import { Bus } from "./bus.js"
 import { EnvironmentHost } from "./environment/host.js"
 import { Environment } from "./environment/index.js"
 import { Location } from "./location.js"
+import { sanitizeChildProcessEnv } from "./security/child-env-sanitize.js"
 import { ShellSelect } from "./shell/select.js"
 import { lazy } from "./util/lazy.js"
 
@@ -181,12 +182,13 @@ const layer = Layer.effect(
       const command = input.command || (yield* shell.resolve({ priority: "config" }))
       const args = ShellSelect.login(command) ? [...(input.args ?? []), "-l"] : [...(input.args ?? [])]
       const cwd = input.cwd || location.directory
-      const env = {
+      // SEC-48 : purger tous les secrets (mot de passe serveur, JWT mAI, clés cloud/tiers) du PTY.
+      const env = sanitizeChildProcessEnv({
         ...process.env,
         ...input.env,
         TERM: "xterm-256color",
         MAI_CODE_TERMINAL: "1",
-      } as Record<string, string>
+      })
       if (process.platform === "win32") {
         env.LC_ALL = "C.UTF-8"
         env.LC_CTYPE = "C.UTF-8"

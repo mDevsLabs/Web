@@ -1,4 +1,5 @@
 import { ServerAuth } from "../auth"
+import { createHash } from "node:crypto"
 import { UnauthorizedError } from "@mdevs/mai-protocol/errors"
 import { Authorization } from "@mdevs/mai-protocol/middleware/authorization"
 export { Authorization } from "@mdevs/mai-protocol/middleware/authorization"
@@ -39,9 +40,10 @@ function decodeCredential(input: string) {
 
 function queryParam(url: string, name: string) {
   const start = url.indexOf("?")
-  if (start === -1) return undefined
-  const end = url.indexOf("#", start + 1)
-  const value = new URLSearchParams(end === -1 ? url.slice(start + 1) : url.slice(start + 1, end)).get(name)
+  const end = url.indexOf("#")
+  if (start === -1 || (end !== -1 && start > end)) return undefined
+  // Keep the leading `?` so URLSearchParams strips only that one, matching URL.searchParams.
+  const value = new URLSearchParams(url.slice(start, end === -1 ? undefined : end)).get(name)
   return value || undefined
 }
 
@@ -53,9 +55,60 @@ export function singleSearchParam(
   return typeof value === "string" && value !== "" ? value : undefined
 }
 
+// SEC-17 / SEC-49 : limitation / backoff par IP sur les échecs d'authentification et de pairing.
+const authFailures = new Map<string, { count: number; resetAt: number }>()
+const AUTH_WINDOW_MS = 60_000
+const AUTH_MAX_FAILURES = 10
+
+export function checkAuthRateLimit(
+  clientKey: string,
+  now = Date.now(),
+): { readonly allowed: boolean; readonly retryAfterSec: number } {
+  const entry = authFailures.get(clientKey)
+  if (!entry || now >= entry.resetAt) return { allowed: true, retryAfterSec: 0 }
+  if (entry.count < AUTH_MAX_FAILURES) return { allowed: true, retryAfterSec: 0 }
+  return { allowed: false, retryAfterSec: Math.max(1, Math.ceil((entry.resetAt - now) / 1000)) }
+}
+
+export function recordAuthFailure(clientKey: string, now = Date.now()): void {
+  const entry = authFailures.get(clientKey)
+  if (!entry || now >= entry.resetAt) {
+    authFailures.set(clientKey, { count: 1, resetAt: now + AUTH_WINDOW_MS })
+    return
+  }
+  entry.count += 1
+  if (entry.count >= AUTH_MAX_FAILURES) {
+    const extraBackoff = Math.min(300_000, 15_000 * 2 ** Math.min(5, entry.count - AUTH_MAX_FAILURES))
+    entry.resetAt = Math.max(entry.resetAt, now + extraBackoff)
+  }
+}
+
+export function resetAuthFailures(clientKey: string): void {
+  authFailures.delete(clientKey)
+}
+
+/** Identifiant stable d'appareil/session dérivé du jeton ou de la clé auth (SEC-61). */
+export function resolveCallerIdentity(request: HttpServerRequest.HttpServerRequest): string {
+  const token = queryParam(request.url, AUTH_TOKEN_QUERY)
+  const raw = token ?? request.headers.authorization ?? "anonymous"
+  return createHash("sha256").update(raw).digest("hex").slice(0, 16)
+}
+
+function isQueryAuthAllowed(request: HttpServerRequest.HttpServerRequest): boolean {
+  // SEC-49 : `auth_token` en query limité aux navigations et lectures média GET/HEAD uniquement.
+  if (request.method !== "GET" && request.method !== "HEAD") return false
+  const mode = request.headers["sec-fetch-mode"]
+  const dest = request.headers["sec-fetch-dest"]
+  if (mode === "navigate" || dest === "image" || dest === "audio" || dest === "video" || dest === "document") {
+    return true
+  }
+  const pathname = request.url.split("?")[0] ?? ""
+  return /\/(?:media|file|view|download|preview)\b/i.test(pathname)
+}
+
 function credentialFromRequest(request: HttpServerRequest.HttpServerRequest) {
   const token = queryParam(request.url, AUTH_TOKEN_QUERY)
-  if (token) return decodeCredential(token)
+  if (token && isQueryAuthAllowed(request)) return decodeCredential(token)
   const match = /^Basic\s+(.+)$/i.exec(request.headers.authorization ?? "")
   if (match) return decodeCredential(match[1])
   return Effect.succeed(emptyCredential())

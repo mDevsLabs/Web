@@ -5,6 +5,7 @@ import {
   type CronTickOutcome,
   runCronTick,
 } from "@/lib/cron/ticks";
+import { syncExternalMaintenanceToStore } from "@/lib/maintenance/maintenance-service";
 import { authorizeCronRequestAsync } from "@/lib/security/cron-auth";
 
 export const maxDuration = 300;
@@ -29,9 +30,16 @@ async function handleHourlyCron(request: Request) {
   }
 
   const startedAt = Date.now();
-  const settled = await Promise.allSettled(
-    CRON_TICKS.map((definition) => runCronTick(definition))
-  );
+  const [settled] = await Promise.all([
+    Promise.allSettled(CRON_TICKS.map((definition) => runCronTick(definition))),
+    // Synchronise l'état de maintenance externe hors du chemin chaud de `proxy.ts`.
+    syncExternalMaintenanceToStore().catch((error) => {
+      console.warn(
+        "[cron/hourly] Synchronisation maintenance externe ignorée :",
+        error instanceof Error ? error.message : String(error)
+      );
+    }),
+  ]);
 
   const outcomes: CronTickOutcome[] = settled.map((result, index) => {
     const name = CRON_TICKS[index]!.name;

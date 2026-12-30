@@ -205,26 +205,49 @@ export async function verifyRegisterUser(params: {
     };
   }
 
-  const hashedPassword = await bcrypt.hash(password, BCRYPT_ROUNDS);
+  // Hachage bcrypt déporté sur PostgreSQL (`pgcrypto`) afin de ne pas bloquer
+  // le CPU serverless, avec repli transparent vers bcryptjs si absent (42883).
   let inserted: { id: string }[];
   try {
     inserted = await sql<{ id: string }[]>`
       INSERT INTO users (email, username, password_hash, tier, created_at)
-      VALUES (${cleanEmail}, ${cleanUsername}, ${hashedPassword}, 'Free', NOW())
+      VALUES (${cleanEmail}, ${cleanUsername}, crypt(${password}, gen_salt('bf', ${BCRYPT_ROUNDS})), 'Free', NOW())
       RETURNING id::text
     `;
   } catch (err) {
-    // `23505` : la contrainte `UNIQUE (lower(email|username))` a tranché entre
-    // le contrôle préalable et l'insertion. C'est un refus métier, jamais un
-    // 500 : le contrôle préalable n'est qu'un confort, l'index est l'arbitre.
-    if ((err as { code?: string })?.code === "23505") {
+    const code =
+      (err as { code?: string; cause?: { code?: string } })?.code ??
+      (err as { cause?: { code?: string } })?.cause?.code;
+    if (code === "42883") {
+      const hashedPassword = await bcrypt.hash(password, BCRYPT_ROUNDS);
+      try {
+        inserted = await sql<{ id: string }[]>`
+          INSERT INTO users (email, username, password_hash, tier, created_at)
+          VALUES (${cleanEmail}, ${cleanUsername}, ${hashedPassword}, 'Free', NOW())
+          RETURNING id::text
+        `;
+      } catch (retryErr) {
+        if ((retryErr as { code?: string })?.code === "23505") {
+          return {
+            code: "already_exists",
+            error: "Impossible de créer le compte avec ces informations.",
+            success: false,
+          };
+        }
+        throw retryErr;
+      }
+    } else if (code === "23505") {
+      // `23505` : la contrainte `UNIQUE (lower(email|username))` a tranché entre
+      // le contrôle préalable et l'insertion. C'est un refus métier, jamais un
+      // 500 : le contrôle préalable n'est qu'un confort, l'index est l'arbitre.
       return {
         code: "already_exists",
         error: "Impossible de créer le compte avec ces informations.",
         success: false,
       };
+    } else {
+      throw err;
     }
-    throw err;
   }
 
   const newUserId = inserted[0]?.id;

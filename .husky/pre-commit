@@ -1,1 +1,3 @@
+# Hook pre-commit (SEC-29) : pnpm est épinglé dans package.json ("packageManager").
+# Exécute lint-staged (vérification Biome sur les fichiers stagés).
 corepack pnpm exec lint-staged

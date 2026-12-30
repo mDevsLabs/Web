@@ -40,6 +40,8 @@ export async function generateInitialResearchPlan(params: {
   usage: NormalizedUsage;
 }> {
   const modelId = await getInternalModelId("research_planner");
+  let normalizedUsage: NormalizedUsage = emptyNormalizedUsage();
+  let tokensUsed = 0;
   try {
     const stream = streamText({
       abortSignal: AbortSignal.timeout(25_000),
@@ -63,8 +65,8 @@ export async function generateInitialResearchPlan(params: {
     }
 
     const rawUsage = await Promise.resolve(stream.usage).catch(() => null);
-    const normalizedUsage = normalizeProviderUsage(rawUsage);
-    const tokensUsed = normalizedUsage.totalTokens;
+    normalizedUsage = normalizeProviderUsage(rawUsage);
+    tokensUsed = normalizedUsage.totalTokens;
     const raw = fullText
       .trim()
       .replace(/^```json\s*/i, "")
@@ -110,11 +112,20 @@ export async function generateInitialResearchPlan(params: {
       tokensUsed,
       usage: normalizedUsage,
     };
-  } catch {
+  } catch (err) {
+    // BUG-05b : conserver les tokens réellement consommés par le planning
+    // même si JSON.parse ou la validation du plan échoue.
+    console.warn(
+      "[research/planner] Plan non parsable, repli déterministe (tokens conservés):",
+      {
+        error: err instanceof Error ? err.message : String(err),
+        tokensUsed,
+      }
+    );
     return {
       angles: fallbackPlan(params.query, params.config.maxAngles),
-      tokensUsed: 0,
-      usage: emptyNormalizedUsage(),
+      tokensUsed,
+      usage: normalizedUsage,
     };
   }
 }

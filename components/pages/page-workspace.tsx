@@ -247,6 +247,33 @@ export function PageWorkspace({
     };
   }, [content, page?.canEdit, ready, save, title]);
 
+  // BUG-20 : flush au démontage et sur `pagehide` pour ne pas perdre une
+  // édition effectuée dans la fenêtre de debounce.
+  const canEditRef = useRef(false);
+  canEditRef.current = Boolean(page?.canEdit);
+  const saveRef = useRef(save);
+  saveRef.current = save;
+  useEffect(() => {
+    const flushDirty = () => {
+      if (!canEditRef.current) return;
+      if (
+        latest.current.content !== saved.current.content ||
+        latest.current.title !== saved.current.title
+      ) {
+        if (debounceTimer.current) {
+          window.clearTimeout(debounceTimer.current);
+          debounceTimer.current = null;
+        }
+        void saveRef.current();
+      }
+    };
+    window.addEventListener("pagehide", flushDirty);
+    return () => {
+      window.removeEventListener("pagehide", flushDirty);
+      flushDirty();
+    };
+  }, []);
+
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
       if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "s") {
@@ -395,7 +422,9 @@ export function PageWorkspace({
       toast.error(await readError(response));
       return;
     }
-    router.push("/pages");
+    router.push(
+      page?.projectId ? `/projects/${page.projectId}` : "/projects?tab=pages"
+    );
   }
 
   function togglePanel() {
@@ -410,8 +439,11 @@ export function PageWorkspace({
     return (
       <div className="p-8">
         <p className="text-sm text-destructive">Cette page est introuvable.</p>
-        <Link className="mt-3 inline-block text-sm underline" href="/pages">
-          Retour aux pages
+        <Link
+          className="mt-3 inline-block text-sm underline"
+          href="/projects?tab=pages"
+        >
+          Retour aux Projets &amp; Pages
         </Link>
       </div>
     );
@@ -463,7 +495,7 @@ export function PageWorkspace({
         <span className="text-xs text-muted-foreground">
           {countWords(content)} mots · {STATUS_LABEL[status]}
         </span>
-        {page.canEdit ? (
+        {page.pageRole === "author" ? (
           <select
             aria-label="Projet"
             className="field-input h-8 max-w-44 px-2.5 py-0 text-xs leading-normal"
@@ -473,13 +505,18 @@ export function PageWorkspace({
             }}
             value={page.projectId ?? ""}
           >
-            <option value="">Sans projet</option>
+            <option value="">Hors projet</option>
             {projects.map((project) => (
               <option key={project.id} value={project.id}>
                 {project.name}
               </option>
             ))}
           </select>
+        ) : page.projectId && page.projectName ? (
+          <Link className="chip text-xs" href={`/projects/${page.projectId}`}>
+            {page.projectName}
+            {page.pageRole === "editor" ? " · Éditeur" : " · Lecture seule"}
+          </Link>
         ) : (
           <span className="text-xs text-muted-foreground">
             {page.projectName ?? "Lecture seule"}
@@ -501,7 +538,9 @@ export function PageWorkspace({
               )}
               {lecture ? "Édition" : "Lecture"}
             </button>
-            <PageShareDialog pageId={pageId} title={title} />
+            {page.canShare ? (
+              <PageShareDialog pageId={pageId} title={title} />
+            ) : null}
             <button
               className="chip"
               onClick={() => void snapshot()}
@@ -564,13 +603,16 @@ export function PageWorkspace({
                 ))}
               </div>
             </details>
-            <button
-              className="chip"
-              onClick={() => void remove()}
-              type="button"
-            >
-              <Trash2Icon className="size-3.5" />
-            </button>
+            {page.canDelete ? (
+              <button
+                aria-label="Supprimer cette page"
+                className="chip"
+                onClick={() => void remove()}
+                type="button"
+              >
+                <Trash2Icon className="size-3.5" />
+              </button>
+            ) : null}
             <button
               aria-expanded={panelOpen}
               aria-label="Afficher ou masquer mAI"

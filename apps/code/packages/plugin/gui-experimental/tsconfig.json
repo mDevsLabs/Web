@@ -1,6 +1,9 @@
 {
   "$schema": "https://json.schemastore.org/tsconfig",
   "compilerOptions": {
+    // Template de plugin expérimental (runtime JSX custom `__rune_jsx`) :
+    // `strict: false` conservé pour éviter de casser les plugins JS/TS externes
+    // générés depuis ce gabarit tant que l'API GUI expérimentale évolue.
     "target": "ES2022",
     "module": "Preserve",
     "moduleResolution": "Bundler",

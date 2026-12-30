@@ -6,16 +6,26 @@ import { exchangeAuthOAuthCode } from "@/lib/auth/oauth/exchange";
 import { resolveAuthOAuthIdentity } from "@/lib/auth/oauth/identity";
 import { applyLastLoginMethodCookie } from "@/lib/auth/oauth/last-method.server";
 import { isAuthOAuthProviderId } from "@/lib/auth/oauth/providers";
-import { linkOAuthAccount } from "@/lib/auth/oauth/repository";
+import {
+  findOAuthAccount,
+  linkOAuthAccount,
+  touchOAuthAccountLastUsed,
+} from "@/lib/auth/oauth/repository";
 import {
   authCallbackUrl,
   authOAuthCookiePath,
   authOAuthNonceCookieName,
   consumeAuthOAuthCallbackState,
 } from "@/lib/auth/oauth/state";
-import { TOTP_CHALLENGE_COOKIE } from "@/lib/auth/otp-challenge";
+import {
+  consumePendingOAuthTotpLink,
+  LOGIN_VERIFY_COOKIE,
+  OTP_CHALLENGE_COOKIE,
+  TOTP_CHALLENGE_COOKIE,
+} from "@/lib/auth/otp-challenge";
 import { requireSensitiveUser } from "@/lib/auth/require-user";
 import { getSafeReturnTo } from "@/lib/auth/return-to";
+import { completeTotpLoginSession } from "@/lib/auth/server-auth";
 import { MAI_SESSION_MAX_AGE_SECONDS } from "@/lib/auth/session";
 import { isUserTotpEnabled } from "@/lib/auth/totp";
 import {
@@ -24,6 +34,7 @@ import {
   MAI_SESSION_COOKIE_LEGACY,
 } from "@/lib/constants";
 import { internalUrl } from "@/lib/integrations/redirect";
+import { getClientIp } from "@/lib/net/client-ip";
 import { timingSafeCompare } from "@/lib/security/timing";
 
 /**
@@ -89,7 +100,22 @@ export async function GET(
     return failLogin("invalid_state");
   }
 
-  const fail = consumed.mode === "link" ? failLink : failLogin;
+  const failVerify = (errorCode: string) =>
+    clearNonce(
+      NextResponse.redirect(
+        internalUrl(request.nextUrl, "/login", {
+          oauthError: errorCode,
+          verify: "1",
+        })
+      )
+    );
+
+  const fail =
+    consumed.mode === "link"
+      ? failLink
+      : consumed.mode === "verify"
+        ? failVerify
+        : failLogin;
 
   if (providerError || !code) {
     return fail("access_denied");
@@ -102,6 +128,7 @@ export async function GET(
 
   try {
     const redirectUri = authCallbackUrl({
+      forwardedHost: request.headers.get("x-forwarded-host"),
       protocol: request.headers.get("x-forwarded-proto"),
       provider,
       requestUrl: request.url,
@@ -169,6 +196,81 @@ export async function GET(
       });
       target.hash = "profile-linked-accounts";
       return clearNonce(NextResponse.redirect(target));
+    }
+
+    // Mode vérification d'étape 2 (« Autres méthodes de connexion ») :
+    // valide que l'identité externe retournée appartient BIEN au compte cible
+    // ayant franchi l'étape 1, sans jamais créer ni substituer de compte.
+    if (consumed.mode === "verify") {
+      const existingLink = await findOAuthAccount(
+        provider,
+        identity.providerAccountId
+      );
+      if (
+        !(
+          existingLink &&
+          consumed.userId &&
+          timingSafeCompare(existingLink.userId, consumed.userId)
+        )
+      ) {
+        return failVerify("verify_account_mismatch");
+      }
+
+      if (consumed.verifyHasPendingOAuthLink) {
+        const pendingLink = consumed.verifyJti
+          ? await consumePendingOAuthTotpLink({
+              jti: consumed.verifyJti,
+              userId: existingLink.userId,
+            })
+          : null;
+        if (!pendingLink) {
+          return failLogin("verify_session_expired");
+        }
+        const linked = await linkOAuthAccount({
+          emailVerified: pendingLink.emailVerified,
+          provider: pendingLink.provider,
+          providerAccountId: pendingLink.providerAccountId,
+          providerEmail: pendingLink.providerEmail,
+          providerLabel: pendingLink.providerLabel,
+          userId: existingLink.userId,
+        });
+        if (!linked.ok) {
+          return failLogin("conflict");
+        }
+      }
+
+      const sessionResult = await completeTotpLoginSession({
+        ip: getClientIp(request.headers),
+        userAgent: request.headers.get("user-agent") || "",
+        userId: existingLink.userId,
+      });
+      if (!(sessionResult.success && sessionResult.token)) {
+        return failLogin("account_blocked");
+      }
+
+      await touchOAuthAccountLastUsed(existingLink.id).catch(() => undefined);
+
+      const safeTarget = getSafeReturnTo(consumed.returnTo, "/");
+      const destination = new URL(
+        `${base}${safeTarget}`,
+        request.nextUrl.origin
+      );
+      const response = NextResponse.redirect(destination);
+      response.cookies.set(MAI_SESSION_COOKIE, sessionResult.token, {
+        httpOnly: true,
+        maxAge: MAI_SESSION_MAX_AGE_SECONDS,
+        path: "/",
+        sameSite: "lax",
+        secure: isProductionEnvironment,
+      });
+      if (MAI_SESSION_COOKIE !== MAI_SESSION_COOKIE_LEGACY) {
+        response.cookies.delete(MAI_SESSION_COOKIE_LEGACY);
+      }
+      response.cookies.delete(TOTP_CHALLENGE_COOKIE);
+      response.cookies.delete(LOGIN_VERIFY_COOKIE);
+      response.cookies.delete(OTP_CHALLENGE_COOKIE);
+      applyLastLoginMethodCookie(response, provider);
+      return clearNonce(response);
     }
 
     // Mode connexion / création automatique de compte

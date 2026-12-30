@@ -38,6 +38,7 @@ import { sendPendingEmailDigests } from "@/lib/notifications/digest";
 import { sendQuotaRefreshedNotifications } from "@/lib/notifications/quota-refresh";
 import {
   listVibeRecipients,
+  replicateAllVibeNotificationsSet,
   replicateVibeNotifications,
 } from "@/lib/notifications/replication";
 import { authorizeCronRequestAsync } from "@/lib/security/cron-auth";
@@ -109,23 +110,29 @@ export async function POST(request: Request) {
   const echecs: string[] = [];
 
   // ── Vibe ──────────────────────────────────────────────────────────────
-  // Traitement par petits lots parallèles (concurrence bornée à 5) pour
-  // minimiser la durée d'exécution sans saturer le pool de connexions.
-  const CHUNK_SIZE = 5;
+  // Chemin prioritaire : 1 seule opération ensembliste PostgreSQL pour tous les
+  // comptes, au lieu de N×5 allers-retours séquentiels. Repli automatique sur
+  // la boucle bornée si la fonction SQL n'est pas encore présente.
   try {
-    const destinataires = await listVibeRecipients();
-    for (let i = 0; i < destinataires.length; i += CHUNK_SIZE) {
-      const chunk = destinataires.slice(i, i + CHUNK_SIZE);
-      await Promise.all(
-        chunk.map(async (email) => {
-          try {
-            const count = await replicateVibeNotifications(email);
-            vibe += count;
-          } catch (error) {
-            echecs.push(`vibe:${causeEchec(error)}`);
-          }
-        })
-      );
+    const setBased = await replicateAllVibeNotificationsSet();
+    if (setBased === null) {
+      const CHUNK_SIZE = 5;
+      const destinataires = await listVibeRecipients();
+      for (let i = 0; i < destinataires.length; i += CHUNK_SIZE) {
+        const chunk = destinataires.slice(i, i + CHUNK_SIZE);
+        await Promise.all(
+          chunk.map(async (email) => {
+            try {
+              const count = await replicateVibeNotifications(email);
+              vibe += count;
+            } catch (error) {
+              echecs.push(`vibe:${causeEchec(error)}`);
+            }
+          })
+        );
+      }
+    } else {
+      vibe = setBased.inserted;
     }
   } catch (error) {
     echecs.push(`vibe:globaux:${causeEchec(error)}`);

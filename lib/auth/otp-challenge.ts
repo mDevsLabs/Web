@@ -337,3 +337,146 @@ export async function verifyTotpChallengeToken(
     return null;
   }
 }
+
+/**
+ * Jeton de challenge de vérification de connexion unifié (10 min), posé après
+ * validation du mot de passe (étape 1) lorsque la vérification par e-mail ou
+ * par clé d'accès est requise. Permet d'exposer de manière authentifiée le
+ * sélecteur « Autres méthodes de connexion » (code e-mail, clé
+ * d'accès, compte OAuth lié) sans jamais révéler les méthodes d'un compte
+ * avant contrôle du premier facteur.
+ */
+export const LOGIN_VERIFY_COOKIE = "mai_login_verify";
+const LOGIN_VERIFY_AUDIENCE = "mai-login-verify";
+const LOGIN_VERIFY_TYPE = "login_verify_challenge";
+const LOGIN_VERIFY_TTL_SECONDS = 10 * 60;
+const LOGIN_VERIFY_HKDF_SALT = "mai-login-verify-challenge-salt-v1";
+const LOGIN_VERIFY_HKDF_INFO = "mai-login-verify-challenge-signing-key-v1";
+
+function getLoginVerifyChallengeKey(): Uint8Array | null {
+  const baseSecret = readMaiJwtSecret();
+  if (!baseSecret) {
+    return null;
+  }
+  return new Uint8Array(
+    hkdfSync(
+      "sha256",
+      baseSecret,
+      LOGIN_VERIFY_HKDF_SALT,
+      LOGIN_VERIFY_HKDF_INFO,
+      32
+    )
+  );
+}
+
+export type VerifiedLoginVerifyChallenge = {
+  email: string;
+  initialStep: "email_otp" | "passkey";
+  jti?: string;
+  loginMethod?: AuthLoginMethod;
+  returnTo?: string;
+  userId: string;
+};
+
+export async function createLoginVerifyChallengeToken(params: {
+  email: string;
+  initialStep?: "email_otp" | "passkey";
+  jti?: string;
+  loginMethod?: AuthLoginMethod;
+  returnTo?: string;
+  userId: string;
+}): Promise<string | null> {
+  const key = getLoginVerifyChallengeKey();
+  if (!key) {
+    return null;
+  }
+  const cleanEmail = params.email.trim().toLowerCase();
+  const cleanUserId = params.userId.trim();
+  if (!cleanEmail || !cleanUserId) {
+    return null;
+  }
+  const jti = params.jti?.trim() || randomBytes(16).toString("base64url");
+  const initialStep =
+    params.initialStep === "passkey" ? "passkey" : "email_otp";
+  const safeReturnTo = params.returnTo
+    ? getSafeReturnTo(params.returnTo, "/")
+    : undefined;
+  return await new SignJWT({
+    email: cleanEmail,
+    initialStep,
+    ...(params.loginMethod ? { loginMethod: params.loginMethod } : {}),
+    ...(safeReturnTo && safeReturnTo !== "/" ? { returnTo: safeReturnTo } : {}),
+    typ: LOGIN_VERIFY_TYPE,
+    userId: cleanUserId,
+  })
+    .setProtectedHeader({ alg: "HS256", typ: LOGIN_VERIFY_TYPE })
+    .setIssuer(OTP_CHALLENGE_ISSUER)
+    .setAudience(LOGIN_VERIFY_AUDIENCE)
+    .setSubject(cleanUserId)
+    .setJti(jti)
+    .setIssuedAt()
+    .setExpirationTime(`${LOGIN_VERIFY_TTL_SECONDS}s`)
+    .sign(key);
+}
+
+export async function verifyLoginVerifyChallengeToken(
+  token: string | null | undefined
+): Promise<VerifiedLoginVerifyChallenge | null> {
+  if (!token) {
+    return null;
+  }
+  const key = getLoginVerifyChallengeKey();
+  if (!key) {
+    return null;
+  }
+  try {
+    const { payload } = await jwtVerify(token, key, {
+      algorithms: ["HS256"],
+      audience: LOGIN_VERIFY_AUDIENCE,
+      issuer: OTP_CHALLENGE_ISSUER,
+      requiredClaims: [
+        "exp",
+        "iat",
+        "iss",
+        "aud",
+        "sub",
+        "typ",
+        "email",
+        "userId",
+      ],
+    });
+    if (
+      payload.typ !== LOGIN_VERIFY_TYPE ||
+      typeof payload.iat !== "number" ||
+      typeof payload.exp !== "number" ||
+      payload.exp - payload.iat > LOGIN_VERIFY_TTL_SECONDS + 60 ||
+      typeof payload.email !== "string" ||
+      typeof payload.userId !== "string" ||
+      payload.sub !== payload.userId
+    ) {
+      return null;
+    }
+    const rawMethod = payload.loginMethod;
+    const loginMethod: AuthLoginMethod | undefined =
+      rawMethod === "email" || isAuthOAuthProviderId(String(rawMethod ?? ""))
+        ? (rawMethod as AuthLoginMethod)
+        : undefined;
+    const returnTo =
+      typeof payload.returnTo === "string"
+        ? getSafeReturnTo(payload.returnTo, "/")
+        : undefined;
+    const jti = typeof payload.jti === "string" ? payload.jti : undefined;
+    const initialStep =
+      payload.initialStep === "passkey" ? "passkey" : "email_otp";
+    return {
+      email: payload.email,
+      initialStep,
+      ...(jti ? { jti } : {}),
+      ...(loginMethod ? { loginMethod } : {}),
+      ...(returnTo && returnTo !== "/" ? { returnTo } : {}),
+      userId: payload.userId,
+    };
+  } catch {
+    return null;
+  }
+}

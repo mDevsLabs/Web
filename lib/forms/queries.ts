@@ -160,13 +160,23 @@ export async function applyQuotaReset(
     );
   }
   const { weekStartStr } = getWeekData();
+  const todayUtc = new Date().toISOString().slice(0, 10);
 
   switch (rewardType) {
     case "mai": {
+      // BUG-53d : upsert sur la semaine courante pour garantir un effet réel
+      // même sans ligne préalable (nécessite un identifiant numérique canonique).
+      if (!/^\d+$/.test(trimmedUserId)) {
+        throw new ChatbotError(
+          "bad_request:api",
+          "Identifiant de compte non numérique : impossible de réinitialiser le quota hebdomadaire."
+        );
+      }
       await executor.execute(sql`
-        UPDATE weekly_usage SET tokens_used = 0
-        WHERE user_id = ${trimmedUserId}
-          AND week_start = ${weekStartStr}::date
+        INSERT INTO weekly_usage (user_id, week_start, tokens_used)
+        VALUES (${Number(trimmedUserId)}::int, ${weekStartStr}::date, 0)
+        ON CONFLICT (user_id, week_start)
+        DO UPDATE SET tokens_used = 0
       `);
       return {
         details: "Compteur de tokens hebdomadaires mAI remis à 0.",
@@ -186,10 +196,13 @@ export async function applyQuotaReset(
     }
 
     case "images": {
+      // BUG-09 : cible la vraie table de quota `mai_daily_image_usage` en UTC
+      // explicite (et jamais l'ancienne table historique ni CURRENT_DATE).
       await executor.execute(sql`
-        UPDATE mprojects_daily_image_usage SET images_generated = 0
-        WHERE usage_date = CURRENT_DATE
-          AND user_id = ${trimmedUserId}
+        INSERT INTO mai_daily_image_usage (user_id, usage_date, images_used, updated_at)
+        VALUES (${trimmedUserId}, ${todayUtc}::date, 0, NOW())
+        ON CONFLICT (user_id, usage_date)
+        DO UPDATE SET images_used = 0, updated_at = NOW()
       `);
       return {
         details: "Compteur journalier d'images remis à 0.",
@@ -198,11 +211,12 @@ export async function applyQuotaReset(
     }
 
     case "audio": {
+      // BUG-53d : upsert hebdomadaire pour créer la ligne si absente.
       await executor.execute(sql`
-        UPDATE weekly_speech_usage
-        SET tokens_used = 0, requests_count = 0
-        WHERE week_start = ${weekStartStr}::date
-          AND user_id = ${trimmedUserId}
+        INSERT INTO weekly_speech_usage (user_id, week_start, tokens_used, requests_count, updated_at)
+        VALUES (${trimmedUserId}, ${weekStartStr}::date, 0, 0, NOW())
+        ON CONFLICT (user_id, week_start)
+        DO UPDATE SET tokens_used = 0, requests_count = 0, updated_at = NOW()
       `);
       return {
         details: "Compteur hebdomadaire audio remis à 0.",

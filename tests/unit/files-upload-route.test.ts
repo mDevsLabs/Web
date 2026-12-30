@@ -61,7 +61,12 @@ import { API_ERROR_STATUS } from "@/lib/api/error-codes";
 const PNG = new Uint8Array([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
 const JPEG = new Uint8Array([0xff, 0xd8, 0xff, 0xe0, 0x00, 0x10]);
 
-function uploadRequest(name: string, type: string, bytes: Uint8Array): Request {
+function uploadRequest(
+  name: string,
+  type: string,
+  bytes: Uint8Array,
+  origin = "https://test.local"
+): Request {
   const formData = new FormData();
   formData.append(
     "file",
@@ -69,6 +74,7 @@ function uploadRequest(name: string, type: string, bytes: Uint8Array): Request {
   );
   return new Request("https://test.local/api/files/upload", {
     body: formData,
+    headers: { origin },
     method: "POST",
   });
 }

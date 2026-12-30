@@ -243,7 +243,7 @@ export async function buildMcpAgentTools(params: {
         serverName: params.server.name,
         toolName: cached.name,
       }),
-      execute: async (input) => {
+      execute: async (input, context) => {
         logMcpExecutionDecision({
           actionType,
           decision: requiresApproval ? "ask" : "allow",
@@ -260,7 +260,8 @@ export async function buildMcpAgentTools(params: {
             serverConfig,
             cached.name,
             input,
-            prefs
+            prefs,
+            context.signal
           );
           if (result?.isError) {
             return toolFailure(

@@ -200,6 +200,7 @@ export async function POST(req: NextRequest) {
         await releaseWeeklySpeechQuota({
           tokens: tokensUsed,
           userId,
+          userKeys: [user.id, user.email, user.username],
           weekStart: reservation.weekStart,
         });
         if (token) {

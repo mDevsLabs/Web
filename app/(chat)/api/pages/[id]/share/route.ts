@@ -9,7 +9,7 @@ import {
 } from "@/lib/db/queries/pages";
 import { getPageAccess } from "@/lib/pages/access";
 import { pageErrorResponse, requirePageSession } from "@/lib/pages/http";
-import { canEditPage } from "@/lib/pages/permissions";
+import { canManagePageShare } from "@/lib/pages/permissions";
 import { presentPageShare } from "@/lib/pages/present";
 import { pageShareTag } from "@/lib/pages/public";
 import { origineConfiance } from "@/lib/security/origine-confiance";
@@ -37,7 +37,7 @@ async function auteurSeulement(pageId: string) {
       error: errorResponse("not_found", { message: "Page introuvable." }),
     };
   }
-  if (!canEditPage(access.role)) {
+  if (!canManagePageShare(access.role)) {
     return {
       auth,
       access,

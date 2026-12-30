@@ -81,6 +81,7 @@ jobs:
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           fetch-depth: 0
+          persist-credentials: false
       # Un push qui ne touche QUE la doc ou les apps natives (code hors patchs,
       # desktop, mobile) ne change rien au bundle web : inutile de redéployer
       # sur Vercel. La comparaison se fait depuis le dernier commit de la
@@ -155,15 +156,8 @@ jobs:
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           persist-credentials: false
-      - name: Setup pnpm
-        uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4
-        with:
-          run_install: false
-      - name: Setup Node.js
-        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
-        with:
-          node-version-file: .nvmrc
-          cache: pnpm
+      - name: Setup pnpm & Node.js
+        uses: ./.github/actions/setup-mai-env
       - name: Installer les dépendances
         run: pnpm install --frozen-lockfile
       # Issue #12 : `tsc -b && vite build` protège l'alignement de React entre
@@ -207,15 +201,8 @@ jobs:
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           persist-credentials: false
-      - name: Setup pnpm
-        uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4
-        with:
-          run_install: false
-      - name: Setup Node.js
-        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
-        with:
-          node-version-file: .nvmrc
-          cache: pnpm
+      - name: Setup pnpm & Node.js
+        uses: ./.github/actions/setup-mai-env
       - name: Installer les dépendances
         run: pnpm install --frozen-lockfile
       - name: Exécuter la suite d'intégration PostgreSQL éphémère
@@ -257,15 +244,8 @@ jobs:
           # `HEAD` et détecter les fichiers de migration nouvellement créés.
           fetch-depth: 0
           persist-credentials: false
-      - name: Setup pnpm
-        uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4
-        with:
-          run_install: false
-      - name: Setup Node.js
-        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
-        with:
-          node-version-file: .nvmrc
-          cache: pnpm
+      - name: Setup pnpm & Node.js
+        uses: ./.github/actions/setup-mai-env
       - name: Vérifier le secret Vercel
         env:
           VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
@@ -350,15 +330,10 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
-      - name: Setup pnpm
-        uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4
         with:
-          run_install: false
-      - name: Setup Node.js
-        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
-        with:
-          node-version-file: .nvmrc
-          cache: pnpm
+          persist-credentials: false
+      - name: Setup pnpm & Node.js
+        uses: ./.github/actions/setup-mai-env
       - name: Install Linux deps
         if: matrix.target == 'linux'
         run: |
@@ -401,6 +376,20 @@ jobs:
         if: matrix.target == 'linux'
         working-directory: apps/desktop
         run: pnpm exec electron-builder --linux --${{ matrix.arch }} --publish never
+      - name: Unifier les noms de paquets Linux (${{ matrix.arch }})
+        if: matrix.target == 'linux'
+        working-directory: apps/desktop/dist-elec
+        run: |
+          for file in *.AppImage *.deb *.rpm *.snap; do
+            [ -f "$file" ] || continue
+            target="$file"
+            target="${target//-x86_64./-x64.}"
+            target="${target//-amd64./-x64.}"
+            target="${target//-aarch64./-arm64.}"
+            if [ "$file" != "$target" ]; then
+              mv -f "$file" "$target"
+            fi
+          done
       - name: Build – macOS (non signé)
         if: matrix.target == 'mac'
         working-directory: apps/desktop
@@ -413,7 +402,7 @@ jobs:
         if: matrix.target == 'linux'
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
-          name: mai-desktop-linux-${{ matrix.arch }}
+          name: mAI-Desktop-linux-${{ matrix.arch }}
           path: |
             apps/desktop/dist-elec/*.AppImage
             apps/desktop/dist-elec/*.deb
@@ -424,7 +413,7 @@ jobs:
         if: matrix.target == 'mac'
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
-          name: mai-desktop-macos
+          name: mAI-Desktop-mac
           path: |
             apps/desktop/dist-elec/*.dmg
             apps/desktop/dist-elec/*.zip
@@ -433,7 +422,7 @@ jobs:
         if: matrix.target == 'win'
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
-          name: mai-desktop-windows-x64
+          name: mAI-Desktop-win-x64
           path: |
             apps/desktop/dist-elec/*.exe
             apps/desktop/dist-elec/*.msi
@@ -446,15 +435,10 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
-      - name: Setup pnpm
-        uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4
         with:
-          run_install: false
-      - name: Setup Node.js
-        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
-        with:
-          node-version-file: .nvmrc
-          cache: pnpm
+          persist-credentials: false
+      - name: Setup pnpm & Node.js
+        uses: ./.github/actions/setup-mai-env
       - name: Setup Java 21
         uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3 # v4
         with:
@@ -535,10 +519,32 @@ jobs:
             -Pandroid.injected.signing.store.password="$ANDROID_KEYSTORE_PASSWORD" \
             -Pandroid.injected.signing.key.alias="$ANDROID_KEY_ALIAS" \
             -Pandroid.injected.signing.key.password="$ANDROID_KEY_PASSWORD"
+      - name: Renommer l'APK Android – Debug
+        working-directory: apps/mobile/android/app/build/outputs/apk/debug
+        run: |
+          APK_SRC="$(find . -maxdepth 1 -name '*.apk' -type f | head -n 1)"
+          test -n "$APK_SRC"
+          if [ "${{ steps.android_secrets.outputs.release_signing }}" = "true" ]; then
+            TARGET_NAME="mAI-android-debug.apk"
+          else
+            TARGET_NAME="mAI-android.apk"
+          fi
+          if [ "$(basename "$APK_SRC")" != "$TARGET_NAME" ]; then
+            mv -f "$APK_SRC" "$TARGET_NAME"
+          fi
+      - name: Renommer l'APK Android – Release signé
+        if: steps.android_secrets.outputs.release_signing == 'true'
+        working-directory: apps/mobile/android/app/build/outputs/apk/release
+        run: |
+          APK_SRC="$(find . -maxdepth 1 -name '*.apk' -type f | head -n 1)"
+          test -n "$APK_SRC"
+          if [ "$(basename "$APK_SRC")" != "mAI-android.apk" ]; then
+            mv -f "$APK_SRC" mAI-android.apk
+          fi
       - name: Upload APK – Debug
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
-          name: mai-mobile-android-debug
+          name: mAI-android-debug
           path: |
             apps/mobile/android/app/build/outputs/apk/debug/*.apk
           if-no-files-found: error
@@ -546,7 +552,7 @@ jobs:
         if: steps.android_secrets.outputs.release_signing == 'true'
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
-          name: mai-mobile-android-release
+          name: mAI-android-release
           path: |
             apps/mobile/android/app/build/outputs/apk/release/*.apk
           if-no-files-found: error
@@ -557,15 +563,10 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
-      - name: Setup pnpm
-        uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4
         with:
-          run_install: false
-      - name: Setup Node.js
-        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
-        with:
-          node-version-file: .nvmrc
-          cache: pnpm
+          persist-credentials: false
+      - name: Setup pnpm & Node.js
+        uses: ./.github/actions/setup-mai-env
       - name: Installer les dépendances (workspace unifié)
         run: pnpm install --frozen-lockfile
       - name: Générer icônes mobiles
@@ -612,17 +613,17 @@ jobs:
       - name: Créer l’IPA à partir de l’archive réelle
         working-directory: apps/mobile
         run: |
-          rm -rf ios/App/build/Payload
+          rm -rf ios/App/build/Payload ios/App/build/mAI-ios.ipa
           mkdir -p ios/App/build/Payload
           cp -R ios/App/build/App.xcarchive/Products/Applications/*.app ios/App/build/Payload/
           cd ios/App/build
-          zip -r mAI-unsigned.ipa Payload
+          zip -r mAI-ios.ipa Payload
       - name: Upload IPA – unsigned
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
-          name: mai-mobile-ios-unsigned
+          name: mAI-ios
           path: |
-            apps/mobile/ios/App/build/*.ipa
+            apps/mobile/ios/App/build/mAI-ios.ipa
           if-no-files-found: error
     if: github.event_name != 'workflow_dispatch' || inputs.build_ios
   # La publication de la release est gérée par le job 'publish' en fin de workflow après toutes les validations de paquets et déploiements.
@@ -642,15 +643,8 @@ jobs:
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           persist-credentials: false
-      - name: Setup pnpm
-        uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4
-        with:
-          run_install: false
-      - name: Configuration de Node.js
-        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
-        with:
-          node-version-file: .nvmrc
-          cache: pnpm
+      - name: Setup pnpm & Node.js
+        uses: ./.github/actions/setup-mai-env
       - name: Setup Java 21
         uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3 # v4
         with:
@@ -696,15 +690,8 @@ jobs:
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           persist-credentials: false
-      - name: Setup pnpm
-        uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4
-        with:
-          run_install: false
-      - name: Configuration de Node.js
-        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
-        with:
-          node-version-file: .nvmrc
-          cache: pnpm
+      - name: Setup pnpm & Node.js
+        uses: ./.github/actions/setup-mai-env
       - name: Installer les dépendances
         working-directory: ${{ github.workspace }}
         run: pnpm install --frozen-lockfile
@@ -767,15 +754,8 @@ jobs:
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           persist-credentials: false
-      - name: Setup pnpm
-        uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4
-        with:
-          run_install: false
-      - name: Setup Node.js
-        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
-        with:
-          node-version-file: .nvmrc
-          cache: pnpm
+      - name: Setup pnpm & Node.js
+        uses: ./.github/actions/setup-mai-env
       - name: Setup Bun
         uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2
         with:
@@ -836,15 +816,8 @@ jobs:
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           persist-credentials: false
-      - name: Setup pnpm
-        uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4
-        with:
-          run_install: false
-      - name: Setup Node.js
-        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
-        with:
-          node-version-file: .nvmrc
-          cache: pnpm
+      - name: Setup pnpm & Node.js
+        uses: ./.github/actions/setup-mai-env
       - name: Setup Bun
         uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2
         with:
@@ -1017,9 +990,9 @@ jobs:
               '',
               '### Applications et Paquets inclus',
               'Vibe, mobile, Desktop et CLI sont compilés à chaque exécution ; le déploiement web suit le filtre de chemins. Les fichiers joints correspondent aux builds réussis de cette exécution:',
-              '- **mAI Desktop**: Windows (`.exe`), macOS (`.dmg`, `.zip` x64/arm64), Linux (`.AppImage`, `.deb`, `.rpm` x64/arm64)',
+              '- **mAI Desktop**: `mAI-Desktop-<os>-<arch>` — Windows (`.exe`), macOS (`.dmg`, `.zip` x64/arm64), Linux (`.AppImage`, `.deb`, `.rpm` x64/arm64)',
               '- **mAI CLI**: Binaires natifs `mai` (Windows `.zip`, macOS / Linux `.tar.gz` x64/arm64)',
-              '- **mAI Mobile**: Android (`.apk` de développement), iOS (`.ipa` non signé)',
+              '- **mAI Mobile**: Android (`mAI-android.apk`), iOS (`mAI-ios.ipa` non signé)',
               '- **Vibe**: Android (`.apk` de développement), iOS (`.ipa` non signé)',
               '- **Web**: Déploiement Vercel sur les branches et événements prévus par le workflow',
               '',

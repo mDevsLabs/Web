@@ -1,4 +1,4 @@
-import type { SessionConfigOption } from "@agentclientprotocol/sdk"
+import type { SessionConfigOption, SessionModeState } from "@agentclientprotocol/sdk"
 import type { Agent } from "@mdevs/mai-schema/agent"
 import { Model } from "@mdevs/mai-schema/model"
 import { Provider } from "@mdevs/mai-schema/provider"
@@ -68,6 +68,22 @@ export function configOptions(catalog: Catalog, selection: Selection): SessionCo
       })),
     },
   ]
+}
+
+export function currentMode(catalog: Catalog, selection: Selection) {
+  return selection.modeID ?? catalog.defaultModeID
+}
+
+/** The legacy ACP modes view of the `mode` config option, kept in sync with it. */
+export function modeState(catalog: Catalog, selection: Selection): SessionModeState {
+  return {
+    currentModeId: currentMode(catalog, selection),
+    availableModes: catalog.modes.map((mode) => ({
+      id: mode.id,
+      name: mode.name,
+      ...(mode.description ? { description: mode.description } : {}),
+    })),
+  }
 }
 
 export function availableCommands(catalog: Catalog) {

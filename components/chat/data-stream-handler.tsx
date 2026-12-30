@@ -36,7 +36,8 @@ export function DataStreamHandler() {
       }
       if (
         delta.type === "data-imageDelta" ||
-        delta.type === "data-audioDelta"
+        delta.type === "data-audioDelta" ||
+        delta.type === "data-usage"
       ) {
         void refreshSettingsForce({ coalesce: false });
         continue;

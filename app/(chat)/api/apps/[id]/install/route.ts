@@ -6,6 +6,7 @@ import {
   logError,
   zodIssuesMessage,
 } from "@/lib/api/error-response";
+import { enforceApiRateLimit } from "@/lib/api/rate-limit";
 import { requireUser, unauthorizedResponse } from "@/lib/auth/require-user";
 import { getDb } from "@/lib/db/queries/connection";
 import { maiAppInstallation } from "@/lib/db/schema";
@@ -28,6 +29,14 @@ export async function POST(
   const session = await requireUser();
   if (!session) {
     return unauthorizedResponse();
+  }
+  const limited = await enforceApiRateLimit({
+    action: "apps_write",
+    request,
+    userId: session.userId,
+  });
+  if (limited) {
+    return limited;
   }
   const { id } = await params;
 
@@ -83,6 +92,14 @@ export async function DELETE(
   const session = await requireUser();
   if (!session) {
     return unauthorizedResponse();
+  }
+  const limited = await enforceApiRateLimit({
+    action: "apps_write",
+    request,
+    userId: session.userId,
+  });
+  if (limited) {
+    return limited;
   }
   const { id } = await params;
   try {

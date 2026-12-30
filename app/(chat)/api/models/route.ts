@@ -1,6 +1,8 @@
 import { type NextRequest, NextResponse } from "next/server";
 import { fetchUserModels } from "@/lib/ai/models.server";
 import { buildPublicModelsPayload } from "@/lib/ai/models-public";
+import { errorResponse } from "@/lib/api/error-response";
+import { getMaiUser } from "@/lib/auth/session";
 import { GET as getImagesModels } from "./images/route";
 import { GET as getSpeechModels } from "./speech/route";
 
@@ -17,6 +19,11 @@ import { GET as getSpeechModels } from "./speech/route";
 // `tests/unit/models-public-contract.test.ts` verrouille ce contrat et le
 // maintien hors de `estRouteApiAutonome`.
 export async function GET(req: NextRequest) {
+  // SEC-40 : défense en profondeur — ne pas compter sur le seul proxy.
+  const user = await getMaiUser();
+  if (!user) {
+    return errorResponse("auth_required", { message: "Non authentifié." });
+  }
   const { searchParams } = new URL(req.url);
   const type = searchParams.get("type")?.toLowerCase()?.trim();
 
@@ -29,9 +36,25 @@ export async function GET(req: NextRequest) {
 
   const models = await fetchUserModels();
 
+  // Si un modèle promotionnel actif expire sous moins de 10 min, plafonner
+  // `max-age` afin que le client rafraîchisse dès sa fin de validité.
+  const nowMs = Date.now();
+  let maxAgeSec = 600;
+  for (const model of models) {
+    if (!model.promo?.expiresAt) {
+      continue;
+    }
+    const remainingSec = Math.floor(
+      (Date.parse(model.promo.expiresAt) - nowMs) / 1000
+    );
+    if (Number.isFinite(remainingSec) && remainingSec > 0) {
+      maxAgeSec = Math.min(maxAgeSec, Math.max(10, remainingSec));
+    }
+  }
+
   return NextResponse.json(buildPublicModelsPayload(models), {
     headers: {
-      "Cache-Control": "private, max-age=600, stale-while-revalidate=1800",
+      "Cache-Control": `private, max-age=${maxAgeSec}, stale-while-revalidate=${Math.min(1800, maxAgeSec * 3)}`,
     },
   });
 }

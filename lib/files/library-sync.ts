@@ -12,6 +12,7 @@ import "server-only";
 import { logError } from "@/lib/api/error-response";
 import { requireUser } from "@/lib/auth/require-user";
 import { getMaiSessionToken } from "@/lib/auth/session";
+import { resolveEffectiveUserTier } from "@/lib/chat/auth";
 import { uploadUserCloudFile } from "@/lib/db/queries/storage";
 
 // Plafond aligné sur le stockage Bibliothèque.
@@ -56,13 +57,18 @@ export async function syncUploadedImageToLibrary(params: {
       return { reason: "unauthenticated", saved: false };
     }
 
+    // SEC-37 : résolution autoritative du forfait en base (jamais le seul JWT).
+    const tierResult = await resolveEffectiveUserTier(auth.user);
+    if (!tierResult.ok) {
+      return { reason: "unavailable", saved: false };
+    }
     const upload = await uploadUserCloudFile({
       bytes: new Uint8Array(params.buffer),
       declaredType: params.contentType,
       filename: params.filename || "image",
       maxFileBytes: LIBRARY_MAX_FILE_SIZE_BYTES,
       userId: auth.userId,
-      userTier: auth.user.tier,
+      userTier: tierResult.tier,
     });
 
     if (!upload.ok) {

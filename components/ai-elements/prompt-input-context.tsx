@@ -54,7 +54,7 @@ export const usePromptInputController = () => {
   const ctx = useContext(PromptInputController);
   if (!ctx) {
     throw new Error(
-      "Wrap your component inside <PromptInputProvider> to use usePromptInputController()."
+      "Enveloppez votre composant dans <PromptInputProvider> pour utiliser usePromptInputController()."
     );
   }
   return ctx;
@@ -68,7 +68,7 @@ export const useProviderAttachments = () => {
   const ctx = useContext(ProviderAttachmentsContext);
   if (!ctx) {
     throw new Error(
-      "Wrap your component inside <PromptInputProvider> to use useProviderAttachments()."
+      "Enveloppez votre composant dans <PromptInputProvider> pour utiliser useProviderAttachments()."
     );
   }
   return ctx;

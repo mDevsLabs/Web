@@ -1,4 +1,6 @@
-FROM alpine AS base
+# Tag de version explicite (sans tag flottant) ; digest sha256 à épingler lors
+# du prochain build OCI (non résolu hors ligne dans cet environnement).
+FROM alpine:3.21 AS base
 
 ARG BUN_RUNTIME_TRANSPILER_CACHE_PATH=0
 ENV BUN_RUNTIME_TRANSPILER_CACHE_PATH=${BUN_RUNTIME_TRANSPILER_CACHE_PATH}

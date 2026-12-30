@@ -19,6 +19,13 @@ export type PromptProps = {
     normal?: string[]
     shell?: string[]
   }
+  accent?: RGBA
+  agentLabel?: string
+  placeholder?: string
+  /** Largeur disponible du panneau lorsqu'il est rendu en vue scindée. */
+  width?: number
+  /** Omet le chemin de répertoire dupliqué et les indications de pied de page dans un panneau latéral. */
+  compact?: boolean
 }
 
 export type PromptRef = {

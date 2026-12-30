@@ -1,17 +1,20 @@
 "use client";
 
 import {
+  ArrowRightIcon,
   HeartIcon,
   ListPlusIcon,
   PauseIcon,
   PlayIcon,
   PlusIcon,
   RadioIcon,
+  SparklesIcon,
 } from "@mdevs/icons";
 import { useState } from "react";
 import { toast } from "sonner";
 import { MusicArtwork } from "@/components/music/music-artwork";
 import { useMusicPlayer } from "@/components/music/music-player-provider";
+import { MusicPlayingBars } from "@/components/music/music-visualizer";
 import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
@@ -23,6 +26,8 @@ import {
 import {
   formatMusicDuration,
   labelForMood,
+  MAI_MUSIC_AI_PANEL_EVENT,
+  type MaiMusicAiPanelEventDetail,
   type MusicPlaylistDTO,
   type MusicTrackDTO,
 } from "@/lib/music/types";
@@ -34,6 +39,9 @@ import { cn } from "@/lib/utils";
  */
 export function MusicTrackRow({
   index,
+  leftSlot,
+  movePlaylistOptions = [],
+  onMoveToPlaylist,
   onStartRadio,
   playlistOptions = [],
   queueContext,
@@ -41,6 +49,9 @@ export function MusicTrackRow({
   track,
 }: {
   index?: number;
+  leftSlot?: React.ReactNode;
+  movePlaylistOptions?: readonly MusicPlaylistDTO[];
+  onMoveToPlaylist?: (track: MusicTrackDTO, target: MusicPlaylistDTO) => void;
   onStartRadio?: (track: MusicTrackDTO) => void;
   playlistOptions?: readonly MusicPlaylistDTO[];
   queueContext?: MusicTrackDTO[];
@@ -89,9 +100,10 @@ export function MusicTrackRow({
         isActive && "border-border/70 bg-muted/60"
       )}
     >
+      {leftSlot}
       {index === undefined ? null : (
-        <span className="hidden w-5 text-right font-mono text-xs text-muted-foreground sm:inline-block">
-          {index + 1}
+        <span className="hidden w-5 items-center justify-end font-mono text-xs text-muted-foreground sm:inline-flex">
+          {isActive && isPlaying ? <MusicPlayingBars isPlaying /> : index + 1}
         </span>
       )}
 
@@ -127,11 +139,14 @@ export function MusicTrackRow({
 
       <div className="min-w-0 flex-1">
         <button
-          className="block max-w-full cursor-pointer truncate text-left text-sm font-medium text-foreground hover:underline"
+          className="flex max-w-full cursor-pointer items-center gap-1.5 text-left text-sm font-medium text-foreground hover:underline"
           onClick={() => playTrack(track, queueContext)}
           type="button"
         >
-          {track.title}
+          <span className="truncate">{track.title}</span>
+          {isActive && isPlaying && index === undefined ? (
+            <MusicPlayingBars className="shrink-0" isPlaying />
+          ) : null}
         </button>
         <p className="truncate text-xs text-muted-foreground">
           {track.album ? `${track.album} · ` : ""}
@@ -183,6 +198,36 @@ export function MusicTrackRow({
                 <RadioIcon className="mr-2 size-3.5" />
                 Lancer un mix similaire
               </DropdownMenuItem>
+            ) : null}
+            <DropdownMenuItem
+              onSelect={() => {
+                window.dispatchEvent(
+                  new CustomEvent<MaiMusicAiPanelEventDetail>(
+                    MAI_MUSIC_AI_PANEL_EVENT,
+                    { detail: { mentionTrack: track, open: true } }
+                  )
+                );
+              }}
+            >
+              <SparklesIcon className="mr-2 size-3.5" />
+              Mentionner dans mAI (@)
+            </DropdownMenuItem>
+            {onMoveToPlaylist && movePlaylistOptions.length > 0 ? (
+              <>
+                <DropdownMenuSeparator />
+                <div className="px-2 py-1 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
+                  Déplacer vers une playlist
+                </div>
+                {movePlaylistOptions.map((pl) => (
+                  <DropdownMenuItem
+                    key={`move-${pl.id}`}
+                    onSelect={() => onMoveToPlaylist(track, pl)}
+                  >
+                    <ArrowRightIcon className="mr-2 size-3.5" />
+                    <span className="truncate">{pl.title}</span>
+                  </DropdownMenuItem>
+                ))}
+              </>
             ) : null}
             {playlistOptions.length > 0 ? (
               <>

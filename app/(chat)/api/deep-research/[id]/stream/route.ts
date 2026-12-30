@@ -4,6 +4,27 @@ import { getDeepResearchJobDTO } from "@/lib/research/store";
 
 export const maxDuration = 60;
 
+// Repli progressif (Fluid CPU) : réactif lorsqu'un changement survient,
+// puis espacé jusqu'à 5 s quand la tâche progresse en silence.
+const POLL_DELAYS_MS = [1000, 2000, 4000, 5000] as const;
+
+function sleepWithAbort(ms: number, signal: AbortSignal): Promise<void> {
+  if (signal.aborted) {
+    return Promise.resolve();
+  }
+  return new Promise((resolve) => {
+    const onAbort = () => {
+      clearTimeout(timer);
+      resolve();
+    };
+    const timer = setTimeout(() => {
+      signal.removeEventListener("abort", onAbort);
+      resolve();
+    }, ms);
+    signal.addEventListener("abort", onAbort, { once: true });
+  });
+}
+
 /**
  * GET /api/deep-research/[id]/stream — Flux SSE léger de progression.
  * Se ferme automatiquement après l'état terminal ou 45 s (le client bascule
@@ -20,39 +41,68 @@ export async function GET(
   const encoder = new TextEncoder();
   const startedAt = Date.now();
   const terminal = new Set(["completed", "partial", "cancelled", "failed"]);
+  const streamAbort = new AbortController();
+  const onRequestAbort = () => streamAbort.abort();
+  request.signal.addEventListener("abort", onRequestAbort, { once: true });
 
   const stream = new ReadableStream<Uint8Array>({
+    cancel() {
+      streamAbort.abort();
+    },
     async start(controller) {
       let lastSignature = "";
+      let idleStep = 0;
+      const send = (chunk: string) => {
+        if (streamAbort.signal.aborted) {
+          return false;
+        }
+        try {
+          controller.enqueue(encoder.encode(chunk));
+          return true;
+        } catch {
+          streamAbort.abort();
+          return false;
+        }
+      };
+
       try {
-        while (!request.signal.aborted && Date.now() - startedAt < 45_000) {
+        while (!streamAbort.signal.aborted && Date.now() - startedAt < 45_000) {
           const job = await getDeepResearchJobDTO({
             jobId: id,
             userId: session.userId,
           });
+          if (streamAbort.signal.aborted) {
+            break;
+          }
           if (!job) {
-            controller.enqueue(
-              encoder.encode(
-                `data: ${JSON.stringify({ error: "not_found" })}\n\n`
-              )
-            );
+            send(`data: ${JSON.stringify({ error: "not_found" })}\n\n`);
             break;
           }
           const signature = buildDeepResearchStreamSignature(job);
-          if (signature !== lastSignature) {
+          if (signature === lastSignature) {
+            idleStep = Math.min(idleStep + 1, POLL_DELAYS_MS.length - 1);
+          } else {
             lastSignature = signature;
-            controller.enqueue(
-              encoder.encode(`data: ${JSON.stringify({ job })}\n\n`)
-            );
+            idleStep = 0;
+            if (!send(`data: ${JSON.stringify({ job })}\n\n`)) {
+              break;
+            }
           }
           if (terminal.has(job.status)) {
             break;
           }
-          await new Promise((resolve) => setTimeout(resolve, 800));
+          await sleepWithAbort(POLL_DELAYS_MS[idleStep], streamAbort.signal);
         }
       } finally {
-        controller.enqueue(encoder.encode("data: [DONE]\n\n"));
-        controller.close();
+        request.signal.removeEventListener("abort", onRequestAbort);
+        if (!streamAbort.signal.aborted) {
+          send("data: [DONE]\n\n");
+        }
+        try {
+          controller.close();
+        } catch {
+          // Flux déjà fermé côté client.
+        }
       }
     },
   });

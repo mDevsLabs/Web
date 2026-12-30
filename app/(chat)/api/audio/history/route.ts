@@ -86,7 +86,7 @@ export async function DELETE(req: NextRequest) {
       userId,
     });
 
-    return NextResponse.json({ success: res.success });
+    return NextResponse.json({ count: res.count, success: res.success });
   } catch {
     return errorResponse("internal_error", {
       message: "Erreur lors de la suppression de l'audio.",

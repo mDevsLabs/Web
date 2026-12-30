@@ -312,7 +312,7 @@ export function TodoWrite(props: ToolProps) {
           complete={props.part.state.status === "completed" || props.part.state.status === "error"}
           part={props.part}
         >
-          {props.part.state.status === "error" ? "Todo update failed" : "Cleared todos"}
+          {props.part.state.status === "error" ? "Échec de la mise à jour des tâches" : "Cleared todos"}
         </InlineTool>
       </Match>
     </Switch>

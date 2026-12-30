@@ -44,10 +44,11 @@ export async function GET(request: Request) {
       projects: [],
     });
   }
-  const limit = Math.min(
-    Math.max(Number(searchParams.get("limit") || "10"), 1),
-    30
-  );
+  const rawLimit = Number(searchParams.get("limit") || "10");
+  // BUG-74 : protéger contre NaN / Infinity.
+  const limit = Number.isFinite(rawLimit)
+    ? Math.min(Math.max(Math.floor(rawLimit), 1), 30)
+    : 10;
 
   const maiUser = await getMaiUser();
   if (!maiUser?.id) {
@@ -154,7 +155,22 @@ export async function GET(request: Request) {
         chatTitle: chat.title,
         createdAt: message.createdAt,
         id: message.id,
-        parts: message.parts,
+        previewText: sql<string>`left(
+          COALESCE(
+            (
+              SELECT string_agg(elem->>'text', ' ')
+              FROM jsonb_array_elements(
+                CASE
+                  WHEN jsonb_typeof(${message.parts}::jsonb) = 'array' THEN ${message.parts}::jsonb
+                  ELSE '[]'::jsonb
+                END
+              ) elem
+              WHERE elem ? 'text'
+            ),
+            ''
+          ),
+          600
+        )`.as("preview_text"),
         role: message.role,
       })
       .from(message)
@@ -171,73 +187,54 @@ export async function GET(request: Request) {
       .orderBy(desc(message.createdAt))
       .limit(limit);
 
-    const [chats, projects, rawMessages] = await Promise.all([
+    const filesPromise = import("@/lib/db/queries/storage")
+      .then(({ searchUserCloudFiles }) =>
+        searchUserCloudFiles({
+          limit,
+          terms: tokens,
+          userId: maiUser.id || "",
+        })
+      )
+      .then(({ files }) =>
+        files.map((f) => ({
+          ...f,
+          url: buildPrivateFileDownloadUrl(String(f.id)),
+        }))
+      )
+      .catch(() => []);
+
+    const [chats, projects, rawMessages, files] = await Promise.all([
       chatsPromise,
       projectsPromise,
       messagesPromise,
+      filesPromise,
     ]);
 
-    // Format message snippets
-    const formattedMessages = rawMessages.map((msg: any) => {
+    // Format message snippets sans rapatrier les blobs JSON complets
+    const formattedMessages = rawMessages.map((msg) => {
+      const textParts = msg.previewText ?? "";
       let snippet = "";
-      try {
-        const parts = Array.isArray(msg.parts) ? msg.parts : [];
-        const textParts = parts
-          .filter(
-            (p: any) => p && (p.type === "text" || typeof p.text === "string")
-          )
-          .map((p: any) => p.text || "")
-          .join(" ");
-
-        if (textParts) {
-          const lowerText = textParts.toLowerCase();
-          const matchIdx = lowerText.indexOf(
-            tokens[0]?.toLowerCase() || q.toLowerCase()
-          );
-          if (matchIdx === -1) {
-            snippet =
-              textParts.slice(0, 100) + (textParts.length > 100 ? "…" : "");
-          } else {
-            const start = Math.max(0, matchIdx - 40);
-            const end = Math.min(textParts.length, matchIdx + 80);
-            snippet = `${start > 0 ? "…" : ""}${textParts.slice(start, end)}${end < textParts.length ? "…" : ""}`;
-          }
+      if (textParts) {
+        const lowerText = textParts.toLowerCase();
+        const matchIdx = lowerText.indexOf(
+          tokens[0]?.toLowerCase() || q.toLowerCase()
+        );
+        if (matchIdx === -1) {
+          snippet =
+            textParts.slice(0, 100) + (textParts.length > 100 ? "…" : "");
+        } else {
+          const start = Math.max(0, matchIdx - 40);
+          const end = Math.min(textParts.length, matchIdx + 80);
+          snippet = `${start > 0 ? "…" : ""}${textParts.slice(start, end)}${end < textParts.length ? "…" : ""}`;
         }
-      } catch {
-        snippet = "";
       }
 
+      const { previewText: _ignored, ...rest } = msg;
       return {
-        ...msg,
+        ...rest,
         snippet,
       };
     });
-
-    // Files from Neon cloud storage - direct query and filter
-    let files: any[] = [];
-    try {
-      const { getUserCloudFiles } = await import("@/lib/db/queries/storage");
-      const allFiles = await getUserCloudFiles(maiUser.id || "", 200);
-      files = allFiles
-        .filter((f: any) => {
-          const name = (f.original_name || "").toLowerCase();
-          const mime = (f.mime_type || "").toLowerCase();
-          return tokens.every(
-            (tok) =>
-              name.includes(tok.toLowerCase()) ||
-              mime.includes(tok.toLowerCase())
-          );
-        })
-        .slice(0, limit)
-        // Les objets sont privés : le lien de résultat passe par le proxy
-        // authentifié, jamais par l'URL de stockage brute.
-        .map((f: any) => ({
-          ...f,
-          url: buildPrivateFileDownloadUrl(String(f.id)),
-        }));
-    } catch {
-      files = [];
-    }
 
     return NextResponse.json({
       chats,

@@ -79,14 +79,14 @@ export function createSessionCommands(ctx: any) {
       title: "Page précédente",
       group: "Session",
       palette: undefined,
-      run: () => moveTranscript(-getScroll().height / 2),
+      run: () => moveTranscript(-getScroll().height),
     },
     {
       id: "session.page.down",
       title: "Page suivante",
       group: "Session",
       palette: undefined,
-      run: () => moveTranscript(getScroll().height / 2),
+      run: () => moveTranscript(getScroll().height),
     },
     {
       id: "session.line.up",
@@ -107,14 +107,14 @@ export function createSessionCommands(ctx: any) {
       title: "Demi-page précédente",
       group: "Session",
       palette: undefined,
-      run: () => moveTranscript(-getScroll().height / 4),
+      run: () => moveTranscript(-getScroll().height / 2),
     },
     {
       id: "session.half.page.down",
       title: "Demi-page suivante",
       group: "Session",
       palette: undefined,
-      run: () => moveTranscript(getScroll().height / 4),
+      run: () => moveTranscript(getScroll().height / 2),
     },
   ]
 

@@ -29,6 +29,18 @@ const SORTIE_SYNTHESES = path.join(
   "quizzly",
   "syntheses-manifest.generated.json"
 );
+const SORTIE_SYNTHESES_MJS = path.join(
+  process.cwd(),
+  "lib",
+  "quizzly",
+  "syntheses-manifest.generated.mjs"
+);
+const SORTIE_SYNTHESES_DTS = path.join(
+  process.cwd(),
+  "lib",
+  "quizzly",
+  "syntheses-manifest.generated.d.mts"
+);
 
 type ManifestQuiz = {
   chapterTitle: string;
@@ -213,9 +225,15 @@ async function main() {
     }
   }
 
+  const synthesesJson = JSON.stringify(syntheses);
+  const synthesesMjs = `// Fichier généré automatiquement par scripts/build-quizzly-manifest.ts — ne pas éditer à la main.\nexport const synthesesManifest = ${synthesesJson};\n`;
+  const synthesesDts = `// Fichier généré automatiquement par scripts/build-quizzly-manifest.ts — ne pas éditer à la main.\nimport type { FicheSynthese } from "./synthese-data";\n\nexport declare const synthesesManifest: readonly FicheSynthese[];\n`;
+
   await Promise.all([
     writeFile(SORTIE, `${JSON.stringify(manifest)}\n`, "utf8"),
-    writeFile(SORTIE_SYNTHESES, `${JSON.stringify(syntheses)}\n`, "utf8"),
+    writeFile(SORTIE_SYNTHESES, `${synthesesJson}\n`, "utf8"),
+    writeFile(SORTIE_SYNTHESES_MJS, synthesesMjs, "utf8"),
+    writeFile(SORTIE_SYNTHESES_DTS, synthesesDts, "utf8"),
   ]);
   console.log(
     `[quizzly-manifest] ${Object.keys(manifest.quizzes).length} quiz et ${syntheses.length} fiches unifiées indexés`

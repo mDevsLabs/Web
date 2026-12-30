@@ -6,7 +6,7 @@ import { Context, Effect, Layer } from "effect"
 import { HttpEffect, HttpRouter, HttpServer } from "effect/http"
 import { tmpdirScoped } from "../../core/test/fixture/tmpdir"
 import { it } from "../../core/test/lib/effect"
-import { RemoteRoutes } from "../src/remote-routes"
+import { clampVariantToModel, RemoteRoutes } from "../src/remote-routes"
 import { createRoutes } from "../src/routes"
 
 const RELAY_SECRET = "secret-relais-test-remote-routes-0123456789"
@@ -277,5 +277,13 @@ it.live("routes /api/remote/* vérifient HMAC-SHA256, anti-rejeu et confinement 
     const healthJson = (yield* Effect.promise(() => healthRes.json())) as { ok: boolean; activeSessionCount: number }
     expect(healthJson.ok).toBe(true)
     expect(healthJson.activeSessionCount).toBeGreaterThanOrEqual(1)
+
+    // 10. Recadrage strict des variants de réflexion (zéro VariantUnavailableError)
+    expect(clampVariantToModel("max", ["high", "medium", "low"])).toBe("high")
+    expect(clampVariantToModel("xhigh", ["high", "medium", "low"])).toBe("high")
+    expect(clampVariantToModel("medium", ["high", "medium", "low"])).toBe("medium")
+    expect(clampVariantToModel("minimal", ["high", "medium", "low"])).toBe("low")
+    expect(clampVariantToModel("max", [])).toBeUndefined()
+    expect(clampVariantToModel(null, ["high", "medium", "low"])).toBeUndefined()
   }),
 )

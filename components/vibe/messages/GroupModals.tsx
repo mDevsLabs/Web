@@ -43,9 +43,12 @@ function useUserSearch(excludeUserId: string | number | undefined) {
   const [busy, setBusy] = useState(false);
   const debounceRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
+  const searchSeqRef = useRef(0);
+
   // Mémoïsé : les modales l'appellent depuis un effet dont `reset` est une
   // dépendance — sans cela, l'effet rejouerait à chaque rendu.
   const reset = useCallback(() => {
+    searchSeqRef.current += 1;
     if (debounceRef.current) clearTimeout(debounceRef.current);
     setQuery("");
     setResults([]);
@@ -54,6 +57,7 @@ function useUserSearch(excludeUserId: string | number | undefined) {
 
   const search = (q: string) => {
     setQuery(q);
+    const seq = ++searchSeqRef.current;
     if (debounceRef.current) clearTimeout(debounceRef.current);
     if (!q.trim()) {
       setResults([]);
@@ -64,15 +68,16 @@ function useUserSearch(excludeUserId: string | number | undefined) {
     debounceRef.current = setTimeout(async () => {
       try {
         const res = await ApiService.searchUsers(q.trim());
+        if (seq !== searchSeqRef.current) return;
         setResults(
           (res?.users || []).filter(
             (u: DMSearchUser) => String(u.id) !== String(excludeUserId)
           )
         );
       } catch {
-        setResults([]);
+        if (seq === searchSeqRef.current) setResults([]);
       } finally {
-        setBusy(false);
+        if (seq === searchSeqRef.current) setBusy(false);
       }
     }, 300);
   };

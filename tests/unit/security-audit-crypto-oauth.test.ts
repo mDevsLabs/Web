@@ -43,6 +43,7 @@ describe("Reproduction F-04 — Multipart stream borné (chunked 413)", () => {
       duplex: "half",
       headers: {
         "content-type": "multipart/form-data; boundary=----repro",
+        origin: "https://mai.example",
       },
       method: "POST",
     } as unknown as ConstructorParameters<typeof NextRequest>[1]);

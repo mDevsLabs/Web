@@ -106,11 +106,11 @@ describe("Phase 9 — Panne VM, charge simulée et documentation d'exploitation"
       "utf8"
     );
     const privacy = readFileSync(
-      path.join(ROOT, "app/(chat)/site/legal/privacy/page.tsx"),
+      path.join(ROOT, "app/(site)/site/legal/privacy/page.tsx"),
       "utf8"
     );
     const terms = readFileSync(
-      path.join(ROOT, "app/(chat)/site/legal/terms/page.tsx"),
+      path.join(ROOT, "app/(site)/site/legal/terms/page.tsx"),
       "utf8"
     );
 

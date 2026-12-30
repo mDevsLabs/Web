@@ -8,119 +8,33 @@
 // rate-limit partagé, lui, passe désormais par le moteur Redis de l'hôte
 // (`lib/ratelimit.ts`) : un stub qui renvoie toujours zéro ligne laissait
 // toutes les limites Vibe inopérantes.
-const sqlite = {
-  execute: async (..._args: any[]): Promise<{ rows: any[] }> => ({
-    rows: [],
-  }),
-};
-import { type NeonQueryFunction, neon } from "@neondatabase/serverless";
-import { jwtVerify, SignJWT } from "jose";
-import postgres from "postgres";
-import { resolveDatabaseUrl, withPooler } from "@/lib/db/connection-string";
-import { getClientIp } from "@/lib/net/client-ip";
+
+import { jwtVerify } from "jose";
 import { getTierChatWeeklyLimit } from "@/lib/plans/tier-limits";
-import { checkKeyedRateLimit } from "@/lib/ratelimit";
 import {
   AccountBlockedError,
   AccountNotFoundError,
   AuthAuthorityUnavailableError,
   evaluateRevocationProbes,
 } from "./auth-revocation";
+import { getDb, getJwtSecret } from "./config-db";
+import {
+  hashSessionToken,
+  readTokenJti,
+  tokenFingerprintLabel,
+  tokenJtiLabel,
+  VIBE_TOKEN_AUDIENCE,
+  VIBE_TOKEN_ISSUER,
+  VIBE_TOKEN_MAX_LIFETIME_SECONDS,
+  VIBE_TOKEN_TYPE,
+  verifyLocalVibeTicket,
+} from "./config-tokens";
+import { sqlite } from "./config-verification";
 
 // ─────────────────────────────────────────────
 // Config & Données
 // ─────────────────────────────────────────────
-export const JWT_EXPIRY = "7d";
 export const BCRYPT_ROUNDS = 12;
-const MAX_VERIFICATION_ATTEMPTS = 5;
-
-// ─────────────────────────────────────────────
-// Rate limiting en mémoire (par clé : ip ou user) — borné contre les fuites RAM
-// ─────────────────────────────────────────────
-const MAX_RATE_BUCKETS = 10_000;
-const rateBuckets = new Map<string, { count: number; resetAt: number }>();
-
-function pruneRateBuckets(now: number): void {
-  for (const [entryKey, entry] of rateBuckets) {
-    if (now >= entry.resetAt) {
-      rateBuckets.delete(entryKey);
-    }
-  }
-  while (rateBuckets.size >= MAX_RATE_BUCKETS) {
-    const oldestKey = rateBuckets.keys().next().value;
-    if (oldestKey === undefined) break;
-    rateBuckets.delete(oldestKey);
-  }
-}
-
-export function rateLimit(
-  key: string,
-  limit: number,
-  windowMs: number
-): boolean {
-  const now = Date.now();
-  const bucket = rateBuckets.get(key);
-  // `>=` et non `>` : à l'instant exact d'expiration la fenêtre est close, et
-  // la fenêtre annoncée vaut `windowMs`, pas `windowMs + 1`.
-  if (!bucket || now >= bucket.resetAt) {
-    if (!bucket && rateBuckets.size >= MAX_RATE_BUCKETS) {
-      pruneRateBuckets(now);
-    }
-    rateBuckets.set(key, { count: 1, resetAt: now + windowMs });
-    return true;
-  }
-  if (bucket.count >= limit) return false;
-  bucket.count += 1;
-  return true;
-}
-
-/**
- * Limiteur PARTAGÉ pour les parcours de sécurité Vibe qui doivent couvrir
- * plusieurs isolates : connexion, inscription, vérification de code, messages
- * mAI, jetons SSE, indicateur de frappe.
- *
- * Le compteur vit dans Redis (`lib/ratelimit.ts`), pas dans un stub qui
- * répondait toujours zéro ligne — ce qui rendait `hits` toujours égal à 1 et
- * neutralisait chaque limite. Quand Redis est indisponible, le moteur applique
- * son repli borné et journalisé (5 essais en production) : la requête n'est
- * jamais « autorisée sans limite » par silence.
- */
-export async function rateLimitShared(
-  key: string,
-  limit: number,
-  windowMs: number
-): Promise<boolean> {
-  try {
-    const result = await checkKeyedRateLimit({
-      key: `vibe:${key}`,
-      limit,
-      windowSeconds: Math.max(1, Math.ceil(windowMs / 1000)),
-    });
-    return result.allowed;
-  } catch (error) {
-    // Le moteur ne lève que si son propre repli est cassé : refuser est le
-    // seul choix qui ne transforme pas une panne en absence de limite.
-    console.error(
-      "[ratelimit] Limiteur partagé Vibe indisponible:",
-      error instanceof Error ? error.message : String(error)
-    );
-    return false;
-  }
-}
-
-/**
- * Adresse cliente pour les limites de sécurité.
- *
- * L'extraction est déléguée au helper canonique `getClientIp` : la k-ième
- * entrée de X-Forwarded-For en partant de la FIN, avec `TRUSTED_PROXY_COUNT`
- * pour la topologie. Une copie locale (première ou dernière entrée) était
- * soit falsifiable par le client, soit fausse derrière plusieurs proxys.
- */
-export function clientIp(c: any): string {
-  return getClientIp({
-    get: (name: string) => c.req.header(name) ?? null,
-  });
-}
 
 export type Tier = "Free" | "Plus" | "Pro" | "Max";
 
@@ -346,142 +260,17 @@ export function getTierMediaUploadLimitBytes(tier?: string | null): number {
   return MEDIA_UPLOAD_LIMITS_BYTES[normalizeTier(tier)];
 }
 
-let _cachedDb: NeonQueryFunction<false, false> | null = null;
-let _lastDbUrl: string | null = null;
-let _cachedTxDb: ReturnType<typeof postgres> | null = null;
-let _lastTxDbUrl: string | null = null;
-
-export function getDb() {
-  const url = withPooler(resolveDatabaseUrl() ?? "");
-  if (!url) {
-    throw new Error("DATABASE_URL not set");
-  }
-
-  if (!_cachedDb || _lastDbUrl !== url) {
-    _cachedDb = neon<false, false>(url);
-    _lastDbUrl = url;
-  }
-  return _cachedDb;
-}
-
-/**
- * Exécute un bloc SQL dans une transaction PostgreSQL interactive (BEGIN /
- * COMMIT / ROLLBACK). Si le client retourné par `getDb()` expose `.begin`
- * (ex. postgres.js ou mock de test), on l'utilise directement ; sinon on ouvre
- * un client `postgres` dédié compatible avec `SELECT ... FOR UPDATE`.
- */
-export async function withTransaction<T>(
-  fn: (tx: any) => Promise<T>
-): Promise<T> {
-  const db = getDb() as any;
-  if (typeof db?.begin === "function") {
-    return await db.begin(fn);
-  }
-  const url = withPooler(resolveDatabaseUrl() ?? "");
-  if (!url) {
-    throw new Error("DATABASE_URL not set");
-  }
-  if (!_cachedTxDb || _lastTxDbUrl !== url) {
-    _cachedTxDb = postgres(url, {
-      connect_timeout: 10,
-      idle_timeout: 5,
-      max: 3,
-      prepare: false,
-    });
-    _lastTxDbUrl = url;
-  }
-  return await _cachedTxDb.begin(fn);
-}
-
-export function getJwtSecret(): Uint8Array {
-  const secret =
-    (typeof process === "undefined"
-      ? null
-      : process.env.MAI_JWT_SECRET || process.env.JWT_SECRET) || "";
-  const encoded = new TextEncoder().encode(secret);
-  if (encoded.byteLength < 32) {
-    throw new Error(
-      "MAI_JWT_SECRET doit être configuré avec au moins 32 octets."
-    );
-  }
-  return encoded;
-}
-
-export const VIBE_TOKEN_ISSUER = "mai-vibe";
-export const VIBE_TOKEN_AUDIENCE = "mai-vibe-api";
-export const VIBE_TOKEN_TYPE = "vibe_auth";
-const VIBE_TOKEN_MAX_LIFETIME_SECONDS = 7 * 24 * 60 * 60 + 60;
-
-// ─────────────────────────────────────────────
-// Helpers d'authentification & Utilitaires
-// ─────────────────────────────────────────────
-export async function signToken(
-  payload: Record<string, unknown>
-): Promise<string> {
-  const signer = new SignJWT({
-    ...payload,
-    typ: VIBE_TOKEN_TYPE,
-  })
-    .setProtectedHeader({ alg: "HS256", typ: VIBE_TOKEN_TYPE })
-    .setIssuer(VIBE_TOKEN_ISSUER)
-    .setAudience(VIBE_TOKEN_AUDIENCE)
-    .setIssuedAt();
-  // Une `exp` explicite fait AUTORITÉ. Elle était écrasée par le TTL par
-  // défaut (7 j), ce qui transformait le jeton local de 60 s en jeton de
-  // semaine : le repli ne doit s'appliquer qu'à un appelant qui n'a rien
-  // demandé.
-  if (payload.exp === undefined || payload.exp === null) {
-    signer.setExpirationTime(JWT_EXPIRY);
-  }
-  return signer.sign(getJwtSecret());
-}
-
-/**
- * Empreinte SHA-256 d'un jeton de session : la liste noire ne doit plus
- * contenir de JWT en clair.
- */
-export async function hashSessionToken(token: string): Promise<string> {
-  const digest = await crypto.subtle.digest(
-    "SHA-256",
-    new TextEncoder().encode(token)
-  );
-  return Array.from(new Uint8Array(digest))
-    .map((byte) => byte.toString(16).padStart(2, "0"))
-    .join("");
-}
-
-/** Libellé de révocation d'un jeton : son empreinte, jamais le jeton. */
-export function tokenFingerprintLabel(hash: string): string {
-  return `sha256:${hash}`;
-}
-
-/** Libellé de révocation d'une session précise (portée par le jeton). */
-export function tokenJtiLabel(jti: string): string {
-  return `jti:${jti}`;
-}
-
-/**
- * Lit le `jti` d'un JWT déjà vérifié pour révoquer sans stocker le jeton brut.
- */
-export function readTokenJti(token: string): string | null {
-  try {
-    const encoded = token.split(".")[1];
-    if (!encoded) return null;
-    const padded = encoded.replace(/-/g, "+").replace(/_/g, "/");
-    const json = JSON.parse(
-      new TextDecoder().decode(
-        Uint8Array.from(atob(padded), (char) => char.charCodeAt(0))
-      )
-    ) as { jti?: unknown };
-    return typeof json.jti === "string" && json.jti ? json.jti : null;
-  } catch {
-    return null;
-  }
-}
-
 export async function verifyToken(
   token: string
 ): Promise<Record<string, unknown>> {
+  // Chemin rapide intra-processus : un ticket émis par `registerLocalVibeTicket`
+  // après vérification de la session hôte et de `users.is_blocked` évite le
+  // coût crypto HS256/SHA-256 et les deux requêtes SQL redondantes.
+  const localTicket = verifyLocalVibeTicket(token);
+  if (localTicket) {
+    return localTicket.payload;
+  }
+
   // Valider d’abord la signature, l’algorithme, l’émetteur, l’audience, le `typ`
   // et l’expiration : un jeton SSE (`sse_stream`), PIN ou autre usage signé
   // avec le même secret ne doit jamais ouvrir les routes Vibe standard.
@@ -489,7 +278,7 @@ export async function verifyToken(
     algorithms: ["HS256"],
     audience: VIBE_TOKEN_AUDIENCE,
     issuer: VIBE_TOKEN_ISSUER,
-    requiredClaims: ["exp", "iat", "iss", "aud", "typ"],
+    requiredClaims: ["exp", "iat", "iss", "aud", "typ", "sub"],
   });
   if (
     payload.iss !== VIBE_TOKEN_ISSUER ||
@@ -556,54 +345,68 @@ export async function verifyToken(
 
   // L'état du compte est vérifié à chaque usage du jeton : un blocage, une
   // suppression ou un changement de mot de passe ne dépendent ni de la liste
-  // noire ni de l'expiration.
-  const subject = payload.sub ? String(payload.sub) : "";
-  if (subject) {
-    try {
-      const sql = getDb();
-      // L'identité exacte gagne toujours ; les variantes ne sont interrogées
-      // qu'en mode legacy, avec un ordre déterministe.
-      const users = legacyIdentityMatchEnabled()
-        ? await sql`
-            SELECT is_blocked, COALESCE(token_version, 0) AS token_version
-            FROM users
-            WHERE id::text = ${subject}::text
-               OR (username IS NOT NULL AND LOWER(username) = LOWER(${subject}::text))
-               OR (email IS NOT NULL AND LOWER(email) = LOWER(${subject}::text))
-            ORDER BY (id::text = ${subject}::text) DESC, id
-            LIMIT 1
-          `
-        : await sql`
-            SELECT is_blocked, COALESCE(token_version, 0) AS token_version
-            FROM users
-            WHERE id::text = ${subject}::text
-            LIMIT 1
-          `;
-      if (users.length === 0) {
-        throw new AccountNotFoundError();
-      }
-      if (users[0].is_blocked === true) {
-        throw new AccountBlockedError();
-      }
-      const tokenVersion = Number((payload as { ver?: unknown }).ver ?? 0);
-      if (
-        Number.isFinite(tokenVersion) &&
-        tokenVersion !== Number(users[0].token_version || 0)
-      ) {
-        throw new Error("Token révoqué.");
-      }
-    } catch (error) {
-      if (
-        error instanceof AccountBlockedError ||
-        error instanceof AccountNotFoundError
-      ) {
-        throw error;
-      }
-      if (error instanceof Error && error.message === "Token révoqué.") {
-        throw error;
-      }
-      throw new AuthAuthorityUnavailableError("État du compte indisponible.");
+  // noire ni de l'expiration. Un sujet absent ou vide est toujours refusé
+  // (fail-closed : jamais de saut du contrôle de révocation).
+  const subject = typeof payload.sub === "string" ? payload.sub.trim() : "";
+  if (!subject) {
+    throw new Error("Token Vibe invalide.");
+  }
+
+  const rawVer = (payload as { ver?: unknown }).ver;
+  const tokenVersion =
+    rawVer === undefined
+      ? 0
+      : typeof rawVer === "number" && Number.isInteger(rawVer) && rawVer >= 0
+        ? rawVer
+        : Number.NaN;
+  if (!Number.isFinite(tokenVersion)) {
+    throw new Error("Token Vibe invalide.");
+  }
+
+  try {
+    const sql = getDb();
+    // L'identité exacte gagne toujours ; les variantes ne sont interrogées
+    // qu'en mode legacy, avec un ordre déterministe.
+    const users = legacyIdentityMatchEnabled()
+      ? await sql`
+          SELECT is_blocked, COALESCE(token_version, 0) AS token_version
+          FROM users
+          WHERE id::text = ${subject}::text
+             OR (username IS NOT NULL AND LOWER(username) = LOWER(${subject}::text))
+             OR (email IS NOT NULL AND LOWER(email) = LOWER(${subject}::text))
+          ORDER BY (id::text = ${subject}::text) DESC, id
+          LIMIT 1
+        `
+      : await sql`
+          SELECT is_blocked, COALESCE(token_version, 0) AS token_version
+          FROM users
+          WHERE id::text = ${subject}::text
+          LIMIT 1
+        `;
+    if (users.length === 0) {
+      throw new AccountNotFoundError();
     }
+    if (users[0].is_blocked === true) {
+      throw new AccountBlockedError();
+    }
+    if (tokenVersion !== Number(users[0].token_version || 0)) {
+      throw new Error("Token révoqué.");
+    }
+  } catch (error) {
+    if (
+      error instanceof AccountBlockedError ||
+      error instanceof AccountNotFoundError
+    ) {
+      throw error;
+    }
+    if (
+      error instanceof Error &&
+      (error.message === "Token révoqué." ||
+        error.message === "Token Vibe invalide.")
+    ) {
+      throw error;
+    }
+    throw new AuthAuthorityUnavailableError("État du compte indisponible.");
   }
 
   return payload as Record<string, unknown>;
@@ -769,167 +572,30 @@ export function getWeekData() {
   };
 }
 
-// ─────────────────────────────────────────────
-// E-mails & Vérification (SQLite)
-// ─────────────────────────────────────────────
-let sqliteReady = false;
-
-export async function initSQLite() {
-  if (sqliteReady) return;
-  await sqlite.execute(`
-    CREATE TABLE IF NOT EXISTS verification_codes (
-      email TEXT,
-      code TEXT,
-      action TEXT,
-      expires_at DATETIME,
-      attempts INTEGER NOT NULL DEFAULT 0,
-      PRIMARY KEY (email, action)
-    );
-  `);
-  // Migration additive pour les bases SQLite déjà créées.
-  const verificationCodeColumns = await sqlite.execute(
-    "PRAGMA table_info(verification_codes)"
-  );
-  if (
-    !verificationCodeColumns.rows.some(
-      (row: any) => String(row[1]) === "attempts"
-    )
-  ) {
-    await sqlite.execute(
-      "ALTER TABLE verification_codes ADD COLUMN attempts INTEGER NOT NULL DEFAULT 0"
-    );
-  }
-  await sqlite.execute(`
-    CREATE TABLE IF NOT EXISTS token_blacklist (
-      token TEXT PRIMARY KEY,
-      revoked_at DATETIME DEFAULT CURRENT_TIMESTAMP
-    );
-  `);
-  await sqlite.execute(`
-    CREATE TABLE IF NOT EXISTS request_rate_limits (
-      bucket_key TEXT PRIMARY KEY,
-      hits INTEGER NOT NULL DEFAULT 0,
-      reset_at INTEGER NOT NULL
-    );
-  `);
-  sqliteReady = true;
-  console.log("[SQLite] Tables de vérification initialisées.");
-}
-
-export async function generateVerificationCode(
-  email: string,
-  action: string
-): Promise<string> {
-  // Assure que les tables SQLite existent (retry si l'init au démarrage a échoué)
-  await initSQLite();
-
-  const isDeletion = action === "delete_account";
-  const length = isDeletion ? 8 : 6;
-  const min = 10 ** (length - 1);
-  const max = 10 ** length - 1;
-  // Crypto PRNG (corrige Math.random prévisible)
-  const range = max - min;
-  const randomValue =
-    crypto.getRandomValues(new Uint32Array(1))[0] / 0xff_ff_ff_ff;
-  const code = Math.floor(min + randomValue * range)
-    .toString()
-    .padStart(length, "0");
-  const expiresAt = new Date(Date.now() + 10 * 60_000).toISOString(); // 10 minutes
-
-  await sqlite.execute({
-    args: [email, code, action, expiresAt],
-    sql: "INSERT OR REPLACE INTO verification_codes (email, code, action, expires_at, attempts) VALUES (?, ?, ?, ?, 0)",
-  });
-
-  return code;
-}
-
-/**
- * Régénère le code d'une demande DÉJÀ existante, sans remettre le compteur
- * d'essais à zéro. Renvoie null si aucune demande vivante n'existe : un renvoi
- * ne crée jamais de code pour une adresse ou une action arbitraire.
- */
-export async function regenerateVerificationCode(
-  email: string,
-  action: string
-): Promise<{ code: string; expiresAt: string } | null> {
-  await initSQLite();
-  const current = await sqlite.execute({
-    args: [email, action],
-    sql: "SELECT code, attempts, expires_at FROM verification_codes WHERE email = ? AND action = ?",
-  });
-  if (current.rows.length === 0) {
-    return null;
-  }
-  const [, attemptsRaw, expiresAtRaw] = current.rows[0] as any[];
-  const attempts = Number(attemptsRaw || 0);
-  const expiresAtMs = new Date(String(expiresAtRaw)).getTime();
-  if (
-    !Number.isFinite(expiresAtMs) ||
-    expiresAtMs <= Date.now() ||
-    attempts >= MAX_VERIFICATION_ATTEMPTS
-  ) {
-    return null;
-  }
-  const length = action === "delete_account" ? 8 : 6;
-  const min = 10 ** (length - 1);
-  const max = 10 ** length - 1;
-  const randomValue =
-    crypto.getRandomValues(new Uint32Array(1))[0] / 0xff_ff_ff_ff;
-  const code = Math.floor(min + randomValue * (max - min))
-    .toString()
-    .padStart(length, "0");
-  const expiresAt = new Date(Date.now() + 10 * 60_000).toISOString();
-  const updated = await sqlite.execute({
-    args: [code, expiresAt, email, action, attempts],
-    sql: "UPDATE verification_codes SET code = ?, expires_at = ? WHERE email = ? AND action = ? AND attempts = ? RETURNING email",
-  });
-  if (updated.rows.length === 0) {
-    // Course avec une vérification concurrente : ne jamais ressusciter un code.
-    return null;
-  }
-  return { code, expiresAt };
-}
-
-export async function verifyVerificationCode(
-  email: string,
-  code: string,
-  action: string
-): Promise<boolean> {
-  await initSQLite();
-
-  const now = new Date().toISOString();
-  const normalizedCode = String(code).trim();
-  // La consommation et le compteur sont atomiques pour résister aux essais concurrents.
-  const accepted = await sqlite.execute({
-    args: [email, normalizedCode, action, now, MAX_VERIFICATION_ATTEMPTS],
-    sql: "DELETE FROM verification_codes WHERE email = ? AND code = ? AND action = ? AND expires_at >= ? AND attempts < ? RETURNING email",
-  });
-  if (accepted.rows.length > 0) {
-    return true;
-  }
-
-  const failedAttempt = await sqlite.execute({
-    args: [email, action, normalizedCode, now, MAX_VERIFICATION_ATTEMPTS],
-    sql: "UPDATE verification_codes SET attempts = attempts + 1 WHERE email = ? AND action = ? AND code != ? AND expires_at >= ? AND attempts < ? RETURNING attempts",
-  });
-  if (
-    failedAttempt.rows.length > 0 &&
-    Number(failedAttempt.rows[0][0]) >= MAX_VERIFICATION_ATTEMPTS
-  ) {
-    await sqlite.execute({
-      args: [email, action],
-      sql: "DELETE FROM verification_codes WHERE email = ? AND action = ?",
-    });
-  } else if (failedAttempt.rows.length === 0) {
-    // Nettoie un code expiré ou déjà verrouillé.
-    await sqlite.execute({
-      args: [email, action, now, MAX_VERIFICATION_ATTEMPTS],
-      sql: "DELETE FROM verification_codes WHERE email = ? AND action = ? AND (expires_at < ? OR attempts >= ?)",
-    });
-  }
-
-  return false;
-}
-
+export {
+  clientIp,
+  rateLimit,
+  rateLimitShared,
+} from "./config-rate-limit";
+export { getDb, getJwtSecret, withTransaction } from "./config-db";
+export {
+  generateVerificationCode,
+  initSQLite,
+  regenerateVerificationCode,
+  verifyVerificationCode,
+} from "./config-verification";
 export { sqlite };
+export {
+  hashSessionToken,
+  readTokenJti,
+  tokenFingerprintLabel,
+  tokenJtiLabel,
+  VIBE_TOKEN_AUDIENCE,
+  VIBE_TOKEN_ISSUER,
+  VIBE_TOKEN_TYPE,
+};
+export {
+  JWT_EXPIRY,
+  registerLocalVibeTicket,
+  signToken,
+} from "./config-tokens";

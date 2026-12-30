@@ -67,7 +67,9 @@ export function stripHtmlTags(text: string): string {
 let lastPublishCheck = 0;
 export async function publishDuePosts(): Promise<void> {
   const now = Date.now();
-  if (now - lastPublishCheck < 30_000) return;
+  // Le cron `/api/cron/hourly` déclenche déjà la publication des vibes
+  // planifiées ; 5 minutes d'espacement évitent les scans inutiles sur lecture.
+  if (now - lastPublishCheck < 300_000) return;
   lastPublishCheck = now;
   try {
     await ensurePostColumns();
@@ -320,13 +322,15 @@ export async function attachCollaborators(posts: any[]) {
   }
 }
 
-/** Hydratation combinée sondages + collaborateurs (une seule import côté feed). */
+/** Hydratation combinée sondages + collaborateurs en parallèle. */
 export async function attachPollsAndCollabs(
   posts: any[],
   currentUserId: number | null
 ) {
-  await attachPolls(posts, currentUserId).catch(() => {});
-  await attachCollaborators(posts).catch(() => {});
+  await Promise.all([
+    attachPolls(posts, currentUserId).catch(() => {}),
+    attachCollaborators(posts).catch(() => {}),
+  ]);
 }
 
 let postColumnsReady = false;

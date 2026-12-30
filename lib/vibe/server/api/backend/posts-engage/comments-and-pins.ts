@@ -15,8 +15,11 @@
 import {
   extractToken,
   getDb,
+  getTierMaiTokenLimit,
+  getUserQuotaBoost,
+  getWeekData,
   isPaidTier,
-  rateLimit,
+  rateLimitShared,
   verifyToken,
   withTransaction,
 } from "../config";
@@ -246,9 +249,29 @@ export function registerPostCommentsAndPinsRoutes(registerMulti: RegisterMultiFn
             400
           );
         }
-        if (!rateLimit(`mai-cmd:${userId}`, 5, 60_000)) {
+        if (!(await rateLimitShared(`mai-cmd:${userId}`, 5, 60_000))) {
           return c.json(
             { error: "Trop de commandes /mai. Patientez une minute." },
+            429
+          );
+        }
+        const { weekStartStr } = getWeekData();
+        const [quotaRow, maiBoost] = await Promise.all([
+          sql`SELECT tokens_used FROM weekly_usage WHERE user_id = ${userId}::integer AND week_start = ${weekStartStr}::date LIMIT 1`.catch(
+            () => [] as any[]
+          ),
+          getUserQuotaBoost(sql, userId, "mai"),
+        ]);
+        const weeklyLimit = getTierMaiTokenLimit(tierRows[0]?.tier) + maiBoost;
+        const weeklyUsed = Number(quotaRow[0]?.tokens_used || 0);
+        if (weeklyUsed >= weeklyLimit) {
+          return c.json(
+            {
+              code: "mai_quota_exceeded",
+              error: "Votre quota mAI hebdomadaire est épuisé.",
+              limit: weeklyLimit,
+              used: weeklyUsed,
+            },
             429
           );
         }

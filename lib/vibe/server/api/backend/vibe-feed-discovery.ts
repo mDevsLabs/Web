@@ -3,11 +3,74 @@ import { extractToken, getDb, verifyToken } from "./config";
 import { type RegisterMultiFn, resolveHiddenUserIds } from "./vibe-common";
 import { attachBookRefs, attachPollsAndCollabs, attachQuotedPosts, ensurePostColumns, fetchPostMedia, publishDuePosts } from "./vibe-posts-core";
 
+const TRENDS_CACHE_TTL_MS = 60_000;
+let cachedTrendsPayload: {
+  expiresAt: number;
+  trends: Array<{
+    category: string;
+    post_count: number;
+    posts: string;
+    score: number;
+    tag: string;
+  }>;
+} | null = null;
+
+function formatTrendRow(row: {
+  category?: unknown;
+  post_count?: unknown;
+  score?: unknown;
+  tag?: unknown;
+}) {
+  const count = Number(row.post_count || 0);
+  const formatted = count > 1000 ? `${(count / 1000).toFixed(1)}k` : `${count}`;
+  return {
+    category: String(row.category || "Tendances"),
+    post_count: count,
+    posts: `${formatted} publications`,
+    score: Number(row.score || 0),
+    tag: String(row.tag || ""),
+  };
+}
+
 export function registerVibeFeedDiscoveryRoutes(registerMulti: RegisterMultiFn) {
-  // 2. REAL TRENDS & HASHTAGS
+  // 2. REAL TRENDS & HASHTAGS (PostgreSQL-first + cache 60 s)
   const handleGetTrends = async (c: any) => {
     try {
+      const isVitest = Boolean(process.env.VITEST);
+      if (
+        !isVitest &&
+        cachedTrendsPayload &&
+        Date.now() < cachedTrendsPayload.expiresAt
+      ) {
+        c.header?.(
+          "Cache-Control",
+          "private, max-age=60, stale-while-revalidate=120"
+        );
+        return c.json({ success: true, trends: cachedTrendsPayload.trends });
+      }
+
       const sql = getDb();
+
+      // Chemin rapide PostgreSQL : agrégation sur la table indexée `post_hashtags`
+      try {
+        const sqlTrends = await sql`SELECT * FROM vibe_trending_hashtags(10)`;
+        if (Array.isArray(sqlTrends) && sqlTrends.length > 0) {
+          const formatted = sqlTrends.map(formatTrendRow);
+          if (!isVitest) {
+            cachedTrendsPayload = {
+              expiresAt: Date.now() + TRENDS_CACHE_TTL_MS,
+              trends: formatted,
+            };
+          }
+          c.header?.(
+            "Cache-Control",
+            "private, max-age=60, stale-while-revalidate=120"
+          );
+          return c.json({ success: true, trends: formatted });
+        }
+      } catch {
+        // Repli transparent vers le scan JS si la migration SQL n'est pas encore active.
+      }
 
       // Chercher les posts récents (48h d'abord, puis 30j si pas assez)
       let recentPosts = await sql`
@@ -105,6 +168,16 @@ export function registerVibeFeedDiscoveryRoutes(registerMulti: RegisterMultiFn) 
         .sort((a, b) => b.score - a.score)
         .slice(0, 10);
 
+      if (!isVitest) {
+        cachedTrendsPayload = {
+          expiresAt: Date.now() + TRENDS_CACHE_TTL_MS,
+          trends: sortedTrends,
+        };
+      }
+      c.header?.(
+        "Cache-Control",
+        "private, max-age=60, stale-while-revalidate=120"
+      );
       return c.json({ success: true, trends: sortedTrends });
     } catch (err: any) {
       console.error("[Get Trends Error]:", err);
@@ -178,14 +251,13 @@ export function registerVibeFeedDiscoveryRoutes(registerMulti: RegisterMultiFn) 
         LIMIT ${limit}
       `;
 
-      await fetchPostMedia(posts);
-      await attachQuotedPosts(posts, currentUserId);
-      await attachBookRefs(posts, currentUserId).catch(() => {});
-      await attachPollsAndCollabs(posts, currentUserId).catch(() => {});
-
-      // Filtrage mute/block
-      const { mutedIds, blockedIds } =
-        await resolveHiddenUserIds(currentUserId);
+      const [, , , , { mutedIds, blockedIds }] = await Promise.all([
+        fetchPostMedia(posts),
+        attachQuotedPosts(posts, currentUserId),
+        attachBookRefs(posts, currentUserId).catch(() => {}),
+        attachPollsAndCollabs(posts, currentUserId).catch(() => {}),
+        resolveHiddenUserIds(currentUserId),
+      ]);
       const hiddenAuthorIds = new Set<number>([...mutedIds, ...blockedIds]);
       const visible = posts.filter(
         (p: any) => !hiddenAuthorIds.has(Number(p.author_id))
@@ -280,10 +352,12 @@ export function registerVibeFeedDiscoveryRoutes(registerMulti: RegisterMultiFn) 
         LIMIT ${limit} OFFSET ${offset}
       `;
 
-      await fetchPostMedia(posts);
-      await attachQuotedPosts(posts, currentUserId);
-      await attachBookRefs(posts, currentUserId).catch(() => {});
-      await attachPollsAndCollabs(posts, currentUserId).catch(() => {});
+      await Promise.all([
+        fetchPostMedia(posts),
+        attachQuotedPosts(posts, currentUserId),
+        attachBookRefs(posts, currentUserId).catch(() => {}),
+        attachPollsAndCollabs(posts, currentUserId).catch(() => {}),
+      ]);
 
       return c.json({
         count: posts.length,
@@ -431,18 +505,12 @@ export function registerVibeFeedDiscoveryRoutes(registerMulti: RegisterMultiFn) 
       const users = (rawUsers as any[]).filter(
         (u) => !unifiedBlockedSet.has(Number(u.id))
       );
-      try {
-        await fetchPostMedia(posts);
-      } catch {}
-      try {
-        await attachQuotedPosts(posts, currentUserId);
-      } catch {}
-      try {
-        await attachBookRefs(posts, currentUserId);
-      } catch {}
-      try {
-        await attachPollsAndCollabs(posts, currentUserId);
-      } catch {}
+      await Promise.all([
+        fetchPostMedia(posts).catch(() => {}),
+        attachQuotedPosts(posts, currentUserId).catch(() => {}),
+        attachBookRefs(posts, currentUserId).catch(() => {}),
+        attachPollsAndCollabs(posts, currentUserId).catch(() => {}),
+      ]);
 
       return c.json({
         books,

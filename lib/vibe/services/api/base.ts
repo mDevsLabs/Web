@@ -156,6 +156,9 @@ export function browserToDeepLCode(tag: string): string {
 }
 
 const GET_CACHE_TTL = 15_000;
+const GET_CACHE_MAX_ENTRIES = 200;
+const DEFAULT_REQUEST_TIMEOUT_MS = 20_000;
+const DEFAULT_UPLOAD_TIMEOUT_MS = 120_000;
 const OFFLINE_FEED_KEYS = [
   "vibe_offline_feed_for_you",
   "vibe_offline_feed_stream",
@@ -165,6 +168,64 @@ const OFFLINE_FEED_KEYS = [
 interface CacheEntry {
   data: any;
   ts: number;
+}
+
+function setBoundedCacheEntry(
+  cache: Map<string, CacheEntry>,
+  key: string,
+  entry: CacheEntry
+): void {
+  if (cache.has(key)) {
+    cache.delete(key);
+  }
+  cache.set(key, entry);
+  while (cache.size > GET_CACHE_MAX_ENTRIES) {
+    const oldest = cache.keys().next().value;
+    if (oldest === undefined) break;
+    cache.delete(oldest);
+  }
+}
+
+function buildFetchSignal(
+  callerSignal: AbortSignal | null | undefined,
+  timeoutMs: number
+): { cleanup: () => void; signal: AbortSignal } {
+  const controller = new AbortController();
+  const timer = setTimeout(() => {
+    controller.abort(
+      new DOMException("Délai d'attente de la requête dépassé.", "TimeoutError")
+    );
+  }, timeoutMs);
+  const onAbort = () => controller.abort(callerSignal?.reason);
+  if (callerSignal) {
+    if (callerSignal.aborted) {
+      controller.abort(callerSignal.reason);
+    } else {
+      callerSignal.addEventListener("abort", onAbort, { once: true });
+    }
+  }
+  return {
+    cleanup: () => {
+      clearTimeout(timer);
+      callerSignal?.removeEventListener("abort", onAbort);
+    },
+    signal: controller.signal,
+  };
+}
+
+async function parseTolerantJsonResponse<T>(response: Response): Promise<T> {
+  if (response.status === 204 || response.status === 205) {
+    return {} as T;
+  }
+  const text = await response.text();
+  if (!text.trim()) {
+    return {} as T;
+  }
+  try {
+    return JSON.parse(text) as T;
+  } catch {
+    return {} as T;
+  }
 }
 
 export class ApiServiceCore {
@@ -197,7 +258,10 @@ export class ApiServiceCore {
     const p: Promise<T> = ApiServiceCore.request<T>(endpoint)
       .then((data) => {
         if (generation === ApiServiceCore.cacheGeneration) {
-          ApiServiceCore.cache.set(endpoint, { data, ts: Date.now() });
+          setBoundedCacheEntry(ApiServiceCore.cache, endpoint, {
+            data,
+            ts: Date.now(),
+          });
         }
         return data;
       })
@@ -243,7 +307,10 @@ export class ApiServiceCore {
   }
 
   public static seedCache(endpoint: string, data: unknown): void {
-    ApiServiceCore.cache.set(endpoint, { data, ts: Date.now() });
+    setBoundedCacheEntry(ApiServiceCore.cache, endpoint, {
+      data,
+      ts: Date.now(),
+    });
   }
 
   public static feedEndpoint(
@@ -359,74 +426,89 @@ export class ApiServiceCore {
     const isReadRequest = method === "GET" || method === "HEAD";
 
     // Le relais `/api/vibe/**` est le seul chemin d'accès à l'API Vibe.
-    const response = await fetch(url, {
-      ...options,
-      credentials: "same-origin",
-      headers,
-    });
+    // BUG-41 : timeout par défaut + parse tolérant (204/corps vide) +
+    // invalidation systématique du cache en finally pour les mutations.
+    const { cleanup, signal } = buildFetchSignal(
+      options.signal,
+      DEFAULT_REQUEST_TIMEOUT_MS
+    );
+    let mutationCompleted = false;
+    try {
+      const response = await fetch(url, {
+        ...options,
+        credentials: "same-origin",
+        headers,
+        signal,
+      });
 
-    if (!response.ok) {
-      const errJson = (await response.json().catch(() => ({}))) || {};
-      // Le backend Vibe (comme l'hôte) répond `{ code, error }`, tandis que
-      // les erreurs normalisées de l'hôte portent `{ code, message }`.
-      // Lire les deux évite l'écran « Erreur (500) » qui masquait la cause.
-      const message =
-        (typeof errJson.error === "string" && errJson.error) ||
-        (typeof errJson.message === "string" && errJson.message) ||
-        `Erreur (${response.status})`;
-      const err = new Error(message) as any;
-      err.status = response.status;
-      if (errJson.code) err.code = errJson.code;
-      err.body = errJson;
-      throw err;
+      if (!response.ok) {
+        const errJson =
+          (await parseTolerantJsonResponse<Record<string, any>>(response)) ||
+          {};
+        // Le backend Vibe (comme l'hôte) répond `{ code, error }`, tandis que
+        // les erreurs normalisées de l'hôte portent `{ code, message }`.
+        // Lire les deux évite l'écran « Erreur (500) » qui masquait la cause.
+        const message =
+          (typeof errJson.error === "string" && errJson.error) ||
+          (typeof errJson.message === "string" && errJson.message) ||
+          `Erreur (${response.status})`;
+        const err = new Error(message) as any;
+        err.status = response.status;
+        if (errJson.code) err.code = errJson.code;
+        err.body = errJson;
+        throw err;
+      }
+
+      mutationCompleted = !isReadRequest;
+
+      const SKIP_LOG_PATTERNS = [
+        "/usage/log",
+        "/log-usage",
+        "/v1/log-usage",
+        "/like",
+        "/repost",
+        "/bookmark",
+        "/notifications/read",
+        "/models",
+      ];
+      const isViewEvent = /\/view\/?(?:\?|$)/.test(endpoint);
+      const shouldLog =
+        !isReadRequest &&
+        !isViewEvent &&
+        !SKIP_LOG_PATTERNS.some((p) => endpoint.includes(p));
+
+      const json = (await parseTolerantJsonResponse<any>(response)) as any;
+
+      if (shouldLog) {
+        const actualTokens =
+          typeof json?.tokensUsed === "number"
+            ? json.tokensUsed
+            : typeof json?.usage?.total_tokens === "number"
+              ? json.usage.total_tokens
+              : typeof json?.tokens === "number"
+                ? json.tokens
+                : 10;
+        const inputTokens =
+          typeof json?.inputTokens === "number"
+            ? json.inputTokens
+            : json?.usage?.prompt_tokens;
+        const outputTokens =
+          typeof json?.outputTokens === "number"
+            ? json.outputTokens
+            : json?.usage?.completion_tokens;
+        ApiServiceCore.logUsage(endpoint, actualTokens, {
+          inputTokens,
+          outputTokens,
+        }).catch(() => {});
+      }
+
+      return json as T;
+    } finally {
+      cleanup();
+      if (mutationCompleted) {
+        ApiServiceCore.invalidateCache();
+      }
     }
-
-    const SKIP_LOG_PATTERNS = [
-      "/usage/log",
-      "/log-usage",
-      "/v1/log-usage",
-      "/like",
-      "/repost",
-      "/bookmark",
-      "/notifications/read",
-      "/models",
-    ];
-    const isViewEvent = /\/view\/?(?:\?|$)/.test(endpoint);
-    const shouldLog =
-      !isReadRequest &&
-      !isViewEvent &&
-      !SKIP_LOG_PATTERNS.some((p) => endpoint.includes(p));
-
-    const json = await response.json();
-
-    if (shouldLog) {
-      const actualTokens =
-        typeof json?.tokensUsed === "number"
-          ? json.tokensUsed
-          : typeof json?.usage?.total_tokens === "number"
-            ? json.usage.total_tokens
-            : typeof json?.tokens === "number"
-              ? json.tokens
-              : 10;
-      const inputTokens =
-        typeof json?.inputTokens === "number"
-          ? json.inputTokens
-          : json?.usage?.prompt_tokens;
-      const outputTokens =
-        typeof json?.outputTokens === "number"
-          ? json.outputTokens
-          : json?.usage?.completion_tokens;
-      ApiServiceCore.logUsage(endpoint, actualTokens, {
-        inputTokens,
-        outputTokens,
-      }).catch(() => {});
-    }
-
-    if (!isReadRequest) {
-      ApiServiceCore.invalidateCache();
-    }
-
-    return json;
   }
 
   public static async request<T>(
@@ -452,12 +534,21 @@ export class ApiServiceCore {
       const formData = new FormData();
       formData.append(field, file);
       const headers: Record<string, string> = { Accept: "application/json" };
-      return fetch(ApiServiceCore.resolveUrl(endpoint), {
-        body: formData,
-        credentials: "same-origin",
-        headers,
-        method: "POST",
-      });
+      const { cleanup, signal } = buildFetchSignal(
+        undefined,
+        DEFAULT_UPLOAD_TIMEOUT_MS
+      );
+      try {
+        return await fetch(ApiServiceCore.resolveUrl(endpoint), {
+          body: formData,
+          credentials: "same-origin",
+          headers,
+          method: "POST",
+          signal,
+        });
+      } finally {
+        cleanup();
+      }
     };
 
     const toError = async (response: Response): Promise<any> => {
@@ -490,33 +581,35 @@ export class ApiServiceCore {
     tokens = 10,
     details?: { inputTokens?: number; outputTokens?: number }
   ): Promise<void> {
-    // Le relevé de consommation passe par le relais : le cookie de session
-    // authentifie, et le jeton Vibe n'est plus nécessaire. L'appel est « au
-    // feu et forget » — sans session, l'amont le refuse et l'échec est
-    // absorbé, comme avant.
-    const post = async (path: string, body: unknown) => {
-      try {
-        await fetch(ApiServiceCore.resolveUrl(path), {
-          body: JSON.stringify(body),
-          credentials: "same-origin",
-          headers: { "Content-Type": "application/json" },
-          method: "POST",
-        });
-      } catch {}
-    };
-    await post("/v1/log-usage", {
-      action_type: "api_query",
-      endpoint,
-      inputTokens: details?.inputTokens,
-      outputTokens: details?.outputTokens,
-      tokens,
-      tokensUsed: tokens,
-    });
-    await post("/v1/usage/log", {
-      action_type: "api_query",
-      endpoint,
-      tokens,
-      tokensUsed: tokens,
-    });
+    // BUG-67 : un seul appel vers l'endpoint réellement enregistré côté serveur
+    // (`/v1/usage/log`). L'ancien second POST vers `/v1/log-usage` générait un
+    // 404 systématique à chaque mutation.
+    const { cleanup, signal } = buildFetchSignal(
+      undefined,
+      DEFAULT_REQUEST_TIMEOUT_MS
+    );
+    try {
+      const res = await fetch(ApiServiceCore.resolveUrl("/v1/usage/log"), {
+        body: JSON.stringify({
+          action_type: "api_query",
+          endpoint,
+          inputTokens: details?.inputTokens,
+          outputTokens: details?.outputTokens,
+          tokens,
+          tokensUsed: tokens,
+        }),
+        credentials: "same-origin",
+        headers: { "Content-Type": "application/json" },
+        method: "POST",
+        signal,
+      });
+      if (!res.ok) {
+        console.warn(`[Vibe logUsage] HTTP ${res.status} pour ${endpoint}`);
+      }
+    } catch (error) {
+      console.warn("[Vibe logUsage] Échec envoi usage:", error);
+    } finally {
+      cleanup();
+    }
   }
 }

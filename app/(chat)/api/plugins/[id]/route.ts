@@ -9,13 +9,16 @@ import { getMaiUser } from "@/lib/auth/session";
 import { enforceChatRateLimit } from "@/lib/chat/auth";
 import {
   getPluginInstallationsByUserId,
+  installPlugin,
   setPluginEnabled,
   uninstallPlugin,
 } from "@/lib/db/queries";
 import {
   buildCatalogEntries,
+  getPluginAliasesFor,
   getPluginManifest,
 } from "@/lib/plugins/core/catalog";
+import { refuserMutationCrossOrigin } from "@/lib/security/origine-confiance";
 
 const patchPluginSchema = z.object({
   isEnabled: z.boolean(),
@@ -25,6 +28,10 @@ export async function DELETE(
   request: Request,
   { params }: { params: Promise<{ id: string }> }
 ) {
+  const crossOrigin = refuserMutationCrossOrigin(request);
+  if (crossOrigin) {
+    return crossOrigin;
+  }
   const user = await getMaiUser();
   if (!user) {
     return errorResponse("auth_required");
@@ -34,7 +41,13 @@ export async function DELETE(
 
   try {
     await enforceChatRateLimit(request, userId);
-    await uninstallPlugin({ pluginId: id, userId });
+    const manifest = getPluginManifest(id);
+    const targetIds = manifest
+      ? [manifest.id, ...getPluginAliasesFor(manifest.id)]
+      : [id];
+    await Promise.all(
+      targetIds.map((pluginId) => uninstallPlugin({ pluginId, userId }))
+    );
     const installations = await getPluginInstallationsByUserId({ userId });
     return Response.json({
       plugins: buildCatalogEntries(
@@ -55,6 +68,10 @@ export async function PATCH(
   request: Request,
   { params }: { params: Promise<{ id: string }> }
 ) {
+  const crossOrigin = refuserMutationCrossOrigin(request);
+  if (crossOrigin) {
+    return crossOrigin;
+  }
   const user = await getMaiUser();
   if (!user) {
     return errorResponse("auth_required");
@@ -80,11 +97,36 @@ export async function PATCH(
     }
     const json = bodyResult.data;
     const parsed = patchPluginSchema.parse(json);
-    const updated = await setPluginEnabled({
+    const canonicalId = manifest.id;
+    let updated = await setPluginEnabled({
       isEnabled: parsed.isEnabled,
-      pluginId: id,
+      pluginId: canonicalId,
       userId,
     });
+    if (!updated) {
+      const existing = await getPluginInstallationsByUserId({ userId });
+      const aliases = new Set(getPluginAliasesFor(canonicalId));
+      const hasAliasInstall = existing.some((item) =>
+        aliases.has(item.pluginId)
+      );
+      if (hasAliasInstall) {
+        await installPlugin({
+          pluginId: canonicalId,
+          userId,
+          version: manifest.version,
+        });
+        updated = await setPluginEnabled({
+          isEnabled: parsed.isEnabled,
+          pluginId: canonicalId,
+          userId,
+        });
+        await Promise.all(
+          existing
+            .filter((item) => aliases.has(item.pluginId))
+            .map((item) => uninstallPlugin({ pluginId: item.pluginId, userId }))
+        );
+      }
+    }
     if (!updated) {
       return errorResponse("not_found", {
         message: "Ce plugin n'est pas installé.",

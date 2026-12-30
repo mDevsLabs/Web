@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { errorResponse, logError } from "@/lib/api/error-response";
+import { enforceApiRateLimit } from "@/lib/api/rate-limit";
 import { requireUser, unauthorizedResponse } from "@/lib/auth/require-user";
 import {
   cloneSharedPlaylistForUser,
@@ -54,6 +55,14 @@ export async function POST(
   const auth = await requireUser();
   if (!auth) {
     return unauthorizedResponse();
+  }
+  const limited = await enforceApiRateLimit({
+    action: "music_write",
+    request,
+    userId: auth.userId,
+  });
+  if (limited) {
+    return limited;
   }
   const { token } = await context.params;
   if (!/^[A-Za-z0-9_-]{16,64}$/.test(token)) {

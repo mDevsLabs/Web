@@ -207,5 +207,7 @@ test.each([
 test("rejects reads when no clipboard route is supported", async () => {
   const clipboard = createClipboardAdapter(coreClipboard({ read: { status: "unsupported" } }))
 
-  await expect(clipboard.read()).rejects.toThrow("Clipboard read is not supported on this system")
+  await expect(clipboard.read()).rejects.toThrow(
+    "La lecture du presse-papiers n'est pas prise en charge sur ce système",
+  )
 })

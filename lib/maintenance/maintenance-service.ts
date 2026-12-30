@@ -324,12 +324,34 @@ async function readLocalFallbackMaintenance(): Promise<MaintenanceRecord | null>
 }
 
 /**
+ * Synchronise l'état de maintenance depuis le fournisseur externe de statut
+ * vers le cache distribué et la configuration globale. Destiné au CRON horaire
+ * ou aux rafraîchissements explicites (`forceRefresh: true`), afin que
+ * `proxy.ts` ne bloque jamais le chemin chaud sur un appel HTTP sortant.
+ */
+export async function syncExternalMaintenanceToStore(): Promise<MaintenanceRecord | null> {
+  const instatusResult = await fetchMaintenanceFromInstatus();
+  if (instatusResult.ok && instatusResult.maintenance) {
+    const localRecord = await readLocalFallbackMaintenance().catch(() => null);
+    const merged: MaintenanceRecord = {
+      ...instatusResult.maintenance,
+      accessCode: localRecord?.accessCode || "",
+      source: "instatus",
+    };
+    await syncMaintenanceState(merged);
+    clearMaintenanceCache();
+    return cacheMaintenanceDecision(merged, Date.now());
+  }
+  return null;
+}
+
+/**
  * Récupère l'état de maintenance active ou programmée :
- *   1. Synchronisation prioritaire depuis l'API Instatus (nom, description,
- *      durée, statut et dates) ; si un enregistrement local existe aussi, son
- *      code d'accès de contournement est conservé.
- *   2. Repli automatique sur Edge Config → Redis → PostgreSQL si Instatus est
- *      indisponible ou n'annonce aucune maintenance.
+ *   - Chemin chaud (`forceRefresh = false`, utilisé par `proxy.ts`) : lecture
+ *     directe dans l'ordre Global Config → cache distribué → PostgreSQL, sans
+ *     aucun appel HTTP externe bloquant.
+ *   - Rafraîchissement explicite (`forceRefresh = true`) : interroge d'abord le
+ *     service externe de statut puis retombe sur le stockage local.
  */
 export async function getMaintenanceState(
   forceRefresh = false
@@ -365,22 +387,23 @@ export async function getMaintenanceState(
 
   const generation = maintenanceCacheGeneration;
   const refreshPromise = (async (): Promise<MaintenanceRecord | null> => {
-    const instatusResult = await fetchMaintenanceFromInstatus();
-    if (instatusResult.ok && instatusResult.maintenance) {
-      // Préserve un éventuel code d'accès administrateur défini dans le stockage local
-      // (Instatus n'héberge jamais ce secret privé).
-      const localRecord = await readLocalFallbackMaintenance().catch(
-        () => null
-      );
-      const merged: MaintenanceRecord = {
-        ...instatusResult.maintenance,
-        accessCode: localRecord?.accessCode || "",
-        source: "instatus",
-      };
-      if (generation !== maintenanceCacheGeneration) {
-        return merged;
+    if (forceRefresh) {
+      const instatusResult = await fetchMaintenanceFromInstatus();
+      if (instatusResult.ok && instatusResult.maintenance) {
+        // Préserve un éventuel code d'accès administrateur défini dans le stockage local.
+        const localRecord = await readLocalFallbackMaintenance().catch(
+          () => null
+        );
+        const merged: MaintenanceRecord = {
+          ...instatusResult.maintenance,
+          accessCode: localRecord?.accessCode || "",
+          source: "instatus",
+        };
+        if (generation !== maintenanceCacheGeneration) {
+          return merged;
+        }
+        return cacheMaintenanceDecision(merged, Date.now());
       }
-      return cacheMaintenanceDecision(merged, Date.now());
     }
 
     const fallbackRecord = await readLocalFallbackMaintenance();

@@ -2,14 +2,17 @@
 
 import {
   BookOpenIcon,
+  CalendarClockIcon,
   Code2Icon,
   CompassIcon,
+  FileTextIcon,
   FlameIcon,
   FolderKanbanIcon,
   GemIcon,
   GlobeIcon,
   GraduationCapIcon,
   HeartIcon,
+  KeyboardIcon,
   LibraryIcon,
   Loader2Icon,
   MessageSquareIcon,
@@ -44,6 +47,7 @@ import {
   type SearchHit,
   type SearchIndexResponse,
 } from "@/lib/search/types";
+import { formatShortcutKeys, SHORTCUT_BY_ID } from "@/lib/shortcuts/catalog";
 import { fetcher } from "@/lib/utils";
 
 type ResumeQuizzlyLight = {
@@ -193,6 +197,7 @@ const MAI_SUITE_APPS = [
     href: "/?mode=chat",
     icon: MessageSquareIcon,
     id: "app-chat",
+    shortcutId: "nav-new-chat",
     title: "mAI — Mode Chat",
   },
   {
@@ -212,10 +217,44 @@ const MAI_SUITE_APPS = [
   },
   {
     description:
+      "Vos espaces de travail, Pages Markdown, fichiers et contextes",
+    href: "/projects",
+    icon: FolderKanbanIcon,
+    id: "app-projects",
+    shortcutId: "nav-projects",
+    title: "Projets & Pages",
+  },
+  {
+    description: "Créer une nouvelle Page Markdown autonome ou dans un projet",
+    href: "/projects?tab=pages&newPage=1",
+    icon: FileTextIcon,
+    id: "app-new-page",
+    shortcutId: "nav-new-page",
+    title: "Nouvelle Page",
+  },
+  {
+    description: "Tâches et envois IA planifiés au rythme horaire",
+    href: "/planning",
+    icon: CalendarClockIcon,
+    id: "app-planning",
+    shortcutId: "nav-planning",
+    title: "Planification",
+  },
+  {
+    description: "Fil personnel continu et tâches de fond May",
+    href: "/may",
+    icon: SparklesIcon,
+    id: "app-may",
+    shortcutId: "nav-may",
+    title: "May",
+  },
+  {
+    description:
       "Catalogue d'applications natives, communautaires, MCP et Skills",
     href: "/tools",
     icon: FolderKanbanIcon,
     id: "app-tools",
+    shortcutId: "nav-tools",
     title: "Tools",
   },
   {
@@ -223,14 +262,16 @@ const MAI_SUITE_APPS = [
     href: "/search",
     icon: GlobeIcon,
     id: "app-search",
+    shortcutId: "nav-web-search",
     title: "Search",
   },
   {
     description:
-      "Conversations, fichiers, projets, skills, modèles d'agents et outils",
+      "Conversations, fichiers, projets, pages, skills, agents et outils",
     href: "/recherche",
     icon: SearchIcon,
     id: "app-recherche",
+    shortcutId: "nav-account-search",
     title: "Rechercher dans mon compte",
   },
   {
@@ -248,27 +289,22 @@ const MAI_SUITE_APPS = [
     title: "Vibe",
   },
   {
-    description: "Vos espaces de travail, fichiers et contextes",
-    href: "/projects",
-    icon: FolderKanbanIcon,
-    id: "app-projects",
-    title: "Projets",
-  },
-  {
     description: "Fichiers, images générées et audios",
     href: "/library",
     icon: LibraryIcon,
     id: "app-library",
+    shortcutId: "nav-library",
     title: "Bibliothèque",
   },
   {
-    description: "Gestion du compte, modèles et mémoire",
+    description: "Gestion du compte, modèles, notifications et mémoire",
     href: "/settings",
     icon: SettingsIcon,
     id: "app-settings",
+    shortcutId: "nav-settings",
     title: "Paramètres",
   },
-];
+] as const;
 
 export function SuiteCommandBar({
   onOpenChange,
@@ -539,9 +575,13 @@ export function SuiteCommandBar({
         >
           {MAI_SUITE_APPS.map((app) => {
             const AppIcon = app.icon;
+            const href: string = app.href;
             const isCurrent =
-              pathname === app.href ||
-              (app.href !== "/" && pathname.startsWith(app.href));
+              pathname === href || (href !== "/" && pathname.startsWith(href));
+            const shortcutDef =
+              "shortcutId" in app && app.shortcutId
+                ? SHORTCUT_BY_ID.get(app.shortcutId)
+                : undefined;
             return (
               <CommandItem
                 className="flex items-center justify-between gap-2 rounded-xl px-3 py-2 cursor-pointer"
@@ -556,6 +596,11 @@ export function SuiteCommandBar({
                   <span className="text-[11px] text-muted-foreground truncate max-w-[180px] hidden sm:inline">
                     {app.description}
                   </span>
+                  {shortcutDef ? (
+                    <CommandShortcut>
+                      {formatShortcutKeys(shortcutDef)}
+                    </CommandShortcut>
+                  ) : null}
                   {isCurrent && (
                     <span className="rounded-full bg-primary/10 px-1.5 py-0.5 text-[10px] font-semibold text-primary">
                       Actuelle
@@ -565,6 +610,20 @@ export function SuiteCommandBar({
               </CommandItem>
             );
           })}
+          <CommandItem
+            className="flex items-center justify-between gap-2 rounded-xl px-3 py-2 cursor-pointer"
+            key="app-shortcuts-help"
+            onSelect={() => {
+              onOpenChange(false);
+              window.dispatchEvent(new CustomEvent("open-shortcuts-help"));
+            }}
+          >
+            <div className="flex items-center gap-2.5 min-w-0">
+              <KeyboardIcon className="size-4 shrink-0 text-muted-foreground" />
+              <span className="font-medium truncate">Raccourcis clavier</span>
+            </div>
+            <CommandShortcut>Ctrl+/</CommandShortcut>
+          </CommandItem>
         </CommandGroup>
       </CommandList>
     </CommandDialog>

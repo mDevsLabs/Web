@@ -1,5 +1,5 @@
 /**
- * Alias de compatibilité public maintenu pour `GET /api/models/images`.
- * Vérifié par test de contrat (`tests/unit/lot6-ticks-notifs-routes-docs.test.ts`).
+ * Alias de compatibilité public maintenu pour `GET /api/models/images`
+ * (protection proxy vérifiée par `tests/unit/models-public-contract.test.ts`).
  */
 export { GET } from "../images/route";

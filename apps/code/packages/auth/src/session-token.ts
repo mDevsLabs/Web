@@ -68,12 +68,17 @@ export function validateMaiSessionToken(value: string | undefined | null, now = 
     return { valid: false, reason: "missing_identity" }
   }
 
+  // SEC-58 : expiration obligatoire et vérifiée localement (aucun jeton sans `exp` accepté).
   let expiresAtMs: number | undefined
-  if (typeof payload.exp === "number" && Number.isFinite(payload.exp)) {
-    expiresAtMs = payload.exp * 1000
-    if (expiresAtMs <= now) {
-      return { valid: false, reason: "expired", payload, expiresAtMs }
-    }
+  if (typeof payload.exp !== "number" || !Number.isFinite(payload.exp)) {
+    return { valid: false, reason: "malformed", payload }
+  }
+  expiresAtMs = payload.exp * 1000
+  if (expiresAtMs <= now) {
+    return { valid: false, reason: "expired", payload, expiresAtMs }
+  }
+  if (payload.iss !== undefined && payload.iss !== "mai" && payload.iss !== "https://mai-officiel.vercel.app") {
+    return { valid: false, reason: "malformed", payload }
   }
 
   return { valid: true, token, payload, expiresAtMs }
@@ -129,14 +134,23 @@ export function readSessionTokenFromHandoff(options?: {
 
   if (tokenFilePath) {
     try {
+      // SEC-59 : refuser tout lien symbolique, propriétaire étranger ou permission ouverte (groupe/autres).
+      const st = fs.lstatSync(tokenFilePath)
+      if (st.isSymbolicLink() || !st.isFile()) {
+        return { valid: false, reason: "missing" }
+      }
+      if (typeof process.getuid === "function" && st.uid !== process.getuid()) {
+        return { valid: false, reason: "missing" }
+      }
+      if (process.platform !== "win32" && (st.mode & 0o077) !== 0) {
+        return { valid: false, reason: "missing" }
+      }
       const fromFile = fs.readFileSync(tokenFilePath, "utf8")
-      // Effacer le fichier de handoff à usage unique dès lecture (SEC-1).
-      if (tokenFilePath.includes("mai-handoff-")) {
-        try {
-          fs.rmSync(tokenFilePath, { force: true })
-        } catch {
-          // Suppression opportuniste
-        }
+      // Effacer systématiquement le fichier de handoff à usage unique dès lecture (SEC-59).
+      try {
+        fs.rmSync(tokenFilePath, { force: true })
+      } catch {
+        // Suppression opportuniste
       }
       const check = validateMaiSessionToken(fromFile, now)
       if (check.valid && check.token) {

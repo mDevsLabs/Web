@@ -2,6 +2,7 @@ import "server-only";
 
 import { createHash, randomBytes } from "node:crypto";
 import { and, eq, gt, isNull } from "drizzle-orm";
+import { z } from "zod";
 import { signUserToken } from "@/lib/auth/server/session";
 import {
   CLI_BROWSER_LOGIN_TTL_MS,
@@ -26,6 +27,36 @@ import {
  * (empreinte SHA-256 uniquement), et le renouvellement silencieux émet un JWT
  * standard ≤ 7 j (`signUserToken`), préservant l'invariant de sécurité Web.
  */
+
+const browserLoginPayloadSchema = z.object({
+  email: z.string(),
+  refreshToken: z.string().min(1),
+  tier: z.string(),
+  token: z.string().min(1),
+  username: z.string(),
+});
+
+function parseBrowserLoginPayload(raw: string) {
+  try {
+    const parsed = browserLoginPayloadSchema.safeParse(JSON.parse(raw));
+    return parsed.success ? parsed.data : null;
+  } catch {
+    return null;
+  }
+}
+
+/** Version de session courante du compte, `null` si le compte est introuvable. */
+async function readAccountTokenVersion(userId: string): Promise<number | null> {
+  const sql = getRawClient();
+  if (!sql) {
+    return null;
+  }
+  const rows = await sql`
+    SELECT token_version FROM users WHERE id::text = ${userId} LIMIT 1
+  `;
+  const account = rows[0] as { token_version: number | null } | undefined;
+  return account ? Number(account.token_version ?? 0) : null;
+}
 
 function hashToken(rawToken: string): string {
   return createHash("sha256").update(rawToken, "utf8").digest("hex");
@@ -54,6 +85,7 @@ export async function issueCliDeviceSession(params: {
   const refreshToken = `maicli_${randomBytes(32).toString("base64url")}`;
   const now = new Date();
   const expiresAt = new Date(now.getTime() + CLI_SESSION_TTL_MS);
+  const tokenVersion = await readAccountTokenVersion(params.userId);
 
   const [row] = await db
     .insert(cliDeviceSession)
@@ -62,6 +94,7 @@ export async function issueCliDeviceSession(params: {
       expiresAt,
       lastUsedAt: now,
       tokenHash: hashToken(refreshToken),
+      tokenVersion,
       userId: params.userId,
     })
     .returning({ id: cliDeviceSession.id });
@@ -77,6 +110,7 @@ export async function refreshCliAccessToken(rawRefreshToken: string): Promise<
   | {
       ok: true;
       token: string;
+      refreshToken: string;
       expiresAt: string;
       deviceId: string | null;
       userId: string;
@@ -104,11 +138,34 @@ export async function refreshCliAccessToken(rawRefreshToken: string): Promise<
     .where(eq(cliDeviceSession.tokenHash, hashToken(trimmed)))
     .limit(1);
 
-  if (!session || session.revokedAt) {
+  if (!session) {
     return {
       code: "session_revoked",
       message:
         "Cette session CLI a été révoquée. Reconnectez-vous avec « mai login ».",
+      ok: false,
+    };
+  }
+
+  // SEC-39 : détection de rejeu d'un ancien jeton déjà roté/révoqué —
+  // révocation immédiate de toute la famille de sessions de l'appareil/utilisateur.
+  if (session.revokedAt) {
+    await db
+      .update(cliDeviceSession)
+      .set({ revokedAt: now })
+      .where(
+        and(
+          eq(cliDeviceSession.userId, session.userId),
+          ...(session.deviceId
+            ? [eq(cliDeviceSession.deviceId, session.deviceId)]
+            : []),
+          isNull(cliDeviceSession.revokedAt)
+        )
+      );
+    return {
+      code: "session_revoked",
+      message:
+        "Rejeu de jeton CLI détecté : toutes les sessions de cet appareil ont été révoquées. Reconnectez-vous avec « mai login ».",
       ok: false,
     };
   }
@@ -176,12 +233,69 @@ export async function refreshCliAccessToken(rawRefreshToken: string): Promise<
     };
   }
 
-  // Fenêtre glissante 30 jours renouvelée en silence à l'usage (CLI-D23).
+  // S-01 : mot de passe, e-mail, pseudonyme ou forfait modifié depuis
+  // l'émission. Le jeton de rafraîchissement ne survit pas à ce changement.
+  const accountTokenVersion = Number(account.token_version ?? 0);
+  if (
+    typeof session.tokenVersion === "number" &&
+    session.tokenVersion !== accountTokenVersion
+  ) {
+    await db
+      .update(cliDeviceSession)
+      .set({ revokedAt: now })
+      .where(eq(cliDeviceSession.id, session.id));
+    return {
+      code: "session_revoked",
+      message:
+        "Votre compte a été modifié depuis cette connexion. Reconnectez-vous avec « mai login ».",
+      ok: false,
+    };
+  }
+
+  // SEC-39 : rotation atomique du jeton de refresh à chaque usage (l'ancien est révoqué).
+  const nextRefreshToken = `maicli_${randomBytes(32).toString("base64url")}`;
   const nextExpiry = new Date(now.getTime() + CLI_SESSION_TTL_MS);
-  await db
+  const rotated = await db
     .update(cliDeviceSession)
-    .set({ expiresAt: nextExpiry, lastUsedAt: now })
-    .where(eq(cliDeviceSession.id, session.id));
+    .set({ revokedAt: now, lastUsedAt: now })
+    .where(
+      and(
+        eq(cliDeviceSession.id, session.id),
+        isNull(cliDeviceSession.revokedAt)
+      )
+    )
+    .returning({ id: cliDeviceSession.id });
+
+  if (rotated.length === 0) {
+    // Course concurrente ou rejeu d'un jeton déjà utilisé : révocation de la famille.
+    await db
+      .update(cliDeviceSession)
+      .set({ revokedAt: now })
+      .where(
+        and(
+          eq(cliDeviceSession.userId, session.userId),
+          ...(session.deviceId
+            ? [eq(cliDeviceSession.deviceId, session.deviceId)]
+            : []),
+          isNull(cliDeviceSession.revokedAt)
+        )
+      );
+    return {
+      code: "session_revoked",
+      message:
+        "Conflit ou rejeu de jeton CLI détecté. Reconnectez-vous avec « mai login ».",
+      ok: false,
+    };
+  }
+
+  await db.insert(cliDeviceSession).values({
+    deviceId: session.deviceId ?? null,
+    expiresAt: nextExpiry,
+    lastUsedAt: now,
+    tokenHash: hashToken(nextRefreshToken),
+    tokenVersion: accountTokenVersion,
+    userId: session.userId,
+  });
 
   const token = await signUserToken(
     {
@@ -191,13 +305,14 @@ export async function refreshCliAccessToken(rawRefreshToken: string): Promise<
       user_id: String(account.id),
       username: account.username,
     },
-    { tokenVersion: Number(account.token_version ?? 0) }
+    { tokenVersion: accountTokenVersion }
   );
 
   return {
     deviceId: session.deviceId ?? null,
     expiresAt: nextExpiry.toISOString(),
     ok: true,
+    refreshToken: nextRefreshToken,
     token,
     userId: String(account.id),
   };
@@ -252,6 +367,24 @@ export async function revokeCliDeviceSessions(params: {
     )
     .returning({ id: cliDeviceSession.id });
   return updated.length;
+}
+
+/**
+ * Révoque toutes les sessions CLI d'un compte après une mutation sensible.
+ * Un échec est journalisé sans annuler la mutation : la comparaison de
+ * `tokenVersion` au rafraîchissement refuse de toute façon ces sessions.
+ */
+export async function revokeAllCliSessionsAfterAccountChange(
+  userId: string
+): Promise<void> {
+  try {
+    await revokeCliDeviceSessions({ userId });
+  } catch (error) {
+    console.warn(
+      "[cli-session] révocation des sessions CLI impossible:",
+      error instanceof Error ? error.message : "erreur inconnue"
+    );
+  }
 }
 
 export async function startBrowserLoginChallenge(params: {
@@ -401,6 +534,19 @@ export async function pollBrowserLoginChallenge(pollCode: string): Promise<
     return { status: "pending" };
   }
 
+  // BUG-71 : décrypter et valider la charge utile AVANT de consommer le challenge
+  // afin qu'un payload corrompu ou une erreur transitoire ne brûle pas le login.
+  const preDecrypted = decryptTunnelSecret(challenge.issuedTokenEncrypted);
+  if (!preDecrypted) {
+    console.error("[cli-session] Échec décryptage charge utile challenge.");
+    return { status: "expired" };
+  }
+  const preParsed = parseBrowserLoginPayload(preDecrypted);
+  if (!preParsed) {
+    console.error("[cli-session] Charge utile JSON de challenge invalide.");
+    return { status: "expired" };
+  }
+
   // Consommation atomique (anti-TOCTOU) : un seul poll concurrent peut
   // transitionner `approved` -> `consumed` et récupérer le jeton émis.
   const consumed = await db
@@ -430,25 +576,16 @@ export async function pollBrowserLoginChallenge(pollCode: string): Promise<
     .update(cliBrowserLoginChallenge)
     .set({ issuedTokenEncrypted: null })
     .where(eq(cliBrowserLoginChallenge.id, challenge.id))
-    .catch(() => undefined);
+    .catch((err) => {
+      console.error("[cli-session] Échec purge ciphertext résiduel:", err);
+    });
 
-  const decrypted = decryptTunnelSecret(won.issuedTokenEncrypted);
-  if (!decrypted) {
-    return { status: "expired" };
-  }
-  const parsed = JSON.parse(decrypted) as {
-    token: string;
-    refreshToken: string;
-    email: string;
-    username: string;
-    tier: string;
-  };
   return {
-    email: parsed.email,
-    refreshToken: parsed.refreshToken,
+    email: preParsed.email,
+    refreshToken: preParsed.refreshToken,
     status: "approved",
-    tier: parsed.tier,
-    token: parsed.token,
-    username: parsed.username,
+    tier: preParsed.tier,
+    token: preParsed.token,
+    username: preParsed.username,
   };
 }

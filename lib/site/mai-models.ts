@@ -55,7 +55,7 @@ export const maiModelsList: MAIModelDetail[] = [
     maxOutputTokens: 128_000,
     multimodal: true,
     name: "mAI-3-Opal",
-    releaseDate: "2026-12-21",
+    releaseDate: "2027-01",
     status: "active",
     tagline:
       "Pour les tâches complexes, le code agentique et le raisonnement de pointe (1M tokens).",
@@ -81,7 +81,7 @@ export const maiModelsList: MAIModelDetail[] = [
     maxOutputTokens: 128_000,
     multimodal: true,
     name: "mAI-3-Apex",
-    releaseDate: "2026-12-21",
+    releaseDate: "2027-01",
     status: "active",
     tagline:
       "Code agentique et raisonnement rapide au meilleur rapport qualité/prix (1M tokens).",
@@ -107,7 +107,7 @@ export const maiModelsList: MAIModelDetail[] = [
     maxOutputTokens: 128_000,
     multimodal: true,
     name: "mAI-3-Omni",
-    releaseDate: "2026-12-21",
+    releaseDate: "2027-01",
     status: "active",
     tagline:
       "Pour le quotidien, la rapidité et la réflexion légère (1M tokens, gratuit).",

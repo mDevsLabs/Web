@@ -20,10 +20,16 @@ import { HttpBody, HttpMiddleware, HttpRouter, HttpServerRequest, HttpServerResp
 import { NetAddress } from "effect/net"
 import { createServer } from "node:http"
 import { ServerAuth } from "./auth"
-import { isAllowedCorsOrigin } from "./cors"
+import { isAllowedCorsOrigin, isAllowedRequestHost } from "./cors"
 import { machinesEnabled } from "./handlers/machine"
 import { startDevicePresenceHeartbeatLoop } from "./mai-auth-routes"
-import { authorizedRequest, unauthorizedResponse } from "./middleware/authorization"
+import {
+  authorizedRequest,
+  checkAuthRateLimit,
+  recordAuthFailure,
+  resetAuthFailures,
+  unauthorizedResponse,
+} from "./middleware/authorization"
 import { etagMiddleware } from "./middleware/etag"
 import { REDACTED_URL_PARAMS, withoutParentSpan } from "./request-tracing"
 import { RemoteAccess } from "./remote-access"
@@ -128,6 +134,23 @@ export const start = Effect.fn("ServerProcess.start")(function* <E, R>(
   const password = options.password
   if (!password) return yield* Effect.fail(new Error("Missing server password"))
   const hostname = options.hostname ?? "127.0.0.1"
+  const isLoopbackBind =
+    hostname === "127.0.0.1" || hostname === "localhost" || hostname === "::1" || hostname === "[::1]"
+  // SEC-17 : refuser un bind non-loopback (0.0.0.0 / LAN) en HTTP clair sans opt-in explicite ni mot de passe fort.
+  if (!isLoopbackBind) {
+    if (!options.allowInsecureLanBind) {
+      return yield* Effect.fail(
+        new Error(
+          `Écoute réseau non-loopback (${hostname}) refusée sans terminaison TLS (SEC-17). Utilisez 127.0.0.1 ou activez explicitement allowInsecureLanBind.`,
+        ),
+      )
+    }
+    if (password.length < 16) {
+      return yield* Effect.fail(
+        new Error("Mot de passe d’au moins 16 caractères exigé pour une écoute hors loopback (SEC-17)."),
+      )
+    }
+  }
   const port = Option.fromNullishOr(options.port)
   const shutdown = yield* Latch.make()
   const status = yield* Status.make()
@@ -307,13 +330,25 @@ function dispatch(
   const auth = ServerAuth.Config.of({ password: Option.some(password), username: "mai" })
   return Effect.gen(function* () {
     const request = yield* HttpServerRequest.HttpServerRequest
+    // SEC-49 : validation stricte de l'en-tête Host (anti DNS rebinding).
+    const hostHeader = request.headers.host
+    if (hostHeader && !isAllowedRequestHost(hostHeader)) {
+      return HttpServerResponse.jsonUnsafe({ message: "En-tête Host non autorisé." }, { status: 403 })
+    }
+    const clientIp =
+      (request.headers["x-forwarded-for"] ?? "").split(",")[0]?.trim() ||
+      Option.getOrElse(request.remoteAddress, () => "local")
     const url = rawRequestURL(request.url)
     const state = yield* status.current
     const app = yield* Ref.get(application)
     const machines = yield* Ref.get(machinesFlag)
     const ready = state.type === "ready" && Option.isSome(app)
     if (request.method === "GET" && url?.pathname === "/api/info" && !ready) {
-      if (!(yield* authorizedRequest(request, auth))) return unauthorizedResponse(request)
+      if (!(yield* authorizedRequest(request, auth))) {
+        recordAuthFailure(clientIp)
+        return unauthorizedResponse(request)
+      }
+      resetAuthFailures(clientIp)
       return yield* infoResponse(status, version, urls, tmp)
     }
     const ticket =
@@ -322,17 +357,28 @@ function dispatch(
         (hasPtyConnectTicketURL(url) || hasPersistentPtyConnectTicketURL(url) || hasMcpClientTicketURL(url))) ||
         ((request.method === "GET" || request.method === "HEAD") && hasMachineFileTicketURL(url)))
     const isRemoteRelayRoute = url !== undefined && url.pathname.startsWith("/api/remote/")
-    if (
+    const needsAuthCheck =
       !(url !== undefined && isPairingConnectURL(url)) &&
       (!ready ||
         (!isRemoteRelayRoute &&
           !ticket &&
           !hasBrowserTunnelUpgrade(request) &&
           // With machines off the link's path is an unknown route, and gets this 401 like one.
-          !(isMachineLinkUpgrade(request) && (yield* machines)))) &&
-      !(yield* authorizedRequest(request, auth))
-    )
-      return unauthorizedResponse(request)
+          !(isMachineLinkUpgrade(request) && (yield* machines))))
+    if (needsAuthCheck) {
+      const rl = checkAuthRateLimit(clientIp)
+      if (!rl.allowed) {
+        return HttpServerResponse.jsonUnsafe(
+          { message: "Trop de tentatives d’authentification. Veuillez patienter." },
+          { status: 429, headers: { "retry-after": String(rl.retryAfterSec) } },
+        )
+      }
+      if (!(yield* authorizedRequest(request, auth))) {
+        recordAuthFailure(clientIp)
+        return unauthorizedResponse(request)
+      }
+      resetAuthFailures(clientIp)
+    }
     if (ready) return yield* app.value
     return unavailable(state)
   })

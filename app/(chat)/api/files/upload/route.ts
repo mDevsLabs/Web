@@ -9,6 +9,7 @@ import { errorResponse, logError } from "@/lib/api/error-response";
 import { enforceApiRateLimit } from "@/lib/api/rate-limit";
 import { resolveEffectiveUserTier } from "@/lib/chat/auth";
 import { reserveCloudUploadQuota } from "@/lib/db/queries/storage";
+import { refuserMutationCrossOrigin } from "@/lib/security/origine-confiance";
 import { decideCloudUpload } from "@/lib/storage/cloud-upload-policy";
 import { extensionForMimeType } from "@/lib/vibe/server/api/backend/upload-policy";
 
@@ -84,6 +85,10 @@ function storageUnavailableMessage(step: UploadStep | null): string {
 }
 
 export async function POST(request: Request) {
+  const crossOrigin = refuserMutationCrossOrigin(request);
+  if (crossOrigin) {
+    return crossOrigin;
+  }
   const session = await auth();
 
   if (!session) {

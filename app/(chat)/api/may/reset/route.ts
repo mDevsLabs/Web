@@ -3,6 +3,7 @@ import { BODY_LIMITS, readBoundedJsonBody } from "@/lib/api/bounded-body";
 import { errorResponse, logError } from "@/lib/api/error-response";
 import { requireMayAccess } from "@/lib/may/access";
 import { resetMayAccountData } from "@/lib/may/quota";
+import { refuserMutationCrossOrigin } from "@/lib/security/origine-confiance";
 
 const RESET_PHRASE = "RÉINITIALISER MAY";
 
@@ -16,6 +17,10 @@ const resetSchema = z.object({
  * Exige une confirmation forte (`RÉINITIALISER MAY`).
  */
 export async function POST(request: Request) {
+  const crossOrigin = refuserMutationCrossOrigin(request);
+  if (crossOrigin) {
+    return crossOrigin;
+  }
   const access = await requireMayAccess({ allowFrozenRead: true });
   if (!access.allowed) {
     return access.response;

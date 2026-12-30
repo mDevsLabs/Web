@@ -1,10 +1,10 @@
 # generate/image
 
-## POST /api/experimental/generate/image (experimental)
+## POST /api/experimental/generate/image (expérimental)
 
 Generate or edit images with an image model using the server's base configuration and return them as base64. Stateless: nothing is stored.
 
-Body:
+Corps :
 
 - `model: Model.Ref`
 - `prompt: string`
@@ -13,7 +13,7 @@ Body:
 - `aspect?: string` Aspect ratio as width:height, for example 16:9
 - `resolution?: Generate.ImageResolution`
 
-Returns: `GenerateImageResponse`
+Renvoie : `GenerateImageResponse`
 
 ## Types
 

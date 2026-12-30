@@ -4,6 +4,8 @@ import { NextResponse } from "next/server";
 import { z } from "zod";
 import { remoteDeviceExecutor } from "@/lib/agent/remote-device-executor";
 import { fetchModelsForUser } from "@/lib/ai/models.server";
+import { getModelCapabilitiesFor } from "@/lib/ai/registry";
+import { resolveReasoningEffort } from "@/lib/ai/registry/capabilities";
 import { REASONING_LEVELS } from "@/lib/ai/registry/reasoning";
 import { isModelAllowedForTier } from "@/lib/ai/registry/tiers";
 import { BODY_LIMITS, readBoundedJsonBody } from "@/lib/api/bounded-body";
@@ -30,20 +32,20 @@ const actionSchema = z.object({
   action: z.discriminatedUnion("type", [
     z.object({
       modelId: z.string().trim().min(1).max(160).optional(),
-      reasoningLevel: z.enum(REASONING_LEVELS).optional(),
+      reasoningLevel: z.enum(REASONING_LEVELS).nullable().optional(),
       text: z.string().trim().min(1).max(20_000),
       type: z.literal("message"),
     }),
     z.object({
       modelId: z.string().trim().min(1).max(160).optional(),
       name: z.string().trim().min(1).max(100),
-      reasoningLevel: z.enum(REASONING_LEVELS).optional(),
+      reasoningLevel: z.enum(REASONING_LEVELS).nullable().optional(),
       text: z.string().trim().max(10_000).default(""),
       type: z.literal("command"),
     }),
     z.object({
       modelId: z.string().trim().min(1).max(160),
-      reasoningLevel: z.enum(REASONING_LEVELS).optional(),
+      reasoningLevel: z.enum(REASONING_LEVELS).nullable().optional(),
       type: z.literal("switch_model"),
     }),
     z.object({
@@ -77,6 +79,7 @@ const actionSchema = z.object({
     }),
   ]),
   chatId: z.string().uuid(),
+  skipPersistUserMessage: z.boolean().optional(),
 });
 
 /**
@@ -171,7 +174,16 @@ export async function POST(
           status: 403,
         });
       }
-      action = { ...action, modelId: matched.id };
+      const caps = getModelCapabilitiesFor(matched.id, userModels);
+      const resolved = resolveReasoningEffort({
+        capabilities: caps,
+        preferred: action.reasoningLevel ?? undefined,
+      });
+      action = {
+        ...action,
+        modelId: matched.id,
+        reasoningLevel: resolved.effort,
+      };
     }
 
     const result = await remoteDeviceExecutor.performAction({
@@ -210,7 +222,10 @@ export async function POST(
           role: "user";
         }
       | undefined;
-    if (action.type === "message" || action.type === "command") {
+    if (
+      !parsed.data.skipPersistUserMessage &&
+      (action.type === "message" || action.type === "command")
+    ) {
       const userText =
         action.type === "message"
           ? action.text

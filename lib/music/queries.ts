@@ -1,20 +1,17 @@
 import "server-only";
 
-import { randomBytes } from "node:crypto";
-import { and, asc, desc, eq, inArray, or, sql } from "drizzle-orm";
+import { and, asc, desc, eq, gte, ilike, lte, or, sql } from "drizzle-orm";
 import { dbReady } from "@/lib/db/queries/connection";
 import {
-  type MusicPlaylistRow,
   type MusicTrackRow,
   musicFavorite,
   musicPlayHistory,
   musicPlaylist,
   musicPlaylistTrack,
   musicTrack,
+  musicUserPreference,
 } from "@/lib/db/schema";
 import {
-  mapDbTrackToDto,
-  mapLocalTrackToDto,
   mergeLocalAndDbTracks,
   trackMatchesSearchTerms,
 } from "./catalog-merge";
@@ -25,169 +22,112 @@ import {
 } from "./local-catalog";
 import { buildAutomaticMixes, buildSimilarTrackMix } from "./mix-engine";
 import {
+  ensureLocalTrackInDb,
+  hydratePlaylistsSummaries,
+  mapTrackRowToDto,
+} from "./queries/shared";
+import {
+  DEFAULT_MUSIC_HOME_LAYOUT,
   labelForMood,
   MUSIC_MOODS,
+  type MusicHomeLayoutConfig,
   type MusicHomePayload,
   type MusicMixDTO,
-  type MusicPlaylistDetailDTO,
-  type MusicPlaylistDTO,
   type MusicTrackDTO,
-  musicCoverProxyUrl,
+  normalizeMusicHomeLayout,
 } from "./types";
 
-function mapTrackRowToDto(
-  row: MusicTrackRow,
-  options: { isFavorite?: boolean; shareToken?: string } = {}
-): MusicTrackDTO {
-  const local = getLocalMusicTrackBySlug(row.slug);
-  if (local) {
-    return mapLocalTrackToDto(local, {
-      dbRow: row,
-      isFavorite: options.isFavorite,
-      shareToken: options.shareToken,
-    });
-  }
-  return mapDbTrackToDto(row, options);
-}
+export {
+  cloneSharedPlaylistForUser,
+  createUserPlaylist,
+  deleteUserPlaylist,
+  duplicatePlaylistForUser,
+  getPlaylistDetail,
+  getSharedPlaylistByToken,
+  listVisiblePlaylists,
+  transferPlaylistTracks,
+  updateUserPlaylist,
+} from "./queries/playlists";
 
-/**
- * S'assure qu'une piste issue de `public/music/` dispose d'une ligne `MusicTrack`
- * en base afin de satisfaire les clés étrangères (`MusicFavorite`,
- * `MusicPlaylistTrack`, `MusicPlayHistory`). Retourne l'ID SQL effectif.
- */
-async function ensureLocalTrackInDb(trackId: string): Promise<string> {
-  const local = getLocalMusicTrackById(trackId);
-  if (!local) {
-    return trackId;
-  }
-
-  const db = await dbReady();
-  const [existingBySlug] = await db
-    .select({ id: musicTrack.id })
-    .from(musicTrack)
-    .where(eq(musicTrack.slug, local.slug))
-    .limit(1);
-  if (existingBySlug) {
-    return existingBySlug.id;
-  }
-
-  await db
-    .insert(musicTrack)
-    .values({
-      album: local.album,
-      audioUrl: local.audioUrl,
-      bpm: local.bpm,
-      coverImageUrl: local.coverImageUrl,
-      description: local.description,
-      durationSeconds: local.durationSeconds,
-      genre: local.genre,
-      id: local.id,
-      isFeatured: local.isFeatured,
-      isPublished: true,
-      mood: local.mood,
-      slug: local.slug,
-      tags: local.tags,
-      title: local.title,
-    })
-    .onConflictDoNothing();
-
-  const [resolved] = await db
-    .select({ id: musicTrack.id })
-    .from(musicTrack)
-    .where(eq(musicTrack.slug, local.slug))
-    .limit(1);
-  return resolved?.id ?? local.id;
-}
-
-async function resolveTrackIdsForDb(
-  trackIds: readonly string[]
-): Promise<string[]> {
-  const resolved: string[] = [];
-  for (const rawId of trackIds) {
-    resolved.push(await ensureLocalTrackInDb(rawId));
-  }
-  return [...new Set(resolved)];
-}
-
-function generateMusicShareToken(): string {
-  return randomBytes(18).toString("base64url");
-}
-
-async function hydratePlaylistsSummaries(
-  rows: MusicPlaylistRow[],
-  currentUserId: string | null
-): Promise<MusicPlaylistDTO[]> {
-  if (rows.length === 0) {
-    return [];
-  }
-  const db = await dbReady();
-  const ids = rows.map((r) => r.id);
-  const items = await db
-    .select({
-      coverImageUrl: musicTrack.coverImageUrl,
-      durationSeconds: musicTrack.durationSeconds,
-      playlistId: musicPlaylistTrack.playlistId,
-      position: musicPlaylistTrack.position,
-      slug: musicTrack.slug,
-      trackId: musicTrack.id,
-    })
-    .from(musicPlaylistTrack)
-    .innerJoin(musicTrack, eq(musicPlaylistTrack.trackId, musicTrack.id))
-    .where(
-      and(
-        inArray(musicPlaylistTrack.playlistId, ids),
-        eq(musicTrack.isPublished, true)
-      )
-    )
-    .orderBy(asc(musicPlaylistTrack.position));
-
-  const statsByPlaylist = new Map<
-    string,
-    { count: number; duration: number; covers: string[] }
-  >();
-  for (const item of items) {
-    const local = getLocalMusicTrackBySlug(item.slug);
-    const effectiveDuration =
-      local?.durationSeconds ?? item.durationSeconds ?? 0;
-    const effectiveHasCover = local
-      ? local.hasCover
-      : Boolean(item.coverImageUrl);
-    const entry = statsByPlaylist.get(item.playlistId) ?? {
-      count: 0,
-      covers: [],
-      duration: 0,
-    };
-    entry.count += 1;
-    entry.duration += effectiveDuration;
-    if (effectiveHasCover && entry.covers.length < 4) {
-      entry.covers.push(musicCoverProxyUrl(item.trackId));
+export async function getMusicUserPreferences(userId: string): Promise<{
+  homeLayout: MusicHomeLayoutConfig;
+  pinnedPlaylistIds: string[];
+}> {
+  try {
+    const db = await dbReady();
+    const [row] = await db
+      .select()
+      .from(musicUserPreference)
+      .where(eq(musicUserPreference.userId, userId))
+      .limit(1);
+    if (!row) {
+      return {
+        homeLayout: DEFAULT_MUSIC_HOME_LAYOUT,
+        pinnedPlaylistIds: [],
+      };
     }
-    statsByPlaylist.set(item.playlistId, entry);
-  }
-
-  return rows.map((row) => {
-    const stats = statsByPlaylist.get(row.id) ?? {
-      count: 0,
-      covers: [],
-      duration: 0,
-    };
-    const isOwner = Boolean(currentUserId && row.userId === currentUserId);
+    const pinnedPlaylistIds = Array.isArray(row.pinnedPlaylistIds)
+      ? row.pinnedPlaylistIds.filter(
+          (id): id is string => typeof id === "string" && id.trim().length > 0
+        )
+      : [];
     return {
-      coverSrc: stats.covers[0] ?? null,
-      createdAt: row.createdAt.toISOString(),
-      description: row.description ?? null,
-      id: row.id,
-      isOfficial: row.isOfficial,
-      isOwner,
-      isPublic: row.isPublic,
-      previewCovers: stats.covers,
-      shareToken: isOwner || row.isPublic ? (row.shareToken ?? null) : null,
-      title: row.title,
-      totalDurationSeconds: stats.duration,
-      trackCount: stats.count,
-      updatedAt: row.updatedAt.toISOString(),
+      homeLayout: normalizeMusicHomeLayout(row.homeLayout),
+      pinnedPlaylistIds: [...new Set(pinnedPlaylistIds)].slice(0, 24),
     };
-  });
+  } catch (error) {
+    console.error(
+      "[mAI Music] Lecture MusicUserPreference impossible (repli défaut) :",
+      error
+    );
+    return {
+      homeLayout: DEFAULT_MUSIC_HOME_LAYOUT,
+      pinnedPlaylistIds: [],
+    };
+  }
+}
+
+export async function upsertMusicUserPreferences(params: {
+  userId: string;
+  homeLayout?: MusicHomeLayoutConfig;
+  pinnedPlaylistIds?: string[];
+}): Promise<{
+  homeLayout: MusicHomeLayoutConfig;
+  pinnedPlaylistIds: string[];
+}> {
+  const current = await getMusicUserPreferences(params.userId);
+  const nextHomeLayout =
+    params.homeLayout === undefined
+      ? current.homeLayout
+      : normalizeMusicHomeLayout(params.homeLayout);
+  const nextPinned =
+    params.pinnedPlaylistIds === undefined
+      ? current.pinnedPlaylistIds
+      : [...new Set(params.pinnedPlaylistIds)].slice(0, 24);
+
+  const db = await dbReady();
+  const now = new Date();
+  await db
+    .insert(musicUserPreference)
+    .values({
+      homeLayout: nextHomeLayout as unknown as Record<string, unknown>,
+      pinnedPlaylistIds: nextPinned,
+      updatedAt: now,
+      userId: params.userId,
+    })
+    .onConflictDoUpdate({
+      set: {
+        homeLayout: nextHomeLayout as unknown as Record<string, unknown>,
+        pinnedPlaylistIds: nextPinned,
+        updatedAt: now,
+      },
+      target: musicUserPreference.userId,
+    });
+
+  return {
+    homeLayout: nextHomeLayout,
+    pinnedPlaylistIds: nextPinned,
+  };
 }
 
 export async function getMusicHomeData(
@@ -195,39 +135,44 @@ export async function getMusicHomeData(
 ): Promise<MusicHomePayload> {
   const localTracks = listLocalMusicTracks();
   const db = await dbReady();
-  const [tracksRows, favRows, historyRows, playlistRows] = await Promise.all([
-    db
-      .select()
-      .from(musicTrack)
-      .where(eq(musicTrack.isPublished, true))
-      .orderBy(desc(musicTrack.createdAt))
-      .limit(200)
-      .catch((error) => {
-        console.error("[mAI Music] Lecture MusicTrack impossible :", error);
-        return [] as MusicTrackRow[];
-      }),
-    db
-      .select({ trackId: musicFavorite.trackId })
-      .from(musicFavorite)
-      .where(eq(musicFavorite.userId, userId)),
-    db
-      .select({
-        playedAt: musicPlayHistory.playedAt,
-        trackId: musicPlayHistory.trackId,
-      })
-      .from(musicPlayHistory)
-      .where(eq(musicPlayHistory.userId, userId))
-      .orderBy(desc(musicPlayHistory.playedAt))
-      .limit(120),
-    db
-      .select()
-      .from(musicPlaylist)
-      .where(
-        or(eq(musicPlaylist.isOfficial, true), eq(musicPlaylist.userId, userId))
-      )
-      .orderBy(desc(musicPlaylist.updatedAt))
-      .limit(80),
-  ]);
+  const [tracksRows, favRows, historyRows, playlistRows, userPrefs] =
+    await Promise.all([
+      db
+        .select()
+        .from(musicTrack)
+        .where(eq(musicTrack.isPublished, true))
+        .orderBy(desc(musicTrack.createdAt))
+        .limit(200)
+        .catch((error) => {
+          console.error("[mAI Music] Lecture MusicTrack impossible :", error);
+          return [] as MusicTrackRow[];
+        }),
+      db
+        .select({ trackId: musicFavorite.trackId })
+        .from(musicFavorite)
+        .where(eq(musicFavorite.userId, userId)),
+      db
+        .select({
+          playedAt: musicPlayHistory.playedAt,
+          trackId: musicPlayHistory.trackId,
+        })
+        .from(musicPlayHistory)
+        .where(eq(musicPlayHistory.userId, userId))
+        .orderBy(desc(musicPlayHistory.playedAt))
+        .limit(120),
+      db
+        .select()
+        .from(musicPlaylist)
+        .where(
+          or(
+            eq(musicPlaylist.isOfficial, true),
+            eq(musicPlaylist.userId, userId)
+          )
+        )
+        .orderBy(desc(musicPlaylist.updatedAt))
+        .limit(80),
+      getMusicUserPreferences(userId),
+    ]);
 
   const favSet = new Set(favRows.map((f) => f.trackId));
   const catalog = mergeLocalAndDbTracks({
@@ -290,9 +235,11 @@ export async function getMusicHomeData(
   return {
     featured: featured.length > 0 ? featured : recentAdditions.slice(0, 4),
     genres,
+    homeLayout: userPrefs.homeLayout,
     mixes,
     moods,
     officialPlaylists,
+    pinnedPlaylistIds: userPrefs.pinnedPlaylistIds,
     recentAdditions,
     recentlyPlayed,
     topTracks,
@@ -314,13 +261,54 @@ export async function searchMusicTracks(params: {
   const localTracks = listLocalMusicTracks();
   const db = await dbReady();
   const limit = Math.min(100, Math.max(1, params.limit ?? 50));
+
+  const queryTerms = (params.query ?? "").trim().split(/\s+/).filter(Boolean);
+  const genreFilter = (params.genre ?? "").trim();
+  const moodFilter = (params.mood ?? "").trim();
+
+  const whereParts = [eq(musicTrack.isPublished, true)];
+  if (genreFilter) {
+    whereParts.push(ilike(musicTrack.genre, genreFilter));
+  }
+  if (moodFilter) {
+    whereParts.push(ilike(musicTrack.mood, moodFilter));
+  }
+  if (params.minBpm !== undefined) {
+    whereParts.push(gte(musicTrack.bpm, params.minBpm));
+  }
+  if (params.maxBpm !== undefined) {
+    whereParts.push(lte(musicTrack.bpm, params.maxBpm));
+  }
+  for (const term of queryTerms.slice(0, 6)) {
+    const pat = `%${term}%`;
+    const termCondition = or(
+      ilike(musicTrack.title, pat),
+      ilike(musicTrack.description, pat),
+      ilike(musicTrack.genre, pat),
+      ilike(musicTrack.mood, pat),
+      ilike(musicTrack.album, pat)
+    );
+    if (termCondition) {
+      whereParts.push(termCondition);
+    }
+  }
+
+  const orderByClause =
+    params.sort === "popular"
+      ? desc(musicTrack.playCount)
+      : params.sort === "title"
+        ? asc(musicTrack.title)
+        : params.sort === "bpm"
+          ? desc(musicTrack.bpm)
+          : desc(musicTrack.createdAt);
+
   const [rows, favRows] = await Promise.all([
     db
       .select()
       .from(musicTrack)
-      .where(eq(musicTrack.isPublished, true))
-      .orderBy(desc(musicTrack.createdAt))
-      .limit(300)
+      .where(and(...whereParts))
+      .orderBy(orderByClause)
+      .limit(limit)
       .catch((error) => {
         console.error("[mAI Music] Recherche MusicTrack impossible :", error);
         return [] as MusicTrackRow[];
@@ -331,21 +319,14 @@ export async function searchMusicTracks(params: {
       .where(eq(musicFavorite.userId, params.userId)),
   ]);
   const favSet = new Set(favRows.map((f) => f.trackId));
-  const catalog = mergeLocalAndDbTracks({
-    dbRows: rows,
-    favoriteIds: favSet,
-    localTracks,
-  });
+  const genreFilterLower = genreFilter.toLowerCase();
+  const moodFilterLower = moodFilter.toLowerCase();
 
-  const queryTerms = (params.query ?? "").trim().split(/\s+/).filter(Boolean);
-  const genreFilter = (params.genre ?? "").trim().toLowerCase();
-  const moodFilter = (params.mood ?? "").trim().toLowerCase();
-
-  let filtered = catalog.filter((track) => {
-    if (genreFilter && track.genre.toLowerCase() !== genreFilter) {
+  const matchingLocalTracks = localTracks.filter((track) => {
+    if (genreFilterLower && track.genre.toLowerCase() !== genreFilterLower) {
       return false;
     }
-    if (moodFilter && track.mood.toLowerCase() !== moodFilter) {
+    if (moodFilterLower && track.mood.toLowerCase() !== moodFilterLower) {
       return false;
     }
     if (
@@ -361,6 +342,12 @@ export async function searchMusicTracks(params: {
       return false;
     }
     return trackMatchesSearchTerms(track, queryTerms);
+  });
+
+  let filtered = mergeLocalAndDbTracks({
+    dbRows: rows,
+    favoriteIds: favSet,
+    localTracks: matchingLocalTracks,
   });
 
   if (params.sort === "popular") {
@@ -501,341 +488,6 @@ export async function setMusicTrackFavorite(params: {
   return true;
 }
 
-export async function listVisiblePlaylists(
-  userId: string
-): Promise<MusicPlaylistDTO[]> {
-  const db = await dbReady();
-  const rows = await db
-    .select()
-    .from(musicPlaylist)
-    .where(
-      or(eq(musicPlaylist.userId, userId), eq(musicPlaylist.isOfficial, true))
-    )
-    .orderBy(desc(musicPlaylist.updatedAt))
-    .limit(100);
-  return hydratePlaylistsSummaries(rows, userId);
-}
-
-export async function createUserPlaylist(params: {
-  userId: string;
-  title: string;
-  description?: string | null;
-  isPublic?: boolean;
-  trackIds?: string[];
-}): Promise<MusicPlaylistDetailDTO> {
-  const db = await dbReady();
-  const isPublic = Boolean(params.isPublic);
-  const [created] = await db
-    .insert(musicPlaylist)
-    .values({
-      description: params.description?.trim() || null,
-      isOfficial: false,
-      isPublic,
-      shareToken: isPublic ? generateMusicShareToken() : null,
-      title: params.title.trim().slice(0, 120),
-      userId: params.userId,
-    })
-    .returning();
-
-  if (params.trackIds && params.trackIds.length > 0) {
-    const normalizedIds = await resolveTrackIdsForDb(
-      params.trackIds.slice(0, 100)
-    );
-    const validTracks = await db
-      .select({ id: musicTrack.id })
-      .from(musicTrack)
-      .where(
-        and(
-          inArray(musicTrack.id, normalizedIds),
-          eq(musicTrack.isPublished, true)
-        )
-      );
-    const validIds = new Set(validTracks.map((t) => t.id));
-    const ordered = normalizedIds.filter((id) => validIds.has(id));
-    if (ordered.length > 0) {
-      await db
-        .insert(musicPlaylistTrack)
-        .values(
-          ordered.map((trackId, index) => ({
-            addedByUserId: params.userId,
-            playlistId: created.id,
-            position: index,
-            trackId,
-          }))
-        )
-        .onConflictDoNothing({
-          target: [musicPlaylistTrack.playlistId, musicPlaylistTrack.trackId],
-        });
-    }
-  }
-
-  const detail = await getPlaylistDetail(created.id, params.userId);
-  if (!detail) {
-    throw new Error("Playlist créée introuvable.");
-  }
-  return detail;
-}
-
-export async function getPlaylistDetail(
-  playlistId: string,
-  userId: string
-): Promise<MusicPlaylistDetailDTO | null> {
-  const db = await dbReady();
-  const [row] = await db
-    .select()
-    .from(musicPlaylist)
-    .where(eq(musicPlaylist.id, playlistId))
-    .limit(1);
-  if (!row) {
-    return null;
-  }
-  const canRead = row.userId === userId || row.isOfficial || row.isPublic;
-  if (!canRead) {
-    return null;
-  }
-
-  const [summaryList, trackRows, favRows] = await Promise.all([
-    hydratePlaylistsSummaries([row], userId),
-    db
-      .select({
-        position: musicPlaylistTrack.position,
-        track: musicTrack,
-      })
-      .from(musicPlaylistTrack)
-      .innerJoin(musicTrack, eq(musicPlaylistTrack.trackId, musicTrack.id))
-      .where(
-        and(
-          eq(musicPlaylistTrack.playlistId, row.id),
-          eq(musicTrack.isPublished, true)
-        )
-      )
-      .orderBy(asc(musicPlaylistTrack.position)),
-    db
-      .select({ trackId: musicFavorite.trackId })
-      .from(musicFavorite)
-      .where(eq(musicFavorite.userId, userId)),
-  ]);
-  const favSet = new Set(favRows.map((f) => f.trackId));
-  return {
-    ...summaryList[0],
-    tracks: trackRows.map((item) =>
-      mapTrackRowToDto(item.track, { isFavorite: favSet.has(item.track.id) })
-    ),
-  };
-}
-
-export async function updateUserPlaylist(params: {
-  userId: string;
-  playlistId: string;
-  title?: string;
-  description?: string | null;
-  isPublic?: boolean;
-  regenerateShareToken?: boolean;
-  addTrackId?: string;
-  addTrackIds?: string[];
-  removeTrackId?: string;
-  removeTrackIds?: string[];
-  orderedTrackIds?: string[];
-}): Promise<MusicPlaylistDetailDTO | null> {
-  const db = await dbReady();
-  const [existing] = await db
-    .select()
-    .from(musicPlaylist)
-    .where(
-      and(
-        eq(musicPlaylist.id, params.playlistId),
-        eq(musicPlaylist.userId, params.userId)
-      )
-    )
-    .limit(1);
-  if (!existing) {
-    return null;
-  }
-
-  const nextIsPublic =
-    params.isPublic === undefined ? existing.isPublic : params.isPublic;
-  let nextShareToken = existing.shareToken;
-  if (!nextIsPublic) {
-    nextShareToken = null;
-  } else if (params.regenerateShareToken || !nextShareToken) {
-    nextShareToken = generateMusicShareToken();
-  }
-
-  await db
-    .update(musicPlaylist)
-    .set({
-      description:
-        params.description === undefined
-          ? existing.description
-          : params.description?.trim() || null,
-      isPublic: nextIsPublic,
-      shareToken: nextShareToken,
-      title:
-        params.title === undefined
-          ? existing.title
-          : params.title.trim().slice(0, 120) || existing.title,
-      updatedAt: new Date(),
-    })
-    .where(eq(musicPlaylist.id, existing.id));
-
-  const idsToAdd = [
-    ...(params.addTrackId ? [params.addTrackId] : []),
-    ...(params.addTrackIds ?? []),
-  ].filter((id, idx, arr) => Boolean(id) && arr.indexOf(id) === idx);
-
-  if (idsToAdd.length > 0) {
-    const normalizedAdds = await resolveTrackIdsForDb(idsToAdd.slice(0, 100));
-    const validTracks = await db
-      .select({ id: musicTrack.id })
-      .from(musicTrack)
-      .where(
-        and(
-          inArray(musicTrack.id, normalizedAdds),
-          eq(musicTrack.isPublished, true)
-        )
-      );
-    const validSet = new Set(validTracks.map((t) => t.id));
-    const orderedAdds = normalizedAdds.filter((id) => validSet.has(id));
-    if (orderedAdds.length > 0) {
-      const existingTracks = await db
-        .select({ position: musicPlaylistTrack.position })
-        .from(musicPlaylistTrack)
-        .where(eq(musicPlaylistTrack.playlistId, existing.id));
-      const maxPos = existingTracks.reduce(
-        (max, row) => Math.max(max, row.position),
-        -1
-      );
-      await db
-        .insert(musicPlaylistTrack)
-        .values(
-          orderedAdds.map((trackId, index) => ({
-            addedByUserId: params.userId,
-            playlistId: existing.id,
-            position: maxPos + 1 + index,
-            trackId,
-          }))
-        )
-        .onConflictDoNothing({
-          target: [musicPlaylistTrack.playlistId, musicPlaylistTrack.trackId],
-        });
-    }
-  }
-
-  const idsToRemove = [
-    ...(params.removeTrackId ? [params.removeTrackId] : []),
-    ...(params.removeTrackIds ?? []),
-  ].filter((id, idx, arr) => Boolean(id) && arr.indexOf(id) === idx);
-
-  if (idsToRemove.length > 0) {
-    await db
-      .delete(musicPlaylistTrack)
-      .where(
-        and(
-          eq(musicPlaylistTrack.playlistId, existing.id),
-          inArray(musicPlaylistTrack.trackId, idsToRemove.slice(0, 100))
-        )
-      );
-  }
-
-  if (params.orderedTrackIds && params.orderedTrackIds.length > 0) {
-    await Promise.all(
-      params.orderedTrackIds.map((trackId, index) =>
-        db
-          .update(musicPlaylistTrack)
-          .set({ position: index })
-          .where(
-            and(
-              eq(musicPlaylistTrack.playlistId, existing.id),
-              eq(musicPlaylistTrack.trackId, trackId)
-            )
-          )
-      )
-    );
-  }
-
-  return getPlaylistDetail(existing.id, params.userId);
-}
-
-export async function deleteUserPlaylist(
-  playlistId: string,
-  userId: string
-): Promise<boolean> {
-  const db = await dbReady();
-  const deleted = await db
-    .delete(musicPlaylist)
-    .where(
-      and(
-        eq(musicPlaylist.id, playlistId),
-        eq(musicPlaylist.userId, userId),
-        eq(musicPlaylist.isOfficial, false)
-      )
-    )
-    .returning({ id: musicPlaylist.id });
-  return deleted.length > 0;
-}
-
-export async function getSharedPlaylistByToken(
-  shareToken: string
-): Promise<MusicPlaylistDetailDTO | null> {
-  const db = await dbReady();
-  const [row] = await db
-    .select()
-    .from(musicPlaylist)
-    .where(
-      and(
-        eq(musicPlaylist.shareToken, shareToken),
-        eq(musicPlaylist.isPublic, true)
-      )
-    )
-    .limit(1);
-  if (!row) {
-    return null;
-  }
-
-  const [summaryList, trackRows] = await Promise.all([
-    hydratePlaylistsSummaries([row], null),
-    db
-      .select({
-        position: musicPlaylistTrack.position,
-        track: musicTrack,
-      })
-      .from(musicPlaylistTrack)
-      .innerJoin(musicTrack, eq(musicPlaylistTrack.trackId, musicTrack.id))
-      .where(
-        and(
-          eq(musicPlaylistTrack.playlistId, row.id),
-          eq(musicTrack.isPublished, true)
-        )
-      )
-      .orderBy(asc(musicPlaylistTrack.position)),
-  ]);
-
-  return {
-    ...summaryList[0],
-    shareToken,
-    tracks: trackRows.map((item) =>
-      mapTrackRowToDto(item.track, { shareToken })
-    ),
-  };
-}
-
-export async function cloneSharedPlaylistForUser(params: {
-  shareToken: string;
-  userId: string;
-}): Promise<MusicPlaylistDetailDTO | null> {
-  const shared = await getSharedPlaylistByToken(params.shareToken);
-  if (!shared) {
-    return null;
-  }
-  return createUserPlaylist({
-    description: shared.description,
-    isPublic: false,
-    title: `${shared.title} (copie)`.slice(0, 120),
-    trackIds: shared.tracks.map((t) => t.id),
-    userId: params.userId,
-  });
-}
-
 export async function getMusicTrackMediaSources(params: {
   trackId: string;
   shareToken?: string | null;
@@ -903,8 +555,6 @@ export async function getMusicTrackMediaSources(params: {
     return prioritizedSources;
   }
 
-  // Visiteur non connecté : autorisé uniquement via un jeton de partage public
-  // valide contenant effectivement cette piste.
   if (!params.shareToken || !row) {
     return null;
   }

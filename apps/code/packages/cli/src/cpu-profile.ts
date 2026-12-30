@@ -53,7 +53,7 @@ function run<A, E, R>(file: string, effect: Effect.Effect<A, E, R>) {
           }),
       ).pipe(
         Effect.andThen(Effect.logInfo("CPU profile written", { path: target })),
-        Effect.catchCause((cause) => Effect.logError("Failed to write CPU profile", { path: target, cause })),
+        Effect.catchCause((cause) => Effect.logError("Échec de l'écriture du profil CPU", { path: target, cause })),
       ),
   )
 }

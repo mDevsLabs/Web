@@ -71,6 +71,7 @@ export const CommentSection: React.FC<CommentSectionProps> = ({ postId }) => {
   const [loadError, setLoadError] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [likedIds, setLikedIds] = useState<Set<string>>(new Set());
+  const likeCommentInFlightRef = useRef<Set<string>>(new Set());
   const [burstMap, setBurstMap] = useState<Record<string, number>>({});
   const { play: playMotion, animationsEnabled } = useMotionPrefs();
   // Traduction DeepL par commentaire (repli mAI côté serveur)
@@ -300,6 +301,11 @@ export const CommentSection: React.FC<CommentSectionProps> = ({ postId }) => {
       return;
     }
     const id = String(cm.id);
+    // BUG-55 : empêcher les toggles concurrents sur le même commentaire.
+    if (likeCommentInFlightRef.current.has(id)) {
+      return;
+    }
+    likeCommentInFlightRef.current.add(id);
     const wasLiked = likedIds.has(id);
     if (wasLiked) {
       playMotion("unlike");
@@ -357,6 +363,8 @@ export const CommentSection: React.FC<CommentSectionProps> = ({ postId }) => {
             : c
         )
       );
+    } finally {
+      likeCommentInFlightRef.current.delete(id);
     }
   };
 

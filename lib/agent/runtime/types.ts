@@ -34,8 +34,10 @@ export type AgentStreamParams = {
   /** Réservation atomique du quota hebdomadaire (C-19). */
   quotaReservation?: {
     markCommitted: () => void;
+    markUnreconciled?: () => void;
     release: () => Promise<void>;
     reservedTokens: number;
+    weekStart?: string;
   };
   // Niveau réellement transmis au fournisseur. `null` quand le sélecteur est
   // coupé ou que le modèle n'expose aucun niveau contrôlable : dans ce cas on

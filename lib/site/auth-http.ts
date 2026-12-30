@@ -10,16 +10,14 @@ import {
 } from "@/lib/auth/otp-challenge";
 import type { AuthActionResult } from "@/lib/auth/server-auth";
 import { isProductionEnvironment } from "@/lib/constants";
+import { origineConfiance } from "@/lib/security/origine-confiance-pure";
 
+/**
+ * Vérification stricte de même origine (schéma + hôte + port + `sec-fetch-site`).
+ * Fail-closed si `Origin` est absent sans `sec-fetch-site: same-origin|none`.
+ */
 export function isSameOriginRequest(request: Request): boolean {
-  const origin = request.headers.get("origin");
-  if (!origin) return true;
-  const host = request.headers.get("host") ?? "";
-  try {
-    return new URL(origin).host === host;
-  } catch {
-    return false;
-  }
+  return origineConfiance(request);
 }
 
 export async function readAuthJsonBody<T>(

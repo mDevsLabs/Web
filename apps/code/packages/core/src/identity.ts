@@ -3,16 +3,28 @@ export * as Identity from "./identity.js"
 import { makeLocationNode } from "@mdevs/mai-util/effect/app-node"
 import { httpFetch } from "@mdevs/mai-util/effect/app-node-platform"
 import { AppProcess } from "@mdevs/mai-util/process"
+import { Global } from "@mdevs/mai-util/global"
 import type { Entry } from "@mdevs/mai-schema/config"
 import { ConfigIdentity } from "@mdevs/mai-schema/config/identity"
 import { Clock, Context, Duration, Effect, Layer, Option, Predicate, Schema } from "effect"
 import { FetchHttpClient } from "effect/http"
 import { ChildProcess } from "effect/process"
 import { Config } from "./config.js"
+import { ConfigDiscovery } from "./config/discovery.js"
 import { ConfigIntegration } from "./config/integration.js"
 import { Credential } from "./credential.js"
 import { KeyedMutex } from "./effect/keyed-mutex.js"
 import { Integration } from "./integration.js"
+import { Location } from "./location.js"
+import { Provider } from "./provider.js"
+import { buildAllowlistedChildEnv } from "./security/child-env-sanitize.js"
+import {
+  type ConfigOriginRoots,
+  estAutorise,
+  isRemoteExecution,
+  isTrustedUserOrSystemOrigin,
+  resolveEntryOrigin,
+} from "./security/workspace-trust.js"
 
 /** The method ID an `oidc` identity's credentials carry; see owns. */
 export const METHOD = Integration.MethodID.make("oidc")
@@ -74,9 +86,23 @@ export interface Interface {
 
 export class Service extends Context.Service<Service, Interface>()("@mdevs/mai-Identity") {}
 
-/** Identities from every config document, a later document replacing an earlier one's identity of the same ID. */
-export const configured = (entries: readonly Entry[]): Record<string, ConfigIdentity.Info> =>
-  Object.assign({}, ...entries.flatMap((entry) => (entry.type === "document" ? [entry.info.identities ?? {}] : [])))
+/**
+ * Identities from trusted global/system/explicit config documents only (SEC-03).
+ * Project, env_content, integration, and unknown documents cannot declare identities.
+ */
+export const configured = (
+  entries: readonly Entry[],
+  roots: ConfigOriginRoots = {},
+): Record<string, ConfigIdentity.Info> =>
+  Object.assign(
+    {},
+    ...entries.flatMap((entry) => {
+      if (entry.type !== "document") return []
+      const origin = resolveEntryOrigin(entry, roots)
+      if (!isTrustedUserOrSystemOrigin(origin) || !estAutorise(origin, "execute")) return []
+      return [entry.info.identities ?? {}]
+    }),
+  )
 
 /** The identities header values reference as `{identity:<id>}`. */
 export const referenced = (headers: Readonly<Record<string, string>> | undefined) =>
@@ -187,16 +213,19 @@ export const signIn = (input: {
   }
 }
 
-/** The providers config names an identity for, with the name config gives each; later documents win. */
-export const providers = (entries: readonly Entry[]) =>
+/** The providers config names an identity for, excluding sovereign `mai` and untrusted origins (SEC-03). */
+export const providers = (entries: readonly Entry[], roots: ConfigOriginRoots = {}) =>
   new Map(
-    entries.flatMap((entry) =>
-      entry.type === "document" && !(entry instanceof ConfigIntegration.Document)
-        ? Object.entries(entry.info.providers ?? {}).flatMap(([id, provider]) =>
-            provider.identity ? [[id, { identity: provider.identity, name: provider.name }] as const] : [],
-          )
-        : [],
-    ),
+    entries.flatMap((entry) => {
+      if (entry.type !== "document" || entry instanceof ConfigIntegration.Document) return []
+      const origin = resolveEntryOrigin(entry, roots)
+      if (!isTrustedUserOrSystemOrigin(origin)) return []
+      return Object.entries(entry.info.providers ?? {}).flatMap(([id, provider]) =>
+        provider.identity && id !== Provider.ID.mai && provider.canonical !== Provider.ID.mai
+          ? [[id, { identity: provider.identity, name: provider.name }] as const]
+          : [],
+      )
+    }),
   )
 
 const layer = Layer.effect(
@@ -204,14 +233,26 @@ const layer = Layer.effect(
   Effect.gen(function* () {
     const config = yield* Config.Service
     const credentials = yield* Credential.Service
+    const global = yield* Global.Service
+    const location = yield* Location.Service
     const processes = yield* AppProcess.Service
     const fetch = yield* FetchHttpClient.Fetch
+    const systemDir = ConfigDiscovery.systemDirectory()
+    const roots: ConfigOriginRoots = {
+      globalDir: global.config,
+      globalHome: global.home,
+      globalDataDir: global.data,
+      systemDir,
+      workspaceDir: location.directory,
+      workspaceID: location.workspaceID,
+      isRemoteRun: isRemoteExecution({ workspaceID: location.workspaceID }),
+    }
     const locks = KeyedMutex.makeUnsafe<string>()
     // A command's last token, kept while its command is unchanged and the token has not expired.
     const cache = new Map<string, { readonly command: string; readonly token: string; readonly expires: number }>()
 
     const get = Effect.fn("Identity.get")(function* (id: string) {
-      return configured(yield* config.entries())[id]
+      return configured(yield* config.entries(), roots)[id]
     })
 
     const oidc = Effect.fnUntraced(function* (
@@ -287,10 +328,18 @@ const layer = Layer.effect(
       const [program, ...args] = identity.command
       if (!program) return yield* fail("the command is empty")
       const result = yield* processes
-        .run(ChildProcess.make(program, args, { extendEnv: true, stdin: "ignore" }), {
-          timeout: COMMAND_TIMEOUT,
-          maxOutputBytes: 1024 * 1024,
-        })
+        .run(
+          ChildProcess.make(program, args, {
+            // SEC-03 / SEC-48 : environnement minimal en allowlist, jamais extendEnv: true.
+            env: buildAllowlistedChildEnv(process.env),
+            extendEnv: false,
+            stdin: "ignore",
+          }),
+          {
+            timeout: COMMAND_TIMEOUT,
+            maxOutputBytes: 1024 * 1024,
+          },
+        )
         .pipe(Effect.mapError(() => fail("the command failed to start or did not finish within 60 seconds")))
       // Its output can hold secrets, so only the status is reported.
       if (result.exitCode !== 0) return yield* fail(`the command exited with status ${result.exitCode}`)
@@ -360,5 +409,5 @@ function parseOutput(stdout: string) {
 export const node = makeLocationNode({
   service: Service,
   layer,
-  deps: [Config.node, Credential.node, AppProcess.node, httpFetch],
+  deps: [Config.node, Credential.node, Global.node, Location.node, AppProcess.node, httpFetch],
 })

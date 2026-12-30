@@ -9,6 +9,7 @@ import { makeLocationNode } from "@mdevs/mai-util/effect/app-node"
 import { LayerNode } from "@mdevs/mai-util/effect/layer-node"
 import { Bus } from "@mdevs/mai-core/bus"
 import { FSUtil } from "@mdevs/mai-util/fs-util"
+import { Global } from "@mdevs/mai-util/global"
 import { LocationWatcher } from "@mdevs/mai-core/filesystem/location-watcher"
 import { LocationWatcherPolicy } from "@mdevs/mai-core/filesystem/location-watcher-policy"
 import { Watcher } from "@mdevs/mai-core/filesystem/watcher"
@@ -20,6 +21,7 @@ import { PluginSupervisor } from "@mdevs/mai-core/plugin/supervisor"
 import { AbsolutePath } from "@mdevs/mai-core/schema"
 import { ConfigObservers } from "@mdevs/mai-core/config/plugin/observers"
 import { initRepo } from "../fixture/git"
+import { tempGlobalLayer } from "../fixture/global"
 import { location } from "../fixture/location"
 import { tmpdir } from "../fixture/tmpdir"
 import { testEffect } from "../lib/effect"
@@ -871,9 +873,18 @@ function provide(
     Location.Service.of(location({ directory: AbsolutePath.make(directory) }, { vcs })),
   )
   const built = AppNodeBuilder.build(
-    LayerNode.group([PluginSupervisor.node, LocationWatcher.node, LocationWatcherPolicy.node, Bus.node, Config.node]),
+    LayerNode.group([
+      PluginSupervisor.node,
+      Location.node,
+      LocationWatcher.node,
+      LocationWatcherPolicy.node,
+      Bus.node,
+      Config.node,
+      Global.node,
+    ]),
     [
       Config.node.replace(config),
+      Global.node.replace(tempGlobalLayer),
       Location.node.replace(locationLayer),
       plugins ?? PluginSupervisor.node.replace(Layer.empty),
       ...(watcher ? ([Watcher.node.replace(watcher)] as const) : []),

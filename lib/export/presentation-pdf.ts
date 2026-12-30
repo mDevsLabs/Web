@@ -1,6 +1,7 @@
 import "server-only";
 
 import { segmentMarkdownToSlides } from "@/lib/export/presentation-slides";
+import { isCloudflareRuntime } from "@/lib/runtime/platform";
 
 /**
  * Rendu PDF paysage 16:9 (`960 × 540 pt`) d'une Page mAI segmentée en
@@ -25,6 +26,11 @@ export async function markdownToPresentationPdf(
   markdown: string,
   title = "Présentation"
 ): Promise<Uint8Array> {
+  if (isCloudflareRuntime()) {
+    throw new Error(
+      "L'export PDF de présentation n'est pas disponible sur cet environnement Cloudflare Workers."
+    );
+  }
   const slides = segmentMarkdownToSlides(markdown, title);
   const { default: PDFDocument } = await import("pdfkit");
 

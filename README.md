@@ -31,8 +31,9 @@ passent par ses propres commandes (`pnpm check:code`, `pnpm typecheck:code`).
 
 ## Démarrer
 
-Prérequis : Node.js **24.22.3** (épinglé dans `.nvmrc`) et pnpm **10**
-(`packageManager: pnpm@10.32.1`). pnpm exécute les scripts avec cette version
+Prérequis : Node.js **24.22.3** (épinglé dans `.nvmrc`), pnpm **10**
+(`packageManager: pnpm@10.34.10`) et **Bun 1.4.4+** (exigé par `pnpm admin` et
+`pnpm build:code`). pnpm exécute les scripts avec cette version
 (`useNodeVersion` dans `pnpm-workspace.yaml`) et la télécharge si besoin ;
 `nvm use`, `fnm use` ou `mise` lisent aussi `.nvmrc`.
 

@@ -40,6 +40,8 @@ import {
 import { useMedia } from "../../context/media"
 import { useData } from "../../context/data"
 import { useArgs } from "../../context/args"
+import { typedSkillMentions } from "../../prompt/mention"
+import { Skill } from "@mdevs/mai-schema/skill"
 import { type KeymapCommand } from "../../context/keymap"
 import type { SessionInbox } from "@mdevs/mai-schema/session-inbox"
 import { promptAttachmentLabel } from "../../prompt/attachment"
@@ -181,9 +183,9 @@ export function createPromptSubmitAndPaste(ctx: {
       void promptModelWarning()
       return false
     }
-    const agent = local.agent.current()
+    const agent = local.agent.current(props.sessionID)
     if (!agent) return false
-    const selection = local.model.selection()
+    const selection = local.model.selection(props.sessionID)
     if (!selection) {
       void promptModelWarning()
       return false
@@ -205,7 +207,20 @@ export function createPromptSubmitAndPaste(ctx: {
     // (which may have absorbed mid-flight typing). Failure paths restore the
     // snapshot unless the user has started typing something new.
     const currentMode = store.mode
-    const entry = { ...store.prompt, mode: currentMode }
+    // Une compétence saisie sous la forme `@skill-id` s’attache aussi sans passer par la liste.
+    const typedSkills =
+      currentMode === "shell"
+        ? []
+        : typedSkillMentions(
+            store.prompt,
+            (data.location.skill.list(currentLocation.ref) ?? []).map((skill) => skill.id),
+            renderer.widthMethod,
+          ).map((skill) => ({ id: Skill.ID.make(skill.id), mention: skill.mention }))
+    const entry = {
+      ...store.prompt,
+      skills: typedSkills.length ? [...(store.prompt.skills ?? []), ...typedSkills] : store.prompt.skills,
+      mode: currentMode,
+    }
     if (trimmed) {
       resetComposer()
       props.onSubmit?.()
@@ -276,7 +291,9 @@ export function createPromptSubmitAndPaste(ctx: {
         }),
         recover: (error) => {
           toast.show({
-            title: data.session.get(created.id) ? "Failed to set up session" : "Creating a session failed",
+            title: data.session.get(created.id)
+              ? "Échec de la préparation de la session"
+              : "Échec de la création de la session",
             message: errorMessage(error),
             variant: "error",
           })
@@ -312,7 +329,7 @@ export function createPromptSubmitAndPaste(ctx: {
       const cancelCommit = local.model.trackSessionCommit(target, model, agent.id)
       return client.api.session.switchModel({ sessionID: target, model }).catch((error) => {
         cancelCommit()
-        throw new Error(`Failed to switch model: ${errorMessage(error)}`, { cause: error })
+        throw new Error(`Échec du changement de modèle : ${errorMessage(error)}`, { cause: error })
       })
     }
     const commitSelection = async () => {
@@ -322,7 +339,7 @@ export function createPromptSubmitAndPaste(ctx: {
     if (!trimmed) {
       // Blank Enter in an existing session commits the composer's agent and
       // model selection, then hands off to the route (queued prompt promotion).
-      await attempt("Failed to prepare session", async () => {
+      await attempt("Échec de la préparation de la session", async () => {
         await commitSelection()
         await props.onEmptySubmit?.()
       })
@@ -337,14 +354,14 @@ export function createPromptSubmitAndPaste(ctx: {
       : undefined
     if (kept?.unreadable.length)
       toast.show({
-        message: `Could not read ${kept.unreadable.join(", ")} again, so the prompt was sent without ${kept.unreadable.length === 1 ? "it" : "them"}`,
+        message: `Impossible de relire ${kept.unreadable.join(", ")}, le prompt a donc été envoyé sans ${kept.unreadable.length === 1 ? "lui" : "eux"}`,
         variant: "warning",
       })
     if (currentMode === "shell") {
       move.startSubmit()
       const send = () => client.api.session.shell({ sessionID: target, command: inputText })
       void (newSession ? newSession.gate.then(send) : send()).catch((error) =>
-        newSession ? newSession.recover(error) : fail("Failed to run shell command", error),
+        newSession ? newSession.recover(error) : fail("Échec de l'exécution de la commande shell", error),
       )
       setStore("mode", "normal")
     } else if (slashHead && isCommand) {
@@ -363,17 +380,19 @@ export function createPromptSubmitAndPaste(ctx: {
         })
       }
       void (newSession ? newSession.gate.then(send) : send()).catch((error) =>
-        newSession ? newSession.recover(error) : fail("Failed to run command", error),
+        newSession ? newSession.recover(error) : fail("Échec de l'exécution de la commande", error),
       )
     } else {
       move.startSubmit()
-      if (!(await attempt("Failed to prepare session", prepareAgent))) return true
+      if (!(await attempt("Échec de la préparation de la session", prepareAgent))) return true
       // Revert must settle before optimistic admission: its committed echo
       // splices every local row at or after the boundary, which would include
       // a freshly admitted prompt.
       if (
         session?.revert &&
-        !(await attempt("Failed to commit revert", () => client.api.session.revert.commit({ sessionID: target })))
+        !(await attempt("Échec de la validation du retour en arrière", () =>
+          client.api.session.revert.commit({ sessionID: target }),
+        ))
       )
         return false
       if (pendingEditorSelection) {

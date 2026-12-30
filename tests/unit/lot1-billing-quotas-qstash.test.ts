@@ -114,9 +114,11 @@ describe("Lot 1 — C-01 : Planning (modèle retiré, tier abaissé, quota illis
       getPluginInstallationsByUserId: vi.fn(async () => []),
       getSkillById: vi.fn(async () => null),
       getWeeklyAiTokenUsage,
-      recordTokenUsage: vi.fn(async () => undefined),
+      recordTokenUsage: vi.fn(async () => ({ ok: true as const })),
       releaseScheduledMessageClaim,
+      releaseWeeklyTokenUsage: vi.fn(async () => undefined),
       rescheduleRecurringMessage: vi.fn(async () => undefined),
+      reserveWeeklyTokenUsage: vi.fn(async () => ({ allowed: null })),
       saveChat: vi.fn(async () => undefined),
       saveMessages: vi.fn(async () => undefined),
       setScheduledMessageStatus: vi.fn(async () => undefined),
@@ -190,6 +192,16 @@ describe("Lot 1 — C-01 : Planning (modèle retiré, tier abaissé, quota illis
     vi.doMock("@/lib/db/users", () => ({
       getPersistedTier: vi.fn(async () => ({ ok: true, tier: "free" })),
     }));
+    vi.doMock("@/lib/db/queries/chats", () => ({
+      getWeeklyAiTokenUsage: vi.fn(async () => 0),
+      releaseWeeklyTokenUsage: vi.fn(async () => undefined),
+      reserveWeeklyTokenUsage: vi.fn(async () => ({
+        allowed: true as const,
+        reservedTokens: 8192,
+        used: 8192,
+        weekStart: "2026-12-07",
+      })),
+    }));
     vi.doMock("@/lib/db/queries", () => ({
       claimScheduledMessage: vi.fn(async () => ({
         agentId: null,
@@ -218,7 +230,14 @@ describe("Lot 1 — C-01 : Planning (modèle retiré, tier abaissé, quota illis
       getWeeklyAiTokenUsage: vi.fn(async () => 0),
       recordTokenUsage,
       releaseScheduledMessageClaim: vi.fn(async () => undefined),
+      releaseWeeklyTokenUsage: vi.fn(async () => undefined),
       rescheduleRecurringMessage: vi.fn(async () => undefined),
+      reserveWeeklyTokenUsage: vi.fn(async () => ({
+        allowed: true as const,
+        reservedTokens: 8192,
+        used: 8192,
+        weekStart: "2026-12-07",
+      })),
       saveChat: vi.fn(async () => undefined),
       saveMessages: vi.fn(async () => undefined),
       setScheduledMessageStatus: vi.fn(async () => undefined),

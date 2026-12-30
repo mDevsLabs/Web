@@ -11,6 +11,7 @@ import type {
 import {
   computeTicketAggregations,
   isTicketOwner,
+  isValidSupportUuid,
   mapAttachmentRow,
   mapDashboardTicketRow,
   mapMessageRow,
@@ -20,7 +21,6 @@ import {
   parseCount,
   type SupportServiceDeps,
   supportOwnerLegacyAllowed,
-  UUID_REGEX,
 } from "./mappers";
 
 export function createSupportReadActions(deps: SupportServiceDeps) {
@@ -109,9 +109,7 @@ export function createSupportReadActions(deps: SupportServiceDeps) {
         activeCount: 0,
         activeTickets: [],
         authenticated: true,
-        error:
-          error?.message ||
-          "Impossible de charger le centre de support pour le moment.",
+        error: "Impossible de charger le centre de support pour le moment.",
         historyTickets: [],
         isAdmin: false,
         stats: null,
@@ -208,7 +206,7 @@ export function createSupportReadActions(deps: SupportServiceDeps) {
     } catch (error: any) {
       console.error("Erreur lors de la récupération des tickets:", error);
       return {
-        error: error?.message || "Impossible de récupérer les tickets.",
+        error: "Impossible de récupérer les tickets.",
         success: false,
         tickets: [],
       };
@@ -219,7 +217,7 @@ export function createSupportReadActions(deps: SupportServiceDeps) {
     ticketId: string
   ): Promise<SupportTicketDetailsResult> {
     try {
-      if (!UUID_REGEX.test(ticketId)) {
+      if (!isValidSupportUuid(ticketId)) {
         return { error: "Ticket introuvable.", success: false };
       }
       const isAdmin = actor.isAdmin;
@@ -289,7 +287,7 @@ export function createSupportReadActions(deps: SupportServiceDeps) {
     } catch (error: any) {
       console.error("Erreur lors de la récupération du ticket:", error);
       return {
-        error: error?.message || "Impossible de charger le ticket.",
+        error: "Impossible de charger le ticket.",
         success: false,
       };
     }
@@ -423,7 +421,7 @@ export function createSupportReadActions(deps: SupportServiceDeps) {
     } catch (error: any) {
       console.error("Erreur lors de la récupération des stats support:", error);
       return {
-        error: error?.message || "Impossible de charger les statistiques.",
+        error: "Impossible de charger les statistiques.",
         success: false,
       };
     }
@@ -431,7 +429,7 @@ export function createSupportReadActions(deps: SupportServiceDeps) {
 
   async function getTicketAttachments(ticketId: string) {
     try {
-      if (!UUID_REGEX.test(ticketId)) {
+      if (!isValidSupportUuid(ticketId)) {
         return {
           attachments: [],
           error: "Ticket introuvable.",
@@ -461,8 +459,16 @@ export function createSupportReadActions(deps: SupportServiceDeps) {
         ),
         success: true as const,
       };
-    } catch (e: any) {
-      return { attachments: [], error: e?.message, success: false as const };
+    } catch (error: any) {
+      console.error(
+        "Erreur lors de la récupération des pièces jointes:",
+        error
+      );
+      return {
+        attachments: [],
+        error: "Impossible de charger les pièces jointes.",
+        success: false as const,
+      };
     }
   }
 

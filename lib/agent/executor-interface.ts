@@ -53,7 +53,7 @@ export type ExecutorStartRunInput = {
   readonly deviceId?: string;
   readonly directory?: string;
   readonly modelId?: string;
-  readonly reasoningLevel?: ReasoningLevel | string;
+  readonly reasoningLevel?: ReasoningLevel | string | null;
   readonly command?: ExecutorCommandInvocation;
 };
 
@@ -62,19 +62,19 @@ export type ExecutorRunAction =
       readonly type: "message";
       readonly text: string;
       readonly modelId?: string;
-      readonly reasoningLevel?: ReasoningLevel | string;
+      readonly reasoningLevel?: ReasoningLevel | string | null;
     }
   | {
       readonly type: "command";
       readonly name: string;
       readonly text: string;
       readonly modelId?: string;
-      readonly reasoningLevel?: ReasoningLevel | string;
+      readonly reasoningLevel?: ReasoningLevel | string | null;
     }
   | {
       readonly type: "switch_model";
       readonly modelId: string;
-      readonly reasoningLevel?: ReasoningLevel | string;
+      readonly reasoningLevel?: ReasoningLevel | string | null;
     }
   | {
       readonly type: "switch_mode";

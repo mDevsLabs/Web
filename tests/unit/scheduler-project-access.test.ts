@@ -8,6 +8,7 @@ const mockMutateAgentSchedule = vi.fn();
 const mockGetProjectAccess = vi.fn();
 const mockGetPersistedTier = vi.fn();
 const mockGetWeeklyAiTokenUsage = vi.fn();
+const mockQuotaBoost = vi.fn(async () => 0);
 const mockSaveChat = vi.fn();
 const mockGetChatById = vi.fn();
 const mockCreateNotification = vi.fn(async (_p: unknown) => undefined);
@@ -17,6 +18,13 @@ vi.mock("@/lib/auth/session", () => ({
 }));
 vi.mock("@/lib/chat/auth", () => ({
   enforceChatRateLimit: vi.fn(async () => undefined),
+  reserveWeeklyTokenQuota: vi.fn(async () => ({
+    markCommitted: vi.fn(),
+    markUnreconciled: vi.fn(),
+    release: vi.fn(async () => undefined),
+    reservedTokens: 1024,
+    response: null,
+  })),
 }));
 vi.mock("@/lib/cron/schedule", () => ({
   planifierReveil: vi.fn(async () => ({ ok: false, reason: "disabled" })),
@@ -35,6 +43,14 @@ vi.mock("@/lib/projects/access", () => ({
 }));
 vi.mock("@/lib/db/users", () => ({
   getPersistedTier: (p: unknown) => mockGetPersistedTier(p),
+}));
+vi.mock("@/lib/db/queries/connection", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@/lib/db/queries/connection")>()),
+  getRawClient: () => ({}),
+}));
+vi.mock("@/lib/site/tiers", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@/lib/site/tiers")>()),
+  getUserQuotaBoost: () => mockQuotaBoost(),
 }));
 vi.mock("@/lib/agent/flags", () => ({
   filterToolsByFlags: (t: unknown) => t,
@@ -55,6 +71,7 @@ vi.mock("@/lib/db/queries", () => ({
 
 import { PATCH } from "@/app/(chat)/api/agent/schedules/[id]/route";
 import { executeScheduledRun } from "@/lib/agent/scheduler/execute";
+import { getTierChatWeeklyLimit } from "@/lib/plans/tier-limits";
 
 const SCHEDULE_ID = "11111111-1111-4111-8111-111111111111";
 const FOREIGN_PROJECT_ID = "22222222-2222-4222-8222-222222222222";
@@ -84,6 +101,7 @@ describe("R-04 — Validation stricte de projectId sur PATCH et exécution des s
       .mockReset()
       .mockResolvedValue({ ok: true, tier: "pro" });
     mockGetWeeklyAiTokenUsage.mockReset().mockResolvedValue(100);
+    mockQuotaBoost.mockReset().mockResolvedValue(0);
     mockSaveChat.mockReset();
     mockGetChatById.mockReset().mockResolvedValue(null);
     mockCreateNotification.mockReset().mockResolvedValue(undefined);
@@ -182,5 +200,81 @@ describe("R-04 — Validation stricte de projectId sur PATCH et exécution des s
     }
     expect(mockSaveChat).not.toHaveBeenCalled();
     expect(mockCreateNotification).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe("boosts de quota à l'exécution planifiée", () => {
+  const baseLimit = getTierChatWeeklyLimit("pro");
+  const baseSchedule = {
+    agentId: null,
+    config: {
+      autonomy: "standard" as const,
+      enabledCategories: null,
+      reasoningLevel: "medium" as const,
+    },
+    createdAt: new Date(),
+    deletedAt: null,
+    id: SCHEDULE_ID,
+    instructions: "Résumé hebdomadaire",
+    lastError: null,
+    lastRunAt: null,
+    modelId: "mai-3-omni",
+    nextDueAt: new Date(),
+    projectId: FOREIGN_PROJECT_ID,
+    revision: 1,
+    rule: {
+      frequency: "daily" as const,
+      kind: "recurring" as const,
+      time: "09:00",
+    },
+    status: "active" as const,
+    timezone: "Europe/Paris",
+    title: "Veille projet",
+    updatedAt: new Date(),
+    userId: "user-alice",
+  };
+
+  beforeEach(() => {
+    mockGetPersistedTier
+      .mockReset()
+      .mockResolvedValue({ ok: true, tier: "pro" });
+    mockGetProjectAccess.mockReset().mockResolvedValue(null);
+    mockQuotaBoost.mockReset().mockResolvedValue(0);
+    mockCreateNotification.mockReset().mockResolvedValue(undefined);
+  });
+
+  it("laisse passer un compte boosté au-delà de la limite de base", async () => {
+    mockQuotaBoost.mockResolvedValueOnce(1_000_000);
+    mockGetWeeklyAiTokenUsage.mockReset().mockResolvedValueOnce(baseLimit + 1);
+
+    const outcome = await executeScheduledRun({
+      occurrence: null,
+      schedule: baseSchedule,
+    });
+
+    expect(outcome.outcome).toBe("failed");
+    expect(mockGetProjectAccess).toHaveBeenCalledTimes(1);
+  });
+
+  it("refuse sans boost ou une fois le boost épuisé", async () => {
+    for (const [boost, used] of [
+      [0, baseLimit],
+      [1_000_000, baseLimit + 1_000_000],
+    ] as const) {
+      mockQuotaBoost.mockResolvedValueOnce(boost);
+      mockGetWeeklyAiTokenUsage.mockReset().mockResolvedValueOnce(used);
+
+      const outcome = await executeScheduledRun({
+        occurrence: null,
+        schedule: baseSchedule,
+      });
+
+      expect(outcome).toEqual({
+        outcome: "no_tools",
+        reason: "Quota hebdomadaire de tokens atteint.",
+        runId: null,
+      });
+    }
+    expect(mockGetProjectAccess).not.toHaveBeenCalled();
   });
 });

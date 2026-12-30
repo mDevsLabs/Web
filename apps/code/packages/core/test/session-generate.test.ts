@@ -8,11 +8,11 @@ import {
   SystemPart,
   ToolDefinition,
   Usage,
-  type LLMRequest,
+  type TextRequest,
   type StreamOptions,
 } from "@mdevs/mai-ai/effect"
 import { ChatCompletions } from "@mdevs/mai-ai/apis"
-import { TestAI, TestLLM } from "@mdevs/mai-ai/testing"
+import { TestAI, TestLLM } from "../../ai/test/lib/testing"
 import { Agent } from "@mdevs/mai-core/agent"
 import { Database } from "@mdevs/mai-core/database/database"
 import { AppNodeBuilder } from "@mdevs/mai-core/effect/app-node-builder"
@@ -63,7 +63,7 @@ import { TestClock } from "effect/testing"
 import { testEffect } from "./lib/effect"
 import { languageModel } from "../../ai/test/lib/model"
 
-const requests: LLMRequest[] = []
+const requests: TextRequest[] = []
 const options: Array<StreamOptions | undefined> = []
 let instruction: string | Instructions.Unavailable = "Initial context"
 const sessionID = SessionSchema.ID.make("ses_generate_test")
@@ -228,7 +228,7 @@ const recordedUsage = (
   after: Effect.Success<ReturnType<typeof usageState>>,
 ) => after.events.slice(before.events.length).map((event) => ({ type: event.type, data: event.data }))
 
-const userTexts = (request: LLMRequest) =>
+const userTexts = (request: TextRequest) =>
   request.messages.flatMap((message) =>
     message.role === "user"
       ? message.content.flatMap((content) => (content.type === "text" ? [content.text] : []))

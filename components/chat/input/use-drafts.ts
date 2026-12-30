@@ -100,16 +100,36 @@ export function useDrafts(params: {
 
   // Sauvegarde débounée : chaque conversation écrit UNIQUEMENT dans sa propre
   // clé. La clé capturée au moment de l'effet protège contre une écriture
-  // tardive dans la clé d'un chat quitté (course de navigation).
+  // tardive dans la clé d'un chat quitté (course de navigation), et le flush
+  // au démontage / pagehide préserve la dernière frappe (BUG-20).
+  const latestDraftRef = useRef<{ key: string; value: string } | null>(null);
   useEffect(() => {
     if (!draftKey) {
+      latestDraftRef.current = null;
       return;
     }
+    latestDraftRef.current = { key: draftKey, value: input };
     const timer = setTimeout(() => {
       saveDraft(draftKey, input);
     }, RESTORE_DEBOUNCE_MS);
-    return () => clearTimeout(timer);
+    return () => {
+      clearTimeout(timer);
+      saveDraft(draftKey, input);
+    };
   }, [draftKey, input]);
+
+  useEffect(() => {
+    const flush = () => {
+      if (latestDraftRef.current) {
+        saveDraft(latestDraftRef.current.key, latestDraftRef.current.value);
+      }
+    };
+    window.addEventListener("pagehide", flush);
+    return () => {
+      window.removeEventListener("pagehide", flush);
+      flush();
+    };
+  }, []);
 
   // Handoff Cloud -> chat : consommer la pièce jointe en attente
   // (sessionStorage), une seule fois par montage du compositeur.

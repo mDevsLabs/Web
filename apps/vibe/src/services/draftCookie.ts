@@ -54,7 +54,13 @@ const notify = (type: DraftChangeEvent) => {
 
 /** Écrit le cookie du brouillon (30 jours) et prévient les composeurs ouverts. */
 const writeCookie = (encoded: string) => {
-  document.cookie = `${DRAFT_COOKIE_NAME}=${encoded}; max-age=${DRAFT_MAX_AGE_SECONDS}; path=/; SameSite=Lax`;
+  // SEC-31 : attribut Secure systématique hors dev loopback HTTP explicite.
+  const isLocalHttp =
+    typeof window !== 'undefined' &&
+    window.location.protocol === 'http:' &&
+    (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1');
+  const secureFlag = isLocalHttp ? '' : '; Secure';
+  document.cookie = `${DRAFT_COOKIE_NAME}=${encoded}; max-age=${DRAFT_MAX_AGE_SECONDS}; path=/; SameSite=Lax${secureFlag}`;
   notify('save');
 };
 

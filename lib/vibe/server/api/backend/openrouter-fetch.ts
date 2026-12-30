@@ -12,6 +12,8 @@ import {
 } from "./openrouter-models";
 import { _resolveOpenRouterModel } from "./vibe-mai-core";
 
+const DEFAULT_OPENROUTER_TIMEOUT_MS = 30_000;
+
 // Les services internes Vibe utilisent le même état d'activation que l'API publique.
 // Leurs règles de forfait sont déjà appliquées par leurs handlers.
 export async function fetchOpenRouter(
@@ -41,8 +43,12 @@ export async function fetchOpenRouter(
       requestedModel,
       "openai"
     );
+    const signal =
+      init.signal ?? AbortSignal.timeout(DEFAULT_OPENROUTER_TIMEOUT_MS);
     const nextInit =
-      prepared === body ? init : { ...init, body: JSON.stringify(prepared) };
+      prepared === body
+        ? { ...init, signal }
+        : { ...init, body: JSON.stringify(prepared), signal };
     return await fetch(url, nextInit);
   } catch (error) {
     if (!(error instanceof ModelAccessError)) throw error;

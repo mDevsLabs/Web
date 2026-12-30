@@ -141,19 +141,19 @@ export const TEXT_COLORS = [
 export const STICKER_CATEGORIES = {
   emotions: {
     label: "Émotions",
-    stickers: ["", "", "", "", "", "", "", "", "", "", "", ""],
+    stickers: ["❤️", "🔥", "😍", "😂", "🥳", "😎", "🤩", "🥺", "🤯", "💀", "😴", "👏"],
   },
   vibes: {
     label: "Vibes & Fêtes",
-    stickers: ["", "", "", "", "", "", "", "", "", "", "", ""],
+    stickers: ["🎉", "✨", "💯", "🌈", "🚀", "⚡", "🌟", "🍕", "☕", "🎵", "🎈", "🍹"],
   },
   badges: {
     label: "Badges Vibe",
-    stickers: ["VIBE", "NEW", "LIVE", "TOP", "MOOD", "LOVE", "CHILL", "HOT"],
+    stickers: ["VIBE", "NOUVEAU", "EN DIRECT", "TENDANCE", "HUMEUR", "AMOUR", "DÉTENTE", "CHAUD"],
   },
   infos: {
     label: "Infos & Heure",
-    stickers: [" ICI", " 10/10", "HEURE_LOCALE", "DATE_JOUR"],
+    stickers: ["ICI", "10/10", "HEURE_LOCALE", "DATE_JOUR"],
   },
 } as const;
 

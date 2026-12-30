@@ -4,24 +4,24 @@
 
 List known projects. Archived projects are excluded unless archived=true.
 
-Parameters:
+Paramètres :
 
 - `archived?: "true" | "false"` Set to true to include archived projects.
 
-Returns: `Project[]`
+Renvoie : `Project[]`
 
 ## PATCH /api/project/{projectID}
 
 Update the project canonical directory, display metadata, and workspace commands.
 
-Body:
+Corps :
 
 - `canonical?: string`
 - `name?: string`
 - `icon?: Project.Icon`
 - `commands?: Project.Commands`
 
-Returns: `Project`
+Renvoie : `Project`
 
 ## Types
 

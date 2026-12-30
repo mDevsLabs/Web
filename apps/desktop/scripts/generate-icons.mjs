@@ -6,7 +6,8 @@
  * - build/icon.icns (ICNS contenant PNG – valide macOS 10.7+)
  *
  * Pas de dépendance native : embedding PNG direct.
- * Si `sharp` est disponible, on tentera une génération multi-résolution propre.
+ * Si `sharp` est disponible (dépendance optionnelle héritée de la racine,
+ * non déclarée dans apps/desktop/package.json), génération multi-résolution.
  */
 import fs from "node:fs";
 import path from "node:path";

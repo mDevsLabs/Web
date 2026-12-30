@@ -81,7 +81,7 @@
     "dist"
   ],
   "scripts": {
-    "db": "bun drizzle-kit",
+    "db": "bun drizzle-kit --config=drizzle.config.ts",
     "migration": "bun run script/migration.ts",
     "fix-node-pty": "node script/fix-node-pty.ts",
     "build": "bun run script/build.ts",
@@ -183,13 +183,11 @@
     "@types/which": "3.0.5",
     "drizzle-kit": "catalog:",
     "fast-check": "catalog:",
-    "miniflare": "4.20260708.1",
     "@anomaly/tear": "catalog:"
   },
   "dependencies": {
     "@ai-sdk/provider": "3.0.19",
     "@effect/platform-node": "catalog:",
-    "@effect/platform-node-shared": "catalog:",
     "@effect/sql-sqlite-bun": "catalog:",
     "@effect/sql-sqlite-node": "catalog:",
     "@ff-labs/fff-bun": "0.10.5",
@@ -215,11 +213,9 @@
     "effect": "catalog:",
     "fuzzysort": "3.1.0",
     "gray-matter": "4.0.3",
-    "htmlparser2": "8.0.2",
     "http-proxy-agent": "7.0.2",
     "https-proxy-agent": "7.0.6",
     "immer": "11.2.15",
-    "jose": "6.3.1",
     "jsonc-parser": "3.3.1",
     "mime-types": "3.0.2",
     "undici": "8.14.1",

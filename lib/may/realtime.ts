@@ -40,38 +40,13 @@ export function mayEventsChannel(userId: string): string {
 }
 
 export async function publishMayRealtimeEvent(
-  userId: string,
-  event: Omit<MayRealtimeEvent, "timestamp">
+  _userId: string,
+  _event: Omit<MayRealtimeEvent, "timestamp">
 ): Promise<void> {
-  const fullEvent: MayRealtimeEvent = {
-    ...event,
-    timestamp: new Date().toISOString(),
-  };
-
-  // Notification immédiate des abonnés de la même instance
-  const listeners = localSubscribers.get(userId);
-  if (listeners) {
-    for (const listener of listeners) {
-      try {
-        listener(fullEvent);
-      } catch {
-        // Ignorer une erreur isolée d'un consommateur SSE fermé.
-      }
-    }
-  }
-
-  // Propagation inter-instances via Redis Pub/Sub si configuré
-  if (!process.env.REDIS_URL?.trim()) {
-    return;
-  }
-  try {
-    const redis = await getRedisClient();
-    if (redis?.isReady) {
-      await redis.publish(mayEventsChannel(userId), JSON.stringify(fullEvent));
-    }
-  } catch {
-    // Non bloquant : le client dispose du repli polling SWR adaptatif.
-  }
+  // BUG-77 : `GET /api/may/events` est désactivé (410) et le client utilise
+  // le polling adaptatif (`hooks/use-may-sync.ts`). Les publications Redis
+  // Pub/Sub étaient consommées par personne et consommaient inutilement
+  // du temps réseau/Redis à chaque événement.
 }
 
 export async function subscribeMayRealtimeEvents(

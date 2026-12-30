@@ -4,11 +4,11 @@
 
 Create a child session with this session's history before a message. Omit before to copy the full history.
 
-Body:
+Corps :
 
 - `before?: string`
 
-Returns: `{ data: Session.Info }`
+Renvoie : `{ data: Session.Info }`
 
 ## Types
 

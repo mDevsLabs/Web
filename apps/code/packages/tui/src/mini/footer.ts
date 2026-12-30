@@ -31,9 +31,13 @@ import { createStore, reconcile } from "solid-js/store"
 import { Keymap } from "../context/keymap"
 import { createProgramStatus } from "../context/program-status"
 import { Locale } from "../util/locale"
-import { footerPanelLayout } from "./footer.command"
-import { SUBAGENT_INSPECTOR_ROWS } from "./footer.subagent"
-import { TEXTAREA_MIN_ROWS, footerPromptLayout } from "./footer.prompt"
+import { TEXTAREA_MIN_ROWS } from "./footer.prompt"
+import {
+  computeFooterHeight,
+  computePatchedFooterState,
+  createFooterThemeController,
+  createFooterTimers,
+} from "./footer.theme"
 import { RunFooterView } from "./footer.view"
 import { monoSnapshot } from "./mono"
 import { RunScrollbackStream } from "./scrollback.surface"
@@ -65,11 +69,8 @@ import type {
 } from "./types"
 
 import {
-  PERMISSION_ROWS,
-  FORM_ROWS,
   SUBAGENT_ROWS,
   NOTICE_DURATION,
-  THEME_REFRESH_DELAYS,
   createEmptySubagentState,
   eventPatch,
   resolveRunAgent,
@@ -130,9 +131,7 @@ export class RunFooter implements FooterApi {
   private setMiniSettings: Setter<MiniSettings>
   private promptRoute: FooterPromptRoute = { type: "composer" }
   private subagentMenuRows = SUBAGENT_ROWS
-  private interruptTimeout: NodeJS.Timeout | undefined
-  private exitTimeout: NodeJS.Timeout | undefined
-  private noticeTimeout: NodeJS.Timeout | undefined
+  private timers: ReturnType<typeof createFooterTimers>
   private turnAgent: string | undefined
   private sending = false
   private requestExitHandler: (() => boolean) | undefined
@@ -140,10 +139,7 @@ export class RunFooter implements FooterApi {
   private setStartup: Setter<RunFooterOptions["startup"]>
   private startupTimer: ReturnType<typeof setTimeout> | undefined
   private scrollback: RunScrollbackStream
-  private themes: RunTheme[]
-  private paletteRefreshRunning = false
-  private paletteRefreshQueued = false
-  private themeRefreshTimeouts: NodeJS.Timeout[] = []
+  private themeCtrl: ReturnType<typeof createFooterThemeController>
   private unsubscribeThemeSignal = () => {}
 
   private createScrollback(wrote: boolean): RunScrollbackStream {
@@ -153,7 +149,7 @@ export class RunFooter implements FooterApi {
         void this.renderer
           .idle()
           .catch(() => {})
-          .finally(() => this.destroyTheme(theme))
+          .finally(() => this.themeCtrl.destroyTheme(theme))
       },
       shellOutput: () => this.miniSettings().shell_output === "show",
       mono: this.miniSettings().mono,
@@ -218,7 +214,29 @@ export class RunFooter implements FooterApi {
     const [theme, setTheme] = createSignal(options.theme)
     this.theme = theme
     this.setTheme = setTheme
-    this.themes = [options.theme]
+    this.themeCtrl = createFooterThemeController({
+      renderer: this.renderer,
+      initialTheme: options.theme,
+      themeName: options.tuiConfig.theme,
+      theme: this.theme,
+      setTheme: this.setTheme,
+      miniSettings: () => this.miniSettings(),
+      isGone: () => this.isGone,
+      enqueueFlush: (task) => {
+        this.flushing = this.flushing.then(task).catch((error) => {
+          this.flushError = error
+        })
+        return this.flushing
+      },
+      setScrollbackTheme: (nextTheme) => this.scrollback.setTheme(nextTheme),
+    })
+    this.timers = createFooterTimers({
+      isGone: () => this.isGone,
+      isClosed: () => this.isClosed,
+      isRunning: () => this.state().phase === "running",
+      noticeDuration: NOTICE_DURATION,
+      patch: (next) => this.patch(next),
+    })
     const [subagent, setSubagent] = createStore<FooterSubagentState>(createEmptySubagentState())
     this.subagent = () => subagent
     this.setSubagent = (next) => {
@@ -269,10 +287,10 @@ export class RunFooter implements FooterApi {
     this.renderer.on(CliRenderEvents.DESTROY, this.handleDestroy)
     this.renderer.on(CliRenderEvents.RESIZE, this.handleResize)
     this.renderer.on(CliRenderEvents.EXTERNAL_OUTPUT, this.handleExternalOutput)
-    this.renderer.on(CliRenderEvents.PALETTE, this.handlePalette)
-    this.renderer.on(CliRenderEvents.THEME_MODE, this.handleThemeRefresh)
-    this.renderer.prependInputHandler(this.handleThemeNotification)
-    this.unsubscribeThemeSignal = options.subscribeThemeSignal(this.handleThemeSignal)
+    this.renderer.on(CliRenderEvents.PALETTE, this.themeCtrl.handlePalette)
+    this.renderer.on(CliRenderEvents.THEME_MODE, this.themeCtrl.handleThemeRefresh)
+    this.renderer.prependInputHandler(this.themeCtrl.handleThemeNotification)
+    this.unsubscribeThemeSignal = options.subscribeThemeSignal(this.themeCtrl.handleThemeSignal)
 
     const footer = this
     void render(
@@ -476,15 +494,15 @@ export class RunFooter implements FooterApi {
     const patch = eventPatch(next)
     if (patch) {
       if (typeof patch.status === "string") {
-        this.clearNoticeTimer()
+        this.timers.clearNotice()
         patch.notice = ""
       }
       if (next.type === "turn.send") {
         // Initial hydration can still report idle while the local prompt is being admitted.
         this.sending = true
         this.turnAgent = this.currentAgent()
-        this.clearInterruptTimer()
-        this.clearExitTimer()
+        this.timers.clearInterrupt()
+        this.timers.clearExit()
       }
       if (next.type === "turn.idle") this.sending = false
       this.patch(patch)
@@ -512,25 +530,7 @@ export class RunFooter implements FooterApi {
     }
 
     const prev = this.state()
-    const state = {
-      phase: next.phase ?? prev.phase,
-      status: typeof next.status === "string" ? next.status : prev.status,
-      notice: typeof next.notice === "string" ? next.notice : prev.notice,
-      model: typeof next.model === "string" ? next.model : prev.model,
-      usage: "usage" in next ? next.usage : prev.usage,
-      first: typeof next.first === "boolean" ? next.first : prev.first,
-      interrupt:
-        typeof next.interrupt === "number" && Number.isFinite(next.interrupt)
-          ? Math.max(0, Math.floor(next.interrupt))
-          : prev.interrupt,
-      exit:
-        typeof next.exit === "number" && Number.isFinite(next.exit) ? Math.max(0, Math.floor(next.exit)) : prev.exit,
-    }
-
-    if (state.phase === "idle") {
-      state.interrupt = 0
-    }
-
+    const state = computePatchedFooterState(prev, next)
     this.setState(state)
 
     if (prev.phase === "running" && state.phase === "idle") {
@@ -631,16 +631,6 @@ export class RunFooter implements FooterApi {
     return this.miniSettings()
   }
 
-  private destroyTheme(theme: RunTheme): void {
-    const index = this.themes.indexOf(theme)
-    if (index === -1) {
-      return
-    }
-
-    this.themes.splice(index, 1)
-    theme.block.syntax?.destroy()
-  }
-
   public close(): void {
     if (this.closed) {
       return
@@ -675,14 +665,7 @@ export class RunFooter implements FooterApi {
   }
 
   private setNotice(status: string): void {
-    this.clearNoticeTimer()
-    this.patch({ notice: status })
-    if (!status) return
-
-    this.noticeTimeout = setTimeout(() => {
-      this.noticeTimeout = undefined
-      this.patch({ notice: "" })
-    }, NOTICE_DURATION)
+    this.timers.setNotice(status)
   }
 
   private setRequestExitHandler = (fn?: () => boolean): void => {
@@ -690,8 +673,8 @@ export class RunFooter implements FooterApi {
   }
 
   private handleInputClear = (): void => {
-    this.clearInterruptTimer()
-    this.clearExitTimer()
+    this.timers.clearInterrupt()
+    this.timers.clearExit()
     if (this.state().interrupt === 0 && this.state().exit === 0) {
       return
     }
@@ -704,29 +687,15 @@ export class RunFooter implements FooterApi {
   }
 
   private applyHeight(): void {
-    const type = this.view().type
-    const route = this.promptRoute.type
-    const panel = footerPanelLayout(this.renderer.terminalHeight)
-    const prompt = footerPromptLayout(this.renderer.terminalHeight)
-    const desired =
-      type === "permission"
-        ? this.base + PERMISSION_ROWS
-        : type === "form"
-          ? this.base + FORM_ROWS
-          : ["command", "skill", "agent", "model", "variant", "settings"].includes(route)
-            ? 1 + panel.frame + panel.limit
-            : route === "queued-menu" || route === "subagent-menu"
-              ? 1 + this.subagentMenuRows
-              : route === "subagent"
-                ? this.base + SUBAGENT_INSPECTOR_ROWS
-                : prompt.padding * 2 + 1 + this.rows
-    const height = Math.max(
-      1,
-      Math.min(
-        desired + (this.startup() ? 1 : 0),
-        this.renderer.terminalHeight - (type === "prompt" && route === "composer" ? 1 : 0),
-      ),
-    )
+    const height = computeFooterHeight({
+      viewType: this.view().type,
+      routeType: this.promptRoute.type,
+      terminalHeight: this.renderer.terminalHeight,
+      base: this.base,
+      rows: this.rows,
+      subagentMenuRows: this.subagentMenuRows,
+      hasStartup: Boolean(this.startup()),
+    })
 
     if (height !== this.renderer.footerHeight) {
       this.renderer.footerHeight = height
@@ -896,7 +865,7 @@ export class RunFooter implements FooterApi {
         await this.scrollback.setMono(settings.mono)
         batch(() => {
           this.setMiniSettings(settings)
-          this.applyTheme(theme)
+          this.themeCtrl.applyTheme(theme)
           this.options.onMonoChange?.(settings.mono)
         })
       })
@@ -906,53 +875,6 @@ export class RunFooter implements FooterApi {
       this.setNotice("failed to save settings")
       throw error
     }
-  }
-
-  private clearInterruptTimer(): void {
-    if (!this.interruptTimeout) {
-      return
-    }
-
-    clearTimeout(this.interruptTimeout)
-    this.interruptTimeout = undefined
-  }
-
-  private clearNoticeTimer(): void {
-    if (this.noticeTimeout) clearTimeout(this.noticeTimeout)
-    this.noticeTimeout = undefined
-  }
-
-  private armInterruptTimer(): void {
-    this.clearInterruptTimer()
-    this.interruptTimeout = setTimeout(() => {
-      this.interruptTimeout = undefined
-      if (this.isGone || this.state().phase !== "running") {
-        return
-      }
-
-      this.patch({ interrupt: 0 })
-    }, 5000)
-  }
-
-  private clearExitTimer(): void {
-    if (!this.exitTimeout) {
-      return
-    }
-
-    clearTimeout(this.exitTimeout)
-    this.exitTimeout = undefined
-  }
-
-  private armExitTimer(): void {
-    this.clearExitTimer()
-    this.exitTimeout = setTimeout(() => {
-      this.exitTimeout = undefined
-      if (this.isGone || this.isClosed) {
-        return
-      }
-
-      this.patch({ exit: 0 })
-    }, 5000)
   }
 
   // Two-press interrupt: first press shows a hint ("esc again to interrupt"),
@@ -967,11 +889,11 @@ export class RunFooter implements FooterApi {
     this.patch({ interrupt: next })
 
     if (next < 2) {
-      this.armInterruptTimer()
+      this.timers.armInterrupt()
       return true
     }
 
-    this.clearInterruptTimer()
+    this.timers.clearInterrupt()
     this.patch({ interrupt: 0 })
     this.setNotice("interrupting")
     this.options.onInterrupt?.()
@@ -983,104 +905,27 @@ export class RunFooter implements FooterApi {
       return true
     }
 
-    this.clearInterruptTimer()
+    this.timers.clearInterrupt()
     const next = this.state().exit + 1
     this.patch({ exit: next, interrupt: 0 })
 
     if (next < 2) {
-      this.armExitTimer()
+      this.timers.armExit()
       return true
     }
 
-    this.clearExitTimer()
+    this.timers.clearExit()
     this.patch({ exit: 0, status: "exiting" })
     this.close()
     return true
-  }
-
-  private applyTheme(theme: RunTheme): void {
-    if (theme === this.theme()) return
-    this.themes.push(theme)
-    this.setTheme(theme)
-    this.renderer.setBackgroundColor(theme.background)
-    this.scrollback.setTheme(theme)
   }
 
   private handleExternalOutput = (event: CliRendererExternalOutputEvent): void => {
     if (this.miniSettings().mono) monoSnapshot(event)
   }
 
-  private handlePalette = (): Promise<void> | undefined => {
-    if (this.isGone || this.paletteRefreshRunning) return
-    const mono = this.miniSettings().mono
-    return resolveRunTheme(this.renderer, this.options.tuiConfig.theme, mono).then((theme) => {
-      this.flushing = this.flushing
-        .then(() => {
-          if (this.isGone || mono !== this.miniSettings().mono) {
-            theme.block.syntax?.destroy()
-            return
-          }
-          this.applyTheme(theme)
-        })
-        .catch((error) => {
-          this.flushError = error
-        })
-      return this.flushing
-    })
-  }
-
-  private handleThemeNotification = (sequence: string): boolean => {
-    if (sequence !== "\x1b[?997;1n" && sequence !== "\x1b[?997;2n") {
-      return false
-    }
-
-    // OpenTUI clears its palette cache only when dark/light mode changes.
-    // Refresh for same-mode terminal theme swaps too.
-    queueMicrotask(this.handleThemeRefresh)
-    return false
-  }
-
-  private handleThemeRefresh = (): Promise<void> | undefined => {
-    if (this.isGone) {
-      return
-    }
-    if (this.miniSettings().mono) return this.handlePalette()
-
-    if (this.paletteRefreshRunning) {
-      this.paletteRefreshQueued = true
-      return
-    }
-
-    this.paletteRefreshRunning = true
-    const retry = this.renderer.paletteDetectionStatus === "detecting"
-    this.renderer.clearPaletteCache()
-    return this.renderer
-      .getPalette({ size: 256 })
-      .catch(() => {})
-      .then(() => {
-        this.paletteRefreshRunning = false
-        if (!retry && !this.paletteRefreshQueued) {
-          // Theme files can change without a new terminal palette.
-          return this.handlePalette()
-        }
-
-        this.paletteRefreshQueued = false
-        return this.handleThemeRefresh()
-      })
-  }
-
   public refreshTheme() {
-    return this.handleThemeRefresh()
-  }
-
-  private handleThemeSignal = (): void => {
-    // Omarchy signals immediately after requesting a terminal config reload.
-    for (const timeout of this.themeRefreshTimeouts) clearTimeout(timeout)
-    this.themeRefreshTimeouts = THEME_REFRESH_DELAYS.map((delay) =>
-      setTimeout(() => {
-        this.handleThemeRefresh()
-      }, delay),
-    )
+    return this.themeCtrl.handleThemeRefresh()
   }
 
   private handleDestroy = (): void => {
@@ -1094,26 +939,18 @@ export class RunFooter implements FooterApi {
     this.destroyed = true
     this.disposeStatus()
     this.notifyClose()
-    this.clearInterruptTimer()
-    this.clearExitTimer()
-    this.clearNoticeTimer()
+    this.timers.clearAll()
     this.renderer.off(CliRenderEvents.DESTROY, this.handleDestroy)
     this.renderer.off(CliRenderEvents.RESIZE, this.handleResize)
     this.renderer.off(CliRenderEvents.EXTERNAL_OUTPUT, this.handleExternalOutput)
-    this.renderer.off(CliRenderEvents.PALETTE, this.handlePalette)
-    this.renderer.off(CliRenderEvents.THEME_MODE, this.handleThemeRefresh)
-    this.renderer.removeInputHandler(this.handleThemeNotification)
+    this.renderer.off(CliRenderEvents.PALETTE, this.themeCtrl.handlePalette)
+    this.renderer.off(CliRenderEvents.THEME_MODE, this.themeCtrl.handleThemeRefresh)
+    this.renderer.removeInputHandler(this.themeCtrl.handleThemeNotification)
     this.unsubscribeThemeSignal()
-    for (const timeout of this.themeRefreshTimeouts) clearTimeout(timeout)
-    this.themeRefreshTimeouts.length = 0
     this.prompts.clear()
     this.closes.clear()
     this.scrollback.destroy()
-    void this.renderer.closed
-      .catch(() => {})
-      .then(() => {
-        for (const theme of [...this.themes]) this.destroyTheme(theme)
-      })
+    this.themeCtrl.dispose()
   }
 
   // Drains the commit queue to scrollback. The surface manager owns grouping,

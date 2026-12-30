@@ -87,6 +87,8 @@ const sessionMessageSchema = z.object({
 export const buildPostRequestBodySchema = (tier?: string | null) =>
   z.object({
     agentId: z.string().uuid().nullable().optional(),
+    /** Fuseau horaire IANA détecté côté client (ex : Europe/Paris). */
+    clientTimezone: z.string().max(100).optional(),
     customInstructions: buildCustomInstructionsSchema(tier),
     enabledTools: z.array(z.string()).optional().default([]),
     // Historique complet de la session en mode Fantôme : envoyé par le client à

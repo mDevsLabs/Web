@@ -113,11 +113,6 @@ export function SiteFooter() {
                   Créer un ticket
                 </Link>
               </li>
-              <li>
-                <Link className="hover:text-zinc-950" href="/changelog">
-                  {SITE_LABELS.changelog}
-                </Link>
-              </li>
             </ul>
           </div>
 

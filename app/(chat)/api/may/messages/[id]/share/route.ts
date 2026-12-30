@@ -41,7 +41,8 @@ export async function POST(
   const crossOrigin = refuserMutationCrossOrigin(request);
   if (crossOrigin) return crossOrigin;
 
-  const access = await requireMayAccess({ allowFrozenRead: true });
+  // S-08 : un compte gelé ne crée ni ne régénère de lien public.
+  const access = await requireMayAccess();
   if (!access.allowed) return access.response;
 
   try {
@@ -75,6 +76,7 @@ export async function DELETE(
   const crossOrigin = refuserMutationCrossOrigin(request);
   if (crossOrigin) return crossOrigin;
 
+  // Révoquer un lien public réduit l'exposition : autorisé sur compte gelé.
   const access = await requireMayAccess({ allowFrozenRead: true });
   if (!access.allowed) return access.response;
 

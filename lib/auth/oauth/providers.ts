@@ -116,6 +116,10 @@ export const AUTH_OAUTH_ERROR_MESSAGES: Readonly<Record<string, string>> = {
   totp_reauth_required:
     "Veuillez saisir votre code de double authentification (2FA) avant de lier ce compte.",
   unknown_provider: "Fournisseur d'authentification inconnu.",
+  verify_account_mismatch:
+    "Le compte externe utilisé ne correspond pas au compte mAI en cours de vérification.",
+  verify_session_expired:
+    "Votre session de vérification a expiré. Veuillez recommencer la connexion.",
 };
 
 export function resolveAuthOAuthErrorMessage(

@@ -107,14 +107,25 @@ Retirés de l'index (copies locales conservées) : `.freebuff/project-id`, `dev-
 - **Rollback de données** : les suppressions de `weekly_usage` sont désormais bloquées sans sauvegarde vérifiée ; restaurer depuis le snapshot en cas de doute.
 - **Clé de chiffrement** : ne jamais supprimer une clé avant que `MCP_ENCRYPTION_PREVIOUS_KEYS` ne soit vidé *après* ré-encodage complet.
 
-## 10. Risques résiduels (connus, à traiter)
+## 10. Risques résiduels historiques (0.9.0) — état actualisé
 
-1. **MCP stdio — bloquant, hors périmètre de ce lot** (à la demande explicite de ne pas y toucher) : `/api/mcp/test` accepte `transport: "stdio"` avec une commande et des arguments fournis par l'utilisateur, transmet tout `process.env` au processus enfant et n'applique **aucun** contrôle `allowStdio` (contrairement à `/api/mcp` et `/api/mcp/[id]`). **PR dédiée requise avant toute fusion.**
-2. `nodemailer@9` est en conflit de peer avec `@auth/core` (attendu `^7 || ^8`) : valider l'envoi de l'email OTP en préproduction.
-3. 6 alertes modérées sans correctif publié.
-4. `package.json` non couvert (`scripts/e2e-repro.mjs` non suivi) : hors périmètre.
-5. Validation des migrations sur copie de production : dépend d'un environnement fourni par l'exploitant.
-6. `pnpm check` (ultracite) reste rouge sur le dépôt préexistant (~6 940 diagnostics) : traité fichier par fichier, pas par reformatage global.
+> Les points ci-dessous datent de la livraison 0.9.0. Pour l'état courant des
+> contrôles de sécurité, se référer à [`AGENTS.md`](../../AGENTS.md) et à
+> `lib/security/`.
+
+1. **MCP stdio — traité depuis la 0.9.0** : `app/(chat)/api/mcp/test/route.ts`
+   refuse désormais `transport === "stdio"` avec un statut HTTP `403`.
+2. **`nodemailer` — mis à jour** : la mention du conflit de peer
+   `nodemailer@9` est obsolète ; `package.json` déclare `nodemailer: ^10.6.11`.
+3. 6 alertes modérées sans correctif publié (état mesuré à la 0.9.0 ; à
+   revérifier avec `pnpm audit`).
+4. `package.json` non couvert (`scripts/e2e-repro.mjs` non suivi) : hors périmètre
+   de la livraison 0.9.0.
+5. Validation des migrations sur copie de production : dépend d'un environnement
+   fourni par l'exploitant.
+6. **`pnpm check` (Ultracite/Biome) — historique obsolète** : le constat
+   « ~6 940 diagnostics » ne correspond plus à l'arbre courant ; la vérification
+   unifiée se fait via `bun verify` (`AGENTS.md` §8.0).
 
 ## 11. Découpage recommandé de la PR
 

@@ -24,9 +24,11 @@ export async function POST(
     const result = await launchMayBackgroundTask({
       chatId: chatRow.id,
       instructions: target.instructions,
+      isScheduled: true,
       kind: target.kind,
       label: target.title,
       notifyUrgent: target.notifyUrgent,
+      scheduleId: target.id,
       tier: access.context.tier,
       userId: access.context.userId,
     });

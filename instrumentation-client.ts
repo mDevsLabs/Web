@@ -1,6 +1,8 @@
 import { initBotId } from "botid/client/core";
 
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+const isCloudflareTarget =
+  process.env.NEXT_PUBLIC_DEPLOY_TARGET === "cloudflare";
 
 // Toute route serveur qui appelle checkBotId() (via authenticateChatRequest ou
 // guardAuthAction) DOIT figurer ici : sans protection côté client, la requête
@@ -18,14 +20,18 @@ const protectedRoutes: { method: "POST"; path: string }[] = [
   { method: "POST", path: "/register" },
 ];
 
-initBotId({
-  protect: [
-    ...protectedRoutes,
-    ...(basePath
-      ? protectedRoutes.map((route) => ({
-          method: route.method,
-          path: `${basePath}${route.path}`,
-        }))
-      : []),
-  ],
-});
+// BotID est propre à la bordure Vercel : inutile de charger le client
+// d'attestation sur un déploiement Cloudflare Workers.
+if (!isCloudflareTarget) {
+  initBotId({
+    protect: [
+      ...protectedRoutes,
+      ...(basePath
+        ? protectedRoutes.map((route) => ({
+            method: route.method,
+            path: `${basePath}${route.path}`,
+          }))
+        : []),
+    ],
+  });
+}

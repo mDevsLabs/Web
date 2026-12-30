@@ -105,7 +105,7 @@ describe("Phase 8 — Non-régression retrait des interfaces Web/GUI locales & c
     ).toBe(true);
     expect(
       fs.existsSync(
-        path.join(REPO_ROOT, "content/site-docs/documentation/app-pulse.md")
+        path.join(REPO_ROOT, "lib/content/documentation/app-pulse.md")
       )
     ).toBe(true);
 

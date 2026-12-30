@@ -7,7 +7,7 @@ import {
   PlusIcon,
   UsersIcon,
 } from "@mdevs/icons";
-import { Badge, Button, Input } from "@mdevs/ui";
+import { Badge, Button, Input } from "@mdevs/ui/primitives";
 import Link from "next/link";
 import { useState } from "react";
 import { toast } from "sonner";

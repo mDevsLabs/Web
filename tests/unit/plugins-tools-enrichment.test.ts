@@ -2,17 +2,18 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import {
   compareEurostatCountries,
   getEurostatData,
-} from "@/lib/plugins/packs/data/eurostat";
-import { jsonToolbox } from "@/lib/plugins/packs/dev/json-toolbox";
+} from "@/lib/plugins/packs/data/statistiques";
+import { jsonToolbox } from "@/lib/plugins/packs/dev/dev-web-toolbox";
 import {
+  compareWeather,
   getAirQuality,
   getAirQualityOutlook,
-} from "@/lib/plugins/packs/meteo/air-quality";
-import { compareWeather, getWeather } from "@/lib/plugins/packs/meteo/weather";
+  getWeather,
+} from "@/lib/plugins/packs/meteo/meteo";
 import {
   getWikidataEntities,
   getWikidataEntity,
-} from "@/lib/plugins/packs/research/wikidata";
+} from "@/lib/plugins/packs/research/wikimedia";
 import {
   clearPublicApiCache,
   fetchPublicJson,

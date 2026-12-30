@@ -119,4 +119,50 @@ describe("updater bureau", () => {
       vi.unstubAllGlobals();
     }
   });
+
+  it("sélectionne les paquets unifiés mAI-Desktop-* sans numéro de version", () => {
+    const unifiedAssets = [
+      asset("mAI-Desktop-win-x64-setup.exe", 126_000_000),
+      asset("mAI-Desktop-win-x64-portable.exe", 125_000_000),
+      asset("mAI-Desktop-mac-x64.dmg", 110_000_000),
+      asset("mAI-Desktop-mac-arm64.dmg", 111_000_000),
+      asset("mAI-Desktop-linux-x64.AppImage", 115_000_000),
+      asset("mAI-Desktop-linux-arm64.AppImage", 116_000_000),
+      asset("mAI-Desktop-linux-x64.deb", 90_000_000),
+      asset("mAI-Desktop-linux-arm64.deb", 91_000_000),
+      asset("mAI-Desktop-linux-x64.rpm", 92_000_000),
+      asset("mAI-Desktop-linux-arm64.rpm", 93_000_000),
+      asset("mAI-ios.ipa", 45_000_000),
+      asset("mAI-android.apk", 48_000_000),
+    ];
+
+    const pick = (platform: string, arch: string, list = unifiedAssets) => {
+      vi.stubGlobal("process", { ...process, arch, platform });
+      try {
+        return selectAssetForCurrentPlatform(list)?.name;
+      } finally {
+        vi.unstubAllGlobals();
+      }
+    };
+
+    expect(pick("win32", "x64")).toBe("mAI-Desktop-win-x64-setup.exe");
+    expect(pick("darwin", "x64")).toBe("mAI-Desktop-mac-x64.dmg");
+    expect(pick("darwin", "arm64")).toBe("mAI-Desktop-mac-arm64.dmg");
+    expect(pick("linux", "x64")).toBe("mAI-Desktop-linux-x64.AppImage");
+    expect(pick("linux", "arm64")).toBe("mAI-Desktop-linux-arm64.AppImage");
+    expect(
+      pick(
+        "linux",
+        "arm64",
+        unifiedAssets.filter((a) => !a.name.endsWith(".AppImage"))
+      )
+    ).toBe("mAI-Desktop-linux-arm64.deb");
+    expect(
+      pick(
+        "linux",
+        "x64",
+        unifiedAssets.filter((a) => a.name.endsWith(".rpm"))
+      )
+    ).toBe("mAI-Desktop-linux-x64.rpm");
+  });
 });

@@ -6,6 +6,7 @@ import {
   ChevronDownIcon,
   FileTextIcon,
   SlidersHorizontalIcon,
+  SparklesIcon,
   XIcon,
 } from "@mdevs/icons";
 import { DefaultChatTransport, type UIMessage } from "ai";
@@ -14,9 +15,9 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import useSWR from "swr";
 import { MessageResponse } from "@/components/ai-elements/message";
 import { Shimmer } from "@/components/ai-elements/shimmer";
-import { ArrowUpIcon, SparklesIcon, StopIcon } from "@/components/chat/icons";
 import { VoiceRecorderButton } from "@/components/chat/input/voice-recorder-button";
 import { MessageReasoning } from "@/components/chat/message-reasoning";
+import { AiSendIcon, AiStopIcon } from "@/components/common/ai-action-icons";
 import {
   buildPagePromptWithMentions,
   extractPageMentionOptions,
@@ -861,7 +862,7 @@ export function AssistantPanel({
                   title="Arrêter la génération"
                   type="button"
                 >
-                  <StopIcon size={14} />
+                  <AiStopIcon className="size-3.5" />
                 </button>
               ) : (
                 <button
@@ -871,7 +872,7 @@ export function AssistantPanel({
                   title="Envoyer"
                   type="submit"
                 >
-                  <ArrowUpIcon size={16} />
+                  <AiSendIcon className="size-4" />
                 </button>
               )}
             </div>

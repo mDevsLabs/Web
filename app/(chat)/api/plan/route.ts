@@ -4,6 +4,10 @@ import { z } from "zod";
 import { resolveBillableTotal } from "@/lib/agent/usage";
 import { fetchUserModels } from "@/lib/ai/models.server";
 import {
+  getPromoAccessErrorMessage,
+  resolvePromoModelRuntime,
+} from "@/lib/ai/promo-models.server";
+import {
   getLanguageModel,
   resolveTierCompatibleModelId,
 } from "@/lib/ai/providers";
@@ -18,6 +22,7 @@ import { planGuardResponse, requirePaidPlan } from "@/lib/auth/plan-guard";
 import { getMaiSessionToken } from "@/lib/auth/session";
 import { enforceChatRateLimit, reserveWeeklyTokenQuota } from "@/lib/chat/auth";
 import { buildMemoryContext, joinMemoryBlocks } from "@/lib/chat/memory";
+import { estimateQuotaReservationTokens } from "@/lib/chat/quota-estimate";
 import { recordTokenUsage, saveChat, saveMessages } from "@/lib/db/queries";
 import { getDb } from "@/lib/db/queries/connection";
 import { getUserPreferences } from "@/lib/db/queries/users";
@@ -83,10 +88,12 @@ export async function POST(request: Request) {
     }
 
     await enforceChatRateLimit(request, userId);
-    // C-19 : la réponse de quota était auparavant ignorée ! Désormais
-    // réservation atomique fail-closed et retour immédiat si refusé.
+    // C-19 / BUG-02 : réservation atomique haute réaliste et retour immédiat si refusé.
     quotaReservation = await reserveWeeklyTokenQuota({
-      reserveTokens: 1024,
+      reserveTokens: estimateQuotaReservationTokens({
+        message: (parsed.data as { message?: unknown }).message,
+        messages: (parsed.data as { messages?: unknown }).messages,
+      }),
       tier,
       userId,
     });
@@ -104,11 +111,25 @@ export async function POST(request: Request) {
         candidate.id === requestedModel ||
         candidate.id.toLowerCase() === requestedModel.toLowerCase()
     );
+    if (!requestedCatalogModel) {
+      const promoResolution = await resolvePromoModelRuntime(
+        requestedModel
+      ).catch(() => ({ status: "not_found" as const }));
+      const promoError = getPromoAccessErrorMessage(promoResolution, tier);
+      if (promoError) {
+        return errorResponse("model_access_denied", {
+          message: promoError,
+          status: 403,
+        });
+      }
+    }
     if (
       !requestedCatalogModel ||
       !isModelAllowedForTier(requestedCatalogModel.id, tier, {
         fournisseur: requestedCatalogModel.fournisseur,
         isFree: requestedCatalogModel.isFree,
+        minTier: requestedCatalogModel.promo?.minTier ?? null,
+        promo: requestedCatalogModel.promo ?? null,
       })
     ) {
       return errorResponse("model_access_denied", {

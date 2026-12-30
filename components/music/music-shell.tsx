@@ -7,20 +7,29 @@ import {
   LibraryIcon,
   ListMusicIcon,
   MenuIcon,
+  PinIcon,
+  PlayIcon,
   PlusIcon,
   SearchIcon,
   SparklesIcon,
   XIcon,
 } from "@mdevs/icons";
+import dynamic from "next/dynamic";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { type ReactNode, useCallback, useEffect, useState } from "react";
 import { toast } from "sonner";
 import useSWR from "swr";
 import { AppMenuItems } from "@/components/common/app-menu-items";
-import { MusicAiPanel } from "@/components/music/music-ai-panel";
 import { MusicBrandLogo } from "@/components/music/music-brand-logo";
 import { useMusicPlayer } from "@/components/music/music-player-provider";
+
+const MusicAiPanel = dynamic(
+  () =>
+    import("@/components/music/music-ai-panel").then((mod) => mod.MusicAiPanel),
+  { ssr: false }
+);
+
 import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
@@ -31,7 +40,9 @@ import { useIsDesktopApp } from "@/hooks/use-is-desktop-app";
 import {
   MAI_MUSIC_AI_PANEL_EVENT,
   type MaiMusicAiPanelEventDetail,
+  type MusicPlaylistDetailDTO,
   type MusicPlaylistDTO,
+  type MusicTrackDTO,
 } from "@/lib/music/types";
 import { cn, fetcher } from "@/lib/utils";
 
@@ -46,13 +57,15 @@ export function MusicShell({ children }: { children: ReactNode }) {
   const pathname = usePathname();
   const router = useRouter();
   const { isDesktop } = useIsDesktopApp();
-  const { currentTrack } = useMusicPlayer();
+  const { currentTrack, playQueue } = useMusicPlayer();
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
   const [aiPanelOpen, setAiPanelOpen] = useState(false);
   const [aiPanelMounted, setAiPanelMounted] = useState(false);
   const [pendingAiPrompt, setPendingAiPrompt] = useState<{
     autoSend: boolean;
-    prompt: string;
+    mentionPlaylist?: MusicPlaylistDTO | null;
+    mentionTrack?: MusicTrackDTO | null;
+    prompt?: string | null;
   } | null>(null);
   const [creatingPlaylist, setCreatingPlaylist] = useState(false);
   const [newPlaylistTitle, setNewPlaylistTitle] = useState("");
@@ -74,10 +87,12 @@ export function MusicShell({ children }: { children: ReactNode }) {
       const detail = (event as CustomEvent<MaiMusicAiPanelEventDetail>).detail;
       const nextOpen = detail?.open ?? true;
       toggleAiPanel(nextOpen);
-      if (detail?.prompt) {
+      if (detail?.prompt || detail?.mentionTrack || detail?.mentionPlaylist) {
         setPendingAiPrompt({
           autoSend: Boolean(detail.autoSend),
-          prompt: detail.prompt,
+          mentionPlaylist: detail.mentionPlaylist ?? null,
+          mentionTrack: detail.mentionTrack ?? null,
+          prompt: detail.prompt ?? null,
         });
       }
     }
@@ -93,10 +108,34 @@ export function MusicShell({ children }: { children: ReactNode }) {
   const { data: playlistsData, mutate: mutatePlaylists } = useSWR<{
     playlists: MusicPlaylistDTO[];
   }>("/api/music/playlists", fetcher, { revalidateOnFocus: false });
-
-  const userPlaylists = (playlistsData?.playlists ?? []).filter(
-    (p) => p.isOwner && !p.isOfficial
+  const { data: musicPrefs } = useSWR<{ pinnedPlaylistIds?: string[] }>(
+    "/api/music/preferences",
+    fetcher,
+    { dedupingInterval: 30_000, revalidateOnFocus: false }
   );
+
+  const pinnedSet = new Set(musicPrefs?.pinnedPlaylistIds ?? []);
+  const userPlaylists = (playlistsData?.playlists ?? [])
+    .filter((p) => p.isOwner && !p.isOfficial)
+    .sort((a, b) => Number(pinnedSet.has(b.id)) - Number(pinnedSet.has(a.id)));
+
+  async function handleQuickPlayPlaylist(playlistId: string) {
+    try {
+      const res = await fetch(
+        `/api/music/playlists/${encodeURIComponent(playlistId)}`
+      );
+      const payload = (await res.json().catch(() => ({}))) as {
+        playlist?: MusicPlaylistDetailDTO;
+      };
+      if (payload.playlist?.tracks.length) {
+        playQueue(payload.playlist.tracks, 0);
+      } else {
+        toast.info("Cette playlist ne contient pas encore de piste.");
+      }
+    } catch {
+      toast.error("Impossible de lancer cette playlist.");
+    }
+  }
 
   async function handleQuickCreatePlaylist(event: React.FormEvent) {
     event.preventDefault();
@@ -289,24 +328,44 @@ export function MusicShell({ children }: { children: ReactNode }) {
           ) : (
             userPlaylists.map((playlist) => {
               const active = pathname === `/music/playlists/${playlist.id}`;
+              const isPinned = pinnedSet.has(playlist.id);
               return (
-                <Link
+                <div
                   className={cn(
-                    "flex items-center gap-2 rounded-lg px-2.5 py-1.5 text-xs transition-colors",
+                    "group flex items-center gap-1 rounded-lg px-2 py-1 text-xs transition-colors",
                     active
                       ? "bg-muted font-medium text-foreground"
                       : "text-muted-foreground hover:bg-muted/40 hover:text-foreground"
                   )}
-                  href={`/music/playlists/${playlist.id}`}
                   key={playlist.id}
-                  onClick={() => setMobileNavOpen(false)}
                 >
-                  <ListMusicIcon className="size-3.5 shrink-0" />
-                  <span className="truncate flex-1">{playlist.title}</span>
-                  <span className="text-[10.5px] opacity-70">
-                    {playlist.trackCount}
-                  </span>
-                </Link>
+                  <Link
+                    className="flex min-w-0 flex-1 items-center gap-2 py-0.5"
+                    href={`/music/playlists/${playlist.id}`}
+                    onClick={() => setMobileNavOpen(false)}
+                  >
+                    {isPinned ? (
+                      <PinIcon className="size-3 shrink-0 text-warning" />
+                    ) : (
+                      <ListMusicIcon className="size-3.5 shrink-0" />
+                    )}
+                    <span className="flex-1 truncate">{playlist.title}</span>
+                    <span className="text-[10.5px] opacity-70">
+                      {playlist.trackCount}
+                    </span>
+                  </Link>
+                  {playlist.trackCount > 0 ? (
+                    <button
+                      aria-label={`Lire ${playlist.title}`}
+                      className="inline-flex size-5 shrink-0 cursor-pointer items-center justify-center rounded opacity-0 transition-opacity hover:bg-background group-hover:opacity-100"
+                      onClick={() => void handleQuickPlayPlaylist(playlist.id)}
+                      title="Lancer la lecture"
+                      type="button"
+                    >
+                      <PlayIcon className="size-3" />
+                    </button>
+                  ) : null}
+                </div>
               );
             })
           )}
@@ -357,9 +416,10 @@ export function MusicShell({ children }: { children: ReactNode }) {
 
       {/* Zone de contenu principale */}
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="sticky top-0 z-20 flex items-center justify-between gap-2 border-b border-border/40 bg-background/90 px-4 py-2.5 backdrop-blur-md md:hidden">
+        <header className="sticky top-0 z-20 flex items-center justify-between gap-2 border-b border-border/40 bg-background/90 px-3 py-2 pt-[calc(env(safe-area-inset-top)+0.5rem)] backdrop-blur-md md:hidden">
           <Button
             aria-label="Ouvrir le menu Music"
+            className="min-h-10 min-w-10 touch-manipulation"
             onClick={() => setMobileNavOpen(true)}
             size="icon-sm"
             type="button"
@@ -368,7 +428,7 @@ export function MusicShell({ children }: { children: ReactNode }) {
             <MenuIcon className="size-5" />
           </Button>
           <Link
-            className="inline-flex items-center gap-1.5 text-sm font-semibold"
+            className="inline-flex min-h-10 items-center gap-1.5 text-sm font-semibold"
             href="/music"
           >
             <MusicBrandLogo
@@ -380,6 +440,7 @@ export function MusicShell({ children }: { children: ReactNode }) {
           <div className="flex items-center gap-1.5">
             <Button
               aria-label="Ouvrir mAI"
+              className="min-h-10 touch-manipulation"
               onClick={() => toggleAiPanel()}
               size="sm"
               type="button"
@@ -408,8 +469,8 @@ export function MusicShell({ children }: { children: ReactNode }) {
 
         <main
           className={cn(
-            "mx-auto w-full max-w-6xl flex-1 px-4 py-6 md:px-8",
-            currentTrack ? "pb-32" : "pb-10"
+            "mx-auto w-full max-w-6xl flex-1 px-4 py-5 md:px-8 md:py-6",
+            currentTrack ? "pb-44 md:pb-32" : "pb-10"
           )}
         >
           {children}
@@ -434,6 +495,8 @@ export function MusicShell({ children }: { children: ReactNode }) {
             )}
           >
             <MusicAiPanel
+              initialMentionPlaylist={pendingAiPrompt?.mentionPlaylist}
+              initialMentionTrack={pendingAiPrompt?.mentionTrack}
               initialPrompt={pendingAiPrompt?.prompt}
               onClose={() => toggleAiPanel(false)}
               onConsumeInitialPrompt={consumePendingAiPrompt}

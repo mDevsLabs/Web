@@ -197,7 +197,7 @@ describe("module support partagé — transitions et suppression", () => {
     const result: any = await service.addTicketResponse({
       message: "",
       newStatus: "in_progress",
-      ticketId: "t1",
+      ticketId: TICKET_UUID,
     });
 
     expect(result.success).toBe(false);
@@ -222,7 +222,7 @@ describe("module support partagé — transitions et suppression", () => {
     const result = await service.addTicketResponse({
       message: "Toujours bloqué",
       newStatus: "reopened",
-      ticketId: "t1",
+      ticketId: TICKET_UUID,
     });
 
     expect(result.success).toBe(true);
@@ -241,7 +241,7 @@ describe("module support partagé — transitions et suppression", () => {
       calls
     );
 
-    const result = await service.deleteTicket({ ticketId: "t1" });
+    const result = await service.deleteTicket({ ticketId: TICKET_UUID });
     expect(result.success).toBe(false);
     expect(calls.some((c) => c.includes("DELETE FROM support_tickets"))).toBe(
       false
@@ -263,7 +263,7 @@ describe("module support partagé — transitions et suppression", () => {
       calls
     );
 
-    const result = await service.deleteTicket({ ticketId: "t1" });
+    const result = await service.deleteTicket({ ticketId: TICKET_UUID });
     expect(result).toMatchObject({ purgedFileKeys: ["k1"], success: true });
     const tombstoneIdx = calls.findIndex((c) =>
       c.includes("INSERT INTO support_storage_tombstones")
@@ -282,10 +282,115 @@ describe("module support partagé — transitions et suppression", () => {
     });
     const result: any = await service.archiveTicket({
       archive: true,
-      ticketId: "t1",
+      ticketId: TICKET_UUID,
     });
     expect(result.success).toBe(false);
     expect(result.error).toMatch(/Non autorisé/);
+  });
+
+  it("A-05 : rejette tout ticketId non UUID dans les mutations SANS toucher la base", async () => {
+    const calls: string[] = [];
+    const service = serviceFor(OWNER, () => [], calls);
+
+    expect(
+      await service.addTicketResponse({ message: "hi", ticketId: "pas-uuid" })
+    ).toMatchObject({ error: "Ticket introuvable.", success: false });
+    expect(
+      await service.updateTicketTitle({
+        newTitle: "Nouveau titre",
+        ticketId: "pas-uuid",
+      })
+    ).toMatchObject({ error: "Ticket introuvable.", success: false });
+    expect(
+      await service.archiveTicket({ archive: true, ticketId: "pas-uuid" })
+    ).toMatchObject({ error: "Ticket introuvable.", success: false });
+    expect(await service.deleteTicket({ ticketId: "pas-uuid" })).toMatchObject({
+      error: "Ticket introuvable.",
+      success: false,
+    });
+    expect(calls).toEqual([]);
+  });
+
+  it("A-05 : n'expose jamais error.message SQL brut au client", async () => {
+    const failingSql: SupportSql = async () => {
+      throw new Error(
+        'relation "support_tickets" violates constraint "secret_col_idx"'
+      );
+    };
+    const service = createSupportService({
+      actor: OWNER,
+      adminEmail: null,
+      appUrl: "https://m-ai.fr",
+      buildAttachmentUrl: (id) => `/api/support/download?id=${id}`,
+      sql: failingSql,
+    });
+
+    const results = await Promise.all([
+      service.getSupportDashboardData(),
+      service.getTicketsList({}),
+      service.getTicketDetails(TICKET_UUID),
+      service.getSupportStats(),
+      service.getTicketAttachments(TICKET_UUID),
+      service.createSupportTicket(CREATE_INPUT),
+      service.addTicketResponse({ message: "test", ticketId: TICKET_UUID }),
+      service.updateTicketTitle({
+        newTitle: "Titre valide",
+        ticketId: TICKET_UUID,
+      }),
+      service.archiveTicket({ archive: true, ticketId: TICKET_UUID }),
+      service.deleteTicket({ ticketId: TICKET_UUID }),
+    ]);
+
+    for (const res of results) {
+      expect(res.success).toBe(false);
+      expect(res.error).toBeTruthy();
+      expect(res.error).not.toContain("secret_col_idx");
+      expect(res.error).not.toContain("support_tickets");
+    }
+  });
+
+  it("A-03 : rattache les pièces jointes uniquement sur uploader_id = actor.id par défaut", async () => {
+    delete process.env.CHAT_OWNER_LEGACY_MATCH;
+    const attachmentUuid = "22222222-2222-4222-8222-222222222222";
+    const calls: string[] = [];
+    const service = serviceFor(
+      OWNER,
+      (text) => {
+        if (text.includes("INSERT INTO support_tickets")) {
+          return [ticketRow({ id: TICKET_UUID })];
+        }
+        if (text.includes("INSERT INTO support_ticket_messages")) {
+          return [{ id: "33333333-3333-4333-8333-333333333333" }];
+        }
+        if (text.includes("FROM support_tickets WHERE id")) {
+          return [ticketRow({ id: TICKET_UUID })];
+        }
+        if (text.includes("SELECT COUNT(*) as cnt")) {
+          return [{ cnt: "0" }];
+        }
+        return [];
+      },
+      calls
+    );
+
+    await service.createSupportTicket({
+      ...CREATE_INPUT,
+      attachmentIds: [attachmentUuid],
+    });
+    await service.addTicketResponse({
+      attachmentIds: [attachmentUuid],
+      message: "Avec fichier",
+      ticketId: TICKET_UUID,
+    });
+
+    const attachmentUpdates = calls.filter((c) =>
+      c.includes("UPDATE support_ticket_attachments")
+    );
+    expect(attachmentUpdates.length).toBeGreaterThanOrEqual(2);
+    for (const query of attachmentUpdates) {
+      expect(query).toContain("uploader_id =");
+      expect(query).not.toContain("uploader_email");
+    }
   });
 });
 

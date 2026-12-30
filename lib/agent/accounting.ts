@@ -33,8 +33,10 @@ export async function recordAgentUsage(params: {
   projectId?: string | null;
   /** Jetons réservés atomiquement avant le run (C-19) à réconcilier. */
   reservedTokens?: number;
+  weekStart?: string;
   onReleaseReservation?: () => Promise<void>;
   onReservationSettled?: () => void;
+  onReservationUnreconciled?: () => void;
 }): Promise<AgentUsageTotals> {
   const usage = params.usage ?? {};
   const inputTokens =
@@ -61,6 +63,7 @@ export async function recordAgentUsage(params: {
   }
 
   let persisted = false;
+  let debitFailed = false;
   await recordTokenUsage({
     chatId: params.chatId ?? null,
     // Attribution figée à l'écriture (migration 0035) : un run Agent ne peut
@@ -79,11 +82,27 @@ export async function recordAgentUsage(params: {
     totalTokens,
     userEmail: params.userEmail,
     userId: params.userId,
+    weekStart: params.weekStart,
   })
-    .then(() => {
+    .then((result) => {
+      if (result && result.ok === false) {
+        debitFailed = true;
+        params.onReservationUnreconciled?.();
+        console.warn(
+          JSON.stringify({
+            event: "agent_usage_persist_unreconciled",
+            queued: result.queued,
+            reason: result.reason,
+            userId: params.userId,
+          })
+        );
+        return;
+      }
       persisted = true;
     })
     .catch((error: unknown) => {
+      debitFailed = true;
+      params.onReservationUnreconciled?.();
       console.warn(
         JSON.stringify({
           event: "agent_usage_persist_failed",
@@ -92,7 +111,7 @@ export async function recordAgentUsage(params: {
         })
       );
     });
-  if (persisted) {
+  if (persisted && !debitFailed) {
     params.onReservationSettled?.();
   }
 

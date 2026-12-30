@@ -4,7 +4,7 @@
 
 Return the server identity, connection URLs, paths, and readiness status.
 
-Returns: `ServerInfo`
+Renvoie : `ServerInfo`
 
 ## Types
 

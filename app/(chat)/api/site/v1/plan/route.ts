@@ -26,6 +26,7 @@ import { resolveEffectiveUserTier } from "@/lib/chat/auth";
 import { getClientIp } from "@/lib/net/client-ip";
 import { getTierLimits } from "@/lib/plans/tier-limits";
 import { checkApiRateLimit } from "@/lib/ratelimit";
+import { isSameOriginRequest } from "@/lib/site/auth-http";
 import { billingProfileSchema } from "@/lib/site/pricing-checkout";
 
 const planActionSchema = z.discriminatedUnion("action", [
@@ -39,17 +40,6 @@ const planActionSchema = z.discriminatedUnion("action", [
     action: z.literal("downgrade_free"),
   }),
 ]);
-
-function isSameOrigin(request: NextRequest): boolean {
-  const origin = request.headers.get("origin");
-  if (!origin) return true;
-  const host = request.headers.get("host") ?? "";
-  try {
-    return new URL(origin).host === host;
-  } catch {
-    return false;
-  }
-}
 
 /**
  * GET /api/site/v1/plan : retourne le forfait actuel et le dernier profil de
@@ -93,9 +83,10 @@ export async function GET(): Promise<Response> {
  * - `downgrade_free` : repasse le compte au forfait Free sans code après confirmation.
  */
 export async function POST(request: NextRequest): Promise<Response> {
-  if (!isSameOrigin(request)) {
-    return errorResponse("invalid_request", {
-      message: "Origine de la requête refusée.",
+  if (!isSameOriginRequest(request)) {
+    return errorResponse("access_denied", {
+      message: "Origine de la requête non autorisée.",
+      status: 403,
     });
   }
 

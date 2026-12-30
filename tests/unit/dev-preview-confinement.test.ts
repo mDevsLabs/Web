@@ -28,6 +28,7 @@ beforeEach(() => {
   requestHeaders.current = new Headers({ host: "localhost:3000" });
   vi.stubEnv("NODE_ENV", "development");
   vi.stubEnv("MAI_DEV_PREVIEW", "true");
+  vi.stubEnv("MAI_DEV_BIND_HOST", "127.0.0.1");
   vi.stubEnv("VERCEL", "");
   vi.stubEnv("CI", "");
   vi.stubEnv("VITEST", "");

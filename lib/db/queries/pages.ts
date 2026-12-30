@@ -93,10 +93,11 @@ export async function countPagesByOwner(ownerIds: string[]) {
 }
 
 export async function listPages(params: {
+  accessibleProjectIds?: string[];
   ownerIds: string[];
   projectId?: string;
   query?: string;
-  scope: "owned" | "project" | "unassigned";
+  scope: "accessible" | "owned" | "project" | "unassigned";
 }) {
   const db = await dbReady();
   const filters: SQL[] = [];
@@ -105,6 +106,18 @@ export async function listPages(params: {
   } else if (params.scope === "unassigned") {
     filters.push(inArray(page.userId, params.ownerIds));
     filters.push(sql`${page.projectId} IS NULL`);
+  } else if (
+    params.scope === "accessible" &&
+    params.accessibleProjectIds &&
+    params.accessibleProjectIds.length > 0
+  ) {
+    const accessFilter = or(
+      inArray(page.userId, params.ownerIds),
+      inArray(page.projectId, params.accessibleProjectIds)
+    );
+    if (accessFilter) {
+      filters.push(accessFilter);
+    }
   } else {
     filters.push(inArray(page.userId, params.ownerIds));
   }
@@ -144,6 +157,61 @@ export async function getPageById(id: string) {
   const db = await dbReady();
   const [row] = await db.select().from(page).where(eq(page.id, id)).limit(1);
   return row ?? null;
+}
+
+/**
+ * Charge les Pages d'un projet pour injection dans le contexte IA (Chat, Agent,
+ * Assistant de page). L'appelant doit avoir validé l'accès au projet via
+ * `getProjectAccess` en amont.
+ */
+export async function getProjectPagesForInjection(params: {
+  limit?: number;
+  projectId: string;
+}) {
+  const db = await dbReady();
+  return db
+    .select({
+      content: page.content,
+      id: page.id,
+      title: page.title,
+      updatedAt: page.updatedAt,
+      wordCount: page.wordCount,
+    })
+    .from(page)
+    .where(eq(page.projectId, params.projectId))
+    .orderBy(desc(page.updatedAt))
+    .limit(Math.min(Math.max(params.limit ?? 20, 1), 40));
+}
+
+/**
+ * Comptage groupé des Pages par projet (évite les requêtes N+1 sur /api/projects).
+ */
+export async function getProjectPageCounts(params: {
+  projectIds: string[];
+}): Promise<Map<string, number>> {
+  const result = new Map<string, number>();
+  if (params.projectIds.length === 0) {
+    return result;
+  }
+  try {
+    const db = await dbReady();
+    const rows = await db
+      .select({
+        count: sql<number>`count(*)::int`,
+        projectId: page.projectId,
+      })
+      .from(page)
+      .where(inArray(page.projectId, params.projectIds))
+      .groupBy(page.projectId);
+    for (const row of rows) {
+      if (row.projectId) {
+        result.set(row.projectId, Number(row.count ?? 0));
+      }
+    }
+    return result;
+  } catch {
+    return result;
+  }
 }
 
 export type CreatePageInput = {

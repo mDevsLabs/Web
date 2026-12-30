@@ -1,0 +1,51 @@
+{
+  "author": "mAI",
+  "category": "culture",
+  "description": "Bibliothèque numérique Gallica (BnF) sans clé API : recherche de sources historiques et littéraires, manuscrits, revues anciennes, cartes, notices Dublin Core et recherche plein texte OCR.",
+  "icon": {
+    "name": "Library",
+    "type": "lucide"
+  },
+  "id": "gallica",
+  "name": "Gallica (BnF)",
+  "permissions": {
+    "network": "read-only",
+    "readsUserData": false,
+    "requiresApproval": false,
+    "writesUserData": false
+  },
+  "tags": [
+    "gallica",
+    "bnf",
+    "histoire",
+    "lettres",
+    "patrimoine",
+    "manuscrits",
+    "archives",
+    "public"
+  ],
+  "tools": [
+    {
+      "description": "Recherche des ouvrages, manuscrits, revues, cartes et archives dans Gallica (BnF) avec filtres par champ, auteur, type, langue et période.",
+      "effect": "read",
+      "id": "searchGallicaDocuments",
+      "label": "Chercher sur Gallica",
+      "systemHint": "searchGallicaDocuments (cite systématiquement le titre, l'auteur, la date et le permalien ARK gallica.bnf.fr)"
+    },
+    {
+      "description": "Consulte la notice Dublin Core détaillée d'un document Gallica via son identifiant ARK.",
+      "effect": "read",
+      "id": "getGallicaDocument",
+      "label": "Notice ARK Gallica",
+      "systemHint": "getGallicaDocument (accepte ark:/12148/... ou un lien Gallica complet)"
+    },
+    {
+      "description": "Recherche des mots ou expressions exactes dans le texte OCR numérisé des sources de Gallica.",
+      "effect": "read",
+      "id": "searchGallicaFullText",
+      "label": "Plein texte Gallica",
+      "systemHint": "searchGallicaFullText (utile pour retrouver des citations, événements ou termes historiques dans des sources primaires)"
+    }
+  ],
+  "version": "1.0.0"
+}

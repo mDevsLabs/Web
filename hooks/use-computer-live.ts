@@ -32,20 +32,38 @@ export function useComputerLive(params: {
   const [error, setError] = useState<string | null>(null);
   const [isBusyAction, setIsBusyAction] = useState(false);
 
-  const liveInFlightRef = useRef(false);
+  const liveInFlightRef = useRef<string | null>(null);
+  const pendingRefetchRef = useRef(false);
+  const currentKeyRef = useRef<string>("");
   const hasLoadedRef = useRef(false);
 
+  const includeTerminal = params.includeTerminal ?? params.panelOpen;
+  const requestKey = `${apiBase}|${params.chatId ?? ""}|${includeTerminal ? "1" : "0"}`;
+  currentKeyRef.current = requestKey;
+
   const fetchLive = useCallback(async () => {
-    if (!params.enabled || liveInFlightRef.current) return;
-    liveInFlightRef.current = true;
+    if (!params.enabled) return;
+    // BUG-28 : mémoriser la clé en vol ; si les paramètres changent pendant
+    // le fetch, programmer un refetch immédiat dès la résolution.
+    if (liveInFlightRef.current !== null) {
+      if (liveInFlightRef.current !== requestKey) {
+        pendingRefetchRef.current = true;
+      }
+      return;
+    }
+    const startedKey = requestKey;
+    liveInFlightRef.current = startedKey;
     try {
       const search = new URLSearchParams();
-      if (params.includeTerminal ?? params.panelOpen) {
+      if (includeTerminal) {
         search.set("includeTerminal", "1");
       }
       if (params.chatId) search.set("chatId", params.chatId);
       const qs = search.toString() ? `?${search.toString()}` : "";
       const res = await fetch(`${apiBase}/live${qs}`, { cache: "no-store" });
+      if (currentKeyRef.current !== startedKey) {
+        return;
+      }
       if (res.status === 403 || res.status === 401) {
         setError(null);
         return;
@@ -55,21 +73,30 @@ export function useComputerLive(params: {
         return;
       }
       const data = (await res.json()) as MayComputerLiveStateDTO;
+      if (currentKeyRef.current !== startedKey) {
+        return;
+      }
       setLive(data);
       setError(null);
     } catch {
-      setError("Connexion à la VM interrompue.");
+      if (currentKeyRef.current === startedKey) {
+        setError("Connexion à la VM interrompue.");
+      }
     } finally {
-      liveInFlightRef.current = false;
-      setLoading(false);
+      const needsRefetch =
+        pendingRefetchRef.current || currentKeyRef.current !== startedKey;
+      liveInFlightRef.current = null;
+      pendingRefetchRef.current = false;
+      if (currentKeyRef.current === startedKey) {
+        setLoading(false);
+      }
+      if (needsRefetch && params.enabled) {
+        queueMicrotask(() => {
+          void fetchLive();
+        });
+      }
     }
-  }, [
-    apiBase,
-    params.chatId,
-    params.enabled,
-    params.includeTerminal,
-    params.panelOpen,
-  ]);
+  }, [apiBase, includeTerminal, params.chatId, params.enabled, requestKey]);
 
   useEffect(() => {
     if (!params.enabled) return;
@@ -141,6 +168,9 @@ export function useComputerLive(params: {
         toast.success("Contrôle du terminal pris : l'IA est en pause.");
         await fetchLive();
         return true;
+      } catch {
+        toast.error("Erreur réseau lors de la prise de contrôle du terminal.");
+        return false;
       } finally {
         setIsBusyAction(false);
       }
@@ -172,6 +202,9 @@ export function useComputerLive(params: {
         toast.success("Main rendue à l'IA.");
         await fetchLive();
         return true;
+      } catch {
+        toast.error("Erreur réseau lors de la restitution du terminal.");
+        return false;
       } finally {
         setIsBusyAction(false);
       }
@@ -222,6 +255,9 @@ export function useComputerLive(params: {
       toast.success("Session VM arrêtée.");
       await fetchLive();
       return true;
+    } catch {
+      toast.error("Erreur réseau lors de l'arrêt de la session VM.");
+      return false;
     } finally {
       setIsBusyAction(false);
     }

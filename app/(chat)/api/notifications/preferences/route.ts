@@ -30,6 +30,7 @@ const prefsSchema = z.object({
   mcpCreated: z.boolean().optional(),
   news: z.boolean().optional(),
   planningTaskCompleted: z.boolean().optional(),
+  planningTaskFailed: z.boolean().optional(),
   projectCreated: z.boolean().optional(),
   pushEnabled: z.boolean().optional(),
   quotaWarning: z.boolean().optional(),

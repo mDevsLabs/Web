@@ -12,175 +12,191 @@ import {
 } from "react";
 import { toast } from "sonner";
 import {
-  MAI_MUSIC_PLAYER_EVENT,
-  type MaiMusicPlayerCommandDetail,
-  MUSIC_PLAYBACK_RATES,
-  type MusicPlaybackRate,
-  type MusicRepeatMode,
-  type MusicTrackDTO,
-} from "@/lib/music/types";
+  computeCrossfadeGains,
+  type MusicDeckId,
+  MusicWebAudioGraph,
+} from "@/lib/music/audio-engine";
+import type { MusicPlaybackRate, MusicTrackDTO } from "@/lib/music/types";
+import {
+  type MusicPlayerContextValue,
+  readPersistedPlayerState,
+  savePersistedPlayerState,
+} from "./player/types";
+import { usePlayerAudioEffects } from "./player/use-player-effects";
+import { usePlayerFavorites } from "./player/use-player-favorites";
+import { usePlayerSystemIntegrations } from "./player/use-player-integrations";
+import { usePlayerQueue } from "./player/use-player-queue";
+import { useSleepTimer } from "./player/use-sleep-timer";
 
-const STORAGE_KEY = "mai.music-player.v1";
-
-type PersistedPlayerState = {
-  animatedCovers: boolean;
-  currentTrack: MusicTrackDTO | null;
-  isMuted: boolean;
-  isShuffle: boolean;
-  playbackRate: MusicPlaybackRate;
-  queue: MusicTrackDTO[];
-  queueIndex: number;
-  repeatMode: MusicRepeatMode;
-  volume: number;
-};
-
-export type SleepTimerMode = "off" | "timer" | "end_of_track";
-
-export type MusicPlayerContextValue = {
-  animatedCovers: boolean;
-  applyFavoriteChanges: (
-    changes: readonly { favorite: boolean; trackId: string }[]
-  ) => void;
-  cancelSleepTimer: () => void;
-  clearQueue: () => void;
-  closePlayer: () => void;
-  currentTime: number;
-  currentTrack: MusicTrackDTO | null;
-  cycleRepeatMode: () => void;
-  duration: number;
-  enqueueNext: (track: MusicTrackDTO) => void;
-  enqueueTrack: (track: MusicTrackDTO) => void;
-  favoriteIds: ReadonlySet<string>;
-  isBuffering: boolean;
-  isMinimized: boolean;
-  isMuted: boolean;
-  isPlaying: boolean;
-  isShuffle: boolean;
-  nextTrack: () => void;
-  nowPlayingOpen: boolean;
-  pausePlayback: () => void;
-  playbackRate: MusicPlaybackRate;
-  playQueue: (tracks: MusicTrackDTO[], startIndex?: number) => void;
-  playTrack: (track: MusicTrackDTO, queue?: MusicTrackDTO[]) => void;
-  previousTrack: () => void;
-  queue: MusicTrackDTO[];
-  queueIndex: number;
-  queueOpen: boolean;
-  registerFavoriteStates: (tracks: readonly MusicTrackDTO[]) => void;
-  removeFromQueue: (index: number) => void;
-  repeatMode: MusicRepeatMode;
-  resumePlayback: () => void;
-  seek: (seconds: number) => void;
-  setAnimatedCovers: (value: boolean) => void;
-  setIsMinimized: (value: boolean) => void;
-  setNowPlayingOpen: (value: boolean) => void;
-  setPlaybackRate: (rate: MusicPlaybackRate) => void;
-  setQueueOpen: (value: boolean) => void;
-  setRepeatMode: (mode: MusicRepeatMode) => void;
-  setShuffle: (value: boolean) => void;
-  setSleepEndOfTrack: () => void;
-  setSleepTimerMinutes: (minutes: number) => void;
-  setVolume: (value: number) => void;
-  sleepTimerMode: SleepTimerMode;
-  sleepTimerRemainingSec: number | null;
-  toggleFavorite: (trackId: string) => Promise<void>;
-  toggleMute: () => void;
-  togglePlay: () => void;
-  toggleShuffle: () => void;
-  volume: number;
-};
+export type { MusicPlayerContextValue, SleepTimerMode } from "./player/types";
 
 const MusicPlayerContext = createContext<MusicPlayerContextValue | null>(null);
 
-function readPersistedState(): PersistedPlayerState | null {
-  if (typeof window === "undefined") return null;
-  try {
-    const raw = window.localStorage.getItem(STORAGE_KEY);
-    if (!raw) return null;
-    const parsed = JSON.parse(raw) as Partial<PersistedPlayerState>;
-    const validRate =
-      typeof parsed.playbackRate === "number" &&
-      (MUSIC_PLAYBACK_RATES as readonly number[]).includes(parsed.playbackRate)
-        ? (parsed.playbackRate as MusicPlaybackRate)
-        : 1;
-    return {
-      animatedCovers:
-        typeof parsed.animatedCovers === "boolean"
-          ? parsed.animatedCovers
-          : true,
-      currentTrack: parsed.currentTrack ?? null,
-      isMuted: Boolean(parsed.isMuted),
-      isShuffle: Boolean(parsed.isShuffle),
-      playbackRate: validRate,
-      queue: Array.isArray(parsed.queue) ? parsed.queue.slice(0, 100) : [],
-      queueIndex: typeof parsed.queueIndex === "number" ? parsed.queueIndex : 0,
-      repeatMode:
-        parsed.repeatMode === "all" || parsed.repeatMode === "one"
-          ? parsed.repeatMode
-          : "off",
-      volume:
-        typeof parsed.volume === "number" &&
-        parsed.volume >= 0 &&
-        parsed.volume <= 1
-          ? parsed.volume
-          : 0.85,
-    };
-  } catch {
-    return null;
-  }
-}
-
 /**
  * Fournisseur audio global de mAI Music, monté dans `app/layout.tsx` afin que
- * la lecture se poursuive sans interruption pendant la navigation dans mAI
- * Chat, Agent, Plan, Vibe, Quizzly ou le Site officiel.
+ * la lecture se poursuive sans interruption pendant la navigation.
+ *
+ * Gère les deux platines `<audio>` (A/B) et le graphe Web Audio API
+ * (fondu enchaîné, fondus doux, DSP) tout en déléguant les effets, favoris,
+ * minuterie de veille et intégrations système à `./player/*`.
  */
 export function MusicPlayerProvider({ children }: { children: ReactNode }) {
-  const audioRef = useRef<HTMLAudioElement | null>(null);
-  const [queue, setQueue] = useState<MusicTrackDTO[]>([]);
-  const [queueIndex, setQueueIndex] = useState(0);
+  const audioARef = useRef<HTMLAudioElement | null>(null);
+  const audioBRef = useRef<HTMLAudioElement | null>(null);
+  const activeDeckRef = useRef<MusicDeckId>("A");
+  const graphRef = useRef<MusicWebAudioGraph | null>(null);
+
   const [currentTrack, setCurrentTrack] = useState<MusicTrackDTO | null>(null);
   const [isPlaying, setIsPlaying] = useState(false);
   const [isBuffering, setIsBuffering] = useState(false);
+  const [isCrossfading, setIsCrossfading] = useState(false);
   const [currentTime, setCurrentTime] = useState(0);
   const [duration, setDuration] = useState(0);
   const [volume, setVolumeState] = useState(0.85);
   const [isMuted, setIsMuted] = useState(false);
-  const [repeatMode, setRepeatMode] = useState<MusicRepeatMode>("off");
-  const [isShuffle, setIsShuffle] = useState(false);
   const [isMinimized, setIsMinimized] = useState(false);
   const [queueOpen, setQueueOpen] = useState(false);
   const [nowPlayingOpen, setNowPlayingOpen] = useState(false);
+  const [fullscreenOpen, setFullscreenOpen] = useState(false);
   const [playbackRate, setPlaybackRateState] = useState<MusicPlaybackRate>(1);
   const [animatedCovers, setAnimatedCovers] = useState(true);
-  const [sleepTimerMode, setSleepTimerMode] = useState<SleepTimerMode>("off");
-  const [sleepTimerEndsAt, setSleepTimerEndsAt] = useState<number | null>(null);
-  const [sleepTimerRemainingSec, setSleepTimerRemainingSec] = useState<
-    number | null
-  >(null);
-  const [favoriteIds, setFavoriteIds] = useState<Set<string>>(new Set());
 
-  const sleepTimerModeRef = useRef<SleepTimerMode>(sleepTimerMode);
-  sleepTimerModeRef.current = sleepTimerMode;
+  const effects = usePlayerAudioEffects();
+  const favorites = usePlayerFavorites();
 
   const hydratedRef = useRef(false);
   const reportedPlayRef = useRef<string | null>(null);
-  const repeatModeRef = useRef<MusicRepeatMode>(repeatMode);
-  repeatModeRef.current = repeatMode;
-  const isShuffleRef = useRef<boolean>(isShuffle);
-  isShuffleRef.current = isShuffle;
-  const queueRef = useRef<MusicTrackDTO[]>(queue);
-  queueRef.current = queue;
-  const queueIndexRef = useRef<number>(queueIndex);
-  queueIndexRef.current = queueIndex;
   const currentTrackRef = useRef<MusicTrackDTO | null>(currentTrack);
   currentTrackRef.current = currentTrack;
+  const volumeRef = useRef<number>(volume);
+  volumeRef.current = volume;
+  const isMutedRef = useRef<boolean>(isMuted);
+  isMutedRef.current = isMuted;
+  const playbackRateRef = useRef<MusicPlaybackRate>(playbackRate);
+  playbackRateRef.current = playbackRate;
 
-  // Hydratation silencieuse de la dernière session sans autoplay forcé.
+  const {
+    cycleRepeatMode,
+    enqueueNext,
+    enqueueNextTracks,
+    enqueueTrack,
+    enqueueTracks,
+    isShuffle,
+    nextPreloadSrc,
+    queue,
+    queueIndex,
+    queueIndexRef,
+    queueRef,
+    removeFromQueue,
+    repeatMode,
+    repeatModeRef,
+    resolveNextCandidate,
+    setIsShuffle,
+    setQueue,
+    setQueueIndex,
+    setRepeatMode,
+    setRepeatModeValue,
+    setShuffleValue,
+    toggleShuffle,
+  } = usePlayerQueue({ currentTrack, currentTrackRef });
+
+  const crossfadeIntervalRef = useRef<number | null>(null);
+  const finishCrossfadeRef = useRef<(() => void) | null>(null);
+  const softPauseTimeoutRef = useRef<number | null>(null);
+
+  const getDeckAudio = useCallback(
+    (deck: MusicDeckId) =>
+      deck === "A" ? audioARef.current : audioBRef.current,
+    []
+  );
+
+  const getActiveAudio = useCallback(
+    () => getDeckAudio(activeDeckRef.current),
+    [getDeckAudio]
+  );
+
+  const getInactiveDeck = useCallback(
+    (): MusicDeckId => (activeDeckRef.current === "A" ? "B" : "A"),
+    []
+  );
+
+  const ensureAudioGraph = useCallback(() => {
+    const audioA = audioARef.current;
+    const audioB = audioBRef.current;
+    if (!audioA || !audioB) return null;
+    if (!graphRef.current) {
+      graphRef.current = new MusicWebAudioGraph();
+    }
+    const graph = graphRef.current;
+    if (!graph.isAttached) {
+      const ok = graph.attachDecks(audioA, audioB);
+      if (!ok) return null;
+      graph.applyEffects(effects.audioEffectsRef.current);
+      graph.setMasterVolume(volumeRef.current, isMutedRef.current);
+      graph.setDeckGain(activeDeckRef.current, 1, 0);
+      graph.setDeckGain(activeDeckRef.current === "A" ? "B" : "A", 0, 0);
+    }
+    void graph.ensureResumed();
+    return graph;
+  }, [effects.audioEffectsRef]);
+
+  const cancelPendingSoftPause = useCallback(() => {
+    if (softPauseTimeoutRef.current !== null) {
+      window.clearTimeout(softPauseTimeoutRef.current);
+      softPauseTimeoutRef.current = null;
+    }
+  }, []);
+
+  const cancelCrossfade = useCallback(() => {
+    if (crossfadeIntervalRef.current !== null) {
+      window.clearInterval(crossfadeIntervalRef.current);
+      crossfadeIntervalRef.current = null;
+    }
+    finishCrossfadeRef.current = null;
+    const inactiveDeck = activeDeckRef.current === "A" ? "B" : "A";
+    const inactiveAudio = getDeckAudio(inactiveDeck);
+    if (inactiveAudio && !inactiveAudio.paused) {
+      inactiveAudio.pause();
+    }
+    const graph = graphRef.current;
+    if (graph?.isAttached) {
+      graph.setDeckGain(activeDeckRef.current, 1, 0);
+      graph.setDeckGain(inactiveDeck, 0, 0);
+    } else {
+      const activeAudio = getActiveAudio();
+      if (activeAudio) {
+        activeAudio.volume = volumeRef.current;
+        activeAudio.muted = isMutedRef.current;
+      }
+    }
+    setIsCrossfading(false);
+  }, [getActiveAudio, getDeckAudio]);
+
+  useEffect(
+    () => () => {
+      if (crossfadeIntervalRef.current !== null) {
+        window.clearInterval(crossfadeIntervalRef.current);
+      }
+      if (softPauseTimeoutRef.current !== null) {
+        window.clearTimeout(softPauseTimeoutRef.current);
+      }
+      graphRef.current?.dispose();
+      graphRef.current = null;
+    },
+    []
+  );
+
+  const playbackTokenRef = useRef(0);
+  const restoreCompletedRef = useRef(false);
+
   useEffect(() => {
-    const restored = readPersistedState();
+    const restored = readPersistedPlayerState();
     hydratedRef.current = true;
-    if (!restored) return;
+    restoreCompletedRef.current = false;
+    if (!restored) {
+      restoreCompletedRef.current = true;
+      return;
+    }
     setQueue(restored.queue);
     setQueueIndex(restored.queueIndex);
     setCurrentTrack(restored.currentTrack);
@@ -190,32 +206,41 @@ export function MusicPlayerProvider({ children }: { children: ReactNode }) {
     setIsShuffle(restored.isShuffle);
     setPlaybackRateState(restored.playbackRate);
     setAnimatedCovers(restored.animatedCovers);
+    effects.setAudioEffectsState(restored.audioEffects);
     if (restored.currentTrack) {
       setDuration(restored.currentTrack.durationSeconds || 0);
     }
-  }, []);
+  }, [
+    effects.setAudioEffectsState,
+    setIsShuffle,
+    setQueue,
+    setQueueIndex,
+    setRepeatMode,
+  ]);
 
-  // Persistance légère de l'état lecteur
   useEffect(() => {
-    if (!hydratedRef.current || typeof window === "undefined") return;
-    try {
-      const snapshot: PersistedPlayerState = {
-        animatedCovers,
-        currentTrack,
-        isMuted,
-        isShuffle,
-        playbackRate,
-        queue: queue.slice(0, 100),
-        queueIndex,
-        repeatMode,
-        volume,
-      };
-      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(snapshot));
-    } catch {
-      // Ignorer quota localStorage éventuel.
+    if (!hydratedRef.current) return;
+    // BUG-33 : évite d'écraser localStorage avec le snapshot vide initial
+    // avant le rendu portant l'état restauré.
+    if (!restoreCompletedRef.current) {
+      restoreCompletedRef.current = true;
+      return;
     }
+    savePersistedPlayerState({
+      animatedCovers,
+      audioEffects: effects.audioEffects,
+      currentTrack,
+      isMuted,
+      isShuffle,
+      playbackRate,
+      queue: queue.slice(0, 100),
+      queueIndex,
+      repeatMode,
+      volume,
+    });
   }, [
     animatedCovers,
+    effects.audioEffects,
     currentTrack,
     isMuted,
     isShuffle,
@@ -236,20 +261,49 @@ export function MusicPlayerProvider({ children }: { children: ReactNode }) {
 
   const startPlayback = useCallback(
     (track: MusicTrackDTO) => {
-      const audio = audioRef.current;
+      cancelPendingSoftPause();
+      cancelCrossfade();
+      const deck = activeDeckRef.current;
+      const audio = getDeckAudio(deck);
       setCurrentTrack(track);
       setCurrentTime(0);
       setDuration(track.durationSeconds || 0);
       reportedPlayRef.current = null;
       if (!audio) return;
-      if (audio.src !== new URL(track.audioSrc, window.location.origin).href) {
+
+      const graph = ensureAudioGraph();
+      const resolvedUrl = new URL(track.audioSrc, window.location.origin).href;
+      if (audio.src !== resolvedUrl) {
         audio.src = track.audioSrc;
       }
       audio.currentTime = 0;
+      audio.playbackRate = playbackRateRef.current;
+
+      if (graph?.isAttached) {
+        if (effects.audioEffectsRef.current.softFade) {
+          graph.setDeckGain(deck, 0.01, 0);
+          graph.setDeckGain(deck, 1, 0.18);
+        } else {
+          graph.setDeckGain(deck, 1, 0);
+        }
+      } else {
+        audio.volume = volumeRef.current;
+        audio.muted = isMutedRef.current;
+      }
+
       setIsBuffering(true);
+      // BUG-33 : jeton de lecture unique pour ignorer les promesses play()
+      // périmées et les AbortError lors d'un enchaînement rapide de pistes.
+      const playToken = ++playbackTokenRef.current;
       void audio
         .play()
         .then(() => {
+          if (
+            playToken !== playbackTokenRef.current ||
+            currentTrackRef.current?.id !== track.id
+          ) {
+            return;
+          }
           setIsPlaying(true);
           setIsBuffering(false);
           if (reportedPlayRef.current !== track.id) {
@@ -257,13 +311,130 @@ export function MusicPlayerProvider({ children }: { children: ReactNode }) {
             recordPlay(track.id, false);
           }
         })
-        .catch(() => {
+        .catch((err: unknown) => {
+          if (
+            playToken !== playbackTokenRef.current ||
+            (err instanceof DOMException && err.name === "AbortError") ||
+            (err as { name?: string })?.name === "AbortError"
+          ) {
+            return;
+          }
           setIsPlaying(false);
           setIsBuffering(false);
           toast.error("Impossible de lire cette piste audio.");
         });
     },
-    [recordPlay]
+    [
+      cancelCrossfade,
+      cancelPendingSoftPause,
+      effects.audioEffectsRef,
+      ensureAudioGraph,
+      getDeckAudio,
+      recordPlay,
+    ]
+  );
+
+  const beginCrossfadeTo = useCallback(
+    (candidate: { index: number; track: MusicTrackDTO }, fadeSec: number) => {
+      if (crossfadeIntervalRef.current !== null) return;
+      const outgoingDeck = activeDeckRef.current;
+      const incomingDeck = getInactiveDeck();
+      const outgoingAudio = getDeckAudio(outgoingDeck);
+      const incomingAudio = getDeckAudio(incomingDeck);
+      if (!outgoingAudio || !incomingAudio) return;
+
+      const graph = ensureAudioGraph();
+      const incomingUrl = new URL(
+        candidate.track.audioSrc,
+        window.location.origin
+      ).href;
+      if (incomingAudio.src !== incomingUrl) {
+        incomingAudio.src = candidate.track.audioSrc;
+      }
+      incomingAudio.currentTime = 0;
+      incomingAudio.playbackRate = playbackRateRef.current;
+
+      if (graph?.isAttached) {
+        graph.setDeckGain(incomingDeck, 0, 0);
+      } else {
+        incomingAudio.muted = isMutedRef.current;
+        incomingAudio.volume = 0;
+      }
+
+      const previousTrack = currentTrackRef.current;
+      const effectiveDurationMs = Math.max(500, Math.round(fadeSec * 1000));
+      const startedAt = performance.now();
+      setIsCrossfading(true);
+
+      const finish = () => {
+        if (crossfadeIntervalRef.current !== null) {
+          window.clearInterval(crossfadeIntervalRef.current);
+          crossfadeIntervalRef.current = null;
+        }
+        finishCrossfadeRef.current = null;
+        activeDeckRef.current = incomingDeck;
+        if (!outgoingAudio.paused) {
+          outgoingAudio.pause();
+        }
+        if (graph?.isAttached) {
+          graph.setDeckGain(incomingDeck, 1, 0);
+          graph.setDeckGain(outgoingDeck, 0, 0);
+        } else {
+          incomingAudio.volume = volumeRef.current;
+          incomingAudio.muted = isMutedRef.current;
+          outgoingAudio.volume = volumeRef.current;
+        }
+        if (previousTrack) {
+          recordPlay(previousTrack.id, true);
+        }
+        setQueueIndex(candidate.index);
+        setCurrentTrack(candidate.track);
+        setCurrentTime(incomingAudio.currentTime || 0);
+        setDuration(
+          Number.isFinite(incomingAudio.duration) && incomingAudio.duration > 0
+            ? incomingAudio.duration
+            : candidate.track.durationSeconds || 0
+        );
+        reportedPlayRef.current = candidate.track.id;
+        recordPlay(candidate.track.id, false);
+        setIsCrossfading(false);
+        setIsPlaying(!incomingAudio.paused);
+      };
+
+      finishCrossfadeRef.current = finish;
+
+      void incomingAudio
+        .play()
+        .then(() => {
+          crossfadeIntervalRef.current = window.setInterval(() => {
+            const elapsed = performance.now() - startedAt;
+            const progress = Math.min(1, elapsed / effectiveDurationMs);
+            const { incoming, outgoing } = computeCrossfadeGains(progress);
+            if (graph?.isAttached) {
+              graph.setDeckGain(outgoingDeck, outgoing, 0.04);
+              graph.setDeckGain(incomingDeck, incoming, 0.04);
+            } else {
+              const effVol = isMutedRef.current ? 0 : volumeRef.current;
+              outgoingAudio.volume = Math.max(
+                0,
+                Math.min(1, outgoing * effVol)
+              );
+              incomingAudio.volume = Math.max(
+                0,
+                Math.min(1, incoming * effVol)
+              );
+            }
+            if (progress >= 1) {
+              finish();
+            }
+          }, 50);
+        })
+        .catch(() => {
+          finishCrossfadeRef.current = null;
+          setIsCrossfading(false);
+        });
+    },
+    [ensureAudioGraph, getDeckAudio, getInactiveDeck, recordPlay, setQueueIndex]
   );
 
   const playQueue = useCallback(
@@ -275,18 +446,86 @@ export function MusicPlayerProvider({ children }: { children: ReactNode }) {
       setIsMinimized(false);
       startPlayback(tracks[safeIndex]);
     },
-    [startPlayback]
+    [setQueue, setQueueIndex, startPlayback]
   );
+
+  const pausePlayback = useCallback(() => {
+    cancelCrossfade();
+    cancelPendingSoftPause();
+    const deck = activeDeckRef.current;
+    const audio = getDeckAudio(deck);
+    if (!audio) return;
+    if (audio.paused) {
+      setIsPlaying(false);
+      return;
+    }
+    const graph = graphRef.current;
+    if (effects.audioEffectsRef.current.softFade && graph?.isAttached) {
+      graph.setDeckGain(deck, 0.001, 0.16);
+      setIsPlaying(false);
+      softPauseTimeoutRef.current = window.setTimeout(() => {
+        softPauseTimeoutRef.current = null;
+        if (!audio.paused) {
+          audio.pause();
+        }
+        graph.setDeckGain(deck, 1, 0);
+      }, 170);
+      return;
+    }
+    audio.pause();
+    setIsPlaying(false);
+  }, [
+    cancelCrossfade,
+    cancelPendingSoftPause,
+    effects.audioEffectsRef,
+    getDeckAudio,
+  ]);
+
+  const resumePlayback = useCallback(() => {
+    cancelPendingSoftPause();
+    const deck = activeDeckRef.current;
+    const audio = getDeckAudio(deck);
+    const track = currentTrackRef.current;
+    if (!audio || !track) return;
+    if (!audio.src) {
+      startPlayback(track);
+      return;
+    }
+    const graph = ensureAudioGraph();
+    if (graph?.isAttached) {
+      if (effects.audioEffectsRef.current.softFade) {
+        graph.setDeckGain(deck, 0.01, 0);
+        graph.setDeckGain(deck, 1, 0.18);
+      } else {
+        graph.setDeckGain(deck, 1, 0);
+      }
+    }
+    if (audio.paused) {
+      void audio
+        .play()
+        .then(() => setIsPlaying(true))
+        .catch(() => {
+          toast.error("Lecture audio refusée par le navigateur.");
+        });
+    } else {
+      setIsPlaying(true);
+    }
+  }, [
+    cancelPendingSoftPause,
+    effects.audioEffectsRef,
+    ensureAudioGraph,
+    getDeckAudio,
+    startPlayback,
+  ]);
 
   const playTrack = useCallback(
     (track: MusicTrackDTO, explicitQueue?: MusicTrackDTO[]) => {
-      if (currentTrackRef.current?.id === track.id && audioRef.current?.src) {
-        const audio = audioRef.current;
-        if (audio.paused) {
-          void audio.play().then(() => setIsPlaying(true));
+      const activeAudio = getActiveAudio();
+      if (currentTrackRef.current?.id === track.id && activeAudio?.src) {
+        if (activeAudio.paused || softPauseTimeoutRef.current !== null) {
+          resumePlayback();
         } else {
-          audio.pause();
-          setIsPlaying(false);
+          pausePlayback();
         }
         return;
       }
@@ -295,39 +534,23 @@ export function MusicPlayerProvider({ children }: { children: ReactNode }) {
       const idx = nextQueue.findIndex((t) => t.id === track.id);
       playQueue(nextQueue, idx >= 0 ? idx : 0);
     },
-    [playQueue]
+    [getActiveAudio, pausePlayback, playQueue, resumePlayback]
   );
 
   const nextTrack = useCallback(() => {
-    const list = queueRef.current;
-    if (list.length === 0) return;
-    if (repeatModeRef.current === "one" && currentTrackRef.current) {
-      startPlayback(currentTrackRef.current);
+    const candidate = resolveNextCandidate();
+    if (!candidate) {
+      setIsPlaying(false);
       return;
     }
-    let nextIdx: number;
-    if (isShuffleRef.current && list.length > 1) {
-      do {
-        nextIdx = Math.floor(Math.random() * list.length);
-      } while (nextIdx === queueIndexRef.current);
-    } else {
-      nextIdx = queueIndexRef.current + 1;
-      if (nextIdx >= list.length) {
-        if (repeatModeRef.current === "all") {
-          nextIdx = 0;
-        } else {
-          setIsPlaying(false);
-          return;
-        }
-      }
-    }
-    setQueueIndex(nextIdx);
-    startPlayback(list[nextIdx]);
-  }, [startPlayback]);
+    setQueueIndex(candidate.index);
+    startPlayback(candidate.track);
+  }, [resolveNextCandidate, setQueueIndex, startPlayback]);
 
   const previousTrack = useCallback(() => {
-    const audio = audioRef.current;
+    const audio = getActiveAudio();
     if (audio && audio.currentTime > 3) {
+      cancelCrossfade();
       audio.currentTime = 0;
       setCurrentTime(0);
       return;
@@ -340,59 +563,35 @@ export function MusicPlayerProvider({ children }: { children: ReactNode }) {
     }
     setQueueIndex(prevIdx);
     startPlayback(list[prevIdx]);
-  }, [startPlayback]);
+  }, [
+    cancelCrossfade,
+    getActiveAudio,
+    queueIndexRef,
+    queueRef,
+    repeatModeRef,
+    setQueueIndex,
+    startPlayback,
+  ]);
 
   const togglePlay = useCallback(() => {
-    const audio = audioRef.current;
+    const audio = getActiveAudio();
     const track = currentTrackRef.current;
     if (!audio || !track) return;
     if (!audio.src) {
       startPlayback(track);
       return;
     }
-    if (audio.paused) {
-      void audio
-        .play()
-        .then(() => setIsPlaying(true))
-        .catch(() => {
-          toast.error("Lecture audio refusée par le navigateur.");
-        });
+    if (audio.paused || softPauseTimeoutRef.current !== null) {
+      resumePlayback();
     } else {
-      audio.pause();
-      setIsPlaying(false);
+      pausePlayback();
     }
-  }, [startPlayback]);
-
-  const pausePlayback = useCallback(() => {
-    const audio = audioRef.current;
-    if (!audio) return;
-    if (!audio.paused) {
-      audio.pause();
-    }
-    setIsPlaying(false);
-  }, []);
-
-  const resumePlayback = useCallback(() => {
-    const audio = audioRef.current;
-    const track = currentTrackRef.current;
-    if (!audio || !track) return;
-    if (!audio.src) {
-      startPlayback(track);
-      return;
-    }
-    if (audio.paused) {
-      void audio
-        .play()
-        .then(() => setIsPlaying(true))
-        .catch(() => {
-          toast.error("Lecture audio refusée par le navigateur.");
-        });
-    }
-  }, [startPlayback]);
+  }, [getActiveAudio, pausePlayback, resumePlayback, startPlayback]);
 
   const seek = useCallback(
     (seconds: number) => {
-      const audio = audioRef.current;
+      cancelCrossfade();
+      const audio = getActiveAudio();
       if (!audio || !Number.isFinite(seconds)) return;
       const bounded = Math.max(
         0,
@@ -401,79 +600,55 @@ export function MusicPlayerProvider({ children }: { children: ReactNode }) {
       audio.currentTime = bounded;
       setCurrentTime(bounded);
     },
-    [duration]
+    [cancelCrossfade, duration, getActiveAudio]
   );
 
   const setVolume = useCallback((val: number) => {
     const bounded = Math.max(0, Math.min(1, val));
     setVolumeState(bounded);
     setIsMuted(bounded === 0);
-    if (audioRef.current) {
-      audioRef.current.volume = bounded;
-      audioRef.current.muted = bounded === 0;
+    const graph = graphRef.current;
+    if (graph?.isAttached) {
+      graph.setMasterVolume(bounded, bounded === 0);
+    } else {
+      for (const el of [audioARef.current, audioBRef.current]) {
+        if (el) {
+          el.volume = bounded;
+          el.muted = bounded === 0;
+        }
+      }
     }
   }, []);
 
   const toggleMute = useCallback(() => {
     setIsMuted((prev) => {
       const next = !prev;
-      if (audioRef.current) {
-        audioRef.current.muted = next;
+      const graph = graphRef.current;
+      if (graph?.isAttached) {
+        graph.setMasterVolume(volumeRef.current, next);
+      } else {
+        for (const el of [audioARef.current, audioBRef.current]) {
+          if (el) el.muted = next;
+        }
       }
       return next;
     });
   }, []);
 
-  const cycleRepeatMode = useCallback(() => {
-    setRepeatMode((prev) =>
-      prev === "off" ? "all" : prev === "all" ? "one" : "off"
-    );
-  }, []);
+  const readFrequencyData = useCallback(
+    (target: Uint8Array<ArrayBuffer>) =>
+      graphRef.current?.readFrequencyData(target) ?? false,
+    []
+  );
 
-  const setRepeatModeValue = useCallback((mode: MusicRepeatMode) => {
-    setRepeatMode(mode);
-  }, []);
-
-  const toggleShuffle = useCallback(() => {
-    setIsShuffle((prev) => !prev);
-  }, []);
-
-  const setShuffleValue = useCallback((value: boolean) => {
-    setIsShuffle(value);
-  }, []);
-
-  const enqueueTrack = useCallback((track: MusicTrackDTO) => {
-    setQueue((prev) => {
-      if (prev.length === 0) {
-        return [track];
-      }
-      return [...prev, track];
-    });
-    toast.success(`« ${track.title} » ajouté à la file d'attente.`);
-  }, []);
-
-  const enqueueNext = useCallback((track: MusicTrackDTO) => {
-    setQueue((prev) => {
-      if (prev.length === 0) return [track];
-      const copy = [...prev];
-      copy.splice(queueIndexRef.current + 1, 0, track);
-      return copy;
-    });
-    toast.success(`« ${track.title} » jouera ensuite.`);
-  }, []);
-
-  const removeFromQueue = useCallback((index: number) => {
-    setQueue((prev) => {
-      if (index < 0 || index >= prev.length) return prev;
-      const next = prev.filter((_, idx) => idx !== index);
-      if (index < queueIndexRef.current) {
-        setQueueIndex((i) => Math.max(0, i - 1));
-      }
-      return next;
-    });
-  }, []);
+  const readWaveformData = useCallback(
+    (target: Uint8Array<ArrayBuffer>) =>
+      graphRef.current?.readWaveformData(target) ?? false,
+    []
+  );
 
   const clearQueue = useCallback(() => {
+    cancelCrossfade();
     const active = currentTrackRef.current;
     if (active) {
       setQueue([active]);
@@ -482,14 +657,17 @@ export function MusicPlayerProvider({ children }: { children: ReactNode }) {
       setQueue([]);
       setQueueIndex(0);
     }
-  }, []);
+  }, [cancelCrossfade, setQueue, setQueueIndex]);
 
   const closePlayer = useCallback(() => {
-    const audio = audioRef.current;
-    if (audio) {
-      audio.pause();
-      audio.removeAttribute("src");
-      audio.load();
+    cancelPendingSoftPause();
+    cancelCrossfade();
+    for (const audio of [audioARef.current, audioBRef.current]) {
+      if (audio) {
+        audio.pause();
+        audio.removeAttribute("src");
+        audio.load();
+      }
     }
     setIsPlaying(false);
     setCurrentTrack(null);
@@ -498,302 +676,128 @@ export function MusicPlayerProvider({ children }: { children: ReactNode }) {
     setCurrentTime(0);
     setDuration(0);
     setQueueOpen(false);
-  }, []);
-
-  const applyFavoriteChanges = useCallback(
-    (changes: readonly { favorite: boolean; trackId: string }[]) => {
-      if (changes.length === 0) return;
-      setFavoriteIds((prev) => {
-        let changed = false;
-        const next = new Set(prev);
-        for (const item of changes) {
-          if (item.favorite && !next.has(item.trackId)) {
-            next.add(item.trackId);
-            changed = true;
-          } else if (!item.favorite && next.has(item.trackId)) {
-            next.delete(item.trackId);
-            changed = true;
-          }
-        }
-        return changed ? next : prev;
-      });
-    },
-    []
-  );
-
-  const registerFavoriteStates = useCallback(
-    (tracks: readonly MusicTrackDTO[]) => {
-      setFavoriteIds((prev) => {
-        let changed = false;
-        const next = new Set(prev);
-        for (const t of tracks) {
-          if (t.isFavorite === true && !next.has(t.id)) {
-            next.add(t.id);
-            changed = true;
-          } else if (t.isFavorite === false && next.has(t.id)) {
-            next.delete(t.id);
-            changed = true;
-          }
-        }
-        return changed ? next : prev;
-      });
-    },
-    []
-  );
-
-  const toggleFavorite = useCallback(async (trackId: string) => {
-    let nextState = true;
-    setFavoriteIds((prev) => {
-      const next = new Set(prev);
-      if (next.has(trackId)) {
-        next.delete(trackId);
-        nextState = false;
-      } else {
-        next.add(trackId);
-        nextState = true;
-      }
-      return next;
-    });
-    try {
-      const res = await fetch("/api/music/favorites", {
-        body: JSON.stringify({ favorite: nextState, trackId }),
-        headers: { "Content-Type": "application/json" },
-        method: "POST",
-      });
-      if (!res.ok) {
-        throw new Error("favorite_failed");
-      }
-    } catch {
-      setFavoriteIds((prev) => {
-        const reverted = new Set(prev);
-        if (nextState) reverted.delete(trackId);
-        else reverted.add(trackId);
-        return reverted;
-      });
-      toast.error("Impossible de mettre à jour ce favori.");
-    }
-  }, []);
+    setNowPlayingOpen(false);
+  }, [cancelCrossfade, cancelPendingSoftPause, setQueue, setQueueIndex]);
 
   const setPlaybackRate = useCallback((rate: MusicPlaybackRate) => {
     setPlaybackRateState(rate);
   }, []);
 
-  const cancelSleepTimer = useCallback(() => {
-    setSleepTimerMode("off");
-    setSleepTimerEndsAt(null);
-    setSleepTimerRemainingSec(null);
-  }, []);
+  const sleepTimer = useSleepTimer({ pausePlayback });
 
-  const setSleepTimerMinutes = useCallback((minutes: number) => {
-    const safeMin = Math.max(1, Math.min(240, Math.round(minutes)));
-    const endsAt = Date.now() + safeMin * 60_000;
-    setSleepTimerMode("timer");
-    setSleepTimerEndsAt(endsAt);
-    setSleepTimerRemainingSec(safeMin * 60);
-    toast.success(`Minuterie de veille réglée sur ${safeMin} min.`);
-  }, []);
-
-  const setSleepEndOfTrack = useCallback(() => {
-    setSleepTimerMode("end_of_track");
-    setSleepTimerEndsAt(null);
-    setSleepTimerRemainingSec(null);
-    toast.success("La lecture s'arrêtera à la fin de cette piste.");
-  }, []);
-
-  // Décompte de la minuterie de veille
   useEffect(() => {
-    if (sleepTimerMode !== "timer" || sleepTimerEndsAt === null) {
-      return;
-    }
-    const tick = () => {
-      const remaining = Math.max(
-        0,
-        Math.ceil((sleepTimerEndsAt - Date.now()) / 1000)
-      );
-      setSleepTimerRemainingSec(remaining);
-      if (remaining <= 0) {
-        const audio = audioRef.current;
-        if (audio && !audio.paused) {
-          audio.pause();
-        }
-        setIsPlaying(false);
-        setSleepTimerMode("off");
-        setSleepTimerEndsAt(null);
-        setSleepTimerRemainingSec(null);
-        toast.info("Minuterie de veille écoulée — lecture mise en pause.");
+    const graph = graphRef.current;
+    if (graph?.isAttached) {
+      graph.setMasterVolume(volume, isMuted);
+      graph.applyEffects(effects.audioEffects);
+    } else {
+      for (const audio of [audioARef.current, audioBRef.current]) {
+        if (!audio) continue;
+        audio.volume = volume;
+        audio.muted = isMuted;
       }
-    };
-    tick();
-    const timer = window.setInterval(tick, 1000);
-    return () => window.clearInterval(timer);
-  }, [sleepTimerEndsAt, sleepTimerMode]);
-
-  // Synchronisation volume et vitesse de lecture sur l'élément <audio>
-  useEffect(() => {
-    const audio = audioRef.current;
-    if (!audio) return;
-    audio.volume = volume;
-    audio.muted = isMuted;
-    audio.playbackRate = playbackRate;
-  }, [isMuted, playbackRate, volume]);
-
-  // Raccourcis clavier globaux uniquement sur `/music*` (hors champs de saisie)
-  useEffect(() => {
-    if (typeof window === "undefined") return;
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (!window.location.pathname.startsWith("/music")) return;
-      if (!currentTrackRef.current) return;
-      if (event.metaKey || event.ctrlKey || event.altKey) return;
-      const target = event.target as HTMLElement | null;
-      if (
-        target &&
-        (target.tagName === "INPUT" ||
-          target.tagName === "TEXTAREA" ||
-          target.tagName === "SELECT" ||
-          target.isContentEditable)
-      ) {
-        return;
+    }
+    for (const audio of [audioARef.current, audioBRef.current]) {
+      if (audio) {
+        audio.playbackRate = playbackRate;
       }
-      if (event.code === "Space") {
-        event.preventDefault();
-        togglePlay();
-      } else if (event.key === "ArrowRight") {
-        event.preventDefault();
-        const audio = audioRef.current;
-        if (audio) seek(Math.min(audio.duration || 0, audio.currentTime + 10));
-      } else if (event.key === "ArrowLeft") {
-        event.preventDefault();
-        const audio = audioRef.current;
-        if (audio) seek(Math.max(0, audio.currentTime - 10));
-      } else if (event.key.toLowerCase() === "m") {
-        event.preventDefault();
-        toggleMute();
-      } else if (event.key.toLowerCase() === "s") {
-        event.preventDefault();
-        toggleShuffle();
-      } else if (event.key.toLowerCase() === "r") {
-        event.preventDefault();
-        cycleRepeatMode();
-      }
-    };
-    window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
-  }, [cycleRepeatMode, seek, toggleMute, togglePlay, toggleShuffle]);
+    }
+  }, [effects.audioEffects, isMuted, playbackRate, volume]);
 
-  // Intégration MediaSession API (touches multimédia clavier / écran verrouillé)
-  useEffect(() => {
-    if (typeof navigator === "undefined" || !("mediaSession" in navigator)) {
-      return;
-    }
-    const ms = navigator.mediaSession;
-    if (!currentTrack) {
-      ms.metadata = null;
-      return;
-    }
-    if (typeof MediaMetadata !== "undefined") {
-      ms.metadata = new MediaMetadata({
-        album: currentTrack.album ?? "mAI Music",
-        artwork: currentTrack.coverSrc
-          ? [{ sizes: "512x512", src: currentTrack.coverSrc }]
-          : [],
-        title: currentTrack.title,
-      });
-    }
-    ms.playbackState = isPlaying ? "playing" : "paused";
-    try {
-      ms.setActionHandler("play", () => togglePlay());
-      ms.setActionHandler("pause", () => togglePlay());
-      ms.setActionHandler("previoustrack", () => previousTrack());
-      ms.setActionHandler("nexttrack", () => nextTrack());
-      ms.setActionHandler("seekto", (details) => {
-        if (typeof details.seekTime === "number") {
-          seek(details.seekTime);
-        }
-      });
-    } catch {
-      // Certains navigateurs limitent une partie des handlers MediaSession.
-    }
-  }, [currentTrack, isPlaying, nextTrack, previousTrack, seek, togglePlay]);
-
-  // Écoute des commandes issues de l'outil IA `maiMusic` dans le Chat et du panneau mAI
-  useEffect(() => {
-    if (typeof window === "undefined") return;
-    const onCommand = (ev: Event) => {
-      const detail = (ev as CustomEvent<MaiMusicPlayerCommandDetail>).detail;
-      if (!detail) return;
-      switch (detail.action) {
-        case "play_track":
-          playTrack(detail.track, detail.queue);
-          break;
-        case "play_queue":
-          playQueue(detail.tracks, detail.startIndex ?? 0);
-          break;
-        case "enqueue_tracks":
-          if (detail.tracks.length > 0) {
-            setQueue((prev) => [...prev, ...detail.tracks]);
-            toast.success(
-              `${detail.tracks.length} piste(s) ajoutée(s) à la file d'attente.`
-            );
-          }
-          break;
-        case "pause":
-          pausePlayback();
-          break;
-        case "resume":
-          resumePlayback();
-          break;
-        case "next":
-          nextTrack();
-          break;
-        case "previous":
-          previousTrack();
-          break;
-        case "set_repeat":
-          setRepeatModeValue(detail.mode);
-          break;
-        case "set_shuffle":
-          setShuffleValue(detail.enabled);
-          break;
-        case "clear_queue":
-          clearQueue();
-          break;
-      }
-    };
-    window.addEventListener(MAI_MUSIC_PLAYER_EVENT, onCommand);
-    return () => {
-      window.removeEventListener(MAI_MUSIC_PLAYER_EVENT, onCommand);
-    };
-  }, [
+  usePlayerSystemIntegrations({
+    cancelSleepTimer: sleepTimer.cancelSleepTimer,
     clearQueue,
+    currentTrack,
+    currentTrackRef,
+    cycleRepeatMode,
+    getActiveAudio,
+    isPlaying,
     nextTrack,
     pausePlayback,
     playQueue,
     playTrack,
     previousTrack,
     resumePlayback,
+    seek,
+    setAudioEffects: effects.setAudioEffects,
+    setFullscreenOpen,
+    setPlaybackRate,
+    setQueue,
     setRepeatModeValue,
     setShuffleValue,
-  ]);
+    setSleepEndOfTrack: sleepTimer.setSleepEndOfTrack,
+    setSleepTimerMinutes: sleepTimer.setSleepTimerMinutes,
+    toggleMute,
+    togglePlay,
+    toggleShuffle,
+  });
 
-  const nextPreloadSrc = useMemo(() => {
-    if (queue.length <= 1 || isShuffle) return null;
-    const nextIdx = queueIndex + 1;
-    const candidate =
-      nextIdx < queue.length
-        ? queue[nextIdx]
-        : repeatMode === "all"
-          ? queue[0]
-          : null;
-    return candidate && candidate.id !== currentTrack?.id
-      ? candidate.audioSrc
-      : null;
-  }, [currentTrack?.id, isShuffle, queue, queueIndex, repeatMode]);
+  const handleDeckTimeUpdate = useCallback(
+    (deck: MusicDeckId, el: HTMLAudioElement) => {
+      if (deck !== activeDeckRef.current) return;
+      setCurrentTime(el.currentTime);
+
+      const cfSec = effects.audioEffectsRef.current.crossfadeSeconds;
+      if (
+        cfSec <= 0 ||
+        crossfadeIntervalRef.current !== null ||
+        sleepTimer.sleepTimerModeRef.current === "end_of_track"
+      ) {
+        return;
+      }
+      const total = el.duration;
+      if (!Number.isFinite(total) || total <= cfSec + 2) {
+        return;
+      }
+      const remaining = total - el.currentTime;
+      if (remaining > 0.25 && remaining <= cfSec) {
+        const candidate = resolveNextCandidate();
+        if (candidate) {
+          beginCrossfadeTo(candidate, remaining);
+        }
+      }
+    },
+    [
+      beginCrossfadeTo,
+      effects.audioEffectsRef,
+      resolveNextCandidate,
+      sleepTimer.sleepTimerModeRef,
+    ]
+  );
+
+  const handleDeckEnded = useCallback(
+    (deck: MusicDeckId) => {
+      if (deck !== activeDeckRef.current) return;
+      if (finishCrossfadeRef.current) {
+        finishCrossfadeRef.current();
+        return;
+      }
+      if (currentTrackRef.current) {
+        recordPlay(currentTrackRef.current.id, true);
+      }
+      if (sleepTimer.sleepTimerModeRef.current === "end_of_track") {
+        setIsPlaying(false);
+        sleepTimer.cancelSleepTimer();
+        toast.info("Fin de la piste — minuterie de veille appliquée.");
+        return;
+      }
+      nextTrack();
+    },
+    [
+      nextTrack,
+      recordPlay,
+      sleepTimer.cancelSleepTimer,
+      sleepTimer.sleepTimerModeRef,
+    ]
+  );
 
   const value = useMemo<MusicPlayerContextValue>(
     () => ({
       animatedCovers,
-      applyFavoriteChanges,
-      cancelSleepTimer,
+      applyEqPreset: effects.applyEqPreset,
+      applyFavoriteChanges: favorites.applyFavoriteChanges,
+      audioEffects: effects.audioEffects,
+      cancelSleepTimer: sleepTimer.cancelSleepTimer,
       clearQueue,
       closePlayer,
       currentTime,
@@ -801,9 +805,13 @@ export function MusicPlayerProvider({ children }: { children: ReactNode }) {
       cycleRepeatMode,
       duration,
       enqueueNext,
+      enqueueNextTracks,
       enqueueTrack,
-      favoriteIds,
+      enqueueTracks,
+      favoriteIds: favorites.favoriteIds,
+      fullscreenOpen,
       isBuffering,
+      isCrossfading,
       isMinimized,
       isMuted,
       isPlaying,
@@ -818,24 +826,34 @@ export function MusicPlayerProvider({ children }: { children: ReactNode }) {
       queue,
       queueIndex,
       queueOpen,
-      registerFavoriteStates,
+      readFrequencyData,
+      readWaveformData,
+      registerFavoriteStates: favorites.registerFavoriteStates,
       removeFromQueue,
       repeatMode,
+      resetAudioEffects: effects.resetAudioEffects,
       resumePlayback,
       seek,
       setAnimatedCovers,
+      setAudioEffects: effects.setAudioEffects,
+      setCrossfadeSeconds: effects.setCrossfadeSeconds,
+      setEqBand: effects.setEqBand,
+      setFullscreenOpen,
       setIsMinimized,
+      setNormalizeVolume: effects.setNormalizeVolume,
       setNowPlayingOpen,
       setPlaybackRate,
       setQueueOpen,
       setRepeatMode: setRepeatModeValue,
       setShuffle: setShuffleValue,
-      setSleepEndOfTrack,
-      setSleepTimerMinutes,
+      setSleepEndOfTrack: sleepTimer.setSleepEndOfTrack,
+      setSleepTimerMinutes: sleepTimer.setSleepTimerMinutes,
+      setSoftFade: effects.setSoftFade,
+      setVisualizerMode: effects.setVisualizerMode,
       setVolume,
-      sleepTimerMode,
-      sleepTimerRemainingSec,
-      toggleFavorite,
+      sleepTimerMode: sleepTimer.sleepTimerMode,
+      sleepTimerRemainingSec: sleepTimer.sleepTimerRemainingSec,
+      toggleFavorite: favorites.toggleFavorite,
       toggleMute,
       togglePlay,
       toggleShuffle,
@@ -843,18 +861,21 @@ export function MusicPlayerProvider({ children }: { children: ReactNode }) {
     }),
     [
       animatedCovers,
-      applyFavoriteChanges,
-      cancelSleepTimer,
       clearQueue,
       closePlayer,
       currentTime,
       currentTrack,
       cycleRepeatMode,
       duration,
+      effects,
       enqueueNext,
+      enqueueNextTracks,
       enqueueTrack,
-      favoriteIds,
+      enqueueTracks,
+      favorites,
+      fullscreenOpen,
       isBuffering,
+      isCrossfading,
       isMinimized,
       isMuted,
       isPlaying,
@@ -869,7 +890,8 @@ export function MusicPlayerProvider({ children }: { children: ReactNode }) {
       queue,
       queueIndex,
       queueOpen,
-      registerFavoriteStates,
+      readFrequencyData,
+      readWaveformData,
       removeFromQueue,
       repeatMode,
       resumePlayback,
@@ -877,12 +899,8 @@ export function MusicPlayerProvider({ children }: { children: ReactNode }) {
       setPlaybackRate,
       setRepeatModeValue,
       setShuffleValue,
-      setSleepEndOfTrack,
-      setSleepTimerMinutes,
       setVolume,
-      sleepTimerMode,
-      sleepTimerRemainingSec,
-      toggleFavorite,
+      sleepTimer,
       toggleMute,
       togglePlay,
       toggleShuffle,
@@ -892,48 +910,45 @@ export function MusicPlayerProvider({ children }: { children: ReactNode }) {
 
   return (
     <MusicPlayerContext.Provider value={value}>
-      {/* Élément audio unique et persistant à travers toute l'application mAI */}
-      <audio
-        aria-hidden="true"
-        className="hidden"
-        onEnded={() => {
-          if (currentTrackRef.current) {
-            recordPlay(currentTrackRef.current.id, true);
-          }
-          if (sleepTimerModeRef.current === "end_of_track") {
+      {(["A", "B"] as const).map((deck) => (
+        <audio
+          aria-hidden="true"
+          className="hidden"
+          crossOrigin="anonymous"
+          key={deck}
+          onEnded={() => handleDeckEnded(deck)}
+          onError={() => {
+            if (deck !== activeDeckRef.current) return;
             setIsPlaying(false);
-            setSleepTimerMode("off");
-            setSleepTimerEndsAt(null);
-            setSleepTimerRemainingSec(null);
-            toast.info("Fin de la piste — minuterie de veille appliquée.");
-            return;
-          }
-          nextTrack();
-        }}
-        onError={() => {
-          setIsPlaying(false);
-          setIsBuffering(false);
-        }}
-        onLoadedMetadata={(e) => {
-          const el = e.currentTarget;
-          el.playbackRate = playbackRate;
-          if (Number.isFinite(el.duration) && el.duration > 0) {
-            setDuration(el.duration);
-          }
-        }}
-        onPause={() => setIsPlaying(false)}
-        onPlay={() => {
-          setIsPlaying(true);
-          setIsBuffering(false);
-        }}
-        onTimeUpdate={(e) => {
-          setCurrentTime(e.currentTarget.currentTime);
-        }}
-        onWaiting={() => setIsBuffering(true)}
-        preload="metadata"
-        ref={audioRef}
-      />
-      {/* Préchargement discret des métadonnées de la piste suivante */}
+            setIsBuffering(false);
+          }}
+          onLoadedMetadata={(e) => {
+            if (deck !== activeDeckRef.current) return;
+            const el = e.currentTarget;
+            el.playbackRate = playbackRateRef.current;
+            if (Number.isFinite(el.duration) && el.duration > 0) {
+              setDuration(el.duration);
+            }
+          }}
+          onPause={() => {
+            if (deck !== activeDeckRef.current) return;
+            if (softPauseTimeoutRef.current !== null) return;
+            setIsPlaying(false);
+          }}
+          onPlay={() => {
+            if (deck !== activeDeckRef.current) return;
+            setIsPlaying(true);
+            setIsBuffering(false);
+          }}
+          onTimeUpdate={(e) => handleDeckTimeUpdate(deck, e.currentTarget)}
+          onWaiting={() => {
+            if (deck !== activeDeckRef.current) return;
+            setIsBuffering(true);
+          }}
+          preload="metadata"
+          ref={deck === "A" ? audioARef : audioBRef}
+        />
+      ))}
       {nextPreloadSrc ? (
         <audio
           aria-hidden="true"

@@ -39,8 +39,9 @@ export function extractOpenAiUsage(
   );
   const reasoningTokens = readReasoningTokens(u);
   const reportedTotal = readNonNegativeInt(u.total_tokens ?? u.totalTokens);
-  const totalTokens =
-    reportedTotal > 0 ? reportedTotal : inputTokens + outputTokens;
+  const baseTotal = inputTokens + outputTokens;
+  // BUG-53a : ne jamais sous-facturer si total_tokens est inférieur à entrée + sortie.
+  const totalTokens = Math.max(reportedTotal, baseTotal);
 
   if (totalTokens <= 0 && inputTokens <= 0 && outputTokens <= 0) {
     return null;
@@ -92,6 +93,7 @@ export function estimateTextTokens(text: string): number {
 
 function createSingleUsageRecorder(params: {
   model: string;
+  onReleaseReservation?: () => Promise<void>;
   reservedTokens?: number;
   userEmail: string;
   userId: string;
@@ -104,17 +106,37 @@ function createSingleUsageRecorder(params: {
       return;
     }
     charged = true;
-    await recordTokenUsage({
-      idempotencyKey,
-      inputTokens: usage.inputTokens,
-      model: params.model,
-      outputTokens: usage.outputTokens,
-      reasoningTokens: usage.reasoningTokens,
-      reservedTokens: params.reservedTokens ?? 0,
-      totalTokens: usage.totalTokens,
-      userEmail: params.userEmail,
-      userId: params.userId,
-    });
+    try {
+      const res = await recordTokenUsage({
+        idempotencyKey,
+        inputTokens: usage.inputTokens,
+        model: params.model,
+        outputTokens: usage.outputTokens,
+        reasoningTokens: usage.reasoningTokens,
+        reservedTokens: params.reservedTokens ?? 0,
+        totalTokens: usage.totalTokens,
+        userEmail: params.userEmail,
+        userId: params.userId,
+      });
+      if (res && typeof res === "object" && "ok" in res && !res.ok) {
+        console.error(
+          "[code/chat-proxy] Échec débit quota (file de réconciliation):",
+          res
+        );
+      }
+    } catch (error) {
+      console.error("[code/chat-proxy] Exception lors du débit quota:", error);
+      // Ne pas libérer silencieusement si la génération a réussi : seul le
+      // chemin sans charge doit libérer, mais on trace l'anomalie explicitement.
+      if (params.reservedTokens === 0) {
+        await params.onReleaseReservation?.().catch((releaseErr) => {
+          console.error(
+            "[code/chat-proxy] Échec libération réservation après erreur:",
+            releaseErr
+          );
+        });
+      }
+    }
   };
 }
 
@@ -182,6 +204,7 @@ export async function forwardOpenAiCompatibleResponse(params: {
 
   const chargeOnce = createSingleUsageRecorder({
     model,
+    onReleaseReservation,
     reservedTokens,
     userEmail,
     userId,
@@ -254,10 +277,36 @@ export async function forwardOpenAiCompatibleResponse(params: {
   }
 
   const decoder = new TextDecoder();
-  let tail = "";
+  // BUG-70 : parse incrémental O(n) — ne traiter que les nouvelles lignes complètes.
+  let pendingLine = "";
   let streamedChars = 0;
   let observedUsage: OpenAiUsageBreakdown | null = null;
   let finished = false;
+
+  const consumeCompleteSseLines = (chunkText: string, flush = false): void => {
+    const combined = pendingLine + chunkText;
+    const lines = combined.split(/\r?\n/);
+    pendingLine = flush ? "" : (lines.pop() ?? "");
+    // Borne défensive sur une ligne unique anormalement longue sans retour chariot.
+    if (pendingLine.length > 200_000) {
+      pendingLine = pendingLine.slice(-200_000);
+    }
+    for (const line of lines) {
+      const trimmed = line.trim();
+      if (!trimmed.startsWith("data:")) continue;
+      const raw = trimmed.slice(5).trim();
+      if (!raw || raw === "[DONE]") continue;
+      try {
+        const parsed = JSON.parse(raw) as unknown;
+        const usage = extractOpenAiUsage(parsed);
+        if (usage) {
+          observedUsage = usage;
+        }
+      } catch {
+        // Ligne SSE non JSON / incomplète ignorée.
+      }
+    }
+  };
 
   const fallbackUsage = (): OpenAiUsageBreakdown => {
     const outputEstimate = Math.ceil(streamedChars / 4);
@@ -278,6 +327,7 @@ export async function forwardOpenAiCompatibleResponse(params: {
       }
       if (!finished) {
         finished = true;
+        consumeCompleteSseLines(decoder.decode(), true);
         await chargeOnce(observedUsage ?? fallbackUsage());
       }
     },
@@ -286,21 +336,19 @@ export async function forwardOpenAiCompatibleResponse(params: {
         const { done, value } = await reader.read();
         if (done) {
           finished = true;
+          consumeCompleteSseLines(decoder.decode(), true);
           controller.close();
           await chargeOnce(observedUsage ?? fallbackUsage());
           return;
         }
         const chunkText = decoder.decode(value, { stream: true });
         streamedChars += chunkText.length;
-        tail = (tail + chunkText).slice(-200_000);
-        const found = extractOpenAiUsageFromSseText(tail);
-        if (found) {
-          observedUsage = found;
-        }
+        consumeCompleteSseLines(chunkText, false);
         controller.enqueue(value);
       } catch (error) {
         if (!finished) {
           finished = true;
+          consumeCompleteSseLines(decoder.decode(), true);
           await chargeOnce(observedUsage ?? fallbackUsage());
         }
         controller.error(error);

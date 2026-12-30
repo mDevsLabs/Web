@@ -2,7 +2,7 @@
 
 import { PuzzleIcon, SearchIcon } from "@mdevs/icons";
 import { useRouter } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { PageBackButton } from "@/components/chat/page-back-button";
 import { ToolsSwitcher } from "@/components/tools/tools-switcher";
 import { Input } from "@/components/ui/input";
@@ -15,12 +15,6 @@ export default function ToolsClient({ initialTab }: { initialTab: ToolsTab }) {
   const router = useRouter();
   const [activeTab, setActiveTab] = useState<ToolsTab>(initialTab);
   const [searchQuery, setSearchQuery] = useState("");
-  // Le portail des boutons d'action n'existe qu'après montage (côté client).
-  const [_actionsAnchor, setActionsAnchor] = useState<HTMLElement | null>(null);
-
-  useEffect(() => {
-    setActionsAnchor(document.getElementById(TOOLS_ACTIONS_ID));
-  }, []);
 
   const handleTabChange = (tab: ToolsTab) => {
     setActiveTab(tab);

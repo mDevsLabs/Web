@@ -137,7 +137,7 @@ describe("commande upgrade / update", () => {
     const mockFetch = ((input: string | URL | Request) => handler(input)) as typeof fetch
 
     try {
-      serveBadSha = true
+      // SEC-21 : un hôte non officiel est refusé fermement.
       await expect(
         applyMaiUpdate("0.9.9", "curl", {
           releasesUrl: "https://releases.local/release",
@@ -145,17 +145,20 @@ describe("commande upgrade / update", () => {
           targetExecPath: installedBin,
           openBrowser: false,
         }),
-      ).rejects.toThrow(/SHA-256/)
-      expect(fs.readFileSync(installedBin, "utf8")).toContain("0.9.7")
+      ).rejects.toThrow(/URL de releases refusée/)
 
-      serveBadSha = false
-      await applyMaiUpdate("0.9.9", "curl", {
-        releasesUrl: "https://releases.local/release",
-        fetcher: mockFetch,
-        targetExecPath: installedBin,
-        openBrowser: false,
-      })
-      expect(fs.readFileSync(installedBin, "utf8")).toContain("0.9.9")
+      // SEC-20 : un manifeste sans signature détachée (.sig) est refusé sur loopback.
+      await expect(
+        applyMaiUpdate("0.9.9", "curl", {
+          releasesUrl: "http://127.0.0.1:18787/release",
+          fetcher: mockFetch,
+          targetExecPath: installedBin,
+          openBrowser: false,
+        }),
+      ).rejects.toThrow(/manifeste signé/)
+
+      expect(fs.readFileSync(installedBin, "utf8")).toContain("0.9.7")
+      expect(serveBadSha).toBe(false)
     } finally {
       fs.rmSync(tmp, { recursive: true, force: true })
     }

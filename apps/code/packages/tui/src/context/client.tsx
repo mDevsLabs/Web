@@ -6,7 +6,7 @@ import { createSimpleContext } from "./helper"
 import { createMediaCache } from "../util/media"
 import { useLog } from "./log"
 
-type ManagedService = {
+export type ClientService = {
   reconnect: (signal: AbortSignal) => Promise<{ api: MaiCodeClient; url?: string; headers?: Record<string, string> }>
   restart: () => Promise<void>
 }
@@ -23,7 +23,7 @@ export const {
     api: MaiCodeClient
     url?: string
     headers?: Record<string, string>
-    service?: ManagedService
+    service?: ClientService
     reconnectDelay?: number
   }) => {
     const log = useLog({ component: "client" })

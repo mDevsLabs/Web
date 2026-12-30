@@ -8,7 +8,7 @@ import {
   TrophyIcon,
   ZapIcon,
 } from "@mdevs/icons";
-import { Badge, Button, Dialog, Spinner } from "@mdevs/ui";
+import { Badge, Button, Dialog, Spinner } from "@mdevs/ui/primitives";
 import { motion } from "framer-motion";
 import { useRef, useState } from "react";
 import { toast } from "sonner";

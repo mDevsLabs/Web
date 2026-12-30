@@ -21,6 +21,10 @@ import {
   launchMayBackgroundTask,
   listActiveMayBackgroundTasks,
 } from "@/lib/may/tasks";
+import {
+  HOURLY_ONLY_ERROR_MESSAGE,
+  isFullHourDate,
+} from "@/lib/planning/hourly-policy";
 import { listUnifiedCatalogForUser } from "@/lib/tools-platform/registry";
 import { generateUUID } from "@/lib/utils";
 
@@ -117,6 +121,17 @@ export function buildMayCoreEntityTools(params: {
           return { approvalRequired: true, message: gate.message };
 
         const runAt = input.runAtIso ? new Date(input.runAtIso) : null;
+        if (
+          runAt &&
+          Number.isFinite(runAt.getTime()) &&
+          runAt.getTime() > Date.now() + 15_000 &&
+          !isFullHourDate(runAt)
+        ) {
+          return {
+            message: HOURLY_ONLY_ERROR_MESSAGE,
+            ok: false,
+          };
+        }
         return launchMayBackgroundTask({
           chatId,
           instructions: input.instructions ?? input.label ?? "Tâche",

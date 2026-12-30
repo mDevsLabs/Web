@@ -232,6 +232,9 @@ describe("Modèles d'agents : pas de doublon", () => {
 
   it("pose un index UNIQUE sur le nom des modèles", () => {
     expect(source("lib/db/schema/core.ts")).toContain(
+      'export * from "./core/skills-and-agents"'
+    );
+    expect(source("lib/db/schema/core/skills-and-agents.ts")).toContain(
       'uniqueIndex("AgentTemplate_name_key")'
     );
     expect(source("lib/db/queries/connection.ts")).toContain(
@@ -383,26 +386,26 @@ describe("Icônes uniques", () => {
       catalog.plugins.map((entry) => [entry.id, entry.dir])
     );
     const ids = [
-      "air-quality",
-      "crossref",
+      "culture-oeuvres",
+      "data-gouv-geo",
+      "dev-opensource",
+      "dev-web-toolbox",
       "discord",
-      "eurostat",
       "fr-holidays",
+      "gallica",
       "github",
-      "gitlab-public",
       "google-maps",
-      "json-toolbox",
-      "mobilite-fr",
+      "meteo",
+      "mobilite-cartes",
+      "nasa",
       "notion",
       "open-food-facts",
-      "open-library",
-      "openalex",
+      "orientation",
+      "recherche-scientifique",
       "sentry",
-      "tvmaze",
+      "statistiques",
       "vercel",
-      "weather",
-      "wikidata",
-      "world-bank",
+      "wikimedia",
       "youtube",
     ];
     const icons = ids.map((id) => {

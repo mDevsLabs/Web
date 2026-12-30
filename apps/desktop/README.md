@@ -14,17 +14,21 @@ nécessaire au démarrage.
 
 ## Démarrer
 
-`apps/desktop` n'est pas un membre du workspace pnpm racine : pnpm 10, son propre
-`pnpm-workspace.yaml` et son propre lockfile. Prérequis : Node.js 24 ou supérieur
-et Bun (pour préparer `apps/code`).
+`apps/desktop` est membre du workspace pnpm racine (`pnpm-workspace.yaml` :
+`packages/*`, `apps/*`, `apps/code/packages/*`) et partage le lockfile unique
+`pnpm-lock.yaml` à la racine du dépôt. Prérequis : Node.js 24 (`^24.22.3`,
+`.nvmrc`), pnpm 10 (`pnpm@10.34.10`) et Bun (pour préparer `apps/code`).
 
 ```sh
+# Depuis la racine du dépôt
 pnpm install
-pnpm run generate:icons
-pnpm run dev
+pnpm --dir apps/desktop run generate:icons
+pnpm desktop:dev
 ```
 
-Ou depuis la racine du dépôt : `pnpm desktop:dev`, `pnpm desktop:build`.
+Ou pour compiler depuis la racine du dépôt : `pnpm desktop:build` (les
+dépendances compilées `electron`, `esbuild` et `node-pty` sont déclarées dans
+`pnpm.onlyBuiltDependencies` du `package.json` racine).
 
 ## Compilation
 
@@ -41,8 +45,13 @@ La garde `scripts/check-code.mjs` refuse un paquet sans le binaire attendu.
 
 Compiler les dépendances natives demande Python et les outils C++ de Visual Studio
 sur Windows, les outils Xcode sur macOS, Python, make et un compilateur C++ sur
-Linux. **Aucune signature** n'est configurée : `identity: null`,
-`hardenedRuntime: false`, `publish: null`.
+Linux. La configuration macOS active `hardenedRuntime: true`, `gatekeeperAssess: true`
+et `dmg.sign: true` ; Windows active `verifyUpdateCodeSignature: true`. Les secrets
+de signature sont fournis uniquement en CI (`CSC_LINK`, `CSC_KEY_PASSWORD`, `APPLE_ID`,
+`APPLE_APP_SPECIFIC_PASSWORD`, `APPLE_TEAM_ID`, `WIN_CSC_LINK`, `WIN_CSC_KEY_PASSWORD`).
+Tant que ces secrets ou la clé publique Ed25519 du manifeste (`PINNED_MANIFEST_PUBLIC_KEY_PEM`
+dans `src/updater.ts`) ne sont pas fournis, les artefacts sont annoncés **non signés**
+et la vérification automatique des mises à jour échoue fermée.
 
 ## Commandes
 
@@ -64,8 +73,11 @@ Linux. **Aucune signature** n'est configurée : `identity: null`,
 
 Le client distant se règle par `MAI_DESKTOP_APP_URL` (une autre instance de déploiement)
 et `MAI_DESKTOP_CHANNEL` (`beta` change le titre de la fenêtre). Le lanceur pose
-`MAI_CODE_API_BASE`, `MAI_SESSION_TOKEN` et un fichier jeton temporaire `0600`
-(`--mai-session-token-file=...`) tout en purgeant les clés API de fournisseurs tiers.
+`MAI_CODE_API_BASE` (validée HTTPS + allowlist) et remet le jeton de session via un
+fichier aléatoire privé `0600` (`O_EXCL | O_NOFOLLOW`) dans `userData/cli-handoff`
+(jamais dans `MAI_SESSION_TOKEN` ni dans `/tmp`), tout en purgeant les clés API
+de fournisseurs tiers et cloud. Les liens profonds `mai://cli` demandent une
+confirmation native avant tout lancement. Les DevTools sont désactivés en production.
 
 ## Recharge à la nouvelle version
 

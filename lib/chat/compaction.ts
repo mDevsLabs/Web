@@ -63,6 +63,23 @@ export async function getChatContextSummary(params: {
   return row ?? null;
 }
 
+/** Un résumé marqué `dirty` ou vide ne doit jamais être injecté ni utilisé comme curseur de coupe. */
+export function isCompactionSummaryUsable(
+  row:
+    | { recalcStatus?: string | null; summary?: string | null }
+    | null
+    | undefined
+): boolean {
+  if (!row) {
+    return false;
+  }
+  return (
+    row.recalcStatus !== "dirty" &&
+    typeof row.summary === "string" &&
+    row.summary.trim().length > 0
+  );
+}
+
 export async function markChatCompactionDirty(params: {
   chatId: string;
 }): Promise<void> {
@@ -71,7 +88,12 @@ export async function markChatCompactionDirty(params: {
     .update(chatContextSummary)
     .set({ recalcStatus: "dirty", updatedAt: new Date() })
     .where(eq(chatContextSummary.chatId, params.chatId))
-    .catch(() => {});
+    .catch((error) => {
+      console.warn(
+        "[chat-compaction] Impossible de marquer le résumé dirty:",
+        error instanceof Error ? error.message : error
+      );
+    });
 }
 
 export type ChatCompactionResult = {
@@ -300,32 +322,84 @@ export async function buildChatContextSnapshot(params: {
       : Promise.resolve([]),
   ]);
 
-  const activeMessages = chatRow
-    ? await db
-        .select({ id: message.id, parts: message.parts })
-        .from(message)
-        .where(
-          summary?.lastMessageAt
-            ? and(
-                eq(message.chatId, params.chatId),
-                gt(message.createdAt, summary.lastMessageAt)
-              )
-            : eq(message.chatId, params.chatId)
-        )
-        .limit(300)
-    : [];
+  const usableSummary = isCompactionSummaryUsable(summary) ? summary : null;
+  const activeMessageCondition = usableSummary?.lastMessageAt
+    ? and(
+        eq(message.chatId, params.chatId),
+        gt(message.createdAt, usableSummary.lastMessageAt)
+      )
+    : eq(message.chatId, params.chatId);
 
-  let conversationTokens = estimateTokensFromText(summary?.summary ?? "");
+  // Agrégation directe des tokens côté PostgreSQL (via `estimatedTokens`
+  // pré-calculé à l'écriture, avec repli `OCTET_LENGTH(parts::text)/4` pour
+  // l'historique antérieur à la migration 0159) : évite de rapatrier jusqu'à
+  // 300 blobs JSON complets `Message_v2.parts` en mémoire Node.js.
+  let activeTokensFromSql = 0;
+  if (chatRow) {
+    try {
+      const [aggRow] = await db
+        .select({
+          totalTokens: sql<number>`COALESCE(
+            SUM(
+              COALESCE(
+                ${message.estimatedTokens},
+                GREATEST(1, CEIL(OCTET_LENGTH(${message.parts}::text) / 4.0))::int
+              )
+            ),
+            0
+          )::int`,
+        })
+        .from(message)
+        .where(activeMessageCondition);
+      activeTokensFromSql = Number(aggRow?.totalTokens ?? 0);
+    } catch {
+      // Repli si la colonne `estimatedTokens` n'est pas encore migrée.
+      const [fallbackRow] = await db
+        .select({
+          totalTokens: sql<number>`COALESCE(
+            SUM(GREATEST(1, CEIL(OCTET_LENGTH(${message.parts}::text) / 4.0))::int),
+            0
+          )::int`,
+        })
+        .from(message)
+        .where(activeMessageCondition)
+        .catch(() => [{ totalTokens: 0 }]);
+      activeTokensFromSql = Number(fallbackRow?.totalTokens ?? 0);
+    }
+  }
+
+  let conversationTokens =
+    estimateTokensFromText(usableSummary?.summary ?? "") + activeTokensFromSql;
+
+  // Uniquement si des jobs Deep Research existent pour ce chat, on vérifie
+  // la présence textuelle des seuls messages assistants référencés par ces jobs.
   const activeMessageIds = new Set<string>();
   const assistantMessagesWithText = new Set<string>();
-  for (const row of activeMessages) {
-    activeMessageIds.add(row.id);
-    if (hasNonEmptyTextPart(row.parts)) {
-      assistantMessagesWithText.add(row.id);
+  if (chatRow && researchJobs.length > 0) {
+    const drAssistantIds = [
+      ...new Set(
+        researchJobs
+          .map((job) =>
+            typeof job.progress?.assistantMessageId === "string"
+              ? job.progress.assistantMessageId
+              : null
+          )
+          .filter((id): id is string => Boolean(id))
+      ),
+    ];
+    if (drAssistantIds.length > 0) {
+      const drMessages = await db
+        .select({ id: message.id, parts: message.parts })
+        .from(message)
+        .where(and(activeMessageCondition, inArray(message.id, drAssistantIds)))
+        .catch(() => []);
+      for (const row of drMessages) {
+        activeMessageIds.add(row.id);
+        if (hasNonEmptyTextPart(row.parts)) {
+          assistantMessagesWithText.add(row.id);
+        }
+      }
     }
-    conversationTokens += estimateTokensFromText(
-      extractContextTextFromParts(row.parts)
-    );
   }
 
   let deepResearchConsumedTokens = 0;
@@ -335,10 +409,11 @@ export async function buildChatContextSnapshot(params: {
       deepResearchConsumedTokens += Math.round(tokens);
     }
     const isAfterCompaction =
-      !summary?.lastMessageAt ||
+      !usableSummary?.lastMessageAt ||
       ACTIVE_DEEP_RESEARCH_STATUSES.has(job.status) ||
-      job.createdAt > summary.lastMessageAt ||
-      (job.completedAt !== null && job.completedAt > summary.lastMessageAt);
+      job.createdAt > usableSummary.lastMessageAt ||
+      (job.completedAt !== null &&
+        job.completedAt > usableSummary.lastMessageAt);
     if (!isAfterCompaction) {
       return false;
     }
@@ -469,8 +544,8 @@ export async function buildChatContextSnapshot(params: {
     autoCompactThresholdPct: clampAutoCompactThresholdPct(
       prefs?.autoCompactThresholdPct ?? DEFAULT_AUTO_COMPACT_THRESHOLD_PCT
     ),
-    compactedCount: summary?.compactedCount ?? 0,
-    compactedTokens: summary?.compactedTokens ?? 0,
+    compactedCount: usableSummary?.compactedCount ?? 0,
+    compactedTokens: usableSummary?.compactedTokens ?? 0,
     contextWindow,
     contextWindowEstimated: estimated,
     conversationTokens,

@@ -10,6 +10,9 @@ import {
   resolveRegisteredInstaboxModelId,
 } from "@/lib/ai/instabox-models";
 import { injectMaiIdentityPrompt } from "@/lib/ai/mai-identity";
+import { createLazyPromoLanguageModel } from "@/lib/ai/promo-client";
+import { isKnownCachedPromoModelId } from "@/lib/ai/promo-models.server";
+import { PROMO_FOURNISSEUR } from "@/lib/ai/promo-models-shared";
 import { createDevNoAiLanguageModel } from "@/lib/dev/mock-ai";
 import { isDevNoAiEnabled } from "@/lib/dev/preview";
 import { redactMcpText } from "@/lib/mcp/redaction";
@@ -588,6 +591,21 @@ export function getLanguageModel(
   const isKnownOpenRouterAlias = Boolean(MAI_BACKING_MODELS[normalizedLower]);
 
   if (!isKnownOpenRouterAlias) {
+    if (
+      options?.fournisseur === PROMO_FOURNISSEUR ||
+      isKnownCachedPromoModelId(modelId) ||
+      (options?.fournisseur !== "openrouter" &&
+        normalizedLower.startsWith("promo/"))
+    ) {
+      return createLazyPromoLanguageModel(modelId.trim(), {
+        helpers: {
+          fetchWithTimeout: (url, init) => fetchWithModelCallTimeout(url, init),
+          normalizeSseResponse: normalizeOpenRouterSseResponse,
+        },
+        reasoningSink: options?.reasoningSink,
+      });
+    }
+
     const registeredInstaboxId = resolveRegisteredInstaboxModelId(modelId);
     if (
       options?.fournisseur === INSTABOX_FOURNISSEUR ||

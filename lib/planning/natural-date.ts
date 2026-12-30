@@ -13,7 +13,7 @@
  * PUR et client-safe : l'interface l'appelle à chaque frappe pour proposer un
  * aperçu, et le formulaire n'envoie que le résultat (un `Date`), jamais la
  * phrase. Deux implémentations divergeraient — il n'y en a qu'une, et elle est
- * testée (`tests/unit/planning-natural-date.test.ts`).
+ * testée (`tests/unit/planning-reminders.test.ts`).
  *
  * CE QU'IL NE FAIT PAS
  *
@@ -100,36 +100,32 @@ interface TimeGuess {
 }
 
 /**
- * Cherche une heure dans la phrase.
+ * Cherche une heure pleine dans la phrase.
  *
- * L'ordre des essais compte : « 18h30 » doit être lu avant « 18h », et le mot
- * « midi » avant le nombre nu (sinon `12` d'une date serait pris pour l'heure).
+ * Aligné sur la politique horaire (`:00` uniquement) : une heure comportant
+ * des minutes non nulles (`18h30`, `14:15`) est refusée (`null`) plutôt que
+ * silencieusement décalée. Seules les heures pleines (`18h`, `18h00`, `18:00`,
+ * `midi`, `demain soir`…) sont retenues.
  */
 function extractTime(text: string): TimeGuess | null {
   const withMinutes = /(\d{1,2})\s*(?:h|:)\s*(\d{2})\b/.exec(text);
   if (withMinutes) {
     const hours = Number(withMinutes[1]);
     const minutes = Number(withMinutes[2]);
-    if (hours <= 23 && minutes <= 59) {
-      return { hours, label: "heure précise", minutes };
+    if (hours <= 23 && minutes === 0) {
+      return { hours, label: "heure pleine", minutes: 0 };
     }
+    // Minutes non nulles explicitement refusées (cadence horaire minimum).
+    return null;
   }
   const withHour = /\b(\d{1,2})\s*(?:h\b|heures?\b|hr\b)/.exec(text);
   if (withHour) {
     const hours = Number(withHour[1]);
     if (hours <= 23) {
-      return { hours, label: "heure précise", minutes: 0 };
+      return { hours, label: "heure pleine", minutes: 0 };
     }
   }
-  const colon = /\b(\d{1,2}):(\d{2})\b/.exec(text);
-  if (colon) {
-    const hours = Number(colon[1]);
-    const minutes = Number(colon[2]);
-    if (hours <= 23 && minutes <= 59) {
-      return { hours, label: "heure précise", minutes };
-    }
-  }
-  // Moments de la journée : la valeur est un choix assumé, affiché tel quel.
+  // Moments de la journée : la valeur est un choix assumé, toujours à :00.
   const moments: [RegExp, number, string][] = [
     [/\bce matin\b|\bdu matin\b|\bmatin\b/, 8, "matin (08:00)"],
     [/\bmidi\b/, 12, "midi (12:00)"],
@@ -254,16 +250,16 @@ interface RelativeGuess {
   ms: number;
 }
 
-/** Cherche une durée relative : « dans 20 minutes », « dans 1 jour ». */
+/**
+ * Cherche une durée relative en heures, jours ou semaines uniquement (les
+ * durées en minutes sont refusées pour respecter la cadence horaire minimum).
+ */
 function extractRelative(text: string): RelativeGuess | null {
-  if (/\bdans une demi-heure\b|\bdans 30 min\b/.test(text)) {
-    return { label: "dans 30 minutes", ms: 30 * 60_000 };
-  }
   if (/\bdans une heure\b|\bdans 1 heure\b/.test(text)) {
     return { label: "dans 1 heure", ms: 60 * 60_000 };
   }
   const match =
-    /\bdans\s+(\d{1,3})\s*(minutes?|min|mn|heures?|heure|h|jours?|jour|j|semaines?|semaine)\b/.exec(
+    /\bdans\s+(\d{1,3})\s*(heures?|heure|h|jours?|jour|j|semaines?|semaine)\b/.exec(
       text
     );
   if (!match) {
@@ -274,9 +270,6 @@ function extractRelative(text: string): RelativeGuess | null {
     return null;
   }
   const unit = match[2];
-  if (unit.startsWith("min") || unit === "mn") {
-    return { label: `dans ${amount} minute(s)`, ms: amount * 60_000 };
-  }
   if (unit.startsWith("h")) {
     return { label: `dans ${amount} heure(s)`, ms: amount * 3_600_000 };
   }
@@ -309,14 +302,33 @@ export function parseNaturalDate(
     return null;
   }
 
-  // 1. Les durées relatives n'ont pas de date : elles partent de « maintenant »
-  //    et ne peuvent pas être « dans le passé ».
+  // 1. Les durées relatives (heures / jours / semaines uniquement) sont
+  //    alignées sur l'heure pleine suivante (:00) afin de correspondre au
+  //    déclenchement horaire.
   const relative = extractRelative(text);
   if (relative) {
+    const raw = new Date(now.getTime() + relative.ms);
+    const aligned = new Date(raw.getTime());
+    aligned.setMinutes(0, 0, 0);
+    if (aligned.getTime() <= now.getTime()) {
+      aligned.setHours(aligned.getHours() + 1);
+    }
     return {
-      at: new Date(now.getTime() + relative.ms),
-      label: relative.label,
+      at: aligned,
+      label: `${relative.label} (${formatNaturalLabel(aligned)})`,
     };
+  }
+
+  // Si une durée ou heure avec minutes non nulles a été formulée, on refuse
+  // explicitement plutôt que de retomber sur le jour seul.
+  if (
+    /\bdans\s+(?:une\s+demi-heure|\d{1,3}\s*(?:minutes?|min|mn))\b/.test(text)
+  ) {
+    return null;
+  }
+  const explicitMinuteMatch = /(\d{1,2})\s*(?:h|:)\s*(\d{2})\b/.exec(text);
+  if (explicitMinuteMatch && Number(explicitMinuteMatch[2]) !== 0) {
+    return null;
   }
 
   // 2. Jour puis heure. Une heure seule (« 9h ») sans jour nommé désigne la
@@ -329,20 +341,25 @@ export function parseNaturalDate(
   }
 
   let day = dayGuess?.day ?? startOfDay(now);
-  let at = timeGuess ? atTime(day, timeGuess.hours, timeGuess.minutes) : day;
+  let at = timeGuess ? atTime(day, timeGuess.hours, 0) : day;
 
   if (!timeGuess) {
-    // Jour seul : une date passée sans heure n'a pas de sens pour un rappel,
-    // on retient alors la même heure que maintenant.
-    at = atTime(day, now.getHours(), now.getMinutes());
+    // Jour seul : on retient l'heure pleine courante (:00), ou l'heure pleine
+    // suivante si déjà dépassée.
+    const nextHour = now.getMinutes() > 0 ? now.getHours() + 1 : now.getHours();
+    at = atTime(day, nextHour % 24, 0);
+    if (nextHour >= 24) {
+      day = addDays(day, 1);
+      at = atTime(day, 0, 0);
+    }
     if (at.getTime() <= now.getTime()) {
       day = addDays(day, 1);
-      at = atTime(day, now.getHours(), now.getMinutes());
+      at = atTime(day, at.getHours(), 0);
     }
   } else if (!dayGuess?.explicit && at.getTime() <= now.getTime()) {
     // « 9h » alors qu'il est 10h → demain 9h.
     day = addDays(day, 1);
-    at = atTime(day, timeGuess.hours, timeGuess.minutes);
+    at = atTime(day, timeGuess.hours, 0);
   }
 
   if (at.getTime() <= now.getTime()) {

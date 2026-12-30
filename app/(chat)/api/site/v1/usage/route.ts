@@ -84,6 +84,7 @@ export async function GET() {
         tier: bundle.aiUsage.tier,
         tokensUsed: bundle.aiUsage.tokensUsed,
       },
+      degraded: bundle.warnings.length > 0,
       generatedAt: new Date().toISOString(),
       speech: bundle.speechUsage
         ? {
@@ -104,6 +105,7 @@ export async function GET() {
         tier: bundle.aiUsage.tier,
         username: auth.user.username,
       },
+      warnings: bundle.warnings,
       weekStart,
     });
   } catch (error) {

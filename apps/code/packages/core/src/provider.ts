@@ -4,7 +4,7 @@ import { Context, Effect, Layer, Option, Schema, Stream, Struct } from "effect"
 import { Provider } from "@mdevs/mai-schema/provider"
 import { Model } from "@mdevs/mai-schema/model"
 import { makeLocationNode } from "@mdevs/mai-util/effect/app-node"
-import { HttpTimeout, type LanguageModel } from "@mdevs/mai-ai/effect"
+import { HttpTimeout, type Api, type Model as AIModel } from "@mdevs/mai-ai/effect"
 import { Npm } from "@mdevs/mai-util/npm"
 import type { DeepMutable } from "./schema.js"
 import { importModule } from "@mdevs/mai-util/runtime-import"
@@ -18,7 +18,7 @@ import { Location } from "./location.js"
 import { freeze } from "immer"
 import { AISDKNative } from "./aisdk-native.js"
 
-export { AISDK_PREFIX, aisdk, isAISDK, mergeHeaders, mergeOverlay, packageName } from "./aisdk-native.js"
+export { aisdk, isAISDK, mergeHeaders, mergeOverlay, packageName } from "./aisdk-native.js"
 
 export const ID = Provider.ID
 export type ID = typeof ID.Type
@@ -29,33 +29,10 @@ export class LoadError extends Schema.TaggedError<LoadError>()("Provider.LoadErr
 }) {}
 
 const packages = new Map<string, Promise<unknown>>()
+// SEC-02 / SEC-53 : seul le fournisseur souverain `mai` est chargeable par config.
+// Les entrypoints tiers (`openai-compatible*`) sont retirés des builtins.
 const builtins = new Map<string, () => Promise<unknown>>([
   ["@mdevs/mai-ai/providers/mai", () => import("@mdevs/mai-ai/providers/mai")],
-  ["@mdevs/mai-ai/providers/openai-compatible", () => import("@mdevs/mai-ai/providers/openai-compatible")],
-  [
-    "@mdevs/mai-ai/providers/openai-compatible/responses",
-    () => import("@mdevs/mai-ai/providers/openai-compatible/responses"),
-  ],
-  [
-    "@mdevs/mai-ai/providers/openai-compatible/images",
-    () => import("@mdevs/mai-ai/providers/openai-compatible/images"),
-  ],
-  [
-    "@mdevs/mai-ai/providers/openai-compatible/decisions",
-    () => import("@mdevs/mai-ai/providers/openai-compatible/decisions"),
-  ],
-  [
-    "@mdevs/mai-ai/providers/openai-compatible/embeddings",
-    () => import("@mdevs/mai-ai/providers/openai-compatible/embeddings"),
-  ],
-  [
-    "@mdevs/mai-ai/providers/openai-compatible/speech",
-    () => import("@mdevs/mai-ai/providers/openai-compatible/speech"),
-  ],
-  [
-    "@mdevs/mai-ai/providers/openai-compatible/transcriptions",
-    () => import("@mdevs/mai-ai/providers/openai-compatible/transcriptions"),
-  ],
 ])
 
 /** Native `@mdevs/mai-ai/providers/*` entrypoints bundled with Core and loadable by name from config. */
@@ -63,7 +40,7 @@ export const builtinPackages: ReadonlySet<string> = new Set(builtins.keys())
 
 /** What a provider package path exports: `model(modelID, settings)`. */
 export interface Package {
-  readonly model: (modelID: string, settings: Readonly<Record<string, unknown>>) => LanguageModel
+  readonly model: (modelID: string, settings: Readonly<Record<string, unknown>>) => AIModel<Api.Kind>
 }
 
 export const loadPackage = Effect.fn("Provider.loadPackage")(function* (input: string, _npm?: Npm.Interface) {
@@ -89,16 +66,19 @@ export function modelSettings(settings: Settings | undefined) {
   return settings && Struct.omit(settings, providerOnlyKeys)
 }
 
+/** Settings keys that carry credentials; provider packages receive them separately from native settings. */
+export const CREDENTIAL_KEYS = ["accessToken", "apiKey", "authToken", "gatewayApiKey"] as const
+
 const decodeTimeout = Schema.decodeUnknownOption(HttpTimeout)
 
 /** Applied to `headerTimeout` when provider settings leave it unset or invalid. */
-export const DEFAULT_TIMEOUT_MS = 300_000
+const DEFAULT_TIMEOUT_MS = 300_000
 
 /**
  * Replaces `DEFAULT_TIMEOUT_MS` for model families that can send no response headers for minutes: Gemini while it
  * thinks before a large tool call, and DeepSeek while a request waits in its queue.
  */
-export const LONG_HEADER_TIMEOUT_MS = 600_000
+const LONG_HEADER_TIMEOUT_MS = 600_000
 const longHeaderFamilies = ["gemini", "deepseek"]
 
 /**
@@ -106,7 +86,7 @@ const longHeaderFamilies = ["gemini", "deepseek"]
  * specifically asked clients to allow at least 15 minutes, because their models can stream nothing for minutes while
  * they reason.
  */
-export const DEFAULT_CHUNK_TIMEOUT_MS = 900_000
+const DEFAULT_CHUNK_TIMEOUT_MS = 900_000
 
 /** One timeout setting without a default; invalid values are dropped. */
 export function timeout(value: unknown) {
@@ -402,6 +382,10 @@ const importPackage = Effect.fn("Provider.importPackage")(function* (
       if (existing) return existing
       const loaded = load()
       packages.set(entrypoint, loaded)
+      // Forget a failed load so a later call retries instead of reusing the rejection.
+      loaded.catch(() => {
+        if (packages.get(entrypoint) === loaded) packages.delete(entrypoint)
+      })
       return loaded
     },
     catch: (cause) => new LoadError({ package: specifier, cause }),

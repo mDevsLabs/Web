@@ -317,7 +317,9 @@ export function MayShell() {
                         }
                         animateEntrance={stream.animatedMessageIds.has(msg.id)}
                         assistantName={assistantName}
-                        disabled={composerDisabled}
+                        disabled={
+                          composerDisabled || Boolean(stream.streamingMessageId)
+                        }
                         externalEditRequested={
                           actions.externalEditId === msg.id
                         }

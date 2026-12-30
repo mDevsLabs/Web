@@ -1,6 +1,6 @@
 # mAI Mobile
 
-Client **Capacitor 6** qui ouvre `https://mai-officiel.vercel.app` dans une
+Client **Capacitor 9** qui ouvre `https://mai-officiel.vercel.app` dans une
 WebView Android ou iOS. Il n'embarque **ni le serveur Next.js, ni aucune logique
 métier** : une connexion réseau et un site distant accessible sont nécessaires.
 

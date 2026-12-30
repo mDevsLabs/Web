@@ -1,6 +1,6 @@
 # Directives & Règles pour Agents IA — Site Officiel (`5-site`)
 
-Ce document contient les règles fondamentales et les consignes de développement à respecter impérativement lors de modifications concernant le **Site Officiel mAI** (dans `components/site/`, `lib/site/`, `app/(chat)/site/`, `app/(chat)/api/site/`, `content/site-docs/` et `public/site/`).
+Ce document contient les règles fondamentales et les consignes de développement à respecter impérativement lors de modifications concernant le **Site Officiel mAI** (dans `components/site/`, `lib/site/`, `app/(site)/site/`, `app/(chat)/api/site/`, `lib/content/site/`, `lib/content/documentation/` et `public/site/`).
 
 ---
 

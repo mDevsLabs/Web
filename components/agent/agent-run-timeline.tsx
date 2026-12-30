@@ -215,19 +215,24 @@ function RunSummary({ run }: { run: AgentRunEvent }) {
         dans une interface française n'explique rien. `effective` porte le
         niveau réellement transmis quand il diffère de la préférence.
       */}
-      <span>
-        Réflexion :{" "}
-        {REASONING_LEVEL_LABELS[
-          run.effectiveReasoningLevel ?? run.reasoningLevel
-        ] ?? run.reasoningLevel}
-        {run.effectiveReasoningLevel &&
-        run.effectiveReasoningLevel !== run.reasoningLevel ? (
-          <span className="text-muted-foreground">
-            {" "}
-            (recálée sur ce modèle)
-          </span>
-        ) : null}
-      </span>
+      {run.reasoningMode === "unsupported" ? null : run.reasoningMode ===
+        "automatic" ? (
+        <span>Réflexion : Automatique</span>
+      ) : (
+        <span>
+          Réflexion :{" "}
+          {REASONING_LEVEL_LABELS[
+            run.effectiveReasoningLevel ?? run.reasoningLevel
+          ] ?? run.reasoningLevel}
+          {run.effectiveReasoningLevel &&
+          run.effectiveReasoningLevel !== run.reasoningLevel ? (
+            <span className="text-muted-foreground">
+              {" "}
+              (recalée sur ce modèle)
+            </span>
+          ) : null}
+        </span>
+      )}
       <span className="inline-flex items-center gap-1">
         <TimerIcon className="size-3" />
         {run.stepCount ?? 0} étapes · {run.toolCallCount ?? 0} actions

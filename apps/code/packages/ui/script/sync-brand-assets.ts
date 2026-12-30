@@ -18,7 +18,6 @@ const appPublicLogo = resolve(repoRoot, "apps/code/packages/app/public/logo.png"
 const appCustomProviderSvg = resolve(repoRoot, "apps/code/packages/app/src/providers/custom-managed-provider.svg")
 const appManifestPath = resolve(repoRoot, "apps/code/packages/app/manifest.json")
 const extraAppLogos = [
-  resolve(repoRoot, "public/coder/logo.png"),
   resolve(repoRoot, "public/site/logo.png"),
   resolve(repoRoot, "apps/desktop/src/about/logo.png"),
   resolve(repoRoot, "apps/desktop/build/icon.png"),

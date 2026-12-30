@@ -1,7 +1,7 @@
 "use client";
 
 import { GiftIcon, HeartIcon, ShieldIcon, ZapIcon } from "@mdevs/icons";
-import { Badge, Button, Dialog, Input, Spinner } from "@mdevs/ui";
+import { Badge, Button, Dialog, Input, Spinner } from "@mdevs/ui/primitives";
 import { AnimatePresence, motion } from "framer-motion";
 import { useEffect, useState } from "react";
 import { toast } from "sonner";

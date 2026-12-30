@@ -1,39 +1,44 @@
 # mAICLI
 
-This is an index of core mAICLI concepts. Before answering a question or
-editing config, fetch the linked page at <https://mai-officiel.vercel.app/docs/> and use it
-as the source of truth. Follow links from that page for detail, or fetch
-<https://mai-officiel.vercel.app/docs/llms.txt> to find the right page.
+Ceci est un index des concepts de base de mAICLI. Avant de répondre à une
+question ou de modifier la configuration, récupérez la page liée sur
+<https://mai-officiel.vercel.app/docs/> et utilisez-la comme source de vérité.
+Suivez les liens de cette page pour les détails, ou récupérez
+<https://mai-officiel.vercel.app/docs/llms.txt> pour trouver la bonne page.
 
-## Version policy
+## Politique de version
 
-Answer for mAICLI V2. Use <https://mai-officiel.vercel.app/docs/> for V2, and do not use
-web search when the V2 docs cover the question. Consult
-<https://mai-officiel.vercel.app/v1/docs/> (V1) only when the user asks about V1 or as
-migration input, and still produce V2 output unless they ask for V1.
-<https://mai-officiel.vercel.app/schemas/mai-code.json> still accepts deprecated V1 fields; never
-recommend fields it marks deprecated. If V2 docs are missing or contradictory,
-say so instead of falling back to V1.
+Répondez pour mAICLI V2. Utilisez <https://mai-officiel.vercel.app/docs/> pour V2, et
+n'utilisez pas la recherche web quand la documentation V2 couvre la question.
+Consultez <https://mai-officiel.vercel.app/v1/docs/> (V1) uniquement quand
+l'utilisateur pose une question sur V1 ou comme point de départ d'une migration,
+et produisez quand même une réponse V2 sauf s'il demande V1.
+<https://mai-officiel.vercel.app/schemas/mai-code.json> accepte encore des champs
+V1 dépréciés ; ne recommandez jamais des champs qu'il marque comme dépréciés.
+Si la documentation V2 manque ou se contredit, dites-le au lieu de vous replier
+sur V1.
 
 ## [CLI](https://mai-officiel.vercel.app/docs/cli)
 
-Terminal and TUI preferences (`run`, `mini`, themes, input, sessions, tabs,
-diffs, alerts, keybindings, terminal plugins, debugging) live in global
-`~/.config/mai/cli.json` (or `$XDG_CONFIG_HOME/mai/cli.json`).
-There is no project-local CLI config. `MAI_CODE_CLI_CONFIG_CONTENT` merges
-inline JSON over it. Most settings are also under `Ctrl+P` → **Open settings**.
+Les préférences du terminal et de la TUI (`run`, `mini`, thèmes, saisie,
+sessions, onglets, diffs, alertes, raccourcis, plugins de terminal, débogage)
+vivent dans le fichier global `~/.config/mai/cli.json` (ou
+`$XDG_CONFIG_HOME/mai/cli.json`). Il n'y a pas de configuration CLI propre au
+projet. `MAI_CODE_CLI_CONFIG_CONTENT` fusionne du JSON en ligne par-dessus. La
+plupart des réglages sont aussi dans `Ctrl+P` → **Ouvrir les paramètres**.
 
-- [CLI settings](https://mai-officiel.vercel.app/docs/cli/config): terminal-only settings;
-  do not put these in `mai.json(c)`.
-- [Keybinds](https://mai-officiel.vercel.app/docs/cli/keybinds): configured under
-  `keybinds` in `cli.json` (`keybinds.leader` for the leader key,
-  `leader.timeout` for timing; values can be a string, string array, or object
-  with `preventDefault`; disable with `"none"` or `false`). Never guess
-  command IDs, defaults, or key syntax.
+- [Paramètres CLI](https://mai-officiel.vercel.app/docs/cli/config) :
+  paramètres propres au terminal ; ne les mettez pas dans `mai.json(c)`.
+- [Raccourcis clavier](https://mai-officiel.vercel.app/docs/cli/keybinds) :
+  configurés sous `keybinds` dans `cli.json` (`keybinds.leader` pour la touche
+  leader, `leader.timeout` pour le délai ; les valeurs peuvent être une chaîne,
+  un tableau de chaînes ou un objet avec `preventDefault` ; désactivez avec
+  `"none"` ou `false`). Ne devinez jamais les identifiants de commande, les
+  valeurs par défaut ou la syntaxe des touches.
 
-## [mAICLI configuration](https://mai-officiel.vercel.app/docs/config)
+## [Configuration de mAICLI](https://mai-officiel.vercel.app/docs/config)
 
-Server and project configuration uses JSON or JSONC with the published schema:
+La configuration serveur et projet utilise JSON ou JSONC avec le schéma publié :
 
 ```jsonc
 {
@@ -41,115 +46,111 @@ Server and project configuration uses JSON or JSONC with the published schema:
 }
 ```
 
-Global config lives at `~/.config/mai/mai.json(c)`. Project config
-lives in any directory as `mai.json(c)` or `.mai/mai.json(c)`.
-Discovery walks from the filesystem root down to the current Location directory,
-merging direct `mai.json(c)` files first, then `.mai/mai.json(c)`
-files — so any `.mai` config overrides any direct config, and both
-override global config.
+La configuration globale vit dans `~/.config/mai/mai.json(c)`. La configuration
+de projet vit dans n'importe quel répertoire sous le nom `mai.json(c)` ou
+`.mai/mai.json(c)`. La découverte parcourt l'arborescence depuis la racine du
+système de fichiers jusqu'au répertoire de l'emplacement courant, en fusionnant
+d'abord les fichiers `mai.json(c)` directs, puis les fichiers `.mai/mai.json(c)`
+— ainsi toute configuration `.mai` remplace toute configuration directe, et les
+deux remplacent la configuration globale.
 
-Common fields: `model`, `default_agent`, `permissions`, `agents`,
+Champs courants : `model`, `default_agent`, `permissions`, `agents`,
 `commands`, `plugins`, `providers`, `mcp`, `skills`, `instructions`,
 `references`, `formatter`, `lsp`.
 
-Config changes apply live without a restart; mAICLI watches config files and
-reloads agents, commands, skills, MCP servers, and plugins on save (and the TUI
-watches `cli.json`). Use `/reload` to force a full reload. Don't tell the
-user to restart mAICLI after editing config.
+Les modifications de configuration s'appliquent en direct sans redémarrage ;
+mAICLI surveille les fichiers de configuration et recharge les agents, les
+commandes, les skills, les serveurs MCP et les plugins à l'enregistrement (et
+la TUI surveille `cli.json`). Utilisez `/reload` pour forcer un rechargement
+complet. Ne dites pas à l'utilisateur de redémarrer mAICLI après une
+modification de configuration.
 
-Preserve unrelated settings when editing, never guess field shapes, and keep
-`$schema` in examples without fetching it as a V2 reference.
+Préservez les réglages sans rapport lors des modifications, ne devinez jamais la
+forme des champs, et gardez `$schema` dans les exemples sans le récupérer comme
+référence V2.
 
-## [MCP servers](https://mai-officiel.vercel.app/docs/mcp-servers)
+## [Serveurs MCP](https://mai-officiel.vercel.app/docs/mcp-servers)
 
-Configured under `mcp.servers`. Prefer the CLI so unrelated config is
-preserved; pass `--global` unless the user wants project-local config:
+Configurés sous `mcp.servers`. Préférez la CLI afin de préserver la
+configuration sans rapport ; passez `--global` sauf si l'utilisateur veut une
+configuration propre au projet :
 
 ```sh
 mai mcp add <name> --global --url <remote-url>
 mai mcp list
 ```
 
-Remote servers use OAuth by default. If `mcp list` shows a server needs auth,
-tell the user to run `/mcps`, select it, and sign in. Do not run
-`mai mcp auth` through the shell tool (its interactive auth link can be
-hidden). Report the server as awaiting sign-in until status confirms connected.
+Les serveurs distants utilisent OAuth par défaut. Si `mcp list` indique qu'un
+serveur a besoin d'une authentification, dites à l'utilisateur d'exécuter
+`/mcps`, de le sélectionner et de se connecter. N'exécutez pas `mai mcp auth`
+via l'outil shell (son lien d'authentification interactif peut être masqué).
+Signalez le serveur comme en attente de connexion jusqu'à ce que le statut
+confirme la connexion.
 
-Do not ask for or store an API key when OAuth is supported. For header-based
-auth, use `{env:MCP_API_KEY}` instead of inline secrets.
+Ne demandez pas et ne stockez pas de clé API quand OAuth est pris en charge.
+Pour une authentification par en-tête, utilisez `{env:MCP_API_KEY}` plutôt que
+des secrets en clair.
 
-## [V1 to V2 migration](https://mai-officiel.vercel.app/docs/migrate-v1)
+## [Migration V1 vers V2](https://mai-officiel.vercel.app/docs/migrate-v1)
 
-V1 config files and `.mai/` definitions remain compatible; only the
-server API and plugin API have breaking changes. Converting to native V2 config
-is optional. When asked to migrate, inspect the full config, preserve behavior
-and unrelated settings, and for plugins also follow the
-[plugins guide](https://mai-officiel.vercel.app/docs/build/plugins). If non-API V1
-functionality fails in V2, use the `report` skill to file a compatibility bug.
+Les fichiers de configuration V1 et les définitions `.mai/` restent compatibles ;
+seuls l'API serveur et l'API des plugins ont des changements cassants. Convertir
+vers la configuration native V2 est optionnel. Quand on vous demande de migrer,
+inspectez toute la configuration, préservez le comportement et les réglages sans
+rapport, et pour les plugins suivez aussi le
+[guide des plugins](https://mai-officiel.vercel.app/docs/build/plugins). Si une
+fonctionnalité V1 hors API échoue en V2, utilisez le skill `report` pour signaler
+un bogue de compatibilité.
 
 ## [Plugins](https://mai-officiel.vercel.app/docs/build/plugins)
 
-Covers hooks, transforms, tools, plugin context, and package entrypoints. Also
-see [CLI plugins](https://mai-officiel.vercel.app/docs/build/plugins/cli) for TUI
-extensions and [RPC](https://mai-officiel.vercel.app/docs/build/plugins/rpc) for custom
-methods and events shared across plugins or clients.
+Couvre les hooks, transformations, outils, contexte de plugin et points d'entrée
+des paquets. Voyez aussi les
+[plugins CLI](https://mai-officiel.vercel.app/docs/build/plugins/cli) pour les
+extensions de la TUI et [RPC](https://mai-officiel.vercel.app/docs/build/plugins/rpc)
+pour les méthodes et événements personnalisés partagés entre plugins ou clients.
 
 ## [Service](https://mai-officiel.vercel.app/docs/troubleshooting#check-the-background-service)
 
-Clients such as the TUI connect to a shared background service that owns
-sessions, config, plugins, permissions, and tool execution. It starts
-automatically; only restart it if stuck or unhealthy, not for config changes:
+Les clients comme la TUI se connectent à un service d'arrière-plan partagé qui
+possède les sessions, la configuration, les plugins, les permissions et
+l'exécution des outils. Il démarre automatiquement ; ne le redémarrez que s'il
+est bloqué ou en mauvaise santé, pas pour les modifications de configuration :
 
 ```sh
 mai service restart
 mai service status
 ```
 
-## [API](https://mai-officiel.vercel.app/docs/build/api)
-
-The server exposes an HTTP API described at `/openapi.json` (and published at
-<https://mai-officiel.vercel.app/docs/openapi.json>).
-
-Use your built-in tools first (including `tools.mai.*` and other Code Mode
-namespaces in `search(...)`). Only fall back to `mai api` for things they
-do not cover; it handles service discovery and auth and accepts either
-`<method> <path>` or an OpenAPI operation ID:
-
-```sh
-mai api get /api/info
-mai api post /api/example --data '{"key":"value"}'
-mai api get /api/example --header 'X-Example:value'
-```
-
-Request bodies default to `Content-Type: application/json`. When connected to
-an explicit server, reuse its configured server and auth context.
-
 ## [Client](https://mai-officiel.vercel.app/docs/build/client)
 
-`@mdevs/mai-client` is the generated TypeScript HTTP client. The default
-entrypoint exposes Promise-based resource clients and async iterables for
-streams; `@mdevs/mai-client/effect` exposes typed Effects, Streams, decoded
-schemas, and a `Service` API for managing the local background service from
-Node.
+`@mdevs/mai-client` est le client HTTP TypeScript généré. Le point d'entrée par
+défaut expose des clients de ressources basés sur des promesses et des itérables
+asynchrones pour les flux ; `@mdevs/mai-client/effect` expose des Effects, des
+Streams, des schémas décodés et une API `Service` typés pour gérer le service
+d'arrière-plan local depuis Node.
 
 ## [SDK](https://mai-officiel.vercel.app/docs/build/sdk)
 
-Embeds mAICLI in-process without an HTTP listener. See the
-[Effect SDK](https://mai-officiel.vercel.app/docs/build/sdk/effect) and
-[Cloudflare Durable Objects SDK](https://mai-officiel.vercel.app/docs/build/sdk/cloudflare)
-guides.
+Intègre mAICLI dans le même processus sans écouteur HTTP. Voyez les guides
+[SDK Effect](https://mai-officiel.vercel.app/docs/build/sdk/effect) et
+[SDK Cloudflare Durable Objects](https://mai-officiel.vercel.app/docs/build/sdk/cloudflare).
 
-## [Troubleshooting](https://mai-officiel.vercel.app/docs/troubleshooting)
+## [Dépannage](https://mai-officiel.vercel.app/docs/troubleshooting)
 
-First determine whether the problem is in the client, shared server, or one
-project:
+Déterminez d'abord si le problème vient du client, du serveur partagé ou d'un
+projet :
 
-- Check `mai service status` and `mai api get /api/info`.
-- Run `mai --standalone` (private server) to isolate shared-service issues.
-- Inspect `~/.local/share/mai/log/mai.log` (`role=cli` for client
-  startup, `role=server` for sessions, providers, plugins, permissions, tools).
-- Reproduce once with `MAI_CODE_LOG_LEVEL=DEBUG` when normal logs aren't enough.
-- Do not delete or edit the database, service registration, or service config
-  while diagnosing; back up persistent data before inspecting externally.
-- Redact API keys, auth headers, prompts, file contents, and other sensitive
-  data before sharing diagnostics.
+- Vérifiez `mai service status`.
+- Exécutez `mai --standalone` (serveur privé) pour isoler les problèmes du
+  service partagé.
+- Inspectez `~/.local/share/mai/log/mai.log` (`role=cli` pour le démarrage du
+  client, `role=server` pour les sessions, fournisseurs, plugins, permissions,
+  outils).
+- Reproduisez une fois avec `MAI_CODE_LOG_LEVEL=DEBUG` quand les journaux
+  normaux ne suffisent pas.
+- Ne supprimez ni ne modifiez la base de données, l'enregistrement du service ou
+  la configuration du service pendant le diagnostic ; sauvegardez les données
+  persistantes avant une inspection externe.
+- Masquez les clés API, les en-têtes d'authentification, les prompts, le contenu
+  des fichiers et autres données sensibles avant de partager des diagnostics.

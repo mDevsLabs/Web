@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { REASONING_LEVELS } from "@/lib/ai/registry/reasoning";
+import { HOURLY_ONLY_ERROR_MESSAGE } from "@/lib/planning/hourly-policy";
 
 // Contrats structurés des intentions Agent. Toute sortie du modèle (ou du
 // client) passe par l'un de ces schémas avant d'être autorisée, persistée ou
@@ -38,7 +39,12 @@ export type RunIntent = z.infer<typeof runIntentSchema>;
 // Tâche planifiée
 // ---------------------------------------------------------------------------
 
-export const SCHEDULE_FREQUENCIES = ["daily", "weekly", "monthly"] as const;
+export const SCHEDULE_FREQUENCIES = [
+  "hourly",
+  "daily",
+  "weekly",
+  "monthly",
+] as const;
 export const SCHEDULE_WEEKDAYS = [
   "monday",
   "tuesday",
@@ -55,16 +61,15 @@ export const scheduleWeekdaySchema = z.enum(SCHEDULE_WEEKDAYS);
 
 const localTimeSchema = z
   .string()
-  .regex(/^([01]\d|2[0-3]):([0-5]\d)$/, "Heure locale attendue (HH:mm)");
+  .regex(/^([01]\d|2[0-3]):00$/, HOURLY_ONLY_ERROR_MESSAGE);
 
-// Règle de récurrence exprimée en heure LOCALE du fuseau du schedule — jamais
-// en UTC : les changements d'heure (DST) sont recalculés depuis la règle et le
-// fuseau IANA, pas depuis une suite de dates UTC ambiguës.
+// Règle de récurrence exprimée en heure pleine LOCALE (:00) du fuseau du
+// schedule — alignée sur le déclenchement horaire unifié (pas de minutes).
 const recurringBase = z.object({
   dayOfMonth: z.number().int().min(1).max(31).optional(),
   frequency: z.enum(SCHEDULE_FREQUENCIES),
   kind: z.literal("recurring"),
-  time: localTimeSchema,
+  time: localTimeSchema.default("00:00"),
   weekday: scheduleWeekdaySchema.optional(),
 });
 
@@ -74,21 +79,21 @@ const recurringBase = z.object({
 export const scheduleRuleSchema = z.discriminatedUnion("kind", [
   z.object({
     kind: z.literal("once"),
-    // Date d'exécution LOCALE « YYYY-MM-DDTHH:mm », interprétée dans le fuseau
-    // IANA de la planification. Sans ce champ, une tâche « once » n'avait
-    // aucune échéance exploitable : la route refusait la création et la
-    // fonctionnalité était inutilisable.
+    // Date d'exécution LOCALE à heure pleine « YYYY-MM-DDTHH:00 », interprétée
+    // dans le fuseau IANA de la planification.
     runAt: z
       .string()
       .regex(
-        /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/,
-        "Date d'exécution attendue au format AAAA-MM-JJTHH:mm"
+        /^\d{4}-\d{2}-\d{2}T([01]\d|2[0-3]):00$/,
+        "Date d'exécution attendue à l'heure pleine (AAAA-MM-JJTHH:00, sans minutes)"
       )
       .optional(),
   }),
   recurringBase
     .refine(
-      (rule) => rule.frequency !== "daily" || rule.weekday === undefined,
+      (rule) =>
+        (rule.frequency !== "daily" && rule.frequency !== "hourly") ||
+        rule.weekday === undefined,
       { message: "weekday ne s'applique qu'à une récurrence hebdomadaire." }
     )
     .refine(

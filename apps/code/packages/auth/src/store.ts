@@ -158,11 +158,9 @@ export function writeStoredMaiSession(
 ): void {
   const filePath = options?.sessionFilePath ?? resolveMaiSessionFilePath(options?.env)
   const dirPath = path.dirname(filePath)
-  fs.mkdirSync(dirPath, { recursive: true, mode: 0o700 })
-  try {
-    fs.chmodSync(dirPath, 0o700)
-  } catch {
-    // Plateformes sans chmod POSIX (Windows)
+  // SEC-47 : ne chmoder le dossier parent que s'il vient d'être créé.
+  if (!fs.existsSync(dirPath)) {
+    fs.mkdirSync(dirPath, { recursive: true, mode: 0o700 })
   }
 
   const record = {
@@ -173,15 +171,34 @@ export function writeStoredMaiSession(
     tier: session.tier,
     updatedAt: session.updatedAt,
   }
-  fs.writeFileSync(filePath, `${JSON.stringify(record, null, 2)}\n`, {
-    encoding: "utf8",
-    mode: 0o600,
-  })
+  // SEC-47 : refus de suivre un symlink existant + écriture atomique O_EXCL|O_NOFOLLOW + fchmod 0600.
   try {
-    fs.chmodSync(filePath, 0o600)
-  } catch {
-    // Windows NTFS
+    const existing = fs.lstatSync(filePath)
+    if (existing.isSymbolicLink() || !existing.isFile()) {
+      throw new Error("Refus d'écrire session.json à travers un lien symbolique.")
+    }
+  } catch (error) {
+    if ((error as NodeJS.ErrnoException).code !== "ENOENT") throw error
   }
+  const tmpFile = path.join(dirPath, `.session.${process.pid}.${Date.now()}.${Math.random().toString(16).slice(2)}.tmp`)
+  const flags = fs.constants.O_WRONLY | fs.constants.O_CREAT | fs.constants.O_EXCL | (fs.constants.O_NOFOLLOW ?? 0)
+  const fd = fs.openSync(tmpFile, flags, 0o600)
+  try {
+    try {
+      fs.fchmodSync(fd, 0o600)
+    } catch {
+      // Plateformes sans fchmod POSIX (Windows)
+    }
+    fs.writeFileSync(fd, `${JSON.stringify(record, null, 2)}\n`, "utf8")
+    try {
+      fs.fsyncSync(fd)
+    } catch {
+      // Plateformes/FS ne supportant pas fsync
+    }
+  } finally {
+    fs.closeSync(fd)
+  }
+  fs.renameSync(tmpFile, filePath)
 }
 
 export function readStoredMaiSession(options?: {
@@ -548,12 +565,20 @@ export class MaiAuthClient {
     this.clearSession()
     if (!token) return
     try {
-      await this.requestJson("/auth/logout", {
+      const res = await this.requestJson("/auth/logout", {
         method: "POST",
         headers: { Authorization: `Bearer ${token}` },
       })
+      if (!res.ok) {
+        // SEC-60 : signaler explicitement l'échec de révocation serveur en français.
+        console.warn(
+          "[mAI] Session locale effacée, mais la révocation côté serveur a échoué. Déconnectez cet appareil depuis les paramètres de votre compte mAI.",
+        )
+      }
     } catch {
-      // Déconnexion locale déjà effectuée même hors-ligne
+      console.warn(
+        "[mAI] Session locale effacée, mais le serveur mAI est injoignable pour révoquer le jeton. Révoquez-le depuis vos paramètres mAI dès que possible.",
+      )
     }
   }
 
@@ -696,14 +721,26 @@ export class MaiAuthClient {
       }
       const existing = this.readSession()
       if (existing && existing.token === token) {
-        this.saveSession({
-          ...existing,
-          email: snapshot.email ?? existing.email,
-          username: snapshot.username ?? existing.username,
-          avatarUrl: snapshot.avatarUrl ?? existing.avatarUrl,
-          tier: snapshot.tier ?? existing.tier,
-          updatedAt: new Date().toISOString(),
-        })
+        const nextEmail = snapshot.email ?? existing.email
+        const nextUsername = snapshot.username ?? existing.username
+        const nextAvatarUrl = snapshot.avatarUrl ?? existing.avatarUrl
+        const nextTier = snapshot.tier ?? existing.tier
+        // BUG-45 : ne réécrire session.json que si un champ a réellement changé.
+        if (
+          nextEmail !== existing.email ||
+          nextUsername !== existing.username ||
+          nextAvatarUrl !== existing.avatarUrl ||
+          nextTier !== existing.tier
+        ) {
+          this.saveSession({
+            ...existing,
+            email: nextEmail,
+            username: nextUsername,
+            avatarUrl: nextAvatarUrl,
+            tier: nextTier,
+            updatedAt: new Date().toISOString(),
+          })
+        }
       }
       return snapshot
     } catch {

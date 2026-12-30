@@ -1,18 +1,27 @@
 "use client";
 
 import {
+  ArrowDownIcon,
+  ArrowUpIcon,
+  CheckIcon,
   CompassIcon,
+  EyeIcon,
+  EyeOffIcon,
+  GripVerticalIcon,
   ListMusicIcon,
   Loader2Icon,
+  PinIcon,
   PlayIcon,
   PlusIcon,
   RepeatIcon,
+  RotateCcwIcon,
+  SlidersHorizontalIcon,
   SparklesIcon,
   TrendingUpIcon,
 } from "@mdevs/icons";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useEffect, useState } from "react";
+import { type ReactNode, useEffect, useMemo, useState } from "react";
 import { toast } from "sonner";
 import useSWR from "swr";
 import { MusicArtwork } from "@/components/music/music-artwork";
@@ -21,15 +30,21 @@ import { useMusicPlayer } from "@/components/music/music-player-provider";
 import { MusicTrackRow } from "@/components/music/music-track-row";
 import { Button } from "@/components/ui/button";
 import {
+  DEFAULT_MUSIC_HOME_LAYOUT,
   formatMusicDuration,
   labelForMood,
   MAI_MUSIC_AI_PANEL_EVENT,
   type MaiMusicAiPanelEventDetail,
+  MUSIC_HOME_SECTION_LABELS,
+  type MusicHomeCatalogSort,
+  type MusicHomeLayoutConfig,
   type MusicHomePayload,
+  type MusicHomeSectionId,
   type MusicMixDTO,
   type MusicTrackDTO,
+  normalizeMusicHomeLayout,
 } from "@/lib/music/types";
-import { fetcher } from "@/lib/utils";
+import { cn, fetcher } from "@/lib/utils";
 
 export function MusicHomeClient({
   initialData,
@@ -49,9 +64,29 @@ export function MusicHomeClient({
     }
   );
   const [creatingFromMix, setCreatingFromMix] = useState<string | null>(null);
-  const [catalogSort, setCatalogSort] = useState<
-    "recent" | "popular" | "duration" | "bpm"
-  >("recent");
+  const [editingLayout, setEditingLayout] = useState(false);
+  const [savingLayout, setSavingLayout] = useState(false);
+  const [layout, setLayout] = useState<MusicHomeLayoutConfig>(() =>
+    normalizeMusicHomeLayout(initialData?.homeLayout)
+  );
+  const [dragSectionId, setDragSectionId] = useState<MusicHomeSectionId | null>(
+    null
+  );
+  const [dragOverSectionId, setDragOverSectionId] =
+    useState<MusicHomeSectionId | null>(null);
+
+  const layoutSyncedFromServer = useMemo(
+    () => (data?.homeLayout ? normalizeMusicHomeLayout(data.homeLayout) : null),
+    [data?.homeLayout]
+  );
+
+  useEffect(() => {
+    if (layoutSyncedFromServer && !editingLayout) {
+      setLayout(layoutSyncedFromServer);
+    }
+  }, [editingLayout, layoutSyncedFromServer]);
+
+  const catalogSort = layout.defaultCatalogSort;
 
   function openMusicAiPanel(detail?: MaiMusicAiPanelEventDetail) {
     window.dispatchEvent(
@@ -59,6 +94,76 @@ export function MusicHomeClient({
         detail: { open: true, ...detail },
       })
     );
+  }
+
+  async function persistHomeLayout(
+    nextLayout: MusicHomeLayoutConfig,
+    toastMessage?: string
+  ) {
+    setLayout(nextLayout);
+    setSavingLayout(true);
+    try {
+      const res = await fetch("/api/music/preferences", {
+        body: JSON.stringify({ homeLayout: nextLayout }),
+        headers: { "Content-Type": "application/json" },
+        method: "PUT",
+      });
+      if (!res.ok) {
+        toast.error("Impossible d'enregistrer votre organisation d'accueil.");
+        return;
+      }
+      void mutate(
+        (current) =>
+          current ? { ...current, homeLayout: nextLayout } : current,
+        false
+      );
+      if (toastMessage) {
+        toast.success(toastMessage);
+      }
+    } catch {
+      toast.error("Impossible d'enregistrer votre organisation d'accueil.");
+    } finally {
+      setSavingLayout(false);
+    }
+  }
+
+  function handleMoveSection(id: MusicHomeSectionId, delta: -1 | 1) {
+    const idx = layout.sections.findIndex((s) => s.id === id);
+    const targetIdx = idx + delta;
+    if (idx < 0 || targetIdx < 0 || targetIdx >= layout.sections.length) return;
+    const nextSections = [...layout.sections];
+    const [moved] = nextSections.splice(idx, 1);
+    nextSections.splice(targetIdx, 0, moved);
+    void persistHomeLayout({ ...layout, sections: nextSections });
+  }
+
+  function handleReorderSection(
+    fromId: MusicHomeSectionId,
+    toId: MusicHomeSectionId
+  ) {
+    if (fromId === toId) return;
+    const fromIdx = layout.sections.findIndex((s) => s.id === fromId);
+    const toIdx = layout.sections.findIndex((s) => s.id === toId);
+    if (fromIdx < 0 || toIdx < 0) return;
+    const nextSections = [...layout.sections];
+    const [moved] = nextSections.splice(fromIdx, 1);
+    nextSections.splice(toIdx, 0, moved);
+    void persistHomeLayout({ ...layout, sections: nextSections });
+  }
+
+  function handleToggleSectionVisibility(id: MusicHomeSectionId) {
+    const nextSections = layout.sections.map((section) =>
+      section.id === id ? { ...section, visible: !section.visible } : section
+    );
+    void persistHomeLayout({ ...layout, sections: nextSections });
+  }
+
+  function handleCatalogSortChange(nextSort: MusicHomeCatalogSort) {
+    const nextLayout: MusicHomeLayoutConfig = {
+      ...layout,
+      defaultCatalogSort: nextSort,
+    };
+    void persistHomeLayout(nextLayout);
   }
 
   useEffect(() => {
@@ -145,6 +250,14 @@ export function MusicHomeClient({
   }
 
   const allUserOwnedPlaylists = data.userPlaylists;
+  const allVisiblePlaylists = [
+    ...data.officialPlaylists,
+    ...data.userPlaylists,
+  ];
+  const pinnedIdSet = new Set(data.pinnedPlaylistIds ?? []);
+  const pinnedPlaylists = (data.pinnedPlaylistIds ?? [])
+    .map((id) => allVisiblePlaylists.find((p) => p.id === id))
+    .filter((p): p is NonNullable<typeof p> => Boolean(p));
   const heroTrack = data.featured[0] ?? data.recentAdditions[0] ?? null;
 
   if (data.totalTracks === 0) {
@@ -184,327 +297,156 @@ export function MusicHomeClient({
     );
   }
 
-  return (
-    <div className="space-y-8">
-      {/* Bannière À la une */}
-      {heroTrack ? (
-        <section className="surface-card relative overflow-hidden">
-          <div className="flex flex-col gap-5 sm:flex-row sm:items-center">
-            <MusicArtwork
-              alt={heroTrack.title}
-              animate={animatedCovers}
-              className="size-32 shrink-0 rounded-2xl shadow-md sm:size-40"
-              gifSrc={heroTrack.coverGifSrc}
-              iconClassName="size-10"
-              priority
-              showGifBadge
-              src={heroTrack.coverSrc}
-            />
-            <div className="min-w-0 flex-1 space-y-2.5">
-              <div className="inline-flex items-center gap-1.5 rounded-full border border-border/60 bg-muted/60 px-2.5 py-0.5 text-[11px] font-medium text-muted-foreground">
-                <SparklesIcon className="size-3" />À la une · Créations mAI
-              </div>
-              <h1 className="truncate text-2xl font-bold tracking-tight sm:text-3xl">
-                {heroTrack.title}
-              </h1>
-              <p className="text-sm text-muted-foreground">
-                {heroTrack.genre} · {labelForMood(heroTrack.mood)}
-                {heroTrack.bpm ? ` · ${heroTrack.bpm} BPM` : ""} ·{" "}
-                {formatMusicDuration(heroTrack.durationSeconds)}
-              </p>
-              {heroTrack.description ? (
-                <p className="line-clamp-2 max-w-2xl text-xs text-muted-foreground">
-                  {heroTrack.description}
+  const renderSectionContent = (sectionId: MusicHomeSectionId): ReactNode => {
+    switch (sectionId) {
+      case "hero":
+        if (!heroTrack) return null;
+        return (
+          <section className="surface-card relative overflow-hidden">
+            <div className="flex flex-col gap-5 sm:flex-row sm:items-center">
+              <MusicArtwork
+                alt={heroTrack.title}
+                animate={animatedCovers}
+                className="size-32 shrink-0 rounded-2xl shadow-md sm:size-40"
+                gifSrc={heroTrack.coverGifSrc}
+                iconClassName="size-10"
+                priority
+                showGifBadge
+                src={heroTrack.coverSrc}
+              />
+              <div className="min-w-0 flex-1 space-y-2.5">
+                <div className="inline-flex items-center gap-1.5 rounded-full border border-border/60 bg-muted/60 px-2.5 py-0.5 text-[11px] font-medium text-muted-foreground">
+                  <SparklesIcon className="size-3" />À la une · Créations mAI
+                </div>
+                <h1 className="truncate text-2xl font-bold tracking-tight sm:text-3xl">
+                  {heroTrack.title}
+                </h1>
+                <p className="text-sm text-muted-foreground">
+                  {heroTrack.genre} · {labelForMood(heroTrack.mood)}
+                  {heroTrack.bpm ? ` · ${heroTrack.bpm} BPM` : ""} ·{" "}
+                  {formatMusicDuration(heroTrack.durationSeconds)}
                 </p>
-              ) : null}
-              <div className="flex flex-wrap gap-2 pt-1">
-                <Button
-                  onClick={() => playTrack(heroTrack, data.recentAdditions)}
-                  size="sm"
-                  type="button"
-                >
-                  <PlayIcon className="mr-1.5 size-3.5" />
-                  Écouter maintenant
-                </Button>
-                <Button
-                  onClick={() => playQueue(data.recentAdditions, 0)}
-                  size="sm"
-                  type="button"
-                  variant="outline"
-                >
-                  <RepeatIcon className="mr-1.5 size-3.5" />
-                  Lancer les nouveautés
-                </Button>
-                <Button
-                  onClick={() => openMusicAiPanel()}
-                  size="sm"
-                  type="button"
-                  variant="outline"
-                >
-                  <SparklesIcon className="mr-1.5 size-3.5" />
-                  Créer une playlist avec mAI
-                </Button>
-              </div>
-            </div>
-          </div>
-        </section>
-      ) : null}
-
-      {/* Filtres rapides par ambiance & genres */}
-      {(data.moods.length > 0 || data.genres.length > 0) && (
-        <section className="space-y-2.5">
-          <div className="flex items-center justify-between">
-            <h2 className="text-sm font-semibold uppercase tracking-wider text-muted-foreground">
-              Explorer par ambiance &amp; genre
-            </h2>
-            <Link
-              className="text-xs font-medium text-muted-foreground hover:text-foreground"
-              href="/music/search"
-            >
-              Recherche avancée →
-            </Link>
-          </div>
-          <div className="flex flex-wrap gap-1.5">
-            {data.moods.map((mood) => (
-              <Link
-                className="chip text-xs"
-                href={`/music/search?mood=${encodeURIComponent(mood.id)}`}
-                key={mood.id}
-              >
-                {mood.label} ({mood.count})
-              </Link>
-            ))}
-            {data.genres.slice(0, 8).map((genre) => (
-              <Link
-                className="chip text-xs"
-                href={`/music/search?genre=${encodeURIComponent(genre)}`}
-                key={genre}
-              >
-                {genre}
-              </Link>
-            ))}
-          </div>
-        </section>
-      )}
-
-      {/* Widget 1 : Catalogue triable */}
-      <section className="space-y-3">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <div className="flex flex-wrap items-center gap-2">
-            <h2 className="text-lg font-semibold tracking-tight">
-              Découvrir le catalogue
-            </h2>
-            <div className="flex items-center gap-1">
-              {(
-                [
-                  { id: "recent", label: "Nouveautés" },
-                  { id: "popular", label: "Populaires" },
-                  { id: "duration", label: "Durée" },
-                  { id: "bpm", label: "BPM" },
-                ] as const
-              ).map((opt) => (
-                <button
-                  className="chip text-[11px]"
-                  data-active={catalogSort === opt.id ? "true" : undefined}
-                  key={opt.id}
-                  onClick={() => setCatalogSort(opt.id)}
-                  type="button"
-                >
-                  {opt.label}
-                </button>
-              ))}
-            </div>
-          </div>
-          <Link
-            className="text-xs font-medium text-muted-foreground hover:text-foreground"
-            href="/music/search?sort=recent"
-          >
-            Tout voir →
-          </Link>
-        </div>
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
-          {[...data.recentAdditions]
-            .sort((a, b) => {
-              if (catalogSort === "popular") return b.playCount - a.playCount;
-              if (catalogSort === "duration")
-                return b.durationSeconds - a.durationSeconds;
-              if (catalogSort === "bpm") return (b.bpm ?? 0) - (a.bpm ?? 0);
-              return 0;
-            })
-            .slice(0, 8)
-            .map((track) => (
-              <div
-                className="surface-card group flex flex-col gap-2.5 p-3 transition-colors hover:border-border"
-                key={track.id}
-              >
-                <button
-                  className="relative aspect-square w-full cursor-pointer overflow-hidden rounded-xl"
-                  onClick={() => playTrack(track, data.recentAdditions)}
-                  type="button"
-                >
-                  <MusicArtwork
-                    alt={track.title}
-                    animate={animatedCovers}
-                    className="size-full rounded-xl"
-                    gifSrc={track.coverGifSrc}
-                    iconClassName="size-8"
-                    showGifBadge
-                    src={track.coverSrc}
-                  />
-                  <span className="absolute right-2 bottom-2 flex size-9 items-center justify-center rounded-full bg-primary text-primary-foreground opacity-90 shadow-md transition-transform group-hover:scale-105">
-                    <PlayIcon className="size-4 translate-x-0.5" />
-                  </span>
-                </button>
-                <div className="min-w-0">
-                  <p className="truncate text-sm font-semibold text-foreground">
-                    {track.title}
+                {heroTrack.description ? (
+                  <p className="line-clamp-2 max-w-2xl text-xs text-muted-foreground">
+                    {heroTrack.description}
                   </p>
-                  <p className="truncate text-xs text-muted-foreground">
-                    {track.genre} · {formatMusicDuration(track.durationSeconds)}
-                    {track.bpm ? ` · ${track.bpm} BPM` : ""}
-                  </p>
-                </div>
-              </div>
-            ))}
-        </div>
-      </section>
-
-      {/* Widget 2 : Mix automatiques mAI */}
-      {data.mixes.length > 0 ? (
-        <section className="space-y-3">
-          <div className="flex items-center justify-between">
-            <div className="flex items-center gap-2">
-              <CompassIcon className="size-4 text-muted-foreground" />
-              <h2 className="text-lg font-semibold tracking-tight">
-                Mix mAI pour vous
-              </h2>
-            </div>
-            <Link
-              className="text-xs font-medium text-muted-foreground hover:text-foreground"
-              href="/music/mixes"
-            >
-              Tous les mix →
-            </Link>
-          </div>
-          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-            {data.mixes.slice(0, 6).map((mix) => (
-              <div
-                className="surface-card flex flex-col justify-between gap-3 p-4"
-                key={mix.id}
-              >
-                <div className="space-y-1.5">
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="text-sm font-semibold text-foreground">
-                      {mix.title}
-                    </span>
-                    <span className="rounded-full bg-muted px-2 py-0.5 text-[10.5px] text-muted-foreground">
-                      {mix.tracks.length} titres
-                    </span>
-                  </div>
-                  <p className="text-xs text-muted-foreground">
-                    {mix.subtitle}
-                  </p>
-                </div>
-
-                <div className="flex items-center gap-2">
+                ) : null}
+                <div className="flex flex-wrap gap-2 pt-1">
                   <Button
-                    className="flex-1"
-                    onClick={() => playQueue(mix.tracks, 0)}
+                    onClick={() => playTrack(heroTrack, data.recentAdditions)}
                     size="sm"
                     type="button"
                   >
                     <PlayIcon className="mr-1.5 size-3.5" />
-                    Écouter le mix
+                    Écouter maintenant
                   </Button>
                   <Button
-                    disabled={creatingFromMix === mix.id}
-                    onClick={() => void handleSaveMixAsPlaylist(mix)}
+                    onClick={() => playQueue(data.recentAdditions, 0)}
                     size="sm"
-                    title="Enregistrer ce mix en playlist"
                     type="button"
                     variant="outline"
                   >
-                    {creatingFromMix === mix.id ? (
-                      <Loader2Icon className="size-3.5 animate-spin" />
-                    ) : (
-                      <PlusIcon className="size-3.5" />
-                    )}
+                    <RepeatIcon className="mr-1.5 size-3.5" />
+                    Lancer les nouveautés
+                  </Button>
+                  <Button
+                    onClick={() => openMusicAiPanel()}
+                    size="sm"
+                    type="button"
+                    variant="outline"
+                  >
+                    <SparklesIcon className="mr-1.5 size-3.5" />
+                    Créer une playlist avec mAI
                   </Button>
                 </div>
               </div>
-            ))}
-          </div>
-        </section>
-      ) : null}
-
-      {/* Widget 3 : Playlists (Officielles + Personnelles) */}
-      <section className="space-y-3">
-        <div className="flex items-center justify-between">
-          <div className="flex items-center gap-2">
-            <ListMusicIcon className="size-4 text-muted-foreground" />
-            <h2 className="text-lg font-semibold tracking-tight">Playlists</h2>
-          </div>
-          <Link
-            className="text-xs font-medium text-muted-foreground hover:text-foreground"
-            href="/music/library"
-          >
-            Gérer ma bibliothèque →
-          </Link>
-        </div>
-
-        {data.officialPlaylists.length === 0 &&
-        data.userPlaylists.length === 0 ? (
-          <div className="surface-muted flex flex-wrap items-center justify-between gap-3 text-xs text-muted-foreground">
-            <span>
-              Créez votre première playlist manuellement ou demandez à mAI de la
-              composer selon votre ambiance.
-            </span>
-            <div className="flex flex-wrap gap-2">
-              <Button
-                onClick={() =>
-                  openMusicAiPanel({
-                    prompt:
-                      "Crée-moi ma première playlist à partir du catalogue",
-                  })
-                }
-                size="sm"
-                type="button"
-              >
-                <SparklesIcon className="mr-1.5 size-3.5" />
-                Créer avec mAI
-              </Button>
-              <Button asChild size="sm" variant="outline">
-                <Link href="/music/library">Créer manuellement</Link>
-              </Button>
             </div>
-          </div>
-        ) : (
-          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-            {[...data.officialPlaylists, ...data.userPlaylists]
-              .slice(0, 8)
-              .map((pl) => (
+          </section>
+        );
+
+      case "moods_genres":
+        if (data.moods.length === 0 && data.genres.length === 0) return null;
+        return (
+          <section className="space-y-2.5">
+            <div className="flex items-center justify-between">
+              <h2 className="text-sm font-semibold uppercase tracking-wider text-muted-foreground">
+                Explorer par ambiance &amp; genre
+              </h2>
+              <Link
+                className="text-xs font-medium text-muted-foreground hover:text-foreground"
+                href="/music/search"
+              >
+                Recherche avancée →
+              </Link>
+            </div>
+            <div className="flex flex-wrap gap-1.5">
+              {data.moods.map((mood) => (
                 <Link
-                  className="surface-card flex flex-col gap-2.5 p-3 transition-colors hover:border-border"
+                  className="chip text-xs"
+                  href={`/music/search?mood=${encodeURIComponent(mood.id)}`}
+                  key={mood.id}
+                >
+                  {mood.label} ({mood.count})
+                </Link>
+              ))}
+              {data.genres.slice(0, 8).map((genre) => (
+                <Link
+                  className="chip text-xs"
+                  href={`/music/search?genre=${encodeURIComponent(genre)}`}
+                  key={genre}
+                >
+                  {genre}
+                </Link>
+              ))}
+            </div>
+          </section>
+        );
+
+      case "pinned_playlists":
+        if (pinnedPlaylists.length === 0) {
+          if (!editingLayout) return null;
+          return (
+            <section className="surface-muted text-xs text-muted-foreground">
+              Aucune playlist épinglée pour le moment. Épinglez vos playlists
+              préférées depuis leur page ou la bibliothèque pour les afficher
+              ici.
+            </section>
+          );
+        }
+        return (
+          <section className="space-y-3">
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-2">
+                <PinIcon className="size-4 text-warning" />
+                <h2 className="text-lg font-semibold tracking-tight">
+                  Playlists épinglées
+                </h2>
+              </div>
+              <Link
+                className="text-xs font-medium text-muted-foreground hover:text-foreground"
+                href="/music/library"
+              >
+                Gérer →
+              </Link>
+            </div>
+            <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+              {pinnedPlaylists.slice(0, 8).map((pl) => (
+                <Link
+                  className="surface-card flex items-center gap-3 p-3 transition-colors hover:border-border"
                   href={`/music/playlists/${pl.id}`}
                   key={pl.id}
                 >
                   <MusicArtwork
                     alt={pl.title}
-                    className="aspect-square w-full rounded-xl"
-                    iconClassName="size-8"
+                    className="size-12 shrink-0 rounded-lg"
+                    iconClassName="size-5"
+                    mosaicCovers={pl.previewCovers}
                     src={pl.coverSrc}
                   />
-                  <div className="min-w-0">
-                    <div className="flex items-center gap-1.5">
-                      <p className="truncate text-sm font-semibold text-foreground">
-                        {pl.title}
-                      </p>
-                      {pl.isOfficial ? (
-                        <span className="shrink-0 rounded-full bg-info/15 px-1.5 py-0.5 text-[10px] font-medium text-info">
-                          mAI
-                        </span>
-                      ) : null}
-                    </div>
+                  <div className="min-w-0 flex-1">
+                    <p className="truncate text-sm font-semibold text-foreground">
+                      {pl.title}
+                    </p>
                     <p className="truncate text-xs text-muted-foreground">
                       {pl.trackCount} titre{pl.trackCount > 1 ? "s" : ""} ·{" "}
                       {formatMusicDuration(pl.totalDurationSeconds)}
@@ -512,13 +454,263 @@ export function MusicHomeClient({
                   </div>
                 </Link>
               ))}
-          </div>
-        )}
-      </section>
+            </div>
+          </section>
+        );
 
-      {/* Widget 4 : Écoutés récemment & Tendances */}
-      <div className="grid gap-6 lg:grid-cols-2">
-        {data.recentlyPlayed.length > 0 ? (
+      case "catalog":
+        return (
+          <section className="space-y-3">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="flex flex-wrap items-center gap-2">
+                <h2 className="text-lg font-semibold tracking-tight">
+                  Découvrir le catalogue
+                </h2>
+                <div className="flex items-center gap-1">
+                  {(
+                    [
+                      { id: "recent", label: "Nouveautés" },
+                      { id: "popular", label: "Populaires" },
+                      { id: "duration", label: "Durée" },
+                      { id: "bpm", label: "BPM" },
+                    ] as const
+                  ).map((opt) => (
+                    <button
+                      className="chip text-[11px]"
+                      data-active={catalogSort === opt.id ? "true" : undefined}
+                      key={opt.id}
+                      onClick={() => handleCatalogSortChange(opt.id)}
+                      type="button"
+                    >
+                      {opt.label}
+                    </button>
+                  ))}
+                </div>
+              </div>
+              <Link
+                className="text-xs font-medium text-muted-foreground hover:text-foreground"
+                href="/music/search?sort=recent"
+              >
+                Tout voir ({data.totalTracks}) →
+              </Link>
+            </div>
+            <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
+              {[...data.recentAdditions]
+                .sort((a, b) => {
+                  if (catalogSort === "popular")
+                    return b.playCount - a.playCount;
+                  if (catalogSort === "duration")
+                    return b.durationSeconds - a.durationSeconds;
+                  if (catalogSort === "bpm") return (b.bpm ?? 0) - (a.bpm ?? 0);
+                  return 0;
+                })
+                .slice(0, 8)
+                .map((track) => (
+                  <div
+                    className="surface-card group flex flex-col gap-2.5 p-3 transition-colors hover:border-border"
+                    key={track.id}
+                  >
+                    <button
+                      className="relative aspect-square w-full cursor-pointer overflow-hidden rounded-xl"
+                      onClick={() => playTrack(track, data.recentAdditions)}
+                      type="button"
+                    >
+                      <MusicArtwork
+                        alt={track.title}
+                        animate={animatedCovers}
+                        className="size-full rounded-xl"
+                        gifSrc={track.coverGifSrc}
+                        iconClassName="size-8"
+                        showGifBadge
+                        src={track.coverSrc}
+                      />
+                      <span className="absolute right-2 bottom-2 flex size-9 items-center justify-center rounded-full bg-primary text-primary-foreground opacity-90 shadow-md transition-transform group-hover:scale-105">
+                        <PlayIcon className="size-4 translate-x-0.5" />
+                      </span>
+                    </button>
+                    <div className="min-w-0">
+                      <p className="truncate text-sm font-semibold text-foreground">
+                        {track.title}
+                      </p>
+                      <p className="truncate text-xs text-muted-foreground">
+                        {track.genre} ·{" "}
+                        {formatMusicDuration(track.durationSeconds)}
+                        {track.bpm ? ` · ${track.bpm} BPM` : ""}
+                      </p>
+                    </div>
+                  </div>
+                ))}
+            </div>
+          </section>
+        );
+
+      case "mixes":
+        if (data.mixes.length === 0) return null;
+        return (
+          <section className="space-y-3">
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-2">
+                <CompassIcon className="size-4 text-muted-foreground" />
+                <h2 className="text-lg font-semibold tracking-tight">
+                  Mix mAI pour vous
+                </h2>
+              </div>
+              <Link
+                className="text-xs font-medium text-muted-foreground hover:text-foreground"
+                href="/music/mixes"
+              >
+                Tous les mix →
+              </Link>
+            </div>
+            <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+              {data.mixes.slice(0, 6).map((mix) => (
+                <div
+                  className="surface-card flex flex-col justify-between gap-3 p-4"
+                  key={mix.id}
+                >
+                  <div className="space-y-1.5">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-sm font-semibold text-foreground">
+                        {mix.title}
+                      </span>
+                      <span className="rounded-full bg-muted px-2 py-0.5 text-[10.5px] text-muted-foreground">
+                        {mix.tracks.length} titres
+                      </span>
+                    </div>
+                    <p className="text-xs text-muted-foreground">
+                      {mix.subtitle}
+                    </p>
+                  </div>
+
+                  <div className="flex items-center gap-2">
+                    <Button
+                      className="flex-1"
+                      onClick={() => playQueue(mix.tracks, 0)}
+                      size="sm"
+                      type="button"
+                    >
+                      <PlayIcon className="mr-1.5 size-3.5" />
+                      Écouter le mix
+                    </Button>
+                    <Button
+                      disabled={creatingFromMix === mix.id}
+                      onClick={() => void handleSaveMixAsPlaylist(mix)}
+                      size="sm"
+                      title="Enregistrer ce mix en playlist"
+                      type="button"
+                      variant="outline"
+                    >
+                      {creatingFromMix === mix.id ? (
+                        <Loader2Icon className="size-3.5 animate-spin" />
+                      ) : (
+                        <PlusIcon className="size-3.5" />
+                      )}
+                    </Button>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </section>
+        );
+
+      case "playlists":
+        return (
+          <section className="space-y-3">
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-2">
+                <ListMusicIcon className="size-4 text-muted-foreground" />
+                <h2 className="text-lg font-semibold tracking-tight">
+                  Playlists
+                </h2>
+              </div>
+              <Link
+                className="text-xs font-medium text-muted-foreground hover:text-foreground"
+                href="/music/library"
+              >
+                Gérer ma bibliothèque →
+              </Link>
+            </div>
+
+            {allVisiblePlaylists.length === 0 ? (
+              <div className="surface-muted flex flex-wrap items-center justify-between gap-3 text-xs text-muted-foreground">
+                <span>
+                  Créez votre première playlist manuellement ou demandez à mAI
+                  de la composer selon votre ambiance.
+                </span>
+                <div className="flex flex-wrap gap-2">
+                  <Button
+                    onClick={() =>
+                      openMusicAiPanel({
+                        prompt:
+                          "Crée-moi ma première playlist à partir du catalogue",
+                      })
+                    }
+                    size="sm"
+                    type="button"
+                  >
+                    <SparklesIcon className="mr-1.5 size-3.5" />
+                    Créer avec mAI
+                  </Button>
+                  <Button asChild size="sm" variant="outline">
+                    <Link href="/music/library">Créer manuellement</Link>
+                  </Button>
+                </div>
+              </div>
+            ) : (
+              <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+                {allVisiblePlaylists
+                  .sort(
+                    (a, b) =>
+                      Number(pinnedIdSet.has(b.id)) -
+                      Number(pinnedIdSet.has(a.id))
+                  )
+                  .slice(0, 8)
+                  .map((pl) => (
+                    <Link
+                      className="surface-card flex flex-col gap-2.5 p-3 transition-colors hover:border-border"
+                      href={`/music/playlists/${pl.id}`}
+                      key={pl.id}
+                    >
+                      <MusicArtwork
+                        alt={pl.title}
+                        className="aspect-square w-full rounded-xl"
+                        iconClassName="size-8"
+                        mosaicCovers={pl.previewCovers}
+                        src={pl.coverSrc}
+                      />
+                      <div className="min-w-0">
+                        <div className="flex items-center gap-1.5">
+                          <p className="truncate text-sm font-semibold text-foreground">
+                            {pl.title}
+                          </p>
+                          {pl.isOfficial ? (
+                            <span className="shrink-0 rounded-full bg-info/15 px-1.5 py-0.5 text-[10px] font-medium text-info">
+                              mAI
+                            </span>
+                          ) : null}
+                        </div>
+                        <p className="truncate text-xs text-muted-foreground">
+                          {pl.trackCount} titre{pl.trackCount > 1 ? "s" : ""} ·{" "}
+                          {formatMusicDuration(pl.totalDurationSeconds)}
+                        </p>
+                      </div>
+                    </Link>
+                  ))}
+              </div>
+            )}
+          </section>
+        );
+
+      case "recently_played":
+        if (data.recentlyPlayed.length === 0) {
+          if (!editingLayout) return null;
+          return (
+            <section className="surface-muted text-xs text-muted-foreground">
+              Aucune écoute récente enregistrée pour le moment.
+            </section>
+          );
+        }
+        return (
           <section className="surface-card space-y-3 p-4">
             <h2 className="text-base font-semibold tracking-tight">
               Écoutés récemment
@@ -536,29 +728,230 @@ export function MusicHomeClient({
               ))}
             </div>
           </section>
-        ) : null}
+        );
 
-        <section className="surface-card space-y-3 p-4">
-          <div className="flex items-center gap-2">
-            <TrendingUpIcon className="size-4 text-muted-foreground" />
-            <h2 className="text-base font-semibold tracking-tight">
-              Les plus écoutés
-            </h2>
-          </div>
-          <div className="space-y-1">
-            {data.topTracks.slice(0, 6).map((track, idx) => (
-              <MusicTrackRow
-                index={idx}
-                key={track.id}
-                onStartRadio={handleStartSimilarRadio}
-                playlistOptions={allUserOwnedPlaylists}
-                queueContext={data.topTracks}
-                track={track}
-              />
+      case "top_tracks":
+        return (
+          <section className="surface-card space-y-3 p-4">
+            <div className="flex items-center gap-2">
+              <TrendingUpIcon className="size-4 text-muted-foreground" />
+              <h2 className="text-base font-semibold tracking-tight">
+                Les plus écoutés
+              </h2>
+            </div>
+            <div className="space-y-1">
+              {data.topTracks.slice(0, 6).map((track, idx) => (
+                <MusicTrackRow
+                  index={idx}
+                  key={track.id}
+                  onStartRadio={handleStartSimilarRadio}
+                  playlistOptions={allUserOwnedPlaylists}
+                  queueContext={data.topTracks}
+                  track={track}
+                />
+              ))}
+            </div>
+          </section>
+        );
+    }
+  };
+
+  const hiddenSections = layout.sections.filter((s) => !s.visible);
+  const visibleSections = layout.sections.filter((s) => s.visible);
+
+  return (
+    <div className="space-y-6">
+      {/* Barre discrète de personnalisation de l'accueil */}
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <div className="text-xs text-muted-foreground">
+          {editingLayout
+            ? "Réorganisez librement vos sections par glisser-déposer ou via les flèches, puis masquez celles que vous ne souhaitez pas voir."
+            : `${data.totalTracks} titres mAI Music disponibles`}
+        </div>
+        <div className="flex flex-wrap items-center gap-1.5">
+          {editingLayout ? (
+            <>
+              <Button
+                disabled={savingLayout}
+                onClick={() =>
+                  void persistHomeLayout(
+                    DEFAULT_MUSIC_HOME_LAYOUT,
+                    "Disposition par défaut restaurée."
+                  )
+                }
+                size="sm"
+                type="button"
+                variant="outline"
+              >
+                <RotateCcwIcon className="mr-1.5 size-3.5" />
+                Réinitialiser
+              </Button>
+              <Button
+                disabled={savingLayout}
+                onClick={() => setEditingLayout(false)}
+                size="sm"
+                type="button"
+              >
+                {savingLayout ? (
+                  <Loader2Icon className="mr-1.5 size-3.5 animate-spin" />
+                ) : (
+                  <CheckIcon className="mr-1.5 size-3.5" />
+                )}
+                Terminer
+              </Button>
+            </>
+          ) : (
+            <Button
+              onClick={() => setEditingLayout(true)}
+              size="sm"
+              type="button"
+              variant="outline"
+            >
+              <SlidersHorizontalIcon className="mr-1.5 size-3.5" />
+              Organiser l&apos;accueil
+            </Button>
+          )}
+        </div>
+      </div>
+
+      {/* Panneau de réactivation des sections masquées (en mode édition) */}
+      {editingLayout && hiddenSections.length > 0 ? (
+        <div className="surface-card space-y-2 border-info/30 p-3.5 text-xs">
+          <p className="font-semibold text-foreground">
+            Sections masquées ({hiddenSections.length})
+          </p>
+          <div className="flex flex-wrap gap-1.5">
+            {hiddenSections.map((section) => (
+              <button
+                className="chip text-xs"
+                key={`hidden-${section.id}`}
+                onClick={() => handleToggleSectionVisibility(section.id)}
+                type="button"
+              >
+                <EyeIcon className="mr-1 size-3" />
+                Afficher « {MUSIC_HOME_SECTION_LABELS[section.id].label} »
+              </button>
             ))}
           </div>
-        </section>
-      </div>
+        </div>
+      ) : null}
+
+      {/* Rendu ordonné des sections personnalisées */}
+      {visibleSections.length === 0 ? (
+        <div className="surface-card space-y-3 py-8 text-center text-sm text-muted-foreground">
+          <p>Toutes les sections de l&apos;accueil sont masquées.</p>
+          <Button
+            onClick={() =>
+              void persistHomeLayout(
+                DEFAULT_MUSIC_HOME_LAYOUT,
+                "Disposition par défaut restaurée."
+              )
+            }
+            size="sm"
+            type="button"
+          >
+            Restaurer l&apos;accueil par défaut
+          </Button>
+        </div>
+      ) : (
+        <div className="space-y-8">
+          {visibleSections.map((section) => {
+            const content = renderSectionContent(section.id);
+            if (!content) return null;
+            const globalIndex = layout.sections.findIndex(
+              (s) => s.id === section.id
+            );
+            const meta = MUSIC_HOME_SECTION_LABELS[section.id];
+
+            if (!editingLayout) {
+              return <div key={section.id}>{content}</div>;
+            }
+
+            return (
+              <div
+                className={cn(
+                  "space-y-2 rounded-2xl border border-dashed border-border/80 bg-muted/15 p-3 transition-all",
+                  dragOverSectionId === section.id &&
+                    "border-info bg-info/5 ring-2 ring-info/30"
+                )}
+                draggable
+                key={section.id}
+                onDragEnd={() => {
+                  setDragSectionId(null);
+                  setDragOverSectionId(null);
+                }}
+                onDragOver={(e) => {
+                  e.preventDefault();
+                  if (dragOverSectionId !== section.id) {
+                    setDragOverSectionId(section.id);
+                  }
+                }}
+                onDragStart={() => setDragSectionId(section.id)}
+                onDrop={(e) => {
+                  e.preventDefault();
+                  if (dragSectionId) {
+                    handleReorderSection(dragSectionId, section.id);
+                  }
+                  setDragSectionId(null);
+                  setDragOverSectionId(null);
+                }}
+              >
+                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border/40 pb-2 text-xs">
+                  <div className="flex min-w-0 items-center gap-2">
+                    <GripVerticalIcon className="size-4 shrink-0 cursor-grab text-muted-foreground active:cursor-grabbing" />
+                    <span className="font-semibold text-foreground">
+                      {meta.label}
+                    </span>
+                    <span className="hidden truncate text-[11px] text-muted-foreground sm:inline">
+                      — {meta.description}
+                    </span>
+                  </div>
+                  <div className="flex shrink-0 items-center gap-1">
+                    <Button
+                      aria-label={`Monter ${meta.label}`}
+                      disabled={savingLayout || globalIndex <= 0}
+                      onClick={() => handleMoveSection(section.id, -1)}
+                      size="icon-sm"
+                      title="Monter"
+                      type="button"
+                      variant="outline"
+                    >
+                      <ArrowUpIcon className="size-3.5" />
+                    </Button>
+                    <Button
+                      aria-label={`Descendre ${meta.label}`}
+                      disabled={
+                        savingLayout ||
+                        globalIndex >= layout.sections.length - 1
+                      }
+                      onClick={() => handleMoveSection(section.id, 1)}
+                      size="icon-sm"
+                      title="Descendre"
+                      type="button"
+                      variant="outline"
+                    >
+                      <ArrowDownIcon className="size-3.5" />
+                    </Button>
+                    <Button
+                      aria-label={`Masquer ${meta.label}`}
+                      disabled={savingLayout}
+                      onClick={() => handleToggleSectionVisibility(section.id)}
+                      size="sm"
+                      title="Masquer cette section"
+                      type="button"
+                      variant="outline"
+                    >
+                      <EyeOffIcon className="mr-1 size-3.5" />
+                      Masquer
+                    </Button>
+                  </div>
+                </div>
+                <div className="pointer-events-none opacity-85">{content}</div>
+              </div>
+            );
+          })}
+        </div>
+      )}
     </div>
   );
 }

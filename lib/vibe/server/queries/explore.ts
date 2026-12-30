@@ -39,14 +39,54 @@ export type VibeExploreSeed = {
 
 // ── Tendances ───────────────────────────────────────────────────────────────
 
+const EXPLORE_TRENDS_TTL_MS = 60_000;
+let cachedExploreTrends: { expiresAt: number; trends: any[] } | null = null;
+
 // Le tagged-template Neon paramètre tout ${} : le SQL brut ne peut pas être
-// injecté ainsi. Les variantes 48 h et 30 j sont donc écrites en clair.
+// injecté ainsi. On interroge d'abord `vibe_trending_hashtags(10)` en base
+// (avec cache 60 s en mémoire), puis repli vers les variantes 48 h / 30 j.
 async function readTrends(): Promise<VibeExploreSeed["trends"]> {
+  const isVitest = Boolean(process.env.VITEST);
+  if (
+    !isVitest &&
+    cachedExploreTrends &&
+    Date.now() < cachedExploreTrends.expiresAt
+  ) {
+    return { success: true, trends: cachedExploreTrends.trends };
+  }
   const sql = vibeSql();
   if (!sql) {
     return null;
   }
   try {
+    try {
+      const sqlTrends: any[] =
+        await sql`SELECT * FROM vibe_trending_hashtags(10)`;
+      if (Array.isArray(sqlTrends) && sqlTrends.length > 0) {
+        const formatted = sqlTrends.map((row) => {
+          const count = Number(row.post_count || 0);
+          const formattedCount =
+            count > 1000 ? `${(count / 1000).toFixed(1)}k` : `${count}`;
+          return {
+            category: String(row.category || "Tendances"),
+            post_count: count,
+            posts: `${formattedCount} publications`,
+            score: Number(row.score || 0),
+            tag: String(row.tag || ""),
+          };
+        });
+        if (!isVitest) {
+          cachedExploreTrends = {
+            expiresAt: Date.now() + EXPLORE_TRENDS_TTL_MS,
+            trends: formatted,
+          };
+        }
+        return { success: true, trends: formatted };
+      }
+    } catch {
+      // Repli transparent si la fonction SQL n'existe pas encore.
+    }
+
     let recentPosts: any[] = await sql`
       SELECT content, likes_count, reposts_count, replies_count, views_count, published_at
       FROM posts
@@ -140,6 +180,12 @@ async function readTrends(): Promise<VibeExploreSeed["trends"]> {
       .sort((a, b) => b.score - a.score)
       .slice(0, 10);
 
+    if (!isVitest) {
+      cachedExploreTrends = {
+        expiresAt: Date.now() + EXPLORE_TRENDS_TTL_MS,
+        trends: sortedTrends,
+      };
+    }
     return { success: true, trends: sortedTrends };
   } catch {
     return { success: true, trends: [] };
@@ -197,12 +243,13 @@ async function readTopPosts(
           LIMIT ${cappedLimit}
         `;
 
-    await fetchPostMedia(posts);
-    await attachQuotedPosts(posts, viewerId);
-    await attachBookRefs(posts, viewerId).catch(() => {});
-    await attachPollsAndCollabs(posts, viewerId).catch(() => {});
-
-    const { mutedIds, blockedIds } = await resolveHiddenUserIds(viewerId);
+    const [, , , , { mutedIds, blockedIds }] = await Promise.all([
+      fetchPostMedia(posts),
+      attachQuotedPosts(posts, viewerId),
+      attachBookRefs(posts, viewerId).catch(() => {}),
+      attachPollsAndCollabs(posts, viewerId).catch(() => {}),
+      resolveHiddenUserIds(viewerId),
+    ]);
     const hidden = new Set<number>([...mutedIds, ...blockedIds]);
     const visible = posts.filter((p: any) => !hidden.has(Number(p.author_id)));
     return { posts: isoDeep(visible), success: true };

@@ -24,6 +24,13 @@ d'exécution, les requêtes redondantes et l'empreinte mémoire de mAI Web.
   production ; toute évolution de schéma passe par une migration versionnée.
 - **Télémétrie opt-in** : la télémétrie détaillée reste désactivée par défaut
   (`OTEL_ENABLED=1` uniquement en diagnostic ciblé).
+- **Économie du Fluid CPU Vercel** : sur Vercel Fluid Compute (`"fluid": true`
+  dans `vercel.json`), déporter les agrégations/tris côté base de données,
+  servir les médias et manifestes statiques depuis `public/` + CDN sans les
+  tracer dans les bundles serverless, isoler les pages cachables hors layouts
+  dynamiques (`connection()`), activer `supportsCancellation: true` sur les
+  routes longues/streaming en propageant `request.signal`, et borner la taille
+  des corps JSON avant tout parsing.
 - **Flux temps réel bornés** : appliquer un repli progressif sur les scrutations
   de secours et fermer proprement les flux inactifs.
 

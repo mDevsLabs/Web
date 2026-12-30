@@ -5,8 +5,8 @@
 
 import type React from "react";
 import type { RefObject } from "react";
-import { ArrowUpIcon, StopIcon } from "@/components/chat/icons";
 import { VoiceRecorderButton } from "@/components/chat/input/voice-recorder-button";
+import { AiSendIcon, AiStopIcon } from "@/components/common/ai-action-icons";
 import { ToolAutocomplete } from "@/components/vibe/layout/ToolAutocomplete";
 import type { MAITool } from "@/lib/vibe/data/maiTools";
 
@@ -82,7 +82,7 @@ export const MAIStudioComposer: React.FC<{
             title="Arrêter la génération"
             type="button"
           >
-            <StopIcon size={14} />
+            <AiStopIcon className="size-3.5" />
           </button>
         ) : (
           <button
@@ -92,7 +92,7 @@ export const MAIStudioComposer: React.FC<{
             title="Envoyer"
             type="submit"
           >
-            <ArrowUpIcon size={16} />
+            <AiSendIcon className="size-4" />
           </button>
         )}
       </div>

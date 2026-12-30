@@ -44,7 +44,7 @@ export type SyncedCodeSkill = {
   name: string;
   slug: string;
   tools: string[];
-  updatedAt: string;
+  updatedAt: string | null;
 };
 
 export type CodeSyncBundle = {
@@ -203,15 +203,17 @@ export async function buildCodeSyncBundle(params: {
     ]);
 
   const usedPluginSlugs = new Set<string>(["mai_plugins", "plugins"]);
+  const seenBuiltinPluginIds = new Set<string>();
   const plugins: SyncedCodePlugin[] = [];
   for (const installation of installations) {
     if (!installation.isEnabled) {
       continue;
     }
     const manifest = getPluginManifest(installation.pluginId);
-    if (!manifest) {
+    if (!manifest || seenBuiltinPluginIds.has(manifest.id)) {
       continue;
     }
+    seenBuiltinPluginIds.add(manifest.id);
     const visibleTools =
       mode === "plan"
         ? manifest.tools.filter((t) => t.effect !== "write")
@@ -332,9 +334,7 @@ export async function buildCodeSyncBundle(params: {
       slug,
       tools,
       updatedAt:
-        skill.updatedAt instanceof Date
-          ? skill.updatedAt.toISOString()
-          : new Date().toISOString(),
+        skill.updatedAt instanceof Date ? skill.updatedAt.toISOString() : null,
     });
   }
 

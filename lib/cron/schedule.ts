@@ -2,6 +2,7 @@ import "server-only";
 import { Client } from "@upstash/qstash";
 import { getCronBaseUrl } from "@/lib/cron/base-url";
 import { masquer } from "@/lib/cron/log-mask";
+import { hasCloudflareEnvMarker } from "@/lib/runtime/platform";
 import { isLoopbackHostname } from "@/lib/security/cron-auth";
 import { sanitizeSecret } from "@/lib/security/timing";
 
@@ -85,7 +86,8 @@ function resolveTargetUrl(route: string): string | null {
     isLoopbackHostname(parsedBase.hostname) &&
     process.env.NODE_ENV !== "production" &&
     !process.env.VERCEL &&
-    !process.env.VERCEL_ENV;
+    !process.env.VERCEL_ENV &&
+    !hasCloudflareEnvMarker();
 
   if (!isHttps && !isLocalDevHttp) {
     return null;

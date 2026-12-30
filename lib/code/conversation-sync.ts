@@ -105,7 +105,11 @@ export async function listSyncedConversations(params: {
   }>;
 }> {
   const db = await dbReady();
-  const limit = Math.min(100, Math.max(1, params.limit ?? 50));
+  // BUG-75 : entiers finis et bornés.
+  const limit =
+    typeof params.limit === "number" && Number.isFinite(params.limit)
+      ? Math.min(100, Math.max(1, Math.floor(params.limit)))
+      : 50;
 
   const conditions = [
     eq(chat.userId, params.userId),

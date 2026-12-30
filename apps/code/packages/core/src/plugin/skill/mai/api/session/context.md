@@ -4,7 +4,7 @@
 
 Retrieve the active context messages for a session (all messages after the last compaction).
 
-Returns: `{ data: Session.Message.Info[] }`
+Renvoie : `{ data: Session.Message.Info[] }`
 
 ## Types
 

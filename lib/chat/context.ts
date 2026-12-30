@@ -1,4 +1,3 @@
-import { geolocation } from "@vercel/functions";
 import { convertToModelMessages, type ModelMessage } from "ai";
 import { chatOwnerMatches } from "@/lib/agent/channel";
 import { DEFAULT_CHAT_MODEL, getModelCapabilities } from "@/lib/ai/models";
@@ -8,9 +7,11 @@ import {
   buildChatContextSnapshot,
   compactChatContext,
   getChatContextSummary,
+  isCompactionSummaryUsable,
 } from "@/lib/chat/compaction";
 import { deriveInitialChatTitle } from "@/lib/chat/initial-title";
 import { buildProjectFilesPromptBlock } from "@/lib/chat/project-files";
+import { buildProjectPagesPromptBlock } from "@/lib/chat/project-pages-context";
 import { assertChatUnlocked } from "@/lib/chat/security";
 import { intersecterFiltres, prepareSkillContext } from "@/lib/chat/skills";
 import { getUserApiKey } from "@/lib/db/api-keys";
@@ -18,8 +19,8 @@ import {
   getAgentById,
   getChatById,
   getMessagesByChatId,
-  getProjectById,
   getProjectFilesForInjection,
+  getProjectPagesForInjection,
   getSkillById,
   getUserModelPreferences,
   saveChat,
@@ -28,7 +29,9 @@ import {
 } from "@/lib/db/queries";
 import type { Chat, DBMessage } from "@/lib/db/schema";
 import { ChatbotError } from "@/lib/errors";
+import { resolveRequestGeolocation } from "@/lib/net/geolocation";
 import { getProjectAccess } from "@/lib/projects/access";
+import { canAddChatToProject } from "@/lib/projects/permissions";
 import type { ChatMessage } from "@/lib/types";
 import { convertToUIMessages, getTextFromMessage } from "@/lib/utils";
 
@@ -66,6 +69,8 @@ export type ChatRequestBodyShape = {
   truncateAfterMessageId?: string | null;
   /** Variante de régénération : réponse standard, plus courte ou plus longue. */
   regenerateVariant?: "default" | "shorter" | "longer" | null;
+  /** Permet à la route Agent de gérer elle-même la compaction sans double injection. */
+  skipContextCompaction?: boolean;
   /** Appel vocal temps réel isolé (titre dédié dans l'historique). */
   voiceMode?: boolean;
   /** Libellé d'origine affiché dans le titre d'appel vocal (ex. « May »). */
@@ -148,6 +153,7 @@ export type ChatRequestContext = {
   // Extraits pour prompt.ts
   projectCustomInstructions: string | null;
   projectFilesPromptBlock: string | null;
+  projectPagesPromptBlock: string | null;
   enabledTools?: string[];
   pendingPrompt?: { commandId?: string; text: string } | null;
 };
@@ -200,17 +206,17 @@ export async function buildChatContext(
 
   if (effectiveProjectId) {
     try {
-      const proj = await getProjectById({
-        id: effectiveProjectId,
+      const access = await getProjectAccess({
+        projectId: effectiveProjectId,
         userEmail: maiUser.email,
         userId,
       });
-      if (proj) {
-        if (proj.customInstructions) {
-          projectCustomInstructions = proj.customInstructions;
+      if (access) {
+        if (access.project.customInstructions) {
+          projectCustomInstructions = access.project.customInstructions;
         }
-        if (proj.defaultModel) {
-          projectDefaultModel = proj.defaultModel;
+        if (access.project.defaultModel) {
+          projectDefaultModel = access.project.defaultModel;
         }
       } else {
         console.warn(
@@ -442,16 +448,14 @@ export async function buildChatContext(
     }
   } else if (message?.role === "user" && !isGhostMode) {
     if (projectId) {
-      // Le client ne fait pas autorité : un projectId périmé (supprimé ou
-      // inaccessible) ne doit pas bloquer l'envoi. La conversation part sans
-      // projet ; la borne d'accès au projet reste stricte pour les usages
-      // réels (contexte projet, déplacement de conversations existantes).
-      const proj = await getProjectById({
-        id: projectId,
+      // Le client ne fait pas autorité : un projectId périmé ou un rôle
+      // lecteur (non autorisé à ajouter des discussions) est neutralisé.
+      const access = await getProjectAccess({
+        projectId,
         userEmail: maiUser.email,
         userId,
       }).catch(() => null);
-      if (!proj) {
+      if (!access || !canAddChatToProject(access.role)) {
         console.warn(
           `[chat-access] project_not_found mode=${mode ?? "chat"} action=fallback_no_project`
         );
@@ -579,7 +583,8 @@ export async function buildChatContext(
     }
   }
 
-  const { longitude, latitude, city, country } = geolocation(request);
+  const { longitude, latitude, city, country } =
+    resolveRequestGeolocation(request);
 
   const requestHints: RequestHints = {
     city,
@@ -613,46 +618,80 @@ export async function buildChatContext(
 
   let effectiveUiMessages = uiMessages;
   let contextSummaryBlock: string | null = null;
-  if (!isGhostMode && chat) {
-    // Auto-compaction transparente si la fenêtre configurée est dépassée.
-    const snapshot = await buildChatContextSnapshot({
-      chatId: id,
-      modelId: chatModel,
-      userId,
-    }).catch(() => null);
-    if (snapshot?.shouldAutoCompact) {
-      await compactChatContext({
+  if (!isGhostMode && chat && !body.skipContextCompaction) {
+    const isRegenerating = Boolean(truncateAfterMessageId);
+    // Ne pas auto-compacter pendant une régénération : cela figerait
+    // l'ancienne réponse sur le point d'être supprimée.
+    if (!isRegenerating) {
+      const snapshot = await buildChatContextSnapshot({
         chatId: id,
-        mode:
-          chat.mode === "agent"
-            ? "agent"
-            : chat.mode === "plan"
-              ? "plan"
-              : "chat",
         modelId: chatModel,
-        sessionToken,
         userId,
       }).catch(() => null);
+      if (snapshot?.shouldAutoCompact) {
+        await compactChatContext({
+          chatId: id,
+          mode:
+            chat.mode === "agent"
+              ? "agent"
+              : chat.mode === "plan"
+                ? "plan"
+                : "chat",
+          modelId: chatModel,
+          sessionToken,
+          userId,
+        }).catch(() => null);
+      }
     }
 
     const summaryRow = await getChatContextSummary({
       chatId: id,
       userId,
     }).catch(() => null);
-    if (summaryRow?.summary?.trim()) {
-      contextSummaryBlock = `Résumé compacté des échanges précédents (conservés dans l'interface) :\n${summaryRow.summary.trim()}`;
-      if (summaryRow.lastMessageAt) {
-        const cutoff = summaryRow.lastMessageAt.getTime();
-        const afterCutoff = uiMessages.filter((entry) => {
-          const dbMatch = messagesFromDb.find((row) => row.id === entry.id);
-          if (!dbMatch) return true;
-          return dbMatch.createdAt.getTime() > cutoff;
-        });
-        if (afterCutoff.length > 0) {
-          effectiveUiMessages = afterCutoff;
+    if (isCompactionSummaryUsable(summaryRow) && summaryRow) {
+      const summaryCutoff = summaryRow.lastMessageAt?.getTime() ?? null;
+      const targetDbRow = truncateAfterMessageId
+        ? (messagesFromDb.find((row) => row.id === truncateAfterMessageId) ??
+          null)
+        : null;
+      const summaryCoversTarget =
+        summaryCutoff !== null &&
+        targetDbRow !== null &&
+        summaryCutoff >= targetDbRow.createdAt.getTime();
+
+      if (!summaryCoversTarget) {
+        if (summaryCutoff === null) {
+          contextSummaryBlock = `Résumé compacté des échanges précédents (conservés dans l'interface) :\n${summaryRow.summary.trim()}`;
+        } else {
+          const afterCutoff = uiMessages.filter((entry) => {
+            const dbMatch = messagesFromDb.find((row) => row.id === entry.id);
+            if (!dbMatch) return true;
+            return dbMatch.createdAt.getTime() > summaryCutoff;
+          });
+          // Ne jamais injecter à la fois le résumé ET l'historique complet
+          // déjà couvert par ce résumé.
+          if (afterCutoff.length > 0) {
+            contextSummaryBlock = `Résumé compacté des échanges précédents (conservés dans l'interface) :\n${summaryRow.summary.trim()}`;
+            effectiveUiMessages = afterCutoff;
+          }
         }
       }
     }
+  }
+
+  // A2 (défense en profondeur) : si un échec partiel antérieur a laissé deux
+  // réponses assistant consécutives (issue #46), ne transmettre que la
+  // première (tour valide) au modèle.
+  if (!isToolApprovalFlow && effectiveUiMessages.length > 1) {
+    const deduped: ChatMessage[] = [];
+    for (const entry of effectiveUiMessages) {
+      const prev = deduped.at(-1);
+      if (entry.role === "assistant" && prev?.role === "assistant") {
+        continue;
+      }
+      deduped.push(entry);
+    }
+    effectiveUiMessages = deduped;
   }
 
   const convertedMessages = await convertToModelMessages(effectiveUiMessages);
@@ -660,12 +699,11 @@ export async function buildChatContext(
     ? [{ content: contextSummaryBlock, role: "system" }, ...convertedMessages]
     : convertedMessages;
 
-  // Fichiers du projet : manifest + textes extraits sous budget, filtrés par
-  // les capacités du modèle (un modèle texte seul ne reçoit jamais d'image).
-  // Le projet rattaché au chat peut être partagé : l'accès passe par la garde
-  // centralisée (owner ou membre). Le garde-fou getProjectFilesForInjection
-  // ne charge que les fichiers du projet déjà autorisé ci-dessus.
+  // Fichiers et Pages du projet : manifest + textes extraits / Markdown sous
+  // budget, filtrés par les capacités du modèle. L'accès passe par la garde
+  // centralisée (owner, editor ou viewer).
   let projectFilesPromptBlock: string | null = null;
+  let projectPagesPromptBlock: string | null = null;
   if (effectiveProjectId) {
     try {
       const access = await getProjectAccess({
@@ -674,17 +712,23 @@ export async function buildChatContext(
         userId,
       });
       if (access) {
-        const projectFiles = await getProjectFilesForInjection({
-          projectId: effectiveProjectId,
-        });
+        const [projectFiles, projectPages] = await Promise.all([
+          getProjectFilesForInjection({ projectId: effectiveProjectId }),
+          getProjectPagesForInjection({ projectId: effectiveProjectId }).catch(
+            () => []
+          ),
+        ]);
         projectFilesPromptBlock = buildProjectFilesPromptBlock({
           caps: getModelCapabilities(chatModel),
           files: projectFiles,
         });
+        projectPagesPromptBlock = buildProjectPagesPromptBlock({
+          pages: projectPages,
+        });
       }
     } catch (error: unknown) {
       console.error(
-        "[chat:context] Échec lors de la préparation des fichiers du projet :",
+        "[chat:context] Échec lors de la préparation des fichiers et pages du projet :",
         error
       );
     }
@@ -735,6 +779,7 @@ export async function buildChatContext(
     projectCustomInstructions,
     projectFilesPromptBlock,
     projectId,
+    projectPagesPromptBlock,
     reasoningLevel:
       (body.reasoningLevel as string | null | undefined) ??
       userPrefs.reasoningLevel ??

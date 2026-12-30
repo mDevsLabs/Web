@@ -7,6 +7,7 @@ export {
   type CreateSupportTicketInput,
   computeAvgResolutionHours,
   isTicketOwner,
+  isValidSupportUuid,
   mapAttachmentRow,
   mapMessageRow,
   mapTicketRow,

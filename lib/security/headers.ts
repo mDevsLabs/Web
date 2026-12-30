@@ -35,6 +35,7 @@ export const PERMISSIONS_POLICY = [
   "midi=()",
   "payment=()",
   "picture-in-picture=(self)",
+  "publickey-credentials-create=(self)",
   "publickey-credentials-get=(self)",
   "screen-wake-lock=(self)",
   "serial=()",

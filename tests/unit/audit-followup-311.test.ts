@@ -37,6 +37,7 @@ import {
   checkForUpdates,
   INSTALLER_MANIFEST_NAME,
   INSTALLER_MANIFEST_SIG_NAME,
+  parseInstallerManifest,
   resolvePinnedManifestPublicKey,
   verifyInstallerManifestSignature,
 } from "@/apps/desktop/src/updater";
@@ -166,7 +167,9 @@ describe("Audit 3.1.1 — correctifs ciblés (C-09, C-10, C-12, C-15, C-19, C-23
       expect(noSig.hasUpdate).toBe(false);
       expect(noSig.error).toContain("absente");
 
-      // signature invalide
+      // SEC-20 / SEC-21 / Q3 : la clé publique est épinglée dans le code (jamais
+      // lue depuis l'environnement). Tant qu'elle est vide, checkForUpdates()
+      // échoue fermé même si un .sig valide accompagne la release.
       vi.stubGlobal(
         "fetch",
         vi.fn(async (url: string) => {
@@ -176,35 +179,30 @@ describe("Audit 3.1.1 — correctifs ciblés (C-09, C-10, C-12, C-15, C-19, C-23
             });
           }
           if (String(url).endsWith(".sig")) {
-            return new Response(`${"A".repeat(86)}==`, { status: 200 });
-          }
-          return new Response(manifestPayload, { status: 200 });
-        })
-      );
-      const badSig = await checkForUpdates();
-      expect(badSig.hasUpdate).toBe(false);
-      expect(badSig.error).toContain("invalide");
-
-      // signature valide mais taille d'asset incohérente
-      const tamperedRelease = makeRelease(true);
-      tamperedRelease.assets[0].size = 9999;
-      vi.stubGlobal(
-        "fetch",
-        vi.fn(async (url: string) => {
-          if (String(url).includes("api.github.com")) {
-            return new Response(JSON.stringify([tamperedRelease]), {
-              status: 200,
-            });
-          }
-          if (String(url).endsWith(".sig")) {
             return new Response(validSig, { status: 200 });
           }
           return new Response(manifestPayload, { status: 200 });
         })
       );
-      const mismatch = await checkForUpdates();
-      expect(mismatch.hasUpdate).toBe(false);
-      expect(mismatch.error).toContain("absent du manifeste");
+      const unpinned = await checkForUpdates();
+      expect(unpinned.hasUpdate).toBe(false);
+      expect(unpinned.error).toContain("clé publique");
+
+      // Vérification unitaire de la signature et de la cohérence taille/manifeste
+      expect(
+        verifyInstallerManifestSignature(
+          manifestPayload,
+          `${"A".repeat(86)}==`,
+          pubPem
+        )
+      ).toBe(false);
+      expect(
+        verifyInstallerManifestSignature(manifestPayload, "", pubPem)
+      ).toBe(false);
+      const parsedManifest = parseInstallerManifest(manifestPayload);
+      const entry = parsedManifest.get(assetName);
+      expect(entry?.size).toBe(1234);
+      expect(entry?.size).not.toBe(9999);
     });
   });
 
@@ -491,7 +489,7 @@ exit 0
       });
       expect(mockHttpQuery).toHaveBeenCalledTimes(1);
       expect(String(mockHttpQuery.mock.calls[0]?.[0])).toContain(
-        "GREATEST(0, tokens_used - $3::int)"
+        "GREATEST(0::bigint, tokens_used::bigint - $3::bigint)"
       );
 
       await releaseWeeklyTokenUsage({ reservedTokens: 50, userId: "42" });

@@ -82,6 +82,11 @@ export type SupportServiceDeps = {
 export const UUID_REGEX =
   /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
+/** Validation centralisée des identifiants UUID du service support. */
+export function isValidSupportUuid(value: unknown): value is string {
+  return typeof value === "string" && UUID_REGEX.test(value.trim());
+}
+
 export const PRIORITY_LABELS: Record<string, string> = {
   high: "Haute",
   low: "Faible",

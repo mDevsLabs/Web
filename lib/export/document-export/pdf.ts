@@ -3,6 +3,7 @@
  */
 
 import { PAGE_TONE_HEX, pdfFontName } from "@/lib/pages/style";
+import { isCloudflareRuntime } from "@/lib/runtime/platform";
 import { type InlineRun, markdownBlocks } from "./shared";
 
 /** Polices standard PDF (WinAnsi) : les accents français passent, pas les emoji. */
@@ -116,6 +117,11 @@ export async function markdownToPdf(
   markdown: string,
   title?: string
 ): Promise<Uint8Array> {
+  if (isCloudflareRuntime()) {
+    throw new Error(
+      "L'export PDF n'est pas disponible sur cet environnement Cloudflare Workers."
+    );
+  }
   const imported = (await import("pdfkit")) as unknown as {
     default?: new (options?: { margin?: number; size?: string }) => PdfDoc;
   };

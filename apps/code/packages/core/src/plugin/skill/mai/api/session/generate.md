@@ -4,13 +4,13 @@
 
 Generate transient text from the current session context without mutating session history. Its tokens and cost count toward the session's totals.
 
-Body:
+Corps :
 
 - `prompt: string`
 - `files?: PromptInput.FileAttachment[]`
 - `skills?: PromptInput.SkillAttachment[]`
 
-Returns: `SessionGenerateResponse`
+Renvoie : `SessionGenerateResponse`
 
 ## Types
 

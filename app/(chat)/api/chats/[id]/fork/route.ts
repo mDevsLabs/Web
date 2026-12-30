@@ -3,6 +3,7 @@ import { z } from "zod";
 import { chatOwnerMatches } from "@/lib/agent/channel";
 import { BODY_LIMITS, readBoundedJsonBody } from "@/lib/api/bounded-body";
 import { errorResponse } from "@/lib/api/error-response";
+import { enforceApiRateLimit } from "@/lib/api/rate-limit";
 import { requireUser } from "@/lib/auth/require-user";
 import { isChatUnlockedForUser } from "@/lib/chat/security";
 import {
@@ -12,12 +13,17 @@ import {
   saveMessages,
 } from "@/lib/db/queries";
 import { getProjectAccess } from "@/lib/projects/access";
+import { refuserMutationCrossOrigin } from "@/lib/security/origine-confiance";
 import { generateUUID } from "@/lib/utils";
 
 export async function POST(
   request: Request,
   { params }: { params: Promise<{ id: string }> }
 ) {
+  const refused = refuserMutationCrossOrigin(request);
+  if (refused) {
+    return refused;
+  }
   const { id } = await params;
   const idParsed = z.string().uuid().safeParse(id);
   if (!idParsed.success) {
@@ -30,6 +36,14 @@ export async function POST(
     return errorResponse("auth_required", { message: "Non authentifié." });
   }
   const { userId } = session;
+  const limited = await enforceApiRateLimit({
+    action: "chat_mutation",
+    request,
+    userId,
+  });
+  if (limited) {
+    return limited;
+  }
 
   const bodyResult = await readBoundedJsonBody(
     request,

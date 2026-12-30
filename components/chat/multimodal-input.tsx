@@ -16,7 +16,7 @@ import {
   useState,
 } from "react";
 import { toast } from "sonner";
-import useSWR, { useSWRConfig } from "swr";
+import { useSWRConfig } from "swr";
 import { unstable_serialize } from "swr/infinite";
 import { useWindowSize } from "usehooks-ts";
 import { PromptInput } from "@/components/ai-elements/prompt-input";
@@ -36,13 +36,12 @@ import {
   QuotaBanner,
 } from "@/components/chat/input/input-banners";
 import { MentionHighlightedTextarea } from "@/components/chat/input/mention-highlighted-textarea";
+import { useComposerCatalogs } from "@/components/chat/input/use-composer-catalogs";
 import { useDrafts } from "@/components/chat/input/use-drafts";
 import { useModelCapabilities } from "@/components/chat/input/use-model-capabilities";
+import { useMultimodalTriggerHandlers } from "@/components/chat/input/use-multimodal-handlers";
 import { useQuotaMeter } from "@/components/chat/input/use-quota-meter";
-import {
-  MentionMenu,
-  type MentionSelectPayload,
-} from "@/components/chat/mention-menu";
+import { MentionMenu } from "@/components/chat/mention-menu";
 import {
   MultimodalFooterBar,
   MultimodalOverlays,
@@ -63,18 +62,11 @@ import {
 import { useComposerTriggers } from "@/hooks/use-composer-triggers";
 import { useProjects } from "@/hooks/use-projects";
 import { useTier } from "@/hooks/use-tier";
-import { asArray, jsonArray, jsonObject } from "@/lib/api/client-fetch";
-import { memoryLimitForTier } from "@/lib/auth/plan";
 import { markInFlightChat } from "@/lib/chat/in-flight";
 import {
   formatQuotedMessagePrompt,
   type PendingQuotedMessage,
 } from "@/lib/chat/quoted-message";
-import { runSlashCommand } from "@/lib/chat/slash-commands";
-import { executeCustomCommand } from "@/lib/commands/exec";
-import type { Agent, CustomCommand, McpServer, Skill } from "@/lib/db/schema";
-import { readToolIds } from "@/lib/plugins/core/tool-effect";
-import type { PluginCatalogEntry } from "@/lib/plugins/core/types";
 import type { Attachment, ChatMessage } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
@@ -176,121 +168,28 @@ function PureMultimodalInput({
   const { isFree, raw: tierRaw } = useTier();
   const { projects, isLoading: isProjectsLoading } = useProjects();
 
-  // `/delete` et `/purge` invalidaient le cache sans le faire : la barre
-  // latérale continuait d'afficher les discussions supprimées jusqu'à la
-  // revalidation aléatoire suivante. Même paire que le renommage d'en-tête.
   const { mutate: mutateGlobal } = useSWRConfig();
   const invalidateHistory = useCallback(
     () => mutateGlobal(unstable_serialize(getChatHistoryPaginationKey)),
     [mutateGlobal]
   );
 
-  // Ces fetchers ne doivent jamais renvoyer autre chose qu'un tableau (ou un
-  // objet) exploitable : le `= []` par défaut de SWR ne couvre que `undefined`,
-  // donc une réponse non-2xx — dont l'enveloppe d'erreur JSON
-  // `{ code, message, status }` — empoisonnait le cache et faisait lever
-  // `skills.map is not a function` dès l'ouverture du menu @, sur toute la
-  // page. `jsonArray`/`jsonObject` refusent la mauvaise forme et laissent SWR
-  // réessayer ; `asArray` ferme le verrou à la lecture.
-  //
-  // Les Skills sont disponibles pour tous les forfaits (y compris Free).
-  const { data: userSkillsData } = useSWR<Skill[]>(
-    "/api/skills",
-    (url: string) => jsonArray<Skill>(url),
-    { dedupingInterval: 30_000, revalidateOnFocus: false }
-  );
-  const userSkills = useMemo(
-    () => asArray<Skill>(userSkillsData),
-    [userSkillsData]
-  );
-  // Plugins installés et activés — ouverts à tous les forfaits, donc proposés
-  // aussi dans la mention @ d'un compte Free.
-  const { data: pluginsData } = useSWR<{ plugins: PluginCatalogEntry[] }>(
-    "/api/plugins",
-    (url: string) => jsonObject<{ plugins: PluginCatalogEntry[] }>(url),
-    { dedupingInterval: 30_000, revalidateOnFocus: false }
-  );
-  const installedPlugins = useMemo(
-    () =>
-      asArray<PluginCatalogEntry>(pluginsData?.plugins).filter(
-        (plugin) => plugin.installed && plugin.enabled
-      ),
-    [pluginsData]
-  );
-  const { data: mcpData } = useSWR<{ servers: McpServer[] }>(
-    "/api/mcp",
-    (url: string) => jsonObject<{ servers: McpServer[] }>(url),
-    { dedupingInterval: 30_000, revalidateOnFocus: false }
-  );
-  const userMcpServers = useMemo(
-    () => asArray<McpServer>(mcpData?.servers),
-    [mcpData]
-  );
-  const { data: userAgentsData } = useSWR<{
-    agents: Agent[];
-    limit: number | null;
-  }>(
-    // Les bots sont ouverts à tous les forfaits (quota de 8 en Free) : le menu
-    // @ doit les proposer à un compte Free, contrairement aux commandes
-    // personnalisées, qui restent payantes ci-dessous.
-    "/api/agents",
-    (url: string) => jsonObject<{ agents: Agent[]; limit: number | null }>(url),
-    { dedupingInterval: 30_000, revalidateOnFocus: false }
-  );
-  const userAgents = useMemo(
-    () => asArray<Agent>(userAgentsData?.agents),
-    [userAgentsData]
-  );
-  const { data: customCommandsData } = useSWR<CustomCommand[]>(
-    isFree ? null : "/api/commands?kind=slash",
-    (url: string) => jsonArray<CustomCommand>(url),
-    { dedupingInterval: 30_000, revalidateOnFocus: false }
-  );
-  const customCommands = useMemo(
-    () => asArray<CustomCommand>(customCommandsData),
-    [customCommandsData]
-  );
-  const { data: customMentionCommandsData } = useSWR<CustomCommand[]>(
-    isFree ? null : "/api/commands?kind=mention",
-    (url: string) => jsonArray<CustomCommand>(url),
-    { dedupingInterval: 30_000, revalidateOnFocus: false }
-  );
-  const customMentionCommands = useMemo(
-    () => asArray<CustomCommand>(customMentionCommandsData),
-    [customMentionCommandsData]
-  );
+  const {
+    customCommands,
+    customMentionCommands,
+    installedPlugins,
+    memoryAtLimit,
+    memoryCount,
+    memoryLimit,
+    userAgents,
+    userMcpServers,
+    userSkills,
+  } = useComposerCatalogs({
+    activeAgentId: activeAgent?.id,
+    isFree,
+    tierRaw,
+  });
 
-  // Quota de mémoire de la portée du prochain message. Le serveur ignore
-  // l'agent en Free : même règle ici, sinon on jugerait le quota d'un scope
-  // que la requête n'écrira jamais.
-  const { data: memoryQuotaData } = useSWR<{
-    limit: number;
-    memories: unknown[];
-  }>(
-    !isFree && activeAgent?.id
-      ? `/api/memory?agentId=${activeAgent.id}`
-      : "/api/memory",
-    (url: string) =>
-      fetch(url)
-        .then((r) => (r.ok ? r.json() : null))
-        .catch(() => null),
-    { dedupingInterval: 15_000, revalidateOnFocus: false }
-  );
-  const fallbackLimit = memoryLimitForTier(tierRaw);
-  const memoryLimit =
-    typeof memoryQuotaData?.limit === "number" && memoryQuotaData.limit > 0
-      ? memoryQuotaData.limit
-      : fallbackLimit;
-  const memoryCount = Array.isArray(memoryQuotaData?.memories)
-    ? memoryQuotaData.memories.length
-    : 0;
-  const memoryAtLimit = Boolean(
-    memoryLimit > 0 &&
-      Array.isArray(memoryQuotaData?.memories) &&
-      memoryCount >= memoryLimit
-  );
-
-  // Enrichir pendingProject avec données fraîches (nom/couleur) quand la liste arrive
   useEffect(() => {
     if (!pendingProject || projects.length === 0) {
       return;
@@ -311,15 +210,9 @@ function PureMultimodalInput({
     }
   }, [projects, pendingProject, setPendingProject]);
 
-  const {
-    costAiLimit,
-    costAiUsed,
-    costPercent,
-    isQuotaExhausted,
-    liveSessionTokens,
-  } = useQuotaMeter();
+  const { costAiLimit, costAiUsed, costPercent, isQuotaExhausted } =
+    useQuotaMeter();
 
-  // Capacités du modèle sélectionné (source unique via /api/models)
   const {
     currentCapabilities,
     hasStrictCaps,
@@ -327,7 +220,6 @@ function PureMultimodalInput({
     supportsTools,
   } = useModelCapabilities(selectedModelId);
 
-  // Vider les outils si le modèle ne supporte pas les tools
   useEffect(() => {
     if (!supportsTools && pendingTools.length > 0) {
       clearPendingTools();
@@ -353,191 +245,40 @@ function PureMultimodalInput({
     textareaRef,
   });
 
-  const handleSlashCommand = useCallback(
-    async (cmd: SlashCommand) => {
-      // B6 : une commande lancée pendant qu'on édite un message quittait
-      // l'input sans quitter le mode édition. Le placeholder restait
-      // « Modifier votre message… » et le prochain Enter envoyait un message
-      // VIDE. On sort donc du mode édition avant d'exécuter quoi que ce soit.
-      if (editingMessage) {
-        onCancelEdit?.();
-      }
-      // Le vidage de l'input est fait par `handleSlashSelect`
-      // (hooks/use-composer-triggers) : c'est le seul point partagé avec le
-      // composer Agent, qui ne vidait rien.
-      await runSlashCommand(cmd, {
-        chatId,
-        clearPendingTools,
-        invalidateHistory,
-        isGhostMode,
-        onOpenQuizConfig: () => setQuizDialogOpen(true),
-        pendingTools,
-        resetChat,
-        resolvedTheme,
-        router,
-        setActiveAgent,
-        setActiveSkill,
-        setInput,
-        setPendingCommand: clearPendingCommand,
-        setTheme,
-        stopStream: stop,
-        toggleGhostMode,
-        togglePendingTool,
-        userAgents,
-        userSkills,
-      });
-    },
-    [
-      chatId,
-      clearPendingCommand,
-      clearPendingTools,
-      editingMessage,
-      invalidateHistory,
-      isGhostMode,
-      onCancelEdit,
-      pendingTools,
-      resetChat,
-      resolvedTheme,
-      router,
-      setActiveAgent,
-      setActiveSkill,
-      setInput,
-      setTheme,
-      stop,
-      toggleGhostMode,
-      togglePendingTool,
-      userAgents,
-      userSkills,
-    ]
-  );
-
-  const handleMentionSuggestion = useCallback(
-    (payload: MentionSelectPayload) => {
-      if (payload.type === "skill") {
-        setActiveSkill(payload.skill);
-        toast.success(
-          `Compétence appliquée à la discussion : ${payload.skill.name}`
-        );
-      } else if (payload.type === "plugin") {
-        // Seule la lecture est servie par le canal Chat : demander une écriture
-        // au serveur serait lui réclamer un outil qu'il n'instancie pas ici.
-        for (const pluginToolId of readToolIds(payload.plugin)) {
-          if (!pendingTools.includes(pluginToolId as any)) {
-            togglePendingTool(pluginToolId as any);
-          }
-        }
-        toast.success(
-          `Plugin activé pour le prochain message : ${payload.plugin.name}`
-        );
-      } else if (payload.type === "mcp") {
-        const mcpKey = `mcp:${payload.server.id}`;
-        if (
-          !pendingTools.includes(mcpKey as any) &&
-          !pendingTools.includes("mcp" as any)
-        ) {
-          togglePendingTool(mcpKey as any);
-        }
-        toast.success(`Serveur MCP ciblé : ${payload.server.name}`);
-      } else if (payload.type === "project") {
-        setPendingProject({
-          color: payload.project.color,
-          icon: payload.project.icon,
-          id: payload.project.id,
-          name: payload.project.name,
-        });
-        toast.success(
-          `Conversations enregistrées dans : ${payload.project.name}`
-        );
-      } else if (payload.type === "agent") {
-        setActiveAgent(payload.agent);
-        toast.success(
-          `Modèle d'agent activé : ${payload.agent.name} — modèle ${(payload.agent as any).defaultModelId}`
-        );
-      } else if (payload.type === "system") {
-        if (payload.action === "web") {
-          togglePendingTool("webSearch" as any);
-          toast.success("Outil Recherche Web activé !");
-        } else if (payload.action === "planning") {
-          toast.success("Référence à la planification ajoutée !");
-        } else if (payload.action === "library") {
-          toast.success("Référence au stockage ajoutée !");
-        }
-      } else if (payload.type === "memory") {
-        if (!pendingTools.includes("memory")) {
-          togglePendingTool("memory");
-        }
-        toast.success(
-          "Mémoire activée pour le prochain message — l'IA pourra retenir ou retrouver des informations"
-        );
-      }
-    },
-    [
-      pendingTools,
-      setActiveAgent,
-      setActiveSkill,
-      setPendingProject,
-      togglePendingTool,
-    ]
-  );
-
-  const handleCustomMention = useCallback(
-    (command: CustomCommand) => {
-      executeCustomCommand(command, {
-        agents: userAgents,
-        router,
-        setActiveAgent: setActiveAgent as any,
-        setActiveSkill: setActiveSkill as any,
-        setPendingCommand,
-        skills: userSkills,
-        toast: (opts) => {
-          if (opts.type === "error") {
-            toast.error(opts.description);
-          } else {
-            toast.success(opts.description);
-          }
-        },
-        togglePendingTool: togglePendingTool as any,
-      });
-
-      return ["agent", "mcp", "skill", "tools"].includes(command.actionType)
-        ? `@${command.trigger}`
-        : null;
-    },
-    [
-      router,
-      setActiveAgent,
-      setPendingCommand,
-      setActiveSkill,
-      togglePendingTool,
-      userAgents,
-      userSkills,
-    ]
-  );
-
-  const resolveMention = useCallback(
-    (payload: MentionSelectPayload) => {
-      if (
-        (payload.type === "skill" ||
-          payload.type === "mcp" ||
-          payload.type === "plugin" ||
-          (payload.type === "system" && payload.action === "web")) &&
-        !supportsTools
-      ) {
-        toast.warning(
-          "Ce modèle ne prend pas en charge les outils (tools). Les compétences et MCP sont indisponibles."
-        );
-        return false;
-      }
-      if (payload.type === "memory" && memoryAtLimit) {
-        toast.warning(
-          `Limite de mémoires atteinte (${memoryCount}/${memoryLimit}) — libérez de l'espace dans l'onglet Mémoire des paramètres.`
-        );
-        return false;
-      }
-      return true;
-    },
-    [memoryAtLimit, memoryCount, memoryLimit, supportsTools]
-  );
+  const {
+    handleCustomMention,
+    handleMentionSuggestion,
+    handleSlashCommand,
+    resolveMention,
+  } = useMultimodalTriggerHandlers({
+    chatId,
+    clearPendingCommand,
+    clearPendingTools,
+    editingMessage,
+    invalidateHistory,
+    isGhostMode,
+    memoryAtLimit,
+    memoryCount,
+    memoryLimit,
+    onCancelEdit,
+    onOpenQuizConfig: () => setQuizDialogOpen(true),
+    pendingTools,
+    resetChat,
+    resolvedTheme,
+    router,
+    setActiveAgent,
+    setActiveSkill,
+    setInput,
+    setPendingCommand,
+    setPendingProject,
+    setTheme,
+    stop,
+    supportsTools,
+    toggleGhostMode,
+    togglePendingTool,
+    userAgents,
+    userSkills,
+  });
 
   const {
     closeMenus,
@@ -634,9 +375,6 @@ function PureMultimodalInput({
     setInput("");
     setQuotedMessage(null);
     resetUploadedBytes();
-    // Le message est parti : le brouillon local n'a plus de raison d'exister.
-    // En cas d'échec réseau, le contenu reste dans le dernier message affiché
-    // (voir la garde anti-doublon sur status === "error").
     clearCurrentDraft();
 
     if (width && width > 768) {
@@ -686,7 +424,6 @@ function PureMultimodalInput({
       return;
     }
 
-    // Paramètres dynamiques du skill actif : saisie avant envoi (one-shot)
     if (skillParamsList.length > 0) {
       setSkillParamsDialogOpen(true);
       return;
@@ -702,7 +439,6 @@ function PureMultimodalInput({
     doSendCurrentMessage,
   ]);
 
-  // Bloquer le drag & drop si le modèle ne supporte pas vision/fichiers
   useEffect(() => {
     if (hasVisionSupport || !hasStrictCaps) {
       return;
@@ -710,7 +446,6 @@ function PureMultimodalInput({
     const handler = (e: DragEvent) => {
       if (e.dataTransfer?.types?.includes("Files")) {
         e.preventDefault();
-        // toast uniquement sur drop, pas sur dragover continu
         if (e.type === "drop") {
           toast.error(
             "Ce modèle ne prend pas en charge les fichiers. Changez de modèle pour glisser-déposer."
@@ -743,12 +478,6 @@ function PureMultimodalInput({
     const exactSlash = input.trim().match(/^\/([\p{L}\p{N}_-]+)$/u);
     if (exactSlash) {
       const query = exactSlash[1].toLowerCase();
-      // Les commandes SYSTÈME d'abord, les personnalisées ensuite.
-      // `getFilteredSlashCommands` place les customs en tête pour la recherche
-      // approximative, où l'utilisateur cherche clairement « sa » commande ;
-      // sur une saisie exacte, `/image` est `/image` système et rien d'autre.
-      // Une commande custom qui s'y cacherait s'exécuterait à la place de la
-      // commande système, sans aucun indice visuel.
       const matches = (item: SlashCommand) =>
         item.name.toLowerCase() === query ||
         item.aliases?.some((alias) => alias.toLowerCase() === query);
@@ -802,7 +531,6 @@ function PureMultimodalInput({
     [editingMessage, handleSharedTextareaKeyDown, onCancelEdit]
   );
 
-  // Le hook partagé gère la fermeture retardée après blur.
   const handleTextareaBlur = useCallback(() => {
     closeMenus();
   }, [closeMenus]);
@@ -854,7 +582,6 @@ function PureMultimodalInput({
           costAiLimit={costAiLimit}
           costAiUsed={costAiUsed}
           costPercent={costPercent}
-          liveSessionTokens={liveSessionTokens}
           tierLabel={tierRaw}
         />
       ) : null}
@@ -963,8 +690,6 @@ function PureMultimodalInput({
               />
             ))}
 
-            {/* Échecs d'envoi : le fichier reste visible avec sa cause
-                (issue #47) — jamais retiré comme s'il l'avait été exprès. */}
             {uploadFailures.map((failure) => (
               <PreviewAttachment
                 attachment={{ contentType: "", name: failure.name, url: "" }}

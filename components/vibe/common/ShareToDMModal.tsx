@@ -65,21 +65,25 @@ export const ShareToDMModal: React.FC<ShareToDMModalProps> = ({
     const q = query.trim();
     if (q.length < 2) {
       setResults([]);
+      setIsSearching(false);
       return;
     }
+    let cancelled = false;
     if (searchTimer.current) clearTimeout(searchTimer.current);
     setIsSearching(true);
     searchTimer.current = setTimeout(async () => {
       try {
         const res = await ApiService.searchUsers(q);
+        if (cancelled) return;
         setResults((res?.users || []).slice(0, 8));
       } catch {
-        setResults([]);
+        if (!cancelled) setResults([]);
       } finally {
-        setIsSearching(false);
+        if (!cancelled) setIsSearching(false);
       }
     }, 300);
     return () => {
+      cancelled = true;
       if (searchTimer.current) clearTimeout(searchTimer.current);
     };
   }, [query, isOpen, recipient]);

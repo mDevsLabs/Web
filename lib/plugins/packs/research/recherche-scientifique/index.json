@@ -1,0 +1,138 @@
+{
+  "author": "mAI",
+  "category": "research",
+  "description": "Moteur bibliographique multi-sources sans clé API : PubMed (santé & biologie), arXiv, OpenAlex, Crossref et Semantic Scholar (recherche, fiches, résumés, DOI et citations).",
+  "icon": {
+    "name": "Atom",
+    "type": "lucide"
+  },
+  "id": "recherche-scientifique",
+  "name": "Recherche scientifique",
+  "permissions": {
+    "network": "read-only",
+    "readsUserData": false,
+    "requiresApproval": false,
+    "writesUserData": false
+  },
+  "tags": [
+    "recherche",
+    "science",
+    "pubmed",
+    "biologie",
+    "santé",
+    "arxiv",
+    "openalex",
+    "crossref",
+    "semantic scholar",
+    "doi",
+    "citations",
+    "public"
+  ],
+  "tools": [
+    {
+      "description": "Recherche des préprints arXiv par mots-clés, auteur ou catégorie.",
+      "effect": "read",
+      "id": "arxivSearchPapers",
+      "label": "Rechercher sur arXiv",
+      "systemHint": "À utiliser pour une question de recherche primaire (IA, maths, physique, biologie quantitative), pas pour une actualité ou un consensus établi. Paginer avec start si hasMore. Citer l'identifiant arXiv et le lien abstract ou PDF, en rappelant qu'un préprint n'est pas relu par les pairs."
+    },
+    {
+      "description": "Récupère les métadonnées et le résumé complet d'un article arXiv par son identifiant.",
+      "effect": "read",
+      "id": "arxivGetPaper",
+      "label": "Fiche préprint arXiv",
+      "systemHint": "À utiliser quand l'identifiant arXiv est déjà connu, pour éviter une recherche. Accepte les identifiants récents (2401.12345) et anciens (cs/0501001). Citer l'identifiant et le lien PDF ; ne pas présenter le préprint comme un consensus."
+    },
+    {
+      "id": "searchPublications",
+      "label": "Rechercher des publications",
+      "description": "Recherche bibliographique Crossref.",
+      "systemHint": "searchPublications (recherche des publications par sujet ou citation ; à utiliser pour trouver un DOI ou une référence bibliographique, pas pour le texte intégral. Paginer avec page si hasMore. Citer auteurs, année, titre et DOI)"
+    },
+    {
+      "id": "getPublicationByDoi",
+      "label": "Chercher un DOI",
+      "description": "Métadonnées d'une publication par DOI.",
+      "systemHint": "getPublicationByDoi (lit les métadonnées d'un DOI déjà connu ; ne pas l'appeler pour une recherche par mots-clés. Citer le DOI et la revue)"
+    },
+    {
+      "id": "searchAuthorPublications",
+      "label": "Publications d'un auteur",
+      "description": "Publications Crossref associées à un auteur.",
+      "systemHint": "searchAuthorPublications (liste les travaux d'un auteur ; le nom seul peut confondre homonymes, vérifier l'affiliation ou l'ORCID avant d'attribuer une publication. Paginer avec page)"
+    },
+    {
+      "id": "searchJournals",
+      "label": "Rechercher des revues",
+      "description": "Recherche des journaux et revues académiques.",
+      "systemHint": "searchJournals (trouve une revue et son ISSN ; ne prouve ni l'existence d'un article ni sa qualité. Citer l'ISSN et l'éditeur)"
+    },
+    {
+      "id": "searchOpenAlexWorks",
+      "label": "Rechercher des travaux",
+      "description": "Travaux scientifiques OpenAlex avec auteurs et citations.",
+      "systemHint": "searchOpenAlexWorks (recherche des travaux indexés par OpenAlex ; utile pour une revue de littérature ou un DOI, pas pour un contenu full text. Paginer avec page si hasMore. Citer auteurs, année, titre et DOI)"
+    },
+    {
+      "id": "getOpenAlexWork",
+      "label": "Lire un travail",
+      "description": "Fiche d’un travail OpenAlex à partir de W ou DOI.",
+      "systemHint": "getOpenAlexWork (lit une publication par identifiant W ou DOI déjà connu ; ne pas l'utiliser pour chercher par mots-clés. Citer le DOI et la source)"
+    },
+    {
+      "id": "searchOpenAlexAuthors",
+      "label": "Rechercher des auteurs",
+      "description": "Auteurs et institutions indexés par OpenAlex.",
+      "systemHint": "searchOpenAlexAuthors (trouve un auteur et ses institutions ; vérifier l'homonymie et l'ORCID avant d'attribuer des travaux. Paginer avec page)"
+    },
+    {
+      "id": "getOpenAlexAuthor",
+      "label": "Profil d’un auteur",
+      "description": "Profil public d’un auteur OpenAlex.",
+      "systemHint": "getOpenAlexAuthor (lit un profil d'auteur par identifiant A ; les métriques de citations sont indicatives, pas une évaluation de qualité)"
+    },
+    {
+      "description": "Recherche des articles scientifiques avec année, auteurs, citations et identifiants.",
+      "effect": "read",
+      "id": "searchSemanticScholarPapers",
+      "label": "Rechercher des articles",
+      "systemHint": "searchSemanticScholarPapers (cherche des articles scientifiques ; citer le titre, les auteurs, l'année et le DOI quand il existe)"
+    },
+    {
+      "description": "Fiche d'un article Semantic Scholar par DOI, arXiv ou identifiant CorpusId.",
+      "effect": "read",
+      "id": "getSemanticScholarPaper",
+      "label": "Fiche d'un article",
+      "systemHint": "getSemanticScholarPaper (lit un article par DOI, arXiv:ID ou CorpusId ; le résumé peut être absent selon les droits de l'éditeur)"
+    },
+    {
+      "description": "Liste les articles qui citent un article donné.",
+      "effect": "read",
+      "id": "getSemanticScholarCitations",
+      "label": "Articles citants",
+      "systemHint": "getSemanticScholarCitations (liste les travaux qui citent un article ; utiliser les identifiants renvoyés pour les citer précisément)"
+    },
+    {
+      "description": "Recherche des articles biomédicaux et de santé dans PubMed (NCBI E-utilities) avec filtres de dates et tri par pertinence ou récence.",
+      "effect": "read",
+      "id": "searchPubmedArticles",
+      "label": "Chercher sur PubMed",
+      "systemHint": "searchPubmedArticles (recherche de littérature santé/biologie ; cite les PMID, revues, années et liens PubMed)"
+    },
+    {
+      "description": "Récupère la fiche détaillée et le résumé complet (abstract, MeSH, DOI, auteurs) d'un article PubMed par PMID.",
+      "effect": "read",
+      "id": "getPubmedArticle",
+      "label": "Article PubMed (abstract)",
+      "systemHint": "getPubmedArticle (lit le résumé structuré, les termes MeSH et le DOI sans extrapoler au-delà de l'abstract)"
+    },
+    {
+      "description": "Trouve des articles scientifiques similaires à un PMID donné via NCBI ELink.",
+      "effect": "read",
+      "id": "getPubmedRelatedArticles",
+      "label": "Articles similaires PubMed",
+      "systemHint": "getPubmedRelatedArticles (élargit une revue bibliographique à partir d'un PMID de référence)"
+    }
+  ],
+  "version": "1.0.0"
+}

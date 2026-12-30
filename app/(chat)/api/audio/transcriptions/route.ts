@@ -14,7 +14,9 @@ import {
   requireAuthenticatedTier,
 } from "@/lib/auth/plan-guard";
 import {
+  releaseDailyTranscriptionQuota,
   releaseWeeklySpeechQuota,
+  reserveDailyTranscriptionQuota,
   reserveWeeklySpeechQuota,
 } from "@/lib/db/queries/generations";
 import {
@@ -116,7 +118,26 @@ export async function POST(request: Request) {
     });
   }
 
-  // Comptabilisation AVANT tout appel fournisseur (quota audio hebdomadaire).
+  // Comptabilisation AVANT tout appel fournisseur : cumul journalier en
+  // secondes (BUG-08, jour UTC) + quota audio hebdomadaire.
+  const userKeys = [user.id, user.email, user.username];
+  const dailyReservation = await reserveDailyTranscriptionQuota({
+    dailyLimitMinutes: maxMinutes,
+    seconds: validation.durationSeconds,
+    userId,
+    userKeys,
+  });
+  if (!dailyReservation.ok) {
+    return errorResponse("quota_exceeded", {
+      details: {
+        limitSeconds: dailyReservation.limitSeconds,
+        usedSeconds: dailyReservation.usedSeconds,
+      },
+      message: `Votre quota journalier de transcription (${maxMinutes} min/jour) est épuisé. Réinitialisation à minuit UTC.`,
+      status: 429,
+    });
+  }
+
   const estimatedTokens = estimateTranscriptionSpeechTokens(
     validation.durationSeconds
   );
@@ -124,11 +145,19 @@ export async function POST(request: Request) {
   const reservation = await reserveWeeklySpeechQuota({
     tokens: estimatedTokens,
     userId,
-    userKeys: [user.id, user.email, user.username],
+    userKeys,
     weeklyLimit: speechLimit,
   });
 
   if (!reservation.ok) {
+    await releaseDailyTranscriptionQuota({
+      seconds: validation.durationSeconds,
+      usageDate: dailyReservation.usageDate,
+      userId,
+      userKeys,
+    }).catch((err) => {
+      console.error("Erreur libération quota transcription journalier:", err);
+    });
     return errorResponse("quota_exceeded", {
       message:
         "Votre quota audio hebdomadaire est épuisé pour la transcription.",
@@ -151,11 +180,24 @@ export async function POST(request: Request) {
   });
 
   if (!result.ok) {
-    await releaseWeeklySpeechQuota({
-      tokens: estimatedTokens,
-      userId,
-      weekStart: reservation.weekStart,
-    }).catch(() => undefined);
+    await Promise.all([
+      releaseWeeklySpeechQuota({
+        tokens: estimatedTokens,
+        userId,
+        userKeys,
+        weekStart: reservation.weekStart,
+      }).catch((err) => {
+        console.error("Erreur libération quota audio hebdo:", err);
+      }),
+      releaseDailyTranscriptionQuota({
+        seconds: validation.durationSeconds,
+        usageDate: dailyReservation.usageDate,
+        userId,
+        userKeys,
+      }).catch((err) => {
+        console.error("Erreur libération quota transcription journalier:", err);
+      }),
+    ]);
     return errorResponse(
       result.status === 503 ? "service_unavailable" : "upstream_error",
       {

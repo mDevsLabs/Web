@@ -15,17 +15,26 @@ import {
   type StoredSyncModel,
 } from "../lib/ai/openrouter-models.ts";
 
+import {
+  FALLBACK_COMET_IMAGE_MODELS,
+  fetchCometImageModels,
+} from "./update-models/comet-image-models.ts";
+import { fetchInstaboxSyncModels } from "./update-models/instabox-models.ts";
+import {
+  readEnv as env,
+  type JsonObject,
+  asJsonObject as object,
+} from "./update-models/shared.ts";
+
+export {
+  FALLBACK_COMET_IMAGE_MODELS,
+  fetchCometImageModels,
+  fetchInstaboxSyncModels,
+};
+
 async function connectDatabase(url: string) {
   const { neon } = await import("@neondatabase/serverless");
   return neon(url);
-}
-
-type JsonObject = Record<string, any>;
-
-function object(value: unknown): JsonObject {
-  return value !== null && typeof value === "object" && !Array.isArray(value)
-    ? (value as JsonObject)
-    : {};
 }
 
 function positiveInteger(value: unknown, fallback: number): number {
@@ -39,7 +48,7 @@ function positiveInteger(value: unknown, fallback: number): number {
 export function normalizeOpenRouterModels(
   data: unknown,
   options: { allowSpeech?: boolean } = {}
-): JsonObject[] {
+): Array<JsonObject & { id: string }> {
   if (!Array.isArray(data) || !data.length) {
     throw new Error("OpenRouter a renvoyé un catalogue vide ou invalide.");
   }
@@ -63,18 +72,19 @@ export function normalizeOpenRouterModels(
     })
     .map((value) => {
       const m = object(value);
+      const rawId = m.id;
       if (
-        typeof m.id !== "string" ||
-        !m.id ||
-        m.id !== m.id.trim() ||
-        ids.has(m.id) ||
-        !m.id.includes("/")
+        typeof rawId !== "string" ||
+        !rawId ||
+        rawId !== rawId.trim() ||
+        ids.has(rawId) ||
+        !rawId.includes("/")
       ) {
         throw new Error(
           "Le catalogue contient un identifiant invalide ou dupliqué."
         );
       }
-      ids.add(m.id);
+      ids.add(rawId);
       if (
         m.supported_parameters !== null &&
         m.supported_parameters !== undefined &&
@@ -83,33 +93,43 @@ export function normalizeOpenRouterModels(
             (p: unknown) => typeof p !== "string" || !p
           ))
       ) {
-        throw new Error(`supported_parameters invalide pour ${m.id}`);
+        throw new Error(`supported_parameters invalide pour ${rawId}`);
       }
-      const name = typeof m.name === "string" && m.name ? m.name : m.id;
+      const name = typeof m.name === "string" && m.name ? m.name : rawId;
       const providerPrefix = name.match(/^\s*([^:]+?)\s*:\s*(.+?)\s*$/);
       const displayName =
         providerPrefix &&
         providerPrefix[1].replace(/[-_\s]/g, "").toLowerCase() ===
-          m.id
+          rawId
             .split("/")[0]
             .replace(/[-_\s]/g, "")
             .toLowerCase()
           ? providerPrefix[2].trim()
           : name;
 
-      const labo = m.id.split("/")[0] || "inconnu";
+      const labo = rawId.split("/")[0] || "inconnu";
       const modelType = detectOpenRouterModelType(m);
+      const topProvider = object(m.top_provider);
+      const supportedParams = Array.isArray(m.supported_parameters)
+        ? m.supported_parameters.filter(
+            (p: unknown): p is string => typeof p === "string"
+          )
+        : [];
 
       return {
         architecture: object(m.architecture),
         context_length: positiveInteger(m.context_length, 128_000),
         created:
-          Number.isSafeInteger(m.created) && m.created >= 0 ? m.created : 0,
+          typeof m.created === "number" &&
+          Number.isSafeInteger(m.created) &&
+          m.created >= 0
+            ? m.created
+            : 0,
         description: typeof m.description === "string" ? m.description : "",
         fournisseur: "openrouter",
-        id: m.id,
+        id: rawId,
         max_output_tokens: positiveInteger(
-          m.top_provider?.max_completion_tokens,
+          topProvider.max_completion_tokens,
           4096
         ),
         name: displayName,
@@ -117,721 +137,12 @@ export function normalizeOpenRouterModels(
         provider: labo,
         reasoning:
           m.reasoning && typeof m.reasoning === "object" ? m.reasoning : null,
-        supported_parameters: [
-          ...new Set<string>(m.supported_parameters ?? []),
-        ],
+        supported_parameters: [...new Set<string>(supportedParams)],
         type: modelType,
         upstream: m,
       };
     });
   return preferFreeVariantsOnly(models as Array<JsonObject & { id: string }>);
-}
-
-export const FALLBACK_COMET_IMAGE_MODELS: JsonObject[] = [
-  {
-    architecture: {
-      input_modalities: ["text"],
-      modality: "text->image",
-      output_modalities: ["image"],
-    },
-    context_length: 4096,
-    created: 1_722_470_400,
-    description:
-      "Modèle ultra-rapide en 4 étapes par Black Forest Labs (Text-to-Image).",
-    fournisseur: "cometapi",
-    id: "black-forest-labs/flux-schnell",
-    max_output_tokens: 1,
-    name: "FLUX.1 Schnell",
-    pricing: {},
-    provider: "black-forest-labs",
-    supported_parameters: ["text-to-image"],
-    type: "image",
-    upstream: { form: "openai-standard", owned_by: "black-forest-labs" },
-  },
-  {
-    architecture: {
-      input_modalities: ["text", "image"],
-      modality: "text+image->image",
-      output_modalities: ["image"],
-    },
-    context_length: 4096,
-    created: 1_722_470_400,
-    description:
-      "Modèle phare de synthèse photoréaliste et artistique par Black Forest Labs.",
-    fournisseur: "cometapi",
-    id: "black-forest-labs/flux-dev",
-    max_output_tokens: 1,
-    name: "FLUX.1 Dev",
-    pricing: {},
-    provider: "black-forest-labs",
-    supported_parameters: ["text-to-image", "image-to-image"],
-    type: "image",
-    upstream: { form: "openai-standard", owned_by: "black-forest-labs" },
-  },
-  {
-    architecture: {
-      input_modalities: ["text"],
-      modality: "text->image",
-      output_modalities: ["image"],
-    },
-    context_length: 4096,
-    created: 1_727_827_200,
-    description:
-      "Sommet de la qualité visuelle, cohérence typographique et détails avancés par Black Forest Labs.",
-    fournisseur: "cometapi",
-    id: "black-forest-labs/flux-pro",
-    max_output_tokens: 1,
-    name: "FLUX 1.1 Pro",
-    pricing: {},
-    provider: "black-forest-labs",
-    supported_parameters: ["text-to-image"],
-    type: "image",
-    upstream: { form: "openai-standard", owned_by: "black-forest-labs" },
-  },
-  {
-    architecture: {
-      input_modalities: ["text"],
-      modality: "text->image",
-      output_modalities: ["image"],
-    },
-    context_length: 4096,
-    created: 1_730_419_200,
-    description:
-      "Version Ultra haute résolution avec photoréalisme extrême par Black Forest Labs.",
-    fournisseur: "cometapi",
-    id: "black-forest-labs/flux-1.1-pro-ultra",
-    max_output_tokens: 1,
-    name: "FLUX 1.1 Pro Ultra",
-    pricing: {},
-    provider: "black-forest-labs",
-    supported_parameters: ["text-to-image"],
-    type: "image",
-    upstream: { form: "openai-standard", owned_by: "black-forest-labs" },
-  },
-  {
-    architecture: {
-      input_modalities: ["text", "image"],
-      modality: "text+image->image",
-      output_modalities: ["image"],
-    },
-    context_length: 4096,
-    created: 1_729_641_600,
-    description:
-      "Modèle phare de 8 milliards de paramètres de Stability AI pour une variété stylistique maximale.",
-    fournisseur: "cometapi",
-    id: "stabilityai/stable-diffusion-3.5-large",
-    max_output_tokens: 1,
-    name: "Stable Diffusion 3.5 Large",
-    pricing: {},
-    provider: "stabilityai",
-    supported_parameters: ["text-to-image", "image-to-image"],
-    type: "image",
-    upstream: { form: "openai-standard", owned_by: "stabilityai" },
-  },
-  {
-    architecture: {
-      input_modalities: ["text"],
-      modality: "text->image",
-      output_modalities: ["image"],
-    },
-    context_length: 4096,
-    created: 1_729_641_600,
-    description:
-      "Version accélérée en 4 étapes de Stable Diffusion 3.5 Large par Stability AI.",
-    fournisseur: "cometapi",
-    id: "stabilityai/stable-diffusion-3.5-large-turbo",
-    max_output_tokens: 1,
-    name: "Stable Diffusion 3.5 Large Turbo",
-    pricing: {},
-    provider: "stabilityai",
-    supported_parameters: ["text-to-image"],
-    type: "image",
-    upstream: { form: "openai-standard", owned_by: "stabilityai" },
-  },
-  {
-    architecture: {
-      input_modalities: ["text", "image"],
-      modality: "text+image->image",
-      output_modalities: ["image"],
-    },
-    context_length: 4096,
-    created: 1_690_848_000,
-    description: "Modèle SDXL 1.0 haute résolution de Stability AI.",
-    fournisseur: "cometapi",
-    id: "stabilityai/sdxl",
-    max_output_tokens: 1,
-    name: "Stable Diffusion XL 1.0",
-    pricing: {},
-    provider: "stabilityai",
-    supported_parameters: ["text-to-image", "image-to-image"],
-    type: "image",
-    upstream: { form: "openai-standard", owned_by: "stabilityai" },
-  },
-  {
-    architecture: {
-      input_modalities: ["text", "image"],
-      modality: "text+image->image",
-      output_modalities: ["image"],
-    },
-    context_length: 4096,
-    created: 1_718_064_000,
-    description:
-      "Génération stylisée haut de gamme avec esthétique cinématique via Midjourney v6.",
-    fournisseur: "cometapi",
-    id: "midjourney/v6",
-    max_output_tokens: 1,
-    name: "Midjourney v6",
-    pricing: {},
-    provider: "midjourney",
-    supported_parameters: [
-      "text-to-image",
-      "image-to-image",
-      "upscale",
-      "variation",
-    ],
-    type: "image",
-    upstream: { form: "midjourney-pipeline", owned_by: "midjourney" },
-  },
-  {
-    architecture: {
-      input_modalities: ["text", "image"],
-      modality: "text+image->image",
-      output_modalities: ["image"],
-    },
-    context_length: 4096,
-    created: 1_722_384_000,
-    description:
-      "Dernière itération du moteur Midjourney v6.1 avec cohérence accrue.",
-    fournisseur: "cometapi",
-    id: "midjourney/v6.1",
-    max_output_tokens: 1,
-    name: "Midjourney v6.1",
-    pricing: {},
-    provider: "midjourney",
-    supported_parameters: [
-      "text-to-image",
-      "image-to-image",
-      "upscale",
-      "variation",
-    ],
-    type: "image",
-    upstream: { form: "midjourney-pipeline", owned_by: "midjourney" },
-  },
-  {
-    architecture: {
-      input_modalities: ["text", "image"],
-      modality: "text+image->image",
-      output_modalities: ["image"],
-    },
-    context_length: 4096,
-    created: 1_730_419_200,
-    description:
-      "Génération vectorielle et matricielle spécialisée dans le design graphique par Recraft AI.",
-    fournisseur: "cometapi",
-    id: "recraft-ai/recraft-v3",
-    max_output_tokens: 1,
-    name: "Recraft V3",
-    pricing: {},
-    provider: "recraft-ai",
-    supported_parameters: ["text-to-image", "image-to-image"],
-    type: "image",
-    upstream: { form: "openai-standard", owned_by: "recraft-ai" },
-  },
-  {
-    architecture: {
-      input_modalities: ["text"],
-      modality: "text->image",
-      output_modalities: ["image"],
-    },
-    context_length: 4096,
-    created: 1_724_284_800,
-    description: "Modèle phare de rendu de texte dans l'image par Ideogram AI.",
-    fournisseur: "cometapi",
-    id: "ideogram-ai/ideogram-v2",
-    max_output_tokens: 1,
-    name: "Ideogram V2",
-    pricing: {},
-    provider: "ideogram-ai",
-    supported_parameters: ["text-to-image"],
-    type: "image",
-    upstream: { form: "openai-standard", owned_by: "ideogram-ai" },
-  },
-  {
-    architecture: {
-      input_modalities: ["text"],
-      modality: "text->image",
-      output_modalities: ["image"],
-    },
-    context_length: 4096,
-    created: 1_698_796_800,
-    description:
-      "Modèle DALL-E 3 d'OpenAI pour la synthèse d'images haute fidélité.",
-    fournisseur: "cometapi",
-    id: "openai/dall-e-3",
-    max_output_tokens: 1,
-    name: "DALL-E 3",
-    pricing: {},
-    provider: "openai",
-    supported_parameters: ["text-to-image"],
-    type: "image",
-    upstream: { form: "openai-standard", owned_by: "openai" },
-  },
-  {
-    architecture: {
-      input_modalities: ["text"],
-      modality: "text->image",
-      output_modalities: ["image"],
-    },
-    context_length: 4096,
-    created: 1_723_680_000,
-    description:
-      "Modèle de synthèse photoréaliste de Google DeepMind Imagen 3.",
-    fournisseur: "cometapi",
-    id: "google/imagen-3",
-    max_output_tokens: 1,
-    name: "Google Imagen 3",
-    pricing: {},
-    provider: "google",
-    supported_parameters: ["text-to-image"],
-    type: "image",
-    upstream: { form: "openai-standard", owned_by: "google" },
-  },
-  {
-    architecture: {
-      input_modalities: ["text"],
-      modality: "text->image",
-      output_modalities: ["image"],
-    },
-    context_length: 4096,
-    created: 1_730_000_000,
-    description: "Modèle ultra-rapide de génération photoréaliste par Luma AI.",
-    fournisseur: "cometapi",
-    id: "luma/photon",
-    max_output_tokens: 1,
-    name: "Luma Photon",
-    pricing: {},
-    provider: "luma",
-    supported_parameters: ["text-to-image"],
-    type: "image",
-    upstream: { form: "openai-standard", owned_by: "luma" },
-  },
-];
-
-export async function fetchCometImageModels(
-  apiKey?: string,
-  fetcher: typeof fetch = fetch,
-  signal?: AbortSignal
-): Promise<JsonObject[]> {
-  const cometKey = (apiKey ?? env("COMET_API_KEY"))?.trim();
-  if (!cometKey) {
-    throw new Error(
-      "COMET_API_KEY est requis pour synchroniser les modèles d'images CometAPI (refus d'écraser le catalogue avec des modèles de repli)."
-    );
-  }
-
-  try {
-    console.log(
-      "[CometAPI] Récupération de https://api.cometapi.com/v1/models..."
-    );
-    const res = await fetcher("https://api.cometapi.com/v1/models", {
-      headers: {
-        Accept: "application/json",
-        Authorization: `Bearer ${cometKey}`,
-      },
-      signal,
-    });
-    if (!res.ok) {
-      console.warn(
-        `[CometAPI] Réponse HTTP ${res.status}, utilisation des modèles de repli.`
-      );
-      return FALLBACK_COMET_IMAGE_MODELS;
-    }
-    const json = await res.json();
-    const rawList: any[] = json?.data || json?.models || [];
-    if (!Array.isArray(rawList) || !rawList.length) {
-      console.warn(
-        "[CometAPI] Liste vide renvoyée par l'API, utilisation des modèles de repli."
-      );
-      return FALLBACK_COMET_IMAGE_MODELS;
-    }
-
-    const imageModels = rawList.filter((m: any) => {
-      if (!m?.id) return false;
-      const idLower = String(m.id).toLowerCase();
-      const mType = String(m.type || m.object || "").toLowerCase();
-      return (
-        mType.includes("image") ||
-        idLower.includes("flux") ||
-        idLower.includes("diffusion") ||
-        idLower.includes("dall-e") ||
-        idLower.includes("midjourney") ||
-        idLower.includes("mj-") ||
-        idLower.includes("recraft") ||
-        idLower.includes("ideogram") ||
-        idLower.includes("imagen") ||
-        idLower.includes("photon") ||
-        idLower.includes("sdxl")
-      );
-    });
-
-    if (!imageModels.length) {
-      console.warn(
-        `[CometAPI] Aucun modèle d'image détecté parmi ${rawList.length} entrée(s), utilisation des modèles de repli.`
-      );
-      return FALLBACK_COMET_IMAGE_MODELS;
-    }
-
-    const seenIds = new Set<string>();
-    const normalized: JsonObject[] = [];
-
-    for (const m of imageModels) {
-      let rawId = String(m.id).trim();
-      if (!rawId.includes("/")) {
-        const org = String(m.owned_by || "").trim();
-        rawId = org ? `${org}/${rawId}` : `cometapi/${rawId}`;
-      }
-      if (seenIds.has(rawId)) continue;
-      seenIds.add(rawId);
-
-      const rawLabo = rawId.split("/")[0] || "cometapi";
-      // Les modèles Flux proviennent de Black Forest Labs même si CometAPI les
-      // expose sous `owned_by: "custom"` ou un canal tiers.
-      const labo = rawId.toLowerCase().includes("flux")
-        ? "black-forest-labs"
-        : rawLabo;
-      const name =
-        typeof m.name === "string" && m.name
-          ? m.name
-          : rawId.split("/")[1] || rawId;
-
-      normalized.push({
-        architecture: {
-          input_modalities: ["text"],
-          modality: "text->image",
-          output_modalities: ["image"],
-        },
-        context_length: 4096,
-        created: Number.isSafeInteger(m.created)
-          ? m.created
-          : Math.floor(Date.now() / 1000),
-        description:
-          typeof m.description === "string"
-            ? m.description
-            : `Modèle d'image ${name}`,
-        fournisseur: "cometapi",
-        id: rawId,
-        max_output_tokens: 1,
-        name,
-        pricing: object(m.pricing),
-        provider: labo,
-        supported_parameters: Array.isArray(m.features)
-          ? m.features
-          : ["text-to-image"],
-        type: "image",
-        upstream: m,
-      });
-    }
-
-    console.log(
-      `[CometAPI] ${rawList.length} modèle(s) reçu(s), ${imageModels.length} modèle(s) d'image filtré(s), ${normalized.length} normalisé(s).`
-    );
-    return normalized.length ? normalized : FALLBACK_COMET_IMAGE_MODELS;
-  } catch (err: any) {
-    console.warn("[CometAPI] Échec fetch modèles :", err?.message || err);
-    return FALLBACK_COMET_IMAGE_MODELS;
-  }
-}
-
-const INSTABOX_MODEL_PRESETS: Record<
-  string,
-  {
-    architecture: JsonObject;
-    context_length: number;
-    created: number;
-    description: string;
-    max_output_tokens: number;
-    reasoning: JsonObject;
-  }
-> = {
-  "mai-1": {
-    architecture: {
-      input_modalities: ["text", "image"],
-      instruct_type: null,
-      modality: "text+image->text",
-      output_modalities: ["text"],
-      tokenizer: "Other",
-    },
-    context_length: 262_144,
-    created: 1_783_728_000,
-    description:
-      "Modèle multimodal 12B première génération hébergé dans le cloud sur Instabox pour le raisonnement, le code et la vision.",
-    max_output_tokens: 16_384,
-    reasoning: { default_enabled: false, mandatory: false },
-  },
-  "mai-1-light": {
-    architecture: {
-      input_modalities: ["text"],
-      instruct_type: null,
-      modality: "text->text",
-      output_modalities: ["text"],
-      tokenizer: "Other",
-    },
-    context_length: 131_072,
-    created: 1_783_728_000,
-    description:
-      "Modèle léger 3B première génération hébergé dans le cloud sur Instabox pour les réponses texte instantanées.",
-    max_output_tokens: 8192,
-    reasoning: { default_enabled: false, mandatory: false },
-  },
-  "mai-1.2-apex": {
-    architecture: {
-      input_modalities: ["text", "image"],
-      instruct_type: null,
-      modality: "text+image->text",
-      output_modalities: ["text"],
-      tokenizer: "Other",
-    },
-    context_length: 262_144,
-    created: 1_784_678_400,
-    description:
-      "Modèle 9B de la gamme mAI-1.2 hébergé dans le cloud sur Instabox avec vision et raisonnement avancé.",
-    max_output_tokens: 32_768,
-    reasoning: { default_enabled: false, mandatory: false },
-  },
-  "mai-1.2-light": {
-    architecture: {
-      input_modalities: ["text", "image"],
-      instruct_type: null,
-      modality: "text+image->text",
-      output_modalities: ["text"],
-      tokenizer: "Other",
-    },
-    context_length: 262_144,
-    created: 1_784_678_400,
-    description:
-      "Modèle léger 3B de la gamme mAI-1.2 hébergé dans le cloud sur Instabox : rapide, multimodal et adapté aux échanges quotidiens.",
-    max_output_tokens: 16_384,
-    reasoning: { default_enabled: false, mandatory: false },
-  },
-  "mai-1.2-opal": {
-    architecture: {
-      input_modalities: ["text"],
-      instruct_type: null,
-      modality: "text->text",
-      output_modalities: ["text"],
-      tokenizer: "Other",
-    },
-    context_length: 262_144,
-    created: 1_784_678_400,
-    description:
-      "Modèle polyvalent 33B de la gamme mAI-1.2 hébergé dans le cloud sur Instabox pour la rédaction, le code et l'analyse.",
-    max_output_tokens: 32_768,
-    reasoning: { default_enabled: false, mandatory: false },
-  },
-  "mai-1.5-apex": {
-    architecture: {
-      input_modalities: ["text", "image"],
-      instruct_type: null,
-      modality: "text+image->text",
-      output_modalities: ["text"],
-      tokenizer: "Other",
-    },
-    context_length: 262_144,
-    created: 1_787_875_200,
-    description:
-      "Modèle 9B haute performance de la gamme mAI-1.5 hébergé dans le cloud sur Instabox avec vision, raisonnement et outils.",
-    max_output_tokens: 32_768,
-    reasoning: { default_enabled: false, mandatory: false },
-  },
-  "mai-1.5-light": {
-    architecture: {
-      input_modalities: ["text", "image"],
-      instruct_type: null,
-      modality: "text+image->text",
-      output_modalities: ["text"],
-      tokenizer: "Other",
-    },
-    context_length: 262_144,
-    created: 1_787_875_200,
-    description:
-      "Modèle léger 4B de la gamme mAI-1.5 hébergé dans le cloud sur Instabox : vision intégrée, raisonnement et outils.",
-    max_output_tokens: 32_768,
-    reasoning: { default_enabled: false, mandatory: false },
-  },
-  "mai-1.5-opal": {
-    architecture: {
-      input_modalities: ["text", "image"],
-      instruct_type: null,
-      modality: "text+image->text",
-      output_modalities: ["text"],
-      tokenizer: "Other",
-    },
-    context_length: 262_144,
-    created: 1_787_875_200,
-    description:
-      "Modèle polyvalent 27B de la gamme mAI-1.5 hébergé dans le cloud sur Instabox avec vision, raisonnement et outils.",
-    max_output_tokens: 32_768,
-    reasoning: { default_enabled: false, mandatory: false },
-  },
-  "mai-3-coder-oss": {
-    architecture: {
-      input_modalities: ["text", "image"],
-      instruct_type: null,
-      modality: "text+image->text",
-      output_modalities: ["text"],
-      tokenizer: "Other",
-    },
-    context_length: 262_144,
-    created: 1_797_292_800,
-    description:
-      "Modèle open source spécialisé code 4B de la famille mAI-3 (local et cloud via API mAI, 256K) pour coder dans de multiples langages, avec vision et outils.",
-    max_output_tokens: 32_768,
-    reasoning: {
-      default_effort: "medium",
-      default_enabled: true,
-      mandatory: false,
-      supported_efforts: ["low", "medium", "high"],
-    },
-  },
-  "mai-3-omni-oss": {
-    architecture: {
-      input_modalities: ["text", "image"],
-      instruct_type: null,
-      modality: "text+image->text",
-      output_modalities: ["text"],
-      tokenizer: "Other",
-    },
-    context_length: 262_144,
-    created: 1_797_292_800,
-    description:
-      "Modèle open source compact 2B de la famille mAI-3 (local et cloud gratuit via API mAI, 256K) pour la vitesse, l'efficacité et le quotidien, avec vision et outils.",
-    max_output_tokens: 32_768,
-    reasoning: {
-      default_effort: "low",
-      default_enabled: false,
-      mandatory: false,
-      supported_efforts: ["low", "medium", "high"],
-    },
-  },
-  "mai-3-oss": {
-    architecture: {
-      input_modalities: ["text", "image"],
-      instruct_type: null,
-      modality: "text+image->text",
-      output_modalities: ["text"],
-      tokenizer: "Other",
-    },
-    context_length: 262_144,
-    created: 1_797_292_800,
-    description:
-      "Modèle open source 4B de la famille mAI-3 (local et cloud via API mAI, 256K) pour la réflexion légère et les tâches moyennes, avec vision et outils.",
-    max_output_tokens: 32_768,
-    reasoning: {
-      default_effort: "medium",
-      default_enabled: true,
-      mandatory: false,
-      supported_efforts: ["low", "medium", "high"],
-    },
-  },
-};
-
-export async function fetchInstaboxSyncModels(
-  maiApiKey?: string,
-  fetcher: typeof fetch = fetch,
-  signal?: AbortSignal,
-  baseUrl = "https://mai.tunnel.to/v1"
-): Promise<JsonObject[]> {
-  const key = (maiApiKey ?? env("MAI_API_KEY"))?.trim();
-  if (!key) {
-    return [];
-  }
-
-  try {
-    const endpoint = `${baseUrl.replace(/\/+$/, "")}/models`;
-    const res = await fetcher(endpoint, {
-      headers: {
-        Accept: "application/json",
-        Authorization: `Bearer ${key}`,
-      },
-      signal,
-    });
-    if (!res.ok) {
-      console.warn(`[Instabox] Échec HTTP ${res.status} sur GET /v1/models`);
-      return [];
-    }
-    const json = await res.json();
-    const list = Array.isArray(json?.data) ? json.data : [];
-    const seen = new Set<string>();
-    const normalized: JsonObject[] = [];
-
-    for (const rawItem of list) {
-      const m = object(rawItem);
-      const id = typeof m.id === "string" ? m.id.trim() : "";
-      if (!id || seen.has(id)) continue;
-      seen.add(id);
-
-      const preset = INSTABOX_MODEL_PRESETS[id.toLowerCase()];
-      const vision = preset
-        ? preset.architecture.input_modalities.includes("image")
-        : /(?:vision|vl|multimodal)/i.test(id);
-      const architecture = preset?.architecture ?? {
-        input_modalities: vision ? ["text", "image"] : ["text"],
-        instruct_type: null,
-        modality: vision ? "text+image->text" : "text->text",
-        output_modalities: ["text"],
-        tokenizer: "Other",
-      };
-
-      normalized.push({
-        architecture,
-        context_length: preset?.context_length ?? 128_000,
-        created:
-          Number.isSafeInteger(m.created) && Number(m.created) > 0
-            ? Number(m.created)
-            : (preset?.created ?? Math.floor(Date.now() / 1000)),
-        description:
-          typeof m.description === "string" && m.description.trim()
-            ? m.description.trim()
-            : (preset?.description ??
-              `Modèle ${id} hébergé dans le cloud sur Instabox.`),
-        fournisseur: "mai-api",
-        id,
-        max_output_tokens: preset?.max_output_tokens ?? 16_384,
-        name: typeof m.name === "string" && m.name.trim() ? m.name.trim() : id,
-        pricing: object(m.pricing),
-        provider: "mdevslabs",
-        reasoning: preset?.reasoning ?? null,
-        supported_parameters: Array.isArray(m.supported_parameters)
-          ? [...new Set<string>(m.supported_parameters)]
-          : [
-              "max_tokens",
-              "temperature",
-              "top_p",
-              "stream",
-              "stop",
-              "tools",
-              "response_format",
-              "seed",
-            ],
-        type: "chat",
-        upstream: {
-          ...m,
-          id,
-          object: typeof m.object === "string" ? m.object : "model",
-          owned_by:
-            typeof m.owned_by === "string" && m.owned_by.trim()
-              ? m.owned_by.trim()
-              : "mDevsLabs",
-          ...(preset ? { reasoning: preset.reasoning } : {}),
-        },
-      });
-    }
-
-    return normalized;
-  } catch (err: any) {
-    console.warn("[Instabox] Échec fetch modèles :", err?.message || err);
-    return [];
-  }
 }
 
 export interface SyncOptions {
@@ -844,10 +155,6 @@ export interface SyncOptions {
   // automatique), la version de la base de données est conservée sans interaction.
   resolveConflict?: ModelConflictResolver;
   signal?: AbortSignal;
-}
-
-function env(name: string): string | undefined {
-  return process.env[name];
 }
 
 export async function updateModels(sql?: SqlClient, options: SyncOptions = {}) {
@@ -889,11 +196,11 @@ export async function updateModels(sql?: SqlClient, options: SyncOptions = {}) {
   if (!speechResponse.ok)
     throw new Error(`OpenRouter Speech : HTTP ${speechResponse.status}`);
 
-  const chatJson = await chatResponse.json();
-  const speechJson = await speechResponse.json();
+  const chatJson = object(await chatResponse.json());
+  const speechJson = object(await speechResponse.json());
 
-  const chatList = Array.isArray(chatJson?.data) ? chatJson.data : [];
-  const speechList = Array.isArray(speechJson?.data) ? speechJson.data : [];
+  const chatList = Array.isArray(chatJson.data) ? chatJson.data : [];
+  const speechList = Array.isArray(speechJson.data) ? speechJson.data : [];
 
   const chatModelsNormalized = chatList.length
     ? normalizeOpenRouterModels(chatList, { allowSpeech: false })
@@ -904,7 +211,7 @@ export async function updateModels(sql?: SqlClient, options: SyncOptions = {}) {
       )
     : [];
 
-  const openrouterById = new Map<string, JsonObject>();
+  const openrouterById = new Map<string, JsonObject & { id: string }>();
   for (const model of chatModelsNormalized) {
     openrouterById.set(model.id, model);
   }
@@ -964,7 +271,7 @@ export async function updateModels(sql?: SqlClient, options: SyncOptions = {}) {
     ...openrouterModels,
     ...cometModels,
     ...instaboxModels,
-  ];
+  ] as Array<JsonObject & { id: string }>;
   console.log(
     `[updateModels] 4/4 Fusion de ${combinedModels.length} modèle(s) et vérification des conflits en base...`
   );

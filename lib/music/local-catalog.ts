@@ -1,5 +1,6 @@
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import path from "node:path";
+import localCatalogManifest from "./local-catalog.generated.json";
 import {
   buildFallbackTrackDescription,
   LOCAL_TRACK_METADATA_BY_SLUG,
@@ -14,19 +15,17 @@ import { slugifyMusicTitle } from "./types";
 /**
  * Catalogue local embarqué depuis `public/music/*.mp3`.
  *
- * Source prioritaire devant PostgreSQL : tout fichier `.mp3` présent dans
- * `public/music/` est automatiquement détecté, analysé (durée réelle, titre,
- * pochette `APIC` intégrée) et enrichi par les descriptions françaises.
- *
- * Les métadonnées légères sont mises en cache par signature de dossier
- * (`nom:taille:mtimeMs`), tandis que les octets de pochette sont extraits à la
- * demande et mis en cache séparément afin de limiter l'empreinte mémoire.
+ * Source précompilée dans `lib/music/local-catalog.generated.json` (~24 Ko) :
+ * aucun `readdirSync`, `statSync` ni lecture des 121 Mo de MP3 au démarrage à
+ * froid ou par requête sur Fluid Compute. Un repli FS reste disponible si le
+ * manifeste est vide ou si `MAI_MUSIC_LIVE_FS_SCAN=1` est posé en local.
  */
 
 export const LOCAL_MUSIC_AUDIO_PREFIX = "local://music/";
 export const LOCAL_MUSIC_COVER_PREFIX = "local://music-cover/";
 
 const MUSIC_PUBLIC_DIR = path.resolve(process.cwd(), "public", "music");
+const MUSIC_COVERS_DIR = path.resolve(MUSIC_PUBLIC_DIR, "covers");
 const MAX_COVER_CACHE_ENTRIES = 64;
 
 export type LocalMusicTrackEntry = {
@@ -38,6 +37,8 @@ export type LocalMusicTrackEntry = {
   createdAt: Date;
   description: string;
   durationSeconds: number;
+  extractedCoverFileName: string | null;
+  extractedCoverPath: string | null;
   fileName: string;
   filePath: string;
   fileSize: number;
@@ -53,6 +54,7 @@ export type LocalMusicTrackEntry = {
 };
 
 type CachedCatalog = {
+  byFileName: Map<string, LocalMusicTrackEntry>;
   byId: Map<string, LocalMusicTrackEntry>;
   bySlug: Map<string, LocalMusicTrackEntry>;
   entries: LocalMusicTrackEntry[];
@@ -76,6 +78,31 @@ export function isLocalMusicAudioUrl(url: string): boolean {
 
 export function isLocalMusicCoverUrl(url: string): boolean {
   return url.startsWith(LOCAL_MUSIC_COVER_PREFIX);
+}
+
+function resolveSafeExtractedCoverPath(
+  slug: string
+): { fileName: string; filePath: string; mimeType: string } | null {
+  if (!slug || !/^[a-z0-9-]+$/i.test(slug)) {
+    return null;
+  }
+  const candidates: Array<{ ext: string; mimeType: string }> = [
+    { ext: ".jpg", mimeType: "image/jpeg" },
+    { ext: ".jpeg", mimeType: "image/jpeg" },
+    { ext: ".webp", mimeType: "image/webp" },
+    { ext: ".png", mimeType: "image/png" },
+  ];
+  for (const candidate of candidates) {
+    const fileName = `${slug}${candidate.ext}`;
+    const resolved = path.resolve(MUSIC_COVERS_DIR, fileName);
+    if (!resolved.startsWith(MUSIC_COVERS_DIR + path.sep)) {
+      continue;
+    }
+    if (existsSync(resolved)) {
+      return { fileName, filePath: resolved, mimeType: candidate.mimeType };
+    }
+  }
+  return null;
 }
 
 function resolveSafeLocalMp3Path(fileName: string): string | null {
@@ -113,9 +140,87 @@ export function resolveFileNameFromLocalSentinel(url: string): string | null {
   }
 }
 
+function loadCatalogFromGeneratedManifest(): CachedCatalog | null {
+  const manifestEntries = Array.isArray(localCatalogManifest?.entries)
+    ? localCatalogManifest.entries
+    : [];
+  if (manifestEntries.length === 0) {
+    return null;
+  }
+
+  const entries: LocalMusicTrackEntry[] = [];
+  const byFileName = new Map<string, LocalMusicTrackEntry>();
+  const byId = new Map<string, LocalMusicTrackEntry>();
+  const bySlug = new Map<string, LocalMusicTrackEntry>();
+
+  for (const item of manifestEntries) {
+    const filePath = resolveSafeLocalMp3Path(item.fileName);
+    if (!filePath) continue;
+    const extractedCoverFileName = item.extractedCoverFileName ?? null;
+    const extractedCoverPath = extractedCoverFileName
+      ? path.resolve(MUSIC_COVERS_DIR, extractedCoverFileName)
+      : null;
+    const entry: LocalMusicTrackEntry = {
+      album: item.album ?? null,
+      audioUrl: buildLocalAudioSentinel(item.fileName),
+      bpm: item.bpm ?? null,
+      coverImageUrl: item.hasCover
+        ? buildLocalCoverSentinel(item.fileName)
+        : null,
+      coverMimeType: item.coverMimeType ?? null,
+      createdAt: new Date(item.mtimeMs),
+      description: item.description,
+      durationSeconds: item.durationSeconds,
+      extractedCoverFileName,
+      extractedCoverPath: extractedCoverPath?.startsWith(
+        MUSIC_COVERS_DIR + path.sep
+      )
+        ? extractedCoverPath
+        : null,
+      fileName: item.fileName,
+      filePath,
+      fileSize: item.fileSize,
+      genre: item.genre,
+      hasCover: Boolean(item.hasCover),
+      id: item.id,
+      isFeatured: Boolean(item.isFeatured),
+      mood: item.mood,
+      mtimeMs: item.mtimeMs,
+      slug: item.slug,
+      tags: Array.isArray(item.tags) ? item.tags : [],
+      title: item.title,
+    };
+    entries.push(entry);
+    byFileName.set(entry.fileName, entry);
+    byId.set(entry.id, entry);
+    bySlug.set(entry.slug, entry);
+  }
+
+  return {
+    byFileName,
+    byId,
+    bySlug,
+    entries,
+    signature: `manifest:${localCatalogManifest.generatedAt}`,
+  };
+}
+
 function loadLocalCatalog(): CachedCatalog {
+  const forceLiveScan = process.env.MAI_MUSIC_LIVE_FS_SCAN === "1";
+  if (!forceLiveScan) {
+    if (cachedCatalog?.signature.startsWith("manifest:")) {
+      return cachedCatalog;
+    }
+    const fromManifest = loadCatalogFromGeneratedManifest();
+    if (fromManifest) {
+      cachedCatalog = fromManifest;
+      return fromManifest;
+    }
+  }
+
   if (!existsSync(MUSIC_PUBLIC_DIR)) {
     return {
+      byFileName: new Map(),
       byId: new Map(),
       bySlug: new Map(),
       entries: [],
@@ -131,6 +236,7 @@ function loadLocalCatalog(): CachedCatalog {
   } catch (error) {
     console.error("[mAI Music] Lecture de public/music impossible :", error);
     return {
+      byFileName: new Map(),
       byId: new Map(),
       bySlug: new Map(),
       entries: [],
@@ -170,6 +276,7 @@ function loadLocalCatalog(): CachedCatalog {
   }
 
   const entries: LocalMusicTrackEntry[] = [];
+  const byFileName = new Map<string, LocalMusicTrackEntry>();
   const byId = new Map<string, LocalMusicTrackEntry>();
   const bySlug = new Map<string, LocalMusicTrackEntry>();
 
@@ -208,7 +315,9 @@ function loadLocalCatalog(): CachedCatalog {
     const tags = editorial?.tags ?? [genre.toLowerCase(), mood.toLowerCase()];
     const id = deriveDeterministicMusicTrackId(slug);
     const audioUrl = buildLocalAudioSentinel(file.fileName);
-    const coverImageUrl = parsedMeta.hasCover
+    const extractedCover = resolveSafeExtractedCoverPath(slug);
+    const hasCover = Boolean(extractedCover || parsedMeta.hasCover);
+    const coverImageUrl = hasCover
       ? buildLocalCoverSentinel(file.fileName)
       : null;
 
@@ -217,15 +326,17 @@ function loadLocalCatalog(): CachedCatalog {
       audioUrl,
       bpm,
       coverImageUrl,
-      coverMimeType: parsedMeta.coverMimeType,
+      coverMimeType: extractedCover?.mimeType ?? parsedMeta.coverMimeType,
       createdAt: new Date(file.mtimeMs),
       description,
       durationSeconds: parsedMeta.durationSeconds,
+      extractedCoverFileName: extractedCover?.fileName ?? null,
+      extractedCoverPath: extractedCover?.filePath ?? null,
       fileName: file.fileName,
       filePath: file.filePath,
       fileSize: file.size,
       genre,
-      hasCover: parsedMeta.hasCover,
+      hasCover,
       id,
       isFeatured: Boolean(editorial?.isFeatured),
       mood,
@@ -236,6 +347,7 @@ function loadLocalCatalog(): CachedCatalog {
     };
 
     entries.push(entry);
+    byFileName.set(entry.fileName, entry);
     byId.set(entry.id, entry);
     bySlug.set(entry.slug, entry);
   }
@@ -247,7 +359,7 @@ function loadLocalCatalog(): CachedCatalog {
       a.title.localeCompare(b.title, "fr")
   );
 
-  cachedCatalog = { byId, bySlug, entries, signature };
+  cachedCatalog = { byFileName, byId, bySlug, entries, signature };
   return cachedCatalog;
 }
 
@@ -276,35 +388,49 @@ export function findLocalMusicTrackBySentinel(
   if (!fileName) {
     return null;
   }
-  return (
-    loadLocalCatalog().entries.find((entry) => entry.fileName === fileName) ??
-    null
-  );
+  return loadLocalCatalog().byFileName.get(fileName) ?? null;
 }
 
-/** Extrait et met en cache la pochette APIC embarquée d'une piste MP3 locale. */
+/**
+ * Lit la pochette optimisée extraite dans `public/music/covers/<slug>.jpg` en
+ * priorité, puis se replie sur l'extraction `APIC` embarquée dans le MP3 si
+ * aucune image pré-extraite n'existe encore sur disque.
+ */
 export function readLocalMusicCover(
   entry: LocalMusicTrackEntry
 ): EmbeddedMp3Cover | null {
   if (!entry.hasCover) {
     return null;
   }
-  const cacheKey = `${entry.fileName}:${entry.fileSize}:${entry.mtimeMs}`;
+  const cacheKey = `${entry.fileName}:${entry.fileSize}:${entry.mtimeMs}:${entry.extractedCoverPath ?? "apic"}`;
   if (coverCache.has(cacheKey)) {
     return coverCache.get(cacheKey) ?? null;
   }
 
   try {
-    const buf = readFileSync(entry.filePath);
-    const parsed = parseMp3Buffer(buf, { includeCoverData: true });
+    let resolvedCover: EmbeddedMp3Cover | null = null;
+    if (entry.extractedCoverPath && existsSync(entry.extractedCoverPath)) {
+      const data = readFileSync(entry.extractedCoverPath);
+      if (data.length > 0) {
+        resolvedCover = {
+          data,
+          mimeType: entry.coverMimeType ?? "image/jpeg",
+        };
+      }
+    }
+    if (!resolvedCover) {
+      const buf = readFileSync(entry.filePath);
+      const parsed = parseMp3Buffer(buf, { includeCoverData: true });
+      resolvedCover = parsed.cover;
+    }
     if (coverCache.size >= MAX_COVER_CACHE_ENTRIES) {
       const oldestKey = coverCache.keys().next().value;
       if (oldestKey) {
         coverCache.delete(oldestKey);
       }
     }
-    coverCache.set(cacheKey, parsed.cover);
-    return parsed.cover;
+    coverCache.set(cacheKey, resolvedCover);
+    return resolvedCover;
   } catch (error) {
     console.error(
       `[mAI Music] Extraction de pochette impossible pour « ${entry.fileName} » :`,

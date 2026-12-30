@@ -8,7 +8,6 @@ import {
   MessageCircleIcon,
   MicIcon,
   RotateCcwIcon,
-  SendIcon,
   SparklesIcon,
   SquareIcon,
   Trash2Icon,
@@ -19,6 +18,7 @@ import { AnimatePresence, motion } from "motion/react";
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Streamdown } from "streamdown";
+import { AiSendIcon, AiStopIcon } from "@/components/common/ai-action-icons";
 import {
   speakText,
   stopSpeaking,
@@ -327,8 +327,25 @@ export function SiteAssistantWidget() {
     }
   }, []);
 
+  const speakPollTimerRef = useRef<number | null>(null);
+  const clearSpeakPoll = useCallback(() => {
+    if (speakPollTimerRef.current !== null) {
+      window.clearInterval(speakPollTimerRef.current);
+      speakPollTimerRef.current = null;
+    }
+  }, []);
+
+  useEffect(
+    () => () => {
+      clearSpeakPoll();
+      stopSpeaking();
+    },
+    [clearSpeakPoll]
+  );
+
   const handleToggleSpeak = useCallback(
     (msg: AssistantMessage) => {
+      clearSpeakPoll();
       if (speakingId === msg.id) {
         stopSpeaking();
         setSpeakingId(null);
@@ -337,15 +354,18 @@ export function SiteAssistantWidget() {
       setSpeakingId(msg.id);
       speakText(msg.content, "fr-FR");
       if (typeof window !== "undefined" && "speechSynthesis" in window) {
-        const timer = window.setInterval(() => {
-          if (!window.speechSynthesis.speaking) {
+        let polls = 0;
+        const MAX_POLLS = 150; // 60 s max
+        speakPollTimerRef.current = window.setInterval(() => {
+          polls += 1;
+          if (!window.speechSynthesis.speaking || polls >= MAX_POLLS) {
             setSpeakingId((cur) => (cur === msg.id ? null : cur));
-            window.clearInterval(timer);
+            clearSpeakPoll();
           }
         }, 400);
       }
     },
-    [speakingId]
+    [clearSpeakPoll, speakingId]
   );
 
   const handleExportJson = useCallback(() => {
@@ -655,22 +675,22 @@ export function SiteAssistantWidget() {
                 {isStreaming ? (
                   <button
                     aria-label="Arrêter la réponse"
-                    className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-zinc-950 text-white dark:bg-white dark:text-zinc-950"
+                    className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-zinc-950 text-white dark:bg-white dark:text-zinc-950"
                     onClick={stopGeneration}
                     title="Arrêter"
                     type="button"
                   >
-                    <SquareIcon className="h-3.5 w-3.5" />
+                    <AiStopIcon className="h-3.5 w-3.5" />
                   </button>
                 ) : (
                   <button
                     aria-label="Envoyer"
-                    className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-zinc-950 text-white transition-opacity disabled:opacity-40 dark:bg-white dark:text-zinc-950"
+                    className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-zinc-950 text-white transition-opacity disabled:opacity-40 dark:bg-white dark:text-zinc-950"
                     disabled={!draft.trim()}
                     title="Envoyer"
                     type="submit"
                   >
-                    <SendIcon className="h-3.5 w-3.5" />
+                    <AiSendIcon className="h-4 w-4" />
                   </button>
                 )}
               </div>

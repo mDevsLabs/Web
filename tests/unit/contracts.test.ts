@@ -88,13 +88,28 @@ describe("Contrats structurés Agent", () => {
         rule: {
           frequency: "weekly",
           kind: "recurring",
-          time: "18:30",
+          time: "18:00",
           weekday: "friday",
         },
         time: undefined,
       },
     });
     expect(parsed.success).toBe(true);
+  });
+
+  it("rejette une heure non pleine (minutes non nulles) dans une mutation de mise à jour", () => {
+    const parsed = scheduleMutationSchema.safeParse({
+      action: "update",
+      patch: {
+        rule: {
+          frequency: "weekly",
+          kind: "recurring",
+          time: "18:30",
+          weekday: "friday",
+        },
+      },
+    });
+    expect(parsed.success).toBe(false);
   });
 
   it("rejette une mutation update sans modification", () => {

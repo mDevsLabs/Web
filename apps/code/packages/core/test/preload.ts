@@ -24,6 +24,7 @@ if (!process.env.MAI_CODE_TEST_HOME) {
   for (const name of Object.keys(process.env).filter(leaksCredentials)) delete process.env[name]
   delete process.env.MAI_CODE_CONFIG
   delete process.env.MAI_CODE_CONFIG_CONTENT
+  delete process.env.MAI_CODE_FLAGS
   process.env.TMPDIR = temporary
   // Bun reads HOME once at startup, so os.homedir() would still return the real home.
   os.homedir = () => home

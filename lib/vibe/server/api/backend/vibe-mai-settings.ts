@@ -7,7 +7,7 @@
  * (vibe-mai-settings.ts)
  * Quotas hebdomadaires, modulation de texte, catalogue des outils mAI et
  * mise à jour des outils activés (Paramètres → Outils mAI).
- * Scindé de vibe-mai.ts (limite de taille Val Town).
+ * Scindé de vibe-mai.ts (découpage modulaire historique).
  * ============================================================================
  */
 

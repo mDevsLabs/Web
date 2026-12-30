@@ -4,6 +4,10 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { StoryRing } from "@/components/vibe/stories/StoryRing";
 import {
+  describeStorySticker,
+  StoryStickerGlyph,
+} from "@/components/vibe/stories/story-sticker-glyphs";
+import {
   isBadgeSticker,
   resolveEffectiveStoryStyle,
   resolveStoryBackground,
@@ -539,7 +543,14 @@ export const StoryViewer: React.FC<StoryViewerProps> = ({
                 top: `${sticker.y * 100}%`,
               }}
             >
-              {sticker.emoji}
+              {estBadge ? (
+                sticker.emoji
+              ) : (
+                <StoryStickerGlyph
+                  className="size-10 drop-shadow"
+                  value={sticker.emoji}
+                />
+              )}
             </span>
           );
         })}
@@ -664,7 +675,7 @@ export const StoryViewer: React.FC<StoryViewerProps> = ({
         <div className="flex items-center gap-1">
           {REACTIONS.map((emoji) => (
             <button
-              aria-label={`Réagir ${emoji}`}
+              aria-label={`Réagir avec ${describeStorySticker(emoji)}`}
               className={`flex min-h-11 min-w-11 items-center justify-center rounded-full px-3 py-2 text-base transition ${
                 maReaction === emoji
                   ? "bg-white/20 scale-110"
@@ -674,7 +685,7 @@ export const StoryViewer: React.FC<StoryViewerProps> = ({
               onClick={() => reagir(emoji)}
               type="button"
             >
-              {emoji}
+              <StoryStickerGlyph className="size-5" value={emoji} />
             </button>
           ))}
           {auteur?.isMine ? (

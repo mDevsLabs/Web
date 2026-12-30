@@ -25,9 +25,11 @@ export type AgentModelEntry = {
   agentCompatibility: AgentModelCompatibility;
   capabilities: ModelCapabilities;
   description: string;
+  fournisseur?: string;
   id: string;
   isFree: boolean;
   name: string;
+  promo?: ChatModel["promo"];
   provider: string;
   reasoningLevels: ReasoningLevel[];
   tierAccess: ModelTierAccess;
@@ -36,16 +38,20 @@ export type AgentModelEntry = {
 export function buildModelEntry(model: ChatModel | string): AgentModelEntry {
   const modelId = typeof model === "string" ? model : model.id;
   const capabilities = getMemoizedCapabilities(model);
+  const promo = typeof model === "string" ? undefined : model.promo;
+  const fournisseur = typeof model === "string" ? undefined : model.fournisseur;
   return {
     agentCompatibility: agentCompatibilityFor(modelId, capabilities.tools),
     capabilities,
     description: typeof model === "string" ? "" : (model.description ?? ""),
+    ...(fournisseur ? { fournisseur } : {}),
     id: modelId,
     isFree: typeof model === "string" ? false : Boolean(model.isFree),
     name: typeof model === "string" ? modelId : (model.name ?? modelId),
+    ...(promo ? { promo } : {}),
     provider: typeof model === "string" ? "" : (model.provider ?? ""),
     reasoningLevels: capabilities.reasoningLevels,
-    tierAccess: getModelTierAccess(modelId),
+    tierAccess: getModelTierAccess(modelId, promo?.minTier ?? null),
   };
 }
 

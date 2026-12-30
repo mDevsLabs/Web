@@ -13,13 +13,17 @@ import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
-import useSWR from "swr";
+import useSWR, { useSWRConfig } from "swr";
 import {
   fetchOAuthAccounts,
   LinkedAccountsCard,
   OAUTH_ACCOUNTS_SWR_KEY,
   type OAuthAccountsResponse,
 } from "@/components/settings/linked-accounts-card";
+import {
+  PASSKEYS_STATUS_SWR_KEY,
+  PasskeysSecurityCard,
+} from "@/components/settings/passkeys-security-card";
 import { TotpSecurityCard } from "@/components/settings/totp-security-card";
 import {
   AlertDialog,
@@ -48,6 +52,7 @@ import { usePlatform } from "@/lib/platform";
 export function ProfileTab() {
   const router = useRouter();
   const platformInfo = usePlatform();
+  const { mutate: globalMutate } = useSWRConfig();
 
   const {
     data: settingsData,
@@ -218,6 +223,7 @@ export function ProfileTab() {
       mutateSettings();
       if (createdOrChangedPassword) {
         void mutateOAuthAccounts();
+        void globalMutate(PASSKEYS_STATUS_SWR_KEY);
       }
     } catch {
       toast.error("Erreur de communication avec le serveur.");
@@ -571,11 +577,12 @@ export function ProfileTab() {
         </div>
       </form>
 
-      {/* Comptes OAuth liés & 2FA TOTP (en dehors du formulaire profil pour
-          éviter les soumissions imbriquées) */}
+      {/* Comptes OAuth liés, 2FA TOTP & Clés d'accès (en dehors du formulaire
+          profil pour éviter les soumissions imbriquées) */}
       <div className="mt-6 flex flex-col gap-6">
         <LinkedAccountsCard />
         <TotpSecurityCard accountLabel={profile?.email || username} />
+        <PasskeysSecurityCard />
       </div>
 
       {/* Modale de validation OTP du nouvel e-mail */}

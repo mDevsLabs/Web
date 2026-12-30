@@ -47,6 +47,12 @@ const ALLOWED_HOSTS = new Set([
   "es.wikipedia.org",
   "de.wikipedia.org",
   "it.wikipedia.org",
+  "data.enseignementsup-recherche.gouv.fr",
+  "data.education.gouv.fr",
+  "www.data.gouv.fr",
+  "geo.api.gouv.fr",
+  "eutils.ncbi.nlm.nih.gov",
+  "gallica.bnf.fr",
 ]);
 
 function safeStatusMessage(status: number, retryAfterMs?: number): string {

@@ -9,7 +9,10 @@ import { getPluginInstallationsByUserId } from "@/lib/db/queries/planning";
 import { maiApp, maiAppInstallation, maiAppVersion } from "@/lib/db/schema";
 import { getIntegrationByPluginId } from "@/lib/integrations/providers";
 import { MCP_TEMPLATE_LIST } from "@/lib/mcp-templates/catalog";
-import { PLUGIN_MANIFEST_LIST } from "@/lib/plugins/core/catalog";
+import {
+  PLUGIN_MANIFEST_LIST,
+  resolvePluginId,
+} from "@/lib/plugins/core/catalog";
 import { listUserPlugins } from "@/lib/plugins/core/user-plugin-store";
 import {
   type AppManifest,
@@ -181,9 +184,22 @@ export async function listUnifiedCatalogForUser(
     getMcpServersByUserId({ userId }).catch(() => []),
   ]);
 
-  const legacyByPluginId = new Map(
-    legacyPluginInstalls.map((row) => [row.pluginId, row])
-  );
+  const legacyByPluginId = new Map<
+    string,
+    (typeof legacyPluginInstalls)[number]
+  >();
+  for (const row of legacyPluginInstalls) {
+    const canonicalId = resolvePluginId(row.pluginId);
+    const existing = legacyByPluginId.get(canonicalId);
+    if (!existing) {
+      legacyByPluginId.set(canonicalId, row);
+      continue;
+    }
+    legacyByPluginId.set(canonicalId, {
+      ...existing,
+      isEnabled: existing.isEnabled || row.isEnabled,
+    });
+  }
   const installByAppKey = new Map(
     appInstallRows.map((row) => [row.appKey, row])
   );

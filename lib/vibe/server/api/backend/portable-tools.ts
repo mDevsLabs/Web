@@ -84,7 +84,15 @@ export async function executePortableTool(
         throw new Error("URL http(s) requise.");
       }
       const reponse = await safeFetchText(url, {
-        allowedContentTypes: ["html", "xml", "text/", "json"],
+        allowedContentTypes: [
+          "text/",
+          "application/xhtml+xml",
+          "application/xml",
+          "application/json",
+          "application/ld+json",
+          "application/rss+xml",
+          "application/atom+xml",
+        ],
         headers: {
           Accept: "text/html,application/xhtml+xml,application/xml;q=0.9,*/*",
           "User-Agent": "mAI-Vibe/1.0",

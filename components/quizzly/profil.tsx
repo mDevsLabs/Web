@@ -1,6 +1,6 @@
 "use client";
 
-import { Button, Input } from "@mdevs/ui";
+import { Button, Input } from "@mdevs/ui/primitives";
 import Link from "next/link";
 import { useState } from "react";
 import { CartePartageDialog } from "@/components/quizzly/carte-partage-dialog";

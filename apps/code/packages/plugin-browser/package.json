@@ -33,6 +33,10 @@
         "types": "./dist/proxy.d.ts",
         "import": "./dist/proxy.js"
       },
+      "./egress-policy": {
+        "types": "./dist/egress-policy.d.ts",
+        "import": "./dist/egress-policy.js"
+      },
       "./experimental/stream": {
         "types": "./dist/stream.d.ts",
         "import": "./dist/stream.js"
@@ -52,6 +56,7 @@
     "./workspace": "./src/workspace.ts",
     "./preview-path": "./src/preview-path.ts",
     "./proxy": "./src/proxy.ts",
+    "./egress-policy": "./src/egress-policy.ts",
     "./experimental/stream": "./src/stream.ts",
     "./experimental/tunnel-host": "./src/tunnel-host.ts"
   },

@@ -29,5 +29,12 @@ export function getCronBaseUrl(
       : `https://${vercelUrl.replace(/\/+$/, "")}`;
   }
 
+  const cfPagesUrl = env.CF_PAGES_URL?.trim();
+  if (cfPagesUrl) {
+    return cfPagesUrl.startsWith("http")
+      ? cfPagesUrl.replace(/\/+$/, "")
+      : `https://${cfPagesUrl.replace(/\/+$/, "")}`;
+  }
+
   return null;
 }

@@ -8,7 +8,7 @@ import {
   LockIcon,
   SparklesIcon,
 } from "@mdevs/icons";
-import { Spinner } from "@mdevs/ui";
+import { Spinner } from "@mdevs/ui/primitives";
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";

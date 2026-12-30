@@ -105,8 +105,23 @@ export function useMayThreadStream({
   );
 
   const abortControllerRef = useRef<AbortController | null>(null);
+  const streamEntryLockRef = useRef(false);
+  const threadRequestGenRef = useRef(0);
+  const streamingRef = useRef(false);
+  const mountedRef = useRef(true);
   const dailyOpenTriggeredRef = useRef(false);
   const initialScrollDoneRef = useRef(false);
+
+  useEffect(() => {
+    mountedRef.current = true;
+    return () => {
+      mountedRef.current = false;
+      abortControllerRef.current?.abort();
+      abortControllerRef.current = null;
+      streamEntryLockRef.current = false;
+      streamingRef.current = false;
+    };
+  }, []);
 
   const markMessageAnimated = useCallback((id: string) => {
     setAnimatedMessageIds((prev) => {
@@ -136,8 +151,12 @@ export function useMayThreadStream({
   );
 
   const loadThread = useCallback(async () => {
+    const requestGen = ++threadRequestGenRef.current;
     try {
       const res = await fetch("/api/may/thread", { cache: "no-store" });
+      if (!mountedRef.current || requestGen !== threadRequestGenRef.current) {
+        return;
+      }
       if (res.status === 401) {
         setAccessError("auth");
         return;
@@ -146,6 +165,9 @@ export function useMayThreadStream({
         const body = (await res.json().catch(() => ({}))) as {
           code?: string;
         };
+        if (!mountedRef.current || requestGen !== threadRequestGenRef.current) {
+          return;
+        }
         setAccessError(body.code === "plan_required" ? "free" : "flag");
         return;
       }
@@ -154,9 +176,22 @@ export function useMayThreadStream({
         return;
       }
       const data = (await res.json()) as MayThreadPayload;
+      if (!mountedRef.current || requestGen !== threadRequestGenRef.current) {
+        return;
+      }
       setAccessError(null);
       setThread(data);
-      setMessages(data.messages);
+      // BUG-18 : ne jamais écraser les messages optimistes / en streaming
+      // lorsqu'une lecture du fil résout pendant une génération active.
+      if (streamingRef.current) {
+        setMessages((prev) => {
+          const prevIds = new Set(prev.map((m) => m.id));
+          const missing = data.messages.filter((m) => !prevIds.has(m.id));
+          return missing.length > 0 ? [...missing, ...prev] : prev;
+        });
+      } else {
+        setMessages(data.messages);
+      }
       setHasMoreBefore(data.hasMore);
       setNextCursor(data.nextCursor);
 
@@ -164,15 +199,19 @@ export function useMayThreadStream({
         void fetch("/api/may/computer", { cache: "no-store" })
           .then((r) => (r.ok ? r.json() : null))
           .then((c: MayComputerApiResponse | null) => {
-            if (!c) return;
+            if (!c || !mountedRef.current) return;
             setComputerStatus((prev) => mergeComputerApiStatus(prev, c));
           })
           .catch(() => {});
       }
     } catch {
-      setAccessError("error");
+      if (mountedRef.current && requestGen === threadRequestGenRef.current) {
+        setAccessError("error");
+      }
     } finally {
-      setLoading(false);
+      if (mountedRef.current && requestGen === threadRequestGenRef.current) {
+        setLoading(false);
+      }
     }
   }, []);
 
@@ -206,33 +245,49 @@ export function useMayThreadStream({
   ]);
 
   const triggerDailyOpen = useCallback(async () => {
-    if (dailyOpenTriggeredRef.current) return;
+    if (dailyOpenTriggeredRef.current || streamEntryLockRef.current) return;
     dailyOpenTriggeredRef.current = true;
     const timezone =
       Intl.DateTimeFormat().resolvedOptions().timeZone || "Europe/Paris";
     const now = new Date();
     const localDate = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
 
+    // BUG-18 : contrôleur partagé pour que Stop / démontage coupent aussi le briefing.
+    const controller = new AbortController();
+    abortControllerRef.current?.abort();
+    abortControllerRef.current = controller;
+    streamEntryLockRef.current = true;
+    streamingRef.current = true;
+    let tempId: string | null = null;
+
     try {
       const res = await fetch("/api/may/open", {
         body: JSON.stringify({ localDate, timezone }),
         headers: { "Content-Type": "application/json" },
         method: "POST",
+        signal: controller.signal,
       });
-      if (!res.ok) return;
+      if (
+        !res.ok ||
+        !mountedRef.current ||
+        abortControllerRef.current !== controller
+      ) {
+        return;
+      }
 
       const contentType = res.headers.get("content-type") ?? "";
       if (contentType.includes("text/event-stream") && res.body) {
-        const tempId = `briefing-stream-${Date.now()}`;
-        markMessageAnimated(tempId);
-        setStreamingMessageId(tempId);
+        tempId = `briefing-stream-${Date.now()}`;
+        const activeTempId = tempId;
+        markMessageAnimated(activeTempId);
+        setStreamingMessageId(activeTempId);
         setMessages((prev) => [
           ...prev,
           {
             attachments: [],
             createdAt: new Date().toISOString(),
             favorited: false,
-            id: tempId,
+            id: activeTempId,
             parts: [{ text: "", type: "text" }],
             pinned: false,
             reactions: [],
@@ -245,9 +300,9 @@ export function useMayThreadStream({
         const decoder = new TextDecoder();
         let accumulated = "";
         let buffer = "";
-        while (true) {
+        while (!controller.signal.aborted && mountedRef.current) {
           const { done, value } = await reader.read();
-          if (done) break;
+          if (done || controller.signal.aborted) break;
           buffer += decoder.decode(value, { stream: true });
           const lines = buffer.split("\n");
           buffer = lines.pop() ?? "";
@@ -265,7 +320,7 @@ export function useMayThreadStream({
                 accumulated += evt.delta;
                 setMessages((prev) =>
                   prev.map((m) =>
-                    m.id === tempId
+                    m.id === activeTempId
                       ? { ...m, parts: [{ text: accumulated, type: "text" }] }
                       : m
                   )
@@ -276,18 +331,39 @@ export function useMayThreadStream({
             }
           }
         }
-        setStreamingMessageId(null);
-        await loadThread();
+        if (abortControllerRef.current === controller) {
+          streamingRef.current = false;
+          setStreamingMessageId(null);
+          await loadThread();
+        }
       } else {
         const data = (await res.json().catch(() => null)) as {
           created?: boolean;
         } | null;
-        if (data?.created) {
+        if (data?.created && abortControllerRef.current === controller) {
+          streamingRef.current = false;
           await loadThread();
         }
       }
-    } catch {
-      setStreamingMessageId(null);
+    } catch (err) {
+      if (
+        (err as Error)?.name === "AbortError" &&
+        tempId &&
+        mountedRef.current
+      ) {
+        setMessages((prev) =>
+          prev.map((m) => (m.id === tempId ? { ...m, interrupted: true } : m))
+        );
+      }
+    } finally {
+      if (abortControllerRef.current === controller) {
+        abortControllerRef.current = null;
+        streamEntryLockRef.current = false;
+        streamingRef.current = false;
+        if (mountedRef.current) {
+          setStreamingMessageId(null);
+        }
+      }
     }
   }, [loadThread, markMessageAnimated, scrollToBottom]);
 
@@ -303,6 +379,7 @@ export function useMayThreadStream({
 
   const jumpToAround = useCallback(
     async (target: { date?: string; messageId?: string }) => {
+      const requestGen = ++threadRequestGenRef.current;
       const params = new URLSearchParams();
       if (target.messageId) params.set("messageId", target.messageId);
       if (target.date) params.set("date", target.date);
@@ -310,13 +387,22 @@ export function useMayThreadStream({
         const res = await fetch(
           `/api/may/messages/around?${params.toString()}`
         );
-        if (!res.ok) return;
+        if (
+          !res.ok ||
+          !mountedRef.current ||
+          requestGen !== threadRequestGenRef.current
+        ) {
+          return;
+        }
         const data = (await res.json()) as {
           anchorMessageId: string | null;
           hasMoreBefore: boolean;
           messages: MayThreadMessage[];
         };
-        if (data.messages.length > 0) {
+        if (!mountedRef.current || requestGen !== threadRequestGenRef.current) {
+          return;
+        }
+        if (data.messages.length > 0 && !streamingRef.current) {
           setMessages(data.messages);
           setHasMoreBefore(data.hasMoreBefore);
           setNextCursor(data.messages[0]?.id ?? null);
@@ -331,7 +417,9 @@ export function useMayThreadStream({
           }
         }
       } catch {
-        toast.error("Impossible d'accéder à cet emplacement du fil.");
+        if (mountedRef.current && requestGen === threadRequestGenRef.current) {
+          toast.error("Impossible d'accéder à cet emplacement du fil.");
+        }
       }
     },
     []
@@ -409,6 +497,14 @@ export function useMayThreadStream({
       body: Record<string, unknown>,
       targetMessageId?: string
     ): Promise<"accepted" | "rejected" | "stream_error"> => {
+      // BUG-18 : garde d'entrée synchrone empêchant deux streams concurrents.
+      if (streamEntryLockRef.current) {
+        return "rejected";
+      }
+      streamEntryLockRef.current = true;
+      streamingRef.current = true;
+      threadRequestGenRef.current += 1;
+
       const controller = new AbortController();
       abortControllerRef.current = controller;
 
@@ -542,51 +638,68 @@ export function useMayThreadStream({
           }
         }
 
+        if (abortControllerRef.current === controller) {
+          streamingRef.current = false;
+        }
         await loadThread();
         requestAnimationFrame(() => scrollToBottom(true));
         return "accepted";
       } catch (error) {
         if ((error as Error)?.name === "AbortError") {
-          setMessages((prev) =>
-            prev.map((m) =>
-              m.id === assistantTempId
-                ? {
-                    ...m,
-                    interrupted: true,
-                    parts: [
-                      {
-                        text: accumulated || "Réponse interrompue.",
-                        type: "text",
-                      },
-                    ],
-                  }
-                : m
-            )
-          );
+          if (mountedRef.current) {
+            setMessages((prev) =>
+              prev.map((m) =>
+                m.id === assistantTempId
+                  ? {
+                      ...m,
+                      interrupted: true,
+                      parts: [
+                        {
+                          text: accumulated || "Réponse interrompue.",
+                          type: "text",
+                        },
+                      ],
+                    }
+                  : m
+              )
+            );
+          }
           return "accepted";
         }
-        toast.error(
-          `Une erreur réseau a interrompu la réponse de ${resolveMayDisplayName(thread?.settings?.displayName)}.`
-        );
+        if (mountedRef.current) {
+          toast.error(
+            `Une erreur réseau a interrompu la réponse de ${resolveMayDisplayName(thread?.settings?.displayName)}.`
+          );
+        }
         if (accepted) {
-          await loadThread();
+          if (abortControllerRef.current === controller) {
+            streamingRef.current = false;
+            await loadThread();
+          }
           return "stream_error";
         }
         return "rejected";
       } finally {
-        abortControllerRef.current = null;
-        setStreamingMessageId(null);
-        setLiveActivity(null);
-        setComputerStatus((prev) =>
-          prev.queuePosition
-            ? prev
-            : {
-                ...prev,
-                active: false,
-                site: null,
-                stepSummary: null,
-              }
-        );
+        // BUG-18 : ne nettoyer que si ce contrôleur est toujours le courant.
+        if (abortControllerRef.current === controller) {
+          abortControllerRef.current = null;
+          streamEntryLockRef.current = false;
+          streamingRef.current = false;
+          if (mountedRef.current) {
+            setStreamingMessageId(null);
+            setLiveActivity(null);
+            setComputerStatus((prev) =>
+              prev.queuePosition
+                ? prev
+                : {
+                    ...prev,
+                    active: false,
+                    site: null,
+                    stepSummary: null,
+                  }
+            );
+          }
+        }
       }
     },
     [
@@ -607,6 +720,9 @@ export function useMayThreadStream({
       replyTo?: MayReplyTarget | null;
       text: string;
     }) => {
+      if (streamEntryLockRef.current) {
+        return false;
+      }
       const optimisticId = `user-${Date.now()}`;
       markMessageAnimated(optimisticId);
       const replyPart: MayReplyPart | null = replyTo
@@ -660,9 +776,13 @@ export function useMayThreadStream({
 
   const handleStop = useCallback(() => {
     const hadActiveStream =
-      abortControllerRef.current !== null || streamingMessageId !== null;
+      abortControllerRef.current !== null ||
+      streamEntryLockRef.current ||
+      streamingMessageId !== null;
     abortControllerRef.current?.abort();
     abortControllerRef.current = null;
+    streamEntryLockRef.current = false;
+    streamingRef.current = false;
     setStreamingMessageId(null);
     setLiveActivity(null);
     if (

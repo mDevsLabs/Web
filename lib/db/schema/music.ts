@@ -172,3 +172,22 @@ export const musicPlayHistory = pgTable(
 );
 
 export type MusicPlayHistoryRow = InferSelectModel<typeof musicPlayHistory>;
+
+export const musicUserPreference = pgTable("MusicUserPreference", {
+  homeLayout: jsonb("homeLayout")
+    .$type<Record<string, unknown>>()
+    .notNull()
+    .default({}),
+  pinnedPlaylistIds: jsonb("pinnedPlaylistIds")
+    .$type<string[]>()
+    .notNull()
+    .default([]),
+  updatedAt: timestamp("updatedAt", { withTimezone: true })
+    .notNull()
+    .defaultNow(),
+  userId: text("userId").primaryKey().notNull(),
+});
+
+export type MusicUserPreferenceRow = InferSelectModel<
+  typeof musicUserPreference
+>;

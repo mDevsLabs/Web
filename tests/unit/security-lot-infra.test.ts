@@ -242,6 +242,7 @@ describe("S-09 — confinement loopback strict pour Aperçu Dev et routes Cron",
     process.env = {
       ...savedEnv,
       DATABASE_URL: "postgresql://postgres:postgres@127.0.0.1:5432/mai",
+      MAI_DEV_BIND_HOST: "127.0.0.1",
       MAI_DEV_PREVIEW: "true",
       NODE_ENV: "development",
     };
@@ -249,7 +250,6 @@ describe("S-09 — confinement loopback strict pour Aperçu Dev et routes Cron",
     delete process.env.CI;
     delete process.env.VERCEL;
     delete process.env.VERCEL_ENV;
-    delete process.env.MAI_DEV_BIND_HOST;
     delete process.env.MAI_DEV_PREVIEW_SECRET;
   });
 
@@ -351,6 +351,7 @@ describe("S-09 — confinement loopback strict pour Aperçu Dev et routes Cron",
 
     const envLocalBypass = {
       ALLOW_LOCAL_CRON_BYPASS: "true",
+      MAI_DEV_BIND_HOST: "127.0.0.1",
       NODE_ENV: "development",
     };
 

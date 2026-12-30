@@ -4,6 +4,7 @@ import { EyeIcon, EyeOffIcon } from "@mdevs/icons";
 import type * as React from "react";
 import { useState } from "react";
 import { Input } from "@/components/ui/input";
+import { MdevsIsland } from "@/components/ui/mdevs-island";
 import { cn } from "@/lib/utils";
 
 type PasswordInputProps = Omit<React.ComponentProps<"input">, "type"> & {
@@ -26,39 +27,41 @@ export function PasswordInput({
   const [visible, setVisible] = useState(false);
 
   return (
-    <div className={cn("relative w-full", wrapperClassName)}>
-      {native ? (
-        <input
-          {...props}
-          className={cn("pr-9", className)}
-          disabled={disabled}
-          type={visible ? "text" : "password"}
-        />
-      ) : (
-        <Input
-          {...props}
-          className={cn("pr-9", className)}
-          disabled={disabled}
-          type={visible ? "text" : "password"}
-        />
-      )}
-      <button
-        aria-label={
-          visible ? "Masquer le mot de passe" : "Afficher le mot de passe"
-        }
-        aria-pressed={visible}
-        className="absolute top-1/2 right-2.5 -translate-y-1/2 cursor-pointer rounded-md p-1 text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-ring disabled:cursor-not-allowed disabled:opacity-50"
-        disabled={disabled}
-        onClick={() => setVisible((prev) => !prev)}
-        tabIndex={-1}
-        type="button"
-      >
-        {visible ? (
-          <EyeOffIcon className="size-4" />
+    <MdevsIsland>
+      <div className={cn("relative w-full", wrapperClassName)}>
+        {native ? (
+          <input
+            {...props}
+            className={cn("md-input pr-9", className)}
+            disabled={disabled}
+            type={visible ? "text" : "password"}
+          />
         ) : (
-          <EyeIcon className="size-4" />
+          <Input
+            {...props}
+            className={cn("pr-9", className)}
+            disabled={disabled}
+            type={visible ? "text" : "password"}
+          />
         )}
-      </button>
-    </div>
+        <button
+          aria-label={
+            visible ? "Masquer le mot de passe" : "Afficher le mot de passe"
+          }
+          aria-pressed={visible}
+          className="absolute top-1/2 right-2.5 -translate-y-1/2 cursor-pointer rounded-md p-1 text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-ring disabled:cursor-not-allowed disabled:opacity-50"
+          disabled={disabled}
+          onClick={() => setVisible((prev) => !prev)}
+          tabIndex={-1}
+          type="button"
+        >
+          {visible ? (
+            <EyeOffIcon className="size-4" />
+          ) : (
+            <EyeIcon className="size-4" />
+          )}
+        </button>
+      </div>
+    </MdevsIsland>
   );
 }

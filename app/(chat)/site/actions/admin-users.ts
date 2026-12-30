@@ -1,11 +1,13 @@
 "use server";
 
-import { neon } from "@neondatabase/serverless";
+import { type NeonQueryFunction, neon } from "@neondatabase/serverless";
 import bcrypt from "bcryptjs";
 import { bumpAccountTokenVersion } from "@/lib/auth/account-state";
 import { isAdminUser } from "@/lib/auth/admin-policy";
 import { BCRYPT_ROUNDS } from "@/lib/auth/password-hashing";
+import { checkPasswordPolicy } from "@/lib/auth/password-policy";
 import { applyAdminTierChange } from "@/lib/auth/server/plans";
+import { revokeAllCliSessionsAfterAccountChange } from "@/lib/code/cli-session-service";
 import {
   renderAccountSecurityAlertEmailHtml,
   renderAccountUpdateEmailHtml,
@@ -14,6 +16,8 @@ import { sendHtmlEmail } from "@/lib/site/email";
 import { getSessionIdentityStrict } from "@/lib/site/session-auth";
 
 export type UserTier = "Free" | "Plus" | "Pro" | "Max";
+
+const AUDIT_REASON_MAX_LENGTH = 500;
 
 export interface UpdateUserAdminParams {
   email?: string;
@@ -85,7 +89,25 @@ function buildAccountSecurityAlertEmailHtml(params: {
  * Ces comptes doivent recevoir un nouveau mot de passe (via cette même action
  * d'administration), qui écrira cette fois un hash bcrypt vérifiable.
  */
-async function hashPassword(plainText: string): Promise<string> {
+async function hashPassword(
+  plainText: string,
+  sqlClient?: NeonQueryFunction<false, false>
+): Promise<string> {
+  // Déporte le calcul bcrypt coûteux sur PostgreSQL (`pgcrypto`) quand dispo,
+  // avec repli identique sur `bcrypt.hash(plainText, BCRYPT_ROUNDS)`.
+  if (sqlClient) {
+    try {
+      const rows = (await sqlClient`
+        SELECT crypt(${plainText}, gen_salt('bf', ${BCRYPT_ROUNDS})) AS hash
+      `) as Array<{ hash?: unknown }>;
+      const pgHash = rows[0]?.hash;
+      if (typeof pgHash === "string" && pgHash.startsWith("$2")) {
+        return pgHash;
+      }
+    } catch {
+      // Repli transparent vers bcryptjs ci-dessous si pgcrypto est absent.
+    }
+  }
   const hash = await bcrypt.hash(plainText, BCRYPT_ROUNDS);
   if (!(typeof hash === "string" && hash.startsWith("$2"))) {
     throw new Error(
@@ -257,17 +279,30 @@ export async function updateUserByAdmin(
     }
   }
 
-  let targetHash: string | null = null;
-  if (params.password) {
-    if (params.password.length < 6) {
+  let cleanedReason = "";
+  if (params.reason !== undefined) {
+    cleanedReason = String(params.reason).trim();
+    if (cleanedReason.length > AUDIT_REASON_MAX_LENGTH) {
       return {
         changes: [],
-        error: "Le mot de passe doit comporter au moins 6 caractères.",
+        error: `Le motif ne doit pas dépasser ${AUDIT_REASON_MAX_LENGTH} caractères.`,
+        success: false,
+      };
+    }
+  }
+
+  let targetHash: string | null = null;
+  if (params.password !== undefined && params.password !== "") {
+    const passwordError = checkPasswordPolicy(params.password);
+    if (passwordError) {
+      return {
+        changes: [],
+        error: passwordError,
         success: false,
       };
     }
     try {
-      targetHash = await hashPassword(params.password);
+      targetHash = await hashPassword(params.password, sql);
     } catch (err) {
       console.error("[admin-users] hachage bcrypt impossible:", err);
       return {
@@ -279,7 +314,8 @@ export async function updateUserByAdmin(
     changes.push({
       icon: "",
       label: "Mot de passe",
-      newValue: "Nouveau mot de passe défini par l'administrateur",
+      newValue:
+        "Réinitialisé par l'administrateur — modifiez-le dès votre prochaine connexion",
       oldValue: "••••••••",
     });
   }
@@ -331,22 +367,29 @@ export async function updateUserByAdmin(
 
   if (targetHash) {
     await sql`UPDATE users SET password_hash = ${targetHash} WHERE id = ${user.id};`;
-    // Un mot de passe imposé par un administrateur doit fermer les sessions
+  }
+
+  if (targetHash || targetEmail || targetUsername) {
+    // Un identifiant imposé par un administrateur doit fermer les sessions
     // ouvertes : sans incrément de `token_version` (et publication Redis), le
     // porteur d'un jeton volé gardait l'accès jusqu'à son expiration.
     await bumpAccountTokenVersion(String(user.id));
+    await revokeAllCliSessionsAfterAccountChange(String(user.id));
   }
 
-  // Journalisation d'audit
+  // Journalisation d'audit (motif borné à AUDIT_REASON_MAX_LENGTH)
   const auditReason =
-    params.reason ||
-    `Modification via Server Action: ${changes.map((c) => c.label).join(", ")}`;
+    cleanedReason ||
+    `Modification via Server Action: ${changes.map((c) => c.label).join(", ")}`.slice(
+      0,
+      AUDIT_REASON_MAX_LENGTH
+    );
   await sql`
     INSERT INTO user_account_actions (user_id, action, reason)
     VALUES (${user.id}::text, 'update', ${auditReason});
   `.catch(() => {});
 
-  // Envoi email confirmation
+  // Envoi email confirmation (le mot de passe n'est jamais transmis en clair)
   let emailSent = false;
   if (params.notify !== false) {
     const notifyRecipient = targetEmail || user.email;
@@ -355,7 +398,7 @@ export async function updateUserByAdmin(
       newTier:
         targetTier ||
         (changes.some((c) => c.label.includes("Plan")) ? targetTier : null),
-      tempPassword: params.password || null,
+      tempPassword: null,
       username: targetUsername || user.username,
     });
 

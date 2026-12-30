@@ -117,7 +117,7 @@ export async function GET(request: Request) {
       memories,
     });
   } catch (e) {
-    console.error("GET memory error", e);
+    console.error("Erreur GET mémoire", e);
     return new ChatbotError("bad_request:database").toResponse();
   }
 }
@@ -187,7 +187,7 @@ export async function POST(request: Request) {
     }
     return Response.json({ memory: outcome.memory });
   } catch (e) {
-    console.error("POST memory error", e);
+    console.error("Erreur POST mémoire", e);
     if (e instanceof z.ZodError) {
       return new ChatbotError("bad_request:api", e.message).toResponse();
     }
@@ -227,7 +227,7 @@ export async function DELETE(request: Request) {
     }
     return Response.json({ success: true });
   } catch (e) {
-    console.error("DELETE memory error", e);
+    console.error("Erreur DELETE mémoire", e);
     return new ChatbotError("bad_request:database").toResponse();
   }
 }
@@ -261,7 +261,7 @@ export async function PATCH(request: Request) {
     }
     return Response.json({ memory: updated });
   } catch (e) {
-    console.error("PATCH memory error", e);
+    console.error("Erreur PATCH mémoire", e);
     if (e instanceof z.ZodError) {
       return new ChatbotError("bad_request:api", e.message).toResponse();
     }

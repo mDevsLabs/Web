@@ -1,10 +1,11 @@
-import nodemailer from "nodemailer";
 import { logError, logInfo, logWarn } from "@/lib/api/error-response";
+import { isLocalDevFallbackAllowed } from "@/lib/auth/jwt-secret";
 import {
   renderSupportTicketCreatedEmailContent,
   renderSupportTicketUpdateEmailContent,
   renderVerificationEmailContent,
 } from "@/lib/email/templates";
+import { isCloudflareRuntime } from "@/lib/runtime/platform";
 
 /**
  * Masque une adresse e-mail pour la journalisation.
@@ -50,7 +51,21 @@ export async function sendVerificationEmail(
     extraInfo,
   });
 
-  return await sendHtmlEmail(email, subject, html);
+  const sent = await sendHtmlEmail(email, subject, html);
+  // En développement local uniquement, lorsqu'aucun transport e-mail n'est
+  // configuré, afficher l'OTP de connexion/inscription sur la console serveur
+  // (jamais pour le PIN, jamais en production, jamais l'adresse complète).
+  if (
+    !sent &&
+    code &&
+    (action === "login" || action === "register") &&
+    isLocalDevFallbackAllowed()
+  ) {
+    console.warn(
+      `[dev-auth] Aucun transport e-mail configuré — code OTP (${action}) pour ${maskedEmail} : ${code}`
+    );
+  }
+  return sent;
 }
 
 export async function sendHtmlEmail(
@@ -119,7 +134,14 @@ export async function sendHtmlEmail(
   const gmailAppPass = getEnv("GMAIL_APP_PASSWORD");
 
   if (gmailUser && gmailAppPass) {
+    if (isCloudflareRuntime()) {
+      logWarn(
+        "Transport SMTP nodemailer indisponible sur Cloudflare Workers : configurez GOOGLE_SCRIPTS_URL / GOOGLE_SCRIPTS_SECRET."
+      );
+      return false;
+    }
     try {
+      const { default: nodemailer } = await import("nodemailer");
       const transporter = nodemailer.createTransport({
         auth: {
           pass: gmailAppPass,

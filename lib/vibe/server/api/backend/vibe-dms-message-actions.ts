@@ -7,7 +7,7 @@ import { fetchOpenRouter } from "./openrouter-fetch";
  * ============================================================================
  * VIBE SOCIAL PLATFORM — DMs : ACTIONS MESSAGE (vibe-dms-message-actions.ts)
  * Épinglage, recherche dans la conversation, marquage non lu, réactions emoji
- * et suggestion de réponse mAI. Scindé de vibe-dms.ts (limite Val Town).
+ * et suggestion de réponse mAI. Scindé de vibe-dms.ts (découpage modulaire historique).
  * ============================================================================
  */
 

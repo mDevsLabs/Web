@@ -14,16 +14,8 @@ import { useEvent } from "../../context/event"
 import { editorSelectionKey, useEditorContext } from "../../context/editor"
 import { useExit } from "../../context/exit"
 import { getSlashAliases } from "../../util/slash-aliases"
-import { createStore, produce, unwrap } from "solid-js/store"
-import {
-  emptyPrompt,
-  keepPromptMedia,
-  usePromptHistory,
-  type ChipData,
-  type PromptFile,
-  type PromptInfo,
-  type PromptPartRef,
-} from "../../prompt/history"
+import { createStore, unwrap } from "solid-js/store"
+import { emptyPrompt, usePromptHistory, type PromptInfo, type PromptPartRef } from "../../prompt/history"
 import {
   appendToSessionPrompt,
   forgetRestoredSessionPrompt,
@@ -48,7 +40,6 @@ import { createFadeIn } from "../../util/signal"
 import { useConfig, useCursorStyle, useNewDesigns } from "../../config"
 import { useRichMedia } from "../../config/flag"
 import { usePromptMove } from "./move"
-import { readKeptAttachments, videoFilePath } from "./local-attachment"
 import { useMedia } from "../../context/media"
 import { mediaKind, mediaMime, type MediaItem } from "../media/model"
 import { keepMediaItems } from "../media/strip"
@@ -59,7 +50,7 @@ import { Keymap } from "../../context/keymap"
 import { useInteractivity } from "../../context/interactivity"
 import { abbreviateHome } from "../../runtime"
 import type { SessionInbox } from "@mdevs/mai-schema/session-inbox"
-import { deduplicatePromptImages, preserveMentionlessPromptAttachments } from "../../prompt/attachment"
+import { deduplicatePromptImages } from "../../prompt/attachment"
 import { DialogImagePreview } from "../dialog-image-preview"
 import { useDirectoryRecents } from "../../prompt/directory-recents"
 import { useWorkingDirectoryActions } from "../../ui/working-directory-actions"
@@ -75,6 +66,7 @@ import {
   type PromptRef,
 } from "./prompt-helpers"
 import { createPromptCommands, registerPromptStashAndKeymaps, type PromptRefs } from "./prompt-commands"
+import { createPromptExtmarks } from "./prompt-extmarks"
 import { createPromptSubmitAndPaste } from "./prompt-submit"
 import { PromptView } from "./prompt-view"
 
@@ -385,6 +377,19 @@ export function Prompt(props: PromptProps) {
     ),
   )
 
+  const { restoreExtmarksFromPrompt, syncExtmarksWithPromptParts } = createPromptExtmarks({
+    refs,
+    setStore,
+    statePath: paths.state,
+    localServer: terminalEnvironment.localServer,
+    styleIds: {
+      file: fileStyleId,
+      agent: agentStyleId,
+      skill: skillStyleId,
+      paste: pasteStyleId,
+    },
+  })
+
   const promptCommands = createPromptCommands({
     props,
     refs,
@@ -559,183 +564,6 @@ export function Prompt(props: PromptProps) {
     }
   })
 
-  function restoreExtmarksFromPrompt(prompt: PromptInfo) {
-    refs.input.extmarks.clear()
-    setStore("extmarkToPart", new Map())
-
-    const parts = [
-      ...(prompt.files ?? []).map((part, index) => ({
-        mention: part.mention,
-        ref: { type: "file" as const, index },
-        styleId: fileStyleId,
-        data: { file: unwrap(part) },
-      })),
-      ...(prompt.agents ?? []).map((part, index) => ({
-        mention: part.mention,
-        ref: { type: "agent" as const, index },
-        styleId: agentStyleId,
-        data: { agent: unwrap(part) },
-      })),
-      ...(prompt.skills ?? []).map((part, index) => ({
-        mention: part.mention,
-        ref: { type: "skill" as const, index },
-        styleId: skillStyleId,
-        data: { skill: unwrap(part) },
-      })),
-      ...prompt.pasted.map((part, index) => ({
-        mention: part.source,
-        ref: { type: "pasted" as const, index },
-        styleId: pasteStyleId,
-        data: { pasted: part.text, label: part.source.text },
-      })),
-    ]
-
-    parts.forEach(({ mention, ref, styleId, data }) => {
-      if (mention?.text) {
-        const extmarkId = refs.input.extmarks.create({
-          start: mention.start,
-          end: mention.end,
-          virtual: true,
-          styleId,
-          typeId: refs.promptPartTypeId,
-          data,
-        })
-        setStore("extmarkToPart", (map: Map<number, PromptPartRef>) => {
-          const newMap = new Map(map)
-          newMap.set(extmarkId, ref)
-          return newMap
-        })
-      }
-    })
-    localizeVideos(prompt)
-    keepPromptMedia(prompt, paths.state)
-    readKeptImages(prompt)
-  }
-
-  // A kept image goes back to its bytes, as pasted, so its preview and deduplication see it again. Its path names its
-  // content, so the bytes go to the files of that path in whatever prompt the composer holds once they are read.
-  function readKeptImages(prompt: PromptInfo) {
-    const images = (prompt.files ?? []).filter(
-      (file) => file.uri.startsWith("file:") && file.path && Bun.file(file.path).type.startsWith("image/"),
-    )
-    if (images.length === 0) return
-    void readKeptAttachments(images, true, undefined).then((read) => {
-      const bytes = new Map(read.files.map((file) => [file.path, file.uri]))
-      setStore("prompt", "files", (files) =>
-        files?.map((file) => {
-          const uri = file.uri.startsWith("file:") ? bytes.get(file.path) : undefined
-          return uri ? { ...file, uri } : file
-        }),
-      )
-    })
-  }
-
-  // A local server's unmentioned `file://` video, such as one an undo restored, gets its path at once, so history and the
-  // stash keep the file and sending reads it again and notices when it is gone. An `@` mention keeps the server's read,
-  // as an `@` image does.
-  function localizeVideos(prompt: PromptInfo) {
-    if (terminalEnvironment.localServer !== true) return
-    const local = (file: PromptFile) =>
-      file.path || file.mention?.text.startsWith("@") ? undefined : videoFilePath(file.uri)
-    if (!prompt.files?.some(local)) return
-    // A new array, so the entry the prompt came from is left as it was.
-    setStore("prompt", "files", (files) =>
-      files?.map((file) => {
-        const value = local(file)
-        return value ? { ...file, path: value } : file
-      }),
-    )
-  }
-
-  // Undo restores a deleted chip's mark, with its data, after its part left the prompt.
-  function rebindChip(prompt: PromptInfo, data: ChipData | undefined): PromptPartRef | undefined {
-    const copy = <T extends { mention?: object }>(part: T) => ({
-      ...part,
-      mention: part.mention && { ...part.mention },
-    })
-    // A second chip for an attached file moves the first part's mention instead of adding one.
-    if (data?.file && !prompt.files?.some((file) => file.uri === data.file?.uri))
-      return { type: "file", index: (prompt.files ??= []).push(copy(data.file)) - 1 }
-    if (data?.agent) return { type: "agent", index: (prompt.agents ??= []).push(copy(data.agent)) - 1 }
-    if (data?.skill) return { type: "skill", index: (prompt.skills ??= []).push(copy(data.skill)) - 1 }
-  }
-
-  function syncExtmarksWithPromptParts() {
-    const allExtmarks = refs.input.extmarks.getAllForTypeId(refs.promptPartTypeId)
-    setStore(
-      produce((draft) => {
-        const newMap = new Map<number, PromptPartRef>()
-        const fileExtmarks = new Map<number, NonNullable<PromptInfo["files"]>[number]>()
-        const files: NonNullable<PromptInfo["files"]> = []
-        const agents: NonNullable<PromptInfo["agents"]> = []
-        const skills: NonNullable<PromptInfo["skills"]> = []
-        const pasted: PromptInfo["pasted"] = []
-
-        for (const extmark of allExtmarks) {
-          // Undo restores the extmark after its entry in the live prompt has been removed.
-          if (typeof extmark.data?.pasted === "string" && typeof extmark.data?.label === "string") {
-            if (refs.input.getTextRange(extmark.start, extmark.end) !== extmark.data.label) {
-              refs.input.extmarks.delete(extmark.id)
-              continue
-            }
-            newMap.set(extmark.id, { type: "pasted", index: pasted.length })
-            pasted.push({
-              text: extmark.data.pasted,
-              source: { start: extmark.start, end: extmark.end, text: extmark.data.label },
-            })
-            continue
-          }
-          const ref = draft.extmarkToPart.get(extmark.id) ?? rebindChip(draft.prompt, extmark.data)
-          if (!ref) continue
-          if (ref.type === "file") {
-            const part = draft.prompt.files?.[ref.index]
-            if (!part?.mention) continue
-            part.mention.start = extmark.start
-            part.mention.end = extmark.end
-            files.push(part)
-            fileExtmarks.set(extmark.id, part)
-            continue
-          }
-          if (ref.type === "agent") {
-            const part = draft.prompt.agents?.[ref.index]
-            if (!part?.mention) continue
-            part.mention.start = extmark.start
-            part.mention.end = extmark.end
-            const index = agents.length
-            agents.push(part)
-            newMap.set(extmark.id, { type: "agent", index })
-            continue
-          }
-          if (ref.type === "skill") {
-            const part = draft.prompt.skills?.[ref.index]
-            if (!part?.mention) continue
-            part.mention.start = extmark.start
-            part.mention.end = extmark.end
-            const index = skills.length
-            skills.push(part)
-            newMap.set(extmark.id, { type: "skill", index })
-          }
-        }
-
-        const nextFiles = preserveMentionlessPromptAttachments(draft.prompt.files, files)
-        const fileIndices = new Map(nextFiles.map((file, index) => [file, index]))
-        for (const [extmark, file] of fileExtmarks) {
-          const index = fileIndices.get(file)
-          if (index !== undefined) newMap.set(extmark, { type: "file", index })
-        }
-
-        // Each content change syncs; replace a list only when its parts changed, so typing notifies no reader.
-        const same = <T,>(next: T[], prev: T[] | undefined) =>
-          next.length === (prev?.length ?? 0) && next.every((part, index) => part === prev?.[index])
-        draft.extmarkToPart = newMap
-        if (!same(nextFiles, draft.prompt.files)) draft.prompt.files = nextFiles
-        if (!same(agents, draft.prompt.agents)) draft.prompt.agents = agents
-        if (!same(skills, draft.prompt.skills)) draft.prompt.skills = skills
-        if (!same(pasted, draft.prompt.pasted)) draft.prompt.pasted = pasted
-      }),
-    )
-  }
-
   function restoreStash(prompt: PromptInfo) {
     ref.set(prompt)
     setStore("mode", prompt.mode ?? "normal")
@@ -840,21 +668,21 @@ export function Prompt(props: PromptProps) {
       const failed = error && locationKey(error.location) === locationKey(location)
       if (loading && !failed) return previous
 
-      const agent = local.agent.current()
-      const model = local.model.parsed()
+      const agent = local.agent.current(props.sessionID)
+      const model = local.model.parsed(props.sessionID)
       return {
         agentLabel: agent ? agent.name || (agent.id === "build" ? "Agent" : Locale.titlecase(agent.id)) : undefined,
         agentColor: agent ? local.agent.color(agent.id) : undefined,
         modelLabel: model.model,
         providerLabel: model.provider,
-        variant: local.model.variant.current(),
+        variant: local.model.variant.current(props.sessionID),
       }
     },
     {
       agentLabel: undefined,
       agentColor: undefined,
-      modelLabel: local.model.parsed().model,
-      providerLabel: local.model.parsed().provider,
+      modelLabel: local.model.parsed(props.sessionID).model,
+      providerLabel: local.model.parsed(props.sessionID).provider,
       variant: undefined,
     },
   )
@@ -862,11 +690,11 @@ export function Prompt(props: PromptProps) {
   // models, so only a model it serves loads them.
   const limits = useUsageLimits()
   createEffect(() => {
-    const selected = local.model.current()
+    const selected = local.model.current(props.sessionID)
     if (selected && limits.served(selected.providerID) && limits.info() === undefined) limits.load()
   })
   const limit = createMemo(() => {
-    const selected = local.model.current()
+    const selected = local.model.current(props.sessionID)
     const model = limits
       .models()
       .find((item) => item.providerID === selected?.providerID && item.id === selected?.modelID)
@@ -877,9 +705,11 @@ export function Prompt(props: PromptProps) {
     if (store.mode === "shell")
       // The new designs' interactive color matches the first agent's, so shell takes the second categorical color.
       return newDesigns() ? (theme.categorical[1] ?? theme.categorical[0])[400] : theme.text.action.primary.selected
-    return promptDisplay().agentColor ?? theme.border.base
+    return props.accent ?? promptDisplay().agentColor ?? theme.border.base
   })
-  const agentLabel = createMemo(() => (store.mode === "shell" ? "Shell" : promptDisplay().agentLabel))
+  const agentLabel = createMemo(() =>
+    store.mode === "shell" ? "Shell" : (props.agentLabel ?? promptDisplay().agentLabel),
+  )
   const animateMetadata = !revealedPromptMetadata.has(local)
   const metadataAnimationsEnabled = () => animationsEnabled() && animateMetadata
   const agentMetaAlpha = createFadeIn(() => !!agentLabel(), metadataAnimationsEnabled)
@@ -895,10 +725,11 @@ export function Prompt(props: PromptProps) {
     if (agentLabel()) revealedPromptMetadata.add(local)
   })
   const borderHighlight = createMemo(() => tint(theme.border.base, highlight(), agentMetaAlpha()))
+  const paneWidth = () => props.width ?? dimensions().width
   const footerInput = () => ({
     sessionID: props.sessionID,
     mode: store.mode,
-    showDetails: store.interrupt === 0 || dimensions().width >= 80,
+    showDetails: !props.compact && (store.interrupt === 0 || paneWidth() >= 80),
   })
 
   const placeholderText = createMemo(() => {
@@ -910,14 +741,17 @@ export function Prompt(props: PromptProps) {
       if (isChat()) {
         return "Posez une question… (/ commandes, sans accès aux fichiers locaux)"
       }
+      if (props.placeholder) return props.placeholder
       if (!list().length) return undefined
       return `Demandez n'importe quoi… « ${list()[store.placeholder % list().length]} »`
     })()
     if (!value) return undefined
-    const width = dimensions().width < 44 ? dimensions().width - 5 : Math.min(75, dimensions().width - 4) - 5
+    const available = paneWidth()
+    const width = available < 44 ? available - 5 : Math.min(75, available - 4) - 5
     return Locale.takeWidth(value, Math.max(1, width)).trimEnd()
   })
   const footerLocation = createMemo(() => {
+    if (props.compact) return
     if (!props.sessionID) {
       // No session yet: show where the next session will be created.
       return currentLocation.ref ?? data.location.default()
@@ -978,6 +812,7 @@ export function Prompt(props: PromptProps) {
       disabled={disabled}
       muted={muted}
       dimensions={dimensions}
+      paneWidth={paneWidth}
       theme={theme}
       newDesigns={newDesigns}
       syntax={syntax}

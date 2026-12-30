@@ -485,6 +485,14 @@
   border-color: #2a2a30;
 }
 
+.site-root.dark .border-zinc-200\/80:not([class*="dark:border-"]) {
+  border-color: rgba(42, 42, 48, 0.85);
+}
+
+.site-root.dark .border-zinc-200\/60:not([class*="dark:border-"]) {
+  border-color: rgba(42, 42, 48, 0.65);
+}
+
 .site-root.dark .border-zinc-300:not([class*="dark:border-"]) {
   border-color: #3f3f46;
 }
@@ -874,25 +882,25 @@
 
 .site-root.dark .prose {
   --tw-prose-body: #d4d4d8;
-  --tw-prose-headings: #f4f4f5;
+  --tw-prose-headings: #fafafa;
   --tw-prose-lead: #d4d4d8;
-  --tw-prose-links: #c084fc;
-  --tw-prose-bold: #f4f4f5;
+  --tw-prose-links: #fafafa;
+  --tw-prose-bold: #fafafa;
   --tw-prose-counters: #a1a1aa;
-  --tw-prose-bullets: #52525b;
+  --tw-prose-bullets: #71717a;
   --tw-prose-hr: #2a2a30;
   --tw-prose-quotes: #e4e4e7;
-  --tw-prose-quote-borders: rgba(168, 85, 247, 0.4);
+  --tw-prose-quote-borders: rgba(255, 255, 255, 0.25);
   --tw-prose-captions: #a1a1aa;
-  --tw-prose-code: #e9d5ff;
+  --tw-prose-code: #fafafa;
   --tw-prose-pre-code: #e4e4e7;
-  --tw-prose-pre-bg: #18181b;
-  --tw-prose-th-borders: #2a2a30;
-  --tw-prose-td-borders: #2a2a30;
+  --tw-prose-pre-bg: #141418;
+  --tw-prose-th-borders: #32323a;
+  --tw-prose-td-borders: #26262d;
 }
 
 .site-root.dark .prose :is(h1, h2, h3, h4, h5, h6) {
-  color: #f4f4f5;
+  color: #fafafa;
 }
 
 .site-root.dark .prose p, .site-root.dark .prose li, .site-root.dark .prose em {
@@ -900,22 +908,45 @@
 }
 
 .site-root.dark .prose strong {
-  color: #f4f4f5;
+  color: #fafafa;
 }
 
 .site-root.dark .prose a {
-  color: #c084fc;
+  color: #fafafa;
+  text-decoration-color: rgba(255, 255, 255, 0.35);
+}
+
+.site-root.dark .prose a:hover {
+  text-decoration-color: #fafafa;
 }
 
 .site-root.dark .prose code {
-  color: #e9d5ff;
-  background-color: rgba(168, 85, 247, 0.16);
+  color: #f4f4f5;
+  background-color: rgba(255, 255, 255, 0.09);
+}
+
+.site-root.dark .prose pre code {
+  background-color: transparent;
 }
 
 .site-root.dark .prose blockquote {
+  color: #e4e4e7;
+  background-color: #141418;
+  border-left-color: rgba(255, 255, 255, 0.3);
+}
+
+.site-root.dark .prose th {
+  color: #fafafa;
+  background-color: rgba(255, 255, 255, 0.05);
+}
+
+.site-root.dark .prose td {
   color: #d4d4d8;
-  background-color: #131316;
-  border-left-color: rgba(168, 85, 247, 0.45);
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+.site-root.dark .prose hr {
+  border-color: rgba(255, 255, 255, 0.1);
 }
 
 .site-root {
@@ -954,7 +985,7 @@
   background-color: #fafafa;
   color: #0f172a;
   font-family: var(--font-sans);
-  overflow-x: hidden;
+  overflow-x: clip;
   /* Ressenti tactile natif : supprime le flash de surbrillance au tap */
   -webkit-tap-highlight-color: transparent;
   -webkit-text-size-adjust: 100%;
@@ -1652,6 +1683,10 @@
   }
   .site-root a, .site-root button, .site-root [role="button"], .site-root summary, .site-root label {
     touch-action: manipulation;
+  }
+  .site-root input[type="search"]::-webkit-search-decoration, .site-root input[type="search"]::-webkit-search-cancel-button, .site-root input[type="search"]::-webkit-search-results-button, .site-root input[type="search"]::-webkit-search-results-decoration {
+    -webkit-appearance: none;
+    appearance: none;
   }
   .site-root .glass {
   background-color: var(--glass-bg, rgba(255, 255, 255, 0.95));

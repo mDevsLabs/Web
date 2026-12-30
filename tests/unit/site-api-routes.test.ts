@@ -8,19 +8,15 @@ describe("Routes API Site (SITE_API_ROUTES)", () => {
     expect(SITE_API_ROUTES.authLogout).toBe("/api/site/v1/auth/logout");
     expect(SITE_API_ROUTES.status).toBe("/api/site/v1/status");
     expect(SITE_API_ROUTES.supportUpload).toBe("/api/site/support/upload");
-    expect(SITE_API_ROUTES.githubActivity()).toBe("/api/site/github/activity");
-    expect(SITE_API_ROUTES.githubActivity("owner/repo")).toBe(
-      "/api/site/github/activity?repo=owner%2Frepo"
-    );
-    expect(SITE_API_ROUTES.githubReleases("owner/repo", true)).toBe(
-      "/api/site/github/releases?repo=owner%2Frepo&pre=true"
-    );
-    expect(SITE_API_ROUTES.githubStats("owner/repo")).toBe(
-      "/api/site/github/stats?repo=owner%2Frepo"
+    expect(SITE_API_ROUTES.githubReleasesCatalog("owner/repo")).toBe(
+      "/api/site/github/releases?repo=owner%2Frepo&mode=catalog"
     );
 
     const record = SITE_API_ROUTES as Record<string, unknown>;
     expect(record.devices).toBeUndefined();
+    expect(record.githubActivity).toBeUndefined();
+    expect(record.githubReleases).toBeUndefined();
+    expect(record.githubStats).toBeUndefined();
     expect(record.device).toBeUndefined();
     expect(record.devicesOthers).toBeUndefined();
     expect(record.accountSettings).toBeUndefined();

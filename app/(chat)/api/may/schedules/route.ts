@@ -7,13 +7,20 @@ import {
 } from "@/lib/api/error-response";
 import { requireMayAccess } from "@/lib/may/access";
 import { createMaySchedule, listMaySchedules } from "@/lib/may/tasks";
+import {
+  HOURLY_ONLY_ERROR_MESSAGE,
+  isFullHourDate,
+} from "@/lib/planning/hourly-policy";
 
 const createSchema = z.object({
   dayOfMonth: z.number().int().min(1).max(31).nullable().optional(),
   hour: z.number().int().min(0).max(23).default(9),
   instructions: z.string().trim().min(1).max(4000),
   kind: z.enum(["reminder", "watch", "background_task"]).default("watch"),
-  minute: z.number().int().min(0).max(59).default(0),
+  minute: z
+    .literal(0, { message: HOURLY_ONLY_ERROR_MESSAGE })
+    .optional()
+    .default(0),
   notifyUrgent: z.boolean().optional().default(false),
   recurrence: z
     .enum(["once", "hourly", "daily", "weekly", "monthly"])
@@ -65,15 +72,21 @@ export async function POST(request: Request) {
         message: zodIssuesMessage(parsed.error),
       });
     }
+    const runAtDate = parsed.data.runAt ? new Date(parsed.data.runAt) : null;
+    if (runAtDate && !isFullHourDate(runAtDate, parsed.data.timezone)) {
+      return errorResponse("invalid_request", {
+        message: HOURLY_ONLY_ERROR_MESSAGE,
+      });
+    }
     const created = await createMaySchedule({
       dayOfMonth: parsed.data.dayOfMonth ?? null,
       hour: parsed.data.hour,
       instructions: parsed.data.instructions,
       kind: parsed.data.kind,
-      minute: parsed.data.minute,
+      minute: 0,
       notifyUrgent: parsed.data.notifyUrgent,
       recurrence: parsed.data.recurrence,
-      runAt: parsed.data.runAt ? new Date(parsed.data.runAt) : null,
+      runAt: runAtDate,
       timezone: parsed.data.timezone,
       title: parsed.data.title,
       userId: access.context.userId,

@@ -6,7 +6,10 @@ import { setLastLoginMethodCookie } from "@/lib/auth/oauth/last-method.server";
 import { linkOAuthAccount } from "@/lib/auth/oauth/repository";
 import {
   consumePendingOAuthTotpLink,
+  LOGIN_VERIFY_COOKIE,
+  OTP_CHALLENGE_COOKIE,
   TOTP_CHALLENGE_COOKIE,
+  verifyLoginVerifyChallengeToken,
   verifyTotpChallengeToken,
 } from "@/lib/auth/otp-challenge";
 import { completeTotpLoginSession } from "@/lib/auth/server-auth";
@@ -32,8 +35,11 @@ export async function POST(request: Request) {
   }
 
   const cookieStore = await cookies();
-  const rawChallenge = cookieStore.get(TOTP_CHALLENGE_COOKIE)?.value;
-  const challenge = await verifyTotpChallengeToken(rawChallenge);
+  const rawTotpChallenge = cookieStore.get(TOTP_CHALLENGE_COOKIE)?.value;
+  const rawLoginVerifyChallenge = cookieStore.get(LOGIN_VERIFY_COOKIE)?.value;
+  const challenge =
+    (await verifyTotpChallengeToken(rawTotpChallenge)) ??
+    (await verifyLoginVerifyChallengeToken(rawLoginVerifyChallenge));
   if (!challenge) {
     return errorResponse("invalid_credentials", {
       message: GENERIC_CHALLENGE_ERROR,
@@ -101,7 +107,7 @@ export async function POST(request: Request) {
 
   // R-02b : si le challenge porte une liaison OAuth différée par e-mail vérifié,
   // consommer et lier UNIQUEMENT après validation réussie du code TOTP.
-  if (challenge.hasPendingOAuthLink) {
+  if ("hasPendingOAuthLink" in challenge && challenge.hasPendingOAuthLink) {
     const pendingLink = challenge.jti
       ? await consumePendingOAuthTotpLink({
           jti: challenge.jti,
@@ -111,6 +117,8 @@ export async function POST(request: Request) {
     if (!pendingLink) {
       try {
         cookieStore.delete(TOTP_CHALLENGE_COOKIE);
+        cookieStore.delete(LOGIN_VERIFY_COOKIE);
+        cookieStore.delete(OTP_CHALLENGE_COOKIE);
       } catch {
         // Contexte de test sans écriture cookies.
       }
@@ -130,6 +138,8 @@ export async function POST(request: Request) {
     if (!linked.ok) {
       try {
         cookieStore.delete(TOTP_CHALLENGE_COOKIE);
+        cookieStore.delete(LOGIN_VERIFY_COOKIE);
+        cookieStore.delete(OTP_CHALLENGE_COOKIE);
       } catch {
         // Contexte de test sans écriture cookies.
       }
@@ -157,6 +167,8 @@ export async function POST(request: Request) {
   await setLastLoginMethodCookie(challenge.loginMethod ?? "email");
   try {
     cookieStore.delete(TOTP_CHALLENGE_COOKIE);
+    cookieStore.delete(LOGIN_VERIFY_COOKIE);
+    cookieStore.delete(OTP_CHALLENGE_COOKIE);
   } catch {
     // Contexte de test sans écriture cookies.
   }

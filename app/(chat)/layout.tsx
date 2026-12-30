@@ -1,3 +1,4 @@
+import "katex/dist/katex.min.css";
 import { cookies } from "next/headers";
 import { connection } from "next/server";
 import { Suspense } from "react";

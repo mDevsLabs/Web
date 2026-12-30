@@ -153,9 +153,9 @@ export async function POST(request: Request) {
     }
 
     const depthConfig = getDeepResearchDepthConfig(parsed.data.depth);
-    // Vérification préventive du quota global hebdomadaire en jetons.
+    // Vérification et réservation atomique haute du quota global hebdomadaire (BUG-02).
     const quota = await reserveWeeklyTokenQuota({
-      reserveTokens: Math.min(depthConfig.estimatedTokens, 5000),
+      reserveTokens: Math.max(1024, depthConfig.estimatedTokens),
       tier: tier === "plus" || tier === "pro" || tier === "max" ? tier : "free",
       userId: session.userId,
     });
@@ -248,13 +248,35 @@ export async function POST(request: Request) {
       }).catch(() => {});
     }
 
-    // Libère la réservation d'amorçage : la consommation réelle est comptabilisée à la fin.
-    await quota.release().catch(() => {});
-
+    // La réservation est conservée pendant l'exécution du job et libérée/réconciliée
+    // à l'intérieur de `after()` (BUG-02 & BUG-04).
+    let handedOff = false;
     const sessionToken = (await getMaiSessionToken()) ?? "";
-    after(async () => {
-      await runDeepResearchStep({ jobId: created.id, sessionToken });
-    });
+    try {
+      after(async () => {
+        try {
+          const stepResult = await runDeepResearchStep({
+            jobId: created.id,
+            sessionToken,
+          });
+          if (stepResult.done) {
+            await quota.release();
+          }
+        } catch (bgError) {
+          logError("after(runDeepResearchStep)", bgError);
+          await quota.release().catch((relErr) => {
+            logError("deep-research release quota", relErr);
+          });
+        }
+      });
+      handedOff = true;
+    } finally {
+      if (!handedOff) {
+        await quota.release().catch((relErr) => {
+          logError("deep-research release quota", relErr);
+        });
+      }
+    }
 
     return Response.json(
       { chatId: targetChatId, id: created.id, status: "queued" },

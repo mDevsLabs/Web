@@ -2,6 +2,7 @@
 
 import { FileTextIcon, TableIcon } from "@mdevs/icons";
 import { useState } from "react";
+import { stripUntrustedWrapper } from "@/lib/security/untrusted-content";
 
 type DocumentParserOutput = {
   contentType?: string;
@@ -111,7 +112,7 @@ export function DocumentParserCard({
             <ul className="mt-1 space-y-0.5 text-[11.5px] text-foreground/85">
               {output.headings.slice(0, 8).map((h, i) => (
                 <li className="truncate" key={i}>
-                  • {h}
+                  • {stripUntrustedWrapper(h)}
                 </li>
               ))}
             </ul>
@@ -129,7 +130,7 @@ export function DocumentParserCard({
             </button>
             {showPreview ? (
               <pre className="max-h-40 overflow-auto rounded-lg border border-border/40 bg-muted/40 p-2 font-mono text-[10.5px] whitespace-pre-wrap">
-                {output.text.slice(0, 2000)}
+                {stripUntrustedWrapper(output.text).slice(0, 2000)}
               </pre>
             ) : null}
           </>

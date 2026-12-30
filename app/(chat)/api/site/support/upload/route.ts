@@ -1,11 +1,14 @@
-import { neon } from "@neondatabase/serverless";
+import type { NeonQueryFunction } from "@neondatabase/serverless";
 import { type NextRequest, NextResponse } from "next/server";
 import {
   inspectSupportFile,
   SUPPORT_ATTACHMENT_LIMITS,
 } from "@/app/(chat)/site/actions/support-utils";
 import { readBoundedMultipart } from "@/lib/api/bounded-body";
+import { enforceApiRateLimit } from "@/lib/api/rate-limit";
 import { isAdminUser } from "@/lib/auth/admin-policy";
+import { getHttpSql } from "@/lib/db/queries/connection";
+import { refuserMutationCrossOrigin } from "@/lib/security/origine-confiance";
 import { authenticateSession } from "@/lib/site/session-auth";
 import { deleteStorageObject } from "@/lib/storage/private-files";
 import { buildSupportAttachmentDownloadUrl } from "@/lib/storage/private-urls";
@@ -30,17 +33,25 @@ const EXTENSION_BY_CONTENT_TYPE: Record<string, string> = {
   "text/plain": "txt",
 };
 
-function getSql() {
-  const url = process.env.DATABASE_URL;
-  if (!url) throw new Error("DATABASE_URL manquante");
-  return neon(url);
-}
-
 export async function POST(req: NextRequest) {
+  const crossOrigin = refuserMutationCrossOrigin(req);
+  if (crossOrigin) {
+    return crossOrigin;
+  }
   try {
     // Identité vérifiée côté serveur (session signée) avant toute lecture réseau
     const auth = await authenticateSession(req);
     if (!auth.ok) return auth.response;
+
+    // Quota et cadence contrôlés AVANT toute lecture du corps multipart.
+    const limited = await enforceApiRateLimit({
+      action: "file_upload",
+      request: req,
+      userId: auth.identity.userId,
+    });
+    if (limited) {
+      return limited;
+    }
 
     // Garde anti-DoS : lecture stream bornée en octets (y compris en chunked sans Content-Length)
     const maxRequestSize =
@@ -109,7 +120,7 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    const sql = getSql();
+    const sql = getHttpSql() as unknown as NeonQueryFunction<false, false>;
 
     // Identité et rôle dérivés de la session + DB (pas du formulaire).
     // `to_jsonb` tolère l'absence de la colonne `role` sur une base non migrée.
@@ -264,7 +275,7 @@ export async function POST(req: NextRequest) {
     });
     if (!uploadRes.success) {
       await releaseReservationRow();
-      console.error("Z1 upload failed", uploadRes.error);
+      console.error("Échec du téléversement Z1", uploadRes.error);
       return NextResponse.json(
         {
           error: "Échec de l'upload vers le stockage. Réessayez plus tard.",
@@ -307,7 +318,10 @@ export async function POST(req: NextRequest) {
       });
     } catch (dbErr: any) {
       // Rattachement impossible : libérer la réservation ET supprimer l'objet.
-      console.error("DB finalize attachment failed", dbErr);
+      console.error(
+        "Échec de la finalisation de la pièce jointe en base",
+        dbErr
+      );
       await releaseReservationRow();
       await deleteStorageObject({ r2Key: storedKey, url: objectUrl }).catch(
         (cleanupError) =>
@@ -322,7 +336,7 @@ export async function POST(req: NextRequest) {
       );
     }
   } catch (err: any) {
-    console.error("Support upload error", err);
+    console.error("Erreur de téléversement du support", err);
     return NextResponse.json(
       { error: "Envoi impossible.", success: false },
       { status: 500 }

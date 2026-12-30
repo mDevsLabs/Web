@@ -52,10 +52,10 @@ describe("catalogue des modèles mAI-2.5", () => {
     }
   });
 
-  it("dispose des fichiers README.md complets dans content/site-docs/", () => {
+  it("dispose des fichiers README.md complets dans lib/content/site/", () => {
     const root = process.cwd();
     for (const id of modelIds) {
-      const readmePath = join(root, "content", "site-docs", id, "README.md");
+      const readmePath = join(root, "lib", "content", "site", id, "README.md");
       expect(existsSync(readmePath)).toBe(true);
       const content = readFileSync(readmePath, "utf8");
       expect(content).toContain("# mAI-2.5");
@@ -71,9 +71,9 @@ describe("catalogue des modèles mAI-2.5", () => {
 
   it("charge les fiches README.md et benchmarks mAI-2.5 sans colonnes GPT associées via getModelById", () => {
     const root = process.cwd();
-    expect(
-      existsSync(join(root, "content", "site-docs", "documentation"))
-    ).toBe(true);
+    expect(existsSync(join(root, "lib", "content", "documentation"))).toBe(
+      true
+    );
 
     const opal = getModelById("mai-2.5-opal")?.readmeContent ?? "";
     expect(opal).toContain("mAI-2.5 Opal");
@@ -100,20 +100,22 @@ describe("catalogue des modèles mAI-2.5", () => {
     }
   });
 
-  it("dispose de l'article d'annonce dans content/site-docs/news/introducing-mai-2.5", () => {
+  it("dispose de l'article d'annonce dans lib/content/site/news/introducing-mai-2.5", () => {
     const root = process.cwd();
     const jsonPath = join(
       root,
+      "lib",
       "content",
-      "site-docs",
+      "site",
       "news",
       "introducing-mai-2.5",
       "index.json"
     );
     const mdPath = join(
       root,
+      "lib",
       "content",
-      "site-docs",
+      "site",
       "news",
       "introducing-mai-2.5",
       "index.md"
@@ -125,10 +127,10 @@ describe("catalogue des modèles mAI-2.5", () => {
     const json = JSON.parse(readFileSync(jsonPath, "utf8"));
     expect(json.title).toContain("mAI-2.5");
     expect(json.date).toBe("2026-11-19");
-    expect(json.image).toBe("/site/icon-25.png");
+    expect(json.image).toBe("/site/icon-25.webp");
 
     const md = readFileSync(mdPath, "utf8");
-    expect(md).toContain("![mAI-2.5 — Cover](/site/icon-25.png)");
+    expect(md).toContain("![mAI-2.5 — Cover](/site/icon-25.webp)");
     expect(md).toContain("mAI-2.5-Opal");
     expect(md).toContain("mAI-2.5-Apex");
     expect(md).toContain("mAI-2.5-Omni");
@@ -166,7 +168,7 @@ describe("catalogue des modèles mAI-2 (mai-2, mai-2-mini)", () => {
   it("dispose des fichiers README.md avec licence Propriétaire et sans mention MIT", () => {
     const root = process.cwd();
     for (const id of modelIds) {
-      const readmePath = join(root, "content", "site-docs", id, "README.md");
+      const readmePath = join(root, "lib", "content", "site", id, "README.md");
       expect(existsSync(readmePath)).toBe(true);
       const content = readFileSync(readmePath, "utf8");
       expect(content).toContain("# mAI-2");
@@ -235,6 +237,118 @@ describe("restrictions des plans (Free vs Plus, Pro, Max) sur mAI-2 et mAI-2.5",
     } catch (e) {
       if (e instanceof ModelAccessError) {
         expect(e.status).not.toBe(403);
+      }
+    }
+  });
+});
+
+function parseBenchmarkTable(markdown: string): {
+  headers: string[];
+  rows: Array<{ cells: string[]; metric: string }>;
+} {
+  const section = markdown.split("## Benchmarks")[1] ?? "";
+  const lines = section
+    .split("\n")
+    .map((line) => line.trim())
+    .filter((line) => line.startsWith("|"));
+  expect(lines.length).toBeGreaterThan(2);
+
+  const splitRow = (line: string) =>
+    line
+      .slice(1, -1)
+      .split("|")
+      .map((cell) => cell.replaceAll("**", "").trim());
+
+  const headers = splitRow(lines[0]);
+  const rows = lines.slice(2).map((line) => {
+    const cells = splitRow(line);
+    return { cells, metric: cells[0] };
+  });
+  return { headers, rows };
+}
+
+function parseNumericScore(raw: string): number {
+  const cleaned = raw.replace("%", "").trim();
+  const value = Number.parseFloat(cleaned);
+  expect(Number.isFinite(value), `score invalide: "${raw}"`).toBe(true);
+  return value;
+}
+
+describe("catalogue, dates 01/2027 et benchmarks mAI-3 (Opal > Apex > Omni)", () => {
+  const cloudIds = ["mai-3-opal", "mai-3-apex", "mai-3-omni"] as const;
+
+  it("affiche une sortie en 01/2027 pour les modèles Cloud mAI-3 tout en gardant mAI-2.5 en 12/2026", () => {
+    for (const id of cloudIds) {
+      const card = modelsData.find((m) => m.id === id);
+      expect(card?.releaseDate, id).toBe("01/2027");
+
+      const apiEntry = maiModelsList.find((m) => m.id === id);
+      expect(apiEntry?.releaseDate, id).toBe("2027-01");
+    }
+
+    for (const legacyId of ["mai-2.5-opal", "mai-2.5-apex", "mai-2.5-omni"]) {
+      const card = modelsData.find((m) => m.id === legacyId);
+      expect(card?.releaseDate, legacyId).toBe("12/2026");
+    }
+  });
+
+  it("compare chaque mAI-3 aux bons concurrents GPT et Claude et respecte strictement Opal > Apex > Omni", () => {
+    const expectedCompetitors: Record<
+      (typeof cloudIds)[number],
+      [string, string]
+    > = {
+      "mai-3-apex": ["GPT-6.1-Terra", "Claude Sonnet 5.6"],
+      "mai-3-omni": ["GPT-6-Luna", "Claude Haïku 5.5"],
+      "mai-3-opal": ["GPT-6.2-Sol", "Claude Opus 5.6"],
+    };
+
+    const root = process.cwd();
+    for (const id of cloudIds) {
+      const readme = getModelById(id)?.readmeContent ?? "";
+      expect(readme, id).toContain("Janvier 2027 (`01/2027`)");
+      expect(readme, id).not.toContain("12/2026");
+
+      const docPath = join(
+        root,
+        "lib",
+        "content",
+        "documentation",
+        "modeles",
+        `${id}.md`
+      );
+      const docContent = readFileSync(docPath, "utf8");
+      const docWithoutFrontmatter = docContent.replace(
+        /^---[\s\S]*?---\n+/,
+        ""
+      );
+      expect(docWithoutFrontmatter.trim(), `${id} doc mirror`).toBe(
+        readme.trim()
+      );
+
+      const { headers, rows } = parseBenchmarkTable(readme);
+      const [gptModel, claudeModel] = expectedCompetitors[id];
+      expect(headers, id).toContain(gptModel);
+      expect(headers, id).toContain(claudeModel);
+
+      const opalIdx = headers.indexOf("mAI-3 Opal");
+      const apexIdx = headers.indexOf("mAI-3 Apex");
+      const omniIdx = headers.indexOf("mAI-3 Omni");
+      expect(opalIdx, id).toBeGreaterThan(0);
+      expect(apexIdx, id).toBeGreaterThan(0);
+      expect(omniIdx, id).toBeGreaterThan(0);
+
+      for (const row of rows) {
+        const opal = parseNumericScore(row.cells[opalIdx]);
+        const apex = parseNumericScore(row.cells[apexIdx]);
+        const omni = parseNumericScore(row.cells[omniIdx]);
+        expect(
+          opal,
+          `${id} — ${row.metric} : Opal (${opal}) doit dépasser Apex (${apex})`
+        ).toBeGreaterThan(apex);
+        expect(
+          apex,
+          `${id} — ${row.metric} : Apex (${apex}) doit dépasser Omni (${omni})`
+        ).toBeGreaterThan(omni);
       }
     }
   });

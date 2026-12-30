@@ -4,6 +4,7 @@ import { SystemPart } from "@mdevs/mai-ai/effect"
 import { define } from "@mdevs/mai-plugin/effect/plugin"
 import type { SessionHooks } from "@mdevs/mai-plugin/effect/session"
 import { Model } from "@mdevs/mai-schema/model"
+import { Provider } from "@mdevs/mai-schema/provider"
 import { Effect } from "effect"
 import { OptimizePlugin } from "./optimize.js"
 
@@ -21,6 +22,8 @@ export const Plugin = define({
   effect: Effect.fn("IdentityPlugin")(function* (ctx) {
     const hook = (event: SessionHooks["context"]) =>
       Effect.gen(function* () {
+        // Claude Code writes its own model identity, and changing the system prompt restarts it instead of switching models in place.
+        if (event.model.providerID === Provider.ID.claudeAgent) return
         const model = yield* OptimizePlugin.resolveModel(ctx, event)
         event.system.splice(1, 0, SystemPart.make(identity({ name: model.name, ref: event.model })))
       }).pipe(Effect.catch(() => Effect.void))

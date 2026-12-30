@@ -1,8 +1,12 @@
 "use client";
 
+import { ArrowUpRightIcon, PlusIcon } from "@mdevs/icons";
 import { useRouter } from "next/navigation";
 import { useMemo } from "react";
 import useSWR from "swr";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { EmptyState } from "@/components/ui/empty-state";
 import { IntegrationLogo } from "@/lib/integrations/logo";
 import { getIntegrationProvider } from "@/lib/integrations/providers";
 import { PluginIcon } from "@/lib/plugins/core/icon";
@@ -91,10 +95,7 @@ export function PersonalPlugins({ searchQuery }: { searchQuery: string }) {
     }
 
     for (const app of ownedApps) {
-      if (app.legacyUserPluginId) {
-        continue;
-      }
-      if (!app.appId) {
+      if (app.legacyUserPluginId || !app.appId) {
         continue;
       }
       result.push({
@@ -122,33 +123,73 @@ export function PersonalPlugins({ searchQuery }: { searchQuery: string }) {
 
   return (
     <section className="flex flex-col gap-3">
-      <h3 className="text-sm font-semibold text-foreground">Mes plugins</h3>
-      {data ? null : (
-        <p className="text-sm text-muted-foreground">Chargement…</p>
-      )}
-      {data && items.length === 0 ? (
-        <div className="surface-muted text-sm text-muted-foreground">
-          Aucun plugin personnel. Créez un plugin (service web, connecteur
-          externe ou OAuth) et publiez-le dans la communauté si vous le
-          souhaitez.
+      <div className="flex items-center justify-between gap-2">
+        <div>
+          <h2 className="text-sm font-semibold text-foreground">
+            Mes plugins personnels{items.length > 0 ? ` (${items.length})` : ""}
+          </h2>
+          <p className="text-xs text-muted-foreground">
+            Connecteurs sur mesure, serveurs MCP privés et services web créés
+            depuis votre compte.
+          </p>
         </div>
+        <Button
+          className="h-8 gap-1 text-xs"
+          onClick={() => router.push("/tools/plugins/custom/new")}
+          size="sm"
+          type="button"
+          variant="outline"
+        >
+          <PlusIcon className="size-3.5" />
+          Créer
+        </Button>
+      </div>
+
+      {data ? null : (
+        <p className="text-xs text-muted-foreground">
+          Chargement de vos plugins…
+        </p>
+      )}
+
+      {data && items.length === 0 ? (
+        query ? (
+          <p className="surface-muted text-xs text-muted-foreground">
+            Aucun plugin personnel ne correspond à « {searchQuery.trim()} ».
+          </p>
+        ) : (
+          <EmptyState
+            action={
+              <Button
+                onClick={() => router.push("/tools/plugins/custom/new")}
+                size="sm"
+                type="button"
+              >
+                <PlusIcon className="mr-1.5 size-3.5" />
+                Créer un plugin
+              </Button>
+            }
+            description="Créez un plugin (service web déclaratif, serveur MCP ou connecteur OAuth) et publiez-le dans la communauté si vous le souhaitez."
+            heading="Aucun plugin personnel"
+          />
+        )
       ) : null}
+
       {data && items.length > 0 ? (
-        <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-          {items.map((item) => (
-            <button
-              className="surface-card flex min-h-11 cursor-pointer items-center gap-3 p-3 text-left transition-colors hover:border-border"
-              key={item.id}
-              onClick={() => router.push(item.href)}
-              type="button"
-            >
-              <span className="flex size-11 shrink-0 items-center justify-center rounded-2xl border border-border/60 bg-background">
-                {(() => {
-                  const matchedConnector = inferConnectorForPersonalPlugin(
-                    item.name,
-                    item.kindLabel
-                  );
-                  return matchedConnector && item.icon.type !== "image" ? (
+        <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 xl:grid-cols-3">
+          {items.map((item) => {
+            const matchedConnector = inferConnectorForPersonalPlugin(
+              item.name,
+              item.kindLabel
+            );
+            return (
+              <button
+                className="surface-card group flex min-h-11 cursor-pointer items-center gap-3 p-3.5 text-left transition-colors hover:border-border"
+                key={item.id}
+                onClick={() => router.push(item.href)}
+                type="button"
+              >
+                <span className="flex size-10 shrink-0 items-center justify-center rounded-xl border border-border/60 bg-background shadow-xs">
+                  {matchedConnector && item.icon.type !== "image" ? (
                     <IntegrationLogo
                       className="size-5"
                       descriptor={matchedConnector}
@@ -159,25 +200,47 @@ export function PersonalPlugins({ searchQuery }: { searchQuery: string }) {
                       icon={item.icon}
                       monochrome={matchedConnector?.monochrome}
                     />
-                  );
-                })()}
-              </span>
-              <span className="min-w-0 flex-1">
-                <span className="block truncate text-sm font-semibold">
-                  {item.name}
+                  )}
                 </span>
-                <span className="block truncate text-xs text-muted-foreground">
-                  {item.kindLabel} · v{item.version} · {item.statusLabel}
+                <span className="min-w-0 flex-1 space-y-1">
+                  <span className="flex items-center gap-1.5">
+                    <span className="truncate text-sm font-semibold text-foreground">
+                      {item.name}
+                    </span>
+                    <span
+                      className={cn(
+                        "size-1.5 shrink-0 rounded-full",
+                        item.active ? "bg-success" : "bg-muted-foreground/40"
+                      )}
+                    />
+                  </span>
+                  {item.description ? (
+                    <span className="block truncate text-xs text-muted-foreground">
+                      {item.description}
+                    </span>
+                  ) : null}
+                  <span className="flex flex-wrap items-center gap-1.5">
+                    <Badge
+                      className="px-1.5 py-0 text-[10px]"
+                      variant="secondary"
+                    >
+                      {item.kindLabel}
+                    </Badge>
+                    <Badge
+                      className="px-1.5 py-0 text-[10px]"
+                      variant="outline"
+                    >
+                      {item.statusLabel}
+                    </Badge>
+                    <span className="text-[10.5px] text-muted-foreground">
+                      v{item.version}
+                    </span>
+                  </span>
                 </span>
-              </span>
-              <span
-                className={cn(
-                  "size-1.5 shrink-0 rounded-full",
-                  item.active ? "bg-success" : "bg-muted-foreground/40"
-                )}
-              />
-            </button>
-          ))}
+                <ArrowUpRightIcon className="size-4 shrink-0 text-muted-foreground opacity-60 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:opacity-100" />
+              </button>
+            );
+          })}
         </div>
       ) : null}
     </section>

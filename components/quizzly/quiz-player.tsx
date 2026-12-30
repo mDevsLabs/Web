@@ -9,11 +9,11 @@ import {
   VolumeXIcon,
   XIcon,
 } from "@mdevs/icons";
-import { Badge, Button } from "@mdevs/ui";
+import { Badge, Button } from "@mdevs/ui/primitives";
 import { AnimatePresence, motion } from "framer-motion";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import type { QuizzyPose } from "@/components/quizzly/quizzy";
 import { coeursAffiches, useResumeQuizzly } from "@/components/quizzly/shell";
 import { FormulaireSignalement } from "@/components/quizzly/signalement";
@@ -195,6 +195,64 @@ export function QuizPlayer({ quizId }: { quizId: string }) {
     }, 1000);
     return () => window.clearInterval(id);
   }, [mode, bilan, gameOver, chargement]);
+
+  const timedAutoSubmittedRef = useRef(false);
+  useEffect(() => {
+    if (mode !== "timed" || bilan || gameOver || chargement || !quiz) {
+      return;
+    }
+    if (remainingSeconds > 0 || timedAutoSubmittedRef.current) {
+      return;
+    }
+    // BUG-32 (Q4 défaut A) : soumission automatique du mode chrono à zéro
+    // afin de ne jamais perdre les réponses déjà saisies.
+    timedAutoSubmittedRef.current = true;
+    const answers = quiz.questions.map((entree) => ({
+      ...(matchingAnswers[entree.id]
+        ? { matchingPairs: matchingAnswers[entree.id] }
+        : {}),
+      questionId: entree.id,
+      selectedIndexes: choix[entree.id] ?? [],
+      ...(textAnswers[entree.id] ? { textAnswer: textAnswers[entree.id] } : {}),
+    }));
+    setEnvoi(true);
+    void poster<Bilan>(`/api/quizzly/quiz/${quizId}`, {
+      answers,
+      ...(attemptId ? { attemptId } : {}),
+      mode,
+      phase: "finish",
+    })
+      .then(async (recu) => {
+        setBilan(recu);
+        if (recu.passed) {
+          playFanfareSound();
+        }
+        await resume.mutate();
+      })
+      .catch((raison) => {
+        setErreur(
+          raison instanceof Error
+            ? raison.message
+            : "Temps écoulé : impossible d'envoyer les réponses."
+        );
+      })
+      .finally(() => {
+        setEnvoi(false);
+      });
+  }, [
+    attemptId,
+    bilan,
+    chargement,
+    choix,
+    gameOver,
+    matchingAnswers,
+    mode,
+    quiz,
+    quizId,
+    remainingSeconds,
+    resume,
+    textAnswers,
+  ]);
 
   if (chargement || resume.isLoading) {
     return (

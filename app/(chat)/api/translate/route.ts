@@ -12,6 +12,7 @@ import {
   reserveWeeklyTokenQuota,
   resolveEffectiveUserTier,
 } from "@/lib/chat/auth";
+import { estimateTranslationReservationTokens } from "@/lib/chat/quota-estimate";
 import { recordTokenUsage } from "@/lib/db/queries";
 import { isDevNoAiEnabled } from "@/lib/dev/preview";
 import {
@@ -173,7 +174,7 @@ export async function POST(request: Request) {
       return tierResult.response;
     }
     const quotaReservation = await reserveWeeklyTokenQuota({
-      reserveTokens: 512,
+      reserveTokens: estimateTranslationReservationTokens(text),
       resetAt: user.resetAt,
       tier: tierResult.tier,
       tokensUsedHint: user.tokensUsed,
@@ -217,7 +218,7 @@ export async function POST(request: Request) {
     const totalTokens = usage?.totalTokens ?? 0;
     if (totalTokens > 0) {
       // Même comptabilité qu'une conversation : le repli consomme du quota.
-      await recordTokenUsage({
+      const debitResult = await recordTokenUsage({
         inputTokens: usage?.inputTokens ?? 0,
         model: "translation-fallback",
         outputTokens: usage?.outputTokens ?? 0,
@@ -225,16 +226,19 @@ export async function POST(request: Request) {
         totalTokens,
         userEmail: user.email,
         userId: user.id || user.email,
-      })
-        .then(() => {
-          quotaSettled = true;
-          quotaReservation.markCommitted();
-        })
-        .catch((error: unknown) => {
-          // Un échec de comptage ne doit pas faire perdre la traduction : le
-          // quota sera rattrapé par la consommation du message d'origine.
-          logError("Échec d'enregistrement de l'usage (traduction)", error);
-        });
+        weekStart: quotaReservation.weekStart,
+      });
+      if (debitResult && debitResult.ok === false) {
+        quotaReservation.markUnreconciled?.();
+        quotaSettled = true;
+        logError(
+          "Échec d'enregistrement de l'usage (traduction)",
+          new Error(debitResult.reason)
+        );
+      } else {
+        quotaReservation.markCommitted();
+        quotaSettled = true;
+      }
     } else {
       await quotaReservation.release();
     }

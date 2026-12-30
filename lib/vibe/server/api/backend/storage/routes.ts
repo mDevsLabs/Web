@@ -6,7 +6,7 @@ import {
   getTierStorageLimitBytes,
   verifyToken,
 } from "../config";
-import { decidePublicUpload } from "../upload-policy";
+import { decidePublicUpload, extensionForMimeType } from "../upload-policy";
 import {
   buildS3Client,
   findStorageNodeForRecord,
@@ -94,7 +94,7 @@ export function registerStorageRoutes(app: Hono) {
         tier,
       });
     } catch (err: any) {
-      console.error("Cloud Storage Error:", err);
+      console.error("Erreur du stockage cloud :", err);
       return c.json(
         { error: "Le service est momentanément indisponible." },
         500
@@ -155,7 +155,7 @@ export function registerStorageRoutes(app: Hono) {
 
       return c.json({ files, success: true });
     } catch (err: any) {
-      console.error("Cloud Files Error:", err);
+      console.error("Erreur des fichiers cloud :", err);
       return c.json(
         { error: "Le service est momentanément indisponible." },
         500
@@ -278,14 +278,12 @@ export function registerStorageRoutes(app: Hono) {
         return c.json({ error: "Erreur lors de la réservation du quota." }, 500);
       }
 
-      const ext =
-        file.name
-          .split(".")
-          .pop()
-          ?.replace(/[^a-zA-Z0-9]/g, "") || "bin";
+      const ext = extensionForMimeType(decision.contentType);
       const uniqueId = crypto.randomUUID();
       const fileKey = `cloud/${userId}/${uniqueId}.${ext}`;
-      const cleanOriginal = file.name;
+      const cleanOriginal = file.name
+        .replace(/[^a-zA-Z0-9._-]/g, "_")
+        .slice(0, 200);
       const cleanFilename = `${uniqueId}.${ext}`;
 
       const primaryNode = selectStorageNode(`${userId}-${uniqueId}`);
@@ -359,7 +357,7 @@ export function registerStorageRoutes(app: Hono) {
         success: true,
       });
     } catch (err: any) {
-      console.error("Cloud Upload Error:", err);
+      console.error("Erreur de téléversement cloud :", err);
       return c.json({ error: "L'envoi a échoué. Réessayez." }, 500);
     }
   };
@@ -453,7 +451,7 @@ export function registerStorageRoutes(app: Hono) {
 
       return c.json({ id: fileId, success: true });
     } catch (err: any) {
-      console.error("Cloud Delete Error:", err);
+      console.error("Erreur de suppression cloud :", err);
       return c.json({ error: "La suppression a échoué. Réessayez." }, 500);
     }
   };

@@ -6,7 +6,7 @@
  * ============================================================================
  * VIBE SOCIAL PLATFORM — NOTIFICATIONS (vibe-dms-notifications.ts)
  * Liste, lecture, suppression et compteur des notifications utilisateur.
- * Scindé de vibe-dms.ts (limite de taille Val Town).
+ * Scindé de vibe-dms.ts (découpage modulaire historique).
  * ============================================================================
  */
 

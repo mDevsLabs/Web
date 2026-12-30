@@ -256,6 +256,7 @@ function SettingsPageInner() {
           { id: "profile-security", label: "Sécurité & mot de passe" },
           { id: "profile-linked-accounts", label: "Comptes liés" },
           { id: "profile-totp", label: "Double authentification" },
+          { id: "profile-passkeys", label: "Clés d'accès" },
         ];
       case "agent":
         return [

@@ -1,9 +1,8 @@
 export * as AgentPlugin from "./agent.js"
 
 import { define } from "@mdevs/mai-plugin/effect/plugin"
-import { Effect, Stream } from "effect"
+import { Effect } from "effect"
 import { Agent } from "../agent.js"
-import { Flag } from "../flag.js"
 
 const PROMPT_EXPLORE = `You are a file search specialist. You excel at thoroughly navigating and exploring codebases.
 
@@ -71,12 +70,6 @@ Rôle du mode Chat :
 export const Plugin = define({
   id: "mai.agent",
   effect: Effect.fn(function* (ctx) {
-    const flags = yield* Flag.Service
-    yield* flags.changes().pipe(
-      Stream.filter((keys) => keys.has("full_codemode")),
-      Stream.runForEach(() => ctx.agent.reload()),
-      Effect.forkScoped({ startImmediately: true }),
-    )
     yield* ctx.agent.transform((editor) => {
       editor.update(Agent.defaultID, (item) => {
         item.name = Agent.Name.make("Agent")
@@ -145,6 +138,7 @@ export const Plugin = define({
           { action: "read", resource: "*.env", effect: "ask" },
           { action: "read", resource: "*.env.*", effect: "ask" },
           { action: "read", resource: "*.env.example", effect: "allow" },
+          { action: "execute", resource: "*", effect: "allow" },
           { action: "subagent", resource: "*", effect: "deny" },
         )
       })

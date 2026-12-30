@@ -8,25 +8,22 @@ une fiche détaillée dans [`packages/`](packages/README.md).
 apps/code/
 ├── AGENTS.md         règles impératives du dossier (à lire avant d'éditer)
 ├── docs/             cette documentation
-├── package.json      workspaces, catalogue de versions, scripts racine
+├── package.json      configuration et scripts racine du fork (privé)
 ├── bunfig.toml       installation exacte, délai de publication, test root sentinelle
-├── turbo.json        tâches typecheck / build / test et dépendances de hash
 ├── tsconfig.json     base TypeScript (extends @tsconfig/bun)
-├── bun.lock          verrouillage Bun (ne pas éditer)
 ├── patches/          correctifs de dépendances transitives, épinglés par version
 ├── script/           helpers du dépôt : native-arch.ts (cible native par OS)
-└── packages/         29 paquets @mdevs/mai-*
+└── packages/         22 paquets @mdevs/mai-* et @mdevs/cli
 ```
 
 ## 1. Fichiers de la racine
 
 | Fichier                 | Rôle                                                                                                                                                                                                             |
 | ----------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `package.json`          | Nom `mai`, version source de vérité du monorepo (`scripts/admin-versions.ts`), `packageManager: bun@1.4.4`, workspaces `packages/*`, catalogue de versions, `patchedDependencies`, `trustedDependencies`.        |
+| `package.json`          | Nom `mai` (`private: true`), version synchronisée avec le monorepo (`scripts/admin-versions.ts`), `packageManager: pnpm@10.34.10`, `engines.bun: ^1.4.4`, scripts pnpm/bun.                                      |
 | `bunfig.toml`           | `exact = true`, `minimumReleaseAge = 259200` (3 jours, avec exceptions listées), `[test] root = "./do-not-run-tests-from-root"` : un dossier inexistant, pour que les tests ne puissent pas partir de la racine. |
-| `turbo.json`            | `transit` replie toutes les dépendances d'espace de travail dans le hash ; `typecheck`, `typecheck:tsc`, `build`, `test` ; `test:components` et le test desktop non cachés.                                      |
 | `tsconfig.json`         | Étend `@tsconfig/bun`, `types: ["bun"]`. Chaque paquet a ses propres `tsconfig` et `tsconfig.tests.json`.                                                                                                        |
-| `patches/`              | Correctifs Bun (`patchedDependencies`) : `solid-js`, `@pierre/trees`, `electron-updater`, `bun-pty`, `@modelcontextprotocol/client`…                                                                             |
+| `patches/`              | Correctifs pnpm (`pnpm.patchedDependencies` à la racine) : `solid-js`, `bun-pty`, `@modelcontextprotocol/client`…                                                                                                |
 | `script/native-arch.ts` | Résolution de la cible native (`darwin-arm64`, `linux-x64`, `windows-x64`…) pour les builds.                                                                                                                     |
 | `UPSTREAM.json`         | Amont épinglé : dépôt, tag, commit, date d'import, mapping et denylist.                                                                                                                                          |
 | `LICENSE`, `NOTICE.md`  | Licence MIT amont et attributions (open source et design system).                                                                                                                                                |

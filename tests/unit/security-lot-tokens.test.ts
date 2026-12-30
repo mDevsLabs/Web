@@ -26,7 +26,10 @@ import {
   verifyChatUnlockToken,
 } from "@/lib/chat/unlock-token";
 import { verifyMaiSessionToken } from "@/lib/site/session-auth";
-import { verifyToken } from "@/lib/vibe/server/api/backend/config";
+import {
+  getJwtSecret,
+  verifyToken,
+} from "@/lib/vibe/server/api/backend/config";
 import { issueSseStreamToken } from "@/lib/vibe/server/api/backend/realtime";
 import { mintLocalVibeToken } from "@/lib/vibe/server/api/local-auth";
 
@@ -75,6 +78,58 @@ describe("F-09 — verifyToken Vibe refuse les jetons hors contexte (SSE, algo, 
     expect(minted).not.toBeNull();
     const payload = await verifyToken(minted?.token as string);
     expect(payload.sub).toBe("42");
+  });
+
+  it("A-07 : refuse JWT_SECRET en repli en production dans getJwtSecret", () => {
+    vi.stubEnv("NODE_ENV", "production");
+    vi.stubEnv("MAI_JWT_SECRET", "");
+    vi.stubEnv("JWT_SECRET", VALID_SECRET);
+
+    expect(() => getJwtSecret()).toThrow(/MAI_JWT_SECRET/);
+  });
+
+  it("A-07 : refuse un jeton Vibe sans sub (ou sub vide)", async () => {
+    const noSubToken = await new SignJWT({ typ: "vibe_auth", ver: 0 })
+      .setProtectedHeader({ alg: "HS256", typ: "vibe_auth" })
+      .setIssuer("mai-vibe")
+      .setAudience("mai-vibe-api")
+      .setIssuedAt()
+      .setExpirationTime("1h")
+      .sign(new TextEncoder().encode(VALID_SECRET));
+
+    await expect(verifyToken(noSubToken)).rejects.toThrow();
+
+    const emptySubToken = await new SignJWT({
+      sub: "   ",
+      typ: "vibe_auth",
+      ver: 0,
+    })
+      .setProtectedHeader({ alg: "HS256", typ: "vibe_auth" })
+      .setIssuer("mai-vibe")
+      .setAudience("mai-vibe-api")
+      .setIssuedAt()
+      .setExpirationTime("1h")
+      .sign(new TextEncoder().encode(VALID_SECRET));
+
+    await expect(verifyToken(emptySubToken)).rejects.toThrow();
+  });
+
+  it("A-07 : refuse un jeton Vibe avec un ver non numérique (fail-closed)", async () => {
+    const badVerToken = await new SignJWT({
+      sub: "42",
+      typ: "vibe_auth",
+      ver: "not-a-number",
+    })
+      .setProtectedHeader({ alg: "HS256", typ: "vibe_auth" })
+      .setIssuer("mai-vibe")
+      .setAudience("mai-vibe-api")
+      .setIssuedAt()
+      .setExpirationTime("1h")
+      .sign(new TextEncoder().encode(VALID_SECRET));
+
+    await expect(verifyToken(badVerToken)).rejects.toThrow(
+      /Token Vibe invalide/
+    );
   });
 });
 

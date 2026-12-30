@@ -23,7 +23,11 @@ import {
   reserveWeeklyTokenQuota,
   resolveEffectiveUserTier,
 } from "@/lib/chat/auth";
-import { replacePageMessages } from "@/lib/db/queries/pages";
+import { buildProjectPagesPromptBlock } from "@/lib/chat/project-pages-context";
+import {
+  getProjectPagesForInjection,
+  replacePageMessages,
+} from "@/lib/db/queries/pages";
 import { getUserPreferences } from "@/lib/db/queries/users";
 import { getPageAccess } from "@/lib/pages/access";
 import { pageErrorResponse, requirePageSession } from "@/lib/pages/http";
@@ -137,10 +141,21 @@ export async function POST(request: Request, { params }: Params) {
     const providerOptions = effort.effort
       ? resolveReasoningProviderOptions(effort.effort)
       : undefined;
-    const memoryBlock = await memoryBlockForPage({
-      projectId: access.page.projectId ?? null,
-      tier: tierResult.tier,
-      userId: auth.userId,
+    const [memoryBlock, projectPages] = await Promise.all([
+      memoryBlockForPage({
+        projectId: access.page.projectId ?? null,
+        tier: tierResult.tier,
+        userId: auth.userId,
+      }),
+      access.page.projectId
+        ? getProjectPagesForInjection({
+            projectId: access.page.projectId,
+          }).catch(() => [])
+        : Promise.resolve([]),
+    ]);
+    const projectPagesBlock = buildProjectPagesPromptBlock({
+      excludePageId: access.page.id,
+      pages: projectPages,
     });
     const system = buildPageSystemPrompt({
       accountEnabled: Boolean(prefs?.enabled),
@@ -150,6 +165,7 @@ export async function POST(request: Request, { params }: Params) {
       memoryBlock,
       pagePrompt: access.page.customPrompt,
       projectInstructions: access.projectInstructions,
+      projectPagesBlock,
       selection: body.selection ?? null,
       selectionAnchor: body.selectionAnchor ?? null,
     });

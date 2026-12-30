@@ -7,7 +7,7 @@ import {
   DEFAULT_REASONING_LEVEL,
   getModelEntry,
   isAgentCompatible,
-  isModelAllowedForUser,
+  isModelAllowedForTier,
   type ModelCapabilities,
   normalizeReasoningLevel,
   type ReasoningLevel,
@@ -20,7 +20,6 @@ import {
   enforceWeeklyTokenQuota,
   reserveWeeklyTokenQuota,
   type WeeklyTokenQuotaReservation,
-  weeklyQuotaExceeded,
 } from "@/lib/chat/auth";
 import { MAI_UPGRADE_URL } from "@/lib/constants";
 
@@ -95,22 +94,9 @@ export function checkAgentAccess(
     };
   }
 
-  if (weeklyQuotaExceeded(auth.maiUser)) {
-    return {
-      allowed: false,
-      response: errorResponse("quota_exceeded", {
-        details: {
-          limit: auth.maiUser.limit,
-          resetAt: auth.maiUser.resetAt,
-          upgradeUrl: MAI_UPGRADE_URL,
-          used: auth.maiUser.tokensUsed,
-        },
-        message:
-          "Votre limite hebdomadaire de tokens est atteinte. Agent réutilise le même quota que le Chat.",
-      }),
-    };
-  }
-
+  // Le quota n'est pas contrôlé ici : `maiUser.limit` ignore les boosts actifs
+  // (`user_quota_boosts`). L'appelant doit utiliser `reserveAgentWeeklyQuota`
+  // ou `checkAgentWeeklyQuota`, qui les appliquent.
   return { allowed: true, flags, tier: auth.maiUser.tier };
 }
 
@@ -175,7 +161,14 @@ export function checkAgentModelAccess(params: {
     params.capabilitiesOverride ??
     entry.capabilities;
 
-  if (!isModelAllowedForUser(entry.id, params.tier)) {
+  if (
+    !isModelAllowedForTier(entry.id, params.tier, {
+      fournisseur: entry.fournisseur,
+      isFree: entry.isFree,
+      minTier: entry.promo?.minTier ?? null,
+      promo: entry.promo ?? null,
+    })
+  ) {
     return {
       capabilities,
       error: `Le modèle « ${entry.name} » n'est pas disponible avec votre forfait.`,

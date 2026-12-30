@@ -1,7 +1,7 @@
 "use client";
 
 import { MessageSquareIcon, PinIcon, PlusIcon } from "@mdevs/icons";
-import { Button, Input } from "@mdevs/ui";
+import { Button, Input } from "@mdevs/ui/primitives";
 import {
   type ConversationListe,
   type Fil,

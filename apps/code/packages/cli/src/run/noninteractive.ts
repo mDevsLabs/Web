@@ -100,12 +100,19 @@ export async function runNonInteractivePrompt(input: Input) {
   }
 
   const replyPermission = async (request: PermissionRequest) => {
-    const approve = input.auto && request.metadata?.required !== true
+    // SEC-12 (invariant §3.3) : défense en profondeur côté CLI : aucune approbation
+    // automatique pour les actions marquées required ou appartenant aux catégories protégées.
+    const isSensitiveAction =
+      request.metadata?.required === true ||
+      /(?:^|[._:-])(delete|remove|erase|purge|destroy|pay|payment|charge|refund|send|email|mail|publish|chmod|chown|permission|security|trust)(?:$|[._:-])/i.test(
+        request.action,
+      )
+    const approve = input.auto && !isSensitiveAction
     if (!approve)
       UI.println(
         UI.Style.TEXT_WARNING_BOLD + "!",
         UI.Style.TEXT_NORMAL +
-          `permission demandée : ${request.action} (${request.resources.join(", ")}) ; refus automatique`,
+          `permission demandée : ${request.action} (${request.resources.join(", ")}) ; refus automatique (approbation humaine requise)`,
       )
     await input.client.permission
       .reply({

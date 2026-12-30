@@ -1,6 +1,6 @@
 "use client";
 
-import { MoodHappyIcon } from "@mdevs/icons";
+import { MoodHappyIcon, PlusIcon } from "@mdevs/icons";
 import { AnimatePresence, motion } from "framer-motion";
 import { useMemo, useState } from "react";
 import { Button } from "@/components/ui/button";
@@ -16,31 +16,33 @@ import {
 } from "@/lib/may/contracts";
 import { cn } from "@/lib/utils";
 
+import { MayReactionIcon } from "./may-reaction-icons";
+
 const EXTENDED_EMOJIS = [
-  "❤️",
-  "😂",
-  "😮",
-  "😢",
-  "👍",
-  "👎",
-  "👏",
-  "🔥",
-  "🎉",
-  "✨",
-  "🙏",
-  "💡",
-  "🤔",
-  "🥳",
-  "💪",
-  "🌟",
-  "😍",
-  "🤯",
-  "🙌",
-  "💛",
-  "🚀",
-  "🫶",
-  "😎",
-  "🤝",
+  "\u{2764}\u{FE0F}",
+  "\u{1F602}",
+  "\u{1F62E}",
+  "\u{1F622}",
+  "\u{1F44D}",
+  "\u{1F44E}",
+  "\u{1F44F}",
+  "\u{1F525}",
+  "\u{1F389}",
+  "\u{2728}",
+  "\u{1F64F}",
+  "\u{1F4A1}",
+  "\u{1F914}",
+  "\u{1F973}",
+  "\u{1F4AA}",
+  "\u{1F31F}",
+  "\u{1F60D}",
+  "\u{1F92F}",
+  "\u{1F64C}",
+  "\u{1F49B}",
+  "\u{1F680}",
+  "\u{1FAF6}",
+  "\u{1F60E}",
+  "\u{1F91D}",
 ] as const;
 
 type GroupedReaction = {
@@ -126,9 +128,10 @@ export function MayMessageReactionsBar({
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.9 }}
             >
-              <span aria-hidden className="text-sm leading-none">
-                {group.emoji}
-              </span>
+              <MayReactionIcon
+                className="size-3.5 shrink-0"
+                emoji={group.emoji}
+              />
               {count > 1 ? (
                 <span className="text-[11px] font-medium tabular-nums">
                   {count}
@@ -194,18 +197,24 @@ export function MayReactionPickerButton({
               whileHover={{ scale: 1.18 }}
               whileTap={{ scale: 0.88 }}
             >
-              {emoji}
+              <MayReactionIcon className="size-4" emoji={emoji} />
             </motion.button>
           ))}
           <button
             aria-label={
-              showAll ? "Afficher moins d'emojis" : "Afficher plus d'emojis"
+              showAll
+                ? "Afficher moins de réactions"
+                : "Afficher plus de réactions"
             }
             className="flex h-9 cursor-pointer items-center justify-center rounded-full px-2.5 text-xs font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
             onClick={() => setShowAll((prev) => !prev)}
             type="button"
           >
-            {showAll ? "Moins" : "+"}
+            {showAll ? (
+              "Moins"
+            ) : (
+              <PlusIcon aria-hidden="true" className="size-3.5" />
+            )}
           </button>
         </motion.div>
       </PopoverContent>

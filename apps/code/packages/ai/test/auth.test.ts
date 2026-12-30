@@ -122,3 +122,16 @@ describe("Auth", () => {
     }),
   )
 })
+
+describe("caller http.headers precedence", () => {
+  it.effect("still fails with Authentication when no credential is set and apiKey is not false", () =>
+    Effect.gen(function* () {
+      const error = yield* Auth.toEffect(Auth.config("OPENAI_API_KEY").bearer())({
+        ...input,
+        request: { http: { headers: { Authorization: "Bearer caller-token" } } },
+        headers: Headers.fromInput({ Authorization: "Bearer caller-token" }),
+      }).pipe(withEnv({}), Effect.flip)
+      expect(error.reason._tag).toBe("Authentication")
+    }),
+  )
+})

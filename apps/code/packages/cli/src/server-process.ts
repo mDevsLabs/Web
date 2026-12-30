@@ -145,7 +145,11 @@ const processEffect = Effect.fnUntraced(function* (options: Options) {
             gitbash: process.env.MAI_CODE_GIT_BASH_PATH,
           },
           fs: {
-            filewatcher: !truthy(process.env.MAI_CODE_FILEWATCHER_DISABLE ?? process.env.MAI_CODE_DISABLE_FILEWATCHER),
+            filewatcher: !truthy(
+              process.env.MAI_CODE_FILEWATCHER_DISABLE ??
+                process.env.MAI_CODE_DISABLE_FILEWATCHER ??
+                process.env.MAI_CODE_EXPERIMENTAL_DISABLE_FILEWATCHER,
+            ),
             fff:
               process.env.MAI_CODE_DISABLE_FFF === undefined
                 ? process.platform !== "win32"
@@ -211,7 +215,10 @@ const processEffect = Effect.fnUntraced(function* (options: Options) {
         }),
       )
       if (server === undefined) return
-      const tunnelDisabledByEnv = process.env.NODE_ENV === "test" || truthy(process.env.MAI_DISABLE_REMOTE_TUNNEL)
+      // SEC-54 (Q5 défaut A) : tunnel distant opt-in explicite uniquement (jamais démarré par défaut).
+      const tunnelExplicitlyEnabled = truthy(process.env.MAI_ENABLE_REMOTE_TUNNEL)
+      const tunnelDisabledByEnv =
+        process.env.NODE_ENV === "test" || truthy(process.env.MAI_DISABLE_REMOTE_TUNNEL) || !tunnelExplicitlyEnabled
       if (!tunnelDisabledByEnv && NetAddress.isInetAddress(server.address)) {
         const bound = NetAddress.formatIp(server.address.address)
         // A wildcard bind also listens on loopback, which is all the tunnel needs to reach.
@@ -223,12 +230,9 @@ const processEffect = Effect.fnUntraced(function* (options: Options) {
         if (denied !== undefined) {
           yield* Effect.logError(`${denied}; not starting the remote access tunnel`)
         } else {
-          // Toujours démarrer OpenTunnel automatiquement avec le serveur CLI
-          // (en dev comme en prod), en réutilisant la route persistée ou en
-          // créant une route secrète dédiée.
           const tunnelRoute =
             config.remote?.route ??
-            (yield* ServiceConfig.remote().pipe(Effect.catch(() => Effect.sync(() => randomBytes(8).toString("hex")))))
+            (yield* ServiceConfig.remote().pipe(Effect.catch(() => Effect.sync(() => randomBytes(16).toString("hex")))))
           yield* Effect.forkScoped(
             RemoteTunnel.run({
               route: tunnelRoute,

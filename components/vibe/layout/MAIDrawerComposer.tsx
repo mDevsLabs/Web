@@ -5,8 +5,8 @@ import {
   XIcon as X,
 } from "@mdevs/icons";
 import type React from "react";
-import { ArrowUpIcon, StopIcon } from "@/components/chat/icons";
 import { VoiceRecorderButton } from "@/components/chat/input/voice-recorder-button";
+import { AiSendIcon, AiStopIcon } from "@/components/common/ai-action-icons";
 
 export function MAIDrawerPostPicker({
   loading,
@@ -165,7 +165,7 @@ export function MAIDrawerComposerForm({
               title="Arrêter la génération"
               type="button"
             >
-              <StopIcon size={14} />
+              <AiStopIcon className="size-3.5" />
             </button>
           ) : (
             <button
@@ -175,7 +175,7 @@ export function MAIDrawerComposerForm({
               title="Envoyer"
               type="submit"
             >
-              <ArrowUpIcon size={16} />
+              <AiSendIcon className="size-4" />
             </button>
           )}
         </div>

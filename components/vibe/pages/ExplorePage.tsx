@@ -234,14 +234,17 @@ export const ExplorePage: React.FC<ExplorePageProps> = ({
     }
   };
 
-  // ─── Recherche multi-catégories ────────────────────────────────────────────
+  // ─── Recherche multi-catégories (séquence anti-race BUG-24) ───────────────
+  const searchSeqRef = useRef(0);
   const performSearch = useCallback(
     async (q: string, overrideTab?: SearchTab) => {
+      const seq = ++searchSeqRef.current;
       if (!q.trim()) {
         setHasSearched(false);
         setPostResults([]);
         setUserResults([]);
         setHashtagResults([]);
+        setIsSearching(false);
         return;
       }
 
@@ -297,6 +300,8 @@ export const ExplorePage: React.FC<ExplorePageProps> = ({
           );
         }),
       ]);
+
+      if (seq !== searchSeqRef.current) return;
 
       setPostResults(postsRes.status === "fulfilled" ? postsRes.value : []);
       setUserResults(usersRes.status === "fulfilled" ? usersRes.value : []);

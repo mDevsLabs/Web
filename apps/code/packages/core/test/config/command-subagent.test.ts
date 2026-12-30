@@ -2,7 +2,7 @@ import { describe, expect } from "bun:test"
 import path from "path"
 import { Effect, Layer } from "effect"
 import { ChatCompletions } from "@mdevs/mai-ai/apis"
-import { TestLLM } from "@mdevs/mai-ai/testing"
+import { TestLLM } from "../../../ai/test/lib/testing"
 import { Agent } from "@mdevs/mai-core/agent"
 import { AppNodeBuilder } from "@mdevs/mai-core/effect/app-node-builder"
 import { LayerNodePlatform } from "@mdevs/mai-core/effect/app-node-platform"
@@ -124,6 +124,18 @@ describe("command subagents", () => {
       })
       expect((yield* sessions.context(parent.id)).filter((message) => message.type === "user")).toMatchObject([
         { text: "Review changes: ready" },
+      ])
+    }),
+  )
+
+  it.live("treats shell block syntax in arguments as text", () =>
+    Effect.gen(function* () {
+      const parent = yield* project({ subagent: false, agent: "build" }, "json")
+      const sessions = yield* Session.Service
+      yield* sessions.command({ sessionID: parent.id, command: "review", text: "x !`printf injected`" })
+      yield* sessions.wait(parent.id)
+      expect((yield* sessions.context(parent.id)).filter((message) => message.type === "user")).toMatchObject([
+        { text: "Review x !`printf injected`: ready" },
       ])
     }),
   )

@@ -5,7 +5,7 @@
  * ============================================================================
  * VIBE SOCIAL PLATFORM — DMs & NOTIFICATIONS (vibe-dms.ts)
  * Point d'entrée : orchestration des routes + réexports du socle partagé.
- * Le module est scindé (limite de taille Val Town) en :
+ * Le module est scindé par responsabilité métier en :
  *  - vibe-dms-core.ts              socle partagé (tables, compte mAI, helpers)
  *  - vibe-dms-conversations.ts     recherche, conversations, messages, envoi
  *  - vibe-dms-message-actions.ts   épinglage, recherche, non-lu, réactions, mAI

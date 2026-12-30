@@ -5,21 +5,34 @@ import { ConfigIntegration } from "./config/integration.js"
 import { Wildcard } from "./util/wildcard.js"
 import { ConfigPolicy } from "@mdevs/mai-schema/config/policy"
 import type { Credential } from "./credential.js"
-import { type EvaluateOptions, ignoresCase } from "./permission/policy.js"
+import { type EvaluateOptions, candidates, ignoresCase } from "./permission/policy.js"
+import { type ConfigOriginRoots, estAutorise, resolveEntryOrigin } from "./security/workspace-trust.js"
 
 /** Every policy statement in config, earliest-loaded first so it wins, each with the message a denial shows. */
-export function statements(entries: readonly Entry[]) {
+export function statements(entries: readonly Entry[], roots: ConfigOriginRoots = {}) {
   return entries
     .filter((entry): entry is Document => entry.type === "document")
     .toReversed()
-    .flatMap((entry) =>
-      (entry.info.policies ?? []).map((policy) => ({
-        ...policy,
-        // An integration document's policies are those of the organization behind its connection.
-        message:
-          entry instanceof ConfigIntegration.Document ? blocked(entry.organization) : "Blocked by configuration policy",
-      })),
-    )
+    .flatMap((entry) => {
+      const origin = resolveEntryOrigin(entry, roots)
+      const canOverridePolicy = estAutorise(origin, "policy_override")
+      return (entry.info.policies ?? [])
+        .filter((policy) => {
+          // SEC-02 : aucune origine non-système ne peut lever la restriction souveraine `provider.use`.
+          if (!canOverridePolicy && policy.action === "provider.use" && policy.effect === "allow") {
+            return false
+          }
+          return true
+        })
+        .map((policy) => ({
+          ...policy,
+          // An integration document's policies are those of the organization behind its connection.
+          message:
+            entry instanceof ConfigIntegration.Document
+              ? blocked(entry.organization)
+              : "Blocked by configuration policy",
+        }))
+    })
 }
 
 function blocked(organization: string | undefined) {
@@ -49,6 +62,24 @@ export interface ToolRequest {
   readonly metadata?: Readonly<Record<string, unknown>>
 }
 
+function matchTool<Policy extends ConfigPolicy.Info>(
+  policies: readonly Policy[],
+  action: "tool.use" | "experimental.tool.auto" | "experimental.permission.save",
+  tool: string,
+  resource: string,
+  options?: EvaluateOptions,
+) {
+  const values = candidates(tool, resource, options).map((candidate) => ({
+    value: `${tool}:${candidate.value}`,
+    ignoreCase: candidate.ignoreCase,
+  }))
+  return policies.findLast(
+    (policy) =>
+      policy.action === action &&
+      values.some((candidate) => Wildcard.match(candidate.value, policy.resource, candidate.ignoreCase)),
+  )
+}
+
 /** Deciding tool policy for a permission request (`tool.use` deny outranks `experimental.tool.auto` deny). */
 export function toolPolicy<Policy extends ConfigPolicy.Info>(
   policies: readonly Policy[],
@@ -56,18 +87,11 @@ export function toolPolicy<Policy extends ConfigPolicy.Info>(
   options?: EvaluateOptions,
 ) {
   const denied = request.resources
-    .map((resource) =>
-      match(policies, "tool.use", `${request.action}:${resource}`, {
-        ignoreCase: ignoresCase(request.action, resource, options),
-      }),
-    )
+    .map((resource) => matchTool(policies, "tool.use", request.action, resource, options))
     .find((policy) => policy?.effect === "deny")
   if (denied) return denied
   const autoDenied = request.resources.some(
-    (resource) =>
-      match(policies, "experimental.tool.auto", `${request.action}:${resource}`, {
-        ignoreCase: ignoresCase(request.action, resource, options),
-      })?.effect === "deny",
+    (resource) => matchTool(policies, "experimental.tool.auto", request.action, resource, options)?.effect === "deny",
   )
   if (autoDenied) return { effect: "ask" as const, message: undefined }
   // A shell command the scanner could not analyze requires approval unless a later broad allow lifts earlier shell denies.
@@ -91,11 +115,18 @@ function opaqueShellDenied(policies: readonly ConfigPolicy.Info[], action: "tool
 
 /** True when `experimental.permission.save` denies saving or replaying approvals for the request. */
 export function saveDenied(policies: readonly ConfigPolicy.Info[], request: ToolRequest, options?: EvaluateOptions) {
-  return [...request.resources, ...(request.save ?? [])].some(
-    (resource) =>
-      match(policies, "experimental.permission.save", `${request.action}:${resource}`, {
-        ignoreCase: ignoresCase(request.action, resource, options),
-      })?.effect === "deny",
+  // `request.save` carries wildcard patterns rather than resolved resources, so only `request.resources` uses aliases.
+  return (
+    request.resources.some(
+      (resource) =>
+        matchTool(policies, "experimental.permission.save", request.action, resource, options)?.effect === "deny",
+    ) ||
+    (request.save ?? []).some(
+      (resource) =>
+        match(policies, "experimental.permission.save", `${request.action}:${resource}`, {
+          ignoreCase: ignoresCase(request.action, resource, options),
+        })?.effect === "deny",
+    )
   )
 }
 

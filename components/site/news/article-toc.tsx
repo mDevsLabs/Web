@@ -42,12 +42,14 @@ export function ArticleToc({ headings }: { headings: ArticleHeading[] }) {
         </nav>
       </details>
 
-      <nav className="hidden rounded-2xl border border-white/60 bg-white/40 p-4 shadow-sm backdrop-blur-md lg:block">
-        <p className="mb-3 flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-500">
+      <nav className="hidden min-h-0 rounded-2xl border border-white/60 bg-white/40 p-4 shadow-sm backdrop-blur-md lg:flex lg:flex-col">
+        <p className="mb-3 flex shrink-0 items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-500">
           <List className="h-4 w-4" />
           Sommaire
         </p>
-        <HeadingList headings={headings} />
+        <div className="min-h-0 overflow-y-auto pr-1">
+          <HeadingList headings={headings} />
+        </div>
       </nav>
     </>
   );

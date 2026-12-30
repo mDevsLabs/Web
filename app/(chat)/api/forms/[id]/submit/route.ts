@@ -8,6 +8,7 @@ import { ChatbotError } from "@/lib/errors";
 import { submitFormResponse } from "@/lib/forms/queries";
 import { REWARD_TYPES } from "@/lib/forms/types";
 import { redactMcpError } from "@/lib/mcp/redaction";
+import { refuserMutationCrossOrigin } from "@/lib/security/origine-confiance";
 
 const submitSchema = z.object({
   answers: z.record(z.string(), z.unknown()),
@@ -18,6 +19,10 @@ export async function POST(
   request: Request,
   props: { params: Promise<{ id: string }> }
 ) {
+  const crossOrigin = refuserMutationCrossOrigin(request);
+  if (crossOrigin) {
+    return crossOrigin;
+  }
   try {
     const params = await props.params;
     const formId = params.id;

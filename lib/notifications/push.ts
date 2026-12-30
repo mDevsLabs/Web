@@ -1,6 +1,6 @@
 import "server-only";
 
-import { and, eq, isNull } from "drizzle-orm";
+import { and, desc, eq, isNull } from "drizzle-orm";
 import { dbReady } from "@/lib/db/queries/connection";
 import { pushSubscription } from "@/lib/db/schema";
 import { decrypt, encrypt, isEncryptionConfigured } from "@/lib/mcp/encryption";
@@ -150,6 +150,8 @@ export async function sendWebPushToUser(params: {
         isNull(pushSubscription.disabledAt)
       )
     )
+    // BUG-78 : cibler les appareils les plus récemment actifs.
+    .orderBy(desc(pushSubscription.lastSeenAt))
     .limit(10);
 
   if (subs.length === 0) {

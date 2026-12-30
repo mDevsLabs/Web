@@ -12,7 +12,7 @@ import {
   ZapIcon,
 } from "@mdevs/icons";
 import type React from "react";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { toast } from "sonner";
 import { AgentIcon } from "@/components/agents/agent-icon";
 import { AGENT_COLORS, AGENT_ICONS } from "@/components/agents/agent-presets";
@@ -189,6 +189,15 @@ export function SkillEditorModal({
     }
     setPreviewPrompt(substituteSkillParams(formInstructions, resolved));
   };
+
+  const paramKeysRef = useRef<string[]>([]);
+  const nextParamKeyRef = useRef(0);
+  while (paramKeysRef.current.length < formParameters.length) {
+    paramKeysRef.current.push(`param-${nextParamKeyRef.current++}`);
+  }
+  if (paramKeysRef.current.length > formParameters.length) {
+    paramKeysRef.current.length = formParameters.length;
+  }
 
   return (
     <Dialog onOpenChange={onOpenChange} open={open}>
@@ -647,7 +656,7 @@ export function SkillEditorModal({
             {formParameters.map((p, idx) => (
               <div
                 className="grid grid-cols-12 gap-2 items-end p-2 rounded-xl border border-border/40 bg-muted/20"
-                key={idx}
+                key={paramKeysRef.current[idx] ?? `param-fb-${idx}`}
               >
                 <div className="col-span-3 space-y-1">
                   <Label className="text-[11px]">Nom *</Label>
@@ -705,7 +714,7 @@ export function SkillEditorModal({
                 <div className="col-span-2 flex items-center gap-1.5 pt-6">
                   <Checkbox
                     checked={!!p.required}
-                    id={`skill-param-req-${idx}`}
+                    id={`skill-param-req-${paramKeysRef.current[idx] ?? idx}`}
                     onCheckedChange={(checked) =>
                       onFormParametersChange((prev) =>
                         prev.map((x, i) =>
@@ -716,7 +725,7 @@ export function SkillEditorModal({
                   />
                   <Label
                     className="text-xs font-normal cursor-pointer"
-                    htmlFor={`skill-param-req-${idx}`}
+                    htmlFor={`skill-param-req-${paramKeysRef.current[idx] ?? idx}`}
                   >
                     Requis
                   </Label>
@@ -724,11 +733,12 @@ export function SkillEditorModal({
                 <div className="col-span-2 flex gap-1">
                   <Button
                     className="h-8"
-                    onClick={() =>
+                    onClick={() => {
+                      paramKeysRef.current.splice(idx, 1);
                       onFormParametersChange((prev) =>
                         prev.filter((_, i) => i !== idx)
-                      )
-                    }
+                      );
+                    }}
                     size="sm"
                     type="button"
                     variant="ghost"

@@ -32,4 +32,25 @@ test("preserves permission roots and self-contained metadata", () => {
       },
     }),
   ).toMatchObject({ title: 'Publier "Report" vers console:mai-officiel.vercel.app:org_1 (private)', lines: [] })
+  expect(
+    permissionPresentation({
+      action: "handoff",
+      resources: ["*"],
+      metadata: { message: "Ajouter un TTL de 5 minutes.\nConserver la limite LRU." },
+    }),
+  ).toMatchObject({
+    icon: "→",
+    title: "Envoyer à l’agent principal",
+    lines: ["Ajouter un TTL de 5 minutes.", "Conserver la limite LRU."],
+  })
+  expect(
+    permissionPresentation({
+      action: "handoff",
+      resources: ["*"],
+      input: { message: "Repli depuis l’entrée de l’outil" },
+    }),
+  ).toMatchObject({
+    title: "Envoyer à l’agent principal",
+    lines: ["Repli depuis l’entrée de l’outil"],
+  })
 })

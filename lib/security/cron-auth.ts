@@ -17,14 +17,16 @@
  *      (`ALLOW_LOCAL_CRON_BYPASS=true`) ET sur un hôte loopback. Un appel
  *      distant pendant `next dev` reste refusé.
  */
+import { BODY_LIMITS } from "@/lib/api/bounded-body";
 import { getCronBaseUrl } from "@/lib/cron/base-url";
 import { getClientIp, normalizeIp } from "@/lib/net/client-ip";
+import { hasCloudflareEnvMarker } from "@/lib/runtime/platform";
 import { sanitizeSecret, verifyCronAuth } from "./timing";
 
 export const CRON_LOCAL_BYPASS_ENV = "ALLOW_LOCAL_CRON_BYPASS";
 
 export type CronAuthRefusalReason =
-  "bypass_refused" | "invalid_secret" | "missing_secret";
+  "bypass_refused" | "invalid_secret" | "misconfigured" | "missing_secret";
 
 export type CronAuthDecision =
   { ok: true } | { ok: false; reason: CronAuthRefusalReason };
@@ -64,6 +66,7 @@ export function isDeployedRuntime(env: Env = process.env): boolean {
   return Boolean(
     env.VERCEL ||
       env.VERCEL_ENV ||
+      hasCloudflareEnvMarker(env) ||
       env.CI ||
       env.STAGING ||
       env.RAILWAY_ENVIRONMENT ||
@@ -98,10 +101,10 @@ export function authorizeCronRequest(
     return { ok: false, reason: "bypass_refused" };
   }
 
-  // Si le serveur dev n'est pas lié strictement à la boucle locale (ex. --host
-  // 0.0.0.0), l'en-tête Host est falsifiable à distance : bypass refusé.
+  // SEC-36 : le bypass cron local exige MAI_DEV_BIND_HOST explicitement loopback
+  // (jamais inconnu, sinon l'en-tête Host est falsifiable sur le LAN).
   const bindHost = env.MAI_DEV_BIND_HOST?.trim();
-  if (bindHost && !isLoopbackHostname(bindHost)) {
+  if (!bindHost || !isLoopbackHostname(bindHost)) {
     return { ok: false, reason: "bypass_refused" };
   }
 
@@ -138,6 +141,20 @@ export function authorizeCronRequest(
     : { ok: false, reason: "bypass_refused" };
 }
 
+/** URL publique attendue par la signature QStash, `null` si la base manque. */
+function resolveExpectedCronUrl(request: Request, env: Env): string | null {
+  const base = getCronBaseUrl(env);
+  if (!base) {
+    return null;
+  }
+  try {
+    const parsedReq = new URL(request.url);
+    return `${new URL(base).origin}${parsedReq.pathname}${parsedReq.search}`;
+  } catch {
+    return null;
+  }
+}
+
 /**
  * Vérification asynchrone préférée pour les routes CRON : valide en priorité
  * la signature cryptographique `Upstash-Signature` lorsque QStash est configuré,
@@ -154,6 +171,15 @@ export async function authorizeCronRequestAsync(
   const nextSigningKey = sanitizeSecret(env.QSTASH_NEXT_SIGNING_KEY);
 
   if (signature && currentSigningKey) {
+    // Sans URL de base, la signature ne serait liée à aucune route : un message
+    // signé pour un tick pourrait être rejoué sur un autre. Refus fail-closed.
+    const expectedUrl = resolveExpectedCronUrl(request, env);
+    if (!expectedUrl) {
+      console.error(
+        "[cron-auth] qstash_refused reason=misconfigured detail=base_url_missing_or_invalid"
+      );
+      return { ok: false, reason: "misconfigured" };
+    }
     try {
       const { Receiver } = await import("@upstash/qstash");
       const receiver = new Receiver({
@@ -161,22 +187,47 @@ export async function authorizeCronRequestAsync(
         devMode: false,
         ...(nextSigningKey ? { nextSigningKey } : {}),
       });
-      const body = await request.clone().text();
-      const base = getCronBaseUrl(env);
-      let expectedUrl: string | undefined;
-      if (base) {
-        try {
-          const parsedReq = new URL(request.url);
-          const parsedBase = new URL(base);
-          expectedUrl = `${parsedBase.origin}${parsedReq.pathname}${parsedReq.search}`;
-        } catch {
-          expectedUrl = undefined;
+      // SEC-35 : lecture bornée du corps AVANT matérialisation et vérification QStash.
+      // Ne pas `await reader.cancel()` sur une branche `request.clone()` : dans undici,
+      // l'annulation d'une seule branche d'un tee() attend la seconde branche et bloque.
+      const maxBytes = BODY_LIMITS.IMPORT_OR_WEBHOOK;
+      const declaredLength = Number(
+        request.headers.get("content-length") ?? "0"
+      );
+      if (Number.isFinite(declaredLength) && declaredLength > maxBytes) {
+        return { ok: false, reason: "invalid_secret" };
+      }
+      const cloned = request.clone();
+      let bodyText = "";
+      if (cloned.body) {
+        const reader = cloned.body.getReader();
+        const chunks: Uint8Array[] = [];
+        let total = 0;
+        while (true) {
+          const { done, value } = await reader.read();
+          if (done) break;
+          if (!value || value.byteLength === 0) continue;
+          total += value.byteLength;
+          if (total > maxBytes) {
+            void reader.cancel().catch(() => {});
+            reader.releaseLock();
+            return { ok: false, reason: "invalid_secret" };
+          }
+          chunks.push(value);
         }
+        reader.releaseLock();
+        const merged = new Uint8Array(total);
+        let offset = 0;
+        for (const chunk of chunks) {
+          merged.set(chunk, offset);
+          offset += chunk.byteLength;
+        }
+        bodyText = new TextDecoder("utf-8", { fatal: true }).decode(merged);
       }
       const valid = await receiver.verify({
-        body,
+        body: bodyText,
         signature,
-        ...(expectedUrl ? { url: expectedUrl } : {}),
+        url: expectedUrl,
       });
       return valid ? { ok: true } : { ok: false, reason: "invalid_secret" };
     } catch {

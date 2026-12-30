@@ -149,7 +149,7 @@ export async function POST(
     if (error instanceof ChatbotError) {
       return error.toResponse();
     }
-    console.error("POST chat unlock error:", error);
+    console.error("Erreur de déverrouillage du chat :", error);
     return errorResponse("database_error");
   }
 }

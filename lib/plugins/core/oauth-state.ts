@@ -7,6 +7,7 @@ import {
   mcpOAuthStateContext,
   mcpOAuthTransactionContext,
 } from "@/lib/mcp/encryption";
+import { isCloudflarePreview } from "@/lib/runtime/platform";
 import { timingSafeCompare } from "@/lib/security/timing";
 import { readEnv } from "@/lib/utils/env";
 import "server-only";
@@ -575,11 +576,18 @@ const TRUSTED_ORIGIN_ENV = [
 
 function trustedPreviewOrigins(): Set<string> {
   const origins = new Set<string>();
-  if (readEnv("VERCEL_ENV") !== "preview") {
+  const isVercelPreview = readEnv("VERCEL_ENV") === "preview";
+  const isCfPreview =
+    isCloudflarePreview() ||
+    readEnv("MAI_DEPLOY_ENV")?.trim().toLowerCase() === "preview";
+  if (!(isVercelPreview || isCfPreview)) {
     return origins;
   }
   // Variables fournies par l'environnement de déploiement preview (non falsifiables par Host).
-  for (const rawHost of [readEnv("VERCEL_URL"), readEnv("VERCEL_BRANCH_URL")]) {
+  const platformHosts = isVercelPreview
+    ? [readEnv("VERCEL_URL"), readEnv("VERCEL_BRANCH_URL")]
+    : [readEnv("CF_PAGES_URL")];
+  for (const rawHost of platformHosts) {
     const clean = rawHost
       ?.trim()
       .replace(/^https?:\/\//i, "")

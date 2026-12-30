@@ -6,6 +6,7 @@ import {
   logError,
   zodIssuesMessage,
 } from "@/lib/api/error-response";
+import { enforceApiRateLimit } from "@/lib/api/rate-limit";
 import { planGuardResponse, requirePaidPlan } from "@/lib/auth/plan-guard";
 import { saveChat, saveMessages } from "@/lib/db/queries";
 import { getDb } from "@/lib/db/queries/connection";
@@ -64,6 +65,14 @@ export async function POST(
     }
 
     const userId = guard.user.id || guard.user.email;
+    const limited = await enforceApiRateLimit({
+      action: "chat_mutation",
+      request,
+      userId,
+    });
+    if (limited) {
+      return limited;
+    }
     const db = getDb();
 
     const [sourceChat] = await db
@@ -150,9 +159,22 @@ export async function POST(
       visibility: "private",
     });
 
+    const inheritDeviceExecution =
+      sourceChat.executionTarget === "device" &&
+      Boolean(sourceChat.executionDeviceId) &&
+      Boolean(sourceChat.executionDirectory);
+
     await db
       .update(chat)
       .set({
+        ...(inheritDeviceExecution
+          ? {
+              executionDeviceId: sourceChat.executionDeviceId,
+              executionDirectory: sourceChat.executionDirectory,
+              executionRootId: sourceChat.executionRootId ?? null,
+              executionTarget: "device" as const,
+            }
+          : {}),
         parentChatId: sourceChat.id,
         planMeta: {
           summary: planMarkdown.slice(0, 400),
@@ -192,6 +214,7 @@ export async function POST(
     return Response.json(
       {
         agentChatId,
+        executionTarget: inheritDeviceExecution ? "device" : "cloud",
         parentChatId: sourceChat.id,
         title,
       },

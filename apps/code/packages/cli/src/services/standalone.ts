@@ -1,6 +1,6 @@
 import { CrossSpawnSpawner } from "@mdevs/mai-util/cross-spawn-spawner"
 import { LayerNode } from "@mdevs/mai-util/effect/layer-node"
-import { Deferred, Effect, Schema, Stream } from "effect"
+import { Deferred, Duration, Effect, Schema, Stream } from "effect"
 import { ChildProcess, ChildProcessSpawner } from "effect/process"
 import { randomBytes } from "node:crypto"
 import { selfCommand } from "../util/process"
@@ -10,6 +10,8 @@ const decodeReady = Schema.decodeUnknownPromise(Schema.fromJsonString(Ready))
 
 type Options = {
   readonly command?: ReadonlyArray<string>
+  /** How long to wait for the server's ready line before giving up. */
+  readonly readyTimeout?: Duration.Input
 }
 
 const startupDirectory = process.cwd()
@@ -52,7 +54,20 @@ const makeEndpoint = Effect.fn("cli.standalone.endpoint")(
       ),
       Effect.forkScoped,
     )
-    const output = yield* Deferred.await(readyLine)
+    // A child that stalls without exiting would otherwise leave the caller waiting forever.
+    const timeout = Duration.fromInputUnsafe(options.readyTimeout ?? "60 seconds")
+    const output = yield* Deferred.await(readyLine).pipe(
+      Effect.timeoutOrElse({
+        duration: timeout,
+        orElse: () =>
+          Effect.fail(
+            new Error(
+              `Standalone server did not report readiness within ${Duration.format(timeout)}; ` +
+                "set MAI_CODE_PRINT_LOGS=1 to see its logs",
+            ),
+          ),
+      }),
+    )
     const ready = yield* Effect.tryPromise(() => decodeReady(output))
     return {
       url: ready.url,

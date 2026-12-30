@@ -39,8 +39,8 @@ import {
   pushPromptHistory,
 } from "./prompt.shared"
 import { parseSlashHead } from "../prompt/parse"
-import { Keymap } from "../context/keymap"
 import { realignEditorPromptParts, resolveEditorSlashValue } from "./prompt.editor"
+import { registerPromptKeymap } from "./footer.prompt-keymap"
 import type { RunDelivery, RunPrompt, RunPromptPart } from "./types"
 
 import {
@@ -716,202 +716,6 @@ export function createPromptState(input: PromptInput): PromptState {
     refresh()
   }
 
-  const baseBindingsEnabled = () => {
-    const current = input.view()
-    if (current === "command") return false
-    if (current === "skill") return false
-    if (current === "model") return false
-    if (current === "variant") return false
-    if (current === "settings") return false
-    if (current === "queued-menu") return false
-    if (current === "subagent-menu") return false
-    return true
-  }
-
-  Keymap.createLayer(() => ({
-    enabled: baseBindingsEnabled(),
-    commands: [
-      {
-        id: "prompt.clear",
-        title: "Effacer l’invite ou quitter",
-        group: "Prompt",
-        run() {
-          if (requestExit()) return
-          return false
-        },
-      },
-    ],
-  }))
-
-  Keymap.createLayer(() => ({
-    enabled: input.prompt(),
-    commands: [
-      {
-        id: "prompt.paste",
-        title: "Coller",
-        group: "Prompt",
-        run: () => paste(),
-      },
-      {
-        id: "session.interrupt",
-        title: "Interrompre la session",
-        group: "Session",
-        run() {
-          if (input.onInterrupt()) return
-          return false
-        },
-      },
-    ],
-  }))
-
-  Keymap.createLayer(() => ({
-    priority: 1,
-    enabled: input.prompt() && (!visible() || mode() === "slash"),
-    commands: [
-      {
-        id: "prompt.queue",
-        title: "Mettre l’invite en file",
-        group: "Prompt",
-        palette: true,
-        run() {
-          onSubmit("queue")
-        },
-      },
-    ],
-  }))
-
-  Keymap.createLayer(() => ({
-    priority: 1,
-    enabled: input.prompt() && !visible(),
-    commands: [
-      {
-        id: "prompt.editor",
-        title: "Ouvrir l’éditeur",
-        group: "Prompt",
-        run() {
-          void openEditor()
-        },
-      },
-    ],
-  }))
-
-  Keymap.createLayer(() => ({
-    priority: 1,
-    enabled: input.prompt() && !visible(),
-    commands: [
-      {
-        id: "prompt.history.previous",
-        title: "Historique d’invite précédent",
-        group: "Prompt",
-        run(_input: string | undefined, event?: KeyEvent) {
-          if (!event) return false
-          return historyCommand(-1, event)
-        },
-      },
-      {
-        id: "prompt.history.next",
-        title: "Historique d’invite suivant",
-        group: "Prompt",
-        run(_input: string | undefined, event?: KeyEvent) {
-          if (!event) return false
-          return historyCommand(1, event)
-        },
-      },
-    ],
-  }))
-
-  Keymap.createLayer(() => ({
-    enabled: input.prompt() && !visible(),
-    commands: [
-      {
-        bind: "!",
-        title: "Mode shell",
-        group: "Prompt",
-        run() {
-          if (shell()) return false
-          if (!area || area.isDestroyed) return false
-          if (area.cursorOffset !== 0) return false
-          setShellMode(true)
-        },
-      },
-    ],
-  }))
-
-  Keymap.createLayer(() => ({
-    enabled: input.prompt() && shell() && !visible(),
-    commands: [
-      {
-        bind: "escape",
-        title: "Quitter le mode shell",
-        group: "Prompt",
-        run: () => setShellMode(false),
-      },
-      {
-        bind: "backspace",
-        title: "Quitter le mode shell",
-        group: "Prompt",
-        run() {
-          if (!area || area.isDestroyed) return false
-          if (area.cursorOffset !== 0) return false
-          setShellMode(false)
-        },
-      },
-    ],
-  }))
-
-  Keymap.createLayer(() => ({
-    enabled: input.prompt() && visible(),
-    commands: [
-      {
-        id: "prompt.autocomplete.prev",
-        title: "Élément précédent",
-        group: "Autocomplétion",
-        run: () => menu.move(-1),
-      },
-      {
-        id: "prompt.autocomplete.next",
-        title: "Élément suivant",
-        group: "Autocomplétion",
-        run: () => menu.move(1),
-      },
-      {
-        id: "prompt.autocomplete.hide",
-        title: "Masquer l’autocomplétion",
-        group: "Autocomplétion",
-        run: cancelAutocomplete,
-      },
-      {
-        id: "prompt.autocomplete.select",
-        title: "Sélectionner l’élément",
-        group: "Autocomplétion",
-        run() {
-          if (mode() === "slash" && options().length === 0) {
-            hide()
-            return
-          }
-          select()
-        },
-      },
-      {
-        id: "prompt.autocomplete.complete",
-        title: "Compléter l’élément",
-        group: "Autocomplétion",
-        run() {
-          if (mode() === "slash" && options().length === 0) {
-            hide()
-            return
-          }
-          const item = options()[menu.selected()]
-          if (item?.kind === "mention" && item.directory) {
-            expand()
-            return
-          }
-          select()
-        },
-      },
-    ],
-  }))
-
   const onKeyDown = (event: KeyEvent) => {
     if (input.state().phase === "idle" && event.name.toLowerCase() === "escape") {
       input.onInputClear()
@@ -1022,6 +826,27 @@ export function createPromptState(input: PromptInput): PromptState {
     syncDraft()
     submitPrompt(promptCopy(draft), delivery)
   }
+
+  registerPromptKeymap({
+    input,
+    getArea: () => area,
+    shell,
+    setShellMode,
+    visible,
+    mode,
+    options,
+    selected: menu.selected,
+    moveMenu: menu.move,
+    requestExit,
+    paste,
+    onSubmit,
+    openEditor,
+    historyCommand,
+    cancelAutocomplete,
+    hide,
+    select,
+    expand,
+  })
 
   const submitText = (text: string) => {
     submitPrompt({ text, parts: [] })

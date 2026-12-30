@@ -1,5 +1,6 @@
 import { createClient } from "redis";
 import { sanitizeConnectionString } from "@/lib/db/connection-string";
+import { isCloudflareRuntime } from "@/lib/runtime/platform";
 
 const REDIS_CONNECT_TIMEOUT_MS = 2500;
 const REDIS_FAILURE_COOLDOWN_MS = 30_000;
@@ -97,6 +98,11 @@ export function resolveRedisUrl(
  * Ne rejette jamais.
  */
 export async function getRedisClient(): Promise<AppRedisClient | null> {
+  // Sur Cloudflare Workers, une connexion TCP globale ne peut pas survivre
+  // entre requêtes isolées : on bascule sur les replis sans Redis.
+  if (isCloudflareRuntime()) {
+    return null;
+  }
   const url = resolveRedisUrl();
   if (!url) {
     return null;
@@ -155,6 +161,9 @@ export async function getRedisClient(): Promise<AppRedisClient | null> {
  * L'appelant est responsable de sa fermeture (`quit()`/`disconnect()`).
  */
 export async function createRedisSubscriberClient(): Promise<AppRedisClient | null> {
+  if (isCloudflareRuntime()) {
+    return null;
+  }
   const url = resolveRedisUrl();
   if (!url || shouldSkipForCooldown(url)) {
     return null;
@@ -200,6 +209,9 @@ let subscriberPromise: Promise<AppRedisClient | null> | null = null;
 const channelListeners = new Map<string, Set<(message: string) => void>>();
 
 export async function getSharedRedisSubscriber(): Promise<AppRedisClient | null> {
+  if (isCloudflareRuntime()) {
+    return null;
+  }
   const url = resolveRedisUrl();
   if (!url || shouldSkipForCooldown(url)) {
     return null;

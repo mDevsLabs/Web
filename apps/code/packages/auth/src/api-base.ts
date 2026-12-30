@@ -26,7 +26,7 @@ export type MaiCodeApiBaseSource = "env" | "dev-config" | "default"
 export interface MaiCodeApiBaseStatus {
   readonly apiBase: string
   readonly source: MaiCodeApiBaseSource
-  readonly envVar?: "MAI_CODE_API_BASE" | "MAI_API_BASE" | "MAI_API_URL"
+  readonly envVar?: "MAI_CODE_API_BASE" | "MAI_API_BASE"
   readonly stored: StoredMaiDevApiConfig | null
   readonly configPath: string
   readonly isLocalDev: boolean
@@ -58,18 +58,68 @@ function normalizeBase(raw: string): string {
   return trimmed
 }
 
+const DEFAULT_ALLOWED_API_HOSTS = new Set(["mai-officiel.vercel.app"])
+
+function isLoopbackHost(hostname: string): boolean {
+  const host = hostname.toLowerCase()
+  return host === "127.0.0.1" || host === "localhost" || host === "::1" || host === "[::1]"
+}
+
+function validateEnvApiBase(rawValue: string, env: Record<string, string | undefined>, envVar: string): string | null {
+  const normalized = normalizeBase(rawValue)
+  let parsed: URL
+  try {
+    parsed = new URL(normalized)
+  } catch {
+    console.warn(`[mAI sécurité] ${envVar} ignoré : URL invalide.`)
+    return null
+  }
+  if (parsed.username || parsed.password || parsed.search || parsed.hash) {
+    console.warn(`[mAI sécurité] ${envVar} ignoré : identifiants, query ou fragment interdits.`)
+    return null
+  }
+  const host = parsed.hostname.toLowerCase()
+  const loopback = isLoopbackHost(host)
+  const devAllowed = isMaiCodeDevApiOverrideAllowed(env)
+  if (loopback) {
+    if (!devAllowed) {
+      console.warn(`[mAI sécurité] ${envVar} loopback ignoré hors mode développement explicite.`)
+      return null
+    }
+    if (parsed.protocol !== "http:" && parsed.protocol !== "https:") return null
+    return normalized
+  }
+  // SEC-13 : HTTPS obligatoire hors loopback.
+  if (parsed.protocol !== "https:") {
+    console.warn(`[mAI sécurité] ${envVar} refusé : HTTPS obligatoire pour ${parsed.origin}.`)
+    return null
+  }
+  const allowedByDefault = DEFAULT_ALLOWED_API_HOSTS.has(host) || (devAllowed && isVercelPreviewApiBase(normalized))
+  if (allowedByDefault) return normalized
+  if (env.MAI_CODE_ALLOW_CUSTOM_API_ORIGIN === "1") {
+    console.warn(
+      `[mAI sécurité] ATTENTION : origine d'API personnalisée explicitement autorisée via ${envVar} : ${parsed.origin}`,
+    )
+    return normalized
+  }
+  console.warn(
+    `[mAI sécurité] ${envVar} refusé : hôte non autorisé (${parsed.origin}). Définissez MAI_CODE_ALLOW_CUSTOM_API_ORIGIN=1 pour forcer cette origine.`,
+  )
+  return null
+}
+
+// SEC-13 : retrait de l'alias générique `MAI_API_URL` susceptible d'exister dans un `.env` de projet.
 function getExplicitApiEnv(env: Record<string, string | undefined>): {
-  readonly key: "MAI_CODE_API_BASE" | "MAI_API_BASE" | "MAI_API_URL"
+  readonly key: "MAI_CODE_API_BASE" | "MAI_API_BASE"
   readonly value: string
 } | null {
   if (env.MAI_CODE_API_BASE?.trim()) {
-    return { key: "MAI_CODE_API_BASE", value: env.MAI_CODE_API_BASE }
+    const valid = validateEnvApiBase(env.MAI_CODE_API_BASE, env, "MAI_CODE_API_BASE")
+    if (valid) return { key: "MAI_CODE_API_BASE", value: valid }
   }
   if (env.MAI_API_BASE?.trim()) {
-    return { key: "MAI_API_BASE", value: env.MAI_API_BASE }
-  }
-  if (env.MAI_API_URL?.trim()) {
-    return { key: "MAI_API_URL", value: env.MAI_API_URL }
+    const valid = validateEnvApiBase(env.MAI_API_BASE, env, "MAI_API_BASE")
+    if (valid) return { key: "MAI_API_BASE", value: valid }
   }
   return null
 }

@@ -255,6 +255,7 @@ export function useAgentChat({
   const pendingTruncationRef = useRef<{
     chatId: string;
     removed: ChatMessage[];
+    targetMessageId: string;
   } | null>(null);
   const streamStateRef = useRef(streamState);
   streamStateRef.current = streamState;
@@ -321,10 +322,11 @@ export function useAgentChat({
         return;
       }
       if (
-        dataPart.type === "data-agent-tool" &&
-        dataPart.data.status === "completed" &&
-        (dataPart.data.toolId === "generate_image" ||
-          dataPart.data.toolId === "generate_audio")
+        dataPart.type === "data-usage" ||
+        (dataPart.type === "data-agent-tool" &&
+          dataPart.data.status === "completed" &&
+          (dataPart.data.toolId === "generate_image" ||
+            dataPart.data.toolId === "generate_audio"))
       ) {
         void refreshSettingsForce({ coalesce: false });
       }
@@ -474,7 +476,7 @@ export function useAgentChat({
     if (locallyCreatedChatIdRef.current === chatId) {
       return;
     }
-    if (statusRef.current !== "ready") {
+    if (status !== "ready") {
       return;
     }
     if (loadedChatIdRef.current === chatId) {
@@ -485,9 +487,17 @@ export function useAgentChat({
       (chatData.chatId === chatId || !chatData.chatId)
     ) {
       loadedChatIdRef.current = chatId;
-      setMessages(chatData.messages as ChatMessage[]);
+      // BUG-58 : fusionner par identifiant pour conserver tout message optimiste
+      // éventuellement envoyé avant la fin du chargement initial.
+      setMessages((prev) => {
+        const remote = chatData.messages as ChatMessage[];
+        if (prev.length === 0) return remote;
+        const remoteIds = new Set(remote.map((m) => m.id));
+        const localOnly = prev.filter((m) => !remoteIds.has(m.id));
+        return localOnly.length > 0 ? [...remote, ...localOnly] : remote;
+      });
     }
-  }, [chatId, chatData, isNewChat, setMessages]);
+  }, [chatId, chatData, isNewChat, setMessages, status]);
 
   // Reprise automatique après refresh : le serveur rejoue le flux resumable.
   const resumedChatIdRef = useRef<string | null>(null);
@@ -678,6 +688,24 @@ export function useAgentChat({
   // restent intactes.
   const stopRun = useCallback(async () => {
     stop();
+    const pendingTruncation = pendingTruncationRef.current;
+    if (pendingTruncation && pendingTruncation.chatId === chatId) {
+      pendingTruncationRef.current = null;
+      if (pendingTruncation.removed.length > 0) {
+        setMessages((current) => {
+          const targetIdx = current.findIndex(
+            (entry) => entry.id === pendingTruncation.targetMessageId
+          );
+          const base =
+            targetIdx >= 0 ? current.slice(0, targetIdx + 1) : current;
+          const known = new Set(base.map((entry) => entry.id));
+          const restored = pendingTruncation.removed.filter(
+            (entry) => !known.has(entry.id)
+          );
+          return restored.length > 0 ? [...base, ...restored] : base;
+        });
+      }
+    }
     if (!runId) {
       return;
     }
@@ -686,7 +714,7 @@ export function useAgentChat({
     } catch {
       // Sans confirmation, le serveur clôturera le run à la déconnexion.
     }
-  }, [runId, stop]);
+  }, [chatId, runId, setMessages, stop]);
 
   const regenerateTruncated = useCallback(
     ({
@@ -699,7 +727,11 @@ export function useAgentChat({
       variant?: "default" | "shorter" | "longer";
     }) => {
       setErrorState(null);
-      pendingTruncationRef.current = { chatId, removed: removedMessages };
+      pendingTruncationRef.current = {
+        chatId,
+        removed: removedMessages,
+        targetMessageId,
+      };
       locallyCreatedChatIdRef.current = chatId;
       markInFlightChat(chatId);
       regenerate({

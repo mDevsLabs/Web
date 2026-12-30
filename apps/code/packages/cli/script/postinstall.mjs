@@ -10,7 +10,7 @@
  */
 
 import { spawnSync } from "node:child_process"
-import { createHash } from "node:crypto"
+import { createHash, createPublicKey, verify as cryptoVerify } from "node:crypto"
 import fs from "node:fs"
 import fsp from "node:fs/promises"
 import os from "node:os"
@@ -19,9 +19,29 @@ import { fileURLToPath } from "node:url"
 
 const DEFAULT_RELEASES_API_URL = "https://api.github.com/repos/mDevsLabs/Web/releases"
 
-// Hôtes officiels de distribution. Un miroir privé doit être déclaré
-// explicitement dans MAI_CODE_CLI_TRUSTED_HOSTS ; il n'est jamais déduit de
-// l'URL fournie par l'environnement (sinon l'allowlist ne borne rien).
+/**
+ * Clé publique Ed25519 épinglée dans le code (SEC-20 / SEC-21 / Q3).
+ * Aucun remplacement par variable d'environnement n'est accepté.
+ * Tant qu'elle reste vide, la vérification de signature échoue fermée.
+ */
+export const PINNED_MANIFEST_PUBLIC_KEY_PEM = ""
+
+export function verifyManifestSignature(manifestText, signatureBase64, publicKeyPem = PINNED_MANIFEST_PUBLIC_KEY_PEM) {
+  const pem = String(publicKeyPem ?? "").trim()
+  if (!pem || !pem.includes("BEGIN PUBLIC KEY")) return false
+  try {
+    const normalizedSig = String(signatureBase64 ?? "").replace(/\s+/g, "")
+    if (!/^[A-Za-z0-9+/]{86}==$/.test(normalizedSig)) return false
+    const keyObject = createPublicKey({ format: "pem", key: pem, type: "spki" })
+    if (keyObject.asymmetricKeyType !== "ed25519") return false
+    return cryptoVerify(null, Buffer.from(manifestText, "utf8"), keyObject, Buffer.from(normalizedSig, "base64"))
+  } catch {
+    return false
+  }
+}
+
+// SEC-21 : hôtes officiels uniquement. Un élargissement exige MAI_CODE_CLI_TRUSTED_HOSTS
+// ET MAI_CODE_ALLOW_CUSTOM_HOSTS=1 explicitement (journalisé).
 const OFFICIAL_DOWNLOAD_HOSTS = new Set([
   "api.github.com",
   "github.com",
@@ -31,12 +51,40 @@ const OFFICIAL_DOWNLOAD_HOSTS = new Set([
   "codeload.github.com",
   "registry.npmjs.org",
 ])
-for (const host of (process.env.MAI_CODE_CLI_TRUSTED_HOSTS ?? "")
-  .split(",")
-  .map((item) => item.trim().toLowerCase())
-  .filter(Boolean)) {
-  OFFICIAL_DOWNLOAD_HOSTS.add(host)
+if (process.env.MAI_CODE_ALLOW_CUSTOM_HOSTS === "1" && process.env.MAI_CODE_CLI_TRUSTED_HOSTS?.trim()) {
+  const extraHosts = process.env.MAI_CODE_CLI_TRUSTED_HOSTS.split(",")
+    .map((item) => item.trim().toLowerCase())
+    .filter(Boolean)
+  if (extraHosts.length > 0) {
+    console.warn(`[mAI CLI] ATTENTION : hôtes personnalisés autorisés explicitement : ${extraHosts.join(", ")}`)
+    for (const host of extraHosts) OFFICIAL_DOWNLOAD_HOSTS.add(host)
+  }
 }
+
+function assertAllowedDownloadUrl(rawUrl, allowLoopback = false) {
+  let parsed
+  try {
+    parsed = new URL(rawUrl)
+  } catch {
+    throw new Error(`URL de téléchargement invalide : ${rawUrl}`)
+  }
+  if (parsed.username || parsed.password) {
+    throw new Error(`URL porteuse d'identifiants refusée : ${rawUrl}`)
+  }
+  const host = parsed.hostname.toLowerCase()
+  const loopback = host === "127.0.0.1" || host === "localhost" || host === "::1" || host === "[::1]"
+  if (loopback && allowLoopback) return parsed
+  if (parsed.protocol !== "https:") {
+    throw new Error(`HTTPS obligatoire pour ${rawUrl}`)
+  }
+  if (!OFFICIAL_DOWNLOAD_HOSTS.has(host)) {
+    throw new Error(`Hôte de téléchargement non autorisé : ${host}`)
+  }
+  return parsed
+}
+
+const MAX_MANIFEST_BYTES = 1024 * 1024
+const MAX_ARCHIVE_BYTES = 250 * 1024 * 1024
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 const PKG_DIR = path.resolve(__dirname, "..")
@@ -197,32 +245,61 @@ export function sha256Hex(data) {
   return createHash("sha256").update(data).digest("hex")
 }
 
-async function fetchJson(url, headers = {}, fetchFn = fetch) {
-  const response = await fetchFn(url, {
-    headers: {
+async function fetchWithValidatedRedirects(url, headers = {}, fetchFn = fetch, options = {}) {
+  const maxRedirects = options.maxRedirects ?? 5
+  const maxBytes = options.maxBytes ?? MAX_MANIFEST_BYTES
+  const timeoutMs = options.timeoutMs ?? 30_000
+  const allowLoopback = options.allowLoopback ?? false
+  let current = url
+  for (let hop = 0; hop <= maxRedirects; hop++) {
+    assertAllowedDownloadUrl(current, allowLoopback)
+    const response = await fetchFn(current, {
+      headers,
+      redirect: "manual",
+      signal: AbortSignal.timeout(timeoutMs),
+    })
+    if ([301, 302, 303, 307, 308].includes(response.status)) {
+      const location = response.headers.get("location")
+      if (!location) throw new Error(`Redirection sans Location depuis ${current}`)
+      current = new URL(location, current).href
+      continue
+    }
+    if (!response.ok) {
+      throw new Error(`HTTP ${response.status} sur ${current}`)
+    }
+    const contentLength = Number(response.headers.get("content-length") ?? "0")
+    if (Number.isFinite(contentLength) && contentLength > maxBytes) {
+      throw new Error(`Réponse trop volumineuse (${contentLength} > ${maxBytes} octets)`)
+    }
+    const buf = Buffer.from(await response.arrayBuffer())
+    if (buf.byteLength > maxBytes) {
+      throw new Error(`Réponse trop volumineuse (${buf.byteLength} > ${maxBytes} octets)`)
+    }
+    return buf
+  }
+  throw new Error(`Trop de redirections pour ${url}`)
+}
+
+async function fetchJson(url, headers = {}, fetchFn = fetch, allowLoopback = false) {
+  const buf = await fetchWithValidatedRedirects(
+    url,
+    {
       Accept: "application/vnd.github+json",
       "User-Agent": "mdevs-mai-cli-postinstall",
       ...headers,
     },
-    redirect: "follow",
-  })
-  if (!response.ok) {
-    throw new Error(`HTTP ${response.status} sur ${url}`)
-  }
-  return response.json()
+    fetchFn,
+    { maxBytes: MAX_MANIFEST_BYTES, timeoutMs: 15_000, allowLoopback },
+  )
+  return JSON.parse(buf.toString("utf8"))
 }
 
-async function fetchBuffer(url, fetchFn = fetch) {
-  const response = await fetchFn(url, {
-    headers: {
-      "User-Agent": "mdevs-mai-cli-postinstall",
-    },
-    redirect: "follow",
+async function fetchBuffer(url, fetchFn = fetch, options = {}) {
+  return fetchWithValidatedRedirects(url, { "User-Agent": "mdevs-mai-cli-postinstall" }, fetchFn, {
+    maxBytes: options.maxBytes ?? MAX_ARCHIVE_BYTES,
+    timeoutMs: 120_000,
+    allowLoopback: options.allowLoopback ?? false,
   })
-  if (!response.ok) {
-    throw new Error(`HTTP ${response.status} lors du téléchargement de ${url}`)
-  }
-  return Buffer.from(await response.arrayBuffer())
 }
 
 /**
@@ -267,11 +344,8 @@ export async function resolveReleaseMetadata(releasesBaseUrl, version, fetchFn =
     // Repli vers /latest
   }
 
-  const latest = await fetchJson(`${base}/latest`, {}, fetchFn)
-  if (!latest || !Array.isArray(latest.assets)) {
-    throw new Error(`Aucune release exploitable trouvée sur ${base} pour la version ${version}`)
-  }
-  return latest
+  // SEC-20 : pas de repli silencieux vers /latest ; la version exacte est obligatoire.
+  throw new Error(`Version exacte ${version} introuvable sur ${base} (repli /latest interdit).`)
 }
 
 /**
@@ -303,9 +377,42 @@ async function findExtractedBinary(dir, fileName) {
  * @param {string} destDir
  * @param {NodeJS.Platform} [platform]
  */
+/**
+ * SEC-27 : valide toutes les entrées d'une archive tar.gz / zip avant extraction
+ * (aucun chemin absolu, aucun `..`, aucun lien symbolique ni hardlink).
+ */
+function validateArchiveEntries(archivePath, kind) {
+  if (kind === "tar") {
+    const list = spawnSync("tar", ["-tvzf", archivePath], { encoding: "utf8" })
+    if (list.status !== 0) throw new Error(`Impossible de lister l'archive tar : ${list.stderr || ""}`)
+    for (const line of (list.stdout || "").split(/\r?\n/)) {
+      if (!line.trim()) continue
+      const typeChar = line[0]
+      if (typeChar === "l" || typeChar === "h" || typeChar === "c" || typeChar === "b" || typeChar === "p") {
+        throw new Error(`Entrée d'archive dangereuse refusée (${typeChar}) : ${line}`)
+      }
+      const entryPath = line.trim().split(/\s+/).slice(8).join(" ")
+      if (entryPath.startsWith("/") || entryPath.includes("..") || entryPath.includes("\\")) {
+        throw new Error(`Chemin d'archive interdit (zip-slip) : ${entryPath}`)
+      }
+    }
+    return
+  }
+  const list = spawnSync("unzip", ["-Z1", archivePath], { encoding: "utf8" })
+  if (list.status === 0) {
+    for (const entry of (list.stdout || "").split(/\r?\n/)) {
+      if (!entry.trim()) continue
+      if (entry.startsWith("/") || entry.includes("..") || entry.includes("\\") || /^[A-Za-z]:/.test(entry)) {
+        throw new Error(`Chemin d'archive ZIP interdit (zip-slip) : ${entry}`)
+      }
+    }
+  }
+}
+
 function extractArchive(archivePath, destDir, platform = process.platform) {
   if (archivePath.endsWith(".tar.gz") || archivePath.endsWith(".tgz")) {
-    const res = spawnSync("tar", ["-xzf", archivePath, "-C", destDir], {
+    validateArchiveEntries(archivePath, "tar")
+    const res = spawnSync("tar", ["-xzf", archivePath, "--no-same-owner", "--no-same-permissions", "-C", destDir], {
       encoding: "utf8",
     })
     if (res.status !== 0) {
@@ -315,13 +422,14 @@ function extractArchive(archivePath, destDir, platform = process.platform) {
   }
 
   if (archivePath.endsWith(".zip")) {
+    validateArchiveEntries(archivePath, "zip")
     if (platform === "win32") {
       const psCmd = `Expand-Archive -LiteralPath '${archivePath.replace(/'/g, "''")}' -DestinationPath '${destDir.replace(/'/g, "''")}' -Force`
       const ps = spawnSync("powershell", ["-NoProfile", "-NonInteractive", "-Command", psCmd], { encoding: "utf8" })
       if (ps.status === 0) return
     }
 
-    const bsdtar = spawnSync("tar", ["-xf", archivePath, "-C", destDir], {
+    const bsdtar = spawnSync("tar", ["-xf", archivePath, "--no-same-owner", "--no-same-permissions", "-C", destDir], {
       encoding: "utf8",
     })
     if (bsdtar.status === 0) return
@@ -389,16 +497,24 @@ export async function installBinary(options = {}) {
     downloadUrl = matchedAsset.browser_download_url
 
     const manifestAsset = assets.find((item) => item?.name === "installer-manifest.json")
-    let manifestJson = null
-    if (manifestAsset?.browser_download_url) {
-      try {
-        manifestJson = await fetchJson(manifestAsset.browser_download_url, {}, fetchFn)
-      } catch {
-        // Repli sur asset.digest si manifeste indisponible
-      }
+    const sigAsset = assets.find((item) => item?.name === "installer-manifest.json.sig")
+    if (!manifestAsset?.browser_download_url || !sigAsset?.browser_download_url) {
+      throw new Error("Manifeste signé (installer-manifest.json + .sig) requis (SEC-20, fail-closed).")
     }
+    const manifestText = (
+      await fetchWithValidatedRedirects(manifestAsset.browser_download_url, {}, fetchFn, {
+        maxBytes: MAX_MANIFEST_BYTES,
+      })
+    ).toString("utf8")
+    const signatureText = (
+      await fetchWithValidatedRedirects(sigAsset.browser_download_url, {}, fetchFn, { maxBytes: 4096 })
+    ).toString("utf8")
+    if (!verifyManifestSignature(manifestText, signatureText)) {
+      throw new Error("Signature Ed25519 du manifeste invalide ou clé publique non épinglée (SEC-20, fail-closed).")
+    }
+    const manifestJson = JSON.parse(manifestText)
 
-    expectedSha = findExpectedSha256(manifestJson, assetName, matchedAsset.digest)
+    expectedSha = findExpectedSha256(manifestJson, assetName, undefined)
   }
 
   // FAIL-CLOSED : sans empreinte SHA-256, aucune installation. Un manifeste

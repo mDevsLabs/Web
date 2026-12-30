@@ -795,6 +795,108 @@ export const AGENT_TOOL_CATALOG: Record<string, AgentToolMetadata> = {
       readOnly: true,
     },
   },
+  data_table_analyzer: {
+    availability: {
+      categories: ["internal"],
+      requires: { tools: true },
+      tiers: "all",
+    },
+    category: "internal",
+    description:
+      "Analyse statistique déterministe de tableaux JSON/CSV : profil de colonnes, filtres, tris et agrégations group-by.",
+    id: "data_table_analyzer",
+    name: "Analyse de tableaux JSON/CSV",
+    permissions: {
+      default: "auto",
+      impact: "read",
+      readOnly: true,
+    },
+  },
+  markdown_toolbox: {
+    availability: {
+      categories: ["internal"],
+      requires: { tools: true },
+      tiers: "all",
+    },
+    category: "internal",
+    description:
+      "Sommaire Markdown, extraction de liens/tableaux/blocs de code, génération de tableaux Markdown et nettoyage texte brut.",
+    id: "markdown_toolbox",
+    name: "Boîte à outils Markdown",
+    permissions: {
+      default: "auto",
+      impact: "read",
+      readOnly: true,
+    },
+  },
+  http_network_toolbox: {
+    availability: {
+      categories: ["internal"],
+      requires: { tools: true },
+      tiers: "all",
+    },
+    category: "internal",
+    description:
+      "Parsing/construction d'URL, explication des codes statut HTTP, calcul IPv4/CIDR et conversion cURL ↔ fetch hors ligne.",
+    id: "http_network_toolbox",
+    name: "Outils HTTP & réseau",
+    permissions: {
+      default: "auto",
+      impact: "read",
+      readOnly: true,
+    },
+  },
+  schema_format_toolbox: {
+    availability: {
+      categories: ["internal"],
+      requires: { tools: true },
+      tiers: "all",
+    },
+    category: "internal",
+    description:
+      "Validation JSON Schema (anti-ReDoS), inférence d'interfaces TypeScript depuis JSON et conversions JSON ↔ YAML ↔ TOML.",
+    id: "schema_format_toolbox",
+    name: "Schémas & formats (YAML/TOML/TS)",
+    permissions: {
+      default: "auto",
+      impact: "read",
+      readOnly: true,
+    },
+  },
+  design_color_tools: {
+    availability: {
+      categories: ["internal"],
+      requires: { tools: true },
+      tiers: "all",
+    },
+    category: "internal",
+    description:
+      "Contraste WCAG 2.1 AA/AAA avec suggestion de teinte accessible, harmonies chromatiques et échelles 50→950 en variables CSS.",
+    id: "design_color_tools",
+    name: "Couleurs & contraste WCAG",
+    permissions: {
+      default: "auto",
+      impact: "read",
+      readOnly: true,
+    },
+  },
+  finance_calculator: {
+    availability: {
+      categories: ["internal"],
+      requires: { tools: true },
+      tiers: "all",
+    },
+    category: "internal",
+    description:
+      "Calculs exacts TVA (HT ↔ TTC), marges commerciales, intérêts composés, amortissement de prêt et répartition budgétaire.",
+    id: "finance_calculator",
+    name: "Calculatrice financière",
+    permissions: {
+      default: "auto",
+      impact: "read",
+      readOnly: true,
+    },
+  },
 };
 
 export const AGENT_TOOL_IDS = Object.keys(AGENT_TOOL_CATALOG);

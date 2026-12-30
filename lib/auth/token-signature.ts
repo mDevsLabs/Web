@@ -1,8 +1,18 @@
 import { jwtVerify } from "jose";
 import { readMaiJwtSecret } from "./jwt-secret";
+import {
+  MAI_SESSION_AUDIENCES,
+  MAI_SESSION_ISSUER,
+  MAI_SESSION_TOKEN_TYPE,
+} from "./session-claims";
 
 /**
- * Vérifie la SIGNATURE HS256 d'un jeton de session.
+ * Vérifie la SIGNATURE HS256 et l'USAGE (`typ`, `iss`, `aud`) d'un jeton de
+ * session.
+ *
+ * D'autres jetons (challenge OTP, flux SSE…) sont signés avec le même secret :
+ * la signature seule ne prouve pas qu'il s'agit d'une session. Mêmes claims que
+ * `verifyJwtPayload` (`lib/auth/session.ts`).
  *
  * Pourquoi ce module : `lib/auth/token-liveness.ts` ne lit que `exp` et la
  * structure. Un jeton forgé avec une expiration future traversait donc le
@@ -21,8 +31,12 @@ export async function isSignedSessionToken(token: string): Promise<boolean> {
     return process.env.NODE_ENV === "development";
   }
   try {
-    await jwtVerify(token, secret, { algorithms: ["HS256"] });
-    return true;
+    const { payload } = await jwtVerify(token, secret, {
+      algorithms: ["HS256"],
+      audience: [...MAI_SESSION_AUDIENCES],
+      issuer: MAI_SESSION_ISSUER,
+    });
+    return payload.typ === MAI_SESSION_TOKEN_TYPE;
   } catch {
     return false;
   }

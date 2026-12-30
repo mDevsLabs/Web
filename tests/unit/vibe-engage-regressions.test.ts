@@ -74,8 +74,15 @@ vi.mock("@/lib/vibe/server/api/backend/config", () => {
   return {
     extractToken: () => "token",
     getDb: () => sql,
+    getTierMaiTokenLimit: () => 20_000_000,
+    getUserQuotaBoost: async () => 0,
+    getWeekData: () => ({
+      nextResetIso: "2026-01-05T00:00:00.000Z",
+      weekStartStr: "2025-12-29",
+    }),
     isPaidTier: () => true,
     rateLimit: () => true,
+    rateLimitShared: async () => true,
     verifyToken: async () => ({ sub: "1" }),
     withTransaction: async (fn: (transaction: typeof tx) => Promise<unknown>) =>
       fn(tx),
@@ -185,7 +192,9 @@ describe("Signets Vibe atomiques (BUG-L14)", () => {
     state.bookmarksCount = 1;
     state.deleteMiss = true;
 
-    const response = await handlerFor("/bookmark")(makeContext({}));
+    const response = await handlerFor("/bookmark")(
+      makeContext({ desired_state: false })
+    );
 
     expect(response.payload.bookmarked).toBe(false);
     expect(state.bookmarksCount).toBe(1);

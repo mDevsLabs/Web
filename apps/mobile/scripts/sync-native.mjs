@@ -53,9 +53,17 @@ public class MainActivity extends BridgeActivity {
       ? (host != null && !host.isEmpty() ? "/" + host : "/")
       : path;
     if (!route.startsWith("/")) route = "/" + route;
-    // Allowlist stricte : évite toute traversée de chemin ou injection d'origine.
+    // Allowlist stricte de segments alignée avec apps/desktop/src/deep-link.ts (SEC-26).
     if (route.contains("..") || route.contains("//") || route.contains("\\\\") || !route.matches("^/[a-zA-Z0-9/_-]*$")) {
       route = "/";
+    }
+    String firstSegment = route.split("/").length > 1 ? route.split("/")[1] : "";
+    java.util.Set<String> allowedSegments = new java.util.HashSet<>(java.util.Arrays.asList(
+      "", "agents", "audio", "chat", "images", "library", "may", "mcp",
+      "pages", "planning", "projects", "quizzly", "settings", "site", "skills", "tools", "vibe"
+    ));
+    if (!allowedSegments.contains(firstSegment)) {
+      return;
     }
     String query = uri.getEncodedQuery();
     String safeQuery = "";

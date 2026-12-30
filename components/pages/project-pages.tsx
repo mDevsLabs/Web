@@ -9,7 +9,15 @@ import useSWR from "swr";
 import type { PageListResponse } from "@/lib/pages/types";
 import { fetcher } from "@/lib/utils";
 
-export function ProjectPages({ projectId }: { projectId: string }) {
+export function ProjectPages({
+  canContribute = true,
+  onChanged,
+  projectId,
+}: {
+  canContribute?: boolean;
+  onChanged?: () => void;
+  projectId: string;
+}) {
   const router = useRouter();
   const { data, mutate } = useSWR<PageListResponse>(
     `/api/pages?projectId=${projectId}`,
@@ -55,6 +63,7 @@ export function ProjectPages({ projectId }: { projectId: string }) {
     }
     setAttachId("");
     await Promise.all([mutate(), mutateOwned()]);
+    onChanged?.();
   }
 
   async function detach(id: string) {
@@ -68,20 +77,28 @@ export function ProjectPages({ projectId }: { projectId: string }) {
       return;
     }
     await Promise.all([mutate(), mutateOwned()]);
+    onChanged?.();
   }
 
   return (
     <div className="overflow-hidden rounded-xl border">
       <div className="flex items-center justify-between gap-2 border-b bg-muted/20 px-4 py-3">
         <h2 className="inline-flex items-center gap-2 font-semibold text-sm">
-          <FileTextIcon className="size-4" /> Pages
+          <FileTextIcon className="size-4" /> Pages du projet
         </h2>
-        <button className="chip" onClick={() => void create()} type="button">
-          <PlusIcon className="size-3.5" /> Créer
-        </button>
+        {canContribute ? (
+          <button className="chip" onClick={() => void create()} type="button">
+            <PlusIcon className="size-3.5" /> Nouvelle page
+          </button>
+        ) : null}
       </div>
       <div className="flex flex-col gap-3 p-4">
-        {candidates.length > 0 ? (
+        <p className="text-xs text-muted-foreground">
+          Les pages rattachées à ce projet font partie de ses instructions et
+          alimentent automatiquement les discussions et l&apos;assistant IA du
+          projet.
+        </p>
+        {canContribute && candidates.length > 0 ? (
           <div className="flex gap-2">
             <select
               aria-label="Rattacher une page existante"

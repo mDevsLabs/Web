@@ -75,24 +75,37 @@ export function DeepResearchChatCard({
     );
   }, [contextRefreshKey, globalMutate, job?.chatId]);
 
+  const isJobActive = jobStatus ? ACTIVE_STATUSES.has(jobStatus) : true;
   useEffect(() => {
-    if (jobStatus && !ACTIVE_STATUSES.has(jobStatus)) {
+    if (!isJobActive) {
       return;
     }
     let disposed = false;
     let currentSource: EventSource | null = null;
     let reconnectTimer: ReturnType<typeof setTimeout> | null = null;
+    let attempt = 0;
+    const MAX_RECONNECT_ATTEMPTS = 6;
+    const BASE_DELAY_MS = 1200;
+    const MAX_DELAY_MS = 30_000;
 
+    // BUG-27 : backoff exponentiel + plafond d'essais + arrêt sur statut terminal
+    // ou erreur HTTP définitive (modèle `hooks/use-remote-run-stream.ts`).
     const scheduleReconnect = () => {
       if (disposed || reconnectTimer) {
         return;
       }
+      attempt += 1;
+      if (attempt > MAX_RECONNECT_ATTEMPTS) {
+        disposed = true;
+        return;
+      }
+      const delay = Math.min(MAX_DELAY_MS, BASE_DELAY_MS * 2 ** (attempt - 1));
       reconnectTimer = setTimeout(() => {
         reconnectTimer = null;
         if (!disposed) {
           connect();
         }
-      }, 1200);
+      }, delay);
     };
 
     const connect = () => {
@@ -102,9 +115,11 @@ export function DeepResearchChatCard({
       const es = new EventSource(`/api/deep-research/${jobId}/stream`);
       currentSource = es;
       es.onmessage = (ev) => {
+        attempt = 0;
         if (ev.data === "[DONE]") {
           es.close();
-          scheduleReconnect();
+          disposed = true;
+          void mutate();
           return;
         }
         try {
@@ -135,7 +150,7 @@ export function DeepResearchChatCard({
       }
       currentSource?.close();
     };
-  }, [jobId, jobStatus, mutate]);
+  }, [jobId, isJobActive, mutate]);
 
   if (!job) {
     return (
@@ -184,9 +199,20 @@ export function DeepResearchChatCard({
   async function handleCancel() {
     setBusy(true);
     try {
-      await fetch(`/api/deep-research/${jobId}`, { method: "DELETE" });
+      const res = await fetch(`/api/deep-research/${jobId}`, {
+        method: "DELETE",
+      });
+      if (!res.ok) {
+        const body = (await res.json().catch(() => ({}))) as {
+          message?: string;
+        };
+        toast.error(body.message ?? "Impossible d'annuler la recherche.");
+        return;
+      }
       toast.success("Recherche annulée.");
       await mutate();
+    } catch {
+      toast.error("Erreur réseau lors de l'annulation de la recherche.");
     } finally {
       setBusy(false);
     }

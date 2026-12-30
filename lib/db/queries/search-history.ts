@@ -123,11 +123,15 @@ export async function getSearchHistoryPage(params: {
   offset?: number;
   userId: string;
 }): Promise<{ hasMore: boolean; queries: SearchHistoryListItem[] }> {
-  const limit = Math.min(
-    100,
-    Math.max(1, params.limit ?? SEARCH_HISTORY_PAGE_SIZE)
-  );
-  const offset = Math.max(0, params.offset ?? 0);
+  // BUG-75 : entiers finis et bornés pour limit et offset.
+  const limit =
+    typeof params.limit === "number" && Number.isFinite(params.limit)
+      ? Math.min(100, Math.max(1, Math.floor(params.limit)))
+      : SEARCH_HISTORY_PAGE_SIZE;
+  const offset =
+    typeof params.offset === "number" && Number.isFinite(params.offset)
+      ? Math.max(0, Math.floor(params.offset))
+      : 0;
   try {
     const db = getDb();
     const rows = await db

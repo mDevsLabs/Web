@@ -14,7 +14,14 @@ import { Config } from "../../config.js"
 import { Watcher } from "../../filesystem/watcher.js"
 import { Location } from "../../location.js"
 import { PluginSourceDirectory } from "../../plugin/source-directory.js"
-import { isProjectScopedConfigPath, isWorkspaceExplicitlyTrusted } from "../../security/workspace-trust.js"
+import {
+  buildApprovalPrompt,
+  computeConfigContentHash,
+  filterEntriesForCapability,
+  isCapabilityApproved,
+  isRemoteExecution,
+  resolveEntryOrigin,
+} from "../../security/workspace-trust.js"
 import { ConfigDiscovery } from "../discovery.js"
 import { ConfigEntryObserver } from "./entry-observer.js"
 
@@ -82,21 +89,71 @@ export const layer = Layer.effect(
     return Service.of({
       operations: Effect.fn("ConfigPluginSource.operations")(function* () {
         const entries = yield* config.entries()
-        const workspaceTrusted = isWorkspaceExplicitlyTrusted(location.directory, global.data, {
-          isRemoteRun: process.env.MAI_REMOTE_RUN === "1",
-        })
-        // SEC-1 : aucun plugin déclaré dans un dossier/fichier projet n'est
-        // auto-chargé à l'ouverture sans confiance workspace explicite locale.
-        const filteredEntries = workspaceTrusted
-          ? entries
-          : entries.filter((entry) => {
-              const entryPath = entry.type === "directory" ? entry.path : entry.path
-              if (!entryPath) return true
-              return !isProjectScopedConfigPath(entryPath, { globalDir: global.config, systemDir })
+        const roots = {
+          globalDir: global.config,
+          globalHome: global.home,
+          globalDataDir: global.data,
+          systemDir,
+          workspaceDir: location.directory,
+          workspaceID: location.workspaceID,
+          isRemoteRun: isRemoteExecution({ workspaceID: location.workspaceID }),
+        }
+        // SEC-01 : filtrage central par origine et capacité `"execute"`.
+        // Tout document projet non trusté, sans chemin ou inconnu est exclu.
+        const { allowed: filteredEntries, denied } = filterEntriesForCapability(entries, "execute", roots)
+        for (const item of denied) {
+          yield* Effect.logWarning("source de plugin ignorée par la politique de confiance", {
+            origin: item.origin,
+            source: item.entry.path ?? "<sans chemin>",
+          })
+        }
+        const operations = yield* scan(fs, location, global.home, filteredEntries)
+        const approvedOperations: Operation[] = []
+        for (const operation of operations) {
+          if (operation.type === "remove") {
+            approvedOperations.push(operation)
+            continue
+          }
+          // Vérifier si l'opération provient d'une entrée `project_trusted` :
+          // exige alors une approbation liée au hash du contenu (source + options + mtime).
+          const fromProjectTrusted = filteredEntries.some((entry) => {
+            if (resolveEntryOrigin(entry, roots) !== "project_trusted") return false
+            if (entry.type === "directory") {
+              return path.isAbsolute(operation.target) && FSUtil.contains(entry.path, operation.target)
+            }
+            return (entry.info.plugins ?? []).some((item) =>
+              typeof item === "string"
+                ? item === operation.target ||
+                  (entry.path && path.resolve(path.dirname(entry.path), item) === operation.target)
+                : item.package === operation.target,
+            )
+          })
+          if (fromProjectTrusted) {
+            const contentHash = computeConfigContentHash({
+              target: operation.target,
+              options: operation.options,
+              mtime: "mtime" in operation ? (operation.mtime ?? 0) : 0,
             })
-        const operations = yield* scan(fs, location, filteredEntries)
-        yield* watchConfiguredSources(filteredEntries, operations)
-        return operations
+            const source = `plugin:${operation.target}`
+            if (
+              !isCapabilityApproved({
+                workspaceDir: location.directory,
+                globalDataDir: global.data,
+                capability: "execute",
+                source,
+                contentHash,
+                isRemoteRun: roots.isRemoteRun,
+                workspaceID: location.workspaceID,
+              })
+            ) {
+              yield* Effect.logWarning(buildApprovalPrompt({ capability: "execute", source, contentHash }))
+              continue
+            }
+          }
+          approvedOperations.push(operation)
+        }
+        yield* watchConfiguredSources(filteredEntries, approvedOperations)
+        return approvedOperations
       }),
       changes: () =>
         Stream.merge(
@@ -144,6 +201,7 @@ function parse(input: ConfigPlugin.Plugin): Operation {
 const scan = Effect.fn("ConfigPluginSource.scan")(function* (
   fs: FSUtil.Interface,
   location: Location.Interface,
+  home: string,
   entries: readonly Entry[],
 ) {
   const discovered = yield* Effect.forEach(
@@ -165,7 +223,7 @@ const scan = Effect.fn("ConfigPluginSource.scan")(function* (
           ? fileURLToPath(operation.target)
           : operation.target.startsWith("./") || operation.target.startsWith("../")
             ? path.resolve(directory, operation.target)
-            : operation.target
+            : FSUtil.expandHome(operation.target, home)
         return { ...operation, target }
       }),
     )
@@ -195,7 +253,14 @@ const scan = Effect.fn("ConfigPluginSource.scan")(function* (
       if (directory && entrypoints.server) {
         const root = yield* fs.resolve(operation.target)
         const resolved = yield* fs.resolve(fileURLToPath(entrypoints.server))
-        if (!FSUtil.contains(root, resolved)) return []
+        if (!FSUtil.contains(root, resolved)) {
+          yield* Effect.logWarning("plugin ignoré : point d’entrée serveur hors de son répertoire", {
+            target: operation.target,
+            root,
+            entrypoint: resolved,
+          })
+          return []
+        }
       }
       // The `./gui-experimental` manifest is left out: its content keys the GUI's own revision, so editing it reloads
       // the GUI without restarting this and every later server plugin.

@@ -64,70 +64,94 @@ export function registerPostInteractionsRoutes(registerMulti: RegisterMultiFn) {
         return c.json({ error: "Publication introuvable." }, 404);
       }
 
-      // Décrément conditionné à une suppression RÉELLE : un retrait rejoué ne
-      // doit jamais retirer deux fois le même like du compteur.
-      const unliked = await sql`
-        WITH removed AS (
-          DELETE FROM post_interactions
-          WHERE user_id = ${userId} AND post_id = ${postId}::uuid AND interaction_type = 'like'
-          RETURNING id
-        )
-        UPDATE posts
-        SET likes_count = GREATEST(0, COALESCE(likes_count, 0) - 1)
-        WHERE id = ${postId}::uuid AND EXISTS (SELECT 1 FROM removed)
-        RETURNING author_id, likes_count, reposts_count, replies_count
-      `;
+      const rawBody = await c.req.json().catch(() => null);
+      const desiredState =
+        typeof rawBody?.desired_state === "boolean"
+          ? rawBody.desired_state
+          : null;
 
-      if (unliked.length > 0) {
+      // BUG-39 : état cible optionnel + verrou transactionnel par
+      // (utilisateur, post, type) pour éviter qu'une course de double retrait
+      // ne ré-insère le like et ne fausse le compteur.
+      const outcome = await withTransaction(async (tx: any) => {
+        await tx`
+          SELECT pg_advisory_xact_lock(
+            hashtext(${`vibe:like:${userId}:${postId}`})
+          )
+        `;
+
+        if (desiredState !== true) {
+          const unliked = await tx`
+            WITH removed AS (
+              DELETE FROM post_interactions
+              WHERE user_id = ${userId} AND post_id = ${postId}::uuid AND interaction_type = 'like'
+              RETURNING id
+            )
+            UPDATE posts
+            SET likes_count = GREATEST(0, COALESCE(likes_count, 0) - 1)
+            WHERE id = ${postId}::uuid AND EXISTS (SELECT 1 FROM removed)
+            RETURNING author_id, likes_count, reposts_count, replies_count
+          `;
+          if (unliked.length > 0) {
+            return { action: "unliked" as const, row: unliked[0] };
+          }
+          if (desiredState === false) {
+            return { action: "noop_unliked" as const, row: null };
+          }
+        }
+
+        const existingLike = await tx`
+          SELECT 1 FROM post_interactions
+          WHERE user_id = ${userId} AND post_id = ${postId}::uuid AND interaction_type = 'like'
+          LIMIT 1
+        `;
+        if (existingLike.length > 0) {
+          return { action: "noop_liked" as const, row: null };
+        }
+
+        const likedRows = await tx`
+          WITH inserted AS (
+            INSERT INTO post_interactions (user_id, post_id, interaction_type)
+            VALUES (${userId}, ${postId}::uuid, 'like')
+            ON CONFLICT (user_id, post_id, interaction_type) DO NOTHING
+            RETURNING id
+          )
+          UPDATE posts
+          SET likes_count = COALESCE(likes_count, 0) + 1
+          WHERE id = ${postId}::uuid AND EXISTS (SELECT 1 FROM inserted)
+          RETURNING author_id, likes_count, reposts_count, replies_count, content
+        `;
+        if (likedRows.length === 0) {
+          return { action: "noop_liked" as const, row: null };
+        }
+        return { action: "liked" as const, row: likedRows[0] };
+      });
+
+      if (outcome.action === "unliked" && outcome.row) {
         try {
           await sql`
             DELETE FROM notifications
             WHERE actor_id = ${userId} AND post_id = ${postId}::uuid AND type = 'like'
           `;
-        } catch {}
-        try {
-          await pushRealtimeEvent(unliked[0].author_id, "post_stats", {
-            likes_count: Number(unliked[0].likes_count || 0),
-            post_id: postId,
-            replies_count: Number(unliked[0].replies_count || 0),
-            reposts_count: Number(unliked[0].reposts_count || 0),
-          });
-        } catch {}
+        } catch (err) {
+          console.error("[Like Notification Delete Error]:", err);
+        }
+        pushRealtimeEvent(outcome.row.author_id, "post_stats", {
+          likes_count: Number(outcome.row.likes_count || 0),
+          post_id: postId,
+          replies_count: Number(outcome.row.replies_count || 0),
+          reposts_count: Number(outcome.row.reposts_count || 0),
+        }).catch((err) => console.error("[Like Realtime Error]:", err));
         return c.json({ liked: false, success: true });
       }
-
-      // Aucune relation retirée : soit déjà non liké (idempotent), soit le
-      // post a disparu entre la garde d'accès et l'écriture.
-      const existingLike = await sql`
-        SELECT 1 FROM post_interactions
-        WHERE user_id = ${userId} AND post_id = ${postId}::uuid AND interaction_type = 'like'
-        LIMIT 1
-      `;
-      if (existingLike.length > 0) {
+      if (outcome.action === "noop_unliked") {
+        return c.json({ liked: false, success: true });
+      }
+      if (outcome.action === "noop_liked") {
         return c.json({ liked: true, success: true });
       }
 
-      // Like : l'incrément n'a lieu que si l'INSERT a réellement créé la
-      // relation. `ON CONFLICT DO NOTHING RETURNING` rend la course atomique.
-      const likedRows = await sql`
-        WITH inserted AS (
-          INSERT INTO post_interactions (user_id, post_id, interaction_type)
-          VALUES (${userId}, ${postId}::uuid, 'like')
-          ON CONFLICT (user_id, post_id, interaction_type) DO NOTHING
-          RETURNING id
-        )
-        UPDATE posts
-        SET likes_count = COALESCE(likes_count, 0) + 1
-        WHERE id = ${postId}::uuid AND EXISTS (SELECT 1 FROM inserted)
-        RETURNING author_id, likes_count, reposts_count, replies_count, content
-      `;
-      if (likedRows.length === 0) {
-        // Insertion concurrente gagnée par une autre requête : aucun second
-        // incrément, réponse idempotente.
-        return c.json({ liked: true, success: true });
-      }
-
-      const postAuthor = likedRows;
+      const postAuthor = outcome.row ? [outcome.row] : [];
       if (postAuthor.length > 0) {
         // Temps réel : compteurs actualisés pour l'auteur (flux SSE)
         pushRealtimeEvent(postAuthor[0].author_id, "post_stats", {
@@ -197,62 +221,93 @@ export function registerPostInteractionsRoutes(registerMulti: RegisterMultiFn) {
         return c.json({ error: "Publication introuvable." }, 404);
       }
 
-      const unreposted = await sql`
-        WITH removed AS (
-          DELETE FROM post_interactions
-          WHERE user_id = ${userId} AND post_id = ${postId}::uuid AND interaction_type = 'repost'
-          RETURNING id
-        )
-        UPDATE posts
-        SET reposts_count = GREATEST(0, COALESCE(reposts_count, 0) - 1)
-        WHERE id = ${postId}::uuid AND EXISTS (SELECT 1 FROM removed)
-        RETURNING author_id, likes_count, reposts_count, replies_count
-      `;
+      const rawBody = await c.req.json().catch(() => null);
+      const desiredState =
+        typeof rawBody?.desired_state === "boolean"
+          ? rawBody.desired_state
+          : null;
 
-      if (unreposted.length > 0) {
+      // BUG-39 : état cible optionnel + verrou transactionnel par
+      // (utilisateur, post, type) pour éviter toute course de double retrait.
+      const outcome = await withTransaction(async (tx: any) => {
+        await tx`
+          SELECT pg_advisory_xact_lock(
+            hashtext(${`vibe:repost:${userId}:${postId}`})
+          )
+        `;
+
+        if (desiredState !== true) {
+          const unreposted = await tx`
+            WITH removed AS (
+              DELETE FROM post_interactions
+              WHERE user_id = ${userId} AND post_id = ${postId}::uuid AND interaction_type = 'repost'
+              RETURNING id
+            )
+            UPDATE posts
+            SET reposts_count = GREATEST(0, COALESCE(reposts_count, 0) - 1)
+            WHERE id = ${postId}::uuid AND EXISTS (SELECT 1 FROM removed)
+            RETURNING author_id, likes_count, reposts_count, replies_count
+          `;
+          if (unreposted.length > 0) {
+            return { action: "unreposted" as const, row: unreposted[0] };
+          }
+          if (desiredState === false) {
+            return { action: "noop_unreposted" as const, row: null };
+          }
+        }
+
+        const existingRepost = await tx`
+          SELECT 1 FROM post_interactions
+          WHERE user_id = ${userId} AND post_id = ${postId}::uuid AND interaction_type = 'repost'
+          LIMIT 1
+        `;
+        if (existingRepost.length > 0) {
+          return { action: "noop_reposted" as const, row: null };
+        }
+
+        const repostedRows = await tx`
+          WITH inserted AS (
+            INSERT INTO post_interactions (user_id, post_id, interaction_type)
+            VALUES (${userId}, ${postId}::uuid, 'repost')
+            ON CONFLICT (user_id, post_id, interaction_type) DO NOTHING
+            RETURNING id
+          )
+          UPDATE posts
+          SET reposts_count = COALESCE(reposts_count, 0) + 1
+          WHERE id = ${postId}::uuid AND EXISTS (SELECT 1 FROM inserted)
+          RETURNING author_id, likes_count, reposts_count, replies_count, content
+        `;
+        if (repostedRows.length === 0) {
+          return { action: "noop_reposted" as const, row: null };
+        }
+        return { action: "reposted" as const, row: repostedRows[0] };
+      });
+
+      if (outcome.action === "unreposted" && outcome.row) {
         try {
           await sql`
             DELETE FROM notifications
             WHERE actor_id = ${userId} AND post_id = ${postId}::uuid AND type = 'repost'
           `;
-        } catch {}
-        try {
-          await pushRealtimeEvent(unreposted[0].author_id, "post_stats", {
-            likes_count: Number(unreposted[0].likes_count || 0),
-            post_id: postId,
-            replies_count: Number(unreposted[0].replies_count || 0),
-            reposts_count: Number(unreposted[0].reposts_count || 0),
-          });
-        } catch {}
+        } catch (err) {
+          console.error("[Repost Notification Delete Error]:", err);
+        }
+        pushRealtimeEvent(outcome.row.author_id, "post_stats", {
+          likes_count: Number(outcome.row.likes_count || 0),
+          post_id: postId,
+          replies_count: Number(outcome.row.replies_count || 0),
+          reposts_count: Number(outcome.row.reposts_count || 0),
+        }).catch((err) => console.error("[Repost Realtime Error]:", err));
         return c.json({ reposted: false, success: true });
       }
-
-      const existingRepost = await sql`
-        SELECT 1 FROM post_interactions
-        WHERE user_id = ${userId} AND post_id = ${postId}::uuid AND interaction_type = 'repost'
-        LIMIT 1
-      `;
-      if (existingRepost.length > 0) {
+      if (outcome.action === "noop_unreposted") {
+        return c.json({ reposted: false, success: true });
+      }
+      if (outcome.action === "noop_reposted") {
         return c.json({ reposted: true, success: true });
       }
 
-      const repostedRows = await sql`
-        WITH inserted AS (
-          INSERT INTO post_interactions (user_id, post_id, interaction_type)
-          VALUES (${userId}, ${postId}::uuid, 'repost')
-          ON CONFLICT (user_id, post_id, interaction_type) DO NOTHING
-          RETURNING id
-        )
-        UPDATE posts
-        SET reposts_count = COALESCE(reposts_count, 0) + 1
-        WHERE id = ${postId}::uuid AND EXISTS (SELECT 1 FROM inserted)
-        RETURNING author_id, likes_count, reposts_count, replies_count, content
-      `;
-      if (repostedRows.length === 0) {
-        return c.json({ reposted: true, success: true });
-      }
-
-      const postAuthor = repostedRows;
+      const postAuthor = outcome.row ? [outcome.row] : [];
       if (postAuthor.length > 0) {
         // Temps réel : compteurs actualisés pour l'auteur (flux SSE)
         pushRealtimeEvent(postAuthor[0].author_id, "post_stats", {
@@ -387,23 +442,41 @@ export function registerPostInteractionsRoutes(registerMulti: RegisterMultiFn) {
         return c.json({ error: "Publication introuvable." }, 404);
       }
 
-      // Le compteur ne bouge QUE si la ligne de signet a réellement été créée
-      // ou supprimée. `ON CONFLICT DO NOTHING` sans `RETURNING` laissait deux
-      // requêtes concurrentes incrémenter deux fois `bookmarks_count` alors
-      // qu'une seule ligne existait (CWE-362).
+      const rawBody = await c.req.json().catch(() => null);
+      const desiredState =
+        typeof rawBody?.desired_state === "boolean"
+          ? rawBody.desired_state
+          : null;
+
+      // BUG-39 : état cible optionnel + verrou transactionnel par
+      // (utilisateur, post, bookmark) pour rendre le retrait/ajout idempotent.
       const bookmarked = await withTransaction(async (tx: any) => {
-        const existing = await tx`
-          SELECT id FROM bookmarks WHERE user_id = ${userId} AND post_id = ${postId}::uuid
+        await tx`
+          SELECT pg_advisory_xact_lock(
+            hashtext(${`vibe:bookmark:${userId}:${postId}`})
+          )
         `;
 
-        if (existing.length > 0) {
+        if (desiredState !== true) {
           const deleted = await tx`
-            DELETE FROM bookmarks WHERE id = ${existing[0].id}::uuid RETURNING id
+            DELETE FROM bookmarks
+            WHERE user_id = ${userId} AND post_id = ${postId}::uuid
+            RETURNING id
           `;
           if (deleted.length > 0) {
             await tx`UPDATE posts SET bookmarks_count = GREATEST(0, bookmarks_count - 1) WHERE id = ${postId}::uuid`;
+            return false;
           }
-          return false;
+          if (desiredState === false) {
+            return false;
+          }
+        }
+
+        const existing = await tx`
+          SELECT id FROM bookmarks WHERE user_id = ${userId} AND post_id = ${postId}::uuid
+        `;
+        if (existing.length > 0) {
+          return true;
         }
 
         const inserted = await tx`

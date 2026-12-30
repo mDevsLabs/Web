@@ -1,7 +1,7 @@
 "use client";
 
 import { AlertCircleIcon } from "@mdevs/icons";
-import { Button } from "@mdevs/ui";
+import { Button } from "@mdevs/ui/primitives";
 import {
   AnimatePresence,
   motion,

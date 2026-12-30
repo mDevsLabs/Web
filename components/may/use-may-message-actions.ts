@@ -292,7 +292,12 @@ export function useMayMessageActions({
         tag === "select" ||
         Boolean(target?.isContentEditable);
 
-      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
+      if (
+        !event.defaultPrevented &&
+        (event.metaKey || event.ctrlKey) &&
+        event.shiftKey &&
+        event.key.toLowerCase() === "k"
+      ) {
         event.preventDefault();
         setPanelMode((prev) => (prev === "search" ? null : "search"));
         return;

@@ -8,7 +8,6 @@ import { Plugin } from "@mdevs/mai-core/plugin"
 import { PluginHooks } from "@mdevs/mai-core/plugin/hooks"
 import { PluginHost } from "@mdevs/mai-core/plugin/host"
 import { Provider } from "@mdevs/mai-core/provider"
-import { AbsolutePath } from "@mdevs/mai-core/schema"
 import { Session } from "@mdevs/mai-core/session"
 import { SessionExecution } from "@mdevs/mai-core/session/execution"
 import { SessionInbox } from "@mdevs/mai-core/session/inbox"
@@ -18,17 +17,9 @@ import { Document, Info } from "@mdevs/mai-schema/config"
 import { ConfigExperimental } from "@mdevs/mai-schema/config/experimental"
 import { Model } from "@mdevs/mai-schema/model"
 import { Effect } from "effect"
-import fs from "fs"
-import os from "os"
-import path from "path"
 import { testEffect } from "./lib/effect"
 import { executeTool, toolIdentity } from "./lib/tool"
 import { makePluginTestLayer } from "./plugin/fixture"
-
-// Prompts need the session's directory to exist.
-const ref = Location.Ref.make({
-  directory: AbsolutePath.make(fs.mkdtempSync(path.join(os.tmpdir(), "cross-session-"))),
-})
 
 const it = testEffect(
   makePluginTestLayer(undefined, undefined, [SessionExecution.node.replace(SessionExecution.noopLayer)]),
@@ -36,8 +27,10 @@ const it = testEffect(
 
 const setup = Effect.gen(function* () {
   const agents = yield* Agent.Service
+  const location = yield* Location.Service
   const sessions = yield* Session.Service
   const registry = yield* Tool.Service
+  const ref = Location.Ref.make({ directory: location.directory })
   yield* CrossSessionTools.Plugin.effect(yield* PluginHost.make(yield* Plugin.Service, "test"))
   yield* agents.transform((editor) => editor.update(Agent.defaultID, (agent) => void (agent.mode = "primary")))
   const root = () => sessions.create({ location: ref })
@@ -61,13 +54,13 @@ const setup = Effect.gen(function* () {
             .join("") ?? "",
       ),
     )
-  return { root, child, run }
+  return { ref, root, child, run }
 })
 
 describe("cross-session tools", () => {
   it.effect("create delivers its prompt with the calling session as the origin", () =>
     Effect.gen(function* () {
-      const { root, run } = yield* setup
+      const { ref, root, run } = yield* setup
       const db = (yield* Database.Service).db
       const caller = yield* root()
       const created = JSON.parse(yield* run(caller.id, `tools.mai.session.create({ prompt: "hi" })`))
@@ -119,7 +112,7 @@ describe("cross-session tools", () => {
 
   it.effect("refuses a subagent caller at the subagent depth limit", () =>
     Effect.gen(function* () {
-      const { root, child, run } = yield* setup
+      const { ref, root, child, run } = yield* setup
       const config = yield* Config.Test
       const subagent = yield* child((yield* root()).id)
       const nested = yield* child(subagent.id)

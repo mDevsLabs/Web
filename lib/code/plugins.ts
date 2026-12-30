@@ -7,6 +7,7 @@ import type { TokenFieldSpec } from "@/lib/integrations/token-fields";
 import { isEncryptionConfigured } from "@/lib/mcp/encryption";
 import {
   getCategoryLabel,
+  indexInstallationsByCanonicalId,
   PLUGIN_CATEGORIES,
   PLUGIN_MANIFEST_LIST,
 } from "@/lib/plugins/core/catalog";
@@ -85,7 +86,13 @@ export async function buildCodePluginsSnapshot(
     listActiveConnections({ userId }).catch(() => []),
   ]);
 
-  const installById = new Map(installations.map((i) => [i.pluginId, i]));
+  const installById = indexInstallationsByCanonicalId(
+    installations.map((i) => ({
+      isEnabled: i.isEnabled,
+      pluginId: i.pluginId,
+      version: i.version,
+    }))
+  );
   const connByProvider = new Map<string, (typeof connections)[number]>();
   const connCountByProvider = new Map<string, number>();
   for (const row of connections) {

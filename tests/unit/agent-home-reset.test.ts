@@ -22,6 +22,7 @@ function source(relativePath: string): string {
 }
 
 const AGENT_SHELL = "components/agent/agent-shell.tsx";
+const AGENT_SHELL_EFFECTS = "components/agent/shell/use-agent-shell-effects.ts";
 const ACTIVE_CHAT = "hooks/use-active-chat.tsx";
 
 describe("L'accueil Agent exige une conversation ET une timeline vides", () => {
@@ -90,12 +91,18 @@ describe("Le reset déclenché par la barre latérale atteint bien l'état Agent
   });
 
   it("AgentShell vide la timeline et arrête le run sur resetEpoch", () => {
-    const src = source(AGENT_SHELL);
+    const shellSrc = source(AGENT_SHELL);
+    const effectsSrc = source(AGENT_SHELL_EFFECTS);
     // L'écran Agent doit vider son état ET clore le run côté serveur, sinon le
     // flux continue d'alimenter state.steps et l'accueil ne revient jamais.
-    expect(src).toContain("lastHandledResetEpochRef.current === resetEpoch");
-    expect(src).toMatch(/if \(isRunning\) \{\s*\n\s*void stopRun\(\);/);
-    expect(src).toMatch(/void stopRun\(\);\s*\n\s*}\s*\n\s*reset\(\);/);
+    expect(shellSrc).toMatch(
+      /useAgentShellNavigationAndAutoRun\(\{[\s\S]*?\bresetEpoch\b/
+    );
+    expect(effectsSrc).toContain(
+      "lastHandledResetEpochRef.current === resetEpoch"
+    );
+    expect(effectsSrc).toMatch(/if \(isRunning\) \{\s*\n\s*void stopRun\(\);/);
+    expect(effectsSrc).toMatch(/void stopRun\(\);\s*\n\s*}\s*\n\s*reset\(\);/);
   });
 
   it("AgentShell consomme resetEpoch depuis ActiveChatProvider", () => {

@@ -1,17 +1,17 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { getEurostatData } from "@/lib/plugins/packs/data/eurostat";
+import { getEurostatData } from "@/lib/plugins/packs/data/statistiques";
 import {
   getGitlabProjectSummary,
   readGitlabFile,
-} from "@/lib/plugins/packs/dev/gitlab-public";
+} from "@/lib/plugins/packs/dev/dev-opensource";
 import {
   getOpenAlexWork,
   searchOpenAlexWorks,
-} from "@/lib/plugins/packs/research/openalex";
+} from "@/lib/plugins/packs/research/recherche-scientifique";
 import {
   getWikidataEntity,
   searchWikidataEntities,
-} from "@/lib/plugins/packs/research/wikidata";
+} from "@/lib/plugins/packs/research/wikimedia";
 import { fetchPublicJson } from "@/lib/plugins/shared/public-api";
 
 const TOOL_CALL_OPTIONS = {

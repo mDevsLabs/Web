@@ -2,7 +2,7 @@ import "server-only";
 
 import { lookup as dnsLookup } from "node:dns/promises";
 import { request as httpsRequest } from "node:https";
-import { Readable } from "node:stream";
+import { Readable, Transform } from "node:stream";
 import { resolveRedirectTarget, validateAndResolveUrl } from "@/lib/web/ssrf";
 
 /**
@@ -19,6 +19,32 @@ const MAX_REDIRECTS = 3;
 const MAX_COVER_BYTES = 6 * 1024 * 1024;
 const MAX_GIF_BYTES = 12 * 1024 * 1024;
 const UPSTREAM_TIMEOUT_MS = 20_000;
+
+/**
+ * Coupe immédiatement le flux réseau si l'amont dépasse `maxBytes` (y compris
+ * en `Transfer-Encoding: chunked` sans `Content-Length` ou avec en-tête falsifié).
+ */
+export function createByteLimitedStream(
+  source: Readable,
+  maxBytes: number
+): Readable {
+  let received = 0;
+  const limiter = new Transform({
+    transform(chunk, _encoding, callback) {
+      const buf = Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk);
+      received += buf.byteLength;
+      if (received > maxBytes) {
+        source.destroy();
+        callback(new Error("Taille maximale du flux média dépassée."));
+        return;
+      }
+      callback(null, buf);
+    },
+  });
+  source.on("error", (err) => limiter.destroy(err));
+  source.pipe(limiter);
+  return limiter;
+}
 
 export function isAllowedAudioContentType(contentType: string): boolean {
   const mime = contentType.split(";")[0]?.trim().toLowerCase() ?? "";
@@ -270,8 +296,12 @@ export async function proxySafeHttpsMedia(params: {
       }
     }
 
+    const boundedNodeStream =
+      maxBytes === null
+        ? upstreamResult.stream
+        : createByteLimitedStream(upstreamResult.stream, maxBytes);
     const webStream = Readable.toWeb(
-      upstreamResult.stream
+      boundedNodeStream
     ) as unknown as ReadableStream;
     return new Response(webStream, {
       headers: outHeaders,

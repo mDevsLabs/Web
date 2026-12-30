@@ -20,7 +20,6 @@
     ".": "./src/index.ts",
     "./effect": "./src/effect.ts",
     "./apis": "./src/apis.ts",
-    "./testing": "./src/testing.ts",
     "./experimental": "./src/experimental.ts",
     "./providers": "./src/providers.ts",
     "./providers/mai": "./src/providers/mai.ts",
@@ -86,10 +85,6 @@
       "./apis": {
         "types": "./dist/apis.d.ts",
         "import": "./dist/apis.js"
-      },
-      "./testing": {
-        "types": "./dist/testing.d.ts",
-        "import": "./dist/testing.js"
       },
       "./experimental": {
         "types": "./dist/experimental.d.ts",

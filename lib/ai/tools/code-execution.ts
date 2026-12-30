@@ -1,21 +1,49 @@
 import { tool } from "ai";
 import { z } from "zod";
+import {
+  CODE_EXECUTION_DEFAULT_TIMEOUT_MS,
+  CODE_EXECUTION_MAX_TIMEOUT_MS,
+  CODE_EXECUTION_MIN_TIMEOUT_MS,
+  clampCodeExecutionTimeoutMs,
+} from "@/lib/security/js-sandbox";
 
 const MAX_CODE_LENGTH = 20_000;
-const DEFAULT_TIMEOUT_MS = 10_000;
-const MAX_TIMEOUT_MS = 60_000;
 const ALLOWED_LANGUAGES = ["python", "javascript", "js"] as const;
+
+export type CodeExecutionLanguage = (typeof ALLOWED_LANGUAGES)[number];
+
+export type CodeExecutionOutput =
+  | {
+      error: string;
+      maxLength?: number;
+      supported?: readonly string[];
+    }
+  | {
+      code: string;
+      durationMs?: number;
+      error?: string;
+      executedAt?: string;
+      executionStatus?: "success" | "error";
+      language: string;
+      length: number;
+      message: string;
+      needsClientExecution: boolean;
+      output?: string;
+      timeoutMs: number;
+    };
 
 /**
  * Browser-only code execution tool.
- * The AI generates code; execution happens client-side via Pyodide (window.pyodide).
- * Server just validates and returns the code payload with needsClient flag.
- * The client component <CodeExecution> will actually run it.
+ * The AI generates code; execution happens client-side via Pyodide or an
+ * isolated JavaScript Worker.
+ * Server just validates and returns the code payload with needsClientExecution.
+ * The client component <CodeExecution> executes it on explicit user click and
+ * sends the execution result (or error) back via addToolOutput once.
  */
 export const codeExecution = tool({
   description:
-    "Generate and execute code in the browser (Python via Pyodide ou JavaScript). Use when user asks to run, execute, test, or compute code. The code is executed client-side securely. Provide full self-contained runnable code without markdown fences. The server does NOT execute the code; the client component runs it.",
-  execute: ({ code, language, timeoutMs }) => {
+    "Generate and execute code in the browser (Python via Pyodide ou JavaScript). Use when user asks to run, execute, test, or compute code. The code is executed client-side securely in an isolated worker. Provide full self-contained runnable code without markdown fences. The server does NOT execute the code; once the user runs it in the client card, the output or error is returned so you can explain it or fix the code.",
+  execute: ({ code, language, timeoutMs }): CodeExecutionOutput => {
     const lang = (language || "python").toLowerCase();
     const trimmed = (code || "").trim();
     if (!trimmed) {
@@ -36,9 +64,8 @@ export const codeExecution = tool({
       };
     }
 
-    const safeTimeoutMs = Math.min(
-      Math.max(timeoutMs ?? DEFAULT_TIMEOUT_MS, 1000),
-      MAX_TIMEOUT_MS
+    const safeTimeoutMs = clampCodeExecutionTimeoutMs(
+      timeoutMs ?? CODE_EXECUTION_DEFAULT_TIMEOUT_MS
     );
 
     return {
@@ -46,8 +73,8 @@ export const codeExecution = tool({
       language: lang,
       length: trimmed.length,
       message:
-        "Code prêt pour exécution côté navigateur (Pyodide). Le client va l'exécuter et afficher le résultat.",
-      needsClientExecution: true as const,
+        "Code prêt pour exécution côté navigateur (worker isolé). Cliquez sur « Exécuter » pour lancer le code ; le résultat ou l'erreur sera transmis à l'assistant.",
+      needsClientExecution: true,
       timeoutMs: safeTimeoutMs,
     };
   },
@@ -65,8 +92,8 @@ export const codeExecution = tool({
     timeoutMs: z
       .number()
       .int()
-      .min(1000)
-      .max(MAX_TIMEOUT_MS)
+      .min(CODE_EXECUTION_MIN_TIMEOUT_MS)
+      .max(CODE_EXECUTION_MAX_TIMEOUT_MS)
       .optional()
       .describe(
         "Timeout d'exécution en millisecondes côté client (1000-60000, défaut 10000)"

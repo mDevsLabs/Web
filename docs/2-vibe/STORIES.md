@@ -13,12 +13,19 @@ rail au-dessus du fil et autour de la photo de profil de son auteur, puis rangé
 dans une **archive** sur le profil. Elle se consulte en plein écran, média par
 média, avec légende, réactions ( ) et réponse en message privé.
 
-| Forfait | Stories par jour |
+| Forfait | Stories par jour (référence `TIER_DAILY_STORY_LIMITS`) |
 |---|---|
 | Free | 1 |
 | Plus | 5 |
 | Pro | 10 |
 | Max | illimité |
+
+> [!NOTE]
+> Les quotas quotidiens de stories sont actuellement levés côté serveur
+> (`getTierDailyStoryLimit()` retourne `null` dans
+> `lib/vibe/server/api/backend/config.ts`) : l'usage continue d'être compté
+> dans `vibe_story_usage_daily`, mais aucune publication n'est refusée pour
+> quota tant que cette règle reste active.
 
 Trois états, tous **dérivés** — aucune colonne « statut»:
 
@@ -49,8 +56,11 @@ un soft-delete, donc réversible sans toucher au schéma.
 
 ### Deux DDL, un seul contrat
 
-`ensureStoriesTables()` et la migration `026` décrivent **la même structure**. Une divergence ne se voit que sur
-l'environnement où un seul des deux a tourné — d'où
+`ensureStoriesTables()` et la migration `026` décrivent **la même structure**
+de base (avec les extensions additives `poll`, `stickers`, `style` sur
+`vibe_stories` et la table `vibe_story_poll_votes` posées par
+`ensureStoriesTables()`). Une divergence sur le socle `026` ou ces extensions
+ne se voit que sur l'environnement où un seul des deux a tourné — d'où
 `tests/unit/vibe-stories-schema.test.ts`, qui compare les deux.
 
 > Une migration SQL déjà appliquée ne doit plus être modifiée. Après

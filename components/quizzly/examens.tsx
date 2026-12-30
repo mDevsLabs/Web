@@ -7,8 +7,8 @@ import {
   SparklesIcon,
   ZapIcon,
 } from "@mdevs/icons";
-import { Badge, Button } from "@mdevs/ui";
-import { useEffect, useState } from "react";
+import { Badge, Button } from "@mdevs/ui/primitives";
+import { useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
 import useSWR, { useSWRConfig } from "swr";
 import { useResumeQuizzly } from "@/components/quizzly/shell";
@@ -86,6 +86,10 @@ export function ExamensQuizzly() {
   const [remainingSec, setRemainingSec] = useState<number>(0);
   const [outcome, setOutcome] = useState<SubmitOutcome | null>(null);
 
+  const autoSubmittedExamIdRef = useRef<string | null>(null);
+  const submitExamRef = useRef<() => Promise<void>>(async () => undefined);
+  submitExamRef.current = submitExam;
+
   useEffect(() => {
     if (!activeExam || outcome) return;
     const updateTimer = () => {
@@ -94,6 +98,13 @@ export function ExamensQuizzly() {
         Math.floor((Date.parse(activeExam.expiresAt) - Date.now()) / 1000)
       );
       setRemainingSec(rem);
+      // BUG-32 (Q4 défaut A) : soumission automatique juste avant l'échéance
+      // (marge réseau 2 s) afin de préserver la garde stricte serveur C-07.
+      if (rem <= 2 && autoSubmittedExamIdRef.current !== activeExam.id) {
+        autoSubmittedExamIdRef.current = activeExam.id;
+        toast.info("Temps écoulé : envoi automatique de votre copie.");
+        void submitExamRef.current();
+      }
     };
     updateTimer();
     const timer = window.setInterval(updateTimer, 1000);

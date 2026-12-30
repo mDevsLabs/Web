@@ -15,9 +15,14 @@
  * Hash constant dont le seul rôle est d'occuper le MÊME temps de calcul bcrypt
  * qu'une vérification réelle quand l'identifiant n'existe pas. Il n'est jamais
  * utilisé pour accepter une connexion.
+ *
+ * Préfixe `$2a$12$` impératif : PostgreSQL `pgcrypto` (`crypt()`) ne reconnaît
+ * pas `$2b$` et le traite silencieusement en DES hérité (~0,01 ms au lieu de
+ * ~250 ms), ce qui casserait l'égalisation de temps côté SQL. `$2a$12$` est
+ * reconnu à la fois par `bcryptjs` et par `pgcrypto`.
  */
 export const TIMING_EQUALIZER_HASH =
-  "$2b$12$NhAXbTHtnFB1cmZzqVe75OZS0sF2zZDIO3.rY4tQkGOz1cQ6G0Tw2";
+  "$2a$12$NhAXbTHtnFB1cmZzqVe75OZS0sF2zZDIO3.rY4tQkGOz1cQ6G0Tw2";
 
 export type BcryptCompare = (
   password: string,

@@ -114,7 +114,9 @@ export function DialogSessionList() {
             (session.projectID === current?.project.id && session.location.directory === current.directory)),
       )
     if (!query) return sessions
-    return sessions.filter((session) => !session.parentID && matches(session, query))
+    return sessions.filter(
+      (session) => !session.parentID && !data.session.sideParent(session.id) && matches(session, query),
+    )
   })
   const sessions = createMemo(() => {
     const query = filter().trim()
@@ -163,7 +165,7 @@ export function DialogSessionList() {
     const exactID = parseSessionID(query)
     const result = new Map(
       sessions()
-        .filter((session) => !session.parentID || session.id === exactID)
+        .filter((session) => (!session.parentID && !data.session.sideParent(session.id)) || session.id === exactID)
         .map((session) => [session.id, session]),
     )
     if (sessionTabs.enabled()) return result
@@ -173,7 +175,7 @@ export function DialogSessionList() {
     for (const id of local.session.pinned()) {
       if (result.has(id)) continue
       const session = data.session.get(id)
-      if (!session || session.parentID || session.time.archived !== undefined) continue
+      if (!session || session.parentID || data.session.sideParent(id) || session.time.archived !== undefined) continue
       if (search && !matches(session, search)) continue
       result.set(id, session)
     }

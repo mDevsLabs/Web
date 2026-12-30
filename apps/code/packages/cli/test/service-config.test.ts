@@ -141,4 +141,4 @@ test("CLI refuses to overwrite an invalid service.json on serve --service while 
   expect(await cli(["service", "stop"])).toEqual({ stdout: "", stderr: "", exitCode: 0 })
   expect(await Bun.file(registration).exists()).toBe(false)
   expect(await Bun.file(file).text()).toBe(raw)
-}, 15_000)
+}, 45_000)

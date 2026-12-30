@@ -1,12 +1,10 @@
 {
+  "extends": "./tsconfig.base.json",
   "compilerOptions": {
     "target": "ESNext",
     "lib": ["dom", "dom.iterable", "esnext"],
     "allowJs": true,
-    "skipLibCheck": true,
-    "strict": true,
     "noEmit": true,
-    "esModuleInterop": true,
     "module": "esnext",
     "moduleResolution": "bundler",
     "resolveJsonModule": true,
@@ -41,6 +39,7 @@
     "proxy.ts",
     ".next/types/**/*.ts",
     "next.config.ts",
+    "open-next.config.ts",
     "drizzle.config.ts",
     "playwright.config.ts",
     "instrumentation.ts",
@@ -51,9 +50,12 @@
   // Les scripts Node de maintenance restent inclus dans le contrôle des types.
   "exclude": [
     "node_modules",
+    ".open-next",
+    ".wrangler",
     "apps",
+    "lib/quizzly/syntheses-manifest.generated.mjs",
+    "lib/site/content-manifest.generated.mjs",
     "scripts/admin*.ts",
-    "scripts/create-subscription-code.ts",
     "scripts/email.ts",
     "scripts/updateModels.ts"
   ]

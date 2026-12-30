@@ -3,6 +3,7 @@
 import {
   DownloadIcon,
   FilesIcon,
+  FileTextIcon,
   LightbulbIcon,
   Loader2Icon,
   MessageSquareIcon,
@@ -11,7 +12,6 @@ import {
   Trash2Icon,
   UploadIcon,
   UsersIcon,
-  XIcon,
 } from "@mdevs/icons";
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
@@ -21,6 +21,7 @@ import useSWR, { mutate as globalMutate } from "swr";
 import { ModelSelectorCompact } from "@/components/chat/model-selector-compact";
 import { ProjectIcon } from "@/components/chat/project-icon";
 import { ProjectPages } from "@/components/pages/project-pages";
+import { ProjectShareDialog } from "@/components/projects/project-share-dialog";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
@@ -33,6 +34,15 @@ import {
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { extractApiErrorMessage } from "@/lib/api/client-error";
+import {
+  canAddChatToProject,
+  canDeleteProjectFile,
+  canEditProjectPages,
+  canManageProjectSettings,
+  canUploadProjectFile,
+  PROJECT_ROLE_LABELS,
+  type ProjectRole,
+} from "@/lib/projects/permissions";
 import { fetcher } from "@/lib/utils";
 
 type ProjectDetail = {
@@ -45,7 +55,7 @@ type ProjectDetail = {
   id: string;
   isArchived: boolean;
   name: string;
-  role?: "member" | "owner";
+  role?: ProjectRole;
 };
 
 type ProjectChat = {
@@ -72,21 +82,12 @@ type ProjectFile = {
 };
 
 type ProjectMemberRow = {
+  displayName: string;
+  id: string;
   joinedAt: string;
-  role: string;
+  role: ProjectRole;
   userId: string;
-};
-
-type Invite = {
-  code: string;
-  createdAt?: string;
-  createdBy?: string;
-  expiresAt: string | null;
-  id?: string;
-  maxUses: number | null;
-  useCount: number;
-  projectId?: string;
-  revokedAt?: string | null;
+  username: string | null;
 };
 
 function formatBytes(bytes: number | null): string {
@@ -114,18 +115,18 @@ export default function ProjectDetailPage() {
   const chats: ProjectChat[] = data?.recentChats ?? [];
   const files: ProjectFile[] = data?.files ?? [];
   const members: ProjectMemberRow[] = data?.members ?? [];
-  const isOwner = project?.role !== "member"; // défaut owner (compat legacy)
+  const pageCount: number = data?.pageCount ?? 0;
+  const role: ProjectRole = project?.role ?? "owner";
+  const isOwner = canManageProjectSettings(role);
+  const canContributeChats = canAddChatToProject(role);
+  const canContributeFiles = canUploadProjectFile(role);
+  const canContributePages = canEditProjectPages(role);
 
   const { data: filesData, mutate: mutateFiles } = useSWR(
-    id && isOwner !== undefined ? `/api/projects/${id}/files` : null,
+    id ? `/api/projects/${id}/files` : null,
     fetcher
   );
   const projectFiles: ProjectFile[] = filesData?.files ?? files;
-
-  const { data: inviteData, mutate: mutateInvite } = useSWR<{
-    invite: Invite | null;
-  }>(id && isOwner ? `/api/projects/${id}/invites` : null, fetcher);
-  const invite = inviteData?.invite ?? null;
 
   const { data: modelsData } = useSWR<{
     models: { id: string; name: string }[];
@@ -133,6 +134,7 @@ export default function ProjectDetailPage() {
   const availableModels = modelsData?.models || [];
 
   const [editOpen, setEditOpen] = useState(false);
+  const [shareOpen, setShareOpen] = useState(false);
   const [name, setName] = useState("");
   const [description, setDescription] = useState("");
   const [customInstructions, setCustomInstructions] = useState("");
@@ -148,17 +150,17 @@ export default function ProjectDetailPage() {
 
   if (isLoading) {
     return (
-      <div className="max-w-[900px] mx-auto w-full p-6 flex flex-col gap-6">
-        <div className="h-6 w-36 bg-muted/60 animate-pulse rounded-md" />
-        <div className="rounded-xl border p-6 h-36 bg-muted/30 animate-pulse" />
-        <div className="rounded-xl border p-6 h-64 bg-muted/20 animate-pulse" />
+      <div className="mx-auto flex w-full max-w-[900px] flex-col gap-6 p-6">
+        <div className="h-6 w-36 animate-pulse rounded-md bg-muted/60" />
+        <div className="h-36 animate-pulse rounded-xl border bg-muted/30 p-6" />
+        <div className="h-64 animate-pulse rounded-xl border bg-muted/20 p-6" />
       </div>
     );
   }
 
   if (error || (data && !project)) {
     return (
-      <div className="max-w-[900px] mx-auto w-full p-6 flex flex-col items-center justify-center gap-4 py-16 text-center">
+      <div className="mx-auto flex w-full max-w-[900px] flex-col items-center justify-center gap-4 p-6 py-16 text-center">
         <p className="text-sm text-muted-foreground">
           {error
             ? "Erreur lors du chargement du projet."
@@ -171,7 +173,7 @@ export default function ProjectDetailPage() {
             </Button>
           )}
           <Button asChild size="sm" variant="secondary">
-            <Link href="/projects">Retour aux projets</Link>
+            <Link href="/projects">Retour aux Projets &amp; Pages</Link>
           </Button>
         </div>
       </div>
@@ -261,53 +263,23 @@ export default function ProjectDetailPage() {
     mutate();
   };
 
-  const handleCreateInvite = async () => {
-    const res = await fetch(`/api/projects/${id}/invites`, {
-      body: JSON.stringify({ expiresInDays: 7 }),
-      headers: { "Content-Type": "application/json" },
-      method: "POST",
-    });
-    if (!res.ok) {
-      toast.error(extractApiErrorMessage(await res.json()) || "Erreur");
-      return;
-    }
-    mutateInvite();
-    toast.success("Lien d'invitation créé (valable 7 jours)");
-  };
-
-  const handleRevokeInvite = async () => {
-    const res = await fetch(`/api/projects/${id}/invites`, {
-      method: "DELETE",
-    });
-    if (!res.ok) {
-      toast.error("Erreur");
-      return;
-    }
-    mutateInvite();
-    toast.success("Invitation révoquée");
-  };
-
-  const joinLink = invite
-    ? `${typeof window === "undefined" ? "" : window.location.origin}/projects/join/${invite.code}`
-    : "";
-
   return (
-    <div className="max-w-[900px] mx-auto w-full p-6 flex flex-col gap-6">
+    <div className="mx-auto flex w-full max-w-[900px] flex-col gap-6 p-6">
       <Link
         className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground"
         href="/projects"
       >
-        ← Retour aux projets
+        ← Retour aux Projets &amp; Pages
       </Link>
 
       <div
         className="rounded-xl border p-6"
         style={{ borderLeft: `6px solid ${project.color ?? "#6366f1"}` }}
       >
-        <div className="flex items-start justify-between">
+        <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-start">
           <div className="flex gap-4">
             <div
-              className="size-12 rounded-xl flex items-center justify-center shrink-0"
+              className="flex size-12 shrink-0 items-center justify-center rounded-xl"
               style={{ background: `${project.color ?? "#6366f1"}15` }}
             >
               <ProjectIcon
@@ -321,30 +293,44 @@ export default function ProjectDetailPage() {
               <p className="text-sm text-muted-foreground">
                 {project.description || "—"}
               </p>
-              {project.customInstructions && (
-                <div className="mt-2 text-xs bg-muted/40 rounded-lg p-2.5 border border-border/60">
-                  <span className="font-semibold text-foreground inline-flex items-center gap-1.5">
-                    <LightbulbIcon className="size-3 shrink-0 text-warning" />{" "}
-                    Instructions du dossier :{" "}
-                  </span>
-                  <span className="text-muted-foreground ml-1">
+              <div className="mt-2 rounded-lg border border-border/60 bg-muted/40 p-2.5 text-xs">
+                <span className="inline-flex items-center gap-1.5 font-semibold text-foreground">
+                  <LightbulbIcon className="size-3 shrink-0 text-warning" />{" "}
+                  Instructions &amp; contexte IA du projet :
+                </span>
+                {project.customInstructions ? (
+                  <p className="mt-1 whitespace-pre-wrap text-muted-foreground">
                     {project.customInstructions}
-                  </span>
-                </div>
-              )}
-              <div className="mt-2 flex flex-wrap gap-2">
-                <Badge variant="secondary">{chats.length} discussions</Badge>
-                {project.role === "member" && (
-                  <Badge className="gap-1" variant="outline">
-                    <UsersIcon className="size-3" /> Espace partagé · membre
-                  </Badge>
+                  </p>
+                ) : (
+                  <p className="mt-1 text-muted-foreground">
+                    Aucune consigne texte spécifique.
+                  </p>
                 )}
-                {members.length > 0 && (
-                  <Badge variant="outline">{members.length + 1} membres</Badge>
+                <p className="mt-1.5 text-[11px] text-muted-foreground">
+                  Les <strong>Pages</strong> ({pageCount}) et{" "}
+                  <strong>Fichiers</strong> ({projectFiles.length}) de ce projet
+                  sont automatiquement intégrés au contexte IA de toutes ses
+                  discussions et pages.
+                </p>
+              </div>
+              <div className="mt-3 flex flex-wrap gap-2">
+                <Badge variant="secondary">{chats.length} discussions</Badge>
+                <Badge className="gap-1" variant="secondary">
+                  <FileTextIcon className="size-3" /> {pageCount} pages
+                </Badge>
+                <Badge className="gap-1" variant="outline">
+                  <UsersIcon className="size-3" /> {members.length + 1} membre
+                  {members.length > 0 ? "s" : ""}
+                </Badge>
+                {isOwner ? null : (
+                  <Badge className="gap-1" variant="outline">
+                    Rôle : {PROJECT_ROLE_LABELS[role]}
+                  </Badge>
                 )}
                 {project.defaultModel && (
                   <Badge
-                    className="bg-primary/10 text-primary border-primary/20 gap-1 font-normal"
+                    className="gap-1 border-primary/20 bg-primary/10 font-normal text-primary"
                     variant="secondary"
                   >
                     <SparklesIcon className="size-3 text-warning" />
@@ -359,209 +345,58 @@ export default function ProjectDetailPage() {
               </div>
             </div>
           </div>
-          <div className="flex gap-2">
+          <div className="flex shrink-0 flex-wrap gap-2">
+            <Button
+              onClick={() => setShareOpen(true)}
+              size="sm"
+              variant="outline"
+            >
+              <UsersIcon className="mr-1.5 size-4" />
+              {isOwner ? "Partager" : "Membres"}
+            </Button>
             {isOwner && (
               <Button onClick={openEdit} size="sm" variant="outline">
                 Modifier
               </Button>
             )}
-            <Button onClick={handleNewChatInProject} size="sm">
-              <MessageSquareIcon className="size-4 mr-1" /> Nouvelle discussion
-            </Button>
+            {canContributeChats ? (
+              <Button onClick={handleNewChatInProject} size="sm">
+                <MessageSquareIcon className="mr-1 size-4" /> Nouvelle
+                discussion
+              </Button>
+            ) : null}
           </div>
         </div>
       </div>
 
-      {/* Fichiers du projet — injectés automatiquement comme contexte */}
-      <div className="rounded-xl border overflow-hidden">
-        <div className="px-4 py-3 border-b bg-muted/20 flex items-center justify-between gap-2">
-          <h2 className="font-semibold text-sm inline-flex items-center gap-2">
-            <FilesIcon className="size-4" /> Fichiers du projet
-          </h2>
-          <div>
-            <input
-              className="hidden"
-              multiple
-              onChange={(e) => handleUploadFiles(e.target.files)}
-              ref={fileInputRef}
-              type="file"
-            />
-            <Button
-              disabled={isUploading}
-              onClick={() => fileInputRef.current?.click()}
-              size="sm"
-              variant="outline"
-            >
-              {isUploading ? (
-                <Loader2Icon className="size-4 mr-1 animate-spin" />
-              ) : (
-                <UploadIcon className="size-4 mr-1" />
-              )}
-              Ajouter des fichiers
-            </Button>
-          </div>
-        </div>
-        <p className="px-4 pt-3 text-xs text-muted-foreground">
-          Ces fichiers sont partagés avec tous les membres du projet et servent
-          de contexte aux conversations. Le texte des documents (PDF, DOCX,
-          CSV…) est extrait automatiquement ; les images ne sont transmises
-          qu'aux modèles qui les prennent en charge.
-        </p>
-        {projectFiles.length === 0 ? (
-          <div className="p-8 text-center text-sm text-muted-foreground">
-            Aucun fichier dans ce projet.
-          </div>
-        ) : (
-          <div className="divide-y">
-            {projectFiles.map((file) => (
-              <div
-                className="flex items-center justify-between gap-3 px-4 py-2.5"
-                key={file.id}
-              >
-                <div className="min-w-0">
-                  <div className="text-sm font-medium truncate">
-                    {file.fileName}
-                  </div>
-                  <div className="text-xs text-muted-foreground">
-                    {file.contentType}
-                    {file.fileSize ? ` · ${formatBytes(file.fileSize)}` : ""}
-                    {file.extractionStatus === "ready"
-                      ? " · texte extrait"
-                      : file.extractionStatus === "failed"
-                        ? " · extraction échouée"
-                        : file.extractionStatus === "pending"
-                          ? " · traitement…"
-                          : ""}
-                  </div>
-                </div>
-                <div className="flex items-center gap-1.5 shrink-0">
-                  <Button
-                    asChild
-                    className="h-7 w-7"
-                    size="icon"
-                    variant="ghost"
-                  >
-                    <a
-                      download
-                      href={file.storageUrl}
-                      rel="noreferrer"
-                      target="_blank"
-                      title="Télécharger"
-                    >
-                      <DownloadIcon className="size-3.5" />
-                    </a>
-                  </Button>
-                  {(isOwner || file.uploadedBy === data?.currentUserId) && (
-                    <Button
-                      className="h-7 w-7 text-destructive"
-                      onClick={() => handleDeleteFile(file.id)}
-                      size="icon"
-                      title="Supprimer"
-                      variant="ghost"
-                    >
-                      <Trash2Icon className="size-3.5" />
-                    </Button>
-                  )}
-                </div>
-              </div>
-            ))}
-          </div>
-        )}
-      </div>
-
-      <ProjectPages projectId={id} />
-
-      {/* Partage & membres — gestion propriétaire */}
-      {isOwner ? (
-        <div className="rounded-xl border overflow-hidden">
-          <div className="px-4 py-3 border-b bg-muted/20 flex items-center justify-between">
-            <h2 className="font-semibold text-sm inline-flex items-center gap-2">
-              <UsersIcon className="size-4" /> Partage &amp; membres
-            </h2>
-            {invite ? (
-              <Button onClick={handleRevokeInvite} size="sm" variant="outline">
-                <XIcon className="size-3.5 mr-1" /> Révoquer l'invitation
-              </Button>
-            ) : (
-              <Button onClick={handleCreateInvite} size="sm" variant="outline">
-                Créer un lien d'invitation
-              </Button>
-            )}
-          </div>
-          {invite && (
-            <div className="p-4 flex flex-col gap-3">
-              <div className="grid gap-2">
-                <Label>Lien partageable</Label>
-                <div className="flex gap-2">
-                  <Input className="text-xs" readOnly value={joinLink} />
-                  <Button
-                    onClick={async () => {
-                      await navigator.clipboard.writeText(joinLink);
-                      toast.success("Lien copié");
-                    }}
-                    size="sm"
-                  >
-                    Copier
-                  </Button>
-                </div>
-              </div>
-              <div className="grid gap-2">
-                <Label>Code d'invitation</Label>
-                <div className="flex gap-2">
-                  <Input className="text-xs" readOnly value={invite.code} />
-                  <Button
-                    onClick={async () => {
-                      await navigator.clipboard.writeText(invite.code);
-                      toast.success("Code copié");
-                    }}
-                    size="sm"
-                  >
-                    Copier
-                  </Button>
-                </div>
-                <span className="text-[11px] text-muted-foreground">
-                  {invite.expiresAt
-                    ? `Expire le ${new Date(invite.expiresAt).toLocaleDateString("fr-FR")}`
-                    : "Sans expiration"}
-                  {invite.maxUses
-                    ? ` · ${invite.useCount}/${invite.maxUses} utilisations`
-                    : ""}
-                </span>
-              </div>
-            </div>
-          )}
-          {members.length > 0 && (
-            <div className="divide-y border-t">
-              {members.map((m) => (
-                <div
-                  className="flex items-center justify-between px-4 py-2.5"
-                  key={m.userId}
-                >
-                  <span className="text-sm truncate">{m.userId}</span>
-                  <Badge variant="secondary">{m.role}</Badge>
-                </div>
-              ))}
-            </div>
-          )}
-        </div>
-      ) : null}
+      {/* Pages thématiques du projet (intégrées aux instructions IA) */}
+      <ProjectPages
+        canContribute={canContributePages}
+        onChanged={() => {
+          mutate();
+          refreshSidebar();
+        }}
+        projectId={id}
+      />
 
       {/* Conversations de l'espace (tous membres) */}
-      <div className="rounded-xl border overflow-hidden">
-        <div className="px-4 py-3 border-b bg-muted/20 flex items-center justify-between">
-          <h2 className="font-semibold text-sm">Discussions du projet</h2>
+      <div className="overflow-hidden rounded-xl border">
+        <div className="flex items-center justify-between border-b bg-muted/20 px-4 py-3">
+          <h2 className="text-sm font-semibold">Discussions du projet</h2>
           <Button onClick={() => mutate()} size="sm" variant="ghost">
             Actualiser
           </Button>
         </div>
         {chats.length === 0 ? (
           <div className="p-10 text-center">
-            <p className="text-sm text-muted-foreground mb-4">
+            <p className="mb-4 text-sm text-muted-foreground">
               Aucune discussion dans ce projet.
             </p>
-            <Button onClick={handleNewChatInProject}>
-              Créer une discussion
-            </Button>
+            {canContributeChats ? (
+              <Button onClick={handleNewChatInProject}>
+                Créer une discussion
+              </Button>
+            ) : null}
           </div>
         ) : (
           <div className="divide-y">
@@ -572,19 +407,19 @@ export default function ProjectDetailPage() {
                 key={c.id}
               >
                 <div className="min-w-0">
-                  <div className="font-medium text-sm truncate flex items-center gap-2">
+                  <div className="flex items-center gap-2 truncate text-sm font-medium">
                     {c.pinned && (
                       <PinIcon className="size-3.5 shrink-0 fill-warning text-warning" />
                     )}
                     {c.title}
                   </div>
-                  <div className="text-xs text-muted-foreground flex gap-2 mt-1">
+                  <div className="mt-1 flex gap-2 text-xs text-muted-foreground">
                     <span>
                       {new Date(c.createdAt).toLocaleDateString("fr-FR")}
                     </span>
                     {c.tags?.map((t: string) => (
                       <Badge
-                        className="text-[10px] px-1 py-0"
+                        className="px-1 py-0 text-[10px]"
                         key={t}
                         variant="secondary"
                       >
@@ -603,11 +438,172 @@ export default function ProjectDetailPage() {
         )}
       </div>
 
+      {/* Fichiers du projet — injectés automatiquement comme contexte */}
+      <div className="overflow-hidden rounded-xl border">
+        <div className="flex items-center justify-between gap-2 border-b bg-muted/20 px-4 py-3">
+          <h2 className="inline-flex items-center gap-2 text-sm font-semibold">
+            <FilesIcon className="size-4" /> Fichiers du projet
+          </h2>
+          {canContributeFiles ? (
+            <div>
+              <input
+                className="hidden"
+                multiple
+                onChange={(e) => handleUploadFiles(e.target.files)}
+                ref={fileInputRef}
+                type="file"
+              />
+              <Button
+                disabled={isUploading}
+                onClick={() => fileInputRef.current?.click()}
+                size="sm"
+                variant="outline"
+              >
+                {isUploading ? (
+                  <Loader2Icon className="mr-1 size-4 animate-spin" />
+                ) : (
+                  <UploadIcon className="mr-1 size-4" />
+                )}
+                Ajouter des fichiers
+              </Button>
+            </div>
+          ) : null}
+        </div>
+        <p className="px-4 pt-3 text-xs text-muted-foreground">
+          Ces fichiers sont partagés avec tous les membres du projet et servent
+          de contexte aux conversations. Le texte des documents (PDF, DOCX,
+          CSV…) est extrait automatiquement.
+        </p>
+        {projectFiles.length === 0 ? (
+          <div className="p-8 text-center text-sm text-muted-foreground">
+            Aucun fichier dans ce projet.
+          </div>
+        ) : (
+          <div className="divide-y">
+            {projectFiles.map((file) => (
+              <div
+                className="flex items-center justify-between gap-3 px-4 py-2.5"
+                key={file.id}
+              >
+                <div className="min-w-0">
+                  <div className="truncate text-sm font-medium">
+                    {file.fileName}
+                  </div>
+                  <div className="text-xs text-muted-foreground">
+                    {file.contentType}
+                    {file.fileSize ? ` · ${formatBytes(file.fileSize)}` : ""}
+                    {file.extractionStatus === "ready"
+                      ? " · texte extrait"
+                      : file.extractionStatus === "failed"
+                        ? " · extraction échouée"
+                        : file.extractionStatus === "pending"
+                          ? " · traitement…"
+                          : ""}
+                  </div>
+                </div>
+                <div className="flex shrink-0 items-center gap-1.5">
+                  <Button
+                    asChild
+                    className="h-7 w-7"
+                    size="icon"
+                    variant="ghost"
+                  >
+                    <a
+                      download
+                      href={file.storageUrl}
+                      rel="noreferrer"
+                      target="_blank"
+                      title="Télécharger"
+                    >
+                      <DownloadIcon className="size-3.5" />
+                    </a>
+                  </Button>
+                  {canDeleteProjectFile({
+                    fileUploadedBy: file.uploadedBy,
+                    role,
+                    userId: data?.currentUserId ?? "",
+                  }) ? (
+                    <Button
+                      className="h-7 w-7 text-destructive"
+                      onClick={() => handleDeleteFile(file.id)}
+                      size="icon"
+                      title="Supprimer"
+                      variant="ghost"
+                    >
+                      <Trash2Icon className="size-3.5" />
+                    </Button>
+                  ) : null}
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
+      </div>
+
+      {/* Aperçu Équipe & Partage */}
+      <div className="overflow-hidden rounded-xl border">
+        <div className="flex items-center justify-between border-b bg-muted/20 px-4 py-3">
+          <h2 className="inline-flex items-center gap-2 text-sm font-semibold">
+            <UsersIcon className="size-4" /> Partage &amp; collaborateurs (
+            {members.length + 1})
+          </h2>
+          <Button
+            onClick={() => setShareOpen(true)}
+            size="sm"
+            variant="outline"
+          >
+            {isOwner ? "Gérer le partage" : "Voir l'équipe / Quitter"}
+          </Button>
+        </div>
+        <div className="divide-y">
+          {data?.owner ? (
+            <div className="flex items-center justify-between px-4 py-2.5 text-sm">
+              <span className="truncate font-medium">
+                {data.owner.displayName}
+              </span>
+              <Badge variant="secondary">Propriétaire</Badge>
+            </div>
+          ) : null}
+          {members.length === 0 ? (
+            <p className="px-4 py-3 text-xs text-muted-foreground">
+              Ce projet n&apos;est pas encore partagé. Cliquez sur « Gérer le
+              partage » pour inviter des collaborateurs.
+            </p>
+          ) : (
+            members.map((m) => (
+              <div
+                className="flex items-center justify-between px-4 py-2.5 text-sm"
+                key={m.userId}
+              >
+                <span className="truncate">{m.displayName}</span>
+                <Badge variant="outline">{PROJECT_ROLE_LABELS[m.role]}</Badge>
+              </div>
+            ))
+          )}
+        </div>
+      </div>
+
+      <ProjectShareDialog
+        onChanged={() => {
+          mutate();
+          refreshSidebar();
+        }}
+        onLeftProject={() => {
+          refreshSidebar();
+          router.push("/projects");
+        }}
+        onOpenChange={setShareOpen}
+        open={shareOpen}
+        projectId={id}
+        projectName={project.name}
+        role={role}
+      />
+
       {/* Édition (propriétaire) */}
       <Dialog onOpenChange={setEditOpen} open={editOpen}>
         <DialogContent>
           <DialogHeader>
-            <DialogTitle>Modifier projet</DialogTitle>
+            <DialogTitle>Modifier le projet</DialogTitle>
           </DialogHeader>
           <div className="grid gap-4">
             <div className="grid gap-2">
@@ -626,13 +622,17 @@ export default function ProjectDetailPage() {
               <textarea
                 className="w-full rounded-md border border-input bg-background p-2 text-xs placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
                 onChange={(e) => setCustomInstructions(e.target.value)}
-                placeholder="Instructions pour les discussions de ce dossier..."
+                placeholder="Instructions pour les discussions et pages de ce projet…"
                 rows={3}
                 value={customInstructions}
               />
+              <span className="text-[11px] text-muted-foreground">
+                Les Pages rattachées au projet sont automatiquement jointes à
+                ces instructions dans le contexte IA.
+              </span>
             </div>
             <div className="grid gap-2">
-              <Label>Modèle d'IA par défaut</Label>
+              <Label>Modèle d&apos;IA par défaut</Label>
               <ModelSelectorCompact
                 allowEmpty
                 fallbackModels={availableModels as never}

@@ -155,9 +155,13 @@ export function resolveRequestedChannel(
   if (channel === "pr") return "pr";
   if (channel === "beta") return "beta";
   if (channel === "stable") return "stable";
-  const lower = version.toLowerCase();
-  if (lower.includes("pr")) return "pr";
-  if (lower.includes("beta")) return "beta";
+  // BUG-63 : détection par segment de préversion exact (1.0.0-preview n'est
+  // pas un canal `pr`, seul `-pr.` / `-pr1` / `-pr` correspond).
+  const dashIdx = version.indexOf("-");
+  const prerelease = dashIdx >= 0 ? version.slice(dashIdx + 1).toLowerCase() : "";
+  const segments = prerelease.split(/[.-]/).filter(Boolean);
+  if (segments.some((seg) => /^pr\d*$/.test(seg))) return "pr";
+  if (segments.some((seg) => /^beta\d*$/.test(seg))) return "beta";
   return "stable";
 }
 
@@ -332,12 +336,22 @@ export const INSTALLER_MANIFEST_NAME = "installer-manifest.json";
 export const INSTALLER_MANIFEST_SIG_NAME = "installer-manifest.json.sig";
 
 /**
+ * Clé publique Ed25519 épinglée dans le code (SEC-20 / SEC-21 / Q3).
+ *
+ * IMPORTANT : ne jamais lire cette clé depuis une variable d'environnement.
+ * Mathias doit générer la paire Ed25519 hors dépôt, conserver la clé privée
+ * dans le secret CI `MAI_MANIFEST_PRIVATE_KEY_PEM` et coller la clé publique
+ * SPKI PEM ci-dessous. Tant qu'elle reste vide, la vérification échoue fermée.
+ */
+export const PINNED_MANIFEST_PUBLIC_KEY_PEM = "";
+
+/**
  * Clé publique Ed25519 épinglée (format PEM SPKI) obligatoire pour vérifier la
- * signature détachée de `installer-manifest.json` (C-09).
+ * signature détachée de `installer-manifest.json` (SEC-20 / SEC-21).
  * Rejette toute clé absente, malformée ou d'un algorithme autre qu'Ed25519.
  */
 export function resolvePinnedManifestPublicKey(): string | null {
-  const raw = process.env.MAI_MANIFEST_PUBLIC_KEY_PEM?.trim();
+  const raw = PINNED_MANIFEST_PUBLIC_KEY_PEM.trim();
   if (!raw || !raw.includes("BEGIN PUBLIC KEY")) return null;
   try {
     const keyObject = crypto.createPublicKey({
@@ -466,13 +480,36 @@ export interface PendingUpdate {
 
 const pendingUpdates = new Map<string, PendingUpdate>();
 let managedInstallerPath: string | null = null;
+const CHECK_FETCH_TIMEOUT_MS = 15_000;
+const DOWNLOAD_INACTIVITY_TIMEOUT_MS = 30_000;
+let checkInFlightPromise: Promise<UpdateCheckResult> | null = null;
+let downloadInFlight = false;
+let activeDownloadController: AbortController | null = null;
+
+/**
+ * Permet d'annuler le téléchargement en cours depuis le Main / À propos (BUG-35).
+ */
+export function cancelActiveUpdateDownload(): void {
+  activeDownloadController?.abort();
+  activeDownloadController = null;
+}
 
 /**
  * Enregistre la mise à jour à télécharger et renvoie un identifiant opaque :
- * le renderer ne reçoit ni l'URL, ni le hash, et ne peut demander que la
- * cible choisie par le Main.
+ * conserve l'identifiant existant si la cible est identique afin qu'un poll de
+ * fond n'invalide pas le bouton « Installer » ouvert dans À propos (BUG-35).
  */
 export function registerPendingUpdate(pending: PendingUpdate): string {
+  for (const [existingId, existing] of pendingUpdates.entries()) {
+    if (
+      existing.url === pending.url &&
+      existing.sha256 === pending.sha256 &&
+      existing.size === pending.size &&
+      existing.fileName === pending.fileName
+    ) {
+      return existingId;
+    }
+  }
   pendingUpdates.clear();
   const updateId = crypto.randomUUID();
   pendingUpdates.set(updateId, pending);
@@ -493,6 +530,17 @@ export function isManagedInstallerPath(filePath: string): boolean {
 }
 
 export async function checkForUpdates(): Promise<UpdateCheckResult> {
+  // BUG-35 : garde d'in-flight pour mutualiser les vérifications concurrentes.
+  if (checkInFlightPromise) {
+    return checkInFlightPromise;
+  }
+  checkInFlightPromise = runCheckForUpdates().finally(() => {
+    checkInFlightPromise = null;
+  });
+  return checkInFlightPromise;
+}
+
+async function runCheckForUpdates(): Promise<UpdateCheckResult> {
   const currentVersion = app.getVersion();
   const channel = resolveRequestedChannel(
     process.env.MAI_DESKTOP_CHANNEL,
@@ -505,6 +553,7 @@ export async function checkForUpdates(): Promise<UpdateCheckResult> {
         Accept: "application/vnd.github.v3+json",
         "User-Agent": "mAI-Desktop",
       },
+      signal: AbortSignal.timeout(CHECK_FETCH_TIMEOUT_MS),
     });
 
     if (!response.ok) {
@@ -571,6 +620,7 @@ export async function checkForUpdates(): Promise<UpdateCheckResult> {
     try {
       const manifestResponse = await fetch(manifestAsset.browser_download_url, {
         headers: { "User-Agent": "mAI-Desktop" },
+        signal: AbortSignal.timeout(CHECK_FETCH_TIMEOUT_MS),
       });
       if (!manifestResponse.ok) {
         throw new Error(`HTTP ${manifestResponse.status}`);
@@ -611,6 +661,7 @@ export async function checkForUpdates(): Promise<UpdateCheckResult> {
     try {
       const sigResponse = await fetch(sigAsset.browser_download_url, {
         headers: { "User-Agent": "mAI-Desktop" },
+        signal: AbortSignal.timeout(CHECK_FETCH_TIMEOUT_MS),
       });
       if (!sigResponse.ok) {
         throw new Error(`HTTP ${sigResponse.status}`);
@@ -695,6 +746,13 @@ export async function downloadAndInstallUpdate(
   target: PendingUpdate,
   onProgress: (percent: number, received: number, total: number) => void
 ): Promise<{ success: boolean; filePath?: string; error?: string }> {
+  // BUG-63 : empêche deux téléchargements concurrents vers le même finalPath.
+  if (downloadInFlight) {
+    return {
+      success: false,
+      error: "Un téléchargement de mise à jour est déjà en cours.",
+    };
+  }
   // Garde-fous d'entrée : la cible vient du Main, mais aucune étape n'est
   // censée pouvoir fabriquer une URL ou un nom de fichier arbitraire.
   if (!isAllowedInstallerUrl(target.url)) {
@@ -714,6 +772,9 @@ export async function downloadAndInstallUpdate(
   // C-22 : téléchargement dans un répertoire privé dédié (0o700), fichier
   // temporaire aléatoire ouvert en exclusif/no-follow (O_EXCL | O_NOFOLLOW),
   // contrôle fstat puis renommage atomique avant ouverture.
+  downloadInFlight = true;
+  const controller = new AbortController();
+  activeDownloadController = controller;
   let tempPath: string | null = null;
   let finalPath: string | null = null;
   let fileHandle: fs.promises.FileHandle | null = null;
@@ -740,9 +801,19 @@ export async function downloadAndInstallUpdate(
     );
     finalPath = path.join(privateUpdatesDir, safeBaseName);
 
-    const response = await fetch(target.url, {
-      headers: { "User-Agent": "mAI-Desktop" },
-    });
+    const connectTimer = setTimeout(
+      () => controller.abort(new Error("Délai de connexion dépassé.")),
+      CHECK_FETCH_TIMEOUT_MS
+    );
+    let response: Response;
+    try {
+      response = await fetch(target.url, {
+        headers: { "User-Agent": "mAI-Desktop" },
+        signal: controller.signal,
+      });
+    } finally {
+      clearTimeout(connectTimer);
+    }
 
     if (!response.ok) {
       return {
@@ -790,13 +861,27 @@ export async function downloadAndInstallUpdate(
     };
 
     while (true) {
-      const { done, value } = await reader.read();
+      let idleTimer: ReturnType<typeof setTimeout> | undefined;
+      const chunkResult = await Promise.race([
+        reader.read(),
+        new Promise<never>((_, reject) => {
+          idleTimer = setTimeout(() => {
+            controller.abort(new Error("Téléchargement inactif."));
+            reject(new Error("Téléchargement interrompu : délai d'inactivité dépassé."));
+          }, DOWNLOAD_INACTIVITY_TIMEOUT_MS);
+        }),
+      ]).finally(() => {
+        if (idleTimer) clearTimeout(idleTimer);
+      });
+      const { done, value } = chunkResult;
       if (done) break;
 
       if (value) {
         const chunk = Buffer.from(value);
         received += chunk.length;
         if (received > target.size) {
+          // BUG-63 : couper explicitement la connexion réseau sur retour anticipé.
+          await reader.cancel().catch(() => undefined);
           return {
             success: false,
             error:
@@ -874,6 +959,10 @@ export async function downloadAndInstallUpdate(
       error: `Erreur pendant le téléchargement : ${String(err)}`,
     };
   } finally {
+    downloadInFlight = false;
+    if (activeDownloadController === controller) {
+      activeDownloadController = null;
+    }
     if (fileHandle) {
       await fileHandle.close().catch(() => undefined);
     }

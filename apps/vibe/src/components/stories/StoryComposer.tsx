@@ -20,6 +20,10 @@ import {
   type TextFont,
   type TextStyleOption,
 } from "./story-styles";
+import {
+  describeStorySticker,
+  StoryStickerGlyph,
+} from "./story-sticker-glyphs";
 import { StoryToolsColumn } from "./StoryToolsColumn";
 
 export {
@@ -591,7 +595,7 @@ export const StoryComposer: React.FC<StoryComposerProps> = ({
                     }}
                   >
                     <button
-                      aria-label={`Sticker ${sticker.emoji}. Utilisez les touches fléchées pour déplacer (Maj pour grand pas)`}
+                      aria-label={`Sticker ${describeStorySticker(sticker.emoji)}. Utilisez les touches fléchées pour déplacer (Maj pour grand pas)`}
                       aria-roledescription="autocollant déplaçable"
                       className="cursor-grab touch-none select-none rounded-lg border-0 bg-transparent p-0.5 active:cursor-grabbing focus-visible:outline-2 focus-visible:outline-white focus-visible:outline-offset-2"
                       onKeyDown={(e) => {
@@ -627,13 +631,16 @@ export const StoryComposer: React.FC<StoryComposerProps> = ({
                           {sticker.emoji}
                         </span>
                       ): (
-                        <span className="text-3xl sm:text-4xl drop-shadow-lg leading-none block">
-                          {sticker.emoji}
+                        <span className="block size-10 sm:size-12 drop-shadow-lg">
+                          <StoryStickerGlyph
+                            className="size-full"
+                            value={sticker.emoji}
+                          />
                         </span>
                       )}
                     </button>
                     <button
-                      aria-label={`Supprimer le sticker ${sticker.emoji}`}
+                      aria-label={`Supprimer le sticker ${describeStorySticker(sticker.emoji)}`}
                       className="absolute -right-5 -top-5 flex size-11 items-center justify-center rounded-full focus-visible:outline-2 focus-visible:outline-white"
                       onClick={(e) => {
                         e.stopPropagation();

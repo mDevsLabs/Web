@@ -19,12 +19,27 @@ domaine, à lire **avant** toute modification dans le dossier correspondant.
 - Les médias (captures, démonstrations) vivent à côté du guide qui les cite, pas
   dans un dépôt commun.
 - La documentation technique publique et les fiches modèles affichées sur
-  `/site/docs` vivent dans [`content/site-docs/documentation/`](../content/site-docs/documentation/).
+  `/site/docs` vivent dans [`lib/content/documentation/`](../lib/content/documentation/).
 
 ## Précaution de lecture
 
 Cette documentation décrit des périmètres qui ne se recouvrent pas : le build Next
-racine, les applications de `apps/` (qui ne
-sont pas des membres du workspace pnpm) et les paquets de `packages/`. Une
+racine, les applications de `apps/` (membres du workspace pnpm racine, mais
+exclues du `tsconfig.json` et du Biome racine) et les paquets de `packages/`. Une
 commande ou une règle prise dans le mauvais projet échoue silencieusement — ou
 pire, s'applique au mauvais arbre. Vérifiez le chemin avant d'exécuter.
+
+## Numérotation des espaces
+
+Les dossiers `3-*` et `4-*` historiques ont été consolidés / retirés (voir
+l'historique du dépôt) ; `4-code` sert désormais de point d'entrée vers
+[`apps/code/docs/README.md`](../apps/code/docs/README.md).
+
+## Conventions de casse des nouveaux fichiers
+
+- Racine Web (`app/`, `components/`, `lib/`, `hooks/`) : **kebab-case** pour
+  tous les nouveaux fichiers (les fichiers PascalCase de `components/vibe/`
+  sont un héritage du port et ne sont pas renommés en masse).
+- `apps/vibe/src/` : **PascalCase** pour les composants/pages, **camelCase**
+  pour les services/hooks.
+- `apps/code/packages/ui/` : **kebab-case** partout.

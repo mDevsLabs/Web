@@ -55,27 +55,9 @@ export function DownloadsImagePreload() {
     document.addEventListener("pointerenter", onIntent, true);
     document.addEventListener("focusin", onIntent, true);
 
-    const connection = (
-      navigator as Navigator & { connection?: { saveData?: boolean } }
-    ).connection;
-    let cancelIdle: (() => void) | undefined;
-
-    if (!connection?.saveData) {
-      if (typeof window.requestIdleCallback === "function") {
-        const id = window.requestIdleCallback(() => triggerPreload(), {
-          timeout: 3000,
-        });
-        cancelIdle = () => window.cancelIdleCallback(id);
-      } else {
-        const id = window.setTimeout(triggerPreload, 1200);
-        cancelIdle = () => window.clearTimeout(id);
-      }
-    }
-
     return () => {
       document.removeEventListener("pointerenter", onIntent, true);
       document.removeEventListener("focusin", onIntent, true);
-      cancelIdle?.();
     };
   }, []);
 

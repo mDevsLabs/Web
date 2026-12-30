@@ -5,7 +5,7 @@ import type { Tool } from "ai";
 import { z } from "zod";
 import { isProviderToolName } from "@/lib/mcp/provider-tool-id";
 import { PLUGIN_DEFINITIONS } from "../server.generated";
-import { PLUGIN_MANIFEST_LIST } from "./catalog";
+import { PLUGIN_MANIFEST_LIST, resolvePluginId } from "./catalog";
 import { toolEffect } from "./tool-effect";
 import type { PluginDefinition, PluginToolDeps } from "./types";
 
@@ -30,7 +30,8 @@ export const PLUGIN_DEFINITION_LIST: PluginDefinition[] = PLUGIN_DEFINITIONS;
 export function getPluginDefinition(
   pluginId: string
 ): PluginDefinition | undefined {
-  return PLUGIN_DEFINITION_LIST.find((d) => d.manifest.id === pluginId);
+  const canonicalId = resolvePluginId(pluginId);
+  return PLUGIN_DEFINITION_LIST.find((d) => d.manifest.id === canonicalId);
 }
 
 export function getPluginDefinitionByToolId(
@@ -72,7 +73,7 @@ export function getPluginToolIds(): string[] {
 // Convertit une liste d'identifiants de plugins en identifiants d'outils IA
 // (utilisés par `activeTools` de streamText et par les mentions @).
 export function getToolIdsForPluginIds(pluginIds: string[]): string[] {
-  const allowed = new Set(pluginIds);
+  const allowed = new Set(pluginIds.map((id) => resolvePluginId(id)));
   return PLUGIN_DEFINITION_LIST.filter((definition) =>
     allowed.has(definition.manifest.id)
   ).flatMap((definition) => definition.manifest.tools.map((tool) => tool.id));
@@ -84,7 +85,9 @@ export function createPluginTools(
   deps: PluginToolDeps,
   pluginIds?: string[]
 ): Record<string, Tool> {
-  const allowed = pluginIds ? new Set(pluginIds) : null;
+  const allowed = pluginIds
+    ? new Set(pluginIds.map((id) => resolvePluginId(id)))
+    : null;
   const tools: Record<string, Tool> = {};
   for (const definition of PLUGIN_DEFINITION_LIST) {
     if (allowed && !allowed.has(definition.manifest.id)) {

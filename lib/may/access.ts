@@ -28,7 +28,8 @@ import { evaluateMayFeatureFlag } from "@/lib/may/feature-flag";
  * 3. Feature flag serveur vérifié (compte de dogfooding ou forfait ouvert).
  * 4. Cycle de vie : un compte `frozen` (après downgrade) garde uniquement
  *    l'accès en lecture, recherche et export pendant son délai de grâce ;
- *    aucune écriture ni génération n'est autorisée.
+ *    aucune écriture ni génération n'est autorisée. Seule exception : la
+ *    révocation d'un lien public existant, qui ne fait que réduire l'exposition.
  */
 
 export const MAY_PLAN_REQUIRED_MESSAGE =
@@ -53,7 +54,7 @@ export type MayAccessResult =
   | { allowed: false; response: Response };
 
 export async function requireMayAccess(options?: {
-  /** Autorise un compte gelé (downgradé Free en délai de grâce) en lecture/export. */
+  /** Autorise un compte gelé (downgradé Free en délai de grâce) en lecture, export et révocation de lien public. */
   allowFrozenRead?: boolean;
   /** Ignore la vérification de flag uniquement pour les lectures de statut/export gelé. */
   bypassFlagWhenFrozen?: boolean;
@@ -104,11 +105,10 @@ export async function requireMayAccess(options?: {
 
   // Cas 1 : compte Free
   if (!isPaid) {
-    if (
-      options?.allowFrozenRead &&
+    const isFrozen =
       hasSettings &&
-      (lifecycleState === "frozen" || lifecycleState === "deletion_scheduled")
-    ) {
+      (lifecycleState === "frozen" || lifecycleState === "deletion_scheduled");
+    if (options?.allowFrozenRead && isFrozen) {
       return {
         allowed: true,
         context: {
@@ -125,13 +125,12 @@ export async function requireMayAccess(options?: {
       allowed: false,
       response: errorResponse("plan_required", {
         details: {
-          mayFrozen:
-            hasSettings &&
-            (lifecycleState === "frozen" ||
-              lifecycleState === "deletion_scheduled"),
+          mayFrozen: isFrozen,
           upgradeUrl: MAI_UPGRADE_URL,
         },
-        message: MAY_PLAN_REQUIRED_MESSAGE,
+        message: isFrozen
+          ? MAY_FROZEN_WRITE_MESSAGE
+          : MAY_PLAN_REQUIRED_MESSAGE,
       }),
     };
   }

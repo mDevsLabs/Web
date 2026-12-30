@@ -66,6 +66,13 @@ export async function persistAgentRunMessages(params: {
     }
   }
 
+  // A2 : lors d'une régénération interrompue, l'ancienne réponse reste
+  // conservée (issue #46). Ne pas persister le brouillon partiel évite de
+  // dupliquer la réponse assistant en base et dans le contexte.
+  if (params.truncateAfterMessageId && params.outcomeStatus === "aborted") {
+    return;
+  }
+
   const nonEmptyMessages = params.finishedMessages.filter(
     isMeaningfulAgentMessage
   );

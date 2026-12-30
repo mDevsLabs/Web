@@ -1,10 +1,16 @@
 import { expect } from "bun:test"
+import { Bus } from "@mdevs/mai-core/bus"
 import { Form } from "@mdevs/mai-core/form"
+import { Location } from "@mdevs/mai-core/location"
+import { LocationServiceMap } from "@mdevs/mai-core/location-service-map"
 import { Plugin } from "@mdevs/mai-core/plugin"
 import { PluginHost } from "@mdevs/mai-core/plugin/host"
 import { PluginPromise } from "@mdevs/mai-core/plugin/promise"
+import { AbsolutePath } from "@mdevs/mai-core/schema"
 import { Session } from "@mdevs/mai-core/session"
+import { Event } from "@mdevs/mai-schema/event"
 import { Effect, Fiber } from "effect"
+import { tmpdirScoped } from "../fixture/tmpdir"
 import { testEffect } from "../lib/effect"
 import { PluginTestLayer } from "./fixture"
 
@@ -129,5 +135,49 @@ it.live("Promise plugins can create, list, get, reply to, and cancel session for
 
     expect(yield* forms.state(ids[0])).toEqual({ status: "answered", answer: { name: "Ava" } })
     expect(yield* forms.state(ids[1])).toEqual({ status: "cancelled", message: "Not needed" })
+  }),
+)
+
+it.live("plugin session forms created outside the Location still publish it", () =>
+  Effect.gen(function* () {
+    const plugins = yield* Plugin.Service
+    const bus = yield* Bus.Service
+    const location = yield* Location.Service
+    const context = yield* PluginHost.make(plugins, "test")
+    const session = yield* context.session.create({ title: "Plugin form location" })
+    const created: Array<Event.Payload> = []
+    yield* bus.listen((event) =>
+      Effect.sync(() => {
+        if (event.type === Form.Event.Created.type) created.push(event)
+      }),
+    )
+
+    // A plugin callback (e.g. a timer) runs the effect without the plugin's Location in context.
+    const form = yield* Effect.promise(() =>
+      Effect.runPromise(context.session.form.create({ sessionID: session.id, title: "Later", fields })),
+    )
+
+    expect(created).toHaveLength(1)
+    expect(created[0]?.location).toEqual({ directory: location.directory, workspaceID: location.workspaceID })
+    expect(created[0]?.data).toMatchObject({ form: { id: form.id } })
+  }),
+)
+
+it.live("listing forms for a session in an unloaded Location does not boot it", () =>
+  Effect.gen(function* () {
+    const plugins = yield* Plugin.Service
+    const locations = yield* LocationServiceMap.Service
+    const context = yield* PluginHost.make(plugins, "test")
+    const ref = Location.Ref.make({ directory: AbsolutePath.make((yield* tmpdirScoped()).path) })
+    const session = yield* context.session.create({ title: "Idle elsewhere", location: ref })
+    expect(yield* locations.has(ref)).toBe(false)
+
+    expect(yield* context.session.form.list({ sessionID: session.id })).toEqual([])
+    expect(yield* locations.has(ref)).toBe(false)
+
+    // Once the Location is loaded, its pending forms are listed.
+    const created = yield* context.session.form.create({ sessionID: session.id, title: "Deploy", fields })
+    expect(yield* locations.has(ref)).toBe(true)
+    expect((yield* context.session.form.list({ sessionID: session.id })).map((form) => form.id)).toEqual([created.id])
   }),
 )

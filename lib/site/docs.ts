@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import matter from "gray-matter";
+import { getSiteContentManifest } from "@/lib/site/content-manifest";
 import type { DocMetadata } from "@/lib/site/text-utils";
 
 export type { DocMetadata };
@@ -8,13 +9,13 @@ export type { DocMetadata };
 // Cache mémoire pour éviter la relecture synchrone systématique du disque sur chaque appel.
 let cachedDocs: DocMetadata[] | null = null;
 
-// Chemin statiquement ancré sur `content/site-docs/documentation` pour que
+// Chemin statiquement ancré sur `lib/content/documentation` pour que
 // Turbopack trace uniquement ce sous-dossier et évite `import.meta.dirname`
 // (indéfini en contexte bundlé).
 const docsDirectory = path.join(
   process.cwd(),
+  "lib",
   "content",
-  "site-docs",
   "documentation"
 );
 
@@ -28,36 +29,48 @@ const CATEGORY_ORDER_MAP: Record<string, number> = {
 
 /**
  * Récupère la liste de tous les documents triés par catégorie, puis par ordre/titre.
- * Source unique dans `content/site-docs/documentation`.
+ * Source unique dans `lib/content/documentation`.
  */
 export function getAllDocs(): DocMetadata[] {
   if (cachedDocs) {
     return cachedDocs;
   }
 
-  if (!fs.existsSync(docsDirectory)) {
-    return [];
+  const manifest = getSiteContentManifest();
+  if (manifest && manifest.docs.length > 0) {
+    cachedDocs = manifest.docs;
+    return cachedDocs;
   }
 
-  const docs = walkDocs(docsDirectory, docsDirectory);
-
-  docs.sort((a, b) => {
-    const catOrderA = CATEGORY_ORDER_MAP[a.category] ?? 99;
-    const catOrderB = CATEGORY_ORDER_MAP[b.category] ?? 99;
-
-    if (catOrderA !== catOrderB) {
-      return catOrderA - catOrderB;
+  try {
+    if (!fs.existsSync(docsDirectory)) {
+      cachedDocs = [];
+      return cachedDocs;
     }
 
-    if (a.order !== b.order) {
-      return a.order - b.order;
-    }
+    const docs = walkDocs(docsDirectory, docsDirectory);
 
-    return a.title.localeCompare(b.title, "fr");
-  });
+    docs.sort((a, b) => {
+      const catOrderA = CATEGORY_ORDER_MAP[a.category] ?? 99;
+      const catOrderB = CATEGORY_ORDER_MAP[b.category] ?? 99;
 
-  cachedDocs = docs;
-  return cachedDocs;
+      if (catOrderA !== catOrderB) {
+        return catOrderA - catOrderB;
+      }
+
+      if (a.order !== b.order) {
+        return a.order - b.order;
+      }
+
+      return a.title.localeCompare(b.title, "fr");
+    });
+
+    cachedDocs = docs;
+    return cachedDocs;
+  } catch {
+    cachedDocs = [];
+    return cachedDocs;
+  }
 }
 
 export function walkDocs(dir: string, baseDir: string): DocMetadata[] {

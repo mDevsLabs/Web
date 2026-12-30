@@ -1,13 +1,18 @@
 // Contrat JSON des routes /api/pages. Importable par le client : aucune
 // requête, aucun secret. Les dates sont des chaînes ISO.
 
+import type { PageRole } from "@/lib/pages/permissions";
+
 export type PageIntent = "edit" | "propose";
 
 export type PageSummary = {
+  canDelete: boolean;
   canDetach: boolean;
   canEdit: boolean;
+  canShare: boolean;
   excerpt: string;
   id: string;
+  pageRole: PageRole;
   projectId: string | null;
   projectName: string | null;
   revision: number;

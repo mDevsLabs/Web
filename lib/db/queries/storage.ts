@@ -151,6 +151,79 @@ export async function getUserCloudFiles(
   }
 }
 
+/**
+ * Recherche des fichiers Cloud directement en PostgreSQL (ILIKE + index pg_trgm
+ * + pagination LIMIT/OFFSET + total via fenêtre), au lieu de transférer 200
+ * lignes et de filtrer en mémoire Node.js.
+ */
+export async function searchUserCloudFiles(params: {
+  limit: number;
+  offset?: number;
+  terms: readonly string[];
+  userId: string;
+}): Promise<{ files: CloudFileInfo[]; total: number }> {
+  if (!params.userId) {
+    return { files: [], total: 0 };
+  }
+  const patterns = params.terms
+    .map((term) => term.trim())
+    .filter(Boolean)
+    .slice(0, 6)
+    .map((term) => `%${term.replace(/[%_\\]/g, "\\$&")}%`);
+  const safeLimit = Math.min(100, Math.max(1, params.limit));
+  const safeOffset = Math.max(0, params.offset ?? 0);
+
+  const hasDbUrl = Boolean(
+    process.env.DATABASE_URL?.trim() || process.env.POSTGRES_URL?.trim()
+  );
+  const whereClauses: string[] = ["user_id = $1::text"];
+  const queryParams: Array<string | number> = [params.userId];
+  for (const pat of patterns) {
+    queryParams.push(pat);
+    const idx = queryParams.length;
+    whereClauses.push(
+      `(original_name ILIKE $${idx} ESCAPE '\\' OR COALESCE(mime_type, '') ILIKE $${idx} ESCAPE '\\')`
+    );
+  }
+  queryParams.push(safeLimit, safeOffset);
+  const limitIdx = queryParams.length - 1;
+  const offsetIdx = queryParams.length;
+
+  const query = `
+    SELECT id::text, filename, original_name, url, size_bytes::int, mime_type, uploaded_at::text,
+           count(*) OVER ()::int AS total_count
+    FROM cloud_files
+    WHERE ${whereClauses.join(" AND ")}
+    ORDER BY uploaded_at DESC
+    LIMIT $${limitIdx}
+    OFFSET $${offsetIdx}
+  `;
+
+  try {
+    let rows: Array<CloudFileInfo & { total_count?: number | string }> = [];
+    if (hasDbUrl && typeof connection.getHttpSql === "function") {
+      rows = (await connection
+        .getHttpSql()
+        .query(query, queryParams)) as typeof rows;
+    } else {
+      await dbReady().catch(() => null);
+      const raw = getRawClient();
+      if (!raw) {
+        return { files: [], total: 0 };
+      }
+      rows = (await raw.unsafe(query, queryParams)) as typeof rows;
+    }
+    const total = Number(rows[0]?.total_count ?? 0);
+    return {
+      files: rows.map(({ total_count: _ignored, ...file }) => file),
+      total,
+    };
+  } catch (error) {
+    console.error("[Storage] Erreur recherche SQL cloud_files:", error);
+    return { files: [], total: 0 };
+  }
+}
+
 export type CloudFileObject = {
   filename: string;
   mime_type: string | null;
@@ -577,7 +650,14 @@ export async function reserveCloudUploadQuota(params: {
     };
   }
 
+  let settled = false;
   const release = async (): Promise<void> => {
+    // BUG-53c : libération idempotente — un double release ne doit jamais
+    // décrémenter le quota d'autres fichiers.
+    if (settled) {
+      return;
+    }
+    settled = true;
     try {
       await sql`
         UPDATE cloud_storage_usage
@@ -587,6 +667,7 @@ export async function reserveCloudUploadQuota(params: {
         WHERE user_id = ${params.userId}::text
       `;
     } catch (error) {
+      settled = false;
       console.error("[Storage] Erreur libération réservation quota:", error);
     }
   };
@@ -631,6 +712,17 @@ export async function reserveCloudUploadQuota(params: {
     bytesLimit: limit,
     release,
     commit: async (file) => {
+      if (settled) {
+        return false;
+      }
+      // BUG-53c : interdire la validation d'une taille différente de celle réservée.
+      const actualSize = Math.trunc(file.sizeBytes);
+      if (!Number.isFinite(file.sizeBytes) || actualSize !== bytes) {
+        console.error(
+          `[Storage] Taille de commit incohérente (réservé=${bytes}, reçu=${file.sizeBytes}).`
+        );
+        return false;
+      }
       try {
         await sql`
           INSERT INTO cloud_files (
@@ -638,9 +730,10 @@ export async function reserveCloudUploadQuota(params: {
           )
           VALUES (
             ${params.userId}::text, ${file.filename}, ${file.originalName},
-            ${file.r2Key}, ${file.url}, ${file.sizeBytes}, ${file.mimeType}
+            ${file.r2Key}, ${file.url}, ${actualSize}, ${file.mimeType}
           )
         `;
+        settled = true;
         return true;
       } catch (error) {
         console.error("[Storage] Erreur enregistrement pièce jointe:", error);
@@ -689,7 +782,6 @@ export async function deleteUserCloudFile(
       return { error: "Fichier introuvable.", notFound: true, success: false };
     }
 
-    const fileSize = Number(existing[0].size_bytes || 0);
     const fileOwner = existing[0].user_id;
 
     const remote = await deleteStorageObject({
@@ -708,27 +800,69 @@ export async function deleteUserCloudFile(
       };
     }
 
-    await sql.begin(async (txRaw) => {
-      const tx = txRaw as unknown as typeof sql;
-      await tx`
-        WITH removed AS (
+    // Transaction idempotente : verrou par propriétaire, suppression atomique
+    // de `cloud_files` puis recalcul + upsert complet de `cloud_storage_usage`
+    // depuis les lignes restantes de `cloud_files` afin de réparer même une
+    // ligne d'usage absente ou désynchronisée.
+    let reconciled = false;
+    try {
+      await sql.begin(async (txRaw) => {
+        const tx = txRaw as unknown as typeof sql;
+        await tx`SELECT pg_advisory_xact_lock(hashtext(${`storage:${fileOwner}`})::bigint)`;
+
+        await tx<{ id: string; size_bytes: number; user_id: string }[]>`
           DELETE FROM cloud_files
           WHERE id::text = ${existing[0].id}::text
-          RETURNING size_bytes
-        )
-        UPDATE cloud_storage_usage
-        SET bytes_used = GREATEST(0, bytes_used - COALESCE((SELECT size_bytes FROM removed), ${fileSize}, 0)),
-            files_count = GREATEST(0, files_count - 1),
-            updated_at = NOW()
-        WHERE EXISTS (SELECT 1 FROM removed)
-          AND user_id = (
-            SELECT user_id FROM cloud_storage_usage
+            AND user_id = ${fileOwner}::text
+          RETURNING id::text, user_id, size_bytes
+        `;
+
+        const upserted = await tx<
+          { bytes_used: string; files_count: number }[]
+        >`
+          WITH stats AS (
+            SELECT
+              COALESCE(SUM(size_bytes), 0)::numeric AS total_bytes,
+              COUNT(*)::int AS total_files
+            FROM cloud_files
             WHERE user_id = ${fileOwner}::text
-            ORDER BY bytes_used DESC
-            LIMIT 1
           )
-      `;
-    });
+          INSERT INTO cloud_storage_usage (user_id, bytes_used, files_count, updated_at)
+          SELECT ${fileOwner}::text, stats.total_bytes, stats.total_files, NOW()
+          FROM stats
+          ON CONFLICT (user_id)
+          DO UPDATE SET
+            bytes_used = EXCLUDED.bytes_used,
+            files_count = EXCLUDED.files_count,
+            updated_at = NOW()
+          RETURNING bytes_used, files_count
+        `;
+
+        if (upserted.length === 0) {
+          throw new Error("Échec de réconciliation de cloud_storage_usage.");
+        }
+        reconciled = true;
+      });
+    } catch (txError) {
+      console.error(
+        `[Storage] Réconciliation SQL échouée après suppression distante (fileId=${existing[0].id}, owner=${fileOwner}):`,
+        txError
+      );
+      return {
+        error:
+          "Le fichier distant a été supprimé mais la mise à jour du quota a échoué. Réessayez pour finaliser la synchronisation.",
+        retryable: true,
+        success: false,
+      };
+    }
+
+    if (!reconciled) {
+      return {
+        error: "La synchronisation du quota de stockage n'a pas abouti.",
+        retryable: true,
+        success: false,
+      };
+    }
 
     return { success: true };
   } catch (error) {

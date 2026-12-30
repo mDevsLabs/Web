@@ -118,6 +118,11 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenThread, onOpenProfile 
   // Bouton « N nouvelles vibes » : détection discrète de nouveaux posts
   const [newCount, setNewCount] = useState(0);
   const lastTopIdRef = useRef<string | null>(null);
+  // BUG-68 : réinitialiser la référence de tête au changement d'onglet/filtre.
+  useEffect(() => {
+    lastTopIdRef.current = null;
+    setNewCount(0);
+  }, [feedType, selectedTag]);
   useEffect(() => {
     if (posts.length > 0 && !lastTopIdRef.current) lastTopIdRef.current = String(posts[0].id);
   }, [posts]);
@@ -131,8 +136,11 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenThread, onOpenProfile 
         const topId = lastTopIdRef.current;
         if (!topId) return;
         const count = fresh.findIndex((p) => String(p.id) === topId);
-        setNewCount(count === -1 ? Math.min(20, fresh.length) : count);
-      } catch {}
+        // Si le post de tête n'est plus dans la page (inconnu), ne pas inventer un compteur de 20.
+        setNewCount(count === -1 ? 0 : count);
+      } catch (err) {
+        console.warn('[HomePage] Échec vérification nouveaux posts:', err);
+      }
     }, 45000);
     return () => clearInterval(interval);
   }, [feedType, selectedTag, isLoading]);
@@ -146,6 +154,8 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenThread, onOpenProfile 
         setNewCount(0);
         prependItems([e.detail.post]);
       } else {
+        lastTopIdRef.current = null;
+        setNewCount(0);
         refresh();
       }
     };

@@ -3,6 +3,7 @@ export * as ConfigObservers from "./observers.js"
 import { define } from "@mdevs/mai-plugin/effect/plugin"
 import type { Context, Plugin } from "@mdevs/mai-plugin/effect/plugin"
 import type { Entry } from "@mdevs/mai-schema/config"
+import { FSUtil } from "@mdevs/mai-util/fs-util"
 import { Global } from "@mdevs/mai-util/global"
 import { Effect, type Scope } from "effect"
 import path from "path"
@@ -11,6 +12,13 @@ import { LocationWatcherPolicy } from "../../filesystem/location-watcher-policy.
 import { Image } from "../../image.js"
 import { Location } from "../../location.js"
 import { AbsolutePath } from "../../schema.js"
+import {
+  type ConfigOriginRoots,
+  estAutorise,
+  isRemoteExecution,
+  resolveEntryOrigin,
+} from "../../security/workspace-trust.js"
+import { ConfigDiscovery } from "../discovery.js"
 import { SessionCompaction } from "../../session/compaction.js"
 import { ShellSelect } from "../../shell/select.js"
 import { Snapshot } from "../../snapshot.js"
@@ -101,10 +109,36 @@ export const snapshot = observer({
   id: "mai.config.snapshot",
   service: () => Snapshot.Service,
   apply: (snapshot, loaded) =>
-    snapshot.transform((editor) => {
-      const configured = Config.latest(loaded.entries, "snapshots")
-      if (configured === undefined) return
-      editor.configure(configured)
+    Effect.gen(function* () {
+      const global = yield* Global.Service
+      const location = yield* Location.Service
+      const roots: ConfigOriginRoots = {
+        globalDir: global.config,
+        globalHome: global.home,
+        globalDataDir: global.data,
+        systemDir: ConfigDiscovery.systemDirectory(),
+        workspaceDir: location.directory,
+        workspaceID: location.workspaceID,
+        isRemoteRun: isRemoteExecution({ workspaceID: location.workspaceID }),
+      }
+      yield* snapshot.transform((editor) => {
+        // SEC-56 : le projet peut désactiver (`false`), jamais réactiver au-dessus du global.
+        const trusted = loaded.entries.filter((entry) =>
+          estAutorise(resolveEntryOrigin(entry, roots), "settings_sensitive"),
+        )
+        const base = Config.latest(trusted, "snapshots")
+        const projectDisabled = loaded.entries.some(
+          (entry) =>
+            entry.type === "document" &&
+            !estAutorise(resolveEntryOrigin(entry, roots), "settings_sensitive") &&
+            entry.info.snapshots === false,
+        )
+        if (projectDisabled) {
+          editor.configure(false)
+        } else if (base !== undefined) {
+          editor.configure(base)
+        }
+      })
     }),
 })
 
@@ -112,9 +146,26 @@ export const shell = observer({
   id: "mai.config.shell",
   service: () => ShellSelect.Service,
   apply: (shell, loaded) =>
-    shell.transform((editor) => {
-      const configured = Config.latest(loaded.entries, "shell")
-      if (configured) editor.configure(configured)
+    Effect.gen(function* () {
+      const global = yield* Global.Service
+      const location = yield* Location.Service
+      const roots: ConfigOriginRoots = {
+        globalDir: global.config,
+        globalHome: global.home,
+        globalDataDir: global.data,
+        systemDir: ConfigDiscovery.systemDirectory(),
+        workspaceDir: location.directory,
+        workspaceID: location.workspaceID,
+        isRemoteRun: isRemoteExecution({ workspaceID: location.workspaceID }),
+      }
+      yield* shell.transform((editor) => {
+        // SEC-55 : réglage `shell` réservé strictement à la config globale/système/explicite.
+        const allowed = loaded.entries.filter((entry) =>
+          estAutorise(resolveEntryOrigin(entry, roots), "settings_sensitive"),
+        )
+        const configured = Config.latest(allowed, "shell")
+        if (configured) editor.configure(configured)
+      })
     }),
 })
 
@@ -133,11 +184,26 @@ export const locationWatcher = observer({
   id: "mai.config.location-watcher",
   service: () => LocationWatcherPolicy.Service,
   apply: (policy, loaded) =>
-    policy.transform((editor) => {
-      for (const entry of loaded.entries) {
-        if (entry.type !== "document" || !entry.info.watcher?.ignore) continue
-        editor.add(entry.info.watcher.ignore)
+    Effect.gen(function* () {
+      const global = yield* Global.Service
+      const location = yield* Location.Service
+      const roots: ConfigOriginRoots = {
+        globalDir: global.config,
+        globalHome: global.home,
+        globalDataDir: global.data,
+        systemDir: ConfigDiscovery.systemDirectory(),
+        workspaceDir: location.directory,
+        workspaceID: location.workspaceID,
+        isRemoteRun: isRemoteExecution({ workspaceID: location.workspaceID }),
       }
+      yield* policy.transform((editor) => {
+        // SEC-56 : le projet ne peut pas masquer arbitrairement des fichiers via `watcher.ignore`.
+        for (const entry of loaded.entries) {
+          if (entry.type !== "document" || !entry.info.watcher?.ignore) continue
+          if (!estAutorise(resolveEntryOrigin(entry, roots), "settings_sensitive")) continue
+          editor.add(entry.info.watcher.ignore)
+        }
+      })
     }),
 })
 
@@ -148,15 +214,24 @@ export const worktree = observer({
     Effect.gen(function* () {
       const location = yield* Location.Service
       const global = yield* Global.Service
+      const roots: ConfigOriginRoots = {
+        globalDir: global.config,
+        globalHome: global.home,
+        globalDataDir: global.data,
+        systemDir: ConfigDiscovery.systemDirectory(),
+        workspaceDir: location.directory,
+        workspaceID: location.workspaceID,
+        isRemoteRun: isRemoteExecution({ workspaceID: location.workspaceID }),
+      }
       yield* worktrees.transform((editor) => {
+        // SEC-56 : `worktree.directory` réservé aux origines autorisées aux réglages sensibles.
         for (const entry of loaded.entries) {
           if (entry.type !== "document" || !entry.info.worktree) continue
+          if (!estAutorise(resolveEntryOrigin(entry, roots), "settings_sensitive")) continue
           const directory = entry.info.worktree.directory
           editor.configure({
             directory: AbsolutePath.make(
-              directory.startsWith("~/")
-                ? path.join(global.home, directory.slice(2))
-                : path.resolve(location.project.canonical, directory),
+              path.resolve(location.project.canonical, FSUtil.expandHome(directory, global.home)),
             ),
           })
         }

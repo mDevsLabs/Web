@@ -5,8 +5,7 @@ import {
   resolveMaiIdentityPrompt,
 } from "@/lib/ai/mai-identity";
 
-// Ce test vivait dans apps/site/tests/, où il vérifiait une ancienne copie
-// d'identité depuis retirée. Le module fait désormais foi dans `@/lib/ai/mai-identity`.
+// Le module d'identité souveraine fait foi dans `@/lib/ai/mai-identity`.
 
 const MAI_2 = "You are mAI-2, developed by mAI.";
 const MAI_2_MINI = "You are mAI-2 Mini, developed by mAI.";

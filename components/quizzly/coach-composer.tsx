@@ -1,7 +1,7 @@
 "use client";
 
-import { ArrowUpIcon, PaperclipIcon, XIcon } from "@mdevs/icons";
-import { Button, Spinner, Textarea } from "@mdevs/ui";
+import { PaperclipIcon, XIcon } from "@mdevs/icons";
+import { Button, Spinner, Textarea } from "@mdevs/ui/primitives";
 import type {
   ChangeEvent,
   ClipboardEvent,
@@ -10,8 +10,8 @@ import type {
   SetStateAction,
 } from "react";
 import { toast } from "sonner";
-import { StopIcon } from "@/components/chat/icons";
 import { VoiceRecorderButton } from "@/components/chat/input/voice-recorder-button";
+import { AiSendIcon, AiStopIcon } from "@/components/common/ai-action-icons";
 import type { CoachDonnees } from "@/components/quizzly/coach-parts";
 import {
   COACH_IMAGE_CONTENT_TYPES,
@@ -230,7 +230,7 @@ export function CoachComposerForm({
               title="Arrêter la génération"
               type="button"
             >
-              <StopIcon size={14} />
+              <AiStopIcon className="size-3.5" />
             </Button>
           ) : (
             <Button
@@ -253,7 +253,7 @@ export function CoachComposerForm({
               type="submit"
               variant="solid"
             >
-              <ArrowUpIcon className="size-4" />
+              <AiSendIcon className="size-4" />
             </Button>
           )}
         </div>

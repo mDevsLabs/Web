@@ -225,9 +225,9 @@ export const read = Effect.fn("cli.service-config.read")(function* () {
   return repaired
 })
 
-// 64 random bits as 16 hex characters, a valid DNS label.
+// SEC-54 : 128 bits d'entropie (32 caractères hexadécimaux), étiquette DNS valide.
 function route() {
-  return randomBytes(8).toString("hex")
+  return randomBytes(16).toString("hex")
 }
 
 const write = Effect.fn("cli.service-config.write")(function* (value: Info) {
