@@ -70,12 +70,18 @@ function productionFallbackPolicy(policy: BucketPolicy): BucketPolicy {
 }
 
 if (isProductionEnvironment && !process.env.REDIS_URL) {
-  console.error(
-    "[ratelimit] CRITIQUE : REDIS_URL est absent en production. Sans Redis, " +
-      "les limites par instance sont contournables par distribution (CWE-770) : " +
-      "le chat IA, la génération d'images et le contournement de maintenance " +
-      "répondront 503 au lieu de servir un quota élargi."
-  );
+  if (isCloudflarePreview()) {
+    console.warn(
+      "[ratelimit] Preview Cloudflare sans REDIS_URL : repli mémoire borné par isolat actif."
+    );
+  } else {
+    console.error(
+      "[ratelimit] CRITIQUE : REDIS_URL est absent en production. Sans Redis, " +
+        "les limites par instance sont contournables par distribution (CWE-770) : " +
+        "le chat IA, la génération d'images et le contournement de maintenance " +
+        "répondront 503 au lieu de servir un quota élargi."
+    );
+  }
 }
 
 // Repli en mémoire borné (évite d'interroger Neon à chaque message lorsque

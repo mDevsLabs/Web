@@ -36,6 +36,7 @@ import {
 } from "@/lib/dev/preview";
 import { isDevPreviewRequestAllowed } from "@/lib/dev/preview-request";
 import { getTierChatWeeklyLimit } from "@/lib/plans/tier-limits";
+import { isCloudflareRuntime } from "@/lib/runtime/platform";
 
 export { MAI_SESSION_COOKIE } from "@/lib/constants";
 
@@ -307,6 +308,12 @@ async function checkRevokedInRedis(
   token: string,
   payload?: Record<string, unknown> | null
 ): Promise<RedisRevocationStatus> {
+  // Sur Cloudflare Workers, Redis TCP est désactivé : retourner "unavailable"
+  // impose le passage par `resolveUserFromDb()` (`token_blacklist` + `users`
+  // via Neon HTTP) afin de préserver la révocation distribuée sans Redis.
+  if (isCloudflareRuntime()) {
+    return "unavailable";
+  }
   if (!process.env.REDIS_URL?.trim()) {
     return "active";
   }
@@ -326,7 +333,35 @@ async function checkRevokedInRedis(
   }
 }
 
+async function revokeSessionInDbFallback(token: string): Promise<void> {
+  if (process.env.VITEST && !process.env.TEST_WITH_REAL_DB) {
+    return;
+  }
+  if (!(process.env.DATABASE_URL?.trim() || process.env.POSTGRES_URL?.trim())) {
+    return;
+  }
+  try {
+    const { getHttpSql } = await import("@/lib/db/queries/connection");
+    const sql = getHttpSql();
+    const fingerprint = `sha256:${hashSessionToken(token)}`;
+    const expiresAt = new Date(
+      Date.now() + 14 * 24 * 60 * 60 * 1000
+    ).toISOString();
+    await sql`
+      INSERT INTO token_blacklist (token, revoked_at, expires_at)
+      VALUES (${fingerprint}, NOW(), ${expiresAt}::timestamp)
+      ON CONFLICT (token) DO NOTHING
+    `;
+  } catch {
+    // Non bloquant : l'expiration du JWT borne la fenêtre résiduelle.
+  }
+}
+
 async function revokeSessionInRedis(token: string): Promise<void> {
+  if (isCloudflareRuntime()) {
+    await revokeSessionInDbFallback(token);
+    return;
+  }
   if (!process.env.REDIS_URL?.trim()) {
     return;
   }

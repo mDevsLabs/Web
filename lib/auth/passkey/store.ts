@@ -2,12 +2,13 @@ import "server-only";
 
 import { and, desc, eq } from "drizzle-orm";
 import { extractPgErrorInfo } from "@/lib/auth/oauth/repository";
-import { dbReady } from "@/lib/db/queries/connection";
+import { dbReady, getHttpDb } from "@/lib/db/queries/connection";
 import {
   type UserPasskey,
   userPasskeySettings,
   userPasskeys,
 } from "@/lib/db/schema";
+import { isCloudflareRuntime } from "@/lib/runtime/platform";
 
 /**
  * Persistance des clés d'accès WebAuthn (`user_passkeys` et
@@ -50,10 +51,20 @@ function toPublicPasskey(row: UserPasskey): PublicUserPasskey {
   };
 }
 
+async function resolvePasskeyReadDb() {
+  if (
+    isCloudflareRuntime() &&
+    (process.env.DATABASE_URL?.trim() || process.env.POSTGRES_URL?.trim())
+  ) {
+    return getHttpDb();
+  }
+  return dbReady();
+}
+
 export async function getUserPasskeyStatus(
   userId: string
 ): Promise<UserPasskeyStatus> {
-  const db = await dbReady();
+  const db = await resolvePasskeyReadDb();
   const [settingsRows, passkeyRows] = await Promise.all([
     db
       .select({
@@ -82,7 +93,7 @@ export async function getUserPasskeyStatus(
 export async function getActiveUserPasskeyCredentials(
   userId: string
 ): Promise<{ enabled: boolean; credentials: UserPasskey[] }> {
-  const db = await dbReady();
+  const db = await resolvePasskeyReadDb();
   const [settingsRows, passkeyRows] = await Promise.all([
     db
       .select({ enabled: userPasskeySettings.enabled })
@@ -146,7 +157,7 @@ export async function setUserPasskeysEnabled(
 export async function listUserPasskeyCredentialIds(
   userId: string
 ): Promise<Array<{ credentialId: string; transports: string[] }>> {
-  const db = await dbReady();
+  const db = await resolvePasskeyReadDb();
   const rows = await db
     .select({
       credentialId: userPasskeys.credentialId,

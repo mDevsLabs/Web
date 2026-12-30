@@ -8,7 +8,8 @@ import { neon } from "@neondatabase/serverless";
 import { getSupportAdminEmail, isAdminUser } from "@/lib/auth/admin-policy";
 import { isResolvedAdminUser } from "@/lib/auth/admin-policy.server";
 import { getMaiUserStrict } from "@/lib/auth/session";
-import { dbReady, getRawClient } from "@/lib/db/queries/connection";
+import { dbReady, getHttpSql, getRawClient } from "@/lib/db/queries/connection";
+import { isCloudflareRuntime } from "@/lib/runtime/platform";
 import {
   type SupportTicketEmailPayload as SiteSupportTicketEmailPayload,
   sendSupportTicketCreatedEmail,
@@ -37,6 +38,13 @@ const AUTH_REQUIRED = {
 };
 
 async function getSql(): Promise<SupportSql> {
+  if (isCloudflareRuntime()) {
+    try {
+      return getHttpSql() as unknown as SupportSql;
+    } catch {
+      // Repli vers la connexion standard si la configuration HTTP échoue.
+    }
+  }
   await dbReady();
   const raw = getRawClient();
   if (raw) {

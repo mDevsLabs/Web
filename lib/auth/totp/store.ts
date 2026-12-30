@@ -1,7 +1,7 @@
 import "server-only";
 
 import { and, eq, isNull, lt, or } from "drizzle-orm";
-import { dbReady } from "@/lib/db/queries/connection";
+import { dbReady, getHttpDb } from "@/lib/db/queries/connection";
 import { userTotp } from "@/lib/db/schema";
 import {
   decrypt,
@@ -10,6 +10,7 @@ import {
   needsReencrypt,
   totpSecretContext,
 } from "@/lib/mcp/encryption";
+import { isCloudflareRuntime } from "@/lib/runtime/platform";
 import {
   buildTotpOtpauthUrl,
   generateTotpSecret,
@@ -62,11 +63,21 @@ export type UserTotpStatus = {
   verifiedAt: string | null;
 };
 
+async function resolveTotpReadDb() {
+  if (
+    isCloudflareRuntime() &&
+    (process.env.DATABASE_URL?.trim() || process.env.POSTGRES_URL?.trim())
+  ) {
+    return getHttpDb();
+  }
+  return dbReady();
+}
+
 export async function getUserTotpStatus(
   userId: string
 ): Promise<UserTotpStatus> {
   const vaultConfigured = isTotpVaultConfigured();
-  const db = await dbReady();
+  const db = await resolveTotpReadDb();
   const [row] = await db
     .select({
       backupCodes: userTotp.backupCodes,
@@ -102,7 +113,7 @@ export async function getUserTotpStatus(
 
 export async function isUserTotpEnabled(userId: string): Promise<boolean> {
   try {
-    const db = await dbReady();
+    const db = await resolveTotpReadDb();
     const [row] = await db
       .select({ verified: userTotp.verified })
       .from(userTotp)

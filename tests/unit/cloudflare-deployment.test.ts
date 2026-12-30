@@ -6,6 +6,10 @@ import {
   buildAuthOAuthRedirect,
   consumeAuthOAuthCallbackState,
 } from "@/lib/auth/oauth/state";
+import {
+  assertProductionRevocationConfigured,
+  checkTokenRevocationInRedis,
+} from "@/lib/auth/session-revocation";
 import { getRedisClient } from "@/lib/cache/redis-client";
 import { getCronBaseUrl } from "@/lib/cron/base-url";
 import { withoutChannelBinding } from "@/lib/db/connection-string";
@@ -289,6 +293,27 @@ describe("Déploiement dual Vercel + Cloudflare Workers", () => {
       expect(
         withoutChannelBinding("postgresql://user:pass@localhost:5432/db")
       ).toBe("postgresql://user:pass@localhost:5432/db");
+    });
+
+    it("autorise l'absence de REDIS_URL en production sur Cloudflare Workers mais reste strict hors Cloudflare", async () => {
+      vi.stubEnv("NODE_ENV", "production");
+      vi.stubEnv("NEXT_PHASE", "");
+      vi.stubEnv("VITEST", "");
+      delete process.env.REDIS_URL;
+
+      delete process.env.CLOUDFLARE;
+      delete process.env.WORKERS_CI;
+      delete process.env.CF_PAGES;
+      delete process.env.BUILD_TARGET;
+      expect(() => assertProductionRevocationConfigured()).toThrow(
+        "REDIS_URL est obligatoire en production"
+      );
+
+      process.env.CLOUDFLARE = "1";
+      expect(() => assertProductionRevocationConfigured()).not.toThrow();
+      await expect(
+        checkTokenRevocationInRedis("sample-session-token")
+      ).resolves.toBe("unavailable");
     });
 
     it("autorise les callbacks OAuth sur *.workers.dev en preview Cloudflare et scelle la transaction sans Redis", async () => {
