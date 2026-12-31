@@ -137,6 +137,39 @@ describe("Déploiement Netlify (build, runtime, sécurité) + préservation Verc
     expect(nextConfigRaw).toContain("NEXT_PUBLIC_NETLIFY_CONTEXT");
     expect(nextConfigRaw).toContain("NEXT_PUBLIC_NETLIFY_DEPLOY_URL");
     expect(nextConfigRaw).toContain("process.env.DEPLOY_ID");
+
+    // Next.js / Turbopack DefinePlugin ne remplace `nextConfig.env` QUE sur des
+    // accès littéraux directs `process.env.<NOM>` (jamais `env.<NOM>` ni
+    // `readEnv("NEXT_PUBLIC_...")`). Sans cet invariant, les Functions Netlify
+    // lisent `undefined` au runtime et `isNetlifyPreview()` renvoie `false`.
+    const platformRaw = readFileSync(
+      path.join(ROOT, "lib/runtime/platform.ts"),
+      "utf8"
+    );
+    const oauthStateRaw = readFileSync(
+      path.join(ROOT, "lib/plugins/core/oauth-state.ts"),
+      "utf8"
+    );
+    const canonicalOriginRaw = readFileSync(
+      path.join(ROOT, "lib/seo/canonical-origin.ts"),
+      "utf8"
+    );
+    expect(platformRaw).toContain("process.env.NEXT_PUBLIC_DEPLOY_TARGET");
+    expect(platformRaw).toContain("process.env.NEXT_PUBLIC_NETLIFY_CONTEXT");
+    expect(platformRaw).toContain("process.env.NEXT_PUBLIC_NETLIFY_BRANCH");
+    expect(oauthStateRaw).toContain(
+      "process.env.NEXT_PUBLIC_NETLIFY_DEPLOY_PRIME_URL"
+    );
+    expect(oauthStateRaw).toContain(
+      "process.env.NEXT_PUBLIC_NETLIFY_DEPLOY_URL"
+    );
+    expect(oauthStateRaw).not.toContain('readEnv("NEXT_PUBLIC_NETLIFY_');
+    expect(canonicalOriginRaw).toContain(
+      "process.env.NEXT_PUBLIC_NETLIFY_DEPLOY_PRIME_URL"
+    );
+    expect(canonicalOriginRaw).toContain(
+      "process.env.NEXT_PUBLIC_NETLIFY_DEPLOY_URL"
+    );
     expect(nextConfigRaw).toContain(
       "export default isCloudflareTarget || isNetlifyTarget"
     );

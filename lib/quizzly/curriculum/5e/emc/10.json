@@ -397,7 +397,7 @@
                 "Il présente une opinion différente de celle des rédacteurs du journal du collège",
                 "Il propose de changer l’organisation des activités de la cour du collège cette année",
                 "Il utilise un slogan court pour attirer l’attention des lecteurs du collège dès la première lecture",
-                "Le texte stigmatise des élèves en raison de leur origine"
+                "Le texte stigmatise des élèves en raison de leur origine, ce qui blesse leur dignité"
               ],
               "question": "Un camarade rédige une affiche qui associe systématiquement les élèves d’une origine à la paresse. Le responsable du journal refuse le texte. Pourquoi ce refus est-il légitime ?",
               "type": "single_choice"
@@ -616,7 +616,7 @@
               "options": [
                 "La conserver en secret pour la montrer à tes amis le week-end",
                 "La transférer à un ami pour qu’il décide de la publier à ta place",
-                "Supprimer la vidéo, ne pas la recopier ailleurs et vérifier qu’aucune copie destinée à circuler ne reste entre tes mains ou dans tes dossiers partagés avec d’autres élèves",
+                "Supprimer la vidéo, ne pas la recopier et vérifier qu’aucune copie ne circule",
                 "Ajouter un commentaire humoristique avant de la diffuser au collège"
               ],
               "question": "Tu filmes un camarade pendant une chute au gymnase pour le publier sur ton compte. Il te demande de supprimer la vidéo dès le cours suivant. Quelle décision respecte son image ?",
@@ -641,7 +641,7 @@
               "id": "q4",
               "options": [
                 "Publier la photo en retirant seulement les prénoms des élèves",
-                "Adapter la publication",
+                "Ne pas publier la photo en l’état sans les autorisations manquantes",
                 "Diffuser la photo aux familles qui ont donné leur autorisation seulement",
                 "Envoyer la photo à tous les élèves pour qu’ils la partagent ensuite"
               ],
@@ -668,7 +668,7 @@
               "options": [
                 "Le filmer en gros plan puis lui demander son avis après diffusion",
                 "Publier la vidéo en espérant qu’il change d’avis plus tard",
-                "Tenir compte de son refus pour les images diffusées, proposer une vue d’ensemble ou une prise de vue où sa silhouette n’est pas identifiable, et ne pas le filmer en gros plan contre son gré malgré les demandes insistantes de quelques camarades présents",
+                "Respecter son refus : vue d’ensemble ou silhouette non identifiable, sans gros plan contre son gré",
                 "Le montrer aux spectateurs en le désignant comme l’élève qui refuse"
               ],
               "question": "Pour le spectacle de chorale, un élève refuse qu’on le filme en gros plan parce qu’il se sent ridicule en costume. Comment respecter son droit à l’image pendant la représentation organisée au collège ?",
@@ -680,7 +680,7 @@
               "id": "q7",
               "options": [
                 "Empêcher les adultes de traiter les difficultés signalées par les élèves",
-                "Protéger les réponses",
+                "Protéger les réponses et encourager des signalements sincères des élèves",
                 "Réserver les réponses aux seuls élèves les plus à l’aise à l’oral",
                 "Permettre de deviner les auteurs des réponses les plus originales"
               ],
@@ -695,7 +695,7 @@
                 "Rire avec les spectateurs qui répètent ce surnom très fort",
                 "Photographier le maillot pour diffuser l’inscription à la classe",
                 "Lui conseiller de porter ce maillot pendant toutes les rencontres",
-                "Lui demander"
+                "Lui demander s’il veut de l’aide pour faire retirer ce surnom"
               ],
               "question": "Un surnom humiliant est inscrit au dos du maillot d’un camarade pendant un match interclasses. Quelle réaction protège sa dignité ?",
               "type": "single_choice"
@@ -719,7 +719,7 @@
               "id": "q10",
               "options": [
                 "Relayer encore la photo pour expliquer que tu demandais son retrait",
-                "Lui demander de supprimer sa copie, ne pas la relayer toi-même et signaler la diffusion à un adulte si la photo continue de circuler contre ton gré dans les groupes d’élèves",
+                "Lui demander de supprimer sa copie, ne pas la relayer et signaler la diffusion à un adulte si elle continue",
                 "Modifier la photo avec un texte moqueur avant de la renvoyer au groupe",
                 "Attendre que tous les anciens camarades aient oublié cette photo ancienne"
               ],
@@ -750,7 +750,7 @@
               "explanation": "Être près d’un lieu ne suffit pas à établir une faute : la personne est présumée innocente tant que les faits ne sont pas vérifiés.",
               "id": "q2",
               "options": [
-                "Il n’est pas coupable",
+                "Il n’est pas coupable tant que les faits n’ont pas été vérifiés",
                 "Il doit prouver immédiatement qu’il n’a jamais touché au placard",
                 "Il peut être puni si la classe préfère cette explication rapide",
                 "Il doit quitter le cours tant que les autres élèves le soupçonnent"
@@ -763,7 +763,7 @@
               "explanation": "Le droit de se défendre suppose de pouvoir expliquer les faits et présenter des éléments utiles avant qu’une décision ne soit prise.",
               "id": "q3",
               "options": [
-                "Il peut présenter sa version des faits, apporter un témoignage ou un élément de présence et demander que ces éléments soient examinés avant toute décision le concernant",
+                "Présenter sa version, apporter un témoignage et demander leur examen avant la décision",
                 "Il peut exiger une sanction immédiate pour clore l’affaire au plus vite",
                 "Il peut refuser toute explication et quitter le collège sans réponse",
                 "Il peut désigner un autre élève sans aucun élément à l’appui"
@@ -773,12 +773,12 @@
             },
             {
               "correctAnswers": [2],
-              "explanation": "Une procédure équitable informe la personne des faits reprochés et lui permet de s_expliquer avant la sanction.",
+              "explanation": "Une procédure équitable informe la personne des faits reprochés et lui permet de s’expliquer avant la sanction.",
               "id": "q4",
               "options": [
                 "Une absence non justifiée signalée dès le lendemain de la séance au club",
                 "Un rappel écrit des absences adressé à la famille avant toute sanction prévue",
-                "Une exclusion décidée sans que la personne concernée ni sa famille aient pu connaître les absences reprochées et présenter leurs explications au responsable avant la décision d’exclusion",
+                "Une exclusion sans que l’élève ni sa famille aient connu les absences ni pu s’expliquer avant",
                 "Une réunion proposée aux parents pour expliquer le fonctionnement du club"
               ],
               "question": "Le règlement d’un club de quartier prévoit une exclusion après deux absences non justifiées, mais le responsable ne prévient pas la famille et ne l’entend pas. Quel vice de procédure peut être relevé ?",
@@ -791,7 +791,7 @@
               "options": [
                 "Choisir immédiatement la version de l’élève qui parle le plus fort des deux",
                 "Punir les deux élèves pour mettre fin rapidement aux discussions des autres",
-                "Comparer les témoignages",
+                "Comparer les témoignages et vérifier les éléments recueillis avant de décider",
                 "Confier l’enquête à un camarade proche de l’élève mis en cause dans cette affaire"
               ],
               "question": "Pendant l’enquête sur un maillot disparu dans une association sportive, deux versions contradictoires sont recueillies. Quelle est la conduite prudente ?",
@@ -818,7 +818,7 @@
                 "Elle dispense l’autorité de motiver ses décisions dans les affaires simples",
                 "Elle rend la décision définitive et interdit toute contestation ultérieure même prévue",
                 "Elle remplace l’audition de la personne concernée par une simple lecture du dossier",
-                "Elle permet de comprendre la décision, de vérifier qu’elle repose sur des faits et des règles, et d’exercer un recours utile si la personne estime qu’une erreur a été commise"
+                "Comprendre la décision, vérifier ses motifs et exercer un recours en cas d’erreur"
               ],
               "question": "Dans le cadre d’une procédure, la décision écrite explique les faits retenus, les règles appliquées et les voies de contestation possibles. Pourquoi cette motivation est-elle importante ?",
               "type": "single_choice"
@@ -829,7 +829,7 @@
               "id": "q8",
               "options": [
                 "Un soupçon suffit à décider d’une punition immédiate pour l’élève",
-                "Un soupçon doit être vérifié",
+                "Un soupçon doit être vérifié avant de sanctionner l’élève concerné",
                 "Un élève soupçonné doit être écarté tant que les autres se méfient",
                 "Un élève soupçonné perd automatiquement tous ses droits au collège"
               ],
@@ -856,7 +856,7 @@
               "options": [
                 "Prolonger le stress des élèves sans aucune raison précise",
                 "Permettre aux rumeurs de circuler plus largement dans le collège",
-                "Laisser le temps",
+                "Laisser le temps de vérifier les faits et d’être entendu précisément",
                 "Éviter de prévenir la famille des faits reprochés à l’élève concerné"
               ],
               "question": "Pourquoi un délai raisonnable est-il souvent prévu avant une décision importante, comme une exclusion d’une activité ?",
@@ -914,7 +914,7 @@
               "options": [
                 "Continuer de jouer près de la vitre pour tester sa solidité réelle",
                 "Recouvrir la fissure avec un poster pour cacher le danger aux autres",
-                "Le signaler",
+                "Le signaler aussitôt à un adulte pour sécuriser les lieux de la cour",
                 "Attendre qu’un élève se blesse avant de prévenir un adulte du collège"
               ],
               "question": "Tu remarques qu’une vitre de la cour est fêlée après un tir de ballon maladroit. Quel signalement est utile ?",
@@ -927,7 +927,7 @@
               "options": [
                 "Relire ton exposé à voix haute avant de le présenter à la classe",
                 "Ajouter une illustration personnelle dans ton dossier de présentation au collège",
-                "Citer la source",
+                "Citer la source, c’est-à-dire le passage écrit par son camarade dans son exposé",
                 "Vérifier l’orthographe des titres utilisés dans ton exposé de groupe"
               ],
               "question": "Pendant un travail de groupe à la bibliothèque, tu copies sans le dire un passage écrit par un camarade pour ton exposé. Quel devoir de respect du travail d’autrui as-tu manqué ?",
@@ -940,7 +940,7 @@
               "options": [
                 "Il permet de terminer le repas plus vite que les autres élèves de la file",
                 "Il évite seulement d’être remarqué par les adultes surveillant le réfectoire",
-                "Il prend soin des6488 personnes qui utiliseront la table après toi, respecte le travail des agents chargés du service et laisse le lieu propre pour le groupe suivant dans le réfectoire du collège",
+                "Il respecte les élèves suivants et le travail des agents, et laisse la table propre",
                 "Il remplace les règles de politesse envers les camarades assis à ta table"
               ],
               "question": "La cantine diffuse une consigne simple : ranger son plateau après le repas pour laisser la table propre aux élèves suivants. Pourquoi ce geste relève-t-il d’un devoir citoyen ?",
@@ -953,7 +953,7 @@
               "options": [
                 "Le convaincre de garder ce livre encore plusieurs semaines au casier",
                 "Le dénoncer publiquement devant toute la classe pendant la récréation",
-                "Lui proposer",
+                "Lui proposer de rapporter le livre pour qu’il serve aux autres élèves",
                 "Promettre de ne rien dire même si d’autres élèves ne peuvent pas lire ce livre"
               ],
               "question": "Un voisin de classe te demande de ne pas rapporter qu’il a caché un livre emprunté dans son casier. Que dois-tu faire si ce livre est attendu par d’autres élèves ?",
@@ -966,7 +966,7 @@
               "options": [
                 "Laisser la chaise au sol jusqu’à la prochaine bousculade dans le foyer",
                 "Contourner la chaise en poussant les élèves qui arrivent derrière toi",
-                "Remettre la chaise",
+                "Remettre la chaise à sa place pour dégager le passage bloqué du foyer",
                 "Photographier la scène pour la diffuser dans le groupe de la classe"
               ],
               "question": "Après une bousculade au foyer, une chaise reste renversée au milieu du passage. Tu n’es pas responsable de la chute. Quelle attitude citoyenne convient ?",
@@ -980,7 +980,7 @@
                 "Effacer seulement ton message en espérant que personne ne l’a conservé ailleurs",
                 "Demander à tes camarades de continuer la discussion sans toi dans le groupe",
                 "Accuser le camarade visé d’avoir provoqué lui-même les moqueries du groupe",
-                "Reconnaître ton erreur auprès des personnes concernées, supprimer ou corriger ton message lorsque c’est possible et éviter de prolonger la rumeur dans le groupe d’élèves"
+                "Reconnaître ton erreur, corriger ton message si possible et cesser de faire circuler la rumeur"
               ],
               "question": "Tu as participé par inadvertance à relayer une rumeur sur un camarade dans un groupe de discussion. Que signifie réparer cette maladresse ?",
               "type": "single_choice"
@@ -993,7 +993,7 @@
                 "Laisser les papiers aux habitants du quartier qui utilisent ensuite les bancs",
                 "Ramasser seulement les papiers portant ton prénom écrit au feutre noir",
                 "Reporter ce nettoyage aux élèves qui participeront à la prochaine visite organisée",
-                "Ramasser les déchets produits par ton groupe, les déposer dans les conteneurs prévus sur la place et vérifier avec les accompagnateurs que aucun papier ne reste sur les bancs fréquentés par les habitants du quartier"
+                "Ramasser les déchets du groupe, les jeter aux conteneurs et vérifier qu’aucun papier ne reste sur les bancs"
               ],
               "question": "À la sortie d’une visite organisée par le quartier, tu remarques que ton groupe laisse des papiers sur les bancs de la place. Quelle responsabilité prend le relais des consignes données avant le départ ?",
               "type": "single_choice"
@@ -1038,7 +1038,7 @@
                 "Pour obtenir automatiquement l’annulation de toute décision administrative contestée",
                 "Pour remplacer le juge administratif par l’administration mise en cause dans l’affaire",
                 "Pour transformer le litige en simple discussion entre usagers du service public",
-                "Saisir à temps"
+                "Saisir à temps, dans les formes prévues, pour faire contrôler la décision contestée"
               ],
               "question": "Pour contester une décision administrative, pourquoi les délais et la forme de la saisine comptent-ils ?",
               "type": "single_choice"
@@ -1048,7 +1048,7 @@
               "explanation": "Le juge administratif contrôle la légalité du refus : motifs invoqués, règles applicables et droits reconnus au demandeur.",
               "id": "q4",
               "options": [
-                "Si le refus respecte les règles applicables à l’accès aux documents administratifs, aux droits des usagers et aux motifs légalement admis pour limiter cette communication au demandeur concerné",
+                "Si le refus respecte les règles d’accès aux documents administratifs et les motifs légaux de refus",
                 "Si le parent aime ou non le fonctionnement général du service public local",
                 "Si le personnel d’accueil a été aimable pendant la demande présentée au guichet",
                 "Si la décision doit être remplacée par une autre plus favorable au demandeur"
@@ -1090,7 +1090,7 @@
                 "Que la mairie organise habituellement de nombreuses activités pour les jeunes",
                 "Que les membres de l’association sont plus nombreux que ceux des autres clubs",
                 "Que la salle municipale est la seule salle disponible dans toute la commune",
-                "Les faits invoqués"
+                "Établir les faits invoqués, notamment le refus de salle lié à leurs opinions"
               ],
               "question": "Une association soutient que la mairie a refusé une salle à ses membres en raison de leurs opinions, contrairement au principe d’égalité de traitement des usagers. Que doit établir son recours devant le juge administratif ?",
               "type": "single_choice"
@@ -1115,7 +1115,7 @@
               "options": [
                 "Parce que les contraventions relèvent toujours de la mairie du lieu de la famille",
                 "Parce que le juge administratif ne peut examiner aucune décision d’administration publique",
-                "Mauvais juge",
+                "Le juge administratif n’est pas le bon juge pour une amende de contravention routière",
                 "Parce que les parents ne peuvent jamais contester une décision qui les concerne directement"
               ],
               "question": "Un parent veut contester une amende dressée suite à une contravention routière, et non une décision d’un service public local. Pourquoi le juge administratif n’est-il pas nécessairement le bon juge ?",
@@ -1129,7 +1129,7 @@
                 "Le juge peut organiser tous les clubs sportifs de la commune après sa décision",
                 "Le juge doit approuver chaque réservation future de la salle demandée par l’association",
                 "Le juge peut interdire à la mairie de prendre toute autre décision administrative ensuite",
-                "Le juge contrôle la légalité, sans devenir le gestionnaire ordinaire de la salle municipale ni décider à la place de la commune du calendrier sportif complet des associations utilisatrices"
+                "Le juge contrôle la légalité, sans gérer la salle ni fixer lui-même le calendrier des associations"
               ],
               "question": "Une association saisit le tribunal administratif d’une décision municipale, mais elle demande aussi que le juge fixe lui-même le calendrier d’occupation de la salle pour toute l’année. Quelle distinction faut-il rappeler ?",
               "type": "single_choice"
@@ -1158,7 +1158,7 @@
               "explanation": "Le conseil municipal délibère et vote les orientations, notamment le budget ; le maire assure ensuite l’exécution des décisions dans le cadre de ses fonctions.",
               "id": "q2",
               "options": [
-                "Elle décide des grandes orientations et des moyens financiers de la commune, selon les compétences locales, après une délibération où les élus présentent et discutent leurs propositions",
+                "Elle décide des orientations et du budget de la commune après délibération des élus",
                 "Elle applique elle-même chaque décision dans les rues de la commune",
                 "Elle remplace le maire pour signer tous les documents administratifs locaux",
                 "Elle juge les contraventions commises par les habitants de la commune"
@@ -1184,7 +1184,7 @@
               "explanation": "Le maire et la commune règlent des questions locales de circulation et de sécurité, sans pouvoir voter des lois nationales ni juger les infractions.",
               "id": "q4",
               "options": [
-                "Il organise la vie quotidienne et la sécurité dans la commune, dans les limites prévues par la loi, en réglant notamment la circulation et l’occupation temporaire de l’espace public local",
+                "Il règle, dans le cadre de la loi, la circulation et la sécurité dans la commune",
                 "Il vote une loi nationale applicable dans toutes les communes de France",
                 "Il remplace une décision du Parlement sur la circulation routière générale",
                 "Il juge les personnes qui ne respectent pas les règles de la circulation"
@@ -1213,7 +1213,7 @@
                 "Adresser directement la demande au Parlement pour qu’il repeigne le passage",
                 "Attendre qu’un juge administratif impose les travaux sans saisir la commune",
                 "Demander au département de voter un arrêté municipal de circulation locale",
-                "Présenter la demande au conseil municipal ou à la mairie, avec des arguments de sécurité et des observations de terrain, afin que les élus examinent la question et décident des suites possibles"
+                "Présenter la demande à la mairie avec des arguments de sécurité et des observations de terrain"
               ],
               "question": "Lors d’une réunion de quartier, des habitants demandent l’aménagement d’un passage piéton près de l’école primaire. Quel parcours rend la demande audible par la commune ?",
               "type": "single_choice"
@@ -1249,7 +1249,7 @@
               "explanation": "Les collectivités locales sont dirigées par des assemblées élues, distinctes des services déconcentrés de l’État présents sur le territoire.",
               "id": "q9",
               "options": [
-                "La collectivité est administrée par des élus locaux, tandis que les services de l’État représentent l’administration nationale sur le territoire sous l’autorité de représentants de l’État",
+                "La collectivité est dirigée par des élus locaux, les services de l’État par ses représentants",
                 "La collectivité vote les lois nationales applicables à tous les départements voisins",
                 "Les services de l’État sont élus par les habitants de chaque commune française",
                 "La préfecture décide seule du budget voté par le conseil municipal de la ville"
@@ -1262,9 +1262,9 @@
               "explanation": "Une assemblée territoriale élue délibère sur les priorités locales ; son exécutif met ensuite en œuvre les décisions dans les compétences prévues.",
               "id": "q10",
               "options": [
-                "Les élus choisissent les priorités et les crédits, puis l’exécutif de la collectivité met en œuvre les décisions adoptées en respectant les compétences confiées par la loi à ce niveau territorial",
+                "Les élus choisissent priorités et crédits, puis l’exécutif met en œuvre leurs décisions",
                 "Les collèges votent eux-mêmes le budget du département dans leurs conseils d’administration",
-                "Les habitants paient directement chaque travaux en fonction de leur seule préférence",
+                "Les habitants paient directement les travaux en fonction de leur seule préférence",
                 "Le préfet remplace le conseil départemental lorsque les travaux doivent être engagés"
               ],
               "question": "Le conseil départemental débat d’un investissement pour rénover plusieurs collèges et routes du territoire. Que montre ce débat sur le fonctionnement d’une collectivité territoriale élue ?",
@@ -1335,7 +1335,7 @@
               "options": [
                 "Condamner pénalement les personnes entendues pendant les auditions publiques",
                 "Voter une nouvelle loi à la place de toutes les assemblées parlementaires réunies",
-                "Enquêter et contrôler",
+                "Enquêter sur le dysfonctionnement et contrôler l’action menée par le gouvernement",
                 "Remplacer les juges chargés d’examiner les responsabilités individuelles éventuelles"
               ],
               "question": "Une commission parlementaire enquête sur un dysfonctionnement dans un service public et entend des responsables. Pourquoi ce travail est-il distinct d’un procès ?",
@@ -1349,7 +1349,7 @@
                 "La dissolution automatique de toutes les assemblées territoriales élues du pays",
                 "L’interdiction définitive pour les députés de poser des questions au gouvernement",
                 "La transformation des députés en ministres chargés d’appliquer les lois votées",
-                "Obligation de démissionner"
+                "Le gouvernement doit démissionner si la motion est adoptée par les députés réunis"
               ],
               "question": "Les députés votent une motion de censure contre le gouvernement après un débat sur sa politique. Quelle conséquence institutionnelle cette procédure peut-elle avoir si elle est adoptée ?",
               "type": "single_choice"
@@ -1362,7 +1362,7 @@
                 "Le député remplace le ministre dans la gestion quotidienne du service concerné",
                 "Le ministre vote seul la loi nécessaire pour financer la mesure annoncée publiquement",
                 "Le Parlement devient responsable de chaque décision prise par un service administratif",
-                "Le gouvernement agit et rend compte, tandis que le Parlement questionne, demande des précisions et peut exercer son contrôle sur les choix présentés publiquement par le ministre"
+                "Le gouvernement agit et rend compte, le Parlement questionne et contrôle ses choix"
               ],
               "question": "Un ministre annonce une mesure lors d’une conférence de presse, puis un député dépose une question écrite pour demander le détail de son coût. Que montre cet échange sur la séparation des rôles ?",
               "type": "single_choice"
@@ -1374,7 +1374,7 @@
               "options": [
                 "Ils jugent les fonctionnaires qui ont demandé ces crédits budgétaires au gouvernement",
                 "Ils appliquent directement le budget dans chaque service public de l’État concerné",
-                "Ils examinent et votent",
+                "Ils examinent les crédits, les modifient puis les votent avant le vote du budget",
                 "Ils remplacent le gouvernement dans la préparation de tous les projets de loi"
               ],
               "question": "Dans l’examen du budget de l’État, des parlementaires proposent de modifier les crédits destinés à un service public avant le vote final. Quel pouvoir exercent-ils ?",
@@ -1386,7 +1386,7 @@
               "id": "q9",
               "options": [
                 "Permettre au gouvernement de voter seul toutes les lois importantes du pays",
-                "Éviter les abus",
+                "Éviter les abus en séparant les pouvoirs de décider, d’appliquer et de juger",
                 "Confier toutes les sanctions aux ministres chargés d’appliquer les lois votées",
                 "Éviter que le Parlement contrôle jamais l’action du gouvernement en place"
               ],
@@ -1400,7 +1400,7 @@
               "options": [
                 "Le Parlement gère personnellement chaque équipement communal de France",
                 "Les mairies ne dépendent d’aucune loi votée par le Parlement national",
-                "Distinguer les niveaux",
+                "Distinguer le rôle national du Parlement et le rôle local des communes",
                 "Le gouvernement municipal est nommé par les députés de la circonscription"
               ],
               "question": "Un élève dit que le Parlement « commande » directement chaque mairie dans son fonctionnement quotidien. Quelle correction est la plus juste ?",
@@ -1438,7 +1438,7 @@
               "id": "q2",
               "options": [
                 "Il leur permet de vendre chaque réparation au prix le plus élevé possible",
-                "Ils peuvent se réunir durablement autour d’un projet d’entraide, définir leurs rôles dans des statuts simples et organiser leurs activités sans chercher à partager des bénéfices entre eux",
+                "Se réunir durablement pour un projet d’entraide, avec des statuts et sans partager de bénéfices",
                 "Il les dispense de respecter les règles de sécurité pour les outils dangereux",
                 "Il transforme automatiquement leur atelier en service public de la commune"
               ],
@@ -1466,7 +1466,7 @@
                 "Pour prouver que l’association appartient désormais à la mairie qui a versé la subvention",
                 "Pour permettre au trésorier de conserver personnellement les sommes restantes disponibles",
                 "Pour éviter de présenter les activités réalisées auprès des habitants du quartier concerné",
-                "La transparence"
+                "La transparence sur l’utilisation des fonds confiés pour le projet associatif de la mairie"
               ],
               "question": "Un trésorier d’association présente des dépenses de matériel payées avec une petite subvention municipale. Pourquoi rendre compte de ces sommes est-il important ?",
               "type": "single_choice"
@@ -1502,7 +1502,7 @@
               "explanation": "Une collectivité peut aider une association par un local ou une subvention, sans se substituer à son organisation ni à ses décisions internes.",
               "id": "q7",
               "options": [
-                "Un partenariat encadré",
+                "Un partenariat encadré, la commune aide concrètement sans décider à la place de l’association",
                 "La mairie devient automatiquement propriétaire des décisions internes de l’association sportive",
                 "L’association reçoit un pouvoir de décision sur le budget voté par le conseil municipal local",
                 "La commune remplace le bureau élu pour organiser chaque entraînement des équipes sportives"
@@ -1518,7 +1518,7 @@
                 "Empêcher tout nouveau membre de poser des questions en assemblée générale associative",
                 "Permettre au président de décider seul sans jamais rendre compte aux autres membres",
                 "Éviter de répartir le matériel et les tâches entre les bénévoles de l’association",
-                "Clarifier le fonctionnement"
+                "Clarifier le fonctionnement : convocation, décisions et rôles de tous dès les statuts"
               ],
               "question": "Dans les statuts d’une nouvelle association de jeux de société, les fondateurs prévoient qui convoque les réunions et comment les décisions sont prises. Pourquoi écrire ces règles dès le départ ?",
               "type": "single_choice"
@@ -1531,7 +1531,7 @@
                 "À diriger seul l’association dès sa première participation à un atelier du quartier",
                 "À remplacer les adultes responsables de la sécurité des enfants pendant les activités",
                 "À verser obligatoirement une somme d’argent importante pour devenir membre actif",
-                "À consacrer régulièrement un peu de temps à une activité collective, à respecter les consignes des responsables adultes et à traiter chaque participant avec attention, sans recevoir de salaire pour cette présence aidante"
+                "Consacrer du temps à l’activité, suivre les consignes des adultes et accueillir chacun avec attention, sans salaire"
               ],
               "question": "Un élève de 5e propose de rejoindre l’association du quartier comme bénévole pour accueillir les enfants avant un atelier. À quoi s’engage-t-il concrètement ?",
               "type": "single_choice"
@@ -1544,7 +1544,7 @@
                 "Plaquer une affiche insultante dans la salle prêtée pour dénoncer la décision prise",
                 "Empêcher les autres membres d’entrer dans le local de l’association du quartier",
                 "Retirer immédiatement tout le matériel prêté sans prévenir les responsables",
-                "Demander que la décision soit réexaminée selon les statuts, en exposant les faits et en sollicitant une délibération régulière des instances prévues pour régler les admissions de l’association du quartier"
+                "Demander un réexamen selon les statuts, en exposant les faits aux instances prévues"
               ],
               "question": "Une association refuse un nouveau membre en inventant un motif discriminatoire contraire à ses propres statuts. Quel recours interne est cohérent avec son fonctionnement ?",
               "type": "single_choice"
@@ -1587,7 +1587,7 @@
               "id": "q3",
               "options": [
                 "Les bénévoles collégiens ne peuvent jamais accueillir aucun participant à une activité",
-                "Les mineurs bénévoles agissent dans un cadre encadré par des adultes responsables, qui assurent la sécurité, règlent les situations délicates et gardent la responsabilité juridique des activités proposées aux participants",
+                "Les mineurs bénévoles sont encadrés par des adultes qui assurent sécurité et responsabilité juridique",
                 "Les adultes doivent organiser seuls toutes les tâches simples confiées aux jeunes volontaires",
                 "Les jeunes bénévoles doivent rester spectateurs sans participer à l’organisation prévue"
               ],
@@ -1600,7 +1600,7 @@
               "id": "q4",
               "options": [
                 "Apporter davantage de matériel que les autres bénévoles de l’association présente",
-                "Être fiable",
+                "Être fiable : arriver à l’heure pour les personnes qui attendent à l’accueil",
                 "Parler plus fort pour expliquer son retard aux personnes qui attendent dehors",
                 "Changer immédiatement de permanence sans prévenir les autres bénévoles"
               ],
@@ -1613,7 +1613,7 @@
               "id": "q5",
               "options": [
                 "Remplacer le président de l’association dans toutes ses décisions internes",
-                "Coopérer",
+                "Coopérer avec l’adulte et les donateurs présents pour trier et orienter le public",
                 "Financer seul l’ensemble des achats nécessaires à la collecte alimentaire",
                 "Vérifier personnellement la qualité sanitaire de chaque produit donné par le public"
               ],
@@ -1640,7 +1640,7 @@
               "options": [
                 "Décider seul du droit de l’habitant à obtenir le formulaire demandé au bureau",
                 "Remplir le formulaire à la place de l’habitant sans lire ses réponses apportées",
-                "Écouter et orienter juste, sans promettre une solution qu’il ne peut pas garantir personnellement, en transmettant l’habitant au responsable compétent lorsque la question dépasse son rôle de bénévole accueilli ce jour-là",
+                "Écouter, reformuler et orienter vers le responsable compétent, sans promettre ce qu’il ne peut garantir",
                 "Promettre que l’association obtiendra immédiatement la décision attendue par l’habitant"
               ],
               "question": "Lors d’une permanence associative, un bénévole écoute un habitant inquiet au sujet d’un formulaire, reformule sa demande et l’oriente vers la personne compétente. Quelle qualité démontre-t-il ?",
@@ -1652,7 +1652,7 @@
               "id": "q8",
               "options": [
                 "Enquêter seuls sur la situation dangereuse signalée pendant l’activité associative",
-                "Alerter un responsable",
+                "Alerter un responsable adulte plutôt que d’enquêter seul sur la situation signalée",
                 "Garder l’information pour soi afin de ne pas perturber le déroulement des activités",
                 "Publier la situation dans un groupe public pour avertir rapidement tous les habitants"
               ],
@@ -1666,7 +1666,7 @@
               "options": [
                 "Disparaître de l’activité sans prévenir les responsables de l’association du quartier",
                 "Continuer à promettre sa présence alors qu’il sait ne plus pouvoir venir régulièrement",
-                "En parler",
+                "En parler aux responsables pour ajuster ou terminer proprement son engagement bénévole",
                 "Demander aux adultes de l’association de modifier tous les horaires pour lui seul"
               ],
               "question": "Un collégien découvre qu’il n’a plus de temps disponible entre cours, sport et famille. Que peut-il décider responsablement dans son engagement bénévole ?",
@@ -1680,7 +1680,7 @@
                 "Elle transforme automatiquement chaque bénévole en salarié permanent de l’association locale",
                 "Elle dispense l’association de former les nouveaux bénévoles accueillis pendant l’année",
                 "Elle remplace les règles de sécurité prévues pour les activités organisées par l’association",
-                "Elle valorise le temps donné"
+                "Elle valorise le temps donné par les bénévoles et appuie leur engagement dans l’association"
               ],
               "question": "Pourquoi la reconnaissance des bénévoles — remerciements, bilan partagé, formation simple — soutient-elle l’engagement associatif dans le quartier ?",
               "type": "single_choice"
@@ -1712,7 +1712,7 @@
                 "Décider seuls de l’installation de nouveaux lampadaires dans le parc du quartier",
                 "Interdire aux autres jeunes de fréquenter le parc dès la tombée de la nuit",
                 "Signer un contrat de travaux au nom de la commune avec une entreprise locale",
-                "Recueillir les besoins des jeunes, observer les horaires d’usage du parc et formuler une proposition argumentée qu’ils présenteront aux élus adultes chargés de décider des travaux éventuels"
+                "Recueillir les besoins des jeunes, observer l’usage du parc et proposer un projet argumenté aux élus adultes"
               ],
               "question": "Les élus jeunes d’un quartier constatent que des collégiens évitent un parc mal éclairé le soir après le sport. Avant de proposer un projet à la mairie, que doivent-ils faire ?",
               "type": "single_choice"
@@ -1724,7 +1724,7 @@
               "options": [
                 "Voter à la place des jeunes toutes les propositions présentées pendant la séance",
                 "Interdire toute proposition qui ne correspond pas à leurs propres préférences personnelles",
-                "Écouter, conseiller et arbitrer",
+                "Écouter les jeunes, les conseiller sur la faisabilité sans décider seul à leur place",
                 "Remplacer les jeunes élus dans la présentation de leur projet aux habitants du quartier"
               ],
               "question": "Pendant une séance de conseil municipal des jeunes, les débats portent sur l’installation de tables de pique-nique près du gymnase. Quelle est la place des élus adultes présents ?",
@@ -1736,7 +1736,7 @@
               "id": "q4",
               "options": [
                 "Elle transforme automatiquement les jeunes élus en employés municipaux du service des sports",
-                "Elle clarifie l’organisation, les responsabilités des adultes et les moyens nécessaires pour que le tournoi se déroule en sécurité et puisse être examiné sérieusement par la commune",
+                "Elle clarifie l’organisation, les responsabilités et les moyens pour un tournoi sûr, examiné par la commune",
                 "Elle permet à la mairie d’organiser seule toutes les équipes sportives du tournoi prévu",
                 "Elle dispense les jeunes de présenter leur projet aux habitants concernés par le tournoi"
               ],
@@ -1749,7 +1749,7 @@
               "id": "q5",
               "options": [
                 "Cacher toutes les propositions débattues pendant la réunion des jeunes élus du quartier",
-                "Diffuser les décisions",
+                "Diffuser les décisions sans nommer les élèves aux avis impopulaires exprimés en réunion",
                 "Publier les adresses personnelles des jeunes présents à la réunion de quartier",
                 "Présenter une proposition comme déjà décidée par la mairie avant son examen officiel"
               ],
@@ -1763,7 +1763,7 @@
               "options": [
                 "Ignorer les riverains au motif que les jeunes ont déjà voté pour le projet de skatepark",
                 "Organiser des travaux de nuit pour surprendre les riverains opposés au projet sportif",
-                "Écouter les objections, préciser les horaires et protections envisagés, puis reformuler le projet avant de le représenter aux élus adultes compétents pour arbitrer entre usages du quartier",
+                "Écouter les objections, préciser horaires et protections, puis reformuler le projet pour les élus adultes",
                 "Présenter l’opposition des riverains comme illégale alors qu’aucune décision n’a encore été prise"
               ],
               "question": "Un projet de skatepark porté par le conseil des jeunes se heurte à l’opposition de riverains inquiets du bruit. Quelle attitude démocratique convient aux jeunes élus face à ce désaccord local ?",
@@ -1775,7 +1775,7 @@
               "id": "q7",
               "options": [
                 "Remplacer définitivement le vote du conseil municipal sur l’usage du mur municipal",
-                "Élargir l’avis",
+                "Élargir l’avis recueilli auprès des élèves des écoles du quartier avant de choisir",
                 "Permettre au seul artiste le plus connu de décider pour tous les élèves consultés",
                 "Éviter de présenter ensuite une proposition argumentée aux élus adultes de la commune"
               ],
@@ -1789,7 +1789,7 @@
               "options": [
                 "Instance qui peut voter une loi municipale applicable à toute la commune sans le conseil municipal",
                 "Instance qui remplace le maire pour signer les arrêtés municipaux de circulation locale",
-                "Instance qui juge les infraventions commises par les habitants dans les équipements publics",
+                "Instance qui juge les infractions commises par les habitants dans les équipements publics",
                 "Instance consultative et participative"
               ],
               "question": "Une élue jeune veut que son conseil obtienne un vrai pouvoir de décision sur le budget municipal. Quelle explication permet de situer les limites de cette instance de participation des jeunes ?",
@@ -1800,7 +1800,7 @@
               "explanation": "Consulter après une action permet d’évaluer ses effets, d’écouter les usagers et d’ajuster les propositions suivantes de façon réaliste et utile.",
               "id": "q9",
               "options": [
-                "Évaluer et ajuster",
+                "Évaluer les effets de l’action et ajuster les propositions suivantes aux besoins des usagers",
                 "Pour obtenir des applaudissements sans modifier les actions déjà réalisées par les jeunes élus",
                 "Pour remplacer l’évaluation des adultes responsables de l’entretien quotidien du parc municipal",
                 "Pour décider seuls des sanctions contre les usagers qui laissent des déchets dans le parc"
@@ -1814,7 +1814,7 @@
               "id": "q10",
               "options": [
                 "« Le terrain est déjà décidé par les jeunes élus du conseil municipal des jeunes »",
-                "« Le conseil des jeunes propose la construction d’un terrain. Les élus adultes examinent le dossier, ses coûts et son emplacement avant de décider si la commune peut réaliser ce projet sportif »",
+                "« Le conseil des jeunes propose un terrain ; les élus adultes examinent coûts et emplacement avant de décider »",
                 "« La mairie a promis les travaux sans demander l’avis du conseil municipal élu local »",
                 "« Les jeunes décideront seuls du calendrier des travaux dès la semaine prochaine »"
               ],
@@ -1871,7 +1871,7 @@
               "explanation": "Suivre un indicateur avant et après une action permet d’ajuster les efforts au lieu de croire qu’une affiche suffit à tout régler.",
               "id": "q4",
               "options": [
-                "Ils vérifient si l’action a réduit les erreurs, partagent les résultats avec la direction et les élèves, puis proposent des ajustements si le tri ne s’améliore pas assez vite",
+                "Vérifier si les erreurs diminuent, partager les résultats et ajuster l’action si besoin",
                 "Ils annoncent que le problème est définitivement réglé sans nouvelle mesure",
                 "Ils demandent une sanction pour les classes où le tri reste le moins bien réussi",
                 "Ils retirent les affiches dès que les premiers résultats semblent encourageants"
@@ -1899,7 +1899,7 @@
               "options": [
                 "Empêcher les élèves pressés de passer vers leurs salles de cours du matin",
                 "Présenter des chiffres inventés pour rendre leur stand plus impressionnant encore",
-                "Informer sans gêner",
+                "Informer les élèves sans gêner la circulation dans le foyer pendant l’animation",
                 "Décider seuls de la fermeture du foyer pendant toute la durée de la semaine"
               ],
               "question": "Pendant la semaine de l’environnement, les éco-délégués organisent un stand d’information au foyer sans bloquer la circulation des élèves. Quelle limite doivent-ils respecter pendant cette animation ?",
@@ -1913,7 +1913,7 @@
                 "Ramasser chaque pile à la main dans les poubelles ordinaires du collège",
                 "Interdire aux élèves d’apporter des objets fonctionnant avec des piles au collège",
                 "Accuser les agents du CDI de jeter volontairement les piles dans la mauvaise poubelle",
-                "Signaler le point de collecte manquant ou mal signalé, proposer un contenant adapté et vérifier après son installation que les piles y sont bien déposées par les élèves du collège"
+                "Signaler le point de collecte mal signalé, proposer un contenant adapté et vérifier son usage"
               ],
               "question": "Les éco-délégués constatent que les piles usagées finissent dans la poubelle ordinaire près du CDI. Quelle action de suivi est la plus responsable de leur part ?",
               "type": "single_choice"
@@ -1924,7 +1924,7 @@
               "id": "q8",
               "options": [
                 "Ils représentent la direction lorsqu’elle est absente du collège",
-                "Ils alertent",
+                "Ils alertent et proposent, sans sanctionner les élèves du collège",
                 "Ils peuvent sanctionner les élèves qui gaspillent l’eau dans les lavabos",
                 "Ils décident seuls des règles applicables dans toutes les salles du collège"
               ],
@@ -1939,7 +1939,7 @@
                 "Elles dispensent de demander l’accord des agents chargés de l’entretien du jardin",
                 "Elles prouvent que tous les élèves souhaitent déjà utiliser ce composteur du collège",
                 "Elles permettent aux éco-délégués d’imposer l’installation sans consulter la direction",
-                "Elles rendent le projet concret"
+                "Elles rendent le projet concret, chiffré et discutable par la direction du collège"
               ],
               "question": "Pour convaincre la direction d’ajouter un composteur au jardin du collège, les éco-délégués préparent une page de données sur les restes végétaux observés à la cantine. Pourquoi ces données aident-elles le débat ?",
               "type": "single_choice"
@@ -1949,7 +1949,7 @@
               "explanation": "Transmettre les suivis et les contacts assure la continuité d’une action collective au-delà de la personne qui l’a commencée.",
               "id": "q10",
               "options": [
-                "Il assure la continuité",
+                "Il assure la continuité en transmettant mesures et contacts aux éco-délégués suivants",
                 "Il permet au nouvel éco-délégué d’effacer toutes les actions menées pendant l’année",
                 "Il dispense les élèves de suivre les résultats obtenus par les actions de tri au collège",
                 "Il transforme les mesures passées en décisions définitives pour tous les éco-délégués futurs"
@@ -1984,7 +1984,7 @@
                 "Elle lui permet de voter seul à la place de tous les élèves de sa classe de 5e",
                 "Elle dispense les enseignants de répondre aux questions posées pendant le conseil",
                 "Elle garantit que toutes les demandes des élèves seront acceptées sans discussion",
-                "Elle permet de présenter des demandes concrètes, issues de plusieurs élèves, plutôt qu’une impression personnelle du délégué qui n’a pas vérifié auprès de sa classe"
+                "Présenter des demandes concrètes de plusieurs élèves, plutôt qu’une impression personnelle non vérifiée"
               ],
               "question": "Avant le conseil de classe, le délégué demande à ses camarades quels problèmes de matériel reviennent souvent en cours de sciences. Pourquoi formuler cette consultation avant la réunion ?",
               "type": "single_choice"
@@ -1994,7 +1994,7 @@
               "explanation": "Écouter une remarque et préciser ou corriger son exemple renforce la crédibilité du délégué chargé de représenter la classe.",
               "id": "q3",
               "options": [
-                "Écouter la remarque",
+                "Écouter la remarque puis préciser ou corriger l’exemple disputé en conseil",
                 "Insister en affirmant que ton exemple est indiscutable devant le conseil",
                 "Quitter la réunion en accusant les enseignants de refuser toute discussion",
                 "Inventer un autre exemple pour remplacer celui qui vient d’être contesté"
@@ -2020,7 +2020,7 @@
               "explanation": "Le délégué peut transmettre une demande minoritaire en précisant qu’elle n’est pas partagée par toute la classe, sans la déguiser en avis collectif.",
               "id": "q5",
               "options": [
-                "Présenter les deux positions",
+                "Présenter les deux positions en précisant celle de la majorité de la classe",
                 "Refuser de transmettre toute demande portée par un seul élève de la classe",
                 "Adopter immédiatement la demande du camarade parce qu’il la lui a confiée en privé",
                 "Cacher cette demande aux enseignants pour éviter un débat sur la règle concernée"
@@ -2036,7 +2036,7 @@
                 "Elle remplace entièrement la discussion nécessaire entre les élèves de la classe",
                 "Elle permet de connaître le vote de chaque élève alors que le questionnaire est anonyme",
                 "Elle garantit que la préférence majoritaire sera toujours choisie par les enseignants",
-                "Elle donne à chacun une possibilité de répondre par écrit, sans devoir prendre la parole publiquement devant toute la classe pour exprimer une préférence ou signaler une difficulté particulière ressentie"
+                "Permettre à chacun de répondre par écrit, sans devoir s’exprimer publiquement devant la classe"
               ],
               "question": "Le délégué consulte sa classe par un court questionnaire anonyme sur l’organisation d’une sortie, puis apporte les résultats au conseil concerné. Quel avantage présente cette méthode pour les élèves discrets ?",
               "type": "single_choice"
@@ -2047,7 +2047,7 @@
               "id": "q7",
               "options": [
                 "Faire signer une pétition engageant les enseignants à accepter cette prolongation",
-                "La présenter comme une demande",
+                "La présenter comme une demande, non comme une décision acquise par le conseil",
                 "Afficher l’annonce dans le couloir avant même la tenue du conseil de classe",
                 "Demander aux camarades de ne poser aucune question après cette annonce importante"
               ],
@@ -2073,7 +2073,7 @@
               "id": "q9",
               "options": [
                 "Insister pour que la règle de sécurité soit abandonnée immédiatement devant les élèves",
-                "Chercher une adaptation possible de la demande qui respecte l’objectif de sécurité, la soumettre aux élèves concernés et rapporter ensuite la réponse obtenue aux adultes responsables de la décision",
+                "Proposer une adaptation respectant la sécurité, la soumettre aux élèves puis rapporter la réponse aux adultes",
                 "Présenter la contrainte de sécurité comme un simple prétexte inventé par les adultes présents",
                 "Supprimer toute demande de la classe sans expliquer la contrainte qui a été présentée au délégué"
               ],
@@ -2085,7 +2085,7 @@
               "explanation": "Représenter la classe consiste à recueillir, transmettre fidèlement et rendre compte, afin que les demandes soient examinées sans être déformées.",
               "id": "q10",
               "options": [
-                "Un représentant accessible qui recueille les questions des élèves, les transmet aux adultes concernés avec précision et rend compte des réponses, afin que chaque élève puisse être entendu sans imposer son avis aux autres camarades",
+                "Un représentant accessible qui recueille les questions, les transmet précisément et rend compte des réponses",
                 "Un chef capable d’annuler seul les décisions prises par les enseignants de la classe",
                 "Un intermédiaire obligé d’approuver chaque demande avant sa transmission aux adultes",
                 "Un porte-parole autorisé à remplacer la voix collective par ses propres préférences personnelles"
@@ -2117,7 +2117,7 @@
               "explanation": "Demander des précisions et des exemples aide à transformer une impression en argument discutable par les autres participants.",
               "id": "q2",
               "options": [
-                "Leur demander des exemples",
+                "Lui demander des exemples précis pour étayer son avis sur le préau bruyant du collège",
                 "Répondre que cet avis est ridicule et ne mérite aucune discussion entre élèves",
                 "Transférer son message à tous les groupes pour recueillir des moqueries supplémentaires",
                 "Exiger que l’élève retire son message avant même de l’avoir expliqué à la classe"
@@ -2143,7 +2143,7 @@
               "explanation": "Un débat réglé laisse à chacun le temps d’exposer son argument et de répondre à ce qui a été réellement écrit.",
               "id": "q4",
               "options": [
-                "Laisser chacun finir son message, relire l’argument proposé et répondre ensuite à ce qui a réellement été écrit par l’autre participant dans cette discussion en ligne du collège",
+                "Laisser chacun finir son message, puis répondre à ce qui a réellement été écrit",
                 "Répondre encore plus vite pour empêcher l’autre participant de terminer son message",
                 "Signaler tous ses messages pour obtenir sa suppression immédiate du forum du collège",
                 "Publier une capture de ses messages privés pour rassembler le groupe contre lui"
@@ -2159,7 +2159,7 @@
                 "Il faut toujours choisir l’idée qui reçoit le plus d’approbations visibles en ligne",
                 "Il suffit qu’un message soit partagé plusieurs fois pour devenir exact et fiable",
                 "Il faut renoncer à vérifier une information dès qu’elle plaît à la majorité du groupe",
-                "Popularité et preuve"
+                "Distinguer le succès d’une idée de la preuve de sa justesse par des faits vérifiables"
               ],
               "question": "Un élève confond « beaucoup de camarades aiment cette idée » et « cette idée est bien fondée ». Quelle distinction peut-on lui proposer ?",
               "type": "single_choice"
@@ -2169,7 +2169,7 @@
               "explanation": "Un argument gagnant en précision cite un élément concret et une raison, au lieu d’affirmer ce que pensent toutes les personnes concernées.",
               "id": "q6",
               "options": [
-                "Donner un exemple précis",
+                "Donner un exemple précis et une raison tirée des œuvres vues au musée pendant la sortie",
                 "Remplacer le mot « tableaux » par une insulte visant l’enseignante organisatrice de la sortie",
                 "Ajouter que tous les camarades sont déjà d’accord avec lui dans une discussion privée",
                 "Écrire son message en lettres capitales pour montrer qu’il ne changera jamais d’avis"
@@ -2183,7 +2183,7 @@
               "id": "q7",
               "options": [
                 "Il invente une objection plus faible pour la réfuter facilement ensuite dans le débat",
-                "Il reformule l’avis adverse avec justesse, en distinguant la proposition défendue des inquiétudes exprimées, puis il peut discuter ces points sans déformer les propos de l’autre participant au débat",
+                "Il reformule loyalement l’avis adverse, sans déformer les propos de l’autre participant",
                 "Il répète seulement les mots les plus favorables à son propre avis personnel exprimé",
                 "Il conclut que l’autre participant a déjà reconnu avoir tort dans son premier message"
               ],
@@ -2196,7 +2196,7 @@
               "id": "q8",
               "options": [
                 "Voter immédiatement pour l’affiche présentée par son ami le plus proche du groupe",
-                "Demander l’accès",
+                "Demander l’accès aux propositions des autres groupes avant de voter pour une affiche",
                 "Transférer le message privé à tous les élèves pour créer une pression autour du vote",
                 "Refuser de lire les autres affiches afin de soutenir plus fidèlement son ami candidat"
               ],
@@ -2209,7 +2209,7 @@
               "id": "q9",
               "options": [
                 "Publier le commentaire pour que les lecteurs se fassent leur propre opinion rapide",
-                "Ne pas publier l’accusation",
+                "Ne pas publier l’accusation sans élément vérifiable contre le club dans le journal",
                 "Ajouter le nom du club accusé afin que les élèves puissent le critiquer davantage",
                 "Demander à l’auteur anonyme de préciser son accusation dans un nouveau message public"
               ],
@@ -2253,7 +2253,7 @@
               "explanation": "Une observation nouvelle peut conduire à modifier sa proposition : ce n’est ni une faiblesse ni une soumission aux pressions du groupe.",
               "id": "q2",
               "options": [
-                "Il ajuste son avis à partir de ses observations, en distinguant les usages réels des regroupements constatés dans la cour pendant la récréation, plutôt que de défendre sa première idée malgré les faits recueillis",
+                "Il ajuste son avis à partir de ses observations, plutôt que de défendre son idée malgré les faits",
                 "Il a cédé aux moqueries de plusieurs camarades en abandonnant son idée initiale",
                 "Il cherche maintenant à imposer toutes ses nouvelles préférences aux autres élèves",
                 "Il reconnaît seulement que son premier avis était plus populaire que le second proposé"
@@ -2267,7 +2267,7 @@
               "id": "q3",
               "options": [
                 "Elle s’inscrit uniquement parce qu’une amie la menace de ne plus lui parler",
-                "Elle accepte",
+                "Elle accepte après avoir compris que les débutants sont accueillis et encadrés",
                 "Elle exige d’organiser seule toutes les activités du jardinage dès son inscription",
                 "Elle affirme que son refus initial prouve que l’atelier était fermé aux débutants"
               ],
@@ -2307,7 +2307,7 @@
               "options": [
                 "Ignorer la contrainte budgétaire présentée pour continuer à défendre le trajet initialement prévu",
                 "Accuser l’enseignante de s’opposer à toutes les sorties organisées pour les élèves de sa classe",
-                "Reconnaître la contrainte nouvelle, réexaminer son projet à la lumière de cette information et proposer éventuellement une sortie plus proche ou une autre date compatible avec le budget disponible au collège",
+                "Reconnaître la contrainte budgétaire, réexaminer le projet et proposer une sortie plus proche ou une autre date",
                 "Transformer immédiatement son projet en une sortie coûteuse dans une autre région du pays"
               ],
               "question": "Lina soutient un projet de sortie, puis une enseignante présente une contrainte budgétaire sérieuse qui rend le trajet impossible cette année. Comment Lina peut-elle réagir avec rigueur ?",
@@ -2318,7 +2318,7 @@
               "explanation": "Céder aux rires pour éviter les moqueries n’est pas argumenter : une évolution solide repose sur des raisons comprises et assumées.",
               "id": "q7",
               "options": [
-                "Une réflexion",
+                "Une réflexion fondée sur des raisons, et non une réaction aux moqueries des camarades",
                 "Une décision fondée sur l’observation des usages réels du jeu pendant les récréations",
                 "Un ajustement expliqué par des éléments nouveaux et vérifiables présentés au groupe",
                 "Une évolution argumentée après l’écoute attentive des avis contraires exprimés calmement"
@@ -2333,7 +2333,7 @@
               "options": [
                 "Le nombre de messages approuvant son premier avis dans le groupe numérique de la classe",
                 "Le ton amical de l’élève qui défend la proposition contraire pendant le débat en classe",
-                "Les horaires réels",
+                "Les horaires réels et les besoins des élèves qui restent tard au collège après les cours",
                 "La préférence de son meilleur ami pour les horaires proposés au début de la discussion"
               ],
               "question": "En débattant d’un nouveau règlement pour la bibliothèque, Sofiane compare les horaires disponibles et les besoins des élèves qui restent tard au collège. Quelle preuve l’aide à nuancer son avis ?",
@@ -2345,7 +2345,7 @@
               "id": "q9",
               "options": [
                 "Cela oblige tous les camarades à changer immédiatement d’avis sur l’atelier du foyer",
-                "Cela corrige l’information, évite que les autres élèves organisent leur inscription sur une date fausse et montre que réviser son avis à partir d’une source fiable renforce la confiance plutôt que de l’affaiblir dans le groupe",
+                "Cela corrige l’information et montre que réviser son avis d’après une source fiable renforce la confiance",
                 "Cela dispense les autres élèves de vérifier les affiches affichées dans les couloirs du collège",
                 "Cela transforme une simple erreur de date en décision définitive pour l’ensemble de la classe"
               ],
@@ -2358,7 +2358,7 @@
               "id": "q10",
               "options": [
                 "Il approuve toutes les utilisations des écrans parce que ses camarades les défendent ensemble",
-                "Il distingue les usages",
+                "Il distingue les usages selon qu’ils servent les recherches ou perturbent les cours",
                 "Il refuse tout usage des écrans parce qu’un seul message critique les jeux pendant les cours",
                 "Il change d’avis sans pouvoir expliquer les raisons qui distinguent ces deux usages"
               ],
@@ -2389,7 +2389,7 @@
               "explanation": "Une annonce importante sans source doit être vérifiée auprès d’une source fiable avant diffusion, pour éviter une fausse alerte.",
               "id": "q2",
               "options": [
-                "Vérifier la source",
+                "Vérifier la source de l’annonce auprès d’un adulte avant de la relayer à des groupes",
                 "Le transférer immédiatement pour que tous les élèves soient informés rapidement",
                 "Ajouter un commentaire certain affirmant que la direction a déjà décidé cette fermeture",
                 "Demander à chaque camarade de le transférer encore à ses propres contacts du quartier"
@@ -2417,7 +2417,7 @@
               "options": [
                 "Il protège automatiquement son anonymat grâce au nom affiché sur son profil public en ligne",
                 "Il rend son accusation exacte dès que plusieurs camarades la partagent dans leurs réseaux",
-                "Il engage son image et peut être tenu responsable de propos injurieux ou diffamatoires, alors qu’une critique argumentée et respectueuse aurait permis de discuter le service municipal sans attaquer les personnes nommément visées par ses insultes",
+                "Il engage sa responsabilité pour des propos injurieux, alors qu’une critique respectueuse aurait permis le débat",
                 "Il évite toute modération parce que son message traite d’un sujet d’intérêt pour la commune"
               ],
               "question": "Sur un réseau social, un élève publie sous un vrai nom une critique insultante d’un service municipal, puis demande à ses camarades de la partager massivement. Quel risque personnel crée-t-il pour le débat public ?",
@@ -2431,7 +2431,7 @@
                 "Afficher les montants donnés par chaque habitant pour stimuler la générosité des autres",
                 "Transférer la liste complète aux élèves des autres classes pour augmenter sa diffusion publique",
                 "Publier les adresses des donateurs afin de leur remettre personnellement un reçu de remerciement",
-                "Demander l’accord"
+                "Demander l’accord des donateurs avant de publier leurs prénoms lors de l’annonce publique"
               ],
               "question": "Pour organiser une collecte au quartier, un groupe d’élèves crée une cagnotte en ligne et publie les prénoms des donateurs sans leur demander. Quelle précaution fallait-il prendre avant l’annonce publique de cette liste ?",
               "type": "single_choice"
@@ -2454,7 +2454,7 @@
               "explanation": "Un commentaire citoyen expose calmement une raison concrète et reste discutable par les autres habitants concernés par la décision publique.",
               "id": "q7",
               "options": [
-                "Il exprime un désaccord argumenté et respectueux sur une décision publique, en expliquant une conséquence concrète des horaires pour les jeunes, sans insulter les élus ni inventer un fait présentée comme certain dans son commentaire",
+                "Il exprime calmement un désaccord argumenté, avec une conséquence concrète, sans insulter ni inventer de fait",
                 "Il cherche à empêcher toute autre personne de commenter la décision municipale publiée en ligne",
                 "Il affirme que son avis personnel doit prévaloir parce qu’il a reçu plusieurs approbations rapides",
                 "Il accuse les élus sans preuve pour obtenir le retrait immédiat de leur publication municipale"
@@ -2468,7 +2468,7 @@
               "id": "q8",
               "options": [
                 "Lui conseiller de cesser définitivement d’écrire pour les lecteurs du journal du collège",
-                "Lui proposer",
+                "Lui proposer d’en parler à un adulte, de garder les messages et de les signaler ensemble",
                 "Transférer les messages insultants à tous les élèves pour montrer ce qui lui arrive",
                 "Répondre aux insultes anonymes par des soupçons lancés contre plusieurs camarades de classe"
               ],
@@ -2482,7 +2482,7 @@
               "options": [
                 "La partager encore en précisant seulement que l’image a été photographiée au collège",
                 "Supprimer ta copie en espérant que les autres élèves ne la conservent pas ailleurs",
-                "La corriger",
+                "La corriger publiquement auprès des personnes qui l’ont reçue dans le groupe-classe",
                 "Accuser l’auteur de l’image retouchée dans un message public sans vérifier les faits"
               ],
               "question": "Tu découvres qu’une image publiée par la classe a été retouchée pour changer le sens d’un panneau d’information du collège. Que dois-tu faire si tu l’as déjà partagée ?",
@@ -2496,7 +2496,7 @@
                 "Publier ensuite le nom de chaque élève avec la réponse qu’il a choisie dans le sondage",
                 "Obliger chaque élève à justifier publiquement son choix devant toute la classe de 5e",
                 "Transférer les réponses individuelles à des inconnus extérieurs au collège sans information préalable",
-                "Anonymiser les réponses"
+                "Anonymiser les réponses pour protéger les élèves ayant répondu au sondage organisé au collège"
               ],
               "question": "Avant de publier un sondage en ligne auprès des élèves de 5e sur les activités du foyer, quelle précaution protège les réponses recueillies pendant cette consultation organisée au collège ?",
               "type": "single_choice"
@@ -2527,7 +2527,7 @@
               "options": [
                 "Remplacer les apprentissages de 5e par des opinions déjà formées sur tous les sujets débattus",
                 "Abandonner les règles du débat dès l’entrée dans la classe de 4e du collège",
-                "Approfondir les notions déjà rencontrées, en les reliant à des situations plus complexes et en développant ta capacité à argumenter avec des exemples précis et des sources vérifiables",
+                "Approfondir les notions vues, avec des situations plus complexes et des arguments fondés sur des sources",
                 "Décider dès maintenant du vote que tu feras lorsque tu auras l’âge légal requis"
               ],
               "question": "En fin de 5e, tes enseignants proposent de relier les débats de l’année aux thèmes que tu rencontreras en 4e, comme les libertés fondamentales approfondies. Quel progrès citoyen est visé par ce passage ?",
@@ -2540,7 +2540,7 @@
               "options": [
                 "Imposer son avis personnel à tous les habitants dès qu’une réunion de quartier est organisée",
                 "Promettre aux habitants des décisions qu’il ne peut pas prendre seul dans l’assemblée locale",
-                "Recueillir les avis, les transmettre fidèlement et rendre compte des décisions prises, afin que les personnes concernées puissent comprendre les raisons avancées et continuer à participer aux discussions collectives locales",
+                "Recueillir les avis, les transmettre fidèlement et rendre compte des décisions prises aux intéressés",
                 "Se dispenser de consulter les habitants avant de défendre une proposition locale"
               ],
               "question": "Un délégué de 5e se demande comment son expérience de consultation de classe pourra servir plus tard quand il participera à la vie d’une commune. Quelle compétence transfère-t-il ?",
@@ -2553,7 +2553,7 @@
               "options": [
                 "Tu pourras voter dès maintenant en présentant ta carte de collégien à un bureau de vote",
                 "Ton inscription future sera automatique dès ta première participation à un conseil de classe",
-                "Le voter viendra",
+                "Le vote viendra quand l’âge légal et l’inscription sur les listes électorales seront réunis",
                 "Tu devras demander l’accord de tes camarades avant de voter lorsque tu seras adulte"
               ],
               "question": "Tu apprends que le droit de vote suppose notamment d’avoir l’âge légal requis et d’être inscrit sur les listes électorales selon les règles prévues. Que signifie cette condition pour ton avenir de citoyen ?",
@@ -2566,7 +2566,7 @@
               "options": [
                 "À recopier les opinions de ses camarades sans jamais les discuter en classe de 5e",
                 "À remplacer les textes officiels étudiés pendant les cours d’histoire et d’éducation civique",
-                "Comparer des cas concrets",
+                "Comparer des cas concrets de propos permis et de propos ayant franchi une limite légale",
                 "À décider dès aujourd’hui de toutes les positions qu’elle défendra à l’âge adulte plus tard"
               ],
               "question": "Pour préparer un débat de 4e sur la liberté d’expression, une élève de 5e archive des exemples de critiques argumentées et de propos qui ont franchi une limite légale. À quoi sert ce classeur ?",
@@ -2577,7 +2577,7 @@
               "explanation": "Se préparer à voter suppose d’examiner les propositions et leurs sources, au lieu de se laisser guider par la visibilité ou la pression d’un groupe.",
               "id": "q6",
               "options": [
-                "Examiner les propositions, leurs conséquences annoncées, les sources qui les présentent et les questions critiques posées par d’autres citoyens, afin de comprendre ce qui distingue un argument solide d’unesimple promesse attirante formulée pendant une campagne électorale",
+                "Examiner propositions, conséquences et sources, et les critiques d’autres citoyens, pour distinguer argument solide et simple promesse",
                 "Choisir la proposition dont l’affiche est la plus visible dans les lieux fréquentés par les jeunes",
                 "Voter uniquement pour l’option défendue par la majorité de ses amis les plus proches du quartier",
                 "Refuser de lire les propositions contraires pour préserver la tranquillité de son propre avis"
@@ -2590,7 +2590,7 @@
               "explanation": "Une simulation scolaire apprend les gestes et les débats du vote, sans avoir la valeur juridique d’une élection réelle organisée selon les règles applicables.",
               "id": "q7",
               "options": [
-                "Elle reste un exercice",
+                "Elle reste un exercice scolaire, sans valeur d’élection réelle ni inscription électorale officielle",
                 "Elle donne déjà valeur de loi municipale aux décisions prises par les élèves de la classe concernée",
                 "Elle remplace l’inscription future sur les listes électorales lorsque l’âge légal sera atteint plus tard",
                 "Elle permet aux élèves de sanctionner les camarades qui n’ont pas voté comme la majorité"
@@ -2605,7 +2605,7 @@
               "options": [
                 "Le collège peut obliger chaque élève à voter dès la fin de l’année scolaire de 5e",
                 "Les débats de classe remplacent entièrement l’inscription future sur les listes électorales",
-                "Les habitudes de vérification",
+                "Les habitudes de vérification, d’écoute et d’argumentation apprises servent plus tard",
                 "Les opinions formées à 12 ans resteront obligatoirement identiques à l’âge adulte plus tard"
               ],
               "question": "Un camarade affirme qu’il ne servira à rien d’apprendre à débattre au collège puisque voter est réservé aux adultes. Quelle réponse défend l’intérêt de cette préparation ?",
@@ -2616,7 +2616,7 @@
               "explanation": "Transmettre des repères institutionnels à partir de situations connues aide les élèves plus jeunes à comprendre les rôles distincts des collectivités et du Parlement.",
               "id": "q9",
               "options": [
-                "Transmettre des repères simples sur la commune, le département, la région et le Parlement, à partir de situations vécues au collège et dans le quartier, afin que les nouveaux élèves comprennent qui décider, appliquer ou juger selon les questions locales rencontrées",
+                "Transmettre des repères sur commune, département, région et Parlement, à partir de situations vécues au collège",
                 "Leur apprendre que les collégiens décident déjà seuls du budget de la commune de résidence",
                 "Leur promettre que leur premier vote aura lieu dès la fin de leur première année au collège",
                 "Leur interdire de poser des questions sur les institutions rencontrées pendant les cours d’histoire"
@@ -2632,7 +2632,7 @@
                 "Elle affirme que les compétences de débat remplacent entièrement l’inscription sur les listes électorales futures",
                 "Elle promet que son premier vote aura nécessairement lieu à une date précise déjà fixée",
                 "Elle dispense l’élève de continuer à apprendre les institutions pendant les années suivantes au collège",
-                "Elle distingue le droit de vote, exercé plus tard lorsque les conditions légales seront réunies, des compétences citoyennes déjà exercées au collège pour comprendre les institutions, participer à un débat réglé et préparer des choix futurs éclairés par des faits vérifiés"
+                "Elle distingue le vote futur, lorsque les conditions légales seront réunies, des compétences déjà exercées au collège"
               ],
               "question": "En bilan de parcours citoyen, un élève écrit : « Je ne voterai pas encore, mais je sais déjà mieux écouter, vérifier et expliquer un désaccord. » Pourquoi cette phrase est-elle juste pour un collégien de 5e ?",
               "type": "single_choice"
@@ -2661,7 +2661,7 @@
               "explanation": "Contester une décision administrative par le recours prévu permet de faire contrôler ses motifs sans se placer hors des règles communes.",
               "id": "q2",
               "options": [
-                "Saisir le juge",
+                "Saisir le tribunal administratif pour contester le refus non motivé de la salle municipale",
                 "Organiser une occupation bruyante de la salle municipale jusqu’à l’obtention immédiate demandée",
                 "Diffuser l’identité personnelle de l’élu responsable du refus dans un groupe public en ligne",
                 "Empêcher les autres associations d’utiliser la salle municipale pendant plusieurs semaines"
@@ -2674,7 +2674,7 @@
               "explanation": "Des observations concrètes sur les horaires et les risques aident la commune à examiner une proposition d’aménagement piéton.",
               "id": "q3",
               "options": [
-                "Observer les heures de passage",
+                "Observer les heures et les lieux de passage pour documenter le danger sur le trajet piéton",
                 "Affirmer que la mairie a déjà promis les travaux avant même d’examiner leur demande écrite",
                 "Signer un contrat avec une entreprise d’éclairage au nom de la commune concernée par le trajet",
                 "Interdire aux piétons d’emprunter le trajet actuel tant que les travaux ne sont pas réalisés"
@@ -2701,7 +2701,7 @@
               "id": "q5",
               "options": [
                 "Autoriser le trésorier à conserver personnellement les sommes restantes de la subvention associative",
-                "Justifier toutes les dépenses engagées pour le projet associatif, conserver les pièces utiles et présenter un bilan clair aux membres, afin que les fonds confiés à l’association soient employés au projet prévu et contrôlables par les participants concernés",
+                "Justifier les dépenses, conserver les pièces et présenter un bilan clair aux membres sur l’usage des fonds",
                 "Interdire aux membres de poser des questions sur les dépenses lors de l’assemblée générale annuelle",
                 "Transformer la subvention municipale en récompense personnelle pour le président de l’association sportive"
               ],
@@ -2713,7 +2713,7 @@
               "explanation": "Écouter et reformuler une objection légitime permet de discuter des horaires et des aménagements plutôt que d’écarter une partie des habitants concernés.",
               "id": "q6",
               "options": [
-                "Reformuler l’inquiétude",
+                "Reformuler l’inquiétude du riverain avant de discuter les horaires et aménagements envisagés",
                 "Présenter l’inquiétude du riverain comme illégitime parce qu’il est adulte et le collégien jeune",
                 "Organiser les jeux de nuit pour démontrer que le bruit ne gênera personne dans le quartier",
                 "Refuser d’entendre les habitants qui ne partagent pas l’avis des jeunes présents à la consultation"
@@ -2727,7 +2727,7 @@
               "id": "q7",
               "options": [
                 "Le document adapté récompense cet élève parce qu’il arrive régulièrement en avance au club",
-                "Le document adapté compense une difficulté visuelle précise, afin que cet élève accède aux mêmes règles que les autres participants et puisse s’engager au club sportif dans des conditions comparables à celles des membres qui lisent la version ordinaire du règlement",
+                "Le document adapté compense une difficulté visuelle pour accéder aux mêmes règles que les autres membres",
                 "Le document adapté permet à cet élève de décider seul des règles applicables aux autres membres",
                 "Le document adapté dispense cet élève de respecter les consignes de sécurité du club sportif local"
               ],
@@ -2739,7 +2739,7 @@
               "explanation": "Un message de sensibilisation ne doit pas exposer une personne contre son gré : une autre illustration peut porter le même propos avec respect.",
               "id": "q8",
               "options": [
-                "Choisir une autre image",
+                "Choisir une autre image qui porte le message sans exposer la personne photographiée en larmes",
                 "Publier la photo en ajoutant seulement le prénom du camarade photographié en larmes",
                 "Demander à tous les élèves de partager largement la photo pour sensibiliser le collège entier",
                 "Conserver la photo dans l’affichage en espérant que le camarade finisse par accepter ensuite"
@@ -2755,7 +2755,7 @@
                 "Elle transforme la simulation de classe en élection officielle comptant pour les décisions de la commune",
                 "Elle permet de s’inscrire dès maintenant sur les listes électorales municipales de la commune",
                 "Elle dispense de comprendre les institutions locales lorsque le premier vote réel approchera plus tard",
-                "Elle développe des habitudes de vérification, d’écoute et d’argumentation qui serviront lorsque les conditions légales du vote seront réunies, au lieu d’apprendre seulement le geste de glisser un bulletin dans une urne scolaire"
+                "Elle développe vérification, écoute et argumentation, utiles lorsque les conditions légales du vote seront réunies"
               ],
               "question": "Un futur électeur de 5e prépare son rôle en suivant les débats du conseil de classe et en vérifiant les informations avant de voter lors d’une simulation. Pourquoi cette préparation est-elle utile malgré l’absence immédiate de droit de vote réel ?",
               "type": "single_choice"
@@ -2765,7 +2765,7 @@
               "explanation": "Un bilan de 5e articule droits compris, institutions distinguées et engagements concrets, tout en préparant les approfondissements de la 4e.",
               "id": "q10",
               "options": [
-                "Il connaît ses droits",
+                "Il connaît ses droits, les institutions et les engagements possibles en citoyen responsable",
                 "Il peut décider seul des lois applicables à sa commune dès la rentrée prochaine de 4e",
                 "Il doit voter dès maintenant pour les décisions municipales de sa commune de résidence",
                 "Il remplace les élus adultes dans toutes les décisions concernant le collège et le quartier"

@@ -406,7 +406,10 @@ const nextConfig: NextConfig = {
       ? {
           NEXT_PUBLIC_NETLIFY_BRANCH: process.env.BRANCH?.trim() ?? "",
           NEXT_PUBLIC_NETLIFY_CONTEXT:
-            process.env.CONTEXT?.trim().toLowerCase() ?? "",
+            process.env.CONTEXT?.trim().toLowerCase() ||
+            (process.env.MAI_DEPLOY_ENV?.trim().toLowerCase() === "preview"
+              ? "deploy-preview"
+              : ""),
           NEXT_PUBLIC_NETLIFY_DEPLOY_PRIME_URL:
             process.env.DEPLOY_PRIME_URL?.trim() ?? "",
           NEXT_PUBLIC_NETLIFY_DEPLOY_URL: process.env.DEPLOY_URL?.trim() ?? "",

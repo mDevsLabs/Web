@@ -637,11 +637,14 @@ function trustedPreviewOrigins(): {
     platformHosts.push(readEnv("CF_PAGES_URL"));
   }
   if (isNfPreview || isExplicitPreview) {
+    // Accès littéraux directs `process.env.NEXT_PUBLIC_NETLIFY_*` pour
+    // garantir l'inlining au build (DefinePlugin) — `readEnv(...)` utilise
+    // une lecture dynamique `process.env[cle]` non remplacée par Next.js.
     platformHosts.push(
       readEnv("DEPLOY_PRIME_URL"),
-      readEnv("NEXT_PUBLIC_NETLIFY_DEPLOY_PRIME_URL"),
+      process.env.NEXT_PUBLIC_NETLIFY_DEPLOY_PRIME_URL?.trim() || undefined,
       readEnv("DEPLOY_URL"),
-      readEnv("NEXT_PUBLIC_NETLIFY_DEPLOY_URL"),
+      process.env.NEXT_PUBLIC_NETLIFY_DEPLOY_URL?.trim() || undefined,
       readEnv("URL")
     );
   }

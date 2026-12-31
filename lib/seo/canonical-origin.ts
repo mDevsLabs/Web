@@ -53,19 +53,28 @@ function vercelOrigin(value: string | undefined): string | null {
   );
 }
 
-export function resolveCanonicalOrigin(env: Env = process.env): string {
+export function resolveCanonicalOrigin(env?: Env): string {
+  const effectiveEnv = env ?? process.env;
+  const netlifyPrimeUrl =
+    env === undefined
+      ? process.env.NEXT_PUBLIC_NETLIFY_DEPLOY_PRIME_URL
+      : env.NEXT_PUBLIC_NETLIFY_DEPLOY_PRIME_URL;
+  const netlifyDeployUrl =
+    env === undefined
+      ? process.env.NEXT_PUBLIC_NETLIFY_DEPLOY_URL
+      : env.NEXT_PUBLIC_NETLIFY_DEPLOY_URL;
   const candidates = [
-    originOf(env.NEXT_PUBLIC_APP_URL),
-    originOf(env.APP_URL),
-    originOf(env.AUTH_URL),
-    vercelOrigin(env.VERCEL_PROJECT_PRODUCTION_URL),
-    vercelOrigin(env.VERCEL_URL),
-    originOf(env.CF_PAGES_URL),
-    originOf(env.DEPLOY_PRIME_URL),
-    originOf(env.NEXT_PUBLIC_NETLIFY_DEPLOY_PRIME_URL),
-    originOf(env.DEPLOY_URL),
-    originOf(env.NEXT_PUBLIC_NETLIFY_DEPLOY_URL),
-    isNetlifyRuntime(env) ? originOf(env.URL) : null,
+    originOf(effectiveEnv.NEXT_PUBLIC_APP_URL),
+    originOf(effectiveEnv.APP_URL),
+    originOf(effectiveEnv.AUTH_URL),
+    vercelOrigin(effectiveEnv.VERCEL_PROJECT_PRODUCTION_URL),
+    vercelOrigin(effectiveEnv.VERCEL_URL),
+    originOf(effectiveEnv.CF_PAGES_URL),
+    originOf(effectiveEnv.DEPLOY_PRIME_URL),
+    originOf(netlifyPrimeUrl),
+    originOf(effectiveEnv.DEPLOY_URL),
+    originOf(netlifyDeployUrl),
+    isNetlifyRuntime(env) ? originOf(effectiveEnv.URL) : null,
   ];
   for (const candidate of candidates) {
     if (candidate) {

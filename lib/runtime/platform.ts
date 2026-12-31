@@ -34,14 +34,30 @@ export function hasCloudflareEnvMarker(env: EnvMap = process.env): boolean {
 /**
  * Indique si un marqueur d'environnement Netlify est présent (build CI,
  * runtime Functions/Edge ou cible compilée `NEXT_PUBLIC_DEPLOY_TARGET=netlify`).
+ *
+ * IMPORTANT : Next.js / Turbopack DefinePlugin ne remplace `nextConfig.env`
+ * QUE sur des accès littéraux directs `process.env.<NOM>` (jamais `env.<NOM>`
+ * ni `process.env[cle]`). Lorsque aucun `env` explicite n'est fourni, on lit
+ * donc directement `process.env.NEXT_PUBLIC_DEPLOY_TARGET` afin que la cible
+ * reste détectée dans les Functions Netlify même sans variables build-only.
  */
-export function hasNetlifyEnvMarker(env: EnvMap = process.env): boolean {
+export function hasNetlifyEnvMarker(env?: EnvMap): boolean {
+  if (env !== undefined) {
+    return Boolean(
+      isTruthyFlag(env.NETLIFY) ||
+        isTruthyFlag(env.NETLIFY_LOCAL) ||
+        env.BUILD_TARGET?.trim().toLowerCase() === "netlify" ||
+        env.NEXT_PUBLIC_DEPLOY_TARGET?.trim().toLowerCase() === "netlify" ||
+        Boolean(env.NETLIFY_IMAGES_CDN_DOMAIN?.trim())
+    );
+  }
   return Boolean(
-    isTruthyFlag(env.NETLIFY) ||
-      isTruthyFlag(env.NETLIFY_LOCAL) ||
-      env.BUILD_TARGET?.trim().toLowerCase() === "netlify" ||
-      env.NEXT_PUBLIC_DEPLOY_TARGET?.trim().toLowerCase() === "netlify" ||
-      Boolean(env.NETLIFY_IMAGES_CDN_DOMAIN?.trim())
+    isTruthyFlag(process.env.NETLIFY) ||
+      isTruthyFlag(process.env.NETLIFY_LOCAL) ||
+      process.env.BUILD_TARGET?.trim().toLowerCase() === "netlify" ||
+      process.env.NEXT_PUBLIC_DEPLOY_TARGET?.trim().toLowerCase() ===
+        "netlify" ||
+      Boolean(process.env.NETLIFY_IMAGES_CDN_DOMAIN?.trim())
   );
 }
 
@@ -69,7 +85,7 @@ export function isCloudflareRuntime(
 /**
  * Indique si le code s'exécute sur Netlify (build ou runtime Functions/Edge).
  */
-export function isNetlifyRuntime(env: EnvMap = process.env): boolean {
+export function isNetlifyRuntime(env?: EnvMap): boolean {
   return hasNetlifyEnvMarker(env);
 }
 
@@ -113,23 +129,43 @@ export function isCloudflarePreview(
  *
  * Prend en charge les variables runtime Netlify (`CONTEXT`, `BRANCH`) ainsi
  * que leur repli inliné au build (`NEXT_PUBLIC_NETLIFY_CONTEXT`,
- * `NEXT_PUBLIC_NETLIFY_BRANCH`) lorsque les Functions ne reçoivent pas les
- * variables build-only.
+ * `NEXT_PUBLIC_NETLIFY_BRANCH`) via accès littéraux directs `process.env.*`
+ * (seule forme remplacée par Next.js / Turbopack DefinePlugin au build).
  */
-export function isNetlifyPreview(env: EnvMap = process.env): boolean {
+export function isNetlifyPreview(env?: EnvMap): boolean {
   if (!isNetlifyRuntime(env)) {
     return false;
   }
-  if (env.MAI_DEPLOY_ENV?.trim().toLowerCase() === "preview") {
+  if (env !== undefined) {
+    if (env.MAI_DEPLOY_ENV?.trim().toLowerCase() === "preview") {
+      return true;
+    }
+    const context = (env.CONTEXT || env.NEXT_PUBLIC_NETLIFY_CONTEXT)
+      ?.trim()
+      .toLowerCase();
+    if (context === "deploy-preview" || context === "branch-deploy") {
+      return true;
+    }
+    const branch = (env.BRANCH || env.NEXT_PUBLIC_NETLIFY_BRANCH)?.trim();
+    if (branch && branch !== "main") {
+      return true;
+    }
+    return false;
+  }
+  if (process.env.MAI_DEPLOY_ENV?.trim().toLowerCase() === "preview") {
     return true;
   }
-  const context = (env.CONTEXT || env.NEXT_PUBLIC_NETLIFY_CONTEXT)
+  const context = (
+    process.env.CONTEXT || process.env.NEXT_PUBLIC_NETLIFY_CONTEXT
+  )
     ?.trim()
     .toLowerCase();
   if (context === "deploy-preview" || context === "branch-deploy") {
     return true;
   }
-  const branch = (env.BRANCH || env.NEXT_PUBLIC_NETLIFY_BRANCH)?.trim();
+  const branch = (
+    process.env.BRANCH || process.env.NEXT_PUBLIC_NETLIFY_BRANCH
+  )?.trim();
   if (branch && branch !== "main") {
     return true;
   }
@@ -145,8 +181,7 @@ export function isServerlessPreview(
   env?: EnvMap,
   userAgent?: string | null
 ): boolean {
-  const effectiveEnv = env ?? process.env;
-  return isCloudflarePreview(env, userAgent) || isNetlifyPreview(effectiveEnv);
+  return isCloudflarePreview(env, userAgent) || isNetlifyPreview(env);
 }
 
 /**
@@ -159,10 +194,10 @@ export function resolveDeployTarget(
   if (isCloudflareRuntime(env, userAgent)) {
     return "cloudflare";
   }
-  const effectiveEnv = env ?? process.env;
-  if (isNetlifyRuntime(effectiveEnv)) {
+  if (isNetlifyRuntime(env)) {
     return "netlify";
   }
+  const effectiveEnv = env ?? process.env;
   if (isVercelRuntime(effectiveEnv)) {
     return "vercel";
   }
