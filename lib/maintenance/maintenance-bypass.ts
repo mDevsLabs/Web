@@ -138,7 +138,8 @@ export function createMaintenanceBypassToken(
 export function isMaintenanceBypassValid(
   token: string | null | undefined,
   activeMaintenanceId: string | null | undefined,
-  activeAccessCode: string | null | undefined
+  activeAccessCode: string | null | undefined,
+  alternateMaintenanceId?: string | null
 ): boolean {
   if (!token || !activeMaintenanceId || !activeAccessCode) {
     return false;
@@ -157,12 +158,19 @@ export function isMaintenanceBypassValid(
 
   const tokenId = token.slice(0, separator);
   const tokenSig = token.slice(separator + 1);
-  if (tokenId !== activeMaintenanceId) {
+  const acceptedIds = [activeMaintenanceId];
+  if (
+    alternateMaintenanceId &&
+    alternateMaintenanceId !== activeMaintenanceId
+  ) {
+    acceptedIds.push(alternateMaintenanceId);
+  }
+  if (!acceptedIds.includes(tokenId)) {
     // Le jeton a été émis pour une autre maintenance : invalidation immédiate
     return false;
   }
 
-  const expectedSig = computeSignature(activeMaintenanceId, cleanActiveCode);
+  const expectedSig = computeSignature(tokenId, cleanActiveCode);
   if (!expectedSig) {
     return false;
   }

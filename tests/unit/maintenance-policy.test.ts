@@ -275,6 +275,24 @@ describe("Contournement de maintenance (Bypass) — Un code = Une maintenance", 
     ).toBe(true);
   });
 
+  it("valide un jeton via l'ID canonique local (`bypassId`) lors d'une fusion Instatus + DB tout en refusant une autre maintenance", () => {
+    const instatusId = "instatus:upd-100";
+    const localDbId = "db-maint-uuid-1";
+    const unrelatedId = "db-maint-uuid-2";
+    const accessCode = "bNkwqPlifOM6B-ff6HpqMg";
+
+    const tokenLocal = createMaintenanceBypassToken(localDbId, accessCode);
+    expect(
+      isMaintenanceBypassValid(tokenLocal, instatusId, accessCode, localDbId)
+    ).toBe(true);
+    expect(isMaintenanceBypassValid(tokenLocal, localDbId, accessCode)).toBe(
+      true
+    );
+    expect(
+      isMaintenanceBypassValid(tokenLocal, instatusId, accessCode, unrelatedId)
+    ).toBe(false);
+  });
+
   it("invalide le jeton si la maintenance change (règle un code = une maintenance)", () => {
     const maint1 = "maint-1";
     const maint2 = "maint-2";

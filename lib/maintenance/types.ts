@@ -2,6 +2,12 @@ export type MaintenanceSource = "instatus" | "database";
 
 export interface MaintenanceRecord {
   accessCode: string;
+  /**
+   * Identifiant canonique local (UUID `"MaintenanceWindow"`) utilisé pour
+   * signer et vérifier les jetons de contournement lorsqu'un enregistrement
+   * Instatus (`instatus:<id>`) est fusionné avec le code d'accès local.
+   */
+  bypassId?: string;
   createdAt: string;
   description: string;
   durationMinutes?: number;

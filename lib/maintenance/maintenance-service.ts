@@ -97,6 +97,10 @@ function toMaintenanceRecord(raw: unknown): MaintenanceRecord | null {
   }
   return {
     accessCode: String(row.accessCode ?? ""),
+    ...(typeof (raw as { bypassId?: unknown }).bypassId === "string" &&
+    (raw as { bypassId: string }).bypassId.trim()
+      ? { bypassId: (raw as { bypassId: string }).bypassId.trim() }
+      : {}),
     createdAt: row.createdAt
       ? new Date(String(row.createdAt)).toISOString()
       : startDate.toISOString(),
@@ -341,9 +345,11 @@ export async function syncExternalMaintenanceToStore(): Promise<MaintenanceRecor
   const instatusResult = await fetchMaintenanceFromInstatus();
   if (instatusResult.ok && instatusResult.maintenance) {
     const localRecord = await readLocalFallbackMaintenance().catch(() => null);
+    const localBypassId = localRecord?.bypassId || localRecord?.id;
     const merged: MaintenanceRecord = {
       ...instatusResult.maintenance,
       accessCode: localRecord?.accessCode || "",
+      ...(localBypassId ? { bypassId: localBypassId } : {}),
       source: "instatus",
     };
     await syncMaintenanceState(merged);
@@ -398,13 +404,17 @@ export async function getMaintenanceState(
     if (forceRefresh) {
       const instatusResult = await fetchMaintenanceFromInstatus();
       if (instatusResult.ok && instatusResult.maintenance) {
-        // Préserve un éventuel code d'accès administrateur défini dans le stockage local.
+        // Préserve le code d'accès administrateur et l'ID canonique local afin
+        // que le jeton de bypass reste identique entre `/api/maintenance/bypass`
+        // (forceRefresh) et `proxy.ts` (lecture locale sans appel Instatus).
         const localRecord = await readLocalFallbackMaintenance().catch(
           () => null
         );
+        const localBypassId = localRecord?.bypassId || localRecord?.id;
         const merged: MaintenanceRecord = {
           ...instatusResult.maintenance,
           accessCode: localRecord?.accessCode || "",
+          ...(localBypassId ? { bypassId: localBypassId } : {}),
           source: "instatus",
         };
         if (generation !== maintenanceCacheGeneration) {

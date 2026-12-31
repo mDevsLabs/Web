@@ -15,6 +15,61 @@ import { Button } from "@/components/ui/button";
 
 const REDIRECT_GUARD_KEY = "mai.maintenance.lastRedirectAt";
 const REDIRECT_COOLDOWN_MS = 10_000;
+const BYPASS_STORAGE_KEY = "mai.maintenance.bypass";
+
+type StoredMaintenanceBypass = {
+  endAt: string;
+  maintenanceId: string;
+  validatedAt: string;
+};
+
+function readStoredMaintenanceBypass(): StoredMaintenanceBypass | null {
+  try {
+    const raw = window.localStorage.getItem(BYPASS_STORAGE_KEY);
+    if (!raw) {
+      return null;
+    }
+    const parsed = JSON.parse(raw) as Partial<StoredMaintenanceBypass> | null;
+    if (
+      !parsed ||
+      typeof parsed.maintenanceId !== "string" ||
+      !parsed.maintenanceId ||
+      typeof parsed.endAt !== "string" ||
+      typeof parsed.validatedAt !== "string"
+    ) {
+      window.localStorage.removeItem(BYPASS_STORAGE_KEY);
+      return null;
+    }
+    const endMs = Date.parse(parsed.endAt);
+    if (Number.isNaN(endMs) || endMs <= Date.now()) {
+      window.localStorage.removeItem(BYPASS_STORAGE_KEY);
+      return null;
+    }
+    return {
+      endAt: parsed.endAt,
+      maintenanceId: parsed.maintenanceId,
+      validatedAt: parsed.validatedAt,
+    };
+  } catch {
+    return null;
+  }
+}
+
+function saveStoredMaintenanceBypass(record: StoredMaintenanceBypass): void {
+  try {
+    window.localStorage.setItem(BYPASS_STORAGE_KEY, JSON.stringify(record));
+  } catch {
+    // localStorage indisponible (navigation privée stricte) : le cookie HttpOnly suffit.
+  }
+}
+
+function clearStoredMaintenanceBypass(): void {
+  try {
+    window.localStorage.removeItem(BYPASS_STORAGE_KEY);
+  } catch {
+    // Ignorer si localStorage est indisponible.
+  }
+}
 
 interface MaintenancePanelProps {
   initialMaintenance: {
@@ -83,6 +138,53 @@ export function MaintenancePanel({
   const [codeSuccess, setCodeSuccess] = useState<string | null>(null);
   const [syncNotice, setSyncNotice] = useState<string | null>(null);
   const autoCheckedKeyRef = useRef<string | null>(null);
+
+  // Si une validation locale existe déjà pour cette maintenance, vérifie
+  // immédiatement le cookie auprès du serveur et redirige vers le site normal.
+  useEffect(() => {
+    const stored = readStoredMaintenanceBypass();
+    if (!stored) {
+      return;
+    }
+    let cancelled = false;
+    void (async () => {
+      try {
+        const res = await fetch("/api/maintenance/bypass", {
+          cache: "no-store",
+          credentials: "same-origin",
+        });
+        if (cancelled || !res.ok) {
+          return;
+        }
+        const data = (await res.json().catch(() => ({}))) as {
+          bypassed?: boolean;
+          endAt?: string;
+          maintenanceId?: string;
+          redirectUrl?: string;
+        };
+        if (cancelled) {
+          return;
+        }
+        if (data.bypassed) {
+          if (data.maintenanceId && data.endAt) {
+            saveStoredMaintenanceBypass({
+              endAt: data.endAt,
+              maintenanceId: data.maintenanceId,
+              validatedAt: stored.validatedAt,
+            });
+          }
+          window.location.replace(data.redirectUrl || "/");
+          return;
+        }
+        clearStoredMaintenanceBypass();
+      } catch {
+        // Erreur réseau transitoire : laisser le formulaire accessible.
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   // Mise à jour continue du compte à rebours chaque seconde
   useEffect(() => {
@@ -186,6 +288,8 @@ export function MaintenancePanel({
     try {
       const res = await fetch("/api/maintenance/bypass", {
         body: JSON.stringify({ code: clean }),
+        cache: "no-store",
+        credentials: "same-origin",
         headers: {
           "Content-Type": "application/json",
         },
@@ -195,10 +299,28 @@ export function MaintenancePanel({
       const data = await res.json().catch(() => ({}));
 
       if (res.ok && data.success) {
+        const bypassEndAt =
+          typeof data.bypass?.endAt === "string"
+            ? data.bypass.endAt
+            : maintenance?.endAt;
+        const bypassId =
+          typeof data.bypass?.maintenanceId === "string"
+            ? data.bypass.maintenanceId
+            : maintenance?.id;
+        if (bypassEndAt && bypassId) {
+          saveStoredMaintenanceBypass({
+            endAt: bypassEndAt,
+            maintenanceId: bypassId,
+            validatedAt:
+              typeof data.bypass?.validatedAt === "string"
+                ? data.bypass.validatedAt
+                : new Date().toISOString(),
+          });
+        }
         setCodeSuccess(data.message || "Accès déverrouillé avec succès !");
         setTimeout(() => {
-          window.location.href = data.redirectUrl || "/";
-        }, 600);
+          window.location.replace(data.redirectUrl || "/");
+        }, 400);
       } else {
         setCodeError(
           data.error || "Code d'accès invalide pour cette maintenance."

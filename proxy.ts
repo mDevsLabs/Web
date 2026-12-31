@@ -201,8 +201,19 @@ export async function proxy(request: NextRequest) {
     const isBypassed = isMaintenanceBypassValid(
       bypassToken,
       activeMaintenance.id,
-      activeMaintenance.accessCode
+      activeMaintenance.accessCode,
+      activeMaintenance.bypassId
     );
+
+    if (isBypassed && isMaintenancePage) {
+      // L'accès est déjà déverrouillé pour cette maintenance : rediriger vers
+      // l'application au lieu de réafficher la page de maintenance.
+      const redirectResponse = NextResponse.redirect(
+        new URL(`${base}/`, request.url)
+      );
+      redirectResponse.headers.set("Cache-Control", "no-store, private");
+      return withCsp(redirectResponse);
+    }
 
     // Si la maintenance est active, non bypassée et que la route n'est pas exemptée :
     if (!isBypassed && !estExempteDeMaintenance(pathname, base)) {
