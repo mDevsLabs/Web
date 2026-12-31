@@ -6,7 +6,7 @@ import { getRedisClient } from "@/lib/cache/redis-client";
 import { decrypt, encrypt, isEncryptionConfigured } from "@/lib/mcp/encryption";
 import { createPkcePair } from "@/lib/mcp/oauth/shared";
 import { callbackUriFor } from "@/lib/plugins/core/oauth-state";
-import { isCloudflareRuntime } from "@/lib/runtime/platform";
+import { isCloudflareRuntime, isNetlifyPreview } from "@/lib/runtime/platform";
 import { resoudreOrigineRequeteDepuisEntetes } from "@/lib/security/origine-confiance-pure";
 import { timingSafeCompare } from "@/lib/security/timing";
 import { readEnv } from "@/lib/utils/env";
@@ -185,14 +185,25 @@ function newRandomNonce(): string {
   return randomBytes(16).toString("base64url");
 }
 
+/**
+ * Indique si le runtime courant autorise le repli sur cookie HttpOnly scellé
+ * AES-256-GCM + HMAC (`v: 2`) avec cache anti-rejeu borné lorsque Redis est
+ * absent ou indisponible (Cloudflare Workers ou preview Netlify).
+ */
+function canUseSealedCookieFallback(): boolean {
+  return isCloudflareRuntime() || isNetlifyPreview();
+}
+
 export function authCallbackUrl(params: {
   forwardedHost?: string | null;
+  host?: string | null;
   protocol: string | null;
   provider: AuthOAuthProviderId;
   requestUrl: string;
 }): string | null {
   const baseCallback = callbackUriFor({
     forwardedHost: params.forwardedHost,
+    host: params.host,
     protocol: params.protocol,
     requestUrl: params.requestUrl,
   });
@@ -233,6 +244,7 @@ export async function buildAuthOAuthRedirect(params: {
   }
   const redirectUri = authCallbackUrl({
     forwardedHost: params.forwardedHost,
+    host: params.host,
     protocol: params.protocol,
     provider: params.spec.id,
     requestUrl: params.requestUrl,
@@ -251,8 +263,8 @@ export async function buildAuthOAuthRedirect(params: {
   }
 
   const redis = await getRedisClient();
-  const useCloudflareSealedCookie = !redis?.isReady && isCloudflareRuntime();
-  if (!(redis?.isReady || useCloudflareSealedCookie)) {
+  const useSealedCookie = !redis?.isReady && canUseSealedCookieFallback();
+  if (!(redis?.isReady || useSealedCookie)) {
     return { ok: false, reason: "unavailable" };
   }
 
@@ -285,7 +297,7 @@ export async function buildAuthOAuthRedirect(params: {
     txnContext(params.spec.id, nonce)
   );
   const nonceCookieValue = signCookiePayload(
-    useCloudflareSealedCookie
+    useSealedCookie
       ? {
           e: encryptedTxn,
           m: params.mode,
@@ -308,7 +320,7 @@ export async function buildAuthOAuthRedirect(params: {
     return { ok: false, reason: "unavailable" };
   }
 
-  if (!useCloudflareSealedCookie && redis) {
+  if (!useSealedCookie && redis) {
     const nonceKey = `${NONCE_REDIS_PREFIX}${params.spec.id}:${nonce}`;
     const txnKey = `${TXN_REDIS_PREFIX}${params.spec.id}:${nonce}`;
     try {
@@ -432,7 +444,7 @@ export async function consumeAuthOAuthCallbackState(params: {
   let encryptedTxn: string | null = null;
   if (cookieData.v === 2) {
     if (
-      !isCloudflareRuntime() ||
+      !canUseSealedCookieFallback() ||
       typeof cookieData.e !== "string" ||
       !cookieData.e ||
       typeof cookieData.x !== "number" ||
@@ -514,8 +526,8 @@ export async function issueLinkReauthCookie(params: {
     return null;
   }
   const redis = await getRedisClient();
-  const useCloudflareSealedCookie = !redis?.isReady && isCloudflareRuntime();
-  if (!(redis?.isReady || useCloudflareSealedCookie)) {
+  const useSealedCookie = !redis?.isReady && canUseSealedCookieFallback();
+  if (!(redis?.isReady || useSealedCookie)) {
     return null;
   }
   const nonce = newRandomNonce();
@@ -526,7 +538,7 @@ export async function issueLinkReauthCookie(params: {
       p: params.provider,
       t: totpVerified,
       u: params.userId,
-      v: useCloudflareSealedCookie ? 2 : 1,
+      v: useSealedCookie ? 2 : 1,
       x: Date.now() + AUTH_OAUTH_REAUTH_TTL_S * 1000,
     },
     `auth:oauth:reauth:${params.provider}:${params.userId}`
@@ -534,7 +546,7 @@ export async function issueLinkReauthCookie(params: {
   if (!cookieValue) {
     return null;
   }
-  if (useCloudflareSealedCookie) {
+  if (useSealedCookie) {
     return cookieValue;
   }
   if (!redis) {
@@ -577,7 +589,7 @@ export async function consumeLinkReauthCookie(params: {
     return false;
   }
   if (payload.v === 2) {
-    if (!isCloudflareRuntime()) {
+    if (!canUseSealedCookieFallback()) {
       return false;
     }
     return markCloudflareNonceConsumed(

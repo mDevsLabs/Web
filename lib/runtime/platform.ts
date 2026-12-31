@@ -110,6 +110,11 @@ export function isCloudflarePreview(
  * Indique si le déploiement courant correspond à une prévisualisation ou à un
  * déploiement de branche Netlify (`deploy-preview`, `branch-deploy`, branche
  * hors `main` ou `MAI_DEPLOY_ENV=preview`).
+ *
+ * Prend en charge les variables runtime Netlify (`CONTEXT`, `BRANCH`) ainsi
+ * que leur repli inliné au build (`NEXT_PUBLIC_NETLIFY_CONTEXT`,
+ * `NEXT_PUBLIC_NETLIFY_BRANCH`) lorsque les Functions ne reçoivent pas les
+ * variables build-only.
  */
 export function isNetlifyPreview(env: EnvMap = process.env): boolean {
   if (!isNetlifyRuntime(env)) {
@@ -118,15 +123,30 @@ export function isNetlifyPreview(env: EnvMap = process.env): boolean {
   if (env.MAI_DEPLOY_ENV?.trim().toLowerCase() === "preview") {
     return true;
   }
-  const context = env.CONTEXT?.trim().toLowerCase();
+  const context = (env.CONTEXT || env.NEXT_PUBLIC_NETLIFY_CONTEXT)
+    ?.trim()
+    .toLowerCase();
   if (context === "deploy-preview" || context === "branch-deploy") {
     return true;
   }
-  const branch = env.BRANCH?.trim();
+  const branch = (env.BRANCH || env.NEXT_PUBLIC_NETLIFY_BRANCH)?.trim();
   if (branch && branch !== "main") {
     return true;
   }
   return false;
+}
+
+/**
+ * Indique si le déploiement courant correspond à une preview serverless
+ * (Cloudflare Preview ou Netlify Preview/Branch Deploy), où Redis TCP peut ne
+ * pas être provisionné et où un repli local borné / cookie scellé est autorisé.
+ */
+export function isServerlessPreview(
+  env?: EnvMap,
+  userAgent?: string | null
+): boolean {
+  const effectiveEnv = env ?? process.env;
+  return isCloudflarePreview(env, userAgent) || isNetlifyPreview(effectiveEnv);
 }
 
 /**

@@ -37,6 +37,7 @@
     "publish:code": "pnpm --dir apps/code run publish:npm",
     "quizzly:manifest": "pnpm exec tsx scripts/build-quizzly-manifest.ts",
     "quizzly:sync-db": "pnpm exec tsx scripts/sync-quizzly-curriculum-db.ts",
+    "quizzly:validate": "pnpm exec tsx scripts/validate-quizzly-curriculum.ts",
     "site:manifest": "pnpm exec tsx scripts/build-site-manifest.ts",
     "start": "next start",
     "test": "cross-env PLAYWRIGHT=True playwright test",

@@ -21,6 +21,9 @@ export function getAppUrl(reqHeaders?: Headers): string {
     return process.env.CF_PAGES_URL.replace(/\/$/, "");
   const netlifyUrl =
     process.env.DEPLOY_PRIME_URL?.trim() ||
+    process.env.NEXT_PUBLIC_NETLIFY_DEPLOY_PRIME_URL?.trim() ||
+    process.env.DEPLOY_URL?.trim() ||
+    process.env.NEXT_PUBLIC_NETLIFY_DEPLOY_URL?.trim() ||
     (isNetlifyRuntime() ? process.env.URL?.trim() : undefined);
   if (netlifyUrl) return netlifyUrl.replace(/\/$/, "");
 

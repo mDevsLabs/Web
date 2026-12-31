@@ -7,7 +7,11 @@ import {
   mcpOAuthStateContext,
   mcpOAuthTransactionContext,
 } from "@/lib/mcp/encryption";
-import { isCloudflarePreview, isNetlifyPreview } from "@/lib/runtime/platform";
+import {
+  isCloudflarePreview,
+  isNetlifyPreview,
+  isServerlessPreview,
+} from "@/lib/runtime/platform";
 import { timingSafeCompare } from "@/lib/security/timing";
 import { readEnv } from "@/lib/utils/env";
 import "server-only";
@@ -168,23 +172,52 @@ function nonceKey(nonce: string): string {
   return `oauth:state:${nonce}`;
 }
 
+const PREVIEW_OAUTH_NONCES_MAX = 2000;
+const previewOauthNonces = new Map<string, number>();
+
+function prunePreviewOauthNonces(now: number): void {
+  for (const [candidate, exp] of previewOauthNonces) {
+    if (now >= exp) {
+      previewOauthNonces.delete(candidate);
+    }
+  }
+  while (previewOauthNonces.size >= PREVIEW_OAUTH_NONCES_MAX) {
+    const oldest = previewOauthNonces.keys().next().value;
+    if (!oldest) {
+      break;
+    }
+    previewOauthNonces.delete(oldest);
+  }
+}
+
 export async function issueOauthNonce(nonce: string): Promise<boolean> {
   if (!nonce || nonce.length > 128) {
     return false;
   }
   try {
     const redis = await getRedisClient();
-    if (!redis?.isReady) {
+    if (redis?.isReady) {
+      await redis.set(nonceKey(nonce), "1", {
+        EX: Math.floor(STATE_TTL_MS / 1000),
+        NX: true,
+      });
+      return true;
+    }
+  } catch {
+    if (!isServerlessPreview()) {
       return false;
     }
-    await redis.set(nonceKey(nonce), "1", {
-      EX: Math.floor(STATE_TTL_MS / 1000),
-      NX: true,
-    });
-    return true;
-  } catch {
+  }
+  if (!isServerlessPreview()) {
     return false;
   }
+  const now = Date.now();
+  prunePreviewOauthNonces(now);
+  if (previewOauthNonces.has(nonce)) {
+    return false;
+  }
+  previewOauthNonces.set(nonce, now + STATE_TTL_MS);
+  return true;
 }
 
 /** `true` uniquement si ce nonce existait et vient d'être supprimé. */
@@ -194,13 +227,20 @@ export async function consumeOauthNonce(nonce: string): Promise<boolean> {
   }
   try {
     const redis = await getRedisClient();
-    if (!redis?.isReady) {
+    if (redis?.isReady) {
+      return (await redis.del(nonceKey(nonce))) === 1;
+    }
+  } catch {
+    if (!isServerlessPreview()) {
       return false;
     }
-    return (await redis.del(nonceKey(nonce))) === 1;
-  } catch {
+  }
+  if (!isServerlessPreview()) {
     return false;
   }
+  const exp = previewOauthNonces.get(nonce);
+  previewOauthNonces.delete(nonce);
+  return exp !== undefined && Date.now() < exp;
 }
 
 export type OAuthStatePayload = {
@@ -574,15 +614,19 @@ const TRUSTED_ORIGIN_ENV = [
   "NEXT_PUBLIC_APP_URL",
 ] as const;
 
-function trustedPreviewOrigins(): Set<string> {
-  const origins = new Set<string>();
+function trustedPreviewOrigins(): {
+  exact: Set<string>;
+  wildcardSuffixes: string[];
+} {
+  const exact = new Set<string>();
+  const wildcardSuffixes: string[] = [];
   const isVercelPreview = readEnv("VERCEL_ENV") === "preview";
   const isCfPreview = isCloudflarePreview();
   const isNfPreview = isNetlifyPreview();
   const isExplicitPreview =
     readEnv("MAI_DEPLOY_ENV")?.trim().toLowerCase() === "preview";
   if (!(isVercelPreview || isCfPreview || isNfPreview || isExplicitPreview)) {
-    return origins;
+    return { exact, wildcardSuffixes };
   }
   // Variables fournies par l'environnement de déploiement preview (non falsifiables par Host).
   const platformHosts: Array<string | undefined> = [];
@@ -592,10 +636,12 @@ function trustedPreviewOrigins(): Set<string> {
   if (isCfPreview || isExplicitPreview) {
     platformHosts.push(readEnv("CF_PAGES_URL"));
   }
-  if (isNfPreview) {
+  if (isNfPreview || isExplicitPreview) {
     platformHosts.push(
       readEnv("DEPLOY_PRIME_URL"),
+      readEnv("NEXT_PUBLIC_NETLIFY_DEPLOY_PRIME_URL"),
       readEnv("DEPLOY_URL"),
+      readEnv("NEXT_PUBLIC_NETLIFY_DEPLOY_URL"),
       readEnv("URL")
     );
   }
@@ -610,7 +656,7 @@ function trustedPreviewOrigins(): Set<string> {
     try {
       const parsed = new URL(`https://${clean}`);
       if (parsed.protocol === "https:") {
-        origins.add(parsed.origin);
+        exact.add(parsed.origin);
       }
     } catch {
       // Valeur illisible : ignorée (fail-closed).
@@ -622,16 +668,44 @@ function trustedPreviewOrigins(): Set<string> {
     if (!entry) {
       continue;
     }
+    // Motifs joker HTTPS stricts (`https://*.netlify.app`, `*.netlify.app`,
+    // `https://**.workers.dev`) : au moins 2 labels fixes après le joker afin
+    // d'empêcher tout motif trop large (`*` ou `*.com`).
+    const wildcardMatch =
+      /^(?:https:\/\/)?\*{1,2}\.([a-z0-9-]+(?:\.[a-z0-9-]+)+)\/?$/i.exec(entry);
+    if (wildcardMatch) {
+      wildcardSuffixes.push(`.${wildcardMatch[1].toLowerCase()}`);
+      continue;
+    }
     try {
-      const parsed = new URL(entry);
+      const parsed = new URL(
+        entry.includes("://") ? entry : `https://${entry}`
+      );
       if (parsed.protocol === "https:") {
-        origins.add(parsed.origin);
+        exact.add(parsed.origin);
       }
     } catch {
       // Valeur illisible : ignorée (fail-closed).
     }
   }
-  return origins;
+  return { exact, wildcardSuffixes };
+}
+
+function matchesPreviewWildcard(
+  candidate: URL,
+  wildcardSuffixes: readonly string[]
+): boolean {
+  if (candidate.protocol !== "https:" || wildcardSuffixes.length === 0) {
+    return false;
+  }
+  const hostname = candidate.hostname.trim().toLowerCase();
+  const labels = hostname.split(".").filter(Boolean);
+  if (labels.length < 3) {
+    return false;
+  }
+  return wildcardSuffixes.some(
+    (suffix) => hostname.endsWith(suffix) && hostname.length > suffix.length
+  );
 }
 
 /**
@@ -772,6 +846,7 @@ function forwardedHostCandidate(
 
 export function callbackUriFor(params: {
   forwardedHost?: string | null;
+  host?: string | null;
   protocol?: string | null;
   requestUrl: string;
 }): string | null {
@@ -791,37 +866,31 @@ export function callbackUriFor(params: {
   const isProduction = process.env.NODE_ENV === "production";
   const scheme = forwardedScheme(params.protocol) ?? url.protocol;
   const forwardedUrl = forwardedHostCandidate(params.forwardedHost, scheme);
+  const hostUrl = forwardedHostCandidate(params.host, scheme);
+  const requestHostUrl = forwardedHostCandidate(url.host, scheme) ?? url;
 
   // En Preview (Vercel, Cloudflare ou Netlify), autoriser dynamiquement
   // l'origine de la preview si elle figure dans la liste blanche serveur
-  // (`VERCEL_URL`, `VERCEL_BRANCH_URL`, `DEPLOY_PRIME_URL`, `CF_PAGES_URL` ou
-  // `MAI_OAUTH_PREVIEW_ALLOWED_ORIGINS`), afin que le cookie nonce et le
-  // callback partagent strictement la même origine sans faire confiance à Host.
+  // (`VERCEL_URL`, `VERCEL_BRANCH_URL`, `DEPLOY_PRIME_URL`, `DEPLOY_URL`,
+  // `CF_PAGES_URL` ou `MAI_OAUTH_PREVIEW_ALLOWED_ORIGINS`), afin que le cookie
+  // nonce et le callback partagent strictement la même origine sans faire
+  // confiance à un en-tête Host non vérifié.
   const previewOrigins = trustedPreviewOrigins();
-  if (
-    forwardedUrl &&
-    (previewOrigins.has(forwardedUrl.origin) ||
-      isAllowedCloudflareDynamicPreviewOrigin(forwardedUrl) ||
-      isAllowedNetlifyDynamicPreviewOrigin(forwardedUrl))
-  ) {
-    if (scheme !== "https:") {
-      throw new OAuthRedirectConfigError(
-        "Protocole de retour OAuth preview refusé : https est requis."
-      );
+  const isAllowedPreviewCandidate = (candidate: URL): boolean =>
+    previewOrigins.exact.has(candidate.origin) ||
+    matchesPreviewWildcard(candidate, previewOrigins.wildcardSuffixes) ||
+    isAllowedCloudflareDynamicPreviewOrigin(candidate) ||
+    isAllowedNetlifyDynamicPreviewOrigin(candidate);
+
+  for (const candidate of [forwardedUrl, hostUrl, requestHostUrl, url]) {
+    if (candidate && isAllowedPreviewCandidate(candidate)) {
+      if (scheme !== "https:") {
+        throw new OAuthRedirectConfigError(
+          "Protocole de retour OAuth preview refusé : https est requis."
+        );
+      }
+      return `${scheme}//${candidate.host}${pathname}`;
     }
-    return `${scheme}//${forwardedUrl.host}${pathname}`;
-  }
-  if (
-    previewOrigins.has(url.origin) ||
-    isAllowedCloudflareDynamicPreviewOrigin(url) ||
-    isAllowedNetlifyDynamicPreviewOrigin(url)
-  ) {
-    if (scheme !== "https:") {
-      throw new OAuthRedirectConfigError(
-        "Protocole de retour OAuth preview refusé : https est requis."
-      );
-    }
-    return `${scheme}//${url.host}${pathname}`;
   }
 
   const override = readEnv("MAI_OAUTH_REDIRECT_BASE_URL");
@@ -844,9 +913,10 @@ export function callbackUriFor(params: {
 
   const allowedOrigins = trustedOrigins();
   const effectiveHostUrl =
-    forwardedUrl && allowedOrigins.has(forwardedUrl.origin)
-      ? forwardedUrl
-      : url;
+    [forwardedUrl, hostUrl, requestHostUrl, url].find(
+      (candidate): candidate is URL =>
+        Boolean(candidate && allowedOrigins.has(candidate.origin))
+    ) ?? url;
   if (!allowedOrigins.has(effectiveHostUrl.origin)) {
     throw new OAuthRedirectConfigError(
       "Hôte de retour OAuth non autorisé : configurez MAI_OAUTH_REDIRECT_BASE_URL " +

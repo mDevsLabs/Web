@@ -3,7 +3,7 @@ import { createHash } from "node:crypto";
 import { getRedisClient } from "@/lib/cache/redis-client";
 import { isProductionEnvironment } from "@/lib/constants";
 import { ChatbotError } from "@/lib/errors";
-import { isCloudflarePreview } from "@/lib/runtime/platform";
+import { isServerlessPreview } from "@/lib/runtime/platform";
 
 const _MAX_MESSAGES = 10;
 const TTL_SECONDS = 60 * 60;
@@ -70,9 +70,9 @@ function productionFallbackPolicy(policy: BucketPolicy): BucketPolicy {
 }
 
 if (isProductionEnvironment && !process.env.REDIS_URL) {
-  if (isCloudflarePreview()) {
+  if (isServerlessPreview()) {
     console.warn(
-      "[ratelimit] Preview Cloudflare sans REDIS_URL : repli mémoire borné par isolat actif."
+      "[ratelimit] Preview serverless (Cloudflare/Netlify) sans REDIS_URL : repli mémoire borné par isolat actif."
     );
   } else {
     console.error(
@@ -202,7 +202,7 @@ export async function checkIpRateLimit(
   const hasRedis = !!redis?.isReady;
 
   if (!hasRedis) {
-    if (isProductionEnvironment && !isCloudflarePreview()) {
+    if (isProductionEnvironment && !isServerlessPreview()) {
       logRateLimitIncident(scope);
       throw new RateLimitUnavailableError();
     }
@@ -243,7 +243,7 @@ export async function checkIpRateLimit(
     if (error instanceof RateLimitUnavailableError) {
       throw error;
     }
-    if (isProductionEnvironment) {
+    if (isProductionEnvironment && !isServerlessPreview()) {
       logRateLimitIncident(scope);
       throw new RateLimitUnavailableError();
     }
@@ -446,7 +446,7 @@ async function checkBucket(
   }
   if (isProductionEnvironment) {
     logRateLimitIncident(options?.scope ?? "bucket");
-    if (options?.critical && !isCloudflarePreview()) {
+    if (options?.critical && !isServerlessPreview()) {
       throw new RateLimitUnavailableError();
     }
     return checkMemoryBucket(key, productionFallbackPolicy(policy), Date.now());
@@ -833,10 +833,11 @@ async function incrementBucket(
   policy: BucketPolicy
 ): Promise<{ count: number; retryAfterSeconds: number }> {
   const redis = await getRedisClient();
-  if (!redis?.isReady && isProductionEnvironment) {
+  if (!redis?.isReady && isProductionEnvironment && !isServerlessPreview()) {
     // Le code de contournement déverrouille TOUT le site : sans compteur
     // partagé, une attaque distribuée multiplierait son budget par le nombre
-    // d'instances. Fail-closed, jamais de repli mémoire.
+    // d'instances. Fail-closed en production ; repli mémoire borné toléré
+    // uniquement sur preview serverless (Cloudflare / Netlify).
     logRateLimitIncident("maintenance_bypass");
     throw new RateLimitUnavailableError();
   }
@@ -856,7 +857,7 @@ async function incrementBucket(
         retryAfterSeconds: Math.max(1, ttl),
       };
     } catch (error) {
-      if (isProductionEnvironment) {
+      if (isProductionEnvironment && !isServerlessPreview()) {
         logRateLimitIncident("maintenance_bypass");
         throw new RateLimitUnavailableError();
       }

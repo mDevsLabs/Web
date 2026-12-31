@@ -36,7 +36,7 @@ import {
 } from "@/lib/dev/preview";
 import { isDevPreviewRequestAllowed } from "@/lib/dev/preview-request";
 import { getTierChatWeeklyLimit } from "@/lib/plans/tier-limits";
-import { isCloudflareRuntime } from "@/lib/runtime/platform";
+import { isCloudflareRuntime, isNetlifyPreview } from "@/lib/runtime/platform";
 
 export { MAI_SESSION_COOKIE } from "@/lib/constants";
 
@@ -308,10 +308,13 @@ async function checkRevokedInRedis(
   token: string,
   payload?: Record<string, unknown> | null
 ): Promise<RedisRevocationStatus> {
-  // Sur Cloudflare Workers, Redis TCP est désactivé : retourner "unavailable"
-  // impose le passage par `resolveUserFromDb()` (`token_blacklist` + `users`
-  // via Neon HTTP) afin de préserver la révocation distribuée sans Redis.
-  if (isCloudflareRuntime()) {
+  // Sur Cloudflare Workers (ou preview Netlify sans Redis), retourner
+  // "unavailable" impose le passage par `resolveUserFromDb()` (`token_blacklist`
+  // + `users` via Neon HTTP) afin de préserver la révocation sans Redis.
+  if (
+    isCloudflareRuntime() ||
+    (isNetlifyPreview() && !process.env.REDIS_URL?.trim())
+  ) {
     return "unavailable";
   }
   if (!process.env.REDIS_URL?.trim()) {
@@ -358,7 +361,10 @@ async function revokeSessionInDbFallback(token: string): Promise<void> {
 }
 
 async function revokeSessionInRedis(token: string): Promise<void> {
-  if (isCloudflareRuntime()) {
+  if (
+    isCloudflareRuntime() ||
+    (isNetlifyPreview() && !process.env.REDIS_URL?.trim())
+  ) {
     await revokeSessionInDbFallback(token);
     return;
   }

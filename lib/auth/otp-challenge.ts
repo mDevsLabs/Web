@@ -10,7 +10,9 @@ import type {
 import { isAuthOAuthProviderId } from "@/lib/auth/oauth/providers";
 import { getSafeReturnTo } from "@/lib/auth/return-to";
 import { getRedisClient } from "@/lib/cache/redis-client";
+import { isProductionEnvironment } from "@/lib/constants";
 import { decrypt, encrypt, isEncryptionConfigured } from "@/lib/mcp/encryption";
+import { isServerlessPreview } from "@/lib/runtime/platform";
 
 /**
  * Jeton de challenge OTP signé à courte durée de vie.
@@ -153,6 +155,26 @@ export type VerifiedTotpChallenge = {
 };
 
 const TOTP_OAUTH_LINK_REDIS_PREFIX = "mai:totp:oauth-link:";
+const PREVIEW_PENDING_OAUTH_LINKS_MAX = 500;
+const previewPendingOAuthLinks = new Map<
+  string,
+  { encrypted: string; expiresAt: number }
+>();
+
+function prunePreviewPendingOAuthLinks(now: number): void {
+  for (const [candidate, entry] of previewPendingOAuthLinks) {
+    if (now >= entry.expiresAt) {
+      previewPendingOAuthLinks.delete(candidate);
+    }
+  }
+  while (previewPendingOAuthLinks.size >= PREVIEW_PENDING_OAUTH_LINKS_MAX) {
+    const oldest = previewPendingOAuthLinks.keys().next().value;
+    if (!oldest) {
+      break;
+    }
+    previewPendingOAuthLinks.delete(oldest);
+  }
+}
 
 function pendingOAuthLinkContext(jti: string, userId: string): string {
   return `totp:oauth-link:${jti}:${userId}`;
@@ -171,24 +193,33 @@ export async function storePendingOAuthTotpLink(params: {
   if (!isEncryptionConfigured()) {
     return false;
   }
-  const redis = await getRedisClient().catch(() => null);
-  if (!redis?.isReady) {
-    return false;
-  }
   const key = `${TOTP_OAUTH_LINK_REDIS_PREFIX}${params.jti}`;
   const encrypted = encrypt(
     JSON.stringify({ link: params.link, userId: params.userId }),
     pendingOAuthLinkContext(params.jti, params.userId)
   );
-  try {
-    const stored = await redis.set(key, encrypted, {
-      EX: TOTP_CHALLENGE_TTL_SECONDS,
-      NX: true,
-    });
-    return stored === "OK";
-  } catch {
+  const redis = await getRedisClient().catch(() => null);
+  if (redis?.isReady) {
+    try {
+      const stored = await redis.set(key, encrypted, {
+        EX: TOTP_CHALLENGE_TTL_SECONDS,
+        NX: true,
+      });
+      return stored === "OK";
+    } catch {
+      return false;
+    }
+  }
+  if (isProductionEnvironment && !isServerlessPreview()) {
     return false;
   }
+  const now = Date.now();
+  prunePreviewPendingOAuthLinks(now);
+  previewPendingOAuthLinks.set(key, {
+    encrypted,
+    expiresAt: now + TOTP_CHALLENGE_TTL_SECONDS * 1000,
+  });
+  return true;
 }
 
 /**
@@ -202,12 +233,22 @@ export async function consumePendingOAuthTotpLink(params: {
   if (!(params.jti && params.userId && isEncryptionConfigured())) {
     return null;
   }
-  const redis = await getRedisClient().catch(() => null);
-  if (!redis?.isReady) {
-    return null;
-  }
   const key = `${TOTP_OAUTH_LINK_REDIS_PREFIX}${params.jti}`;
-  const raw = await redis.getDel(key).catch(() => null);
+  const redis = await getRedisClient().catch(() => null);
+  let raw: string | null = null;
+  if (redis?.isReady) {
+    raw = await redis.getDel(key).catch(() => null);
+  } else {
+    if (isProductionEnvironment && !isServerlessPreview()) {
+      return null;
+    }
+    const entry = previewPendingOAuthLinks.get(key);
+    previewPendingOAuthLinks.delete(key);
+    if (!entry || Date.now() >= entry.expiresAt) {
+      return null;
+    }
+    raw = entry.encrypted;
+  }
   if (!raw) {
     return null;
   }

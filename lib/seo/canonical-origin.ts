@@ -62,6 +62,9 @@ export function resolveCanonicalOrigin(env: Env = process.env): string {
     vercelOrigin(env.VERCEL_URL),
     originOf(env.CF_PAGES_URL),
     originOf(env.DEPLOY_PRIME_URL),
+    originOf(env.NEXT_PUBLIC_NETLIFY_DEPLOY_PRIME_URL),
+    originOf(env.DEPLOY_URL),
+    originOf(env.NEXT_PUBLIC_NETLIFY_DEPLOY_URL),
     isNetlifyRuntime(env) ? originOf(env.URL) : null,
   ];
   for (const candidate of candidates) {

@@ -11,7 +11,9 @@ const isCloudflareTarget =
   process.env.CF_PAGES === "1";
 const isNetlifyTarget =
   process.env.NETLIFY === "true" ||
-  process.env.BUILD_TARGET?.trim().toLowerCase() === "netlify";
+  process.env.NETLIFY === "1" ||
+  process.env.BUILD_TARGET?.trim().toLowerCase() === "netlify" ||
+  process.env.NEXT_PUBLIC_DEPLOY_TARGET?.trim().toLowerCase() === "netlify";
 const deployTarget = isCloudflareTarget
   ? "cloudflare"
   : isNetlifyTarget
@@ -43,16 +45,34 @@ const proxyServerActionAllowedOrigins = (() => {
   const hosts = new Set<string>(["m-ai.fr", "*.m-ai.fr"]);
   if (isCloudflareTarget) {
     hosts.add("*.workers.dev");
+    hosts.add("**.workers.dev");
     hosts.add("*.pages.dev");
+    hosts.add("**.pages.dev");
   }
   if (isNetlifyTarget) {
     hosts.add("*.netlify.app");
+    hosts.add("**.netlify.app");
   }
   const addOriginHost = (raw?: string) => {
     if (!raw) return;
     for (const part of raw.split(",")) {
       const trimmed = part.trim();
       if (!trimmed) continue;
+      // Autoriser aussi les motifs joker d'hôtes (`*.netlify.app`,
+      // `https://*.netlify.app`) sans les faire rejeter par `new URL(...)`.
+      const withoutScheme = trimmed
+        .replace(/^https?:\/\//i, "")
+        .replace(/\/.*$/, "")
+        .toLowerCase();
+      if (
+        withoutScheme &&
+        /^(?:\*{1,2}\.)?[a-z0-9-]+(?:\.[a-z0-9-]+)+(?::\d+)?$/.test(
+          withoutScheme
+        )
+      ) {
+        hosts.add(withoutScheme);
+        continue;
+      }
       try {
         const parsed = new URL(
           trimmed.includes("://") ? trimmed : `https://${trimmed}`
@@ -379,6 +399,19 @@ const nextConfig: NextConfig = {
     NEXT_PUBLIC_BASE_PATH: basePath,
     NEXT_PUBLIC_DEPLOY_TARGET: deployTarget,
     NEXT_PUBLIC_MAI_WEB_BUILD_ID: webBuildId,
+    // Métadonnées publiques du déploiement Netlify inlinées au build : Netlify
+    // ne propage pas toujours `CONTEXT`, `BRANCH`, `DEPLOY_PRIME_URL` ni
+    // `DEPLOY_URL` dans `process.env` des Functions au runtime.
+    ...(isNetlifyTarget
+      ? {
+          NEXT_PUBLIC_NETLIFY_BRANCH: process.env.BRANCH?.trim() ?? "",
+          NEXT_PUBLIC_NETLIFY_CONTEXT:
+            process.env.CONTEXT?.trim().toLowerCase() ?? "",
+          NEXT_PUBLIC_NETLIFY_DEPLOY_PRIME_URL:
+            process.env.DEPLOY_PRIME_URL?.trim() ?? "",
+          NEXT_PUBLIC_NETLIFY_DEPLOY_URL: process.env.DEPLOY_URL?.trim() ?? "",
+        }
+      : {}),
     // Hôtes média acceptés par le rendu Vibe (voir `lib/vibe/media-url.ts`).
     NEXT_PUBLIC_VIBE_MEDIA_HOSTS: vibeMediaHosts,
   },

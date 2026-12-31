@@ -129,6 +129,7 @@ export async function GET(
   try {
     const redirectUri = authCallbackUrl({
       forwardedHost: request.headers.get("x-forwarded-host"),
+      host: request.headers.get("host"),
       protocol: request.headers.get("x-forwarded-proto"),
       provider,
       requestUrl: request.url,

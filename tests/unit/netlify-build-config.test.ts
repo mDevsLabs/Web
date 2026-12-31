@@ -13,6 +13,7 @@ import {
 import {
   isNetlifyPreview,
   isNetlifyRuntime,
+  isServerlessPreview,
   isVercelRuntime,
   resolveDeployTarget,
 } from "@/lib/runtime/platform";
@@ -31,8 +32,15 @@ const MANAGED_ENV_KEYS = [
   "MAI_DEV_PREVIEW",
   "MAI_OAUTH_PREVIEW_ALLOWED_ORIGINS",
   "MAI_OAUTH_REDIRECT_BASE_URL",
+  "MCP_ENCRYPTION_KEY",
   "NETLIFY",
+  "NEXT_PHASE",
   "NEXT_PUBLIC_DEPLOY_TARGET",
+  "NEXT_PUBLIC_NETLIFY_BRANCH",
+  "NEXT_PUBLIC_NETLIFY_CONTEXT",
+  "NEXT_PUBLIC_NETLIFY_DEPLOY_PRIME_URL",
+  "NEXT_PUBLIC_NETLIFY_DEPLOY_URL",
+  "REDIS_URL",
   "URL",
   "VERCEL",
   "VERCEL_ENV",
@@ -55,6 +63,7 @@ function restoreEnv(): void {
 
 afterEach(() => {
   vi.unstubAllEnvs();
+  vi.resetModules();
   restoreEnv();
 });
 
@@ -94,6 +103,10 @@ describe("Déploiement Netlify (build, runtime, sécurité) + préservation Verc
     expect(netlifyToml).toContain('GOMEMLIMIT = "1536MiB"');
     expect(netlifyToml).toContain('GOGC = "50"');
     expect(netlifyToml).toContain('GOMAXPROCS = "1"');
+    expect(netlifyToml).toContain("[context.deploy-preview.environment]");
+    expect(netlifyToml).toContain("[context.branch-deploy.environment]");
+    expect(netlifyToml).toContain('MAI_DEPLOY_ENV = "preview"');
+    expect(omitKeys).toContain("MAI_DEPLOY_ENV");
 
     // Vercel reste inchangé et opérationnel.
     expect(vercelJson.framework).toBe("nextjs");
@@ -120,6 +133,9 @@ describe("Déploiement Netlify (build, runtime, sécurité) + préservation Verc
       "enablePrerenderSourceMaps: !isNetlifyTarget"
     );
     expect(nextConfigRaw).toContain('"*.netlify.app"');
+    expect(nextConfigRaw).toContain('"**.netlify.app"');
+    expect(nextConfigRaw).toContain("NEXT_PUBLIC_NETLIFY_CONTEXT");
+    expect(nextConfigRaw).toContain("NEXT_PUBLIC_NETLIFY_DEPLOY_URL");
     expect(nextConfigRaw).toContain("process.env.DEPLOY_ID");
     expect(nextConfigRaw).toContain(
       "export default isCloudflareTarget || isNetlifyTarget"
@@ -178,9 +194,182 @@ describe("Déploiement Netlify (build, runtime, sécurité) + préservation Verc
     expect(
       isNetlifyPreview({ CONTEXT: "deploy-preview", NETLIFY: "true" })
     ).toBe(true);
+    expect(
+      isNetlifyPreview({
+        NEXT_PUBLIC_DEPLOY_TARGET: "netlify",
+        NEXT_PUBLIC_NETLIFY_CONTEXT: "deploy-preview",
+      })
+    ).toBe(true);
+    expect(
+      isNetlifyPreview({
+        NEXT_PUBLIC_DEPLOY_TARGET: "netlify",
+        NEXT_PUBLIC_NETLIFY_BRANCH: "canary",
+      })
+    ).toBe(true);
     expect(isNetlifyPreview({ CONTEXT: "production", NETLIFY: "true" })).toBe(
       false
     );
+    expect(
+      isServerlessPreview({
+        NEXT_PUBLIC_DEPLOY_TARGET: "netlify",
+        NEXT_PUBLIC_NETLIFY_CONTEXT: "branch-deploy",
+      })
+    ).toBe(true);
+    expect(
+      isServerlessPreview({ CONTEXT: "production", NETLIFY: "true" })
+    ).toBe(false);
+  });
+
+  it("autorise le bypass de maintenance, la connexion OAuth, les passkeys et la révocation DB sans Redis sur Netlify preview", async () => {
+    vi.stubEnv("NODE_ENV", "production");
+    vi.stubEnv("NEXT_PHASE", "");
+    vi.stubEnv("VITEST", "");
+    delete process.env.REDIS_URL;
+    process.env.NEXT_PUBLIC_DEPLOY_TARGET = "netlify";
+    process.env.NEXT_PUBLIC_NETLIFY_CONTEXT = "deploy-preview";
+    process.env.NEXT_PUBLIC_NETLIFY_DEPLOY_URL =
+      "https://6b365689c845085dc5fbbaa2--mai-officiel.netlify.app";
+    process.env.MCP_ENCRYPTION_KEY =
+      "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef";
+
+    vi.resetModules();
+    const [ratelimitMod, revocationMod, oauthStateMod, passkeyMod] =
+      await Promise.all([
+        import("@/lib/ratelimit"),
+        import("@/lib/auth/session-revocation"),
+        import("@/lib/auth/oauth/state"),
+        import("@/lib/auth/passkey/challenge-store"),
+      ]);
+    ratelimitMod.clearKeyedRateLimitsForTests();
+
+    // 1. Révocation de session : pas de crash au chargement sans Redis en preview
+    //    et bascule vers PostgreSQL (`unavailable`).
+    expect(() =>
+      revocationMod.assertProductionRevocationConfigured()
+    ).not.toThrow();
+    await expect(
+      revocationMod.checkTokenRevocationInRedis("sample-netlify-preview-token")
+    ).resolves.toBe("unavailable");
+
+    // 2. Contournement de maintenance : utilise le repli mémoire borné (plus de 503).
+    const attempt =
+      await ratelimitMod.checkMaintenanceBypassAttempt("203.0.113.88");
+    expect(attempt.allowed).toBe(true);
+    expect(attempt.ipAttempts).toBe(1);
+
+    // 3. Connexion OAuth sur permalien de déploiement Netlify preview sans Redis.
+    const built = await oauthStateMod.buildAuthOAuthRedirect({
+      forwardedHost: "6b365689c845085dc5fbbaa2--mai-officiel.netlify.app",
+      host: "6b365689c845085dc5fbbaa2--mai-officiel.netlify.app",
+      mode: "login",
+      protocol: "https",
+      requestUrl: "http://127.0.0.1:3000/api/auth/oauth/google/connect",
+      returnTo: "/",
+      spec: {
+        allowedHosts: ["accounts.google.com"],
+        authorizeUrl: "https://accounts.google.com/o/oauth2/v2/auth",
+        clientId: "test-client-id",
+        clientSecret: "test-client-secret",
+        id: "google",
+        scopes: ["openid", "email"],
+        tokenAuthMethod: "body",
+        tokenUrl: "https://oauth2.googleapis.com/token",
+        usePkce: true,
+      },
+    });
+    expect(built.ok).toBe(true);
+    if (!built.ok) {
+      return;
+    }
+    expect(built.redirectUri).toBe(
+      "https://6b365689c845085dc5fbbaa2--mai-officiel.netlify.app/api/auth/oauth/google/callback"
+    );
+    const stateParam = new URL(built.authorizeUrl).searchParams.get("state");
+    const firstConsume = await oauthStateMod.consumeAuthOAuthCallbackState({
+      provider: "google",
+      rawNonceCookie: built.nonceCookieValue,
+      rawState: stateParam,
+    });
+    expect(firstConsume.ok).toBe(true);
+    // Anti-rejeu strict sur le second passage du même nonce.
+    const replayConsume = await oauthStateMod.consumeAuthOAuthCallbackState({
+      provider: "google",
+      rawNonceCookie: built.nonceCookieValue,
+      rawState: stateParam,
+    });
+    expect(replayConsume.ok).toBe(false);
+
+    // 4. Origines autorisées avec en-tête `Host` seul derrière proxy TLS ou
+    //    joker explicite `MAI_OAUTH_PREVIEW_ALLOWED_ORIGINS`.
+    expect(
+      callbackUriFor({
+        host: "6b365689c845085dc5fbbaa2--mai-officiel.netlify.app",
+        protocol: "https",
+        requestUrl: "http://127.0.0.1:3000/api/auth/oauth/github/connect",
+      })
+    ).toBe(
+      "https://6b365689c845085dc5fbbaa2--mai-officiel.netlify.app/api/auth/oauth/github/callback"
+    );
+    process.env.MAI_OAUTH_PREVIEW_ALLOWED_ORIGINS = "https://*.netlify.app";
+    expect(
+      callbackUriFor({
+        protocol: "https",
+        requestUrl:
+          "http://preview-42--mai-officiel.netlify.app/api/auth/oauth/github/connect",
+      })
+    ).toBe(
+      "https://preview-42--mai-officiel.netlify.app/api/auth/oauth/github/callback"
+    );
+    expect(() =>
+      callbackUriFor({
+        protocol: "https",
+        requestUrl: "https://evil.example/api/auth/oauth/github/connect",
+      })
+    ).toThrow(OAuthRedirectConfigError);
+
+    // 5. Défis Passkey utilisables sans Redis en preview Netlify.
+    const createdChallenge = await passkeyMod.createPasskeyChallenge({
+      flow: "authenticate",
+      origin: "https://6b365689c845085dc5fbbaa2--mai-officiel.netlify.app",
+      rpId: "6b365689c845085dc5fbbaa2--mai-officiel.netlify.app",
+      userId: "user-netlify-1",
+    });
+    expect(createdChallenge).not.toBeNull();
+    if (createdChallenge) {
+      const consumedChallenge = await passkeyMod.consumePasskeyChallenge({
+        challengeId: createdChallenge.challengeId,
+        flow: "authenticate",
+        userId: "user-netlify-1",
+      });
+      expect(consumedChallenge?.challenge).toBe(createdChallenge.challenge);
+    }
+
+    // 6. En production Netlify (hors preview), le contournement reste fail-closed.
+    process.env.CONTEXT = "production";
+    process.env.NEXT_PUBLIC_NETLIFY_CONTEXT = "production";
+    delete process.env.BRANCH;
+    delete process.env.NEXT_PUBLIC_NETLIFY_BRANCH;
+    delete process.env.MAI_DEPLOY_ENV;
+    await expect(
+      ratelimitMod.checkMaintenanceBypassAttempt("203.0.113.89")
+    ).rejects.toBeInstanceOf(ratelimitMod.RateLimitUnavailableError);
+  });
+
+  it("désactive le déploiement Vercel dans build.yml sur toutes les branches sauf main", () => {
+    const workflow = readFileSync(
+      path.join(ROOT, ".github/workflows/build.yml"),
+      "utf8"
+    );
+    const deployMatch = workflow.match(
+      /^ {2}deploy-vercel:\n([\s\S]*?)^ {2}desktop:/m
+    );
+    expect(deployMatch).not.toBeNull();
+    const deploySection = deployMatch?.[1] ?? "";
+    const ifLine = deploySection.match(/^\s+if:\s*(.+)$/m)?.[1] ?? "";
+    expect(ifLine).toContain("github.ref == 'refs/heads/main'");
+    expect(ifLine).not.toContain("refs/heads/canary");
+    expect(ifLine).not.toContain("refs/tags/v");
+    expect(deploySection).toContain("DEPLOY_TARGET: production");
   });
 
   it("applique les gardes fail-closed et résout URLs, IP, géolocalisation et OAuth preview sur Netlify", () => {

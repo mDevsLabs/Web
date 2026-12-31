@@ -3,6 +3,7 @@ import "server-only";
 import { randomBytes } from "node:crypto";
 import { getRedisClient } from "@/lib/cache/redis-client";
 import { isProductionEnvironment } from "@/lib/constants";
+import { isServerlessPreview } from "@/lib/runtime/platform";
 
 /**
  * Stockage éphémère à usage unique des défis cryptographiques WebAuthn (5 min).
@@ -80,8 +81,9 @@ export async function createPasskeyChallenge(params: {
   }
 
   // En production, fail-closed : un défi en mémoire locale casserait en
-  // multi-instances et affaiblirait l'unicité de consommation.
-  if (isProductionEnvironment) {
+  // multi-instances et affaiblirait l'unicité de consommation. Seules les
+  // previews serverless (Cloudflare / Netlify) tolèrent ce repli borné.
+  if (isProductionEnvironment && !isServerlessPreview()) {
     return null;
   }
 
@@ -117,7 +119,7 @@ export async function consumePasskeyChallenge(params: {
       return null;
     }
   } else {
-    if (isProductionEnvironment) {
+    if (isProductionEnvironment && !isServerlessPreview()) {
       return null;
     }
     const entry = devMemoryChallenges.get(redisKey);

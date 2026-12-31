@@ -2,7 +2,7 @@ import "server-only";
 
 import { createHash } from "node:crypto";
 import { getRedisClient } from "@/lib/cache/redis-client";
-import { isCloudflareRuntime } from "@/lib/runtime/platform";
+import { isCloudflareRuntime, isNetlifyPreview } from "@/lib/runtime/platform";
 
 /**
  * Liste de révocation distribuée dans Redis pour éviter d'interroger Neon
@@ -29,10 +29,11 @@ export function assertProductionRevocationConfigured(): void {
   if (process.env.NEXT_PHASE === "phase-production-build") return;
   if (process.env.VITEST) return;
   if (process.env.REDIS_URL?.trim()) return;
-  // Sur Cloudflare Workers, le client TCP `node-redis` est désactivé : la
-  // révocation distribuée s'appuie directement sur PostgreSQL (`token_blacklist`,
-  // `users.is_blocked` et `users.token_version` via `getHttpSql()`).
-  if (isCloudflareRuntime()) return;
+  // Sur Cloudflare Workers (Redis TCP désactivé) et sur les previews Netlify
+  // (où Redis peut ne pas être provisionné), la révocation distribuée s'appuie
+  // directement sur PostgreSQL (`token_blacklist`, `users.is_blocked` et
+  // `users.token_version` via `getHttpSql()`).
+  if (isCloudflareRuntime() || isNetlifyPreview()) return;
   throw new Error(
     "[auth] REDIS_URL est obligatoire en production : sans révocation distribuée, une session révoquée reste valide sur les autres instances."
   );
@@ -194,9 +195,12 @@ export async function checkTokenRevocationInRedis(
   }
 ): Promise<RedisRevocationStatus> {
   if (!token) return "active";
-  // Sur Cloudflare Workers, Redis TCP est indisponible : ne jamais renvoyer
+  // Sur Cloudflare Workers (ou preview Netlify sans Redis), ne jamais renvoyer
   // `"active"` afin que l'appelant consulte PostgreSQL (`token_blacklist`).
-  if (isCloudflareRuntime()) {
+  if (
+    isCloudflareRuntime() ||
+    (isNetlifyPreview() && !process.env.REDIS_URL?.trim())
+  ) {
     return "unavailable";
   }
   if (!process.env.REDIS_URL?.trim()) {

@@ -57,7 +57,7 @@ jobs:
             core.setFailed('La release ' + tag + ' existe déjà. Augmentez package.json avant un nouveau build sur main.');
   changes:
     needs: [version]
-    if: ${{ !cancelled() }}
+    if: ${{ !cancelled() && github.ref == 'refs/heads/main' }}
     name: Filtrer les chemins modifiés
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -218,13 +218,12 @@ jobs:
     # `!cancelled()` + résultats explicites : un échec du job `changes` (filtre
     # des applications) ne doit pas bloquer le déploiement web. Seul un
     # « false » explicite du filtre web l'évite.
-    # Un déclenchement manuel n'est autorisé QUE sur les branches de release :
-    # sans cette borne, `workflow_dispatch` depuis une branche arbitraire (ou un
-    # tag) exécutait les migrations et le déploiement avec les secrets de
-    # production. Les push restent limités à main/canary/tags v*.
-    if: ${{ !cancelled() && needs.version.result == 'success' && needs.quality.result == 'success' && needs.changes.outputs.web != 'false' && ((github.event_name == 'workflow_dispatch' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/canary')) || (github.event_name == 'push' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/canary' || startsWith(github.ref, 'refs/tags/v')))) }}
+    # Le déploiement Vercel est désactivé sur toutes les branches hors `main`
+    # (y compris `canary` et les tags) : seule `refs/heads/main` (en `push` ou
+    # `workflow_dispatch`) construit et déploie sur Vercel.
+    if: ${{ !cancelled() && needs.version.result == 'success' && needs.quality.result == 'success' && needs.changes.outputs.web != 'false' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == 'refs/heads/main' }}
     environment:
-      name: ${{ (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v')) && 'production' || 'preview' }}
+      name: production
     runs-on: ubuntu-latest
     timeout-minutes: 45
     env:
@@ -235,7 +234,7 @@ jobs:
       # install` et les scripts de build n'ont aucun besoin de ce secret, et un
       # script tiers compromis pouvait le lire.
       VERCEL_CLI_VERSION: 64.5.0
-      DEPLOY_TARGET: ${{ (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v')) && 'production' || 'preview' }}
+      DEPLOY_TARGET: production
     steps:
       - name: Checkout du code
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
