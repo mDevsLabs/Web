@@ -1,4 +1,11 @@
-import { readFileSync } from "node:fs";
+import {
+  mkdirSync,
+  mkdtempSync,
+  readFileSync,
+  rmSync,
+  writeFileSync,
+} from "node:fs";
+import { tmpdir } from "node:os";
 import path from "node:path";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { isLocalDevFallbackAllowed } from "@/lib/auth/jwt-secret";
@@ -35,6 +42,10 @@ import {
 import { isDeployedRuntime } from "@/lib/security/cron-auth";
 import { resolveCanonicalOrigin } from "@/lib/seo/canonical-origin";
 import { getSiteContentManifest } from "@/lib/site/content-manifest";
+import {
+  isCloudflareBuildTarget,
+  maskInstantExports,
+} from "@/scripts/cloudflare-instant-mask.mjs";
 
 const MANAGED_ENV_KEYS = [
   "BUILD_TARGET",
@@ -287,6 +298,88 @@ describe("Déploiement dual Vercel + Cloudflare Workers", () => {
       expect(nextConfigRaw).toContain("useCache: true");
       expect(nextConfigRaw).toContain("allowedOrigins");
       expect(nextConfigRaw).toContain('"*.workers.dev"');
+    });
+
+    it("masque et restaure `export const instant = false` sur tous les flux de build Cloudflare (build:cf et pnpm build)", () => {
+      expect(isCloudflareBuildTarget({ BUILD_TARGET: "cloudflare" })).toBe(
+        true
+      );
+      expect(isCloudflareBuildTarget({ WORKERS_CI: "1" })).toBe(true);
+      expect(isCloudflareBuildTarget({ CF_PAGES: "1" })).toBe(true);
+      expect(isCloudflareBuildTarget({ VERCEL: "1" })).toBe(false);
+      expect(isCloudflareBuildTarget({ NETLIFY: "true" })).toBe(false);
+      expect(isCloudflareBuildTarget({})).toBe(false);
+
+      const buildNextRaw = readFileSync(
+        path.join(process.cwd(), "scripts", "build-next.mjs"),
+        "utf8"
+      );
+      const buildCfRaw = readFileSync(
+        path.join(process.cwd(), "scripts", "build-cloudflare.mjs"),
+        "utf8"
+      );
+      expect(buildNextRaw).toContain("cloudflare-instant-mask.mjs");
+      expect(buildNextRaw).toContain("isCloudflareBuildTarget");
+      expect(buildCfRaw).toContain("cloudflare-instant-mask.mjs");
+
+      const tempRoot = mkdtempSync(path.join(tmpdir(), "mai-cf-instant-"));
+      try {
+        const vibeDir = path.join(tempRoot, "app", "(chat)", "vibe");
+        const quizzlyDir = path.join(tempRoot, "app", "(quizzly)", "quizzly");
+        mkdirSync(vibeDir, { recursive: true });
+        mkdirSync(quizzlyDir, { recursive: true });
+
+        const lfFile = path.join(vibeDir, "page.tsx");
+        const crlfFile = path.join(quizzlyDir, "page.tsx");
+        const untouchedFile = path.join(quizzlyDir, "helper.ts");
+
+        const lfOriginal =
+          'import { View } from "./view";\n\nexport const instant = false;\n\nexport default function Page() { return null; }\n';
+        const crlfOriginal =
+          "export const instant = false;\r\nexport default function Page() { return null; }\r\n";
+        const untouchedOriginal = "export const value = 42;\n";
+
+        writeFileSync(lfFile, lfOriginal, "utf8");
+        writeFileSync(crlfFile, crlfOriginal, "utf8");
+        writeFileSync(untouchedFile, untouchedOriginal, "utf8");
+
+        const outer = maskInstantExports(tempRoot, {
+          label: "test-outer",
+          silent: true,
+        });
+        expect(outer.maskedCount).toBe(2);
+        expect(readFileSync(lfFile, "utf8")).toContain(
+          "// [cloudflare-build] export const instant = false;"
+        );
+        expect(readFileSync(lfFile, "utf8")).not.toMatch(
+          /^export const instant/m
+        );
+        expect(readFileSync(crlfFile, "utf8")).toBe(
+          "// [cloudflare-build] export const instant = false;\r\nexport default function Page() { return null; }\r\n"
+        );
+        expect(readFileSync(untouchedFile, "utf8")).toBe(untouchedOriginal);
+
+        // Appel imbriqué (`build-cloudflare.mjs` → `build-next.mjs`) :
+        // ne modifie rien et sa restauration ne doit pas démasquer avant l'externe.
+        const inner = maskInstantExports(tempRoot, {
+          label: "test-inner",
+          silent: true,
+        });
+        expect(inner.maskedCount).toBe(0);
+        inner.restore();
+        expect(readFileSync(lfFile, "utf8")).not.toMatch(
+          /^export const instant/m
+        );
+
+        // Restauration exacte à l'octet près (et idempotente).
+        outer.restore();
+        outer.restore();
+        expect(readFileSync(lfFile, "utf8")).toBe(lfOriginal);
+        expect(readFileSync(crlfFile, "utf8")).toBe(crlfOriginal);
+        expect(readFileSync(untouchedFile, "utf8")).toBe(untouchedOriginal);
+      } finally {
+        rmSync(tempRoot, { force: true, recursive: true });
+      }
     });
 
     it("retire channel_binding des URL Postgres pour cloudflare:sockets", () => {

@@ -9,6 +9,7 @@ const isCloudflareTarget =
   process.env.BUILD_TARGET?.trim().toLowerCase() === "cloudflare" ||
   process.env.WORKERS_CI === "1" ||
   process.env.CF_PAGES === "1";
+const isNetlifyTarget = process.env.NETLIFY === "true";
 const deployTarget = isCloudflareTarget ? "cloudflare" : "vercel";
 // Identifiant déterministe commun au bundle client et au serveur hors Vercel.
 const webBuildId =
@@ -119,7 +120,10 @@ const vibeMediaHosts = (() => {
 const buildWorkers = (() => {
   const brut = process.env.MAI_BUILD_WORKERS?.trim();
   if (!brut) {
-    return;
+    // Sur Netlify, les conteneurs exposent de nombreux vCPU pour une RAM
+    // plafonnée sans swap : borner à 2 travailleurs par défaut évite un OOM
+    // lors de la collecte des pages et du pré-rendu statique.
+    return isNetlifyTarget ? 2 : undefined;
   }
   const nombre = Number.parseInt(brut, 10);
   // Une valeur illisible ne doit pas désordonner le build : on retombe
@@ -348,6 +352,9 @@ const nextConfig: NextConfig = {
   // `experimental.useCache: true` pour les directives `"use cache"`.
   cacheComponents: !isCloudflareTarget,
   devIndicators: false,
+  // Désactiver les source maps de pré-rendu sur Netlify réduit le pic mémoire
+  // pendant `next build` sans toucher au diagnostic Vercel ou local.
+  enablePrerenderSourceMaps: !isNetlifyTarget,
   env: {
     NEXT_PUBLIC_BASE_PATH: basePath,
     NEXT_PUBLIC_DEPLOY_TARGET: deployTarget,
@@ -414,9 +421,11 @@ const nextConfig: NextConfig = {
             algorithm: "sha256" as const,
           },
         }),
-    // Aucun cache .next restauré en CI ; option locale pour les disques contraints.
+    // Aucun cache .next restauré en CI ; sur Netlify l'écriture concurrente du
+    // cache disque avec TypeScript 7 fait exploser le pic RAM du conteneur.
     turbopackFileSystemCacheForBuild:
       process.env.GITHUB_ACTIONS !== "true" &&
+      !isNetlifyTarget &&
       process.env.MAI_DISABLE_BUILD_CACHE !== "1",
     // Désactivé : provoque un panic Turbopack (inner_of_upper_lost_follower)
     // quand le cache sur disque se corrompt. À réactiver quand Next.js aura
