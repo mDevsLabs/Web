@@ -71,7 +71,23 @@ describe("Déploiement Netlify (build, runtime, sécurité) + préservation Verc
     expect(netlifyToml).toContain("[build.environment]");
     expect(netlifyToml).toContain('NEXT_PUBLIC_DEPLOY_TARGET = "netlify"');
     expect(netlifyToml).toContain("SECRETS_SCAN_OMIT_KEYS =");
-    expect(netlifyToml).toContain("S3_REGION");
+    const omitKeysMatch = netlifyToml.match(
+      /^\s*SECRETS_SCAN_OMIT_KEYS = "([^"]+)"$/m
+    );
+    expect(omitKeysMatch).not.toBeNull();
+    const omitKeys = (omitKeysMatch?.[1] ?? "").split(",");
+    expect(omitKeys).toContain("S3_REGION");
+    expect(omitKeys).toContain("S3_BUCKET_1");
+    expect(omitKeys).toContain("S3_ENDPOINT_6");
+    expect(omitKeys).toContain("S3_PUBLIC_URL_1");
+    expect(omitKeys).toContain("PGDATABASE");
+    expect(omitKeys).toContain("POSTGRES_USER");
+    // Aucun vrai secret ne doit jamais être exclu du scan Netlify.
+    for (const key of omitKeys) {
+      expect(key).not.toMatch(
+        /SECRET|PASSWORD|KEY|TOKEN|DATABASE_URL|POSTGRES_URL/
+      );
+    }
     expect(netlifyToml).toContain('MAI_DISABLE_BUILD_CACHE = "1"');
     expect(netlifyToml).toContain('MAI_BUILD_WORKERS = "2"');
     expect(netlifyToml).toContain('NODE_OPTIONS = "--max-old-space-size=4096"');
