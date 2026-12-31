@@ -1,3 +1,4 @@
+import { after } from "next/server";
 import { chatOwnerMatches } from "@/lib/agent/channel";
 import { resolveModelMaxOutput } from "@/lib/ai/models";
 import { fetchUserModels } from "@/lib/ai/models.server";
@@ -53,8 +54,6 @@ import {
 import { customPluginChatTools } from "@/lib/plugins/core/user-plugin-tools";
 import { buildDeclarativeAppAiTools } from "@/lib/tools-platform/runtime-bridge";
 import { buildPostRequestBodySchema, type PostRequestBody } from "./schema";
-
-export const maxDuration = 300;
 
 export async function POST(request: Request) {
   let requestBody: PostRequestBody | undefined;
@@ -117,7 +116,10 @@ export async function POST(request: Request) {
       isGhostMode?: boolean;
     };
 
-    // 1. Réservation atomique haute réaliste du quota hebdomadaire (BUG-02)
+    // 1. Réservation atomique du quota et contrôle anti-rafale en parallèle :
+    // économise un aller-retour réseau complet sur le chemin critique de chaque
+    // envoi. `Promise.allSettled` garantit la libération de la réservation si
+    // le rate-limit rejette.
     const requestedModelId = String((body as any).selectedChatModel ?? "");
     const estimatedReserveTokens = estimateQuotaReservationTokens({
       message: body.message,
@@ -126,18 +128,28 @@ export async function POST(request: Request) {
       prompt: body.pendingPrompt?.text ?? null,
       systemPrompt: body.customInstructions ?? null,
     });
-    quotaReservation = await reserveWeeklyTokenQuota({
-      reserveTokens: estimatedReserveTokens,
-      resetAt: auth.maiUser.resetAt,
-      tier: auth.maiUser.tier,
-      tokensUsedHint: auth.maiUser.tokensUsed,
-      userId: auth.userId,
-    });
-    if (quotaReservation.response) {
+    const [quotaOutcome, rateLimitOutcome] = await Promise.allSettled([
+      reserveWeeklyTokenQuota({
+        reserveTokens: estimatedReserveTokens,
+        resetAt: auth.maiUser.resetAt,
+        tier: auth.maiUser.tier,
+        tokensUsedHint: auth.maiUser.tokensUsed,
+        userId: auth.userId,
+      }),
+      enforceChatRateLimit(request, auth.userId),
+    ]);
+    if (quotaOutcome.status === "fulfilled") {
+      quotaReservation = quotaOutcome.value;
+    }
+    if (rateLimitOutcome.status === "rejected") {
+      throw rateLimitOutcome.reason;
+    }
+    if (quotaOutcome.status === "rejected") {
+      throw quotaOutcome.reason;
+    }
+    if (quotaReservation?.response) {
       return quotaReservation.response;
     }
-
-    await enforceChatRateLimit(request, auth.userId);
 
     // Les URL signées des pièces jointes expirent après 10 minutes. Avant tout
     // envoi au fournisseur (y compris une régénération d'un ancien message),
@@ -191,10 +203,17 @@ export async function POST(request: Request) {
     // L'ajouter à la chaîne ajouterait une écriture sur le chemin critique, et
     // la requête avale déjà ses propres erreurs.
     if (body.pendingPrompt?.commandId) {
-      void incrementCustomCommandUsage({
-        id: body.pendingPrompt.commandId,
-        userId: auth.userId,
-      });
+      const commandId = body.pendingPrompt.commandId;
+      const runIncrement = () =>
+        incrementCustomCommandUsage({
+          id: commandId,
+          userId: auth.userId,
+        });
+      try {
+        after(runIncrement);
+      } catch {
+        void runIncrement();
+      }
     }
 
     // 3. Mémoire, plugins et catalogue de modèles. Le catalogue est celui du
@@ -344,6 +363,7 @@ export async function POST(request: Request) {
       effectiveTopP,
       memoryContext: memoryCtx,
       model,
+      requestSignal: request.signal,
       prepareTools: async (dataStream) => {
         // Un modèle sans tool calling continue en texte. On n'instancie rien :
         // passer `tools` ferait refuser la requête par le fournisseur, et
@@ -461,7 +481,7 @@ export async function POST(request: Request) {
           toolsSupported: true,
         };
       },
-      quotaReservation,
+      quotaReservation: quotaReservation ?? undefined,
       reasoningEffort: resolvedReasoning.effort,
       reasoningSink,
       reasoningSupported,

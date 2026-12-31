@@ -72,8 +72,6 @@ import {
 import { type AgentRequestBody, agentRequestBodySchema } from "./schema";
 import { resolveAgentToolsForRequest } from "./tool-selection";
 
-export const maxDuration = 300;
-
 // Le client ne fait jamais autorité : l'accès, le modèle, les fichiers, les
 // outils et leurs permissions sont tous revérifiés ici, côté serveur.
 export async function POST(request: Request) {

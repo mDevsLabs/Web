@@ -26,8 +26,6 @@ import type { MusicAssistantResponsePayload } from "@/lib/music/types";
 import { refuserMutationCrossOrigin } from "@/lib/security/origine-confiance";
 import { generateUUID } from "@/lib/utils";
 
-export const maxDuration = 60;
-
 const assistantBodySchema = z.object({
   activePlaylistId: z.string().uuid().optional(),
   currentTrackId: z.string().uuid().optional(),

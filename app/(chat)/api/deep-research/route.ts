@@ -29,8 +29,6 @@ import { runDeepResearchStep } from "@/lib/research/runner";
 import { listDeepResearchJobsForUser } from "@/lib/research/store";
 import { refuserMutationCrossOrigin } from "@/lib/security/origine-confiance";
 
-export const maxDuration = 120;
-
 const createSchema = z.object({
   chatId: z.string().uuid().nullable().optional(),
   depth: z.enum(DEEP_RESEARCH_DEPTHS).default("standard"),

@@ -51,8 +51,22 @@ export async function proxy(request: NextRequest) {
       ? "Content-Security-Policy-Report-Only"
       : "Content-Security-Policy";
 
-  // Sur `/api/*` (JSON/flux, jamais HTML), inutile de générer un nonce crypto
-  // CSPRNG ni d'assembler la grande CSP HTML ou de cloner les en-têtes.
+  // Sur Vercel, `experimental.sri: { algorithm: "sha256" }` sécurise les
+  // scripts des pages publiques pré-rendues (`/site/**`, `/changelog`) par
+  // empreinte de contenu : éviter le nonce par requête et le clonage de
+  // `request.headers` sur ces routes permet au CDN Vercel de servir en
+  // `HIT`/`PRERENDER` (0 ms de Fluid Active CPU) sans réintroduire
+  // `'unsafe-inline'`. Hors Vercel (Cloudflare, dev), le nonce par requête
+  // reste appliqué.
+  const isVercelStaticSriPage =
+    process.env.VERCEL === "1" &&
+    !isApiPath &&
+    (normalizedPath === "/site" ||
+      normalizedPath.startsWith("/site/") ||
+      normalizedPath === "/changelog");
+
+  // Sur `/api/*` (JSON/flux, jamais HTML) et sur les pages vitrines SRI Vercel,
+  // inutile de générer un nonce crypto CSPRNG ni de cloner les en-têtes.
   let cachedHtmlCsp: { csp: string; nonce: string } | null = null;
   const getHtmlCsp = () => {
     if (!cachedHtmlCsp) {
@@ -78,6 +92,11 @@ export async function proxy(request: NextRequest) {
       response.headers.set(cspHeaderKey, API_CONTENT_SECURITY_POLICY);
       return response;
     }
+    if (isVercelStaticSriPage) {
+      const response = NextResponse.next();
+      response.headers.set(cspHeaderKey, buildContentSecurityPolicy());
+      return response;
+    }
     const { csp, nonce } = getHtmlCsp();
     const requestHeaders = new Headers(request.headers);
     requestHeaders.set("Content-Security-Policy", csp);
@@ -92,7 +111,11 @@ export async function proxy(request: NextRequest) {
   const withCsp = <T extends Response>(response: T): T => {
     response.headers.set(
       cspHeaderKey,
-      isApiPath ? API_CONTENT_SECURITY_POLICY : getHtmlCsp().csp
+      isApiPath
+        ? API_CONTENT_SECURITY_POLICY
+        : isVercelStaticSriPage
+          ? buildContentSecurityPolicy()
+          : getHtmlCsp().csp
     );
     return response;
   };

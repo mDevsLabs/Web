@@ -60,8 +60,6 @@ import { FICHES_SYNTHESE } from "@/lib/quizzly/synthese-data";
 import { enregistrerUsageCoach } from "@/lib/quizzly/usage";
 import { generateUUID } from "@/lib/utils";
 
-export const maxDuration = 60;
-
 const corpsSchema = z
   .object({
     attachments: coachAttachmentsSchema.optional(),

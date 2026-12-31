@@ -159,8 +159,6 @@ const imageRequestSchema = z.object({
   width: dimensionSchema,
 });
 
-export const maxDuration = 120;
-
 export async function POST(req: NextRequest) {
   try {
     // Session vérifiée obligatoire avant tout appel payé avec la clé plateforme.

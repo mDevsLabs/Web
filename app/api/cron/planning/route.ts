@@ -3,8 +3,6 @@ import { errorResponse } from "@/lib/api/error-response";
 import { runPlanningTick } from "@/lib/planning/executor";
 import { authorizeCronRequestAsync } from "@/lib/security/cron-auth";
 
-export const maxDuration = 300;
-
 async function isAuthorized(request: Request): Promise<boolean> {
   // Secret uniquement via header (jamais en query : logs/proxy/history).
   // Vérification synchrone avant tout accès base ou session.

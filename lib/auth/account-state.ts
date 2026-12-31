@@ -1,5 +1,10 @@
 import "server-only";
 
+import {
+  runtimeCacheDelete,
+  runtimeCacheGet,
+  runtimeCacheSet,
+} from "@/lib/cache/runtime-cache";
 import * as connection from "@/lib/db/queries/connection";
 import { legacyIdentityMatchEnabled } from "./legacy-identity";
 import * as sessionRevocation from "./session-revocation";
@@ -33,6 +38,10 @@ export const ACCOUNT_STATE_TTL_MS = 60_000;
 export const SESSION_TOKEN_MAX_LIFETIME_SECONDS = 7 * 24 * 60 * 60;
 
 const ACCOUNT_STATE_MAX_ENTRIES = 5000;
+const RUNTIME_CACHE_ACCOUNT_PREFIX = "auth:account-state:";
+const RUNTIME_CACHE_ACCOUNT_TTL_SECONDS = Math.ceil(
+  ACCOUNT_STATE_TTL_MS / 1000
+);
 
 export type AccountState = { blocked: boolean; tokenVersion: number };
 
@@ -48,10 +57,12 @@ function normalizeUserId(userId: string): string {
   return userId.trim().toLowerCase();
 }
 
-/** Jette l'entrée mémoire d'un compte (blocage, révocation, suppression). */
+/** Jette l'entrée mémoire et Runtime Cache d'un compte (blocage, révocation, suppression). */
 export function invalidateAccountState(userId: string): void {
   if (!userId) return;
-  stateCache.delete(normalizeUserId(userId));
+  const clean = normalizeUserId(userId);
+  stateCache.delete(clean);
+  void runtimeCacheDelete(`${RUNTIME_CACHE_ACCOUNT_PREFIX}${clean}`);
 }
 
 function writeLocalAccountStateCache(
@@ -82,6 +93,15 @@ export async function syncAccountState(
   const clean = normalizeUserId(userId || "");
   if (!clean) return;
   writeLocalAccountStateCache(clean, { state, status: "ok" });
+  void runtimeCacheSet(
+    `${RUNTIME_CACHE_ACCOUNT_PREFIX}${clean}`,
+    { state, status: "ok" },
+    {
+      name: "auth-account-state",
+      tags: ["auth-account-state"],
+      ttl: RUNTIME_CACHE_ACCOUNT_TTL_SECONDS,
+    }
+  );
   if (typeof sessionRevocation.publishAccountStateInRedis === "function") {
     await sessionRevocation.publishAccountStateInRedis(clean, state);
   }
@@ -160,19 +180,39 @@ async function readAccountState(
   userId: string,
   options?: { sqlOnly?: boolean }
 ): Promise<AccountStateLoad> {
-  if (
-    !options?.sqlOnly &&
-    typeof sessionRevocation.readAccountStateFromRedis === "function"
-  ) {
-    const redisLoad = await sessionRevocation.readAccountStateFromRedis(userId);
-    if (redisLoad.status === "ok") {
-      return { state: redisLoad.state, status: "ok" };
+  if (!options?.sqlOnly) {
+    if (typeof sessionRevocation.readAccountStateFromRedis === "function") {
+      const redisLoad =
+        await sessionRevocation.readAccountStateFromRedis(userId);
+      if (redisLoad.status === "ok") {
+        return { state: redisLoad.state, status: "ok" };
+      }
+      if (redisLoad.status === "missing") {
+        return { status: "missing" };
+      }
     }
-    if (redisLoad.status === "missing") {
-      return { status: "missing" };
+    const runtimeLoad = await runtimeCacheGet<AccountStateLoad>(
+      `${RUNTIME_CACHE_ACCOUNT_PREFIX}${userId}`
+    );
+    if (
+      runtimeLoad &&
+      (runtimeLoad.status === "ok" || runtimeLoad.status === "missing")
+    ) {
+      return runtimeLoad;
     }
   }
-  return readAccountStateFromSql(userId);
+  const sqlLoad = await readAccountStateFromSql(userId);
+  if (
+    !options?.sqlOnly &&
+    (sqlLoad.status === "ok" || sqlLoad.status === "missing")
+  ) {
+    void runtimeCacheSet(`${RUNTIME_CACHE_ACCOUNT_PREFIX}${userId}`, sqlLoad, {
+      name: "auth-account-state",
+      tags: ["auth-account-state"],
+      ttl: RUNTIME_CACHE_ACCOUNT_TTL_SECONDS,
+    });
+  }
+  return sqlLoad;
 }
 
 /** Lit l'état du compte (Redis puis cache mémoire local 60 s au plus). */

@@ -22,7 +22,7 @@
 ### Améliorations
 
 - **Sécurité et confidentialité** : renforcement de la connexion, de la double authentification, de la gestion des sessions et de la protection générale de la plateforme.
-- **Modèles et benchmarks** : harmonisation du catalogue autour de mAI-3 et mise à jour des fiches modèles et tableaux comparatifs.
+- **Modèles** : introduction des modèles promotionnels. Ces modèles arrivent dans mAI pour une période courte, une ou deux semaines puis repartent. Ils sont gratuits et consomment moins de quota.
 - **Notifications et automatisations** : fiabilisation des tâches planifiées, de la remise à zéro des quotas hebdomadaires et des notifications push sur mobile, y compris sur iOS.
 - **Documentation** : nettoyage des anciens documents devenus inutiles et réorganisation complète de la documentation en ligne pour la version 1.0.0.
 

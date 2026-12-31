@@ -37,8 +37,6 @@ import {
 import { ChatbotError } from "@/lib/errors";
 import { RateLimitUnavailableError } from "@/lib/ratelimit";
 
-export const maxDuration = 300;
-
 const MAX_CODE_CHAT_BODY_BYTES = 8 * 1024 * 1024;
 
 function findModelInCatalog(

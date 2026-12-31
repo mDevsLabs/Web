@@ -46,21 +46,26 @@ export function generateCspNonce(): string {
   return randomBytes(16).toString("base64");
 }
 
-export function buildContentSecurityPolicy({
-  allowCommunityAppFrames = false,
-  nonce,
-  isDev = process.env.NODE_ENV === "development",
-}: {
-  allowCommunityAppFrames?: boolean;
-  nonce?: string;
-  isDev?: boolean;
-} = {}): string {
+const NONCE_PLACEHOLDER = "__MAI_CSP_NONCE__";
+const cspTemplateCache = new Map<string, string>();
+
+function buildCspTemplate(params: {
+  allowCommunityAppFrames: boolean;
+  includeNonce: boolean;
+  isDev: boolean;
+}): string {
+  const cacheKey = `${params.allowCommunityAppFrames ? 1 : 0}:${params.isDev ? 1 : 0}:${params.includeNonce ? 1 : 0}`;
+  const cached = cspTemplateCache.get(cacheKey);
+  if (cached !== undefined) {
+    return cached;
+  }
+
   // Fichiers cloud et avatars servis directement depuis le stockage S3/R2.
   const storageHosts = STORAGE_HOSTS.map((host) => `https://${host}`);
 
   const scriptSrc = [
     "'self'",
-    ...(nonce ? [`'nonce-${nonce}'`] : []),
+    ...(params.includeNonce ? [`'nonce-${NONCE_PLACEHOLDER}'`] : []),
     REACT_STREAMING_SHELL_TIMER_HASH,
     // Pyodide charge son binaire WebAssembly. N'autorise QUE la compilation
     // Wasm, pas `eval` sur du JavaScript.
@@ -68,7 +73,7 @@ export function buildContentSecurityPolicy({
     // Distribution Pyodide uniquement (worker Python). Le chemin restreint
     // évite d'ouvrir tout le CDN aux scripts de la page.
     PYODIDE_ORIGIN_PATH,
-    ...(isDev ? ["'unsafe-eval'"] : []),
+    ...(params.isDev ? ["'unsafe-eval'"] : []),
   ];
 
   const directives: Record<string, string[]> = {
@@ -78,7 +83,7 @@ export function buildContentSecurityPolicy({
       // Pyodide télécharge ses paquets (index, wheel) depuis ce CDN.
       "https://cdn.jsdelivr.net",
       "https://kroki.io",
-      ...(isDev ? ["ws:", "wss:", "http://localhost:*"] : []),
+      ...(params.isDev ? ["ws:", "wss:", "http://localhost:*"] : []),
     ],
     "default-src": ["'self'"],
     "font-src": ["'self'", "data:"],
@@ -96,7 +101,7 @@ export function buildContentSecurityPolicy({
       "blob:",
       // Interfaces isolées des Applications de la communauté mAI Tools (uniquement
       // sur `/tools/**`, toujours HTTPS + `<iframe sandbox>` + consentement).
-      ...(allowCommunityAppFrames ? ["https:"] : []),
+      ...(params.allowCommunityAppFrames ? ["https:"] : []),
       "https://*.public.blob.vercel-storage.com",
       // Les vidéos de présentation des modèles et la carte d'actualité mAI-2
       // sont des embeds YouTube : sans ces origines, l'iframe resterait blanche.
@@ -128,7 +133,26 @@ export function buildContentSecurityPolicy({
     "worker-src": ["'self'", "blob:"],
   };
 
-  return Object.entries(directives)
+  const rendered = Object.entries(directives)
     .map(([directive, values]) => `${directive} ${values.join(" ")}`)
     .join("; ");
+  cspTemplateCache.set(cacheKey, rendered);
+  return rendered;
+}
+
+export function buildContentSecurityPolicy({
+  allowCommunityAppFrames = false,
+  nonce,
+  isDev = process.env.NODE_ENV === "development",
+}: {
+  allowCommunityAppFrames?: boolean;
+  nonce?: string;
+  isDev?: boolean;
+} = {}): string {
+  const template = buildCspTemplate({
+    allowCommunityAppFrames,
+    includeNonce: Boolean(nonce),
+    isDev,
+  });
+  return nonce ? template.replace(NONCE_PLACEHOLDER, nonce) : template;
 }

@@ -40,8 +40,6 @@ import { recordPageTokenUsage } from "@/lib/pages/usage";
 import { buildPageSystemPrompt } from "@/lib/prompts/pages";
 import { generateUUID } from "@/lib/utils";
 
-export const maxDuration = 60;
-
 type Params = { params: Promise<{ id: string }> };
 
 const messageSchema = z.object({

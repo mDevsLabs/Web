@@ -29,8 +29,6 @@ import { errorResponse } from "@/lib/api/error-response";
 import { authorizeCronRequestAsync } from "@/lib/security/cron-auth";
 import { vibeSql } from "@/lib/vibe/server/db";
 
-export const maxDuration = 60;
-
 async function isAuthorized(request: Request): Promise<boolean> {
   // Fail-closed dans tout environnement déployé (voir
   // `lib/security/cron-auth.ts`), pas seulement en production.

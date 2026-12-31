@@ -71,23 +71,30 @@ describe("Déport Fluid CPU → PostgreSQL & CDN — contrats structurels", () =
     ).toBe(true);
   });
 
-  it("active Fluid Compute et supportsCancellation sur les routes de lecture/stream dans vercel.json", () => {
+  it("active Fluid Compute et supportsCancellation uniquement sur les routes de streaming dans la limite Hobby (≤ 12 fonctions)", () => {
     const config = JSON.parse(readRepo("vercel.json")) as {
       fluid?: boolean;
       functions?: Record<string, { supportsCancellation?: boolean }>;
     };
     expect(config.fluid).toBe(true);
+    const fnEntries = Object.keys(config.functions ?? {});
+    expect(fnEntries.length).toBeLessThanOrEqual(8);
     expect(
       config.functions?.["app/(chat)/api/chat/route.ts"]?.supportsCancellation
-    ).toBe(true);
-    expect(
-      config.functions?.["app/(chat)/api/recherche/route.ts"]
-        ?.supportsCancellation
     ).toBe(true);
     expect(
       config.functions?.["app/(chat)/api/vibe/[...path]/route.ts"]
         ?.supportsCancellation
     ).toBe(true);
+    // Les routes courtes/mutantes sans propagation de signal ne fragmentent
+    // plus les bundles serverless Vercel.
+    expect(
+      config.functions?.["app/(chat)/api/recherche/route.ts"]
+    ).toBeUndefined();
+    expect(config.functions?.["app/(chat)/api/stats/route.ts"]).toBeUndefined();
+    expect(
+      config.functions?.["app/(chat)/api/notifications/route.ts"]
+    ).toBeUndefined();
   });
 });
 
@@ -130,7 +137,7 @@ describe("Proxy allégé — CSP statique sur /api/* et zéro fetch externe sur 
     process.env = { ...savedEnv };
   });
 
-  it("applique une CSP minimale sans nonce sur /api/* et un nonce complet sur les pages HTML", async () => {
+  it("applique une CSP minimale sans nonce sur /api/*, un nonce hors Vercel et une CSP SRI statique sur /site en prod Vercel", async () => {
     const { proxy } = await import("@/proxy");
 
     const apiRes = await proxy(
@@ -140,9 +147,27 @@ describe("Proxy allégé — CSP statique sur /api/* et zéro fetch externe sur 
       "default-src 'none'; frame-ancestors 'none'"
     );
 
+    delete process.env.VERCEL;
     const pageRes = await proxy(new NextRequest("https://example.com/site"));
     const pageCsp = pageRes.headers.get("Content-Security-Policy") ?? "";
     expect(pageCsp).toContain("'nonce-");
     expect(fetchSpy).not.toHaveBeenCalled();
+
+    process.env.VERCEL = "1";
+    const vercelSiteRes = await proxy(
+      new NextRequest("https://example.com/site")
+    );
+    const vercelSiteCsp =
+      vercelSiteRes.headers.get("Content-Security-Policy") ?? "";
+    // Seule la directive `script-src` exclut `'unsafe-inline'` (`style-src` le
+    // conserve volontairement pour les styles inline de Next et Tailwind).
+    const scriptSrc = vercelSiteCsp
+      .split(";")
+      .map((part) => part.trim())
+      .find((part) => part.startsWith("script-src "));
+    expect(vercelSiteCsp).not.toContain("'nonce-");
+    expect(scriptSrc).toBeDefined();
+    expect(scriptSrc).not.toContain("'unsafe-inline'");
+    expect(scriptSrc).toContain("script-src 'self'");
   });
 });

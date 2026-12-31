@@ -8,8 +8,6 @@ import {
 import { syncExternalMaintenanceToStore } from "@/lib/maintenance/maintenance-service";
 import { authorizeCronRequestAsync } from "@/lib/security/cron-auth";
 
-export const maxDuration = 300;
-
 /**
  * Orchestrateur CRON horaire unifié (`/api/cron/hourly`).
  *

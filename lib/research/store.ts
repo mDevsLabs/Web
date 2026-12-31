@@ -1,6 +1,6 @@
 import "server-only";
 
-import { and, asc, desc, eq } from "drizzle-orm";
+import { and, asc, desc, eq, sql } from "drizzle-orm";
 import { dbReady } from "@/lib/db/queries/connection";
 import {
   deepResearchAngle,
@@ -9,6 +9,73 @@ import {
   deepResearchSource,
 } from "@/lib/db/schema";
 import type { DeepResearchJobDTO } from "./types";
+
+/**
+ * Empreinte légère de progression d'une recherche approfondie en une seule
+ * requête SQL : évite au flux SSE de charger et sérialiser les 4 tables
+ * complètes (sources, snippets, événements) tant qu'aucune donnée n'a changé.
+ */
+export async function getDeepResearchJobChangeStamp(params: {
+  jobId: string;
+  userId: string;
+}): Promise<{ stamp: string; status: string } | null> {
+  const db = await dbReady();
+  const [row] = await db
+    .select({
+      anglesDigest: sql<string>`COALESCE((
+        SELECT string_agg(a.status || ':' || a.round::text, ',' ORDER BY a.position)
+        FROM "DeepResearchAngle" a
+        WHERE a."jobId" = ${deepResearchJob.id} AND a."userId" = ${deepResearchJob.userId}
+      ), '')`,
+      documentId: deepResearchJob.documentId,
+      eventsCount: sql<number>`(
+        SELECT COUNT(*)::int
+        FROM "DeepResearchPlanEvent" e
+        WHERE e."jobId" = ${deepResearchJob.id} AND e."userId" = ${deepResearchJob.userId}
+      )`,
+      lastEventAt: sql<string>`COALESCE((
+        SELECT MAX(e."createdAt")::text
+        FROM "DeepResearchPlanEvent" e
+        WHERE e."jobId" = ${deepResearchJob.id} AND e."userId" = ${deepResearchJob.userId}
+      ), '')`,
+      planVersion: deepResearchJob.planVersion,
+      progress: deepResearchJob.progress,
+      sourcesCount: sql<number>`(
+        SELECT COUNT(*)::int
+        FROM "DeepResearchSource" s
+        WHERE s."jobId" = ${deepResearchJob.id} AND s."userId" = ${deepResearchJob.userId}
+      )`,
+      status: deepResearchJob.status,
+      updatedAt: deepResearchJob.updatedAt,
+    })
+    .from(deepResearchJob)
+    .where(
+      and(
+        eq(deepResearchJob.id, params.jobId),
+        eq(deepResearchJob.userId, params.userId)
+      )
+    )
+    .limit(1);
+
+  if (!row) {
+    return null;
+  }
+
+  return {
+    stamp: [
+      row.status,
+      row.updatedAt.toISOString(),
+      row.planVersion,
+      row.progress,
+      row.documentId ?? "",
+      row.anglesDigest,
+      row.eventsCount,
+      row.lastEventAt,
+      row.sourcesCount,
+    ].join("|"),
+    status: row.status,
+  };
+}
 
 export async function getDeepResearchJobDTO(params: {
   jobId: string;

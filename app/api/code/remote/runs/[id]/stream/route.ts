@@ -6,7 +6,6 @@ import { openSignedDeviceEventStream } from "@/lib/code/remote-relay";
 import { dbReady } from "@/lib/db/queries/connection";
 import { chat } from "@/lib/db/schema";
 
-export const maxDuration = 60;
 // Rotation préventive avant le délai maximal HTTP afin de permettre une
 // reconnexion transparente côté navigateur avec `Last-Event-ID`.
 const STREAM_ROTATE_MS = 52_000;

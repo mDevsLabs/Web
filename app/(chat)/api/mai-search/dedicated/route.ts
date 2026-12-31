@@ -17,8 +17,6 @@ import {
   resolveMaiSearchResultCount,
 } from "@/lib/search/sources";
 
-export const maxDuration = 15;
-
 // Rafraîchissement d'UNE catégorie dédiée.
 //
 // La recherche initiale renvoie déjà les résultats par défaut de GitHub et

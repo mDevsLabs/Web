@@ -10,21 +10,25 @@ const ROOT = process.cwd();
 const readRepo = (rel: string) => fs.readFileSync(path.join(ROOT, rel), "utf8");
 
 describe("Optimisations Fluid CPU Vercel", () => {
-  it("active supportsCancellation sur les routes de streaming et d'exécution longue", () => {
+  it("active supportsCancellation uniquement sur les routes streaming/longues avec propagation du signal (plafond Hobby ≤ 12)", () => {
     const config = JSON.parse(readRepo("vercel.json")) as {
       fluid?: boolean;
       functions?: Record<string, { supportsCancellation?: boolean }>;
     };
     expect(config.fluid).toBe(true);
-    for (const routePath of [
+    const expectedStreamingRoutes = [
       "app/(chat)/api/agent/route.ts",
-      "app/(chat)/api/chat/[id]/stream/route.ts",
       "app/(chat)/api/chat/route.ts",
       "app/(chat)/api/deep-research/[id]/stream/route.ts",
       "app/(chat)/api/mai-search/summary/route.ts",
       "app/(chat)/api/site/assistant/route.ts",
+      "app/(chat)/api/vibe/[...path]/route.ts",
       "app/api/code/remote/runs/[id]/stream/route.ts",
-    ]) {
+    ];
+    expect(Object.keys(config.functions ?? {}).sort()).toEqual(
+      [...expectedStreamingRoutes].sort()
+    );
+    for (const routePath of expectedStreamingRoutes) {
       expect(
         config.functions?.[routePath]?.supportsCancellation,
         routePath
@@ -32,14 +36,85 @@ describe("Optimisations Fluid CPU Vercel", () => {
     }
   });
 
-  it("propage l'annulation client et utilise un repli progressif sur les flux SSE", () => {
+  it("n'exporte plus de maxDuration divergents qui fragmentent les fonctions serverless Hobby", () => {
+    const walkRoutes = (dir: string): string[] => {
+      const results: string[] = [];
+      for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+        const full = path.join(dir, entry.name);
+        if (entry.isDirectory()) {
+          results.push(...walkRoutes(full));
+        } else if (entry.name === "route.ts" || entry.name === "route.tsx") {
+          results.push(full);
+        }
+      }
+      return results;
+    };
+
+    const offending = walkRoutes(path.join(ROOT, "app")).filter((file) =>
+      /export\s+const\s+maxDuration\s*=/.test(fs.readFileSync(file, "utf8"))
+    );
+    expect(offending).toEqual([]);
+  });
+
+  it("exclut les dossiers précompilés (music, quizzly/curriculum, content) des traces Vercel", () => {
+    const nextConfig = readRepo("next.config.ts");
+    const globalExcludesBlock =
+      nextConfig.match(/"\/\*":\s*\[[\s\S]*?\.\.\.\(isCloudflareTarget/)?.[0] ??
+      "";
+    expect(globalExcludesBlock).toContain('"./public/music/**"');
+    expect(globalExcludesBlock).toContain('"./lib/quizzly/curriculum/**"');
+    expect(globalExcludesBlock).toContain('"./lib/content/**"');
+  });
+
+  it("propage request.signal sur Chat et Vibe, utilise after() et mémoïse le schéma Zod Chat par forfait", async () => {
+    const chatRoute = readRepo("app/(chat)/api/chat/route.ts");
+    expect(chatRoute).toContain("requestSignal: request.signal");
+    expect(chatRoute).toContain("after(");
+
+    const chatStream = readRepo("lib/chat/stream.ts");
+    expect(chatStream).toContain("requestSignal");
+    expect(chatStream).toContain("after(");
+
+    const vibeRoute = readRepo("app/(chat)/api/vibe/[...path]/route.ts");
+    expect(vibeRoute).toContain("signal: request.signal");
+
+    const notificationsRoute = readRepo(
+      "app/(chat)/api/notifications/route.ts"
+    );
+    expect(notificationsRoute).toContain("after(");
+
+    const { buildPostRequestBodySchema } = await import(
+      "@/app/(chat)/api/chat/schema"
+    );
+    expect(buildPostRequestBodySchema("free")).toBe(
+      buildPostRequestBodySchema("gratuit")
+    );
+    expect(buildPostRequestBodySchema("pro")).toBe(
+      buildPostRequestBodySchema("Pro")
+    );
+    expect(buildPostRequestBodySchema("free")).not.toBe(
+      buildPostRequestBodySchema("pro")
+    );
+  });
+
+  it("propage l'annulation client, vérifie une empreinte légère Deep Research et unifie la boucle SSE Vibe", () => {
     const deepResearch = readRepo(
       "app/(chat)/api/deep-research/[id]/stream/route.ts"
     );
     expect(deepResearch).toContain("POLL_DELAYS_MS");
     expect(deepResearch).toContain("sleepWithAbort");
+    expect(deepResearch).toContain("getDeepResearchJobChangeStamp");
     expect(deepResearch).toContain("cancel()");
     expect(deepResearch).not.toContain("setTimeout(resolve, 800)");
+
+    const deepResearchCard = readRepo(
+      "components/research/deep-research-chat-card.tsx"
+    );
+    expect(deepResearchCard).toContain("sseConnected");
+
+    const vibeRealtime = readRepo("lib/vibe/server/api/backend/realtime.ts");
+    expect(vibeRealtime).toContain("sleepInterruptible");
+    expect(vibeRealtime).toContain("SELECT vibe_realtime_poll(");
 
     const summary = readRepo("app/(chat)/api/mai-search/summary/route.ts");
     expect(summary).toContain("streamOptions.abortSignal = streamAbort.signal");

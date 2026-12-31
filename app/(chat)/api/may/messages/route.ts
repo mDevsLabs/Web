@@ -5,8 +5,6 @@ import { requireMayAccess } from "@/lib/may/access";
 import { streamMayTurn } from "@/lib/may/runtime";
 import { getMayChat, listMayMessagesPaginated } from "@/lib/may/thread";
 
-export const maxDuration = 120;
-
 const safeHttpUrlSchema = z
   .string()
   .url()

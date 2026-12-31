@@ -1,8 +1,9 @@
 import { requireUser, unauthorizedResponse } from "@/lib/auth/require-user";
 import { buildDeepResearchStreamSignature } from "@/lib/research/live-activity";
-import { getDeepResearchJobDTO } from "@/lib/research/store";
-
-export const maxDuration = 60;
+import {
+  getDeepResearchJobChangeStamp,
+  getDeepResearchJobDTO,
+} from "@/lib/research/store";
 
 // Repli progressif (Fluid CPU) : réactif lorsqu'un changement survient,
 // puis espacé jusqu'à 5 s quand la tâche progresse en silence.
@@ -50,6 +51,7 @@ export async function GET(
       streamAbort.abort();
     },
     async start(controller) {
+      let lastStamp = "";
       let lastSignature = "";
       let idleStep = 0;
       const send = (chunk: string) => {
@@ -67,6 +69,28 @@ export async function GET(
 
       try {
         while (!streamAbort.signal.aborted && Date.now() - startedAt < 45_000) {
+          const change = await getDeepResearchJobChangeStamp({
+            jobId: id,
+            userId: session.userId,
+          });
+          if (streamAbort.signal.aborted) {
+            break;
+          }
+          if (!change) {
+            send(`data: ${JSON.stringify({ error: "not_found" })}\n\n`);
+            break;
+          }
+
+          if (change.stamp === lastStamp) {
+            idleStep = Math.min(idleStep + 1, POLL_DELAYS_MS.length - 1);
+            if (terminal.has(change.status)) {
+              break;
+            }
+            await sleepWithAbort(POLL_DELAYS_MS[idleStep], streamAbort.signal);
+            continue;
+          }
+
+          lastStamp = change.stamp;
           const job = await getDeepResearchJobDTO({
             jobId: id,
             userId: session.userId,

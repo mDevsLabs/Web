@@ -20,8 +20,6 @@ import { getMayChat } from "@/lib/may/thread";
 import { normalizeTierKey } from "@/lib/plans/tier-limits";
 import { authorizeCronRequestAsync } from "@/lib/security/cron-auth";
 
-export const maxDuration = 120;
-
 /**
  * Tick événementiel May (`/api/cron/may`) déclenché par QStash ou à la demande.
  *

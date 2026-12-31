@@ -523,11 +523,11 @@ const nextConfig: NextConfig = {
   // Poids des fonctions Vercel. Le traceur suit les lectures dynamiques
   // (`path.join(process.cwd(), …)`) jusqu'à des dossiers entiers. Aucune route
   // ne lit `docs/` racine, les applications natives ni les tests à l'exécution.
-  // Les clés sont comparées en « contient » par Next (collect-build-traces.js) :
-  // `/*` vise toutes les routes, `/api/code/**` celles du pont CLI (sans
-  // assets publics ni curriculum), `/site` toutes celles du Site (pages et
-  // `/api/site/**`). Le curriculum reste tracé pour les routes Quizzly, seules
-  // à le lire (lib/quizzly/load.ts).
+  // Les contenus Site, le catalogue Music et le curriculum Quizzly sont déjà
+  // précompilés en manifestes au build ou lus depuis PostgreSQL : exclure
+  // `./lib/content/**`, `./lib/quizzly/curriculum/**` (72 Mo) et
+  // `./public/music/**` (141 Mo) réduit drastiquement les cold starts et évite
+  // l'éclatement des fonctions Vercel au-delà du plafond Hobby (12 fonctions).
   outputFileTracingExcludes: {
     "/*": [
       "./.freebuff/**",
@@ -537,16 +537,16 @@ const nextConfig: NextConfig = {
       "./apps/mobile/**",
       "./apps/vibe/**",
       "./docs/**",
+      "./lib/content/**",
+      "./lib/quizzly/curriculum/**",
+      "./public/music/**",
       "./tests/**",
       "./tools/mai-rename/**",
-      // Sur Cloudflare Workers, alléger au maximum le graphe serveur :
-      // le contenu Site est précompilé en manifeste, Quizzly lit PostgreSQL,
-      // et les modules natifs/disque (sharp, pdfkit, nodemailer) sont exclus.
+      // Sur Cloudflare Workers, exclure également les modules natifs/disque
+      // (sharp, pdfkit, nodemailer, otel, redis) afin de rester largement sous
+      // le plafond d'upload Worker.
       ...(isCloudflareTarget
         ? [
-            "./lib/content/**",
-            "./lib/quizzly/curriculum/**",
-            "./public/music/**",
             "./node_modules/@ai-sdk/otel/**",
             "./node_modules/@img/**",
             "./node_modules/@redis/**",
@@ -565,14 +565,12 @@ const nextConfig: NextConfig = {
       "./public/**",
       "./scripts/**",
     ],
-    "/site": ["./lib/quizzly/curriculum/**"],
   },
-  // Les pages du Site lisent leur contenu sur le système de fichiers à
-  // l'exécution : les actualités (lib/site/news.ts), les fiches modèles
-  // (lib/site/models.ts) et les journaux de version (lib/site/changelog.ts).
-  // Sans ces entrées, un build tracé (standalone) les oublierait et les
-  // pages seraient vides. Sur Cloudflare Workers, le contenu provient du
-  // manifeste précompilé (`lib/site/content-manifest.generated.json`).
+  // Les actualités, la documentation, les fiches modèles et les changelogs
+  // sont précompilés au build dans `lib/site/content-manifest.generated.mjs`
+  // (inclus directement dans le bundle JS) : inutile de tracer `lib/content/`
+  // ni `CHANGELOG.md` sur chaque route Vercel. Seul le démon navigateur de
+  // repli reste tracé pour les routes May Computer hors Cloudflare.
   // Les clés sont triées : Biome l'exige.
   outputFileTracingIncludes: isCloudflareTarget
     ? {}
@@ -584,20 +582,6 @@ const nextConfig: NextConfig = {
           "./scripts/may-computer/browser-daemon.mjs",
         ],
         "/api/may/computer/live": ["./scripts/may-computer/browser-daemon.mjs"],
-        "/api/site/search": ["./lib/content/**/*"],
-        "/changelog": ["./CHANGELOG.md"],
-        "/site": ["./lib/content/site/news/**"],
-        "/site/changelog": ["./lib/content/site/*/changelog/CHANGELOG.md"],
-        "/site/changelog/mai": ["./lib/content/site/*/changelog/CHANGELOG.md"],
-        "/site/changelog/msearch": [
-          "./lib/content/site/*/changelog/CHANGELOG.md",
-        ],
-        "/site/docs": ["./lib/content/documentation/**/*"],
-        // Fiches des modèles (lib/site/models.ts), lues à l'exécution.
-        "/site/models": ["./lib/content/site/*/README.md"],
-        "/site/models/[id]": ["./lib/content/site/*/README.md"],
-        "/site/news": ["./lib/content/site/news/**"],
-        "/site/news/[slug]": ["./lib/content/site/news/**"],
       },
   partialPrefetching: !isCloudflareTarget,
   poweredByHeader: false,

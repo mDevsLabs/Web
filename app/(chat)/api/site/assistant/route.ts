@@ -23,8 +23,6 @@ import {
 } from "@/lib/site/assistant-context";
 import { getSupportStatus } from "@/lib/site/support-status";
 
-export const maxDuration = 60;
-
 /**
  * mAI Assistant public sur `/site`.
  *

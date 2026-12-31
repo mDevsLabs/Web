@@ -42,12 +42,22 @@ export function DeepResearchChatCard({
   jobId: string;
 }) {
   const { mutate: globalMutate } = useSWRConfig();
+  const [sseConnected, setSseConnected] = useState(false);
   const { data, mutate } = useSWR<{ job: DeepResearchJobDTO }>(
     `/api/deep-research/${jobId}`,
     fetcher,
     {
-      refreshInterval: (latest) =>
-        latest?.job && !ACTIVE_STATUSES.has(latest.job.status) ? 0 : 4000,
+      // Tant que le flux SSE pousse les mises à jour en direct, couper la
+      // scrutation SWR redondante (repli toutes les 12 s uniquement si SSE
+      // est déconnecté pendant un job actif).
+      refreshInterval: (latest) => {
+        if (sseConnected) {
+          return 0;
+        }
+        return latest?.job && !ACTIVE_STATUSES.has(latest.job.status)
+          ? 0
+          : 12_000;
+      },
     }
   );
   const [newAngleTitle, setNewAngleTitle] = useState("");
@@ -114,10 +124,17 @@ export function DeepResearchChatCard({
       }
       const es = new EventSource(`/api/deep-research/${jobId}/stream`);
       currentSource = es;
+      es.onopen = () => {
+        if (!disposed) {
+          setSseConnected(true);
+        }
+      };
       es.onmessage = (ev) => {
         attempt = 0;
+        setSseConnected(true);
         if (ev.data === "[DONE]") {
           es.close();
+          setSseConnected(false);
           disposed = true;
           void mutate();
           return;
@@ -128,6 +145,7 @@ export function DeepResearchChatCard({
             void mutate({ job: parsed.job }, { revalidate: false });
             if (!ACTIVE_STATUSES.has(parsed.job.status)) {
               disposed = true;
+              setSseConnected(false);
               es.close();
             }
           }
@@ -136,6 +154,7 @@ export function DeepResearchChatCard({
         }
       };
       es.onerror = () => {
+        setSseConnected(false);
         es.close();
         scheduleReconnect();
       };
@@ -145,6 +164,7 @@ export function DeepResearchChatCard({
 
     return () => {
       disposed = true;
+      setSseConnected(false);
       if (reconnectTimer) {
         clearTimeout(reconnectTimer);
       }

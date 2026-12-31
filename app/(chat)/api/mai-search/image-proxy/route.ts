@@ -5,8 +5,6 @@ import { sniffImageType } from "@/lib/search/image-sniff";
 import { isAllowedImageHost } from "@/lib/security/image-hosts";
 import { safeFetchBuffer } from "@/lib/web/safe-fetch";
 
-export const maxDuration = 15;
-
 // Plafond volontairement modeste : une vignette de résultat de recherche n'a
 // aucune raison de peser davantage.
 const MAX_IMAGE_BYTES = 5_000_000;

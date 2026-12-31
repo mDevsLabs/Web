@@ -6,9 +6,6 @@
     "app/(chat)/api/agent/route.ts": {
       "supportsCancellation": true
     },
-    "app/(chat)/api/chat/[id]/stream/route.ts": {
-      "supportsCancellation": true
-    },
     "app/(chat)/api/chat/route.ts": {
       "supportsCancellation": true
     },
@@ -18,19 +15,7 @@
     "app/(chat)/api/mai-search/summary/route.ts": {
       "supportsCancellation": true
     },
-    "app/(chat)/api/notifications/route.ts": {
-      "supportsCancellation": true
-    },
-    "app/(chat)/api/recherche/route.ts": {
-      "supportsCancellation": true
-    },
-    "app/(chat)/api/search/route.ts": {
-      "supportsCancellation": true
-    },
     "app/(chat)/api/site/assistant/route.ts": {
-      "supportsCancellation": true
-    },
-    "app/(chat)/api/stats/route.ts": {
       "supportsCancellation": true
     },
     "app/(chat)/api/vibe/[...path]/route.ts": {

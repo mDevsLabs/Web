@@ -42,7 +42,6 @@ import {
   replicateVibeNotifications,
 } from "@/lib/notifications/replication";
 import { authorizeCronRequestAsync } from "@/lib/security/cron-auth";
-export const maxDuration = 120;
 
 /**
  * Cause d'échec journalisable : jamais l'e-mail ni l'identifiant du compte,

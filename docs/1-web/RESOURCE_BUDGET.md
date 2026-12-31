@@ -24,13 +24,17 @@ d'exécution, les requêtes redondantes et l'empreinte mémoire de mAI Web.
   production ; toute évolution de schéma passe par une migration versionnée.
 - **Télémétrie opt-in** : la télémétrie détaillée reste désactivée par défaut
   (`OTEL_ENABLED=1` uniquement en diagnostic ciblé).
-- **Économie du Fluid CPU Vercel** : sur Vercel Fluid Compute (`"fluid": true`
-  dans `vercel.json`), déporter les agrégations/tris côté base de données,
-  servir les médias et manifestes statiques depuis `public/` + CDN sans les
-  tracer dans les bundles serverless, isoler les pages cachables hors layouts
-  dynamiques (`connection()`), activer `supportsCancellation: true` sur les
-  routes longues/streaming en propageant `request.signal`, et borner la taille
-  des corps JSON avant tout parsing.
+- **Économie du Fluid CPU Vercel & plafond Hobby (≤ 12 fonctions)** : sur
+  Vercel Fluid Compute (`"fluid": true` dans `vercel.json`), ne jamais
+  multiplier les `export const maxDuration` divergents (le défaut Fluid est
+  déjà 300 s ; les délais courts se gèrent via `AbortSignal.timeout`), réserver
+  `supportsCancellation: true` aux seules routes streaming/longues propageant
+  `request.signal` (avec `after()` pour sécuriser persistance et facturation),
+  exclure les dossiers précompilés (`public/music/**`, `lib/quizzly/curriculum/**`,
+  `lib/content/**`) des traces serverless, servir `/site/**` en CSP SRI statique
+  sans nonce par requête sur Vercel pour maximiser les `HIT`/`PRERENDER` CDN,
+  partager les caches chauds via `@vercel/functions` (`lib/cache/runtime-cache.ts`,
+  espace de noms `mai-web`) et borner la taille des corps JSON avant parsing.
 - **Flux temps réel bornés** : appliquer un repli progressif sur les scrutations
   de secours et fermer proprement les flux inactifs.
 

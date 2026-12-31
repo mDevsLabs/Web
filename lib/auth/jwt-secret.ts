@@ -103,6 +103,10 @@ function getOrCreateLocalDevEphemeralSecret(): Uint8Array | null {
  * éphémère de 32 octets est généré pour permettre la connexion locale sans
  * affaiblir la posture fail-closed en production.
  */
+const jwtTextEncoder = new TextEncoder();
+let cachedSecretRaw: string | null = null;
+let cachedSecretBytes: Uint8Array | null = null;
+
 export function readMaiJwtSecret(): Uint8Array | null {
   const primary = process.env.MAI_JWT_SECRET?.trim();
   const fallback = process.env.JWT_SECRET?.trim();
@@ -113,10 +117,15 @@ export function readMaiJwtSecret(): Uint8Array | null {
   if (!secret) {
     return getOrCreateLocalDevEphemeralSecret();
   }
-  const encoded = new TextEncoder().encode(secret);
+  if (cachedSecretRaw === secret && cachedSecretBytes) {
+    return cachedSecretBytes;
+  }
+  const encoded = jwtTextEncoder.encode(secret);
   if (encoded.byteLength < MIN_JWT_SECRET_BYTES) {
     return null;
   }
+  cachedSecretRaw = secret;
+  cachedSecretBytes = encoded;
   return encoded;
 }
 

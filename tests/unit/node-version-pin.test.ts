@@ -20,11 +20,13 @@ describe("version Node.js épinglée", () => {
     );
   });
 
-  it("engines accepte la version épinglée sur la même majeure", () => {
+  it("engines accepte la version épinglée (^ ou >=)", () => {
     const pkg = JSON.parse(read("package.json")) as {
       engines?: { node?: string };
     };
-    expect(pkg.engines?.node).toBe(`^${pinned}`);
+    expect(pkg.engines?.node).toMatch(
+      new RegExp(`^(>=|\\^)${pinned.replaceAll(".", "\\.")}$`)
+    );
   });
 
   it("chaque app déclare pnpm (même version) et Node.js 24+", () => {

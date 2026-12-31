@@ -25,18 +25,68 @@ import {
  * vérification échoue en fail-closed (`false`) pour éviter de laisser passer
  * des jetons forgés au niveau du proxy.
  */
+const VERIFIED_TOKEN_CACHE_TTL_MS = 15_000;
+const VERIFIED_TOKEN_CACHE_MAX_ENTRIES = 1000;
+
+type VerifiedTokenCacheEntry = {
+  expiresAt: number;
+  secretRef: Uint8Array;
+};
+
+// Micro-cache LRU par instance chaude : évite de relancer `jose.jwtVerify`
+// (HS256) 5 à 10 fois en parallèle lors du chargement initial d'un onglet.
+// La référence `secretRef` garantit une invalidation immédiate si la clé
+// change (rotation ou tests), et la borne `exp` empêche toute survie après
+// expiration du jeton.
+const verifiedTokenCache = new Map<string, VerifiedTokenCacheEntry>();
+
+export function clearVerifiedSessionTokenCacheForTests(): void {
+  verifiedTokenCache.clear();
+}
+
 export async function isSignedSessionToken(token: string): Promise<boolean> {
   const secret = readMaiJwtSecret();
   if (!secret) {
     return process.env.NODE_ENV === "development";
   }
+
+  const now = Date.now();
+  const cached = verifiedTokenCache.get(token);
+  if (cached && cached.secretRef === secret && now < cached.expiresAt) {
+    // Maintien de l'ordre LRU.
+    verifiedTokenCache.delete(token);
+    verifiedTokenCache.set(token, cached);
+    return true;
+  }
+  if (cached) {
+    verifiedTokenCache.delete(token);
+  }
+
   try {
     const { payload } = await jwtVerify(token, secret, {
       algorithms: ["HS256"],
       audience: [...MAI_SESSION_AUDIENCES],
       issuer: MAI_SESSION_ISSUER,
     });
-    return payload.typ === MAI_SESSION_TOKEN_TYPE;
+    if (payload.typ !== MAI_SESSION_TOKEN_TYPE) {
+      return false;
+    }
+
+    const tokenExpMs =
+      typeof payload.exp === "number" && Number.isFinite(payload.exp)
+        ? payload.exp * 1000
+        : now + VERIFIED_TOKEN_CACHE_TTL_MS;
+    const expiresAt = Math.min(now + VERIFIED_TOKEN_CACHE_TTL_MS, tokenExpMs);
+    if (expiresAt > now) {
+      if (verifiedTokenCache.size >= VERIFIED_TOKEN_CACHE_MAX_ENTRIES) {
+        const oldest = verifiedTokenCache.keys().next().value;
+        if (oldest !== undefined) {
+          verifiedTokenCache.delete(oldest);
+        }
+      }
+      verifiedTokenCache.set(token, { expiresAt, secretRef: secret });
+    }
+    return true;
   } catch {
     return false;
   }

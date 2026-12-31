@@ -24,8 +24,6 @@ import {
 import { cleanSearchSnippet, cleanSearchText } from "@/lib/search/text";
 import { executeMaiSearch } from "@/lib/search/you-client";
 
-export const maxDuration = 15;
-
 // Le client peut demander un sous-ensemble de sources, mais il ne peut pas
 // EN IMPOSER : c'est la préférence du compte qui fait autorité. Sans cette
 // distinction, « désactiver les images » serait contournable en un appel.

@@ -4,8 +4,6 @@ import { errorResponse } from "@/lib/api/error-response";
 import { runDeepResearchStep } from "@/lib/research/runner";
 import { authorizeCronRequestAsync } from "@/lib/security/cron-auth";
 
-export const maxDuration = 120;
-
 /**
  * POST /api/cron/deep-research — Reprise événementielle QStash d'un job
  * Deep Research multi-tranches. Protégée par `authorizeCronRequestAsync`.

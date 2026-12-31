@@ -5,8 +5,6 @@ import { runSchedulerTick } from "@/lib/agent/scheduler/engine";
 import { errorResponse } from "@/lib/api/error-response";
 import { authorizeCronRequestAsync } from "@/lib/security/cron-auth";
 
-export const maxDuration = 300;
-
 // Tick du scheduler Agent : déclenché périodiquement (cron Vercel ou tout
 // planificateur externe). Authentifié par CRON_SECRET via header uniquement
 // (jamais en query : logs/proxy/history) ; fail-closed en production.

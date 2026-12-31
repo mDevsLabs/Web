@@ -34,8 +34,6 @@ import { resolveAuthorizedAppTools } from "@/lib/tools-platform/registry";
 import { buildDeclarativeAppAiTools } from "@/lib/tools-platform/runtime-bridge";
 import { generateUUID } from "@/lib/utils";
 
-export const maxDuration = 120;
-
 const planRequestSchema = z.object({
   chatId: z.string().uuid().optional(),
   modelId: z.string().min(1).max(200).optional(),

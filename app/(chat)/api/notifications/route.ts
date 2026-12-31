@@ -1,10 +1,11 @@
-import { NextResponse } from "next/server";
+import { after, NextResponse } from "next/server";
 import { z } from "zod";
 import { BODY_LIMITS, readBoundedJsonBody } from "@/lib/api/bounded-body";
 import { errorResponse } from "@/lib/api/error-response";
 import { isResolvedAdminUser } from "@/lib/auth/admin-policy.server";
 import { requireUser } from "@/lib/auth/require-user";
 import { getRedisClient } from "@/lib/cache/redis-client";
+import { runtimeCacheGet, runtimeCacheSet } from "@/lib/cache/runtime-cache";
 import {
   broadcastNewsNotification,
   createNotification,
@@ -19,8 +20,6 @@ import {
   NOTIFICATION_TYPES,
   type NotificationType,
 } from "@/lib/notifications/types";
-
-export const maxDuration = 15;
 
 // Réplication à la demande (sans CRON en arrière-plan) : bornée par utilisateur
 // à un passage toutes les 5 minutes pour éviter d'éveiller les sources à chaque
@@ -55,6 +54,14 @@ async function maybeReplicateForUser(
       lastReplicationByUser.set(userId, now);
     }
   } else {
+    const runtimeKey = `notif:rep:${userId}`;
+    const runtimeLastAt = await runtimeCacheGet<number>(runtimeKey);
+    if (
+      runtimeLastAt !== null &&
+      now - runtimeLastAt < REPLICATION_THROTTLE_MS
+    ) {
+      return;
+    }
     const lastAt = lastReplicationByUser.get(userId);
     if (lastAt !== undefined && now - lastAt < REPLICATION_THROTTLE_MS) {
       return;
@@ -68,6 +75,11 @@ async function maybeReplicateForUser(
       }
     }
     lastReplicationByUser.set(userId, now);
+    void runtimeCacheSet(runtimeKey, now, {
+      name: "notifications-replication-throttle",
+      tags: ["notifications-replication"],
+      ttl: throttleSeconds,
+    });
   }
 
   try {
@@ -116,7 +128,15 @@ export async function GET(request: Request) {
         .filter(isNotificationOrigin)
     : undefined;
   if (!unreadOnly && offset === 0) {
-    await maybeReplicateForUser(userId, session.user.email);
+    // Hors chemin critique : la réplication inter-apps s'exécute après l'envoi
+    // de la réponse via `after()` afin de libérer immédiatement le temps CPU
+    // bloquant et la latence d'ouverture de la cloche.
+    const replicate = () => maybeReplicateForUser(userId, session.user.email);
+    try {
+      after(replicate);
+    } catch {
+      await replicate();
+    }
   }
   const { notifications, unreadCount } = await getNotificationsWithUnreadCount({
     limit,

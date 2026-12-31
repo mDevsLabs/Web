@@ -1,5 +1,10 @@
 import { type NeonQueryFunction, neon } from "@neondatabase/serverless";
 import { getRedisClient } from "@/lib/cache/redis-client";
+import {
+  runtimeCacheDelete,
+  runtimeCacheGet,
+  runtimeCacheSet,
+} from "@/lib/cache/runtime-cache";
 import { resolveDatabaseUrl, withPooler } from "@/lib/db/connection-string";
 import {
   fetchMaintenanceFromInstatus,
@@ -15,6 +20,8 @@ import type {
 
 const EDGE_CONFIG_MAINTENANCE_KEY = "maintenance";
 const REDIS_MAINTENANCE_KEY = "maintenance";
+const RUNTIME_CACHE_MAINTENANCE_KEY = "maintenance:state";
+const RUNTIME_CACHE_MAINTENANCE_TTL_SECONDS = 60;
 
 let cachedMaintenance: {
   value: MaintenanceRecord | null;
@@ -54,6 +61,7 @@ export function clearMaintenanceCache(): void {
   maintenanceCacheGeneration += 1;
   cachedMaintenance = null;
   inFlightMaintenance = null;
+  void runtimeCacheDelete(RUNTIME_CACHE_MAINTENANCE_KEY);
 }
 
 type MaintenanceDbRow = {
@@ -406,10 +414,31 @@ export async function getMaintenanceState(
       }
     }
 
+    if (!forceRefresh) {
+      const runtimeCached = await runtimeCacheGet<{
+        record: MaintenanceRecord | null;
+      }>(RUNTIME_CACHE_MAINTENANCE_KEY);
+      if (runtimeCached && typeof runtimeCached === "object") {
+        if (generation !== maintenanceCacheGeneration) {
+          return runtimeCached.record;
+        }
+        return cacheMaintenanceDecision(runtimeCached.record, Date.now());
+      }
+    }
+
     const fallbackRecord = await readLocalFallbackMaintenance();
     const resolved = fallbackRecord
       ? { ...fallbackRecord, source: fallbackRecord.source ?? "database" }
       : null;
+    void runtimeCacheSet(
+      RUNTIME_CACHE_MAINTENANCE_KEY,
+      { record: resolved },
+      {
+        name: "maintenance-state",
+        tags: ["maintenance"],
+        ttl: RUNTIME_CACHE_MAINTENANCE_TTL_SECONDS,
+      }
+    );
     if (generation !== maintenanceCacheGeneration) {
       return resolved;
     }

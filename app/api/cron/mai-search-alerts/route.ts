@@ -19,8 +19,6 @@ import type { MaiSearchSourceKey } from "@/lib/search/sources";
 import { executeMaiSearch } from "@/lib/search/you-client";
 import { authorizeCronRequestAsync } from "@/lib/security/cron-auth";
 
-export const maxDuration = 120;
-
 /**
  * Exécution événementielle des veilles mAI Search échues (réveil QStash
  * auto-reprogrammé, fail-closed via `authorizeCronRequestAsync`).

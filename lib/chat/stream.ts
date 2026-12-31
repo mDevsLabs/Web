@@ -6,6 +6,7 @@ import {
   streamText,
   toUIMessageStream,
 } from "ai";
+import { after } from "next/server";
 import { generateTitleFromConversation } from "@/app/(chat)/actions";
 import {
   readReasoningTokens,
@@ -89,6 +90,8 @@ export type ChatStreamParams = {
   reasoningSink?: ReasoningDetailsSink;
   /** Consigne d'oralité naturelle (appel vocal temps réel). */
   voiceMode?: boolean;
+  /** Signal HTTP de la requête entrante (coupe le flux dès déconnexion client). */
+  requestSignal?: AbortSignal;
   /** Réservation atomique du quota hebdomadaire (C-19). */
   quotaReservation?: {
     markCommitted: () => void;
@@ -138,17 +141,42 @@ export function createChatStream(params: ChatStreamParams) {
     reasoningEffort,
     reasoningSupported,
     reasoningSink,
+    requestSignal,
     quotaReservation,
     voiceMode,
   } = params;
 
   let stopCleanup: (() => Promise<void>) | null = null;
+  let detachRequestAbort: (() => void) | null = null;
   let accountingDone = false;
+
+  const scheduleGuaranteedWork = (work: () => Promise<void>): Promise<void> => {
+    const promise = work();
+    try {
+      after(() => promise);
+    } catch {
+      // Hors cycle de requête Next.js (tests unitaires) : exécution directe.
+    }
+    return promise;
+  };
 
   return createUIMessageStream({
     execute: async ({ writer: dataStream }) => {
       let hasModelActivity = false;
       const internalController = new AbortController();
+      if (requestSignal) {
+        if (requestSignal.aborted) {
+          internalController.abort();
+        } else {
+          const onRequestAbort = () => internalController.abort();
+          requestSignal.addEventListener("abort", onRequestAbort, {
+            once: true,
+          });
+          detachRequestAbort = () => {
+            requestSignal.removeEventListener("abort", onRequestAbort);
+          };
+        }
+      }
       const streamStartedAt = Date.now();
       const stopRegistration = await registerChatStreamAbort({
         chatId: ctx.id,
@@ -343,21 +371,23 @@ export function createChatStream(params: ChatStreamParams) {
                 : 0,
             steps: event?.steps,
           });
-          await handleTokenAccounting({
-            chatId: ctx.id,
-            chatMode: chatModeForUsage,
-            chatModel: ctx.chatModel,
-            chatProjectId: chatProjectIdForUsage,
-            dataStream,
-            email: ctx.userEmail,
-            generatedText: currentStepText,
-            inputMessages: ctx.modelMessages,
-            isGhostMode: ctx.isGhostMode,
-            quotaReservation,
-            usage: abortedUsage,
-            usageEventKey,
-            userId: ctx.userId,
-          });
+          await scheduleGuaranteedWork(() =>
+            handleTokenAccounting({
+              chatId: ctx.id,
+              chatMode: chatModeForUsage,
+              chatModel: ctx.chatModel,
+              chatProjectId: chatProjectIdForUsage,
+              dataStream,
+              email: ctx.userEmail,
+              generatedText: currentStepText,
+              inputMessages: ctx.modelMessages,
+              isGhostMode: ctx.isGhostMode,
+              quotaReservation,
+              usage: abortedUsage,
+              usageEventKey,
+              userId: ctx.userId,
+            })
+          );
         },
         onChunk({ chunk }) {
           if (chunk.type === "text-delta" && typeof chunk.text === "string") {
@@ -523,19 +553,27 @@ export function createChatStream(params: ChatStreamParams) {
     },
     generateId: generateUUID,
     onEnd: async ({ messages: finishedMessages, outcome }) => {
-      try {
-        await quotaReservation?.release();
-        await persistStreamEnd(ctx, finishedMessages as ChatMessage[], {
-          outcomeStatus: outcome.status,
-        });
-      } finally {
-        await stopCleanup?.().catch(() => undefined);
-      }
+      detachRequestAbort?.();
+      detachRequestAbort = null;
+      await scheduleGuaranteedWork(async () => {
+        try {
+          await quotaReservation?.release();
+          await persistStreamEnd(ctx, finishedMessages as ChatMessage[], {
+            outcomeStatus: outcome.status,
+          });
+        } finally {
+          await stopCleanup?.().catch(() => undefined);
+        }
+      });
     },
     onError: (error) => {
+      detachRequestAbort?.();
+      detachRequestAbort = null;
       void stopCleanup?.().catch(() => undefined);
       if (!accountingDone) {
-        void quotaReservation?.release();
+        void scheduleGuaranteedWork(async () => {
+          await quotaReservation?.release();
+        });
       }
       console.error("Erreur Stream AI:", error);
       return formatChatStreamError(error);

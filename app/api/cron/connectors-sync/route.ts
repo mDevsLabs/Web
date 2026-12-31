@@ -9,8 +9,6 @@ import { getPersistedTier } from "@/lib/db/users";
 import { getConnectorResearchFlags } from "@/lib/features/connector-research-flags";
 import { authorizeCronRequestAsync } from "@/lib/security/cron-auth";
 
-export const maxDuration = 120;
-
 /**
  * POST /api/cron/connectors-sync
  * Rattrapage optionnel et borné de la synchronisation d'index connecteurs

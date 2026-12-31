@@ -1,5 +1,3 @@
-export const maxDuration = 15;
-
 /**
  * GET /api/may/events — Ancien flux SSE permanent désactivé pour réduire la
  * consommation Fluid Compute Vercel (et éviter une connexion Redis dupliquée

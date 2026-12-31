@@ -1,8 +1,6 @@
 import { requireCodeBearerUser } from "@/lib/code/auth-bearer";
 import { handleCodeMcpGatewayPost } from "@/lib/code/mcp-gateway";
 
-export const maxDuration = 60;
-
 type RouteContext = {
   params: Promise<{ target: string }>;
 };
