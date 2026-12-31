@@ -112,6 +112,22 @@ describe("Déploiement Netlify (build, runtime, sécurité) + préservation Verc
 
     expect(instrumentationClientRaw).toContain('deployTarget === "netlify"');
     expect(siteAssistantRaw).toContain("isNetlifyRuntime()");
+
+    // `proxy.ts` importe `runtime-cache.ts` via `maintenance-service.ts`.
+    // Un import statique de `@vercel/functions` évalue `@vercel/oidc` au
+    // démarrage et appelle `os.hostname()`, ce qui fait échouer le bundling
+    // Edge Function Deno de Netlify (`NotCapable: Requires sys access to "hostname"`).
+    const runtimeCacheRaw = readFileSync(
+      path.join(ROOT, "lib/cache/runtime-cache.ts"),
+      "utf8"
+    );
+    expect(runtimeCacheRaw).not.toMatch(
+      /^import\s+\{[^}]*\}\s+from\s+["']@vercel\/functions["']/m
+    );
+    expect(runtimeCacheRaw).toContain('import("@vercel/functions")');
+    expect(runtimeCacheRaw).toContain(
+      'process.env.NEXT_PUBLIC_DEPLOY_TARGET === "netlify"'
+    );
   });
 
   it("borne TypeScript 7 (Go) et journalise les signaux OOM dans scripts/build-next.mjs", () => {

@@ -1,6 +1,6 @@
 import "server-only";
 
-import { getCache } from "@vercel/functions";
+import type { getCache as getVercelCache } from "@vercel/functions";
 import { isVercelRuntime } from "@/lib/runtime/platform";
 
 /**
@@ -10,31 +10,51 @@ import { isVercelRuntime } from "@/lib/runtime/platform";
  * Cache est partagé au niveau de l'équipe Vercel. Préfixer toutes les clés via
  * `namespace: "mai-web"` garantit l'étanchéité inter-projets.
  *
- * Hors environnement Vercel (dev local, tests Vitest, Cloudflare Workers), tous
- * les appels sont des no-op silencieux pour préserver la portabilité multi-cibles.
+ * Pourquoi un import dynamique paresseux : `proxy.ts` importe ce module via
+ * `maintenance-service.ts`. Un import statique de `@vercel/functions` évalue
+ * `@vercel/oidc/dist/oauth.js` au chargement du module, qui appelle
+ * `os.hostname()` au top-level et fait échouer le bundling Edge Function Deno
+ * de Netlify (`NotCapable: Requires sys access to "hostname"`).
+ *
+ * Hors environnement Vercel (dev local, tests Vitest, Netlify, Cloudflare
+ * Workers), tous les appels sont des no-op silencieux pour préserver la
+ * portabilité multi-cibles.
  */
 const RUNTIME_CACHE_NAMESPACE = "mai-web";
 
-type RuntimeCacheHandle = ReturnType<typeof getCache>;
+type RuntimeCacheHandle = ReturnType<typeof getVercelCache>;
 
 let cachedHandle: RuntimeCacheHandle | null = null;
+let loadingHandle: Promise<RuntimeCacheHandle | null> | null = null;
 
-function resolveRuntimeCache(): RuntimeCacheHandle | null {
-  if (process.env.VITEST || !isVercelRuntime()) {
+async function resolveRuntimeCache(): Promise<RuntimeCacheHandle | null> {
+  if (
+    process.env.VITEST ||
+    process.env.NEXT_PUBLIC_DEPLOY_TARGET === "netlify" ||
+    process.env.NEXT_PUBLIC_DEPLOY_TARGET === "cloudflare" ||
+    !isVercelRuntime()
+  ) {
     return null;
   }
-  if (!cachedHandle) {
-    try {
-      cachedHandle = getCache({ namespace: RUNTIME_CACHE_NAMESPACE });
-    } catch {
-      return null;
-    }
+  if (cachedHandle) {
+    return cachedHandle;
   }
-  return cachedHandle;
+  if (!loadingHandle) {
+    loadingHandle = import("@vercel/functions")
+      .then(({ getCache }) => {
+        cachedHandle = getCache({ namespace: RUNTIME_CACHE_NAMESPACE });
+        return cachedHandle;
+      })
+      .catch(() => null)
+      .finally(() => {
+        loadingHandle = null;
+      });
+  }
+  return loadingHandle;
 }
 
 export async function runtimeCacheGet<T>(key: string): Promise<T | null> {
-  const cache = resolveRuntimeCache();
+  const cache = await resolveRuntimeCache();
   if (!cache) {
     return null;
   }
@@ -51,7 +71,7 @@ export async function runtimeCacheSet(
   value: unknown,
   options: { name?: string; tags?: string[]; ttl: number }
 ): Promise<boolean> {
-  const cache = resolveRuntimeCache();
+  const cache = await resolveRuntimeCache();
   if (!cache) {
     return false;
   }
@@ -64,7 +84,7 @@ export async function runtimeCacheSet(
 }
 
 export async function runtimeCacheDelete(key: string): Promise<void> {
-  const cache = resolveRuntimeCache();
+  const cache = await resolveRuntimeCache();
   if (!cache) {
     return;
   }
@@ -78,7 +98,7 @@ export async function runtimeCacheDelete(key: string): Promise<void> {
 export async function runtimeCacheExpireTag(
   tags: string | string[]
 ): Promise<void> {
-  const cache = resolveRuntimeCache();
+  const cache = await resolveRuntimeCache();
   if (!cache) {
     return;
   }
