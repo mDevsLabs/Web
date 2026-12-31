@@ -9,7 +9,7 @@ import { getSupportAdminEmail, isAdminUser } from "@/lib/auth/admin-policy";
 import { isResolvedAdminUser } from "@/lib/auth/admin-policy.server";
 import { getMaiUserStrict } from "@/lib/auth/session";
 import { dbReady, getHttpSql, getRawClient } from "@/lib/db/queries/connection";
-import { isCloudflareRuntime } from "@/lib/runtime/platform";
+import { isCloudflareRuntime, isNetlifyRuntime } from "@/lib/runtime/platform";
 import {
   type SupportTicketEmailPayload as SiteSupportTicketEmailPayload,
   sendSupportTicketCreatedEmail,
@@ -63,6 +63,12 @@ function getAppUrl(): string {
   }
   if (process.env.VERCEL_URL) {
     return `https://${process.env.VERCEL_URL}`;
+  }
+  const netlifyUrl =
+    process.env.DEPLOY_PRIME_URL?.trim() ||
+    (isNetlifyRuntime() ? process.env.URL?.trim() : undefined);
+  if (netlifyUrl) {
+    return netlifyUrl.replace(/\/$/, "");
   }
   return "https://m-ai.fr";
 }

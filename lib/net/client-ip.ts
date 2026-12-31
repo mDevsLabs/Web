@@ -14,7 +14,7 @@
  * Module pur (aucun import serveur) pour être partagé et testé.
  */
 
-import { isCloudflareRuntime } from "@/lib/runtime/platform";
+import { isCloudflareRuntime, isNetlifyRuntime } from "@/lib/runtime/platform";
 
 const IPV4_RE = /^(?:\d{1,3}\.){3}\d{1,3}$/;
 const IPV6_RE = /^[0-9a-f:]+$/i;
@@ -90,6 +90,14 @@ export function getClientIp(
     const cfIp = normalizeIp(headers.get("cf-connecting-ip"));
     if (cfIp) {
       return cfIp;
+    }
+  }
+  // Sur Netlify, `x-nf-client-connection-ip` est injecté par la bordure Edge
+  // et n'est pas falsifiable par le client.
+  if (isNetlifyRuntime()) {
+    const netlifyIp = normalizeIp(headers.get("x-nf-client-connection-ip"));
+    if (netlifyIp) {
+      return netlifyIp;
     }
   }
   const depth =

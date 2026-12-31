@@ -14,6 +14,8 @@
  * de site.
  */
 
+import { isNetlifyRuntime } from "@/lib/runtime/platform";
+
 export const CANONICAL_ORIGIN_FALLBACK = "https://mai-officiel.vercel.app";
 
 const LEGACY_API_HOSTS = new Set(["mai.val.run", "www.mai.val.run"]);
@@ -59,6 +61,8 @@ export function resolveCanonicalOrigin(env: Env = process.env): string {
     vercelOrigin(env.VERCEL_PROJECT_PRODUCTION_URL),
     vercelOrigin(env.VERCEL_URL),
     originOf(env.CF_PAGES_URL),
+    originOf(env.DEPLOY_PRIME_URL),
+    isNetlifyRuntime(env) ? originOf(env.URL) : null,
   ];
   for (const candidate of candidates) {
     if (candidate) {

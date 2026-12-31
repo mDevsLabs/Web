@@ -14,7 +14,10 @@
  *  • en développement, `JWT_SECRET` reste toléré (un seul secret local), mais
  *    la longueur minimale s'applique aussi.
  */
-import { hasCloudflareEnvMarker } from "@/lib/runtime/platform";
+import {
+  hasCloudflareEnvMarker,
+  isNetlifyRuntime,
+} from "@/lib/runtime/platform";
 
 export const MIN_JWT_SECRET_BYTES = 32;
 
@@ -39,6 +42,7 @@ export function isLocalDevFallbackAllowed(): boolean {
     process.env.VERCEL ||
     process.env.VERCEL_ENV ||
     hasCloudflareEnvMarker() ||
+    isNetlifyRuntime() ||
     process.env.CI ||
     process.env.STAGING ||
     process.env.RAILWAY_ENVIRONMENT ||

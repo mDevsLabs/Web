@@ -1,7 +1,14 @@
-# Configuration Netlify : scan de secrets et plafond mémoire du build.
+# Configuration Netlify : build Next.js 16, scan de secrets et plafond mémoire.
 #
-# Les commandes de build et le dossier publié restent gérés dans l'interface
-# Netlify (`[build]` volontairement omis pour ne pas écraser ces réglages).
+# Pourquoi déclarer `[build]` (`command` et `publish = ".next"`) :
+# sans cible explicite, un réglage d'interface erroné publie un répertoire
+# statique sans serveur Next.js (HTTP 404 sur `/`, même symptôme qu'un
+# déploiement Cloudflare Pages sans Worker) ou contourne les générateurs de
+# manifestes et de feuilles CSS (`vibe.css`, `site.css`, manifestes Site,
+# Quizzly et Music). Netlify détecte automatiquement Next.js 16 sur `.next`
+# et active son Next.js Runtime v5 (App Router, `proxy.ts`, API Routes,
+# Server Actions). Ce fichier est ignoré par Vercel (`vercel.json` reste
+# intact).
 #
 # Pourquoi `SECRETS_SCAN_OMIT_KEYS` uniquement sur les clés de région S3/Z1 :
 # ces variables ne sont pas secrètes et leur valeur standard « auto »
@@ -15,7 +22,12 @@
 # tournent dans le même conteneur mémoire sans swap. Sans ces plafonds,
 # l'écriture du cache disque Turbopack et les vérificateurs Go parallèles
 # déclenchent un OOM silencieux (`exit code: 2`) pendant « Running TypeScript ».
+[build]
+  command = "pnpm run build"
+  publish = ".next"
+
 [build.environment]
+  NEXT_PUBLIC_DEPLOY_TARGET = "netlify"
   SECRETS_SCAN_OMIT_KEYS = "S3_REGION,S3_REGION_1,S3_REGION_2,S3_REGION_3,S3_REGION_4,S3_REGION_5,S3_REGION_6,S3_REGION_7,S3_REGION_8,S3_REGION_9,S3_REGION_10,S3_REGION1,S3_REGION2,S3_REGION3,S3_REGION4,S3_REGION5,S3_REGION6,S3_REGION7,S3_REGION8,S3_REGION9,S3_REGION10,Z1_REGION,Z1_REGION_1,Z1_REGION_2,Z1_REGION_3,Z1_REGION_4,Z1_REGION_5,Z1_REGION_6,Z1_REGION_7,Z1_REGION_8,Z1_REGION_9,Z1_REGION_10,Z1_REGION1,Z1_REGION2,Z1_REGION3,Z1_REGION4,Z1_REGION5,Z1_REGION6,Z1_REGION7,Z1_REGION8,Z1_REGION9,Z1_REGION10"
   MAI_DISABLE_BUILD_CACHE = "1"
   MAI_BUILD_WORKERS = "2"

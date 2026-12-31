@@ -7,7 +7,7 @@ import {
   mcpOAuthStateContext,
   mcpOAuthTransactionContext,
 } from "@/lib/mcp/encryption";
-import { isCloudflarePreview } from "@/lib/runtime/platform";
+import { isCloudflarePreview, isNetlifyPreview } from "@/lib/runtime/platform";
 import { timingSafeCompare } from "@/lib/security/timing";
 import { readEnv } from "@/lib/utils/env";
 import "server-only";
@@ -577,16 +577,28 @@ const TRUSTED_ORIGIN_ENV = [
 function trustedPreviewOrigins(): Set<string> {
   const origins = new Set<string>();
   const isVercelPreview = readEnv("VERCEL_ENV") === "preview";
-  const isCfPreview =
-    isCloudflarePreview() ||
+  const isCfPreview = isCloudflarePreview();
+  const isNfPreview = isNetlifyPreview();
+  const isExplicitPreview =
     readEnv("MAI_DEPLOY_ENV")?.trim().toLowerCase() === "preview";
-  if (!(isVercelPreview || isCfPreview)) {
+  if (!(isVercelPreview || isCfPreview || isNfPreview || isExplicitPreview)) {
     return origins;
   }
   // Variables fournies par l'environnement de déploiement preview (non falsifiables par Host).
-  const platformHosts = isVercelPreview
-    ? [readEnv("VERCEL_URL"), readEnv("VERCEL_BRANCH_URL")]
-    : [readEnv("CF_PAGES_URL")];
+  const platformHosts: Array<string | undefined> = [];
+  if (isVercelPreview) {
+    platformHosts.push(readEnv("VERCEL_URL"), readEnv("VERCEL_BRANCH_URL"));
+  }
+  if (isCfPreview || isExplicitPreview) {
+    platformHosts.push(readEnv("CF_PAGES_URL"));
+  }
+  if (isNfPreview) {
+    platformHosts.push(
+      readEnv("DEPLOY_PRIME_URL"),
+      readEnv("DEPLOY_URL"),
+      readEnv("URL")
+    );
+  }
   for (const rawHost of platformHosts) {
     const clean = rawHost
       ?.trim()
@@ -650,6 +662,34 @@ function isAllowedCloudflareDynamicPreviewOrigin(candidate: URL): boolean {
   return (
     candidate.protocol === "https:" &&
     isCloudflarePreviewHostname(candidate.hostname)
+  );
+}
+
+/**
+ * Détecte un hôte de prévisualisation ou de branche Netlify officiel
+ * (`*.netlify.app` avec au moins 3 labels DNS, jamais un hôte tiers).
+ * Actif uniquement en preview/branch-deploy Netlify et sans liste blanche
+ * `MAI_OAUTH_PREVIEW_ALLOWED_ORIGINS` plus restrictive.
+ */
+function isNetlifyPreviewHostname(hostname: string): boolean {
+  const normalized = hostname.trim().toLowerCase();
+  const labels = normalized.split(".").filter(Boolean);
+  if (labels.length < 3) {
+    return false;
+  }
+  return normalized.endsWith(".netlify.app");
+}
+
+function isAllowedNetlifyDynamicPreviewOrigin(candidate: URL): boolean {
+  if (!isNetlifyPreview()) {
+    return false;
+  }
+  if (readEnv("MAI_OAUTH_PREVIEW_ALLOWED_ORIGINS")) {
+    return false;
+  }
+  return (
+    candidate.protocol === "https:" &&
+    isNetlifyPreviewHostname(candidate.hostname)
   );
 }
 
@@ -752,15 +792,17 @@ export function callbackUriFor(params: {
   const scheme = forwardedScheme(params.protocol) ?? url.protocol;
   const forwardedUrl = forwardedHostCandidate(params.forwardedHost, scheme);
 
-  // En Preview Vercel, autoriser dynamiquement l'origine de la preview si elle
-  // figure dans la liste blanche serveur (`VERCEL_URL`, `VERCEL_BRANCH_URL` ou
+  // En Preview (Vercel, Cloudflare ou Netlify), autoriser dynamiquement
+  // l'origine de la preview si elle figure dans la liste blanche serveur
+  // (`VERCEL_URL`, `VERCEL_BRANCH_URL`, `DEPLOY_PRIME_URL`, `CF_PAGES_URL` ou
   // `MAI_OAUTH_PREVIEW_ALLOWED_ORIGINS`), afin que le cookie nonce et le
   // callback partagent strictement la même origine sans faire confiance à Host.
   const previewOrigins = trustedPreviewOrigins();
   if (
     forwardedUrl &&
     (previewOrigins.has(forwardedUrl.origin) ||
-      isAllowedCloudflareDynamicPreviewOrigin(forwardedUrl))
+      isAllowedCloudflareDynamicPreviewOrigin(forwardedUrl) ||
+      isAllowedNetlifyDynamicPreviewOrigin(forwardedUrl))
   ) {
     if (scheme !== "https:") {
       throw new OAuthRedirectConfigError(
@@ -771,7 +813,8 @@ export function callbackUriFor(params: {
   }
   if (
     previewOrigins.has(url.origin) ||
-    isAllowedCloudflareDynamicPreviewOrigin(url)
+    isAllowedCloudflareDynamicPreviewOrigin(url) ||
+    isAllowedNetlifyDynamicPreviewOrigin(url)
   ) {
     if (scheme !== "https:") {
       throw new OAuthRedirectConfigError(

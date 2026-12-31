@@ -27,7 +27,10 @@
  */
 
 import { getClientIp, normalizeIp } from "@/lib/net/client-ip";
-import { hasCloudflareEnvMarker } from "@/lib/runtime/platform";
+import {
+  hasCloudflareEnvMarker,
+  isNetlifyRuntime,
+} from "@/lib/runtime/platform";
 import { timingSafeCompare } from "@/lib/security/timing";
 
 export const DEV_PREVIEW_SESSION_TOKEN = "mai_dev_preview_session_token";
@@ -108,6 +111,7 @@ export function isDevPreviewEnabled(): boolean {
     process.env.VERCEL ||
     process.env.VERCEL_ENV ||
     hasCloudflareEnvMarker() ||
+    isNetlifyRuntime() ||
     process.env.CI ||
     process.env.STAGING ||
     process.env.RAILWAY_ENVIRONMENT ||

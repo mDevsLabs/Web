@@ -13,9 +13,15 @@ import { describe, expect, it } from "vitest";
 const ROOT = process.cwd();
 
 const SYSTEM_OR_TEST_ALLOWLIST = new Set([
+  "BRANCH",
   "CI",
   "CI_PLAYWRIGHT",
+  "COMMIT_REF",
   "CONTAINER",
+  "CONTEXT",
+  "DEPLOY_ID",
+  "DEPLOY_PRIME_URL",
+  "DEPLOY_URL",
   "DOCKER_CONTAINER",
   "ECS_CONTAINER_METADATA_URI",
   "ECS_CONTAINER_METADATA_URI_V4",
@@ -28,6 +34,9 @@ const SYSTEM_OR_TEST_ALLOWLIST = new Set([
   "HEROKU_APP_NAME",
   "KUBERNETES_SERVICE_HOST",
   "K_SERVICE",
+  "NETLIFY",
+  "NETLIFY_IMAGES_CDN_DOMAIN",
+  "NETLIFY_LOCAL",
   "NEXT_PHASE",
   "NEXT_PUBLIC_BASE_PATH",
   "NEXT_PUBLIC_MAI_WEB_BUILD_ID",
@@ -46,6 +55,7 @@ const SYSTEM_OR_TEST_ALLOWLIST = new Set([
   // Drapeau de test lu seulement sous `process.env.VITEST` (voir rapport CFG-04).
   "TEST_WITH_REAL_DB",
   "TURBO_TASKS_AVAILABLE_PARALLELISM",
+  "URL",
   "VERCEL",
   "VERCEL_BRANCH_URL",
   "VERCEL_DEPLOYMENT_ID",

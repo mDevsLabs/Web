@@ -6,7 +6,7 @@ import { getInternalModelId } from "@/lib/ai/internal-models";
 import { BODY_LIMITS, readBoundedJsonBody } from "@/lib/api/bounded-body";
 import { getClientIp } from "@/lib/net/client-ip";
 import { checkKeyedRateLimit } from "@/lib/ratelimit";
-import { isCloudflareRuntime } from "@/lib/runtime/platform";
+import { isCloudflareRuntime, isNetlifyRuntime } from "@/lib/runtime/platform";
 import {
   createThinkSplitter,
   stripThinkTags,
@@ -163,15 +163,16 @@ function encodeEvent(event: AssistantSseEvent): string {
 
 export async function POST(request: Request) {
   // 1. Protection anti-bot sur route publique (bordure Vercel + BotID).
-  // Sur Cloudflare Workers, BotID n'est pas injecté par la plateforme : on
-  // court-circuite son appel pour éviter toute latence CPU inutile.
+  // Sur Cloudflare Workers et Netlify, BotID n'est pas injecté par la
+  // plateforme : on court-circuite son appel pour éviter toute latence ou
+  // faux refus.
   if (request.headers.get("x-is-human") === "false") {
     return Response.json(
       { error: "Requête automatisée refusée." },
       { status: 403 }
     );
   }
-  if (!isCloudflareRuntime()) {
+  if (!(isCloudflareRuntime() || isNetlifyRuntime())) {
     try {
       const botCheck = await checkBotId();
       if (botCheck.isBot) {

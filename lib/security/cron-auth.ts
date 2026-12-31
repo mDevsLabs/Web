@@ -20,7 +20,10 @@
 import { BODY_LIMITS } from "@/lib/api/bounded-body";
 import { getCronBaseUrl } from "@/lib/cron/base-url";
 import { getClientIp, normalizeIp } from "@/lib/net/client-ip";
-import { hasCloudflareEnvMarker } from "@/lib/runtime/platform";
+import {
+  hasCloudflareEnvMarker,
+  isNetlifyRuntime,
+} from "@/lib/runtime/platform";
 import { sanitizeSecret, verifyCronAuth } from "./timing";
 
 export const CRON_LOCAL_BYPASS_ENV = "ALLOW_LOCAL_CRON_BYPASS";
@@ -67,6 +70,7 @@ export function isDeployedRuntime(env: Env = process.env): boolean {
     env.VERCEL ||
       env.VERCEL_ENV ||
       hasCloudflareEnvMarker(env) ||
+      isNetlifyRuntime(env) ||
       env.CI ||
       env.STAGING ||
       env.RAILWAY_ENVIRONMENT ||

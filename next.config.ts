@@ -9,32 +9,45 @@ const isCloudflareTarget =
   process.env.BUILD_TARGET?.trim().toLowerCase() === "cloudflare" ||
   process.env.WORKERS_CI === "1" ||
   process.env.CF_PAGES === "1";
-const isNetlifyTarget = process.env.NETLIFY === "true";
-const deployTarget = isCloudflareTarget ? "cloudflare" : "vercel";
+const isNetlifyTarget =
+  process.env.NETLIFY === "true" ||
+  process.env.BUILD_TARGET?.trim().toLowerCase() === "netlify";
+const deployTarget = isCloudflareTarget
+  ? "cloudflare"
+  : isNetlifyTarget
+    ? "netlify"
+    : "vercel";
 // Identifiant déterministe commun au bundle client et au serveur hors Vercel.
 const webBuildId =
   process.env.VERCEL_DEPLOYMENT_ID ||
   process.env.VERCEL_GIT_COMMIT_SHA ||
   process.env.WORKERS_CI_COMMIT_SHA ||
   process.env.CF_PAGES_COMMIT_SHA ||
+  process.env.DEPLOY_ID ||
+  process.env.COMMIT_REF ||
   process.env.GITHUB_SHA ||
   "local-build";
 
 /**
- * Origines autorisées pour les Next.js Server Actions sur Cloudflare Workers.
+ * Origines autorisées pour les Next.js Server Actions sur Cloudflare Workers
+ * et Netlify.
  *
- * OpenNext relaie `x-forwarded-host` depuis Cloudflare Edge : déclarer les
- * domaines de production et les sous-domaines preview (`*.workers.dev`,
- * `*.pages.dev`) empêche Next.js de rejeter les Server Actions (`POST /login`,
- * etc.) en `Invalid Server Actions request` (HTTP 500 côté client).
+ * OpenNext (Cloudflare) et le Next.js Runtime Netlify relaient
+ * `x-forwarded-host` depuis leur CDN Edge : déclarer les domaines de production
+ * et les sous-domaines preview (`*.workers.dev`, `*.pages.dev`, `*.netlify.app`)
+ * empêche Next.js de rejeter les Server Actions (`POST /login`, `/register`,
+ * support, etc.) en `Invalid Server Actions request` (HTTP 500 côté client).
+ * Sur Vercel, ce bloc n'est pas injecté afin de conserver le comportement natif.
  */
-const cloudflareServerActionAllowedOrigins = (() => {
-  const hosts = new Set<string>([
-    "*.workers.dev",
-    "*.pages.dev",
-    "m-ai.fr",
-    "*.m-ai.fr",
-  ]);
+const proxyServerActionAllowedOrigins = (() => {
+  const hosts = new Set<string>(["m-ai.fr", "*.m-ai.fr"]);
+  if (isCloudflareTarget) {
+    hosts.add("*.workers.dev");
+    hosts.add("*.pages.dev");
+  }
+  if (isNetlifyTarget) {
+    hosts.add("*.netlify.app");
+  }
   const addOriginHost = (raw?: string) => {
     if (!raw) return;
     for (const part of raw.split(",")) {
@@ -57,7 +70,14 @@ const cloudflareServerActionAllowedOrigins = (() => {
   addOriginHost(process.env.NEXT_PUBLIC_APP_URL);
   addOriginHost(process.env.MAI_OAUTH_REDIRECT_BASE_URL);
   addOriginHost(process.env.MAI_OAUTH_PREVIEW_ALLOWED_ORIGINS);
-  addOriginHost(process.env.CF_PAGES_URL);
+  if (isCloudflareTarget) {
+    addOriginHost(process.env.CF_PAGES_URL);
+  }
+  if (isNetlifyTarget) {
+    addOriginHost(process.env.URL);
+    addOriginHost(process.env.DEPLOY_PRIME_URL);
+    addOriginHost(process.env.DEPLOY_URL);
+  }
   return [...hosts];
 })();
 
@@ -403,18 +423,19 @@ const nextConfig: NextConfig = {
       "sonner",
     ],
     prefetchInlining: !isCloudflareTarget,
-    ...(isCloudflareTarget
+    ...(isCloudflareTarget || isNetlifyTarget
       ? {
           serverActions: {
-            allowedOrigins: cloudflareServerActionAllowedOrigins,
+            allowedOrigins: proxyServerActionAllowedOrigins,
           },
         }
       : {}),
     // CSP par hachage (Subresource Integrity) compatible avec le pré-rendu
-    // statique (`cacheComponents: true`) sans `'unsafe-inline'`.
-    // Sur Cloudflare Workers, `proxy.ts` applique déjà un nonce CSP par requête
-    // et omettre le manifeste SRI allège `load-manifest.js` dans le Worker.
-    ...(isCloudflareTarget
+    // statique (`cacheComponents: true`) sans `'unsafe-inline'` sur Vercel.
+    // Sur Cloudflare Workers et Netlify, `proxy.ts` applique déjà un nonce CSP
+    // par requête ; omettre le manifeste SRI allège le bundle Worker et évite
+    // tout conflit d'empreinte avec les réécritures CDN Netlify.
+    ...(isCloudflareTarget || isNetlifyTarget
       ? {}
       : {
           sri: {
@@ -669,4 +690,9 @@ const nextConfig: NextConfig = {
    */
 };
 
-export default isCloudflareTarget ? nextConfig : withBotId(nextConfig);
+// BotID est propre au réseau Edge Vercel : le désactiver sur Cloudflare et
+// Netlify évite des rewrites vers `api.vercel.com/bot-protection` et des refus
+// sur les routes POST protégées tout en conservant le flux Vercel intact.
+export default isCloudflareTarget || isNetlifyTarget
+  ? nextConfig
+  : withBotId(nextConfig);

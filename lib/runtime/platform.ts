@@ -1,12 +1,12 @@
 /**
  * Détection pure et centralisée de la plateforme d'exécution (Vercel,
- * Cloudflare Workers ou Node.js classique).
+ * Netlify, Cloudflare Workers ou Node.js classique).
  *
  * Module volontairement sans `server-only` afin d'être utilisable dans
  * `proxy.ts`, les utilitaires partagés et les tests unitaires.
  */
 
-export type DeployTarget = "cloudflare" | "node" | "vercel";
+export type DeployTarget = "cloudflare" | "netlify" | "node" | "vercel";
 
 type EnvMap = Record<string, string | undefined>;
 
@@ -32,6 +32,20 @@ export function hasCloudflareEnvMarker(env: EnvMap = process.env): boolean {
 }
 
 /**
+ * Indique si un marqueur d'environnement Netlify est présent (build CI,
+ * runtime Functions/Edge ou cible compilée `NEXT_PUBLIC_DEPLOY_TARGET=netlify`).
+ */
+export function hasNetlifyEnvMarker(env: EnvMap = process.env): boolean {
+  return Boolean(
+    isTruthyFlag(env.NETLIFY) ||
+      isTruthyFlag(env.NETLIFY_LOCAL) ||
+      env.BUILD_TARGET?.trim().toLowerCase() === "netlify" ||
+      env.NEXT_PUBLIC_DEPLOY_TARGET?.trim().toLowerCase() === "netlify" ||
+      Boolean(env.NETLIFY_IMAGES_CDN_DOMAIN?.trim())
+  );
+}
+
+/**
  * Indique si le code s'exécute dans Cloudflare Workers (détection par
  * variables d'environnement ou par `navigator.userAgent === "Cloudflare-Workers"`).
  */
@@ -50,6 +64,13 @@ export function isCloudflareRuntime(
         : null
       : userAgent;
   return ua === "Cloudflare-Workers";
+}
+
+/**
+ * Indique si le code s'exécute sur Netlify (build ou runtime Functions/Edge).
+ */
+export function isNetlifyRuntime(env: EnvMap = process.env): boolean {
+  return hasNetlifyEnvMarker(env);
 }
 
 /**
@@ -86,6 +107,29 @@ export function isCloudflarePreview(
 }
 
 /**
+ * Indique si le déploiement courant correspond à une prévisualisation ou à un
+ * déploiement de branche Netlify (`deploy-preview`, `branch-deploy`, branche
+ * hors `main` ou `MAI_DEPLOY_ENV=preview`).
+ */
+export function isNetlifyPreview(env: EnvMap = process.env): boolean {
+  if (!isNetlifyRuntime(env)) {
+    return false;
+  }
+  if (env.MAI_DEPLOY_ENV?.trim().toLowerCase() === "preview") {
+    return true;
+  }
+  const context = env.CONTEXT?.trim().toLowerCase();
+  if (context === "deploy-preview" || context === "branch-deploy") {
+    return true;
+  }
+  const branch = env.BRANCH?.trim();
+  if (branch && branch !== "main") {
+    return true;
+  }
+  return false;
+}
+
+/**
  * Résout la cible de déploiement active.
  */
 export function resolveDeployTarget(
@@ -95,7 +139,11 @@ export function resolveDeployTarget(
   if (isCloudflareRuntime(env, userAgent)) {
     return "cloudflare";
   }
-  if (isVercelRuntime(env ?? process.env)) {
+  const effectiveEnv = env ?? process.env;
+  if (isNetlifyRuntime(effectiveEnv)) {
+    return "netlify";
+  }
+  if (isVercelRuntime(effectiveEnv)) {
     return "vercel";
   }
   return "node";
