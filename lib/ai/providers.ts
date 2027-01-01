@@ -196,6 +196,8 @@ export function prepareOpenRouterRequestBody(
   return injectMaiIdentityPrompt(body, requestedModelId, "openai");
 }
 
+export const DEFAULT_OPENROUTER_BASE_URL = "https://openrouter.ai/api/v1";
+
 function isOpenRouterHost(baseUrl: string): boolean {
   try {
     const { hostname } = new URL(baseUrl);
@@ -203,6 +205,73 @@ function isOpenRouterHost(baseUrl: string): boolean {
   } catch {
     return true;
   }
+}
+
+export function isNetlifyAiGatewayUrl(rawUrl: string): boolean {
+  try {
+    const parsed = new URL(rawUrl);
+    return parsed.pathname.includes("/.netlify/ai");
+  } catch {
+    return rawUrl.includes("/.netlify/ai");
+  }
+}
+
+function isDirectOpenRouterKey(value: string | null | undefined): boolean {
+  return Boolean(value?.trim().startsWith("sk-or-"));
+}
+
+/**
+ * Résout l'URL de base OpenRouter effective.
+ *
+ * Netlify AI Gateway injecte automatiquement `OPENROUTER_BASE_URL=https://<site>/.netlify/ai`
+ * au runtime, ce qui détourne les appels vers le proxy Netlify (soumis aux guardrails
+ * ZDR / Free model training de Netlify) et provoque des HTTP 404.
+ *
+ * Dès qu'une vraie clé OpenRouter (`sk-or-…`, via `MAI_OPENROUTER_API_KEY`,
+ * `OPENROUTER_API_KEY` ou argument explicite) est présente, on court-circuite
+ * systématiquement `/.netlify/ai` (sauf opt-in explicite `MAI_ALLOW_NETLIFY_AI_GATEWAY=true`)
+ * pour appeler directement `https://openrouter.ai/api/v1`.
+ */
+export function resolveOpenRouterBaseUrl(options?: {
+  apiKey?: string | null;
+  env?: Record<string, string | undefined>;
+}): string {
+  const env = options?.env ?? process.env;
+  const rawBase = env.OPENROUTER_BASE_URL?.trim().replace(/\/+$/, "") || "";
+  if (!rawBase) {
+    return DEFAULT_OPENROUTER_BASE_URL;
+  }
+  const allowNetlifyGateway =
+    env.MAI_ALLOW_NETLIFY_AI_GATEWAY?.trim().toLowerCase() === "true" ||
+    env.MAI_ALLOW_NETLIFY_AI_GATEWAY?.trim() === "1";
+
+  const hasDirectKey =
+    isDirectOpenRouterKey(options?.apiKey) ||
+    isDirectOpenRouterKey(env.MAI_OPENROUTER_API_KEY) ||
+    isDirectOpenRouterKey(env.OPENROUTER_API_KEY);
+
+  if (isNetlifyAiGatewayUrl(rawBase) && hasDirectKey && !allowNetlifyGateway) {
+    return DEFAULT_OPENROUTER_BASE_URL;
+  }
+  return rawBase;
+}
+
+/**
+ * Détecte une réponse 404 de blocage ZDR / guardrails renvoyée par Netlify AI
+ * Gateway lorsqu'il a remplacé `OPENROUTER_API_KEY` par son propre jeton géré
+ * sur une branche / preview où la clé utilisateur n'est pas exposée.
+ */
+export function isNetlifyGuardrailBlockError(
+  status: number,
+  bodyPreview: string,
+  baseUrl: string
+): boolean {
+  if (status !== 404 || !isNetlifyAiGatewayUrl(baseUrl)) {
+    return false;
+  }
+  return /guardrail restrictions|Free model training violation|ZDR violation/i.test(
+    bodyPreview
+  );
 }
 
 function isValidUrlCitationAnnotation(item: unknown): boolean {
@@ -493,20 +562,25 @@ async function maskSovereignJsonResponse(
 export function resolveOpenRouterApiKey(options?: {
   apiKey?: string | null;
   baseUrl?: string;
+  env?: Record<string, string | undefined>;
   sessionToken?: string | null;
 }): string {
-  const envOpenRouterKey = process.env.OPENROUTER_API_KEY?.trim() || "";
+  const env = options?.env ?? process.env;
+  const dedicatedEnvKey = env.MAI_OPENROUTER_API_KEY?.trim() || "";
+  const envOpenRouterKey = env.OPENROUTER_API_KEY?.trim() || "";
   const userOpenRouterKey = options?.apiKey?.trim().startsWith("sk-or-")
     ? options.apiKey.trim()
     : "";
 
-  // Priorité si une clé `sk-or-…` est transmise explicitement en argument :
-  // elle prime sur `OPENROUTER_API_KEY`. Note : aucun stockage BYOK persistant
-  // n'est actif côté base (`getUserApiKey` retourne `null` depuis la migration
-  // 0106) ; les requêtes plateforme utilisent la clé d'instance. L'accès au
-  // MODÈLE reste toujours tranché par le forfait et le catalogue en amont.
+  // Priorité :
+  // 1. Clé `sk-or-…` transmise explicitement en argument ;
+  // 2. `MAI_OPENROUTER_API_KEY` (jamais surchargée par Netlify AI Gateway) ;
+  // 3. `OPENROUTER_API_KEY` si présente.
   if (userOpenRouterKey) {
     return userOpenRouterKey;
+  }
+  if (dedicatedEnvKey) {
+    return dedicatedEnvKey;
   }
   if (envOpenRouterKey) {
     return envOpenRouterKey;
@@ -514,8 +588,7 @@ export function resolveOpenRouterApiKey(options?: {
 
   const baseUrl =
     options?.baseUrl ||
-    process.env.OPENROUTER_BASE_URL?.replace(/\/+$/, "") ||
-    "https://openrouter.ai/api/v1";
+    resolveOpenRouterBaseUrl({ apiKey: options?.apiKey, env });
 
   if (isOpenRouterHost(baseUrl)) {
     throw new Error(
@@ -526,7 +599,7 @@ export function resolveOpenRouterApiKey(options?: {
   const fallbackKey =
     options?.apiKey?.trim() ||
     options?.sessionToken?.trim() ||
-    process.env.MAI_API_KEY?.trim() ||
+    env.MAI_API_KEY?.trim() ||
     "";
 
   if (!fallbackKey) {
@@ -776,10 +849,11 @@ function createOpenRouterLanguageModel(
     reasoningSink?: ReasoningDetailsSink;
   }
 ): LanguageModel {
-  // Redirection directe vers OpenRouter API v1 (sans passer par Val Town)
-  const openRouterBaseUrl =
-    process.env.OPENROUTER_BASE_URL?.replace(/\/+$/, "") ||
-    "https://openrouter.ai/api/v1";
+  // Redirection directe vers OpenRouter API v1 (en ignorant toute URL `/.netlify/ai`
+  // injectée automatiquement par Netlify AI Gateway dès qu'une clé `sk-or-…` existe).
+  const openRouterBaseUrl = resolveOpenRouterBaseUrl({
+    apiKey: options?.apiKey,
+  });
 
   const effectiveKey = resolveOpenRouterApiKey({
     apiKey: options?.apiKey,
@@ -805,6 +879,7 @@ function createOpenRouterLanguageModel(
     fetch: async (url, init) => {
       let urlStr = url.toString();
       if (
+        isOpenRouterHost(urlStr) &&
         urlStr.includes("/chat/completions") &&
         !urlStr.includes("/v1/chat/completions")
       ) {
@@ -892,6 +967,22 @@ function createOpenRouterLanguageModel(
           response.headers.get("x-request-id") ??
           response.headers.get("openrouter-request-id") ??
           "";
+        if (isNetlifyGuardrailBlockError(response.status, preview, urlStr)) {
+          console.error(
+            `[openrouter] netlify_ai_gateway_guardrail_block status=404 requestedModel=${modelId} targetModel=${targetModelId} — la clé OPENROUTER_API_KEY de l'instance n'est pas une clé directe sk-or- dans ce contexte de déploiement`
+          );
+          return Response.json(
+            {
+              error: {
+                code: "netlify_ai_gateway_guardrail",
+                message:
+                  "Le proxy AI Gateway de l'hébergeur a bloqué ce modèle gratuit par ses propres restrictions ZDR. Vérifiez que votre clé OPENROUTER_API_KEY (ou MAI_OPENROUTER_API_KEY) est bien exposée sur ce contexte de déploiement (Preview / Branch deploy).",
+                type: "configuration_error",
+              },
+            },
+            { status: 503 }
+          );
+        }
         console.error(
           `[openrouter] upstream_error status=${response.status}${requestId ? ` requestId=${redactMcpText(requestId, 120)}` : ""} requestedModel=${modelId} targetModel=${targetModelId} body=${preview}`
         );

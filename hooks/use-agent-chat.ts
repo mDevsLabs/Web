@@ -19,7 +19,11 @@ import type {
 } from "@/lib/agent/types";
 import type { ReasoningLevel } from "@/lib/ai/registry/reasoning";
 import { formatUserFacingAiError } from "@/lib/ai/server-error-message";
-import { clearInFlightChat, markInFlightChat } from "@/lib/chat/in-flight";
+import {
+  clearInFlightChat,
+  markInFlightChat,
+  useIsInFlightChat,
+} from "@/lib/chat/in-flight";
 import {
   deriveInitialChatTitle,
   upsertChatInHistoryCache,
@@ -274,12 +278,18 @@ export function useAgentChat({
   // l'affichage — le flux, lui, l'est.
   const locallyCreatedChatIdRef = useRef<string | null>(null);
 
+  const isInFlight = useIsInFlightChat(chatId);
+
   const { data: chatData, isLoading } = useSWR<
     AgentChatPayload,
     AgentMessagesKey
-  >(isNewChat ? null : agentMessagesKey(chatId), fetchAgentMessages, {
-    revalidateOnFocus: false,
-  });
+  >(
+    isNewChat || isInFlight ? null : agentMessagesKey(chatId),
+    fetchAgentMessages,
+    {
+      revalidateOnFocus: false,
+    }
+  );
 
   const initialMessages: ChatMessage[] = isNewChat
     ? []

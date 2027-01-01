@@ -14,6 +14,7 @@ import {
 import useSWR from "swr";
 import { type AgentMode, isAgentMode } from "@/lib/agent/channel";
 import type { AgentRunRecord } from "@/lib/agent/types";
+import { useIsInFlightChat } from "@/lib/chat/in-flight";
 import { apiEndpoints } from "@/lib/client/api-endpoints";
 import { fetcher } from "@/lib/utils";
 
@@ -145,8 +146,10 @@ export function AgentModeProvider({
     }
   }, [preference]);
 
+  const isInFlight = useIsInFlightChat(chatId);
+
   const { data } = useSWR<{ mode?: string; runs?: AgentRunRecord[] }>(
-    chatId ? apiEndpoints.agentRunsForChat(chatId) : null,
+    chatId && !isInFlight ? apiEndpoints.agentRunsForChat(chatId) : null,
     fetcher,
     {
       dedupingInterval: 30_000,

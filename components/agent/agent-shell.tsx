@@ -46,6 +46,7 @@ import {
   type ReasoningLevel,
 } from "@/lib/ai/registry/reasoning";
 import { downloadChatAsMarkdown } from "@/lib/chat/export-markdown";
+import { useIsInFlightChat } from "@/lib/chat/in-flight";
 import { apiEndpoints, pagePath } from "@/lib/client/api-endpoints";
 import type { MayComputerLiveStateDTO } from "@/lib/may/computer/constants";
 import { normalizeTierKey } from "@/lib/plans/tier-limits";
@@ -269,8 +270,10 @@ function AgentShellInner({
     setCurrentModelId,
   ]);
 
+  const isInFlight = useIsInFlightChat(chatId);
+
   const { data: chatRecord } = useSWR<ChatRecordMeta>(
-    isNewChat ? null : apiEndpoints.chatById(chatId),
+    isNewChat || isInFlight ? null : apiEndpoints.chatById(chatId),
     fetcher,
     {
       revalidateOnFocus: false,
@@ -314,7 +317,7 @@ function AgentShellInner({
 
   const runsHistoryKey = apiEndpoints.agentRunsForChat(chatId);
   const { data: history } = useSWR<AgentRunHistoryPayload>(
-    isNewChat ? null : runsHistoryKey,
+    isNewChat || isInFlight ? null : runsHistoryKey,
     fetcher,
     {
       revalidateOnFocus: false,

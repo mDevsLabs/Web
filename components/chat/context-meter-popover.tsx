@@ -18,6 +18,7 @@ import {
   formatExactNumberFr,
   formatTokenCountFr,
 } from "@/lib/chat/context-budget";
+import { useIsInFlightChat } from "@/lib/chat/in-flight";
 import { cn, fetcher } from "@/lib/utils";
 
 /**
@@ -56,14 +57,18 @@ export function ContextMeterPopover({
     query.set("contextWindow", String(Math.round(contextWindow)));
   }
 
+  const isInFlight = useIsInFlightChat(chatId);
+
   const { data: remote, mutate } = useSWR<ContextBreakdown>(
-    chatId && !isHome
+    chatId && !isHome && !isInFlight
       ? `/api/chat/${chatId}/context?${query.toString()}`
       : null,
     fetcher,
     {
       dedupingInterval: 10_000,
       revalidateOnFocus: false,
+      shouldRetryOnError: (error) =>
+        (error as { status?: number } | undefined)?.status !== 404,
     }
   );
 

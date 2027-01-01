@@ -22,7 +22,11 @@ import { useAutoResume } from "@/hooks/use-auto-resume";
 import { useSharedDraft } from "@/hooks/use-shared-draft";
 import { formatUserFacingAiError } from "@/lib/ai/server-error-message";
 import { getChatHistoryPaginationKey } from "@/lib/chat/history-pagination";
-import { clearInFlightChat, markInFlightChat } from "@/lib/chat/in-flight";
+import {
+  clearInFlightChat,
+  markInFlightChat,
+  useIsInFlightChat,
+} from "@/lib/chat/in-flight";
 import {
   deriveInitialChatTitle,
   upsertChatInHistoryCache,
@@ -94,16 +98,21 @@ export function ActiveChatProvider({
   prevPathnameRef.current = pathname;
 
   const chatId = chatIdFromUrl ?? newChatIdRef.current;
+  const isInFlight = useIsInFlightChat(chatId);
 
   const {
     data: chatData,
     isLoading,
     mutate: mutateChat,
-  } = useSWR(isNewChat ? null : apiEndpoints.messagesForChat(chatId), fetcher, {
-    revalidateOnFocus: false,
-    shouldRetryOnError: (error) =>
-      (error as { status?: number } | undefined)?.status !== 404,
-  });
+  } = useSWR(
+    isNewChat || isInFlight ? null : apiEndpoints.messagesForChat(chatId),
+    fetcher,
+    {
+      revalidateOnFocus: false,
+      shouldRetryOnError: (error) =>
+        (error as { status?: number } | undefined)?.status !== 404,
+    }
+  );
 
   const chatIdRef = useRef(chatId);
   chatIdRef.current = chatId;
@@ -476,6 +485,7 @@ export function ActiveChatProvider({
     const query = params.get("query");
     if (query && !hasAppendedQueryRef.current) {
       hasAppendedQueryRef.current = true;
+      markInFlightChat(chatId);
       window.history.replaceState(
         {},
         "",

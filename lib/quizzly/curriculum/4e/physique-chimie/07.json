@@ -1,0 +1,3204 @@
+{
+  "flashcards": [
+    {
+      "answer": "Une boucle complète reliant la borne positive de la pile à un récepteur, puis retour à la borne négative, interrupteur fermé et contacts serrés inclus.",
+      "hint": "Sans trajet fermé, aucun courant ne circule et la lampe reste éteinte.",
+      "id": "4e-physique-chimie-07-fc-1",
+      "question": "À quelle condition une lampe s'allume-t-elle dans un circuit simple sur pile ?"
+    },
+    {
+      "answer": "En série dans la branche dont on mesure le courant, avec un calibre supérieur à la valeur attendue.",
+      "hint": "Jamais en dérivation aux bornes d'un dipôle : il court-circuiterait presque le circuit.",
+      "id": "4e-physique-chimie-07-fc-2",
+      "question": "Comment branche-t-on un ampèremètre pour mesurer une intensité ?"
+    },
+    {
+      "answer": "Le courant qui arrive à un nœud se partage entre les branches : la somme des courants entrants égale la somme des courants sortants.",
+      "hint": "En série, il n'y a qu'un seul courant ; aux nœuds, il se partage en branches.",
+      "id": "4e-physique-chimie-07-fc-3",
+      "question": "Que dit la loi des nœuds sur les intensités en dérivation ?"
+    },
+    {
+      "answer": "Le voltmètre se branche en dérivation aux bornes du dipôle, avec un calibre supérieur à la tension attendue.",
+      "hint": "Un voltmètre en série bloquerait presque le courant de la boucle.",
+      "id": "4e-physique-chimie-07-fc-4",
+      "question": "Comment branche-t-on un voltmètre pour mesurer une tension ?"
+    }
+  ],
+  "id": "4e-physique-chimie-07",
+  "order": 7,
+  "subject": "physique-chimie",
+  "summarySheet": {
+    "category": "sciences",
+    "commonMistakes": [
+      "Brancher l'ampèremètre en dérivation aux bornes d'un dipôle (quasi court-circuit) ou le voltmètre en série dans la boucle, au lieu de l'ampèremètre en série dans la branche et du voltmètre en dérivation aux bornes."
+    ],
+    "keyPoints": [
+      "Un circuit ne fonctionne qu'en boucle fermée : générateur, récepteurs, fils continus, contacts serrés et interrupteur fermé pour laisser circuler le courant.",
+      "En série, un seul trajet relie tous les dipôles et couper la boucle éteint tout ; en dérivation, des branches parallèles entre deux nœuds fonctionnent indépendamment.",
+      "L'intensité se mesure en ampères avec un ampèremètre branché en série dans la branche ; en série elle est unique, aux nœuds elle se partage selon la loi des nœuds.",
+      "La tension se mesure en volts avec un voltmètre branché en dérivation aux bornes du dipôle ; en série les tensions s'additionnent, en dérivation elles sont communes entre les nœuds.",
+      "Un fil branché aux bornes d'un dipôle ou du générateur crée un court-circuit : courant excessif, échauffement et lampe court-circuitée qui s'éteint."
+    ],
+    "summary": "Synthèse de Physique-Chimie (4e) sur « L'électricité » : Circuit et Intensité et tension.",
+    "title": "L'électricité"
+  },
+  "title": "L'électricité",
+  "units": [
+    {
+      "id": "u1",
+      "order": 1,
+      "quizzes": [
+        {
+          "id": "q01",
+          "questions": [
+            {
+              "correctAnswers": [
+                0,
+                1
+              ],
+              "explanation": "La lampe ne reçoit du courant que si le circuit forme une boucle fermée : générateur, interrupteur fermé et fils continus jusqu'au retour à la pile.",
+              "id": "q1",
+              "options": [
+                "L'interrupteur est fermé et tous les fils sont bien reliés",
+                "La boucle est complète, de la pile jusqu'à la lampe puis retour à la pile",
+                "L'interrupteur reste ouvert pendant toute l'expérience",
+                "Un fil de la boucle est débranché des deux côtés"
+              ],
+              "question": "Parmi ces situations, lesquelles permettent à la lampe d'un circuit simple pile-interrupteur de s'allumer ?",
+              "type": "multiple_choice"
+            },
+            {
+              "correctAnswers": [
+                0
+              ],
+              "explanation": "Fermer l'interrupteur relie les deux parties du circuit : le courant peut alors traverser la lampe et revenir à la pile.",
+              "id": "q2",
+              "options": [
+                "La boucle électrique est devenue complète et le courant peut circuler",
+                "La pile a cessé de contenir des charges, dans ce montage précis, pendant cette expérience",
+                "Le fil est devenu un isolant parfait, dans le circuit décrit ici, au cours de cette manipulation",
+                "La lampe s'allume sans aucun courant, avec les fils utilisés dans l'énoncé"
+              ],
+              "question": "Dans le montage d'une torche, on referme l'interrupteur et la lampe s'allume aussitôt. Qu'est-ce qui vient de se produire dans le circuit ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [
+                1
+              ],
+              "explanation": "Un mauvais contact, même invisible, coupe la boucle. On resserre ou on repositionne chaque connexion avant de soupçonner la lampe.",
+              "id": "q3",
+              "options": [
+                "Peindre les fils en bleu",
+                "Contrôler que chaque extrémité de fil touche bien le métal du dipôle",
+                "Mettre la lampe au congélateur",
+                "Remplacer la pile par un aimant, à chaque essai réalisé ici, sur la table de TP décrite"
+              ],
+              "question": "Une lampe reliée à une pile neuve reste éteinte. L'interrupteur est bien fermé et les fils paraissent en place. Quelle vérification reste-t-il à tenter en premier ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [
+                2
+              ],
+              "explanation": "Un interrupteur ouvert interrompt la circulation du courant : le moteur, qui n'est plus alimenté, s'arrête.",
+              "id": "q4",
+              "options": [
+                "Il tourne plus vite",
+                "Il fabrique sa propre pile",
+                "Il s'arrête, car plus aucun courant ne le traverse",
+                "Il continue grâce au fil ouvert"
+              ],
+              "question": "On ouvre l'interrupteur d'une boucle contenant une pile et un moteur. Que constate-t-on pour le moteur ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [
+                3
+              ],
+              "explanation": "Il faut deux connexions : une pour alimenter la lampe depuis une borne de la pile, une pour ramener le courant vers l'autre borne.",
+              "id": "q5",
+              "options": [
+                "la pile ne contient qu'une seule borne utile",
+                "un seul fil suffit toujours à allumer une lampe, dès le premier essai effectué",
+                "la lampe a besoin de deux piles identiques",
+                "le trajet du courant n'est pas bouclé jusqu'à la seconde borne de la pile"
+              ],
+              "question": "Un élève relie une pile aux deux bornes d'une lampe avec un seul fil, l'autre borne restant libre. La lampe reste éteinte parce que :",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [
+                0
+              ],
+              "explanation": "Par convention, à l'extérieur du générateur, le courant circule de la borne positive vers la borne négative à travers les dipôles.",
+              "id": "q6",
+              "options": [
+                "De la borne positive vers la borne négative",
+                "Uniquement dans le sens des aiguilles d'une montre",
+                "Dans les deux sens à la fois dans le même fil",
+                "Il reste immobile tant que la lampe brille, dans les conditions de l'énoncé"
+              ],
+              "question": "Dans un circuit en boucle fermée, dans quel sens le courant conventionnel part-il de la pile ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [
+                1
+              ],
+              "explanation": "Il faut un aller et un retour : un fil relie la pile à la lampe et un second ramène le courant à la pile.",
+              "id": "q7",
+              "options": [
+                "Un seul fil suffit dans tous les cas",
+                "Deux fils reliant chacune des bornes de la pile à une borne de la lampe",
+                "Aucun fil n'est nécessaire pour allumer la lampe, avec le branchement décrit ici",
+                "Trois fils au moins sont toujours imposés"
+              ],
+              "question": "Combien de fils au minimum faut-il pour relier une pile à une lampe et l'allumer ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [
+                2
+              ],
+              "explanation": "Si tous les dipôles sont présents et l'interrupteur fermé, un contact défectueux est la première cause à vérifier.",
+              "id": "q8",
+              "options": [
+                "le moteur tourne sans recevoir de courant",
+                "la boucle fermée empêche toujours le courant",
+                "une connexion desserrée quelque part dans la boucle",
+                "la pile alimente le circuit à l'envers dans les fils"
+              ],
+              "question": "Un circuit contient une pile, un interrupteur fermé, un moteur et des fils intacts, mais le moteur ne tourne pas. La cause la plus probable est :",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [
+                3
+              ],
+              "explanation": "Couper la boucle en un point suffit à arrêter le courant partout dans le circuit série simple.",
+              "id": "q9",
+              "options": [
+                "La lampe brille davantage",
+                "La pile se recharge toute seule",
+                "Le courant contourne le fil manquant",
+                "La lampe s'éteint immédiatement, car le courant ne circule plus"
+              ],
+              "question": "Que se passe-t-il si l'on débranche un fil au milieu d'une boucle fermée qui alimentait une lampe ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [
+                0
+              ],
+              "explanation": "Le symbole de l'interrupteur ouvert comporte une coupure : tant que ce vide n'est pas fermé, aucun courant ne passe.",
+              "id": "q10",
+              "options": [
+                "une lampe éteinte, puisque l'interrupteur laisse un vide dans le circuit",
+                "un moteur qui tourne deux fois plus vite",
+                "une pile qui alimente le fil inverse",
+                "un circuit sans courant mais lampe allumée, dans ce montage précis, pendant cette expérience"
+              ],
+              "question": "Sur un schéma, la boucle est complète mais l'interrupteur est dessiné avec l'écart caractéristique de l'ouverture. Le montage réel correspondant doit montrer :",
+              "type": "single_choice"
+            }
+          ],
+          "title": "Une boucle complète pour allumer la lampe"
+        },
+        {
+          "id": "q02",
+          "questions": [
+            {
+              "correctAnswers": [
+                0,
+                2
+              ],
+              "explanation": "Un récepteur consomme l'énergie électrique : la lampe produit de la lumière et le moteur produit un mouvement.",
+              "id": "q1",
+              "options": [
+                "La lampe, qui la transforme surtout en lumière",
+                "La pile, qui fournit l'énergie électrique",
+                "Le moteur, qui la transforme surtout en mouvement",
+                "Les fils de connexion, qui transportent le courant sans le consommer"
+              ],
+              "question": "Dans un circuit scolaire simple, quels dipôles jouent le rôle de récepteurs, c'est-à-dire reçoivent l'énergie électrique ?",
+              "type": "multiple_choice"
+            },
+            {
+              "correctAnswers": [
+                1
+              ],
+              "explanation": "Le générateur fournit l'énergie électrique ; les récepteurs la transforment ensuite en lumière, mouvement ou chaleur.",
+              "id": "q2",
+              "options": [
+                "fabriquer la lumière directement dans le verre",
+                "fournir l'énergie électrique",
+                "retenir le courant pour l'empêcher d'avancer",
+                "transformer la lumière en électricité"
+              ],
+              "question": "Le rôle de la pile dans le circuit d'une lampe de poche est de :",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [
+                2
+              ],
+              "explanation": "Le moteur reçoit l'énergie électrique et la convertit en énergie de mouvement : c'est un récepteur.",
+              "id": "q3",
+              "options": [
+                "Un générateur, car il crée la pile",
+                "Un fil, car il laisse passer le courant",
+                "Un récepteur, car il transforme l'énergie électrique en mouvement",
+                "Un interrupteur, car il commande la lampe, dans le circuit décrit ici"
+              ],
+              "question": "Un moteur de ventilateur de jouet se met à tourner dès qu'on le relie à la pile. Ce dipôle est donc :",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [
+                3
+              ],
+              "explanation": "Fermé, l'interrupteur laisse passer le courant ; ouvert, il coupe la boucle et commande l'arrêt des récepteurs.",
+              "id": "q4",
+              "options": [
+                "Il produit le courant comme une pile",
+                "Il transforme le courant en lumière",
+                "Il augmente toujours la tension de la pile",
+                "Il commande la circulation du courant en ouvrant ou en fermant la boucle"
+              ],
+              "question": "Quelle proposition décrit correctement l'interrupteur d'un circuit ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [
+                0
+              ],
+              "explanation": "Les fils assurent la continuité électrique entre les bornes des dipôles, sans consommer l'énergie à la place des récepteurs.",
+              "id": "q5",
+              "options": [
+                "relier les dipôles entre eux en laissant passer le courant",
+                "allumer la lampe sans pile",
+                "stocker l'énergie de la pile",
+                "bloquer le courant quand il est chaud, au cours de cette manipulation"
+              ],
+              "question": "Les fils de connexion servent principalement à :",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [
+                1
+              ],
+              "explanation": "La DEL reçoit l'énergie électrique et la convertit en lumière : c'est un récepteur, branché dans le bon sens.",
+              "id": "q6",
+              "options": [
+                "générateur qui recharge la pile, avec les fils utilisés dans l'énoncé",
+                "récepteur lumineux alimenté par la pile",
+                "interrupteur de la boucle, à chaque essai réalisé ici",
+                "fil de connexion principal, sur la table de TP décrite"
+              ],
+              "question": "Une diode électroluminescente (DEL) de lanterne brille en recevant du courant. Pour ce circuit, elle joue le rôle de :",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [
+                2
+              ],
+              "explanation": "Pile et interrupteur gardent leurs rôles ; seul le récepteur change, et l'énergie devient du mouvement au lieu de la lumière.",
+              "id": "q7",
+              "options": [
+                "Le générateur du circuit",
+                "La nature des fils conducteurs, dès le premier essai effectué",
+                "Le récepteur, donc la forme finale de l'énergie utilisée",
+                "L'existence même de la boucle"
+              ],
+              "question": "On remplace la lampe d'un circuit par un petit moteur qui tourne. Le générateur reste la pile. Qu'a-t-on changé ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [
+                3
+              ],
+              "explanation": "Dans les circuits étudiés, la pile est le générateur : c'est elle qui fournit l'énergie électrique aux récepteurs.",
+              "id": "q8",
+              "options": [
+                "Une lampe éteinte",
+                "Un moteur à l'arrêt",
+                "Un interrupteur ouvert",
+                "Une pile branchée dans la boucle"
+              ],
+              "question": "Parmi ces dipôles, lequel peut fournir de l'énergie électrique au reste du circuit ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [
+                0
+              ],
+              "explanation": "La pile est le générateur et la lampe est un récepteur : leurs rôles sont opposés dans la chaîne d'énergie.",
+              "id": "q9",
+              "options": [
+                "l'un reçoit l'énergie et l'autre la fournit au circuit",
+                "les deux coupent le courant",
+                "aucun des deux ne sert dans la boucle",
+                "ils se branchent toujours en dérivation, dans les conditions de l'énoncé"
+              ],
+              "question": "Un élève confond la lampe et la pile sur son schéma. Pour corriger, il doit se rappeler que :",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [
+                1
+              ],
+              "explanation": "Chaque lampe allumée consomme une partie de l'énergie fournie par la pile et la convertit en lumière.",
+              "id": "q10",
+              "options": [
+                "générateurs, car elles rechargent la pile",
+                "récepteurs",
+                "interrupteurs permanents",
+                "fils de connexion isolés"
+              ],
+              "question": "Dans une guirlande de fête alimentée par une pile, les petites lampes qui brillent sont des dipôles :",
+              "type": "single_choice"
+            }
+          ],
+          "title": "Les dipôles et leurs rôles au quotidien"
+        },
+        {
+          "id": "q03",
+          "questions": [
+            {
+              "correctAnswers": [
+                0,
+                3
+              ],
+              "explanation": "La lampe et la pile ont des symboles normalisés précis : filament pour la lampe, couple de traits de longueurs différentes pour la pile.",
+              "id": "q1",
+              "options": [
+                "Un cercle traversé d'une croix ou une boucle filamentaire pour la lampe",
+                "Un cercle avec la lettre A pour la pile",
+                "Une flèche brisée pour représenter un fil conducteur",
+                "Deux traits longs et courts pour la pile, le long indiquant la borne positive"
+              ],
+              "question": "Sur un schéma de circuit, quelles correspondances symbole-dipôle sont correctes ?",
+              "type": "multiple_choice"
+            },
+            {
+              "correctAnswers": [
+                2
+              ],
+              "explanation": "Fermé, le contact de l'interrupteur est joint au trait fixe : la boucle est continue sur le schéma comme sur le montage.",
+              "id": "q2",
+              "options": [
+                "Le trait mobile est absent du schéma",
+                "Deux piles dessinent la coupure",
+                "Le trait mobile touche le contact",
+                "Le fil est colorié en rouge"
+              ],
+              "question": "Comment reconnaît-on le symbole de l'interrupteur fermé sur un schéma ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [
+                3
+              ],
+              "explanation": "L'écart dessiné représente la coupure réelle de l'interrupteur ouvert : la boucle est interrompue.",
+              "id": "q3",
+              "options": [
+                "Le fil est plus épais à cet endroit",
+                "La lampe est en court-circuit",
+                "La pile est déchargée",
+                "L'interrupteur est ouvert et le courant ne peut pas circuler"
+              ],
+              "question": "Sur le schéma d'une boucle, un petit espace vide coupe le trait de l'interrupteur. Que signifie ce dessin ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [
+                0
+              ],
+              "explanation": "Le moteur est représenté par un cercle avec la lettre M en son centre, à distinguer du symbole de la lampe.",
+              "id": "q4",
+              "options": [
+                "M",
+                "P",
+                "A",
+                "V"
+              ],
+              "question": "Le symbole d'un moteur sur un schéma est généralement un cercle portant la lettre :",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [
+                1
+              ],
+              "explanation": "Chaque trait du schéma correspond à un fil réel reliant deux bornes ; aucun trait ne représente autre chose.",
+              "id": "q5",
+              "options": [
+                "les trajets de la lumière dans la pièce, avec le branchement décrit ici",
+                "les fils de connexion reliant les bornes des dipôles",
+                "les flèches du vent dans la salle",
+                "les ombres portées des dipôles"
+              ],
+              "question": "En lisant un schéma, les traits qui relient les symboles entre eux représentent :",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [
+                2
+              ],
+              "explanation": "Un seul chemin fermé passant par chaque dipôle définit le montage en série, quelle que soit la forme du dessin.",
+              "id": "q6",
+              "options": [
+                "dérivation, car il y a trois dipôles, dans ce montage précis",
+                "court-circuit, car la boucle est fermée, pendant cette expérience",
+                "série, car les dipôles se suivent dans une seule boucle",
+                "parallèle, car la lampe brille, dans le circuit décrit ici"
+              ],
+              "question": "Un schéma montre une pile, un interrupteur fermé et une lampe reliés en boucle unique, sans trait supplémentaire. Le montage est en :",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [
+                3
+              ],
+              "explanation": "Le schéma impose l'ordre et les connexions : le montage réel doit reproduire exactement cette boucle.",
+              "id": "q7",
+              "options": [
+                "Dessiner le schéma sur le fil",
+                "Placer tous les dipôles au même point, au cours de cette manipulation, avec les fils utilisés dans l'énoncé",
+                "Oublier un fil pour gagner du temps",
+                "Suivre l'ordre des dipôles le long de la boucle et relier chaque borne prévue"
+              ],
+              "question": "Quelle précaution prend-on lorsqu'on passe d'un schéma au montage réel d'un circuit en série ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [
+                0
+              ],
+              "explanation": "Sans point de connexion dessiné, les fils se croisent simplement : il n'y a pas de liaison électrique au croisement.",
+              "id": "q8",
+              "options": [
+                "Les fils se croisent sans être reliés électriquement à cet endroit",
+                "Un dipôle est caché sous le trait",
+                "La pile alimente les deux fils",
+                "Le circuit est automatiquement court-circuité"
+              ],
+              "question": "Sur un schéma, deux traits se croisent sans point noir au croisement. Que faut-il en conclure ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [
+                1
+              ],
+              "explanation": "La pile est dessinée par deux traits parallèles de longueurs inégales : le plus long correspond à sa borne positive.",
+              "id": "q9",
+              "options": [
+                "la lampe du circuit",
+                "la pile, dont le long trait marque la borne positive",
+                "le moteur du montage, à chaque essai réalisé ici, sur la table de TP décrite",
+                "le fil de connexion"
+              ],
+              "question": "Le symbole comportant un long trait et un court trait côte à côte désigne :",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [
+                2
+              ],
+              "explanation": "La correspondance se vérifie par la nature des dipôles et par leurs branchements, pas par l'esthétique du dessin.",
+              "id": "q10",
+              "options": [
+                "que les fils ont exactement la même couleur, dès le premier essai effectué, dans les conditions de l'énoncé",
+                "que la lampe est dessinée plus grande que la pile, avec le branchement décrit ici",
+                "que chaque dipôle du dessin est présent et relié aux mêmes bornes sur la table",
+                "que le schéma tient sur une seule feuille, dans ce montage précis, pendant cette expérience"
+              ],
+              "question": "Pour vérifier qu'un schéma correspond au montage, on contrôle en particulier :",
+              "type": "single_choice"
+            }
+          ],
+          "title": "Symboles normalisés et lecture de schémas"
+        },
+        {
+          "id": "q04",
+          "questions": [
+            {
+              "correctAnswers": [
+                1,
+                2
+              ],
+              "explanation": "Le cuivre et les contacts métalliques conduisent le courant ; le plastique et la laine sont des isolants qui ne font que protéger ou décorer.",
+              "id": "q1",
+              "options": [
+                "Le boîtier en plastique qui tient la lanterne",
+                "Le fil de cuivre qui relie la pile à la lampe",
+                "Le culot métallique de la lampe, au centre de son contact",
+                "Le fil de laine qui décore la poignée"
+              ],
+              "question": "Dans une boucle de lanterne, quels éléments sont des conducteurs électriques utiles au passage du courant ?",
+              "type": "multiple_choice"
+            },
+            {
+              "correctAnswers": [
+                3
+              ],
+              "explanation": "Le test est simple : lampe allumée, l'objet inséré conduit le courant ; lampe éteinte, il l'isole.",
+              "id": "q2",
+              "options": [
+                "un isolant parfait",
+                "un générateur de courant, dans le circuit décrit ici, au cours de cette manipulation",
+                "un interrupteur ouvert",
+                "conducteur, car il permet au courant de traverser la boucle"
+              ],
+              "question": "Pour tester si un objet laisse passer le courant, on le place dans une boucle avec une pile et une lampe. Si la lampe s'allume, l'objet est :",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [
+                0
+              ],
+              "explanation": "La gaine plastique isole le conducteur : elle empêche les contacts involontaires et protège contre les courts-circuits.",
+              "id": "q3",
+              "options": [
+                "Une gaine en plastique isolante autour du cuivre",
+                "Une peinture métallique conductrice",
+                "Un fil de fer nu et brillant",
+                "Une feuille d'aluminium de cuisine"
+              ],
+              "question": "Quelle matière choisit-on couramment pour recouvrir un fil de connexion afin de protéger les mains ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [
+                1
+              ],
+              "explanation": "Le fer conduit le courant et ferme la boucle utile, alors que le bois sec est un isolant qui la coupe.",
+              "id": "q4",
+              "options": [
+                "Elle s'allume dans les deux cas",
+                "Elle s'allume avec le fer et reste éteinte avec le bois sec",
+                "Elle s'allume seulement avec le bois",
+                "Elle clignote sans raison avec les deux, avec les fils utilisés dans l'énoncé"
+              ],
+              "question": "Un bâton en bois sec et une tige en fer sont testés tour à tour dans la boucle témoin. Que prévoit-on pour la lampe ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [
+                2
+              ],
+              "explanation": "Les isolants comme le caoutchouc bloquent le passage du courant à travers la matière et protègent l'utilisateur.",
+              "id": "q5",
+              "options": [
+                "conducteur plus rapide que le cuivre",
+                "transformé en pile dès qu'on le touche",
+                "isolant électrique",
+                "fondu par le courant sans danger"
+              ],
+              "question": "Le caoutchouc des gants d'électricité protège parce qu'il est :",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [
+                3
+              ],
+              "explanation": "Le même montage réagit différemment selon la matière testée : plastique isolant, métal conducteur.",
+              "id": "q6",
+              "options": [
+                "les deux objets sont des générateurs",
+                "la lampe ne fonctionne qu'avec les cuillères, à chaque essai réalisé ici, sur la table de TP décrite",
+                "le plastique fabrique du courant",
+                "le plastique est isolant alors que le métal de la cuillère est conducteur"
+              ],
+              "question": "Une règle en plastique insérée dans la boucle éteint la lampe, puis une cuillère métallique rallume cette même lampe. On en déduit que :",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [
+                0
+              ],
+              "explanation": "Le métal des bornes conduit le courant et permet une connexion fiable entre fil et dipôle.",
+              "id": "q7",
+              "options": [
+                "Pour assurer un bon contact électrique avec les fils et les pinces crocodiles",
+                "Pour remplacer les fils de connexion",
+                "Pour isoler la pile du circuit",
+                "Pour décorer uniquement la table de TP"
+              ],
+              "question": "Pourquoi les bornes des dipôles scolaires sont-elles souvent en métal brillant ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [
+                1
+              ],
+              "explanation": "Une gaine abîmée expose le conducteur : le fil doit être retiré du service pour éviter tout contact dangereux.",
+              "id": "q8",
+              "options": [
+                "Continuer en touchant le cuivre à mains nues",
+                "Écarter ce fil et le signaler, car son isolation n'est plus sûre",
+                "Couper le fil au milieu pour le raccourcir",
+                "Placer le fil déchiré directement sur la pile, dès le premier essai effectué"
+              ],
+              "question": "Un fil dont la gaine plastique est déchirée et fendue laisse voir le cuivre. Que faut-il faire avant de s'en servir ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [
+                2
+              ],
+              "explanation": "L'enveloppe de verre isole et protège, mais c'est le filament conducteur situé à l'intérieur qui est traversé par le courant.",
+              "id": "q9",
+              "options": [
+                "Le verre transforme le courant en lumière, dans les conditions de l'énoncé",
+                "Le courant traverse toujours le verre en premier, avec le branchement décrit ici",
+                "Le courant passe par le filament métallique intérieur",
+                "Le filament est en plastique isolant, dans ce montage précis"
+              ],
+              "question": "Le verre d'une lampe n'est pas traversé par le courant, pourtant la lampe brille. Comment expliquer ce point ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [
+                3
+              ],
+              "explanation": "L'acier conduit le courant et rallume la lampe témoin ; liège, coton sec, polystyrène et papier sont des isolants.",
+              "id": "q10",
+              "options": [
+                "Un bouchon en liège",
+                "Une ficelle de coton sec",
+                "Un morceau de polystyrène, pendant cette expérience",
+                "Une lame de couteau en acier bien propre"
+              ],
+              "question": "Dans la liste suivante, quel objet est le seul à pouvoir fermer utilement la boucle de test quand on l'insère entre deux pinces ?",
+              "type": "single_choice"
+            }
+          ],
+          "title": "Conducteurs et isolants dans le montage"
+        },
+        {
+          "id": "q05",
+          "questions": [
+            {
+              "correctAnswers": [
+                1,
+                3
+              ],
+              "explanation": "La série se reconnaît à son chemin unique : un seul trajet fermé passe par le générateur et par chaque récepteur.",
+              "id": "q1",
+              "options": [
+                "Chaque lampe possède sa propre boucle indépendante",
+                "Tous les dipôles se suivent dans une seule boucle fermée",
+                "Retirer une lampe laisse les autres allumées normalement",
+                "Le courant traverse les dipôles les uns après les autres, sans branche parallèle"
+              ],
+              "question": "Dans un montage en série bien réalisé, quelles affirmations sont vraies ?",
+              "type": "multiple_choice"
+            },
+            {
+              "correctAnswers": [
+                0
+              ],
+              "explanation": "En série, la pile alimente deux récepteurs sur le même trajet : chaque lampe reçoit moins d'énergie et brille moins fort.",
+              "id": "q2",
+              "options": [
+                "plus faible pour chacune, car l'énergie est partagée entre les deux lampes",
+                "deux fois plus fort pour chacune",
+                "nul, les lampes ne brillent jamais en série",
+                "alterné, une lampe sur deux seulement"
+              ],
+              "question": "Deux lampes identiques et une pile sont branchées en série. Par rapport à une seule lampe sur la même pile, leur éclat est en général :",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [
+                1
+              ],
+              "explanation": "Dans une série, chaque dipôle appartient à l'unique boucle : en retirer un sans pont coupe le courant partout.",
+              "id": "q3",
+              "options": [
+                "elles brillent un peu moins",
+                "elles s'éteignent toutes, car la boucle est ouverte",
+                "une seule s'éteint, les autres restent normales, dans le circuit décrit ici",
+                "elles clignotent puis se rallument seules"
+              ],
+              "question": "On retire une lampe d'une guirlande ancienne en série sans relier les fils entre eux. Résultat immédiat pour les autres lampes :",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [
+                2
+              ],
+              "explanation": "Un seul interrupteur dans la boucle série commande tous les récepteurs à la fois.",
+              "id": "q4",
+              "options": [
+                "le moteur s'arrête mais la lampe reste allumée",
+                "la lampe s'éteint mais le moteur tourne plus vite",
+                "tous les deux s'arrêtent et s'éteignent ensemble",
+                "ils se mettent à fonctionner à l'envers"
+              ],
+              "question": "Un moteur et une lampe sont en série avec une pile. On ouvre l'interrupteur placé dans la boucle. Le moteur et la lampe réagissent ainsi :",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [
+                3
+              ],
+              "explanation": "Chaque lampe supplémentaire en série reçoit une part plus faible de l'énergie fournie par le même générateur.",
+              "id": "q5",
+              "options": [
+                "encore plus lumineuses, au cours de cette manipulation",
+                "toutes éteintes sans exception, avec les fils utilisés dans l'énoncé",
+                "lumineuses une fois sur deux, à chaque essai réalisé ici",
+                "encore moins lumineuses qu'avec deux lampes seulement"
+              ],
+              "question": "Dans une boucle série, ajouter une troisième lampe identique sans changer la pile rend le plus souvent les lampes :",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [
+                0
+              ],
+              "explanation": "En série, le courant suit un seul chemin : il traverse la pile, la première lampe, la seconde lampe, puis revient à la pile.",
+              "id": "q6",
+              "options": [
+                "Pile, lampe A, lampe B et retour à la pile sur un chemin unique",
+                "Deux boucles séparées partageant la pile",
+                "Une lampe branchée entre deux nœuds parallèles",
+                "Un fil reliant directement les bornes de la pile, sur la table de TP décrite"
+              ],
+              "question": "Quelle disposition correspond à un montage en série de deux lampes ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [
+                1
+              ],
+              "explanation": "La pile conserve sa tension entre ses bornes, mais l'ouverture du circuit empêche toute circulation du courant.",
+              "id": "q7",
+              "options": [
+                "les lampes brillent davantage",
+                "aucun courant ne circule et les deux lampes restent éteintes",
+                "la pile se décharge plus vite",
+                "les lampes se relient en dérivation"
+              ],
+              "question": "Un circuit série comporte une pile de 6 V, un interrupteur fermé et deux lampes. Si l'interrupteur s'ouvre, la tension reste aux bornes de la pile mais :",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [
+                2
+              ],
+              "explanation": "Le filament grillé interrompt l'unique trajet du courant : toutes les lampes de la chaîne série s'éteignent.",
+              "id": "q8",
+              "options": [
+                "Parce que la pile refuse de les alimenter",
+                "Parce que les lampes voisines absorbent tout le courant, dès le premier essai effectué",
+                "Parce qu'elles sont en série et que le filament coupé ouvre la boucle unique",
+                "Parce que la guirlande devient un court-circuit"
+              ],
+              "question": "Pourquoi une file de lampes de Noël anciennes s'éteint-elle entièrement dès qu'une ampoule est grillée ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [
+                3
+              ],
+              "explanation": "Dans une boucle série, l'ordre des dipôles ne change ni le trajet unique ni la circulation du courant.",
+              "id": "q9",
+              "options": [
+                "devient impossible dans tous les cas",
+                "transforme le montage en dérivation",
+                "supprime le courant dans la lampe",
+                "reste identique"
+              ],
+              "question": "En série, si l'on intervertit l'ordre de la pile et de l'interrupteur le long de la boucle, le fonctionnement :",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [
+                0
+              ],
+              "explanation": "Deux piles en série aidant dans le même sens fournissent une tension totale plus grande aux récepteurs.",
+              "id": "q10",
+              "options": [
+                "une alimentation plus forte, donc des lampes plus lumineuses qu'avec une pile",
+                "des lampes indépendantes les unes des autres, dans les conditions de l'énoncé",
+                "une boucle automatiquement ouverte",
+                "l'arrêt immédiat de toutes les lampes"
+              ],
+              "question": "Un élève branche deux piles en série dans la même boucle. L'effet recherché sur les lampes est en général :",
+              "type": "single_choice"
+            }
+          ],
+          "title": "Le montage en série, une seule boucle"
+        },
+        {
+          "id": "q06",
+          "questions": [
+            {
+              "correctAnswers": [
+                2,
+                3
+              ],
+              "explanation": "La dérivation comporte des branches parallèles entre deux nœuds : ouvrir une branche n'empêche pas le courant de circuler dans les autres.",
+              "id": "q1",
+              "options": [
+                "Tous les dipôles sont sur une seule boucle sans embranchement",
+                "Retirer un récepteur éteint obligatoirement tous les autres",
+                "Le courant principal se répartit entre plusieurs branches reliées aux mêmes nœuds",
+                "Chaque branche peut fonctionner indépendamment des autres branches"
+              ],
+              "question": "Dans un circuit en dérivation, quelles propriétés retrouve-t-on ?",
+              "type": "multiple_choice"
+            },
+            {
+              "correctAnswers": [
+                1
+              ],
+              "explanation": "Deux dipôles reliés aux mêmes bornes entre deux nœuds forment des branches en dérivation l'une par rapport à l'autre.",
+              "id": "q2",
+              "options": [
+                "série, car il y a deux lampes",
+                "dérivation, car elles occupent des branches parallèles entre A et B",
+                "court-circuit, car A et B sont reliés",
+                "boucle ouverte, car il y a un nœud"
+              ],
+              "question": "Deux lampes sont branchées chacune entre les mêmes deux nœuds A et B, sur la même pile. Ces lampes sont en :",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [
+                2
+              ],
+              "explanation": "La branche grillée est ouverte, mais le courant peut toujours circuler dans les branches voisines restées fermées.",
+              "id": "q3",
+              "options": [
+                "s'éteignent toutes immédiatement",
+                "brillent deux fois plus fort",
+                "continuent de briller normalement",
+                "ne reçoivent plus aucun courant du tout"
+              ],
+              "question": "Dans une installation en dérivation, une lampe de branche grille et son filament se coupe. Les lampes des autres branches :",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [
+                3
+              ],
+              "explanation": "Le nœud est le point de branchement : le courant s'y répartit entre les différentes branches du circuit.",
+              "id": "q4",
+              "options": [
+                "Le milieu d'un fil de connexion, avec le branchement décrit ici, dans ce montage précis",
+                "La borne positive de la pile, pendant cette expérience, dans le circuit décrit ici",
+                "Le centre du filament d'une lampe, au cours de cette manipulation, avec les fils utilisés dans l'énoncé",
+                "Un point de jonction où se rejoignent au moins trois fils ou branches"
+              ],
+              "question": "Qu'appelle-t-on un nœud dans un schéma en dérivation ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [
+                0
+              ],
+              "explanation": "Chaque branche forme un chemin complet entre les deux nœuds, avec ses propres dipôles et son propre courant.",
+              "id": "q5",
+              "options": [
+                "relie les deux nœuds en passant par un ou plusieurs dipôles",
+                "ne contient jamais aucun dipôle",
+                "est toujours un fil seul sans retour",
+                "s'arrête au premier croisement de fils, à chaque essai réalisé ici"
+              ],
+              "question": "Une branche d'un circuit en dérivation est la partie du trajet qui :",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [
+                1
+              ],
+              "explanation": "L'interrupteur placé dans une branche ne commande que cette branche ; les autres branches restent fermées et alimentées.",
+              "id": "q6",
+              "options": [
+                "toutes les lampes de la maison",
+                "uniquement cette lampe, les autres branches restant alimentées",
+                "les fils des autres branches",
+                "les nœuds du circuit"
+              ],
+              "question": "Dans la maison, ouvrir l'interrupteur d'une lampe en dérivation avec d'autres lampes éteint :",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [
+                2
+              ],
+              "explanation": "La dérivation maintient la même tension entre les nœuds : retirer une branche ne modifie pas l'alimentation des branches restantes.",
+              "id": "q7",
+              "options": [
+                "s'éteignent aussitôt",
+                "brillent beaucoup moins fort, sur la table de TP décrite",
+                "restent allumées avec le même éclat qu'avant",
+                "font fondre la pile"
+              ],
+              "question": "Trois lampes identiques sont en dérivation sur une pile stable. Si l'on en débranche proprement une, les deux autres :",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [
+                3
+              ],
+              "explanation": "Le point de connexion dessiné au croisement de plusieurs fils matérialise le nœud du montage en dérivation.",
+              "id": "q8",
+              "options": [
+                "une lampe grillée cachée, dès le premier essai effectué",
+                "un court-circuit obligatoire, dans les conditions de l'énoncé",
+                "la borne négative de la pile, avec le branchement décrit ici",
+                "un nœud où le courant se partage entre les branches"
+              ],
+              "question": "Sur un schéma, un point noir marque la jonction de trois fils au départ de deux lampes parallèles. Ce point noir représente :",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [
+                0
+              ],
+              "explanation": "En dérivation, chaque lampe possède sa branche et son interrupteur : elle fonctionne sans dépendre des autres lampes.",
+              "id": "q9",
+              "options": [
+                "Pour commander chaque lampe indépendamment sans éteindre les autres",
+                "Pour supprimer tous les interrupteurs",
+                "Pour que les lampes brillent une seule fois sur deux, dans ce montage précis",
+                "Pour éviter tout branchement aux prises"
+              ],
+              "question": "Pourquoi l'éclairage d'une maison est-il câblé en dérivation plutôt qu'en série ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [
+                1
+              ],
+              "explanation": "La partie commune à toutes les lampes relève de la série, tandis que les lampes entre les deux nœuds sont en dérivation.",
+              "id": "q10",
+              "options": [
+                "uniquement en série sans aucun nœud",
+                "mixte, avec une partie série commune et une partie en dérivation",
+                "une boucle ouverte impossible à réaliser",
+                "un montage sans courant"
+              ],
+              "question": "Un circuit comporte une branche principale avec la pile et l'interrupteur général, puis deux branches parallèles de lampes. Le montage est :",
+              "type": "single_choice"
+            }
+          ],
+          "title": "Le montage en dérivation et ses branches"
+        },
+        {
+          "id": "q07",
+          "questions": [
+            {
+              "correctAnswers": [
+                0,
+                1
+              ],
+              "explanation": "Le court-circuit offre au courant un chemin presque sans résistance : l'intensité devient excessive et le générateur chauffe.",
+              "id": "q1",
+              "options": [
+                "Le courant emprunte un fil de très faible résistance au lieu du récepteur prévu",
+                "La pile ou le générateur débite un courant anormalement fort et chauffe",
+                "La lampe en court-circuit brille deux fois plus fort",
+                "Le courant s'arrête complètement dans tout le circuit"
+              ],
+              "question": "Dans un court-circuit bien caractérisé, quelles conséquences peut-on observer sur le circuit ?",
+              "type": "multiple_choice"
+            },
+            {
+              "correctAnswers": [
+                2
+              ],
+              "explanation": "Relier les bornes de la pile par un simple fil court-circuite le générateur : courant très fort, échauffement rapide.",
+              "id": "q2",
+              "options": [
+                "un montage en série modèle",
+                "une dérivation sans branche",
+                "un court-circuit direct, dangereux pour la pile et pour les fils",
+                "un circuit ouvert sans risque, pendant cette expérience, dans le circuit décrit ici"
+              ],
+              "question": "Un fil nu relie directement les deux bornes d'une pile, sans lampe ni moteur sur ce trajet. Ce branchement est :",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [
+                3
+              ],
+              "explanation": "Le fil branché aux bornes de la lampe lui offre un détour : le courant le suit et ne traverse plus le filament.",
+              "id": "q3",
+              "options": [
+                "la lampe est en dérivation correcte",
+                "la pile est complètement déchargée",
+                "l'interrupteur voisin commande les deux lampes",
+                "la lampe est court-circuitée"
+              ],
+              "question": "Une lampe reste éteinte alors que son voisin brille, et un fil supplémentaire est branché directement aux bornes de cette lampe éteinte. Le diagnostic est :",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [
+                0
+              ],
+              "explanation": "Le courant anormalement élevé du court-circuit dissipe beaucoup d'énergie : pile et fils s'échauffent dangereusement.",
+              "id": "q4",
+              "options": [
+                "Parce qu'elle débite un courant très fort qui échauffe les fils et la pile elle-même",
+                "Parce que la pile se recharge trop vite",
+                "Parce que le métal devient un isolant",
+                "Parce que l'air autour refroidit la pile, au cours de cette manipulation, avec les fils utilisés dans l'énoncé"
+              ],
+              "question": "Pourquoi une pile court-circuitée devient-elle chaude au toucher en quelques instants ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [
+                1
+              ],
+              "explanation": "Un examen des connexions avant mise sous tension permet de repérer le fil mal placé qui créerait un court-circuit.",
+              "id": "q5",
+              "options": [
+                "Ajouter un fil entre les deux bornes pour tester",
+                "S'assurer qu'aucun fil ne relie directement les deux bornes de la pile ni ne shunte un récepteur",
+                "Brancher la lampe uniquement à une borne",
+                "Ouvrir tous les interrupteurs définitivement"
+              ],
+              "question": "Avant de brancher une pile neuve sur un montage, quelle vérification évite un court-circuit ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [
+                2
+              ],
+              "explanation": "La branche en court-circuit attire presque tout le courant disponible : la tension aux nœuds s'effondre et les autres lampes faiblissent.",
+              "id": "q6",
+              "options": [
+                "les autres lampes brillent deux fois plus fort",
+                "rien ne change dans le circuit",
+                "le courant se concentre dans la branche court-circuitée et les autres lampes faiblissent ou s'éteignent",
+                "toutes les branches deviennent des séries parfaites, à chaque essai réalisé ici, sur la table de TP décrite"
+              ],
+              "question": "Un court-circuit se produit sur une branche d'un circuit en dérivation alimenté par une pile faible. Le plus souvent :",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [
+                3
+              ],
+              "explanation": "Fusibles et disjoncteurs détectent les courants anormaux et ouvrent le circuit pour protéger les installations.",
+              "id": "q7",
+              "options": [
+                "La rallonge électrique du salon",
+                "L'interrupteur de la lampe de chevet seul",
+                "Le boîtier plastique de la prise",
+                "Le disjoncteur ou le fusible"
+              ],
+              "question": "Quelle protection coupe automatiquement un circuit domestique en cas de court-circuit important ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [
+                0
+              ],
+              "explanation": "Les pinces qui se touchent court-circuitent la lampe : le courant suit le fil de raccourci et la tension à ses bornes tombe à presque zéro.",
+              "id": "q8",
+              "options": [
+                "s'éteint ou faiblit, car le courant prend le raccourci métallique entre les pinces",
+                "allume la pile comme un interrupteur, dès le premier essai effectué, dans les conditions de l'énoncé",
+                "transforme le fil en générateur",
+                "permet de mesurer sa tension normale"
+              ],
+              "question": "Dans un TP avec des fils à pinces crocodiles, deux pinces se touchent accidentellement aux bornes d'une lampe en dérivation. La lampe :",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [
+                1
+              ],
+              "explanation": "Le court-circuit exige un chemin conducteur qui contourne le récepteur prévu ou relie les bornes du générateur.",
+              "id": "q9",
+              "options": [
+                "Oui, dès que la lampe s'allume",
+                "Non, il faut un trajet de retour qui contourne un dipôle ou relie directement le générateur",
+                "Oui, automatiquement dans toute boucle fermée",
+                "Oui, si la pile est neuve"
+              ],
+              "question": "Un court-circuit peut-il se produire dans un circuit série simple sans fil supplémentaire mal placé ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [
+                2
+              ],
+              "explanation": "On coupe d'abord l'alimentation, puis seulement on manipule les connexions pour supprimer le raccourci dangereux.",
+              "id": "q10",
+              "options": [
+                "tenir le fil chaud entre les doigts pour le refroidir, avec le branchement décrit ici",
+                "verser de l'eau sur la pile en court-circuit",
+                "ouvrir le circuit ou débrancher la pile avant de toucher aux fils chauds",
+                "souffler sur la pile jusqu'à ce qu'elle fonde"
+              ],
+              "question": "Après avoir repéré un court-circuit pendant un TP, la première action sûre est de :",
+              "type": "single_choice"
+            }
+          ],
+          "title": "Court-circuit : le détour dangereux du courant"
+        },
+        {
+          "id": "q08",
+          "questions": [
+            {
+              "correctAnswers": [
+                0,
+                2
+              ],
+              "explanation": "Le courant correspond à un déplacement de charges dans les fils fermés ; son sens conventionnel est fixé de la borne positive vers la borne négative hors du générateur.",
+              "id": "q1",
+              "options": [
+                "Des porteurs de charges se déplacent dans tout le conducteur quand la boucle est fermée",
+                "Les électrons traversent la lampe éteinte dans un circuit ouvert",
+                "Le sens conventionnel va de la borne positive vers la borne négative à l'extérieur de la pile",
+                "Le courant naît dans la lampe et retourne ensuite à la pile éteinte"
+              ],
+              "question": "Dans le modèle microscopique simplifié du collège, quelles affirmations décrivent le courant dans un fil métallique ?",
+              "type": "multiple_choice"
+            },
+            {
+              "correctAnswers": [
+                3
+              ],
+              "explanation": "À l'extérieur du générateur, le courant conventionnel part de la borne positive, traverse les récepteurs et revient par la borne négative.",
+              "id": "q2",
+              "options": [
+                "toujours de la lampe vers la pile dans tous les fils",
+                "dans le sens inverse de la flèche du schéma",
+                "uniquement à l'intérieur de la pile",
+                "de la pile vers la lampe"
+              ],
+              "question": "Dans un fil reliant la borne positive d'une pile à une lampe, le sens conventionnel du courant va :",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [
+                0
+              ],
+              "explanation": "Les flèches portées sur les fils du schéma représentent le sens conventionnel du courant dans les branches concernées.",
+              "id": "q3",
+              "options": [
+                "le sens conventionnel de circulation du courant dans ce fil",
+                "la direction où tombe la lampe",
+                "le trajet de la lumière émise",
+                "la place du nœud le plus proche, dans ce montage précis, pendant cette expérience"
+              ],
+              "question": "Sur un schéma, une flèche dessinée sur un fil indique :",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [
+                1
+              ],
+              "explanation": "Fermer la boucle met en mouvement les porteurs de charges dans tout le conducteur : le courant existe sur tout le trajet série.",
+              "id": "q4",
+              "options": [
+                "Parce que la lampe pousse les charges une à une",
+                "Parce que les charges se déplacent ensemble le long de l'unique chemin fermé",
+                "Parce que la pile envoie des charges neuves à chaque seconde",
+                "Parce que l'air du circuit devient conducteur"
+              ],
+              "question": "Pourquoi dit-on que le courant circule dans tout un circuit série dès que la boucle est fermée ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [
+                2
+              ],
+              "explanation": "Une lampe à incandescence fonctionne dans les deux sens du courant ; seuls certains dipôles comme la DEL exigent un sens précis.",
+              "id": "q5",
+              "options": [
+                "s'éteint définitivement",
+                "grille instantanément dans tous les cas",
+                "brille toujours, car le filament n'exige pas un sens particulier du courant",
+                "court-circuite automatiquement le circuit, dans le circuit décrit ici, au cours de cette manipulation"
+              ],
+              "question": "Inverser les bornes d'une pile de lampe ordinaire dans une boucle fermée : la lampe :",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [
+                3
+              ],
+              "explanation": "La diode électroluminescente ne conduit que dans un sens : inversée, elle coupe pratiquement le passage du courant.",
+              "id": "q6",
+              "options": [
+                "les DEL exigent toujours deux piles, avec les fils utilisés dans l'énoncé",
+                "la boucle fermée bloque son courant, à chaque essai réalisé ici, sur la table de TP décrite",
+                "le filament de la DEL est grillé, dès le premier essai effectué, dans les conditions de l'énoncé",
+                "son sens de branchement ne laisse pas passer le courant dans ce sens"
+              ],
+              "question": "Une DEL branchée à l'envers dans une boucle fermée reste éteinte alors que la pile est neuve. La cause la plus probable est :",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [
+                0
+              ],
+              "explanation": "Dans les métaux, ce sont les électrons libres qui se déplacent ; le sens conventionnel, lui, est défini en sens opposé.",
+              "id": "q7",
+              "options": [
+                "des électrons libres, qui avancent en sens inverse du sens conventionnel",
+                "des atomes entiers du fil qui glissent vers la lampe, avec le branchement décrit ici",
+                "des photons émis par la pile neuve",
+                "des molécules d'air emprisonnées dans le fil"
+              ],
+              "question": "Le déplacement des charges dans un métal correspond principalement à celui :",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [
+                1
+              ],
+              "explanation": "Ouvrir la boucle supprime le chemin fermé : les porteurs de charges cessent leur déplacement d'ensemble et le courant tombe à zéro.",
+              "id": "q8",
+              "options": [
+                "Les charges disparaissent du cuivre",
+                "Le déplacement d'ensemble des charges s'arrête dans le circuit ouvert",
+                "Les électrons tombent au fond des fils",
+                "La pile fabrique du courant sans circuit"
+              ],
+              "question": "Que se passe-t-il microscopiquement quand on ouvre l'interrupteur d'une boucle allumée ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [
+                2
+              ],
+              "explanation": "Aux nœuds, le courant principal se divise entre les branches : chaque flèche indique le sens de circulation dans la branche concernée.",
+              "id": "q9",
+              "options": [
+                "parcourt toutes les branches en série les unes après les autres, dans ce montage précis",
+                "circule uniquement dans la première lampe dessinée",
+                "se partage aux nœuds puis se recombine avant de revenir au générateur",
+                "va de la lampe vers la pile dans chaque branche"
+              ],
+              "question": "Dans un schéma en dérivation, les flèches portées sur chaque branche montrent que le courant :",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [
+                3
+              ],
+              "explanation": "Sur une boucle unique, toutes les flèches du courant conventionnel suivent le même parcours circulaire, de la borne positive vers la borne négative à l'extérieur.",
+              "id": "q10",
+              "options": [
+                "vers le centre de la lampe depuis tous les fils",
+                "vers le bas de la page dans tous les cas",
+                "en sens inverse des autres flèches de la boucle",
+                "vers la lampe"
+              ],
+              "question": "On dessine la flèche du courant sur le fil qui relie la borne négative à la lampe, dans une boucle série simple. Elle doit pointer :",
+              "type": "single_choice"
+            }
+          ],
+          "title": "Sens du courant et modèle en charges"
+        },
+        {
+          "id": "q09",
+          "questions": [
+            {
+              "correctAnswers": [
+                0,
+                3
+              ],
+              "explanation": "Le diagnostic procède par élimination : continuité de la boucle, contacts, puis essai de la lampe dans un circuit témoin connu.",
+              "id": "q1",
+              "options": [
+                "Vérifier que l'interrupteur est bien fermé et ses contacts serrés",
+                "Secouer la lampe jusqu'à ce qu'elle s'allume toute seule",
+                "Ajouter un fil entre les bornes de la pile pour la forcer",
+                "Tester la lampe dans un montage témoin très simple et déjà validé"
+              ],
+              "question": "Une lampe de TP ne s'allume pas malgré une pile neuve. Quels contrôles permettent de localiser la panne ?",
+              "type": "multiple_choice"
+            },
+            {
+              "correctAnswers": [
+                0
+              ],
+              "explanation": "La lampe est innocente puisque le témoin l'allume : il faut chercher la coupure dans les connexions du montage principal.",
+              "id": "q2",
+              "options": [
+                "dans le montage principal : un fil, un contact ou un interrupteur coupe la boucle",
+                "dans la couleur du fil principal, pendant cette expérience, dans le circuit décrit ici",
+                "dans la forme du bécher voisin",
+                "dans la lumière de la salle"
+              ],
+              "question": "Une lampe testée seule avec une pile neuve brille franchement, mais pas dans le montage principal. La panne se situe donc :",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [
+                1
+              ],
+              "explanation": "En série, une seule coupure de la boucle éteint tous les récepteurs : un mauvais contact ou un fil coupé suffit.",
+              "id": "q3",
+              "options": [
+                "les deux filaments grillés au même instant",
+                "une coupure en un point de la boucle commune aux deux lampes",
+                "la dérivation des deux lampes",
+                "l'absence de nœud sur le schéma"
+              ],
+              "question": "Deux lampes en série sur la même pile sont toutes éteintes, interrupteur fermé. La cause unique la plus probable est :",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [
+                2
+              ],
+              "explanation": "La voisine prouve que la tension aux nœuds existe : la panne est locale, dans la branche de la lampe éteinte.",
+              "id": "q4",
+              "options": [
+                "la tension commune des deux branches",
+                "l'état de la pile du voisin",
+                "la continuité de sa propre branche : fils, contacts et son interrupteur éventuel",
+                "le sens conventionnel du courant général, au cours de cette manipulation, avec les fils utilisés dans l'énoncé"
+              ],
+              "question": "Une lampe en dérivation reste éteinte pendant que sa voisine, sur les mêmes nœuds, brille normalement. On vérifiera d'abord :",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [
+                3
+              ],
+              "explanation": "Un contact oxydé ou desserré gêne le passage du courant : la lampe faiblit, clignote ou reste éteinte.",
+              "id": "q5",
+              "options": [
+                "un éclat doublé en permanence, à chaque essai réalisé ici",
+                "un courant plus fort dans la pile",
+                "une lampe qui brille sans être branchée",
+                "un éclat faible ou intermittent"
+              ],
+              "question": "Le culot d'une lampe vissée est oxydé et le contact semble mou. Le symptôme attendu dans le circuit est :",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [
+                0
+              ],
+              "explanation": "Changer la lampe sans effet élimine le filament comme cause : il faut examiner fils, contacts et interrupteur.",
+              "id": "q6",
+              "options": [
+                "la lampe d'origine n'était pas la cause ; la coupure est ailleurs dans la boucle",
+                "la pile neuve doit être jetée immédiatement, sur la table de TP décrite, dès le premier essai effectué",
+                "le circuit est en dérivation cachée",
+                "l'interrupteur fermé bloque le courant"
+              ],
+              "question": "On remplace une lampe éteinte par une lampe neuve dans la même boucle et rien ne change. Conclusion raisonnable :",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [
+                1
+              ],
+              "explanation": "Un contact précaire entre brins coupe et rétablit le passage du courant : l'éclat devient faible ou intermittent.",
+              "id": "q7",
+              "options": [
+                "briller davantage grâce à la coupure",
+                "faiblir ou clignoter lorsque le contact des brins devient mauvais",
+                "recharger la pile automatiquement",
+                "transformer la boucle en dérivation stable"
+              ],
+              "question": "Un fil coupé au milieu, dont les deux brins se touchent à peine, est inséré dans la boucle. La lampe observée au cours de la manipulation peut :",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [
+                2
+              ],
+              "explanation": "Une pile usée s'essouffle dès qu'on lui demande du courant : la lampe témoin, pourtant saine, ne reçoit presque plus rien.",
+              "id": "q8",
+              "options": [
+                "la lampe témoin est en dérivation",
+                "les fils sont devenus des isolants, dans les conditions de l'énoncé",
+                "la pile ne fournit plus assez d'énergie",
+                "le sens conventionnel est inversé"
+              ],
+              "question": "Une pile usée est testée avec une lampe témoin pourtant correcte. La lampe reste très faible. Le diagnostic est :",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [
+                3
+              ],
+              "explanation": "On isole les éléments un à un avec un témoin fiable : la coupure finit par apparaître entre deux essais.",
+              "id": "q9",
+              "options": [
+                "tout débrancher et reconstruire au hasard six fois",
+                "ajouter des piles jusqu'à ce que ça brille, avec le branchement décrit ici",
+                "mesurer uniquement la longueur des fils, dans ce montage précis",
+                "tester les lampes et les fils morceau par morceau"
+              ],
+              "question": "Pour retrouver une coupure dans une longue boucle série, une méthode efficace consiste à :",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [
+                0
+              ],
+              "explanation": "Le clignotement au toucher est la signature d'un mauvais contact : la boucle s'ouvre et se referme sous la pression du doigt.",
+              "id": "q10",
+              "options": [
+                "mal serré dans une borne, ce qui ouvre la boucle par intermittence",
+                "en dérivation avec la lampe",
+                "plus résistant que la pile",
+                "devenu un générateur intermittent, pendant cette expérience, dans le circuit décrit ici"
+              ],
+              "question": "Une lampe clignote quand on touche légèrement un fil de sa boucle, puis s'éteint. Le fil manipulé est vraisemblablement :",
+              "type": "single_choice"
+            }
+          ],
+          "title": "Quand le circuit ne fonctionne pas : diagnostic"
+        },
+        {
+          "id": "q10",
+          "questions": [
+            {
+              "correctAnswers": [
+                1,
+                2
+              ],
+              "explanation": "La dérivation donne l'indépendance des branches, tandis que la série économique impose une boucle unique où tout s'allume et s'éteint ensemble.",
+              "id": "q1",
+              "options": [
+                "Plusieurs lampes commandées séparément avec une seule boucle série",
+                "Plusieurs lampes de maison commandées séparément : la dérivation, une branche par lampe",
+                "Une chaîne décorative bon marché où toutes les lampes s'allument ensemble : la série, une boucle unique",
+                "Une chaîne où une lampe grillée doit laisser les autres allumées, câblée en série"
+              ],
+              "question": "Pour chaque situation suivante, quel montage répond au besoin décrit ?",
+              "type": "multiple_choice"
+            },
+            {
+              "correctAnswers": [
+                1
+              ],
+              "explanation": "En dérivation, la coupure d'une branche n'ouvre pas les autres : la lampe d'atelier continue de fonctionner.",
+              "id": "q2",
+              "options": [
+                "une boucle série unique sans nœud",
+                "des branches en dérivation entre les mêmes nœuds d'alimentation",
+                "un fil reliant directement le générateur",
+                "une lampe branchée aux bornes de l'autre"
+              ],
+              "question": "Un artisan veut qu'une lampe d'atelier reste allumée même si la lampe du couloir grille. Il choisira pour les deux lampes :",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [
+                2
+              ],
+              "explanation": "En dérivation sur la pile, chaque lampe reçoit la tension complète de 6 V et brille comme si elle était seule.",
+              "id": "q3",
+              "options": [
+                "partage la boucle série avec l'autre lampe, au cours de cette manipulation",
+                "est placée dans le fil de la pile",
+                "est branchée directement aux bornes de la pile",
+                "est court-circuitée par un fil"
+              ],
+              "question": "Deux lampes identiques, une pile de 6 V : le montage qui les fera briller le plus fort est celui où chacune :",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [
+                3
+              ],
+              "explanation": "Des branches indépendantes permettent de fermer l'une et d'ouvrir l'autre : chaque interrupteur ne commande que son moteur.",
+              "id": "q4",
+              "options": [
+                "les deux moteurs sur une boucle série unique",
+                "un moteur aux bornes de l'autre moteur, avec les fils utilisés dans l'énoncé",
+                "les deux moteurs reliés par un seul fil à la pile",
+                "chaque moteur dans sa branche en dérivation"
+              ],
+              "question": "Un jouet à deux moteurs doit pouvoir faire tourner chaque moteur séparément avec son interrupteur. Le câblage adapté est :",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [
+                0
+              ],
+              "explanation": "Trois trajets entre les mêmes nœuds définissent trois branches en dérivation, quelle que soit la forme du dessin.",
+              "id": "q5",
+              "options": [
+                "une dérivation, puisque plusieurs branches relient les mêmes nœuds",
+                "une boucle ouverte unique",
+                "un court-circuit complet du générateur, à chaque essai réalisé ici",
+                "un circuit sans courant possible"
+              ],
+              "question": "Sur un schéma fourni, on compte deux nœuds et trois trajets complets entre eux. Le montage représenté contient nécessairement :",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [
+                1
+              ],
+              "explanation": "La dérivation isole les pannes par branche : une ampoule grillée n'ouvre que sa propre branche.",
+              "id": "q6",
+              "options": [
+                "en série stricte sans aucun détour",
+                "en dérivation, chaque ampoule gardant sa propre branche alimentée",
+                "uniquement avec un interrupteur général",
+                "en reliant toutes les ampoules en un point unique sans retour"
+              ],
+              "question": "Une guirlande moderne veut rester allumée quand une ampoule grille. Le fabricant contournera le problème en câblant les ampoules :",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [
+                2
+              ],
+              "explanation": "Lampe allumée exige une boucle complète : générateur, récepteur et connexions continues, interrupteur fermé s'il est présent.",
+              "id": "q7",
+              "options": [
+                "une lampe seule posée près de la dynamo",
+                "deux lampes en dérivation sans fil de retour, sur la table de TP décrite, dès le premier essai effectué",
+                "le générateur, la lampe et des fils formant une boucle fermée via l'interrupteur fermé",
+                "un interrupteur ouvert en permanence"
+              ],
+              "question": "Pour alimenter une lampe de vélo à partir d'une petite dynamo, le circuit doit comporter au minimum :",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [
+                3
+              ],
+              "explanation": "C'est la topologie — boucle unique ou branches entre nœuds — qui distingue série et dérivation, pas le nombre de dipôles.",
+              "id": "q8",
+              "options": [
+                "la pile et la lampe sur le schéma, dans les conditions de l'énoncé, avec le branchement décrit ici",
+                "les fils rouges et les fils noirs, dans ce montage précis, pendant cette expérience",
+                "la gauche et la droite de la page, dans le circuit décrit ici, au cours de cette manipulation",
+                "le nombre de trajets entre les dipôles avec le nombre de dipôles présents"
+              ],
+              "question": "Un schéma de synthèse récapitule : série égale une boucle, dérivation égale branches entre nœuds. L'erreur à ne pas commettre en lisant un montage est de confondre :",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [
+                0
+              ],
+              "explanation": "Une boucle série unique permet à un seul interrupteur de commander à la fois le moteur et la lampe du jouet.",
+              "id": "q9",
+              "options": [
+                "une boucle série unique : pile, interrupteur, moteur et lampe les uns après les autres",
+                "deux branches en dérivation sans interrupteur commun, avec les fils utilisés dans l'énoncé",
+                "une lampe aux bornes du moteur",
+                "un fil direct entre les bornes de la pile"
+              ],
+              "question": "Dans un kart de jouet, un moteur et une lampe doivent s'allumer ensemble par un seul interrupteur. Le câblage le plus simple est :",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [
+                1
+              ],
+              "explanation": "Ce double contrôle — pas de court-circuit, boucles fermables — garantit un montage à la fois sûr et fonctionnel.",
+              "id": "q10",
+              "options": [
+                "que tous les fils ont la même longueur",
+                "qu'aucun fil ne court-circuite un dipôle et que chaque boucle prévue est bien fermable par son interrupteur",
+                "que la pile est posée sur la table",
+                "que les interrupteurs sont tous ouverts à jamais"
+              ],
+              "question": "Avant de brancher la pile d'un montage de synthèse, le contrôle final le plus utile est de vérifier :",
+              "type": "single_choice"
+            }
+          ],
+          "title": "Synthèse Circuit : choisir et justifier le montage"
+        }
+      ],
+      "title": "Circuit"
+    },
+    {
+      "id": "u2",
+      "order": 2,
+      "quizzes": [
+        {
+          "id": "q01",
+          "questions": [
+            {
+              "correctAnswers": [
+                1,
+                3
+              ],
+              "explanation": "L'intensité, en ampères, quantifie le débit de charges dans un conducteur ; le volt, lui, mesure la tension avec un autre instrument.",
+              "id": "q1",
+              "options": [
+                "Elle se mesure en volts avec un voltmètre en série",
+                "Elle mesure la quantité de charges qui traversent un fil chaque seconde",
+                "Elle est toujours identique dans toutes les branches d'une dérivation",
+                "Son unité légale est l'ampère, de symbole A"
+              ],
+              "question": "À propos de l'intensité du courant électrique, quelles affirmations sont correctes ?",
+              "type": "multiple_choice"
+            },
+            {
+              "correctAnswers": [
+                2
+              ],
+              "explanation": "L'ampère vaut un coulomb par seconde : 0,30 A correspond au passage de 0,30 C de charges par seconde dans le filament.",
+              "id": "q2",
+              "options": [
+                "0,30 volt traverse la pile",
+                "30 ampères traversent les fils",
+                "0,30 coulomb traverse le filament de la lampe",
+                "aucune charge, le courant étant immobile, à chaque essai réalisé ici"
+              ],
+              "question": "Une lampe de torche reçoit un courant de 0,30 A. Cela signifie que, chaque seconde, une quantité de charges de :",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [
+                3
+              ],
+              "explanation": "Pour passer des milliampères aux ampères, on divise par 1 000 : 500 mA = 0,500 A.",
+              "id": "q3",
+              "options": [
+                "500 A",
+                "5 A",
+                "0,005 A",
+                "0,500 A"
+              ],
+              "question": "Sur l'étiquette d'un petit chargeur de jouet, on lit « 500 mA ». Cette intensité vaut en ampères :",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [
+                0
+              ],
+              "explanation": "Un ampère vaut 1 000 milliampères : 1,2 A = 1,2 × 1 000 = 1 200 mA.",
+              "id": "q4",
+              "options": [
+                "1 200 mA",
+                "120 mA",
+                "0,012 mA",
+                "2,2 mA"
+              ],
+              "question": "Un moteur de maquette consomme 1,2 A quand il tourne vite. Exprimée en milliampères, cette intensité vaut :",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [
+                1
+              ],
+              "explanation": "Les circuits scolaires sur piles consomment des fractions d'ampère ou quelques ampères, très loin des milliers d'ampères.",
+              "id": "q5",
+              "options": [
+                "plusieurs milliers d'ampères, sur la table de TP décrite",
+                "quelques centaines de milliampères",
+                "exactement zéro ampère quand elle brille",
+                "des dizaines de kiloampères en continu"
+              ],
+              "question": "Dans un circuit de lampe de poche alimenté par des piles, l'ordre de grandeur de l'intensité est plutôt :",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [
+                2
+              ],
+              "explanation": "L'intensité est précisément ce débit de charges par seconde : doubler le débit double l'intensité.",
+              "id": "q6",
+              "options": [
+                "diminue de moitié",
+                "reste bloquée à sa première valeur, dès le premier essai effectué",
+                "double également, débit et intensité variant dans le même rapport",
+                "tombe à zéro sans raison"
+              ],
+              "question": "Si le débit de charges dans un fil double pendant une expérience à tension inchangée, l'intensité mesurée dans ce fil :",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [
+                3
+              ],
+              "explanation": "Comparer les débits revient à comparer les intensités traversant les deux lampes, mesurées en ampères.",
+              "id": "q7",
+              "options": [
+                "La longueur des fils utilisés",
+                "La couleur du boîtier de la pile",
+                "Le nombre de nœuds du schéma",
+                "L'intensité du courant qui traverse chacune des deux lampes"
+              ],
+              "question": "Quelle grandeur permet de comparer le débit de charges dans deux lampes différentes branchées sur la même pile ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [
+                0
+              ],
+              "explanation": "250 mA valent 0,250 A, donc 0,250 coulomb par seconde : la charge passée en une seconde vaut 0,25 C.",
+              "id": "q8",
+              "options": [
+                "0,25 C",
+                "2,5 C",
+                "25 C",
+                "0,0025 C"
+              ],
+              "question": "Un courant de 250 mA traverse un fil pendant une seconde. La charge passée pendant cette seconde est de :",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [
+                1
+              ],
+              "explanation": "80 mA correspondent à 80 ÷ 1 000 = 0,080 A : la conversion divise toujours par mille des milliampères vers les ampères.",
+              "id": "q9",
+              "options": [
+                "80 A",
+                "0,080 A",
+                "0,8 A, dans les conditions de l'énoncé",
+                "800 A"
+              ],
+              "question": "L'intensité dans la branche d'une lampe en dérivation est de 80 mA. En ampères, on écrira plutôt :",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [
+                2
+              ],
+              "explanation": "Sans boucle fermée, pas de déplacement d'ensemble des charges : l'intensité est nulle partout dans le circuit ouvert.",
+              "id": "q10",
+              "options": [
+                "Parce que la pile neuve ne contient pas de charges, avec le branchement décrit ici",
+                "Parce que les fils ouverts conduisent mieux, dans ce montage précis, pendant cette expérience",
+                "Parce qu'aucune charge ne peut se déplacer d'ensemble dans une boucle interrompue",
+                "Parce que le voltmètre bloque tout passage, dans le circuit décrit ici, au cours de cette manipulation"
+              ],
+              "question": "Pourquoi l'intensité est-elle nulle dans un circuit ouvert, même si la pile est neuve ?",
+              "type": "single_choice"
+            }
+          ],
+          "title": "L'intensité, débit de charges en ampères"
+        },
+        {
+          "id": "q02",
+          "questions": [
+            {
+              "correctAnswers": [
+                2,
+                3
+              ],
+              "explanation": "L'ampèremètre se branche en série dans la branche mesurée, avec le bon sens et un calibre supérieur à la valeur attendue.",
+              "id": "q1",
+              "options": [
+                "Placer l'ampèremètre en dérivation aux bornes de la lampe",
+                "Choisir le calibre le plus petit sans regarder l'ordre de grandeur",
+                "Placer l'ampèremètre en série dans la branche dont on veut le courant",
+                "Respecter le sens de branchement et choisir un calibre adapté à la valeur attendue"
+              ],
+              "question": "Pour mesurer correctement l'intensité dans une branche, quelles conditions faut-il respecter ?",
+              "type": "multiple_choice"
+            },
+            {
+              "correctAnswers": [
+                3
+              ],
+              "explanation": "Mesurer le courant d'un dipôle impose de l'insérer dans son trajet : l'ampèremètre en série est traversé par le même courant que le moteur.",
+              "id": "q2",
+              "options": [
+                "aux bornes du moteur, en dérivation",
+                "entre les deux bornes de la pile, directement, avec les fils utilisés dans l'énoncé",
+                "sur un fil libre hors du circuit",
+                "en série avec le moteur, dans la boucle qui l'alimente"
+              ],
+              "question": "On veut mesurer le courant qui traverse le moteur d'un jouet. L'ampèremètre doit être inséré :",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [
+                0
+              ],
+              "explanation": "Un ampèremètre présente une très faible résistance : branché aux bornes de la pile, il la court-circuite presque et un fort courant le traverse.",
+              "id": "q3",
+              "options": [
+                "l'ampèremètre a été branché en dérivation, créant un quasi court-circuit",
+                "le calibre choisi était trop grand",
+                "les fils étaient trop courts",
+                "l'écran du multimètre était sale"
+              ],
+              "question": "Un ampèremètre branché directement aux bornes d'une pile de 9 V, sans aucun récepteur, affiche une valeur énorme puis chauffe. Erreur commise :",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [
+                1
+              ],
+              "explanation": "Un calibre trop petit sature l'appareil : on augmente la gamme de mesure jusqu'à dépasser la valeur réelle du courant.",
+              "id": "q4",
+              "options": [
+                "Continuer avec 200 mA, l'écran finira par s'habituer, à chaque essai réalisé ici",
+                "Passer à un calibre supérieur, par exemple 2 A, avant de nouvelles mesures",
+                "Brancher l'appareil en dérivation pour soulager",
+                "Éteindre la pile et recommencer identiquement"
+              ],
+              "question": "Le multimètre est réglé sur le calibre 200 mA et l'affichage indique « OL » ou débordement pour un courant réel de 0,9 A. Que faut-il faire ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [
+                2
+              ],
+              "explanation": "Le bon calibre est le plus petit supérieur à la valeur attendue : ici 2 A, qui donne une lecture précise sans risque de débordement.",
+              "id": "q5",
+              "options": [
+                "le calibre 200 mA",
+                "le calibre 10 A obligatoirement",
+                "le calibre 2 A",
+                "aucun calibre, un ampèremètre ne mesure pas 0,40 A"
+              ],
+              "question": "Pour mesurer une intensité d'environ 0,40 A avec un multimètre à calibres 200 mA, 2 A et 10 A, on choisira :",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [
+                3
+              ],
+              "explanation": "Le courant doit entrer par la borne prévue et sortir par la borne commune : branché à l'envers, un appareil analogique dévie en sens inverse.",
+              "id": "q6",
+              "options": [
+                "à la borne négative de la pile uniquement",
+                "sur le même fil que le noir, au même point, sur la table de TP décrite, dès le premier essai effectué",
+                "directement aux bornes de la lampe éteinte",
+                "à la borne d'entrée de l'ampèremètre située du côté d'où vient le courant conventionnel"
+              ],
+              "question": "Le courant conventionnel entre dans la borne COM noire d'un ampèremètre analogique par le fil venant de la borne positive de la pile. Pour une lecture positive, le fil rouge doit être relié :",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [
+                0
+              ],
+              "explanation": "En série, il n'existe qu'un seul courant dans la boucle : avant et après la lampe, l'ampèremètre trouve la même valeur.",
+              "id": "q7",
+              "options": [
+                "en série, un unique courant traverse tous les dipôles de la boucle",
+                "l'ampèremètre additionne les deux mesures",
+                "la pile fournit deux courants distincts",
+                "les fils avant la lampe sont plus longs"
+              ],
+              "question": "Un élève mesure successivement le courant avant et après une lampe en série et trouve 0,18 A dans les deux cas. Ce résultat est cohérent car :",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [
+                1
+              ],
+              "explanation": "Sur-calibrer ne casse généralement rien, mais la lecture manque de précision : on préfère le plus petit calibre qui convient.",
+              "id": "q8",
+              "options": [
+                "L'appareil explose à tous les coups",
+                "On risque seulement une lecture peu précise",
+                "La pile se recharge en sens inverse",
+                "Le courant devient dix fois plus fort, dans les conditions de l'énoncé"
+              ],
+              "question": "Que risque-t-on si l'on mesure une intensité avec un calibre bien trop grand, par exemple 10 A pour 30 mA réels ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [
+                2
+              ],
+              "explanation": "Chaque courant de branche se mesure en insérant l'ampèremètre en série dans la branche concernée, sans toucher aux autres.",
+              "id": "q9",
+              "options": [
+                "en dérivation aux bornes de la lampe",
+                "entre les deux nœuds, directement",
+                "en série dans cette branche",
+                "sur la branche voisine, par comparaison"
+              ],
+              "question": "Dans une branche en dérivation, pour mesurer le courant de la lampe de cette branche sans perturber les autres, l'ampèremètre se place :",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [
+                3
+              ],
+              "explanation": "Changer de grandeur impose de changer de branchement : ampèremètre en série pour l'intensité, voltmètre en dérivation pour la tension.",
+              "id": "q10",
+              "options": [
+                "tourner seulement le sélecteur sans déplacer aucun fil, avec le branchement décrit ici",
+                "laisser les fils en série et lire des volts",
+                "mesurer la tension de la pile avec les fils en série",
+                "débrancher l'appareil et le rebrancher correctement en voltmètre aux bornes du dipôle"
+              ],
+              "question": "Un multimètre en mode ampèremètre est resté branché en série dans un montage, puis l'élève veut mesurer une tension. Le premier réflexe est de :",
+              "type": "single_choice"
+            }
+          ],
+          "title": "Mesurer une intensité avec l'ampèremètre"
+        },
+        {
+          "id": "q03",
+          "questions": [
+            {
+              "correctAnswers": [
+                0,
+                1
+              ],
+              "explanation": "À un nœud, le courant qui entre se répartit entre les branches : la somme des courants entrants égale la somme des courants sortants.",
+              "id": "q1",
+              "options": [
+                "Un courant total de 0,70 A arrive à un nœud et se partage en 0,45 A puis 0,25 A dans les deux branches",
+                "Deux branches de 120 mA et 180 mA se rejoignent en un courant de sortie de 300 mA",
+                "Dans une boucle série, le courant avant la lampe vaut le double de celui après la lampe",
+                "La somme des tensions des branches en dérivation égale la tension du générateur"
+              ],
+              "question": "Quelles situations illustrent la loi des nœuds en un point de dérivation ?",
+              "type": "multiple_choice"
+            },
+            {
+              "correctAnswers": [
+                0
+              ],
+              "explanation": "Par la loi des nœuds, 0,84 − 0,36 = 0,48 A circule dans la seconde branche.",
+              "id": "q2",
+              "options": [
+                "0,48 A",
+                "1,20 A",
+                "0,36 A",
+                "0,12 A"
+              ],
+              "question": "Le courant principal d'une dérivation vaut 0,84 A. La première branche reçoit 0,36 A et la seconde reçoit le reste, soit :",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [
+                1
+              ],
+              "explanation": "Les courants des trois branches se recombinent : 90 + 140 + 70 = 300 mA dans le fil commun de sortie.",
+              "id": "q3",
+              "options": [
+                "140 mA",
+                "300 mA",
+                "90 mA",
+                "210 mA"
+              ],
+              "question": "Trois branches alimentent un même nœud de sortie avec 90 mA, 140 mA et 70 mA. Le courant qui repart par le fil commun vaut :",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [
+                2
+              ],
+              "explanation": "La série ne compte qu'un chemin : le même courant traverse successivement chaque dipôle de la boucle.",
+              "id": "q4",
+              "options": [
+                "plus forte avant le moteur qu'après",
+                "plus faible après la lampe qu'avant",
+                "la même valeur partout, car un seul courant circule dans la boucle",
+                "nulle dans le fil de retour"
+              ],
+              "question": "Dans une boucle série comportant une pile, une lampe et un moteur, l'intensité mesurée aux trois emplacements vaut :",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [
+                3
+              ],
+              "explanation": "Conservation au nœud : 0,20 + 0,35 = 0,55 A repartent par le fil unique de sortie.",
+              "id": "q5",
+              "options": [
+                "0,15 A",
+                "0,35 A",
+                "0,20 A",
+                "0,55 A"
+              ],
+              "question": "Un nœud reçoit 0,20 A par un fil et 0,35 A par un second fil. Un seul fil en repart : son intensité vaut :",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [
+                0
+              ],
+              "explanation": "Chaque branche identique ajoute son courant au total : la pile doit fournir davantage quand on ajoute une branche en dérivation.",
+              "id": "q6",
+              "options": [
+                "augmente, car une branche supplémentaire consomme le même courant qu'une branche identique",
+                "diminue de moitié",
+                "devient nul dans les anciennes branches, dans ce montage précis, pendant cette expérience, dans le circuit décrit ici",
+                "se répartit en gardant le même total"
+              ],
+              "question": "En dérivation, on ajoute une troisième branche de lampe identique alors que la pile maintient la tension aux nœuds. Le courant total fourni par la pile :",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [
+                1
+              ],
+              "explanation": "Par différence au nœud : 650 − 400 = 250 mA circulent dans la seconde branche.",
+              "id": "q7",
+              "options": [
+                "650 mA",
+                "250 mA",
+                "400 mA",
+                "1 050 mA"
+              ],
+              "question": "Un courant de 650 mA se partage entre deux branches dont l'une reçoit 400 mA. L'autre branche reçoit :",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [
+                2
+              ],
+              "explanation": "Les deux branches se recombinent dans le fil principal : 0,15 + 0,15 = 0,30 A sont fournis par la pile.",
+              "id": "q8",
+              "options": [
+                "0,15 A",
+                "0,045 A",
+                "0,30 A",
+                "0,60 A"
+              ],
+              "question": "Dans un circuit en dérivation à deux lampes identiques, chaque lampe est traversée par 0,15 A. Le courant débité par la pile, en tenant compte de la branche principale, vaut :",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [
+                3
+              ],
+              "explanation": "Chaque branche en dérivation reçoit le courant dicté par son propre dipôle sous la tension commune : la proximité de la pile ne donne aucun avantage.",
+              "id": "q9",
+              "options": [
+                "Confondre les ampères et les volts, au cours de cette manipulation, avec les fils utilisés dans l'énoncé",
+                "Ajouter les tensions en dérivation, à chaque essai réalisé ici, sur la table de TP décrite, dès le premier essai effectué",
+                "Brancher le voltmètre en série, dans les conditions de l'énoncé, avec le branchement décrit ici",
+                "Croire que la lampe la plus proche de la pile reçoit toujours plus de courant que les autres"
+              ],
+              "question": "Quelle erreur de raisonnement la loi des nœuds permet-elle d'éviter ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [
+                0
+              ],
+              "explanation": "Au nœud : 1,10 − 0,70 = 0,40 A restent pour la seconde branche.",
+              "id": "q10",
+              "options": [
+                "0,40 A",
+                "1,80 A",
+                "0,70 A",
+                "1,10 A"
+              ],
+              "question": "Un ampèremètre placé dans le fil principal d'une dérivation indique 1,10 A, et celui d'une branche indique 0,70 A. L'autre branche est traversée par :",
+              "type": "single_choice"
+            }
+          ],
+          "title": "Loi des nœuds et courant unique en série"
+        },
+        {
+          "id": "q04",
+          "questions": [
+            {
+              "correctAnswers": [
+                0,
+                2
+              ],
+              "explanation": "La tension est une différence entre deux points, mesurée en dérivation aux bornes du dipôle et exprimée en volts.",
+              "id": "q1",
+              "options": [
+                "Elle se mesure entre les deux bornes d'un dipôle et s'exprime en volts (V)",
+                "Elle se mesure en insérant le voltmètre en série dans la branche",
+                "Elle traduit la différence d'état électrique entre ces deux bornes",
+                "Elle possède la même valeur en tous les points d'un fil idéal"
+              ],
+              "question": "Quelles affirmations caractérisent correctement la tension électrique en 4e ?",
+              "type": "multiple_choice"
+            },
+            {
+              "correctAnswers": [
+                1
+              ],
+              "explanation": "La valeur en volts gravée sur la pile est la tension disponible entre ses bornes avant branchement.",
+              "id": "q2",
+              "options": [
+                "la quantité de charges contenue dans la pile",
+                "la tension entre ses deux bornes, en volts",
+                "sa masse en grammes convertie",
+                "le nombre de lampes à brancher"
+              ],
+              "question": "Une pile de bloc rectangulaire courante de TP affiche la mention « 9 V ». Cette mention indique :",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [
+                2
+              ],
+              "explanation": "En série dans le même sens, les tensions des piles s'additionnent : 1,5 + 1,5 = 3,0 V aux bornes de l'ensemble.",
+              "id": "q3",
+              "options": [
+                "1,5 V",
+                "0 V",
+                "3,0 V",
+                "9 V"
+              ],
+              "question": "Deux piles AA de 1,5 V mises en série dans le même sens fournissent au montage une tension totale de :",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [
+                3
+              ],
+              "explanation": "Dans les modèles de collège, les fils sont parfaits : on néglige la petite tension perdue dans leurs résistances réelles.",
+              "id": "q4",
+              "options": [
+                "égale à celle de la pile",
+                "deux fois celle de la lampe, dans ce montage précis, pendant cette expérience, dans le circuit décrit ici",
+                "toujours de 230 V",
+                "négligeable, car un fil parfait n'oppose pratiquement aucune opposition au courant"
+              ],
+              "question": "La tension aux bornes d'un fil de connexion idéal, en 4e, est en général considérée comme :",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [
+                0
+              ],
+              "explanation": "La tension, en volts, quantifie la différence d'état électrique entre les deux bornes du dipôle mesuré.",
+              "id": "q5",
+              "options": [
+                "entre ses deux bornes existe une différence d'état électrique de 12 volts",
+                "la lampe contient 12 piles",
+                "12 charges arrivent chaque seconde",
+                "la lampe pèse 12 grammes de plus"
+              ],
+              "question": "Une tension de 12 V mesurée aux bornes d'une lampe signifie que :",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [
+                1
+              ],
+              "explanation": "Une pile AA neuve fournit environ 1,5 V entre ses bornes, très loin des 230 V du réseau domestique.",
+              "id": "q6",
+              "options": [
+                "230 V",
+                "1,5 V",
+                "0,15 V",
+                "15 000 V"
+              ],
+              "question": "Parmi ces valeurs, laquelle correspond à l'ordre de grandeur de la tension d'une pile AA neuve ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [
+                2
+              ],
+              "explanation": "Circuit ouvert, aucun courant ne traverse la lampe : la tension de la pile se retrouve intégralement aux bornes de la coupure.",
+              "id": "q7",
+              "options": [
+                "rigoureusement nulle comme la lampe, au cours de cette manipulation",
+                "deux fois la tension de la lampe",
+                "pratiquement égale à la tension de la pile",
+                "impossible à mesurer en volts"
+              ],
+              "question": "La tension aux bornes d'un interrupteur ouvert placé en série avec une lampe éteinte est :",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [
+                3
+              ],
+              "explanation": "Un volt vaut 1 000 millivolts : 4,5 V = 4,5 × 1 000 = 4 500 mV.",
+              "id": "q8",
+              "options": [
+                "45 mV",
+                "450 mV",
+                "0,0045 mV",
+                "4 500 mV"
+              ],
+              "question": "Convertie en millivolts, une tension de 4,5 V s'écrit :",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [
+                0
+              ],
+              "explanation": "Avec des fils parfaits, la tension ne chute pas entre deux points reliés par un fil : ils sont au même potentiel.",
+              "id": "q9",
+              "options": [
+                "Parce que le fil parfait n'occasionne aucune perte de tension le long de son trajet",
+                "Parce que la pile y est branchée directement, avec les fils utilisés dans l'énoncé, à chaque essai réalisé ici",
+                "Parce que les électrons y sont immobiles, sur la table de TP décrite, dès le premier essai effectué",
+                "Parce que le voltmètre s'y trompe toujours, dans les conditions de l'énoncé, avec le branchement décrit ici"
+              ],
+              "question": "Pourquoi deux points d'un même fil idéal ont-ils pratiquement la même tension ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [
+                1
+              ],
+              "explanation": "230 V et 9 V sont des tensions de même nature : seule leur valeur diffère, celle du réseau étant environ vingt-cinq fois plus grande.",
+              "id": "q10",
+              "options": [
+                "la prise contient vingt-cinq piles de 9 V, dans ce montage précis, pendant cette expérience",
+                "le réseau fournit une différence d'état électrique bien plus grande que la pile de TP",
+                "230 est un nombre d'ampères, pas de volts",
+                "la pile de 9 V est en dérivation"
+              ],
+              "question": "Une tension de 230 V entre les bornes d'une prise domestique est beaucoup plus élevée que celle d'une pile de 9 V, car :",
+              "type": "single_choice"
+            }
+          ],
+          "title": "La tension, en volts aux bornes des dipôles"
+        },
+        {
+          "id": "q05",
+          "questions": [
+            {
+              "correctAnswers": [
+                0,
+                3
+              ],
+              "explanation": "Le voltmètre se branche en dérivation aux bornes à mesurer, avec un calibre adapté supérieur à la valeur attendue.",
+              "id": "q1",
+              "options": [
+                "Brancher le voltmètre en dérivation, directement aux deux bornes du dipôle",
+                "Insérer le voltmètre en série dans la boucle du dipôle",
+                "Choisir le calibre le plus petit sans estimation préalable",
+                "Choisir un calibre supérieur à la tension attendue, par exemple le calibre 20 V pour une pile de 9 V"
+              ],
+              "question": "Pour mesurer la tension aux bornes d'un dipôle, quelles règles faut-il appliquer ?",
+              "type": "multiple_choice"
+            },
+            {
+              "correctAnswers": [
+                2
+              ],
+              "explanation": "La tension d'un dipôle se mesure entre ses deux bornes : le voltmètre, branché en parallèle, ne coupe pas la boucle.",
+              "id": "q2",
+              "options": [
+                "en série entre la lampe et la pile",
+                "aux bornes de la pile uniquement",
+                "en dérivation aux deux bornes de la lampe, sans couper la boucle",
+                "sur un fil libre à côté du montage"
+              ],
+              "question": "On souhaite mesurer la tension aux bornes d'une lampe allumée dans une boucle série. Le voltmètre doit être branché :",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [
+                3
+              ],
+              "explanation": "Placé en série, le voltmètre s'oppose au passage du courant comme un interrupteur ouvert : la lampe s'éteint.",
+              "id": "q3",
+              "options": [
+                "fabrique une tension opposée à la pile",
+                "court-circuite la lampe directement",
+                "transforme la boucle en dérivation",
+                "présente une très grande résistance"
+              ],
+              "question": "Un voltmètre inséré en série dans une boucle de lampe éteint la lampe. La raison est que le voltmètre :",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [
+                0
+              ],
+              "explanation": "Le calibre 20 V est le plus petit supérieur à 9 V : lecture précise sans débordement de l'appareil.",
+              "id": "q4",
+              "options": [
+                "20 V",
+                "2 V",
+                "200 V",
+                "600 V"
+              ],
+              "question": "Avec un multimètre à calibres 2 V, 20 V et 200 V, on mesure une pile de 9 V. Le calibre le plus adapté est :",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [
+                1
+              ],
+              "explanation": "En série, les tensions s'additionnent : 6 − 3,2 = 2,8 V aux bornes de la seconde lampe.",
+              "id": "q5",
+              "options": [
+                "6 V",
+                "2,8 V",
+                "3,2 V",
+                "9,2 V"
+              ],
+              "question": "Un voltmètre branché aux bornes d'une lampe en série avec une autre lampe affiche 3,2 V, alors que la pile fait 6 V. La tension aux bornes de la seconde lampe est environ :",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [
+                2
+              ],
+              "explanation": "La tension de la pile se mesure entre ses deux bornes, en dérivation, circuit toujours fermé et lampe toujours alimentée.",
+              "id": "q6",
+              "options": [
+                "en série avec la lampe pour comparer, dans le circuit décrit ici",
+                "aux bornes de l'interrupteur ouvert, au cours de cette manipulation",
+                "en dérivation directement entre ses deux bornes",
+                "entre deux points du même fil idéal, avec les fils utilisés dans l'énoncé"
+              ],
+              "question": "Pour mesurer la tension aux bornes de la pile elle-même pendant que la lampe brille, le voltmètre se branche :",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [
+                3
+              ],
+              "explanation": "Le voltmètre, branché en dérivation, donne une valeur chiffrée de la tension sans interrompre la circulation du courant.",
+              "id": "q7",
+              "options": [
+                "mesurer le courant dans le même branchement",
+                "lire la tension de n'importe quel duopôle en série, à chaque essai réalisé ici",
+                "remplacer la pile du montage",
+                "lire une valeur graduée en volts sans couper le circuit mesuré"
+              ],
+              "question": "Ne disposant que d'une diode témoin comme voltmètre improvisé, on ne peut pas mesurer une tension. Avec un vrai voltmètre, l'avantage est de pouvoir :",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [
+                0
+              ],
+              "explanation": "Le débordement signale un calibre trop petit : on augmente la gamme jusqu'à dépasser la tension réelle de 1,4 V.",
+              "id": "q8",
+              "options": [
+                "le calibre 200 mV est dépassé : il faut passer au calibre supérieur",
+                "la pile est à l'envers",
+                "le fil rouge est débranché",
+                "la lampe est en court-circuit"
+              ],
+              "question": "Un affichage de voltmètre indique « 1 » seul à gauche, calibre 200 mV, pour une tension réelle de 1,4 V. Le diagnostic est :",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [
+                1
+              ],
+              "explanation": "Le branchement ne change pas avec l'état du moteur : le voltmètre reste en dérivation aux bornes dont on veut la tension.",
+              "id": "q9",
+              "options": [
+                "branché en série dans la boucle",
+                "en dérivation aux bornes du moteur",
+                "retiré du montage pendant le blocage",
+                "branché aux bornes de la pile à la place"
+              ],
+              "question": "La tension mesurée aux bornes d'un moteur qui tourne chute légèrement quand on le bloque à la main. Pendant le blocage, le voltmètre branché aux bornes du moteur doit rester :",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [
+                2
+              ],
+              "explanation": "Une pile réelle perd un peu de tension sous charge et les appareils ont leurs tolérances : 4,4 V pour une pile de 4,5 V est normal.",
+              "id": "q10",
+              "options": [
+                "une tension série de la lampe, sur la table de TP décrite, dès le premier essai effectué",
+                "un courant de dérivation parasite, dans les conditions de l'énoncé, avec le branchement décrit ici",
+                "une pile déjà un peu usée ou la tolérance de lecture de l'appareil",
+                "un calibre toujours faux à quelques dixièmes près, dans ce montage précis"
+              ],
+              "question": "En TP, on mesure une tension de 4,4 V aux bornes d'une pile de 4,5 V qui alimente une lampe. L'écart avec la valeur nominale s'explique le plus souvent par :",
+              "type": "single_choice"
+            }
+          ],
+          "title": "Mesurer une tension avec le voltmètre"
+        },
+        {
+          "id": "q06",
+          "questions": [
+            {
+              "correctAnswers": [
+                1,
+                2
+              ],
+              "explanation": "En série, la tension du générateur se partage : elle est égale à la somme des tensions mesurées aux bornes des récepteurs.",
+              "id": "q1",
+              "options": [
+                "Chaque lampe en série reçoit la tension complète de la pile",
+                "La tension du générateur égale la somme des tensions aux bornes de chaque récepteur de la boucle",
+                "Deux lampes identiques en série sur une pile de 5 V reçoivent chacune environ 2,5 V à leurs bornes",
+                "La tension aux bornes d'un fil parfait égale celle de la pile"
+              ],
+              "question": "Dans une boucle série alimentée par un générateur, quelles relations traduisent l'additivité des tensions ?",
+              "type": "multiple_choice"
+            },
+            {
+              "correctAnswers": [
+                3
+              ],
+              "explanation": "Par additivité : 12 − 7 = 5 V aux bornes de la lampe placée dans la même boucle série.",
+              "id": "q2",
+              "options": [
+                "12 V",
+                "7 V",
+                "19 V",
+                "5 V"
+              ],
+              "question": "Une pile de 12 V alimente en série un moteur (7 V à ses bornes) et une lampe. La tension aux bornes de la lampe vaut :",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [
+                0
+              ],
+              "explanation": "La somme des tensions des récepteurs série égale celle du générateur : 3,0 + 1,5 + 4,5 = 9,0 V.",
+              "id": "q3",
+              "options": [
+                "9,0 V",
+                "4,5 V",
+                "3,0 V",
+                "13,5 V"
+              ],
+              "question": "Trois dipôles en série reçoivent respectivement 3,0 V, 1,5 V et 4,5 V. La tension du générateur qui les alimente vaut :",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [
+                1
+              ],
+              "explanation": "Deux dipôles identiques partagent également la tension du générateur : 8 ÷ 2 = 4 V aux bornes de chaque lampe.",
+              "id": "q4",
+              "options": [
+                "8 V",
+                "4 V",
+                "2 V",
+                "16 V"
+              ],
+              "question": "Deux lampes identiques en série sur une pile de 8 V : la tension mesurée aux bornes de chacune est d'environ :",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [
+                2
+              ],
+              "explanation": "Petit écart dû aux résistances réelles des fils et contacts : 5,9 − 5,7 = 0,2 V, négligeable devant les valeurs du montage.",
+              "id": "q5",
+              "options": [
+                "11,6 V",
+                "5,9 V",
+                "0,2 V",
+                "0 V exactement"
+              ],
+              "question": "On mesure 5,9 V aux bornes d'une pile et 5,7 V aux bornes de l'unique lampe en série. La tension perdue dans les fils et contacts vaut environ :",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [
+                3
+              ],
+              "explanation": "Par soustraction dans la boucle série : 4,5 − 1,8 = 2,7 V aux bornes du moteur.",
+              "id": "q6",
+              "options": [
+                "4,5 V",
+                "1,8 V",
+                "6,3 V",
+                "2,7 V"
+              ],
+              "question": "Une lampe reçoit 1,8 V dans une série alimentée par 4,5 V avec un moteur. La tension aux bornes du moteur est d'environ :",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [
+                0
+              ],
+              "explanation": "La tension de 6 V se partage désormais entre trois lampes identiques : environ 2 V chacune.",
+              "id": "q7",
+              "options": [
+                "2 V",
+                "6 V",
+                "3 V",
+                "0,5 V"
+              ],
+              "question": "Si l'on ajoute en série une troisième lampe identique aux deux premières, sans changer la pile de 6 V, la tension aux bornes de chacune tombe à peu près à :",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [
+                1
+              ],
+              "explanation": "L'additivité se vérifie : somme des tensions des récepteurs égale celle du générateur, aux tolérances près.",
+              "id": "q8",
+              "options": [
+                "mesurer le courant de la boucle",
+                "vérifier expérimentalement que leur somme redonne la tension du générateur",
+                "prouver que les fils sont isolants, pendant cette expérience, dans le circuit décrit ici",
+                "calculer la masse de la pile"
+              ],
+              "question": "La mesure des tensions aux bornes de chaque dipôle d'une boucle série sert principalement à :",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [
+                2
+              ],
+              "explanation": "Le fil en parallèle impose une tension quasi nulle aux bornes de la lampe court-circuitée : le voltmètre affiche presque 0 V.",
+              "id": "q9",
+              "options": [
+                "la tension complète de la pile",
+                "le double de sa tension habituelle",
+                "0 V, car le fil détourne le courant et annule la tension aux bornes de la lampe",
+                "l'intensité de la boucle en volts"
+              ],
+              "question": "Une lampe en série est court-circuitée par un fil branché à ses bornes. Le voltmètre branché à ces mêmes bornes affiche alors environ :",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [
+                3
+              ],
+              "explanation": "Les montages réels dissipent un peu de tension dans fils, contacts et pile réelle : le bilan n'est exact qu'aux tolérances près.",
+              "id": "q10",
+              "options": [
+                "une erreur de multiplication des volts",
+                "une lampe en dérivation cachée",
+                "un courant compté deux fois",
+                "des tensions perdues dans les fils"
+              ],
+              "question": "Pile de 9 V, moteur recevant 5 V et lampe recevant 3 V en série. Il manque 1 V dans le bilan : l'explication la plus vraisemblable est :",
+              "type": "single_choice"
+            }
+          ],
+          "title": "Tensions en série : l'additivité"
+        },
+        {
+          "id": "q07",
+          "questions": [
+            {
+              "correctAnswers": [
+                1,
+                3
+              ],
+              "explanation": "Toutes les branches en dérivation partagent les mêmes deux nœuds : elles ont donc la même tension entre leurs bornes.",
+              "id": "q1",
+              "options": [
+                "La tension de chaque branche est la moitié de celle de la pile",
+                "Chaque branche reçoit la même tension, égale à celle mesurée entre les deux nœuds",
+                "Les tensions des branches s'additionnent pour redonner celle du générateur",
+                "Une lampe de 6 V branchée entre ces nœuds affiche 6 V au voltmètre, comme sa voisine branchée entre les mêmes nœuds"
+              ],
+              "question": "Dans une dérivation entre deux nœuds, quelles égalités sont vraies ?",
+              "type": "multiple_choice"
+            },
+            {
+              "correctAnswers": [
+                0
+              ],
+              "explanation": "La tension entre A et B est unique : la lampe branchée entre ces nœuds reçoit exactement ces 4,8 V.",
+              "id": "q2",
+              "options": [
+                "4,8 V",
+                "2,4 V",
+                "9,6 V",
+                "0 V"
+              ],
+              "question": "Entre les nœuds A et B d'une dérivation, un voltmètre mesure 4,8 V. Une lampe branchée entre A et B reçoit donc :",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [
+                1
+              ],
+              "explanation": "En dérivation, chaque lampe est directement aux bornes de la pile par ses nœuds : chacune reçoit les 6 V complets.",
+              "id": "q3",
+              "options": [
+                "3 V",
+                "6 V",
+                "12 V",
+                "0 V"
+              ],
+              "question": "Deux lampes en parallèle sur une pile de 6 V reçoivent chacune, aux bornes, une tension de :",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [
+                2
+              ],
+              "explanation": "En théorie les deux branches partagent la même tension ; les 0,1 V d'écart relèvent des tolérances et des fils réels.",
+              "id": "q4",
+              "options": [
+                "deux piles différentes cachées dans le montage, au cours de cette manipulation",
+                "une tension série dans la seconde branche, avec les fils utilisés dans l'énoncé",
+                "les tolérances de mesure et les résistances réelles des fils",
+                "des nœuds différents pour chaque branche, à chaque essai réalisé ici"
+              ],
+              "question": "On mesure 3,1 V sur la première branche d'une dérivation et 3,0 V sur la seconde, de part et d'autre des mêmes nœuds. Cet écart s'explique par :",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [
+                3
+              ],
+              "explanation": "Ouvrir une branche supprime son courant mais pas la tension entre les nœuds : la branche fermée reste alimentée à la même tension commune.",
+              "id": "q5",
+              "options": [
+                "tombe immédiatement à zéro",
+                "devient le double de sa valeur précédente, sur la table de TP décrite, dès le premier essai effectué",
+                "se partage entre les deux branches",
+                "reste inchangée, car ouvrir une branche ne modifie pas la tension commune des nœuds"
+              ],
+              "question": "On ouvre l'interrupteur d'une branche en dérivation alors que sa voisine reste fermée. La tension entre les deux nœuds, mesurée sur la branche restée fermée :",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [
+                0
+              ],
+              "explanation": "Les branches ajoutées ne se partagent pas la tension : chacune reste entre les mêmes nœuds à la tension du générateur.",
+              "id": "q6",
+              "options": [
+                "reste de 6 V, tant que la pile maintient sa tension entre les nœuds",
+                "double jusqu'à 12 V",
+                "devient nulle une fois sur trois",
+                "se partage en trois parts égales"
+              ],
+              "question": "Ajouter une troisième lampe en dérivation sur la même pile maintenue à 6 V : la tension aux bornes des deux premières lampes :",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [
+                1
+              ],
+              "explanation": "La tension commune entre les nœuds, mesurée directement, est la tension reçue par chaque branche : environ 5,8 V ici.",
+              "id": "q7",
+              "options": [
+                "1,9 V",
+                "5,8 V",
+                "17,4 V",
+                "0 V"
+              ],
+              "question": "Le voltmètre placé entre les deux nœuds d'une dérivation de trois lampes identiques affiche 5,8 V pour une pile neuve de 6 V. On en conclut que chaque lampe reçoit environ :",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [
+                2
+              ],
+              "explanation": "La tension commune des nœuds s'impose à chaque branche : ajouter une branche ne divise pas la tension des autres.",
+              "id": "q8",
+              "options": [
+                "la pile multiplie sa tension à chaque lampe ajoutée, dans les conditions de l'énoncé, avec le branchement décrit ici",
+                "les lampes se protègent mutuellement des tensions",
+                "toutes les lampes partagent les mêmes nœuds et donc la même tension entre leurs bornes",
+                "le voltmètre compense automatiquement"
+              ],
+              "question": "Contrairement à la série, en dérivation la tension d'une lampe ne dépend pas du nombre de lampes voisines branchées, car :",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [
+                3
+              ],
+              "explanation": "Branches parallèles entre les mêmes nœuds signifient tension commune, quelles que soient les lampes placées dans les branches.",
+              "id": "q9",
+              "options": [
+                "une tension plus faible car elle est plus loin, dans ce montage précis, pendant cette expérience",
+                "la moitié, soit 4,5 V automatiquement, dans le circuit décrit ici, au cours de cette manipulation",
+                "une tension proportionnelle à sa masse, avec les fils utilisés dans l'énoncé",
+                "9 V, car la tension entre les nœuds est unique pour toutes les branches"
+              ],
+              "question": "Une lampe en dérivation reçoit 9 V à ses bornes. Sa voisine, une lampe différente branchée entre les mêmes nœuds, reçoit elle aussi :",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [
+                0
+              ],
+              "explanation": "Les deux lampes du bloc partagent la même tension entre leurs nœuds, et cette tension s'additionne à celle de la lampe en série pour égaler celle du générateur.",
+              "id": "q10",
+              "options": [
+                "l'additivité série entre la lampe seule et le bloc",
+                "une tension commune aux trois lampes",
+                "le tiers de la tension totale pour chacune, à chaque essai réalisé ici",
+                "la loi des nœuds appliquée aux tensions"
+              ],
+              "question": "Dans un montage mixte, une lampe est en série avec le bloc de deux lampes en dérivation. La tension aux bornes du bloc en dérivation se partage avec la première lampe selon :",
+              "type": "single_choice"
+            }
+          ],
+          "title": "Tensions en dérivation : la tension commune"
+        },
+        {
+          "id": "q08",
+          "questions": [
+            {
+              "correctAnswers": [
+                2,
+                3
+              ],
+              "explanation": "Milli signifie millième : 750 mA = 0,75 A et 3 000 mV = 3 V ; les deux autres conversions sont fausses d'un facteur dix ou cent.",
+              "id": "q1",
+              "options": [
+                "0,25 A vaut 25 000 mA",
+                "12 V valent 120 mV",
+                "750 mA valent 0,75 A",
+                "3 000 mV valent 3 V"
+              ],
+              "question": "Parmi ces conversions d'unités électriques, lesquelles sont exactes ?",
+              "type": "multiple_choice"
+            },
+            {
+              "correctAnswers": [
+                1
+              ],
+              "explanation": "Pour passer des ampères aux milliampères, on multiplie par 1 000 : 2,4 A = 2 400 mA.",
+              "id": "q2",
+              "options": [
+                "240 mA",
+                "2 400 mA",
+                "24 mA",
+                "0,0024 mA"
+              ],
+              "question": "Un courant de 2,4 A exprimé en milliampères s'écrit :",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [
+                2
+              ],
+              "explanation": "Diviser par 1 000 convertit les millivolts en volts : 850 mV = 0,85 V.",
+              "id": "q3",
+              "options": [
+                "8,5 V",
+                "85 V",
+                "0,85 V",
+                "850 V"
+              ],
+              "question": "Une tension de 850 mV correspond, en volts, à :",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [
+                3
+              ],
+              "explanation": "La valeur mesurée est la même quel que soit le calibre adapté : seul le nombre de chiffres affichés change.",
+              "id": "q4",
+              "options": [
+                "375 A exactement",
+                "0,375 V plutôt",
+                "3,75 A par sécurité, sur la table de TP décrite, dès le premier essai effectué",
+                "0,375 A, la valeur réelle ne dépend pas du calibre choisi"
+              ],
+              "question": "Le multimètre affiche 0,375 A. Sur le calibre 2 A, l'élève lit la même mesure environ :",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [
+                0
+              ],
+              "explanation": "Les circuits scolaires fonctionnent en milliampères ou en quelques ampères sur piles, très loin des limites domestiques de 16 A.",
+              "id": "q5",
+              "options": [
+                "les courants de quelques centaines de milliampères des circuits sur piles en classe",
+                "une intensité impossible à mesurer, dans les conditions de l'énoncé, avec le branchement décrit ici",
+                "un court-circuit obligatoire, dans ce montage précis, pendant cette expérience, dans le circuit décrit ici",
+                "une absence totale de danger en classe, au cours de cette manipulation, avec les fils utilisés dans l'énoncé"
+              ],
+              "question": "Un courant domestique faible de prise de TP protégée sous 16 A ne doit pas être confondu avec :",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [
+                1
+              ],
+              "explanation": "0,060 A = 60 mA : multiplier par 1 000 convertit les ampères en milliampères sans changer la valeur réelle.",
+              "id": "q6",
+              "options": [
+                "6 mA",
+                "60 mA",
+                "600 mA",
+                "0,060 mA"
+              ],
+              "question": "Quelle écriture est la plus adaptée pour 0,060 A avec un multimètre gradué en milliampères ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [
+                2
+              ],
+              "explanation": "Quatre fois 1,5 V en série dans le même sens : 4 × 1,5 = 6,0 V aux bornes de l'ensemble.",
+              "id": "q7",
+              "options": [
+                "1,5 V",
+                "3 V",
+                "6,0 V",
+                "0,375 V"
+              ],
+              "question": "Une pile délivre 1,5 V par élément ; quatre éléments en série dans le même sens donnent une tension totale de :",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [
+                3
+              ],
+              "explanation": "L'affichage se lit dans l'unité du calibre : 137 sur le calibre 200 mV signifie 137 mV, soit 0,137 V.",
+              "id": "q8",
+              "options": [
+                "137 V",
+                "1,37 V, à chaque essai réalisé ici",
+                "13,7 V",
+                "137 mV, soit 0,137 V"
+              ],
+              "question": "Sur le calibre 200 mV, un voltmètre indique 137. La tension mesurée vaut :",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [
+                0
+              ],
+              "explanation": "90 mA valent 0,090 A : un petit moteur de TP consomme des dizaines de milliampères, pas des dizaines d'ampères.",
+              "id": "q9",
+              "options": [
+                "0,090 A",
+                "9 A",
+                "0,9 A",
+                "90 A"
+              ],
+              "question": "Un moteur consomme 90 mA sous 4,5 V en régime établi. L'ordre de grandeur le plus cohérent pour son courant en ampères est :",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [
+                1
+              ],
+              "explanation": "2 A valent 2 000 mA, soit dix fois le calibre de 200 mA : l'étendue est multipliée par dix.",
+              "id": "q10",
+              "options": [
+                "1 000",
+                "10",
+                "100",
+                "2"
+              ],
+              "question": "Passer d'un calibre 200 mA à un calibre 2 A sur un multimètre multiplie l'étendue de mesure par :",
+              "type": "single_choice"
+            }
+          ],
+          "title": "Conversions, calibres et ordres de grandeur"
+        },
+        {
+          "id": "q09",
+          "questions": [
+            {
+              "correctAnswers": [
+                0,
+                1
+              ],
+              "explanation": "On coupe avant de toucher au montage, on calibre correctement et on évite tout branchement qui court-circuite le générateur.",
+              "id": "q1",
+              "options": [
+                "Couper l'alimentation avant de modifier un branchement, puis vérifier les connexions",
+                "Utiliser des calibres adaptés et ne jamais brancher un ampèremètre directement aux bornes d'une pile",
+                "Brancher un ampèremètre aux bornes de la pile pour lire sa tension",
+                "Laisser un court-circuit en place pendant toute la séance pour observer"
+              ],
+              "question": "Quelles pratiques sont sûres et adaptées lors de mesures d'intensité et de tension en TP sur piles ?",
+              "type": "multiple_choice"
+            },
+            {
+              "correctAnswers": [
+                2
+              ],
+              "explanation": "La tension nominale indiquée sur la lampe est la tension pour laquelle son éclat et sa durée de vie sont prévus.",
+              "id": "q2",
+              "options": [
+                "24 V pour aller plus vite, sur la table de TP décrite, dès le premier essai effectué",
+                "0,5 V pour la protéger",
+                "environ 6 V, proche de sa tension nominale d'utilisation",
+                "230 V de prise domestique"
+              ],
+              "question": "Une lampe porte l'indication « 6 V » et l'on veut l'alimenter sans la griller ni la sous-alimenter. Il faut lui appliquer aux bornes une tension de :",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [
+                3
+              ],
+              "explanation": "Appliquer 9 V à une lampe prévue pour 3,5 V la suralimente gravement : son filament chauffe et grille rapidement.",
+              "id": "q3",
+              "options": [
+                "un éclat parfaitement nominal",
+                "une absence totale de courant",
+                "une recharge automatique de la pile",
+                "une surtension"
+              ],
+              "question": "Une lampe de 3,5 V est branchée sur une pile de 9 V en dérivation directe. Le risque principal est :",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [
+                0
+              ],
+              "explanation": "En série, deux lampes identiques de 3 V se partagent les 6 V de la pile : adaptation parfaite de chacune.",
+              "id": "q4",
+              "options": [
+                "correcte, car la tension se partage également entre les deux lampes identiques en série",
+                "incorrecte, il fallait une dérivation sur 6 V pour chacune, dans les conditions de l'énoncé",
+                "dangereuse, la pile de 6 V grille tout",
+                "impossible, une lampe seule suffit toujours"
+              ],
+              "question": "Deux lampes de 3 V identiques sont mises en série sur une pile de 6 V. Chacune reçoit environ 3 V : l'adaptation est :",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [
+                1
+              ],
+              "explanation": "Le réseau domestique délivre 230 V, tension mortelle : en classe, on travaille uniquement sur piles et alimentations de laboratoire protégées.",
+              "id": "q5",
+              "options": [
+                "Parce que les prises ne délivrent que des milliampères",
+                "Parce que 230 V est dangereux pour le corps et sans rapport avec les tensions des piles de TP",
+                "Parce que les piles rechargent le réseau domestique",
+                "Parce que les voltmètres scolaires refusent ces valeurs par caprice"
+              ],
+              "question": "Pourquoi ne branche-t-on jamais un circuit scolaire directement sur une prise de 230 V pour mesurer des tensions ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [
+                2
+              ],
+              "explanation": "Le raccourci métallique impose une tension quasi nulle aux bornes de la lampe court-circuitée, qui ne brille plus.",
+              "id": "q6",
+              "options": [
+                "la pile s'est déchargée en une seconde, avec le branchement décrit ici, dans ce montage précis",
+                "le voltmètre absorbe toute la tension",
+                "le courant passe par le fil de très faible résistance au lieu du filament de la lampe",
+                "les nœuds se sont refermés"
+              ],
+              "question": "Un fil court-circuite une lampe de 6 V branchée en dérivation. Le voltmètre aux bornes de la lampe affiche presque 0 V et la lampe s'éteint car :",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [
+                3
+              ],
+              "explanation": "Ce balayage des connexions écarte courts-circuits et mauvais calibres avant la première mise sous tension.",
+              "id": "q7",
+              "options": [
+                "que la lampe est froide au toucher, pendant cette expérience, dans le circuit décrit ici, au cours de cette manipulation",
+                "que tous les fils sont de la même couleur, avec les fils utilisés dans l'énoncé, à chaque essai réalisé ici",
+                "que la pile est plus lourde que la veille, sur la table de TP décrite, dès le premier essai effectué",
+                "qu'aucun fil ne relie directement les bornes du générateur et que les calibres sont adaptés"
+              ],
+              "question": "Avant de fermer l'interrupteur d'un montage neuf, le contrôle de sécurité essentiel consiste à vérifier :",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [
+                0
+              ],
+              "explanation": "Alimentée sous 1,5 V au lieu de 12 V nominaux, la lampe est très loin de son régime d'éclat normal.",
+              "id": "q8",
+              "options": [
+                "sous-tension importante",
+                "erreur de loi des nœuds",
+                "parfaite adaptation au montage",
+                "absence de nœud dans le circuit"
+              ],
+              "question": "Une lampe prévue pour 12 V brille à peine sur une pile de 1,5 V en dérivation. Le problème est une :",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [
+                1
+              ],
+              "explanation": "Le fusible est un maillon sacrifié : il fond sous un courant excessif et coupe le circuit pour protéger l'installation.",
+              "id": "q9",
+              "options": [
+                "augmenter la tension de la prise",
+                "ouvrir le circuit, interrompant le courant anormal avant qu'il n'échauffe dangereusement les fils",
+                "recharger les piles du circuit",
+                "mesurer l'intensité en continu"
+              ],
+              "question": "Le fusible d'un circuit domestique fond quand un court-circuit franc se produit. Son rôle est de :",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [
+                2
+              ],
+              "explanation": "On met hors tension, on range sans créer de court-circuit et on signale le matériel défectueux pour la séance suivante.",
+              "id": "q10",
+              "options": [
+                "laisser la boucle fermée sur la table toute la nuit",
+                "enrouler un fil nu autour des bornes d'une pile rangée, dans les conditions de l'énoncé, avec le branchement décrit ici",
+                "débrancher le générateur, ranger les fils sans court-circuit et signaler tout matériel abîmé",
+                "empiler les ampèremètres encore branchés en série"
+              ],
+              "question": "En fin de TP, la conduite correcte pour des piles et des fils est de :",
+              "type": "single_choice"
+            }
+          ],
+          "title": "Adapter les dipôles et travailler en sécurité"
+        },
+        {
+          "id": "q10",
+          "questions": [
+            {
+              "correctAnswers": [
+                0,
+                2
+              ],
+              "explanation": "On combine les deux lois : courants qui se partagent aux nœuds, tensions qui s'additionnent en série et restent communes en dérivation.",
+              "id": "q1",
+              "options": [
+                "Loi des nœuds aux jonctions pour les courants de branches, additivité des tensions le long de la boucle série",
+                "Somme des tensions de toutes les branches en dérivation pour obtenir celle de la pile",
+                "Tension commune entre les nœuds pour toutes les branches en dérivation du bloc concerné",
+                "Égalité de tous les courants de branches en dérivation quelle que soit la lampe de chaque branche"
+              ],
+              "question": "Dans un circuit série puis dérivation bien identifié, quelles relations doivent être utilisées pour résoudre le problème ?",
+              "type": "multiple_choice"
+            },
+            {
+              "correctAnswers": [
+                3
+              ],
+              "explanation": "Le bloc B-C reçoit 9 − 3 = 6 V entre ses nœuds, et B comme C sont branchées entre ces mêmes nœuds : 6 V chacune.",
+              "id": "q2",
+              "options": [
+                "3 V",
+                "9 V",
+                "1,5 V",
+                "6 V"
+              ],
+              "question": "Pile de 9 V : une lampe A est en série avec un bloc de deux lampes B et C en dérivation entre elles. Aux bornes de A on mesure 3 V. Aux bornes de B, la tension vaut :",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [
+                0
+              ],
+              "explanation": "Par la loi des nœuds au point de séparation : 0,90 − 0,55 = 0,35 A circulent dans la seconde branche.",
+              "id": "q3",
+              "options": [
+                "0,35 A",
+                "0,90 A",
+                "0,55 A",
+                "1,45 A"
+              ],
+              "question": "Le courant principal vaut 0,90 A dans le fil commun d'une dérivation à deux branches. La première branche reçoit 0,55 A. La seconde reçoit :",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [
+                1
+              ],
+              "explanation": "Additivité série : 4,5 − 1,5 = 3,0 V restent aux bornes du moteur placé dans la même boucle.",
+              "id": "q4",
+              "options": [
+                "4,5 V",
+                "3,0 V",
+                "1,5 V",
+                "6,0 V"
+              ],
+              "question": "Une pile de 4,5 V alimente en série une lampe de 1,5 V et un moteur. La tension aux bornes du moteur, en série avec la lampe, vaut :",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [
+                2
+              ],
+              "explanation": "Les courants de branches se recombinent dans le fil principal : 140 + 210 = 350 mA fournis par le générateur.",
+              "id": "q5",
+              "options": [
+                "210 mA",
+                "140 mA",
+                "350 mA",
+                "70 mA"
+              ],
+              "question": "Deux branches en dérivation reçoivent 140 mA et 210 mA. L'ampèremètre du fil principal, avant la séparation, indique en tout :",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [
+                3
+              ],
+              "explanation": "La tension de 9 V se partage désormais entre deux lampes identiques en série : 9 ÷ 2 = 4,5 V chacune.",
+              "id": "q6",
+              "options": [
+                "3 V",
+                "9 V",
+                "1,5 V",
+                "4,5 V"
+              ],
+              "question": "Trois lampes identiques en série sur une pile de 9 V reçoivent chacune environ 3 V. On en débranche proprement une et on relie les fils pour refermer la boucle. Chacune des deux lampes restantes reçoit alors environ :",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [
+                0
+              ],
+              "explanation": "Une pile réelle perd un peu de tension sous charge : 5,9 V sous charge pour 6,0 V à vide est un comportement normal.",
+              "id": "q7",
+              "options": [
+                "la résistance interne de la pile et des fils",
+                "une division de la tension en trois branches, dans ce montage précis",
+                "un courant de série dans la lampe, pendant cette expérience",
+                "des volts différents entre la pile et la lampe"
+              ],
+              "question": "Un voltmètre branché aux bornes d'une lampe en dérivation affiche 5,9 V alors que la pile neuve affichait 6,0 V à vide. L'écart de 0,1 V provient le plus vraisemblablement de :",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [
+                1
+              ],
+              "explanation": "Trois branches identiques se partagent également le courant total : 0,75 ÷ 3 = 0,25 A par branche.",
+              "id": "q8",
+              "options": [
+                "0,75 A",
+                "0,25 A",
+                "2,25 A",
+                "6 A"
+              ],
+              "question": "Une dérivation de trois lampes identiques consomme au total 0,75 A sous 6 V aux nœuds. Chaque branche de lampe est traversée par :",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [
+                2
+              ],
+              "explanation": "Courants de branches en série dans chaque branche, courant principal recombiné, et tension commune mesurée entre les nœuds : voilà le protocole complet.",
+              "id": "q9",
+              "options": [
+                "un seul ampèremètre en dérivation aux bornes d'une lampe, dans le circuit décrit ici",
+                "un voltmètre en série dans chaque branche",
+                "un ampèremètre en série dans chaque branche et le courant principal",
+                "seulement la tension de la pile à vide"
+              ],
+              "question": "On veut vérifier à la fois la loi des nœuds et la tension commune dans une dérivation à deux lampes. Le protocole de mesures adapté est :",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [
+                3
+              ],
+              "explanation": "A est dans le fil commun du bloc : elle est traversée par la somme des courants des deux branches, 0,20 + 0,30 = 0,50 A, et le bloc reçoit 12 − 4 = 8 V entre ses nœuds.",
+              "id": "q10",
+              "options": [
+                "0,10 A",
+                "0,30 A",
+                "1,00 A",
+                "0,50 A"
+              ],
+              "question": "Pile de 12 V, lampe A en série (4 V à ses bornes), puis bloc de deux lampes en dérivation. Le courant de la branche de B vaut 0,20 A et celui de C vaut 0,30 A. Le courant qui traverse A vaut :",
+              "type": "single_choice"
+            }
+          ],
+          "title": "Problèmes combinés intensité et tension"
+        }
+      ],
+      "title": "Intensité et tension"
+    }
+  ],
+  "year": "4e"
+}

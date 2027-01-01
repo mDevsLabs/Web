@@ -39,6 +39,7 @@ import { useSidebar } from "@/components/ui/sidebar";
 import { revalidateChatHistories } from "@/hooks/revalidate-chat-histories";
 import { useActiveChat } from "@/hooks/use-active-chat";
 import { useChatVisibility } from "@/hooks/use-chat-visibility";
+import { useIsInFlightChat } from "@/lib/chat/in-flight";
 import { confirmInApp, promptInApp } from "@/lib/ui/app-dialog";
 import { forceUnlockDOMSchedule } from "@/lib/ui/unlock-dom";
 import { cn, fetcher } from "@/lib/utils";
@@ -76,6 +77,7 @@ function PureChatHeader({
   const pathname = usePathname();
   const router = useRouter();
   const isHome = pathname === "/";
+  const isInFlight = useIsInFlightChat(chatId);
   const { visibilityType } = useChatVisibility({
     chatId,
     initialVisibilityType: selectedVisibilityType,
@@ -85,8 +87,12 @@ function PureChatHeader({
   const showGhost = isHome;
 
   const { data: chatData } = useSWR(
-    !isHome && chatId ? `/api/chats/${chatId}` : null,
-    fetcher
+    !isHome && !isInFlight && chatId ? `/api/chats/${chatId}` : null,
+    fetcher,
+    {
+      shouldRetryOnError: (error) =>
+        (error as { status?: number } | undefined)?.status !== 404,
+    }
   );
   const { mutate } = useSWRConfig();
   const isArchived = (chatData as any)?.isArchived ?? false;

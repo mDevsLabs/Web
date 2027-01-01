@@ -15,9 +15,11 @@ import { PROMO_FOURNISSEUR } from "@/lib/ai/promo-models-shared";
 import {
   extractAffordableMaxTokens,
   fetchWithModelCallTimeout,
+  isNetlifyGuardrailBlockError,
   MAI_BACKING_MODELS,
   prepareOpenRouterRequestBody,
   resolveOpenRouterApiKey,
+  resolveOpenRouterBaseUrl,
   resolveOpenRouterModelId,
 } from "@/lib/ai/providers";
 import { isModelAllowedForTier } from "@/lib/ai/registry/tiers";
@@ -284,9 +286,7 @@ export async function POST(request: Request) {
       });
     }
 
-    const openRouterBaseUrl =
-      process.env.OPENROUTER_BASE_URL?.replace(/\/+$/, "") ||
-      "https://openrouter.ai/api/v1";
+    const openRouterBaseUrl = resolveOpenRouterBaseUrl();
 
     let openRouterKey: string;
     try {
@@ -389,6 +389,29 @@ export async function POST(request: Request) {
             method: "POST",
             signal: request.signal,
           }
+        );
+      }
+    }
+
+    if (upstream.status === 404) {
+      const errPreview = await upstream
+        .clone()
+        .text()
+        .catch(() => "");
+      if (
+        isNetlifyGuardrailBlockError(
+          upstream.status,
+          errPreview,
+          openRouterBaseUrl
+        )
+      ) {
+        await upstream.body?.cancel().catch(() => {});
+        await quotaReservation.release();
+        return openAiStyleError(
+          "Le proxy AI Gateway de l'hébergeur a bloqué ce modèle gratuit par ses propres restrictions ZDR. Vérifiez que votre clé OPENROUTER_API_KEY (ou MAI_OPENROUTER_API_KEY) est bien exposée sur ce contexte de déploiement (Preview / Branch deploy).",
+          "netlify_ai_gateway_guardrail",
+          "configuration_error",
+          503
         );
       }
     }

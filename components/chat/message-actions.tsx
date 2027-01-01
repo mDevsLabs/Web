@@ -23,6 +23,7 @@ import { RetryDropdown } from "@/components/common/retry-dropdown";
 import { useActiveChat } from "@/hooks/use-active-chat";
 import { speakText, stopSpeaking } from "@/hooks/use-speech";
 import { extractApiErrorMessage } from "@/lib/api/client-error";
+import { useIsInFlightChat } from "@/lib/chat/in-flight";
 import type { Vote } from "@/lib/db/schema";
 import {
   TRANSLATION_TARGETS,
@@ -77,6 +78,7 @@ export function PureMessageActions({
   const pathname = usePathname();
   const router = useRouter();
   const isHome = pathname === "/";
+  const isInFlight = useIsInFlightChat(chatId);
   const [_, copyToClipboard] = useCopyToClipboard();
   const activeChat = useActiveChat();
   const messages = allMessages ?? activeChat.messages;
@@ -99,11 +101,10 @@ export function PureMessageActions({
   const regenerateMode: "truncate" | "fork" =
     notifPrefs?.regenerateMode === "fork" ? "fork" : "truncate";
 
-  // Ne jamais interroger `/api/chats/[id]` depuis la page d'accueil `/` où
-  // l'UUID client n'est pas encore persisté en base (évite un 404 sur chaque
-  // premier message optimiste).
+  // Ne jamais interroger `/api/chats/[id]` depuis la page d'accueil `/` ou
+  // pendant l'envoi initial où l'UUID client n'est pas encore persisté en base.
   const { data: chatData } = useSWR(
-    !isHome && chatId ? `/api/chats/${chatId}` : null,
+    !isHome && !isInFlight && chatId ? `/api/chats/${chatId}` : null,
     fetcher,
     {
       dedupingInterval: 10_000,
