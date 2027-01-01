@@ -1,0 +1,2194 @@
+{
+  "flashcards": [
+    {
+      "answer": "Une issue est un résultat possible d'une expérience aléatoire ; un événement est un ensemble d'issues, par exemple « obtenir un nombre pair » avec un dé.",
+      "hint": "L'événement regroupe une ou plusieurs issues favorables.",
+      "id": "4e-mathematiques-10-fc-1",
+      "question": "Qu'est-ce qu'une issue, et qu'est-ce qu'un événement ?"
+    },
+    {
+      "answer": "En équiprobabilité, P(A) = nombre d'issues favorables à A divisé par nombre total d'issues ; le résultat est compris entre 0 et 1.",
+      "hint": "Comptez d'abord toutes les issues, puis celles qui réalisent A.",
+      "id": "4e-mathematiques-10-fc-2",
+      "question": "Comment calcule-t-on une probabilité en situation d'équiprobabilité ?"
+    },
+    {
+      "answer": "La probabilité de l'événement contraire vaut 1 moins la probabilité de A, car A et son contraire couvrent ensemble toutes les issues.",
+      "hint": "Deux événements contraires ne peuvent pas se réaliser ensemble.",
+      "id": "4e-mathematiques-10-fc-3",
+      "question": "Comment obtient-on la probabilité de l'événement contraire de A ?"
+    },
+    {
+      "answer": "Sur un grand nombre d'essais, la fréquence observée d'un événement se rapproche de sa probabilité théorique, sans nécessairement l'égaler sur peu d'essais.",
+      "hint": "C'est la fluctuation d'échantillonnage sur de petits effectifs.",
+      "id": "4e-mathematiques-10-fc-4",
+      "question": "Que dit la loi des grands nombres, en mots simples ?"
+    }
+  ],
+  "id": "4e-mathematiques-10",
+  "order": 10,
+  "subject": "mathematiques",
+  "summarySheet": {
+    "category": "sciences",
+    "commonMistakes": [
+      "Confondre probabilité et fréquence observée sur peu d'essais, ou oublier de vérifier qu'une probabilité reste comprise entre 0 et 1."
+    ],
+    "keyPoints": [
+      "Une issue est un résultat possible ; un événement regroupe des issues favorables, et l'ensemble de toutes les issues forme l'univers.",
+      "En équiprobabilité, P(A) = issues favorables à A ÷ total des issues ; une probabilité est comprise entre 0 et 1.",
+      "0 correspond à un événement impossible et 1 à un événement certain ; l'événement contraire a pour probabilité 1 − P(A).",
+      "Une probabilité s'écrit en fraction, en nombre décimal ou en pourcentage ; sur de nombreux essais, la fréquence s'en rapproche.",
+      "Pour réviser l'année : appliquer les priorités, développer et factoriser, résoudre ax + b = c, utiliser Pythagore et lire images et antécédents."
+    ],
+    "summary": "Synthèse de Mathématiques (4e) sur « Probabilités et synthèse » : Expériences aléatoires et Révision.",
+    "title": "Probabilités et synthèse"
+  },
+  "title": "Probabilités et synthèse",
+  "units": [
+    {
+      "id": "u1",
+      "order": 1,
+      "quizzes": [
+        {
+          "id": "q01",
+          "questions": [
+            {
+              "correctAnswers": [0, 1],
+              "explanation": "Chaque couleur est une issue possible, et l'ensemble R ou B décrit un événement formé de deux issues.",
+              "id": "q1",
+              "options": [
+                "R est une issue possible de l'expérience.",
+                "« Obtenir R ou B » est un événement.",
+                "La roue donnera forcément R au prochain tour.",
+                "R, B, V et J forment un univers à une seule issue."
+              ],
+              "question": "Léa fait tourner une roue à quatre couleurs R, B, V, J. Quels énoncés sont exacts ?",
+              "type": "multiple_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "L'univers contient les 7 numéros, donc il y a 7 issues.",
+              "id": "q2",
+              "options": ["7", "11", "14", "49"],
+              "question": "Un robot tire au hasard un jeton parmi 7 jetons numérotés de 1 à 7. Combien y a-t-il d'issues possibles ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "L'issue verte est le résultat précis où la bille tirée est la bille verte.",
+              "id": "q3",
+              "options": [
+                "La bille rouge tirée",
+                "La bille verte tirée",
+                "La bille bleue tirée",
+                "Toutes les billes en même temps"
+              ],
+              "question": "Dans un sac, on pioche une bille parmi une rouge, une verte et une bleue. Que désigne l'issue « verte » ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "L'univers est l'ensemble de tous les résultats possibles : les 24 élèves que l'on peut désigner.",
+              "id": "q4",
+              "options": [
+                "Le seul élève interrogé",
+                "La moyenne de la classe",
+                "Les 24 élèves possibles",
+                "L'effectif 24 fois répété"
+              ],
+              "question": "On interroge au hasard un élève d'une classe de 24 élèves. Que décrit l'univers de cette expérience ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "Au plus 2 signifie inférieur ou égal à 2 : les issues favorables sont donc 1 et 2.",
+              "id": "q5",
+              "options": [
+                "3, 4, 5 et 6",
+                "1, 2, 3 et 4",
+                "Uniquement le 2",
+                "1 et 2"
+              ],
+              "question": "Avec un dé à six faces numérotées 1 à 6, l'événement « obtenir au plus 2 » regroupe quelles issues ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Obtenir 0 est un résultat possible élémentaire ; à lui seul, il constitue un événement formé d'une issue.",
+              "id": "q6",
+              "options": [
+                "Une issue, qui forme aussi un événement à une issue",
+                "Une certitude qui vaut 1",
+                "Un événement impossible par définition",
+                "Un univers complet à 37 issues"
+              ],
+              "question": "On lance un cran de roulette qui s'arrête sur un nombre de 0 à 36. L'événement « obtenir 0 » est-il une issue ou un événement ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "A ou C rassemble deux issues : A et C.",
+              "id": "q7",
+              "options": ["quatre", "2", "huit", "Aucune"],
+              "question": "Une expérience donne les issues A, B, C et D. L'événement « A ou C » contient combien d'issues favorables ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "Aléatoire signifie que plusieurs issues restent possibles et que le résultat n'est pas prévisible à coup sûr.",
+              "id": "q8",
+              "options": [
+                "On connaît déjà le résultat gagnant",
+                "Il n'existe qu'un seul résultat possible",
+                "On connaît les issues possibles, sans savoir laquelle arrivera",
+                "Le hasard a déjà disparu avant le tirage"
+              ],
+              "question": "Que signifie concrètement qu'une expérience est aléatoire avant de la réaliser ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "Un événement se définit avant l'expérience comme une condition sur les issues possibles.",
+              "id": "q9",
+              "options": [
+                "Après le tirage seulement",
+                "Quand le jeton est déjà vu",
+                "Quand il n'y a plus d'issues",
+                "Avant le tirage, pour décrire un ensemble d'issues comme « tirer un soleil »"
+              ],
+              "question": "Dans une urne sans regarder, on tire un jeton marqué « soleil ». À quel moment parle-t-on d'événement ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Les chiffres de 0 à 9 inclus donnent 10 issues possibles.",
+              "id": "q10",
+              "options": [
+                "10 issues",
+                "9 issues",
+                "100 issues",
+                "Une infinité d'issues"
+              ],
+              "question": "Un compteur affiche au hasard un chiffre de 0 à 9. L'univers contient quel nombre d'issues ?",
+              "type": "single_choice"
+            }
+          ],
+          "title": "Expérience aléatoire : issue, univers et événement"
+        },
+        {
+          "id": "q02",
+          "questions": [
+            {
+              "correctAnswers": [0, 1],
+              "explanation": "Toutes les cartes sont des carreaux, donc aucun trèfle ne peut sortir : tirer un carreau et ne pas tirer un trèfle sont certains.",
+              "id": "q1",
+              "options": [
+                "Tirer un carreau",
+                "Ne pas tirer un trèfle",
+                "Tirer un pique rouge",
+                "Tirer une dame de cœur"
+              ],
+              "question": "On tire une carte dans un jeu où toutes les cartes sont des carreaux. Quels événements sont certains ?",
+              "type": "multiple_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "Sans bille bleue dans la boîte, cet événement ne contient aucune issue favorable.",
+              "id": "q2",
+              "options": [
+                "certain, car on tire toujours une bille",
+                "impossible, car aucune bille bleue n'existe dans la boîte",
+                "possible une fois sur deux",
+                "contraire de l'événement « tirer une bille »"
+              ],
+              "question": "Une boîte ne contient que des billes jaunes. L'événement « tirer une bille bleue » est…",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "Toutes les faces portent un nombre de 1 à 6, donc cet événement se réalise à chaque lancer.",
+              "id": "q3",
+              "options": [
+                "Obtenir exactement le 7",
+                "Obtenir un nombre pair et impair à la fois",
+                "Obtenir un nombre compris entre 1 et 6",
+                "Obtenir le chiffre 0 sur le dé"
+              ],
+              "question": "Au lancer d'un dé à six faces, quel événement est certain ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "Le contraire d'un événement est sa négation : annoncer de la pluie ou ne pas l'annoncer.",
+              "id": "q4",
+              "options": [
+                "Il pleuvra très fort demain",
+                "Il fera beau uniquement demain matin",
+                "La pluie est certaine demain",
+                "La météo n'annonce pas de pluie demain"
+              ],
+              "question": "Le contraire de l'événement « la météo annonce de la pluie demain » est…",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Aucun jeton ne dépasse 5, l'événement ne contient donc aucune issue.",
+              "id": "q5",
+              "options": ["Aucune", "1", "5", "Une infinité"],
+              "question": "Dans une urne de jetons 1 à 5, l'événement « tirer un jeton supérieur à 5 » a combien d'issues favorables ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "Dans cette urne à deux couleurs, ne pas tirer rouge revient à tirer bleu.",
+              "id": "q6",
+              "options": [
+                "Tirer un jeton rouge ou bleu",
+                "Tirer un jeton bleu",
+                "Tirer deux jetons rouges",
+                "Ne jamais tirer de jeton"
+              ],
+              "question": "Si A est « tirer un jeton rouge » dans une urne rouge-bleu, son contraire est…",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "Un événement qui se réalise dans tous les cas a pour probabilité 1.",
+              "id": "q7",
+              "options": ["zéro", "1/2", "1", "six"],
+              "question": "Un événement certain a quelle probabilité dans le modèle associé ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "Aucun mois ne comporte 13 lettres : cet événement ne peut pas se réaliser.",
+              "id": "q8",
+              "options": [
+                "Certain",
+                "De probabilité 1/2",
+                "Contraire de janvier",
+                "Impossible"
+              ],
+              "question": "On choisit un mois de l'année au hasard. L'événement « obtenir un mois de 13 lettres » est…",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Un tirage donne une seule issue : il réalise A ou son contraire, jamais les deux ensemble.",
+              "id": "q9",
+              "options": [
+                "Non, jamais dans le même tirage",
+                "Oui, toujours ensemble",
+                "Oui, une fois sur deux",
+                "Seulement avec un dé truqué"
+              ],
+              "question": "Deux événements contraires peuvent-ils se réaliser lors du même tirage ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "Ne pas obtenir 4 laisse les cinq autres faces : 1, 2, 3, 5 et 6.",
+              "id": "q10",
+              "options": [
+                "1, 2, 3 et 4",
+                "1, 2, 3, 5 et 6",
+                "4 seulement",
+                "Aucune face du dé"
+              ],
+              "question": "L'événement « ne pas obtenir 4 » au dé à six faces regroupe quelles faces ?",
+              "type": "single_choice"
+            }
+          ],
+          "title": "Événements certain, impossible et contraire"
+        },
+        {
+          "id": "q03",
+          "questions": [
+            {
+              "correctAnswers": [0, 1],
+              "explanation": "Pièce équilibrée et secteurs égaux donnent les mêmes chances à chaque issue ; un dé lesté ou un jeton favorisé rompt l'égalité.",
+              "id": "q1",
+              "options": [
+                "Pièce équilibrée avec pile et face",
+                "Roue à 8 secteurs égaux numérotés",
+                "Dé dont la face 6 est plus lourde et tombe souvent",
+                "Urne où un jeton plus gros remonte toujours en premier"
+              ],
+              "question": "Quelles situations supposent des issues équiprobables ?",
+              "type": "multiple_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "Des secteurs égaux donnent la même chance à chaque numéro.",
+              "id": "q2",
+              "options": [
+                "La probabilité de 2 est double de celle de 1",
+                "Obtenir 1 est certain",
+                "Elles sont égales, car les secteurs ont la même taille",
+                "Obtenir 2 est impossible"
+              ],
+              "question": "Une roue comporte 5 secteurs de même taille numérotés de 1 à 5. Que peut-on dire des probabilités d'obtenir 1 ou 2 ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "Des jetons indiscernables au toucher sont tirés sans favoriser une lettre plutôt qu'une autre.",
+              "id": "q3",
+              "options": [
+                "Parce que A arrive toujours en premier",
+                "Parce que le sac possède 3 couleurs",
+                "Parce que B est au milieu des trois",
+                "Parce qu'ils sont indiscernables au toucher avant le tirage"
+              ],
+              "question": "Un sac contient 3 jetons identiques au toucher marqués A, B, C. Pourquoi leurs chances sont-elles égales ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "La valeur 1/6 suppose un dé équilibré : chaque face a alors la même probabilité d'apparaître.",
+              "id": "q4",
+              "options": [
+                "Dé équilibré, avec six faces équiprobables",
+                "Dé en mousse très léger",
+                "Dé lancé très fort contre un mur",
+                "Dé dont on connaît les résultats passés"
+              ],
+              "question": "Quelle condition est indispensable pour affirmer que chaque face d'un dé a probabilité 1/6 ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "Une pièce équilibrée donne les mêmes chances à pile et à face.",
+              "id": "q5",
+              "options": [
+                "Non, pile sort toujours plus souvent",
+                "Oui, chacune a la même chance de sortir",
+                "Oui, mais uniquement après un face",
+                "Non, car face est impossible"
+              ],
+              "question": "Une pièce est équilibrée. Les issues pile et face sont-elles équiprobables ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "Des tickets identiques et mélangés sont équiprobables, quel que soit leur numéro.",
+              "id": "q6",
+              "options": [
+                "Oui, 37 est un nombre premier chanceux",
+                "Non, mais le 12 gagne toujours",
+                "Non, les 100 tickets ont la même chance d'être tirés",
+                "Oui, car 37 dépasse 12"
+              ],
+              "question": "Dans une loterie, 100 tickets identiques portent les numéros 1 à 100. Le ticket 37 a-t-il plus de chances que le 12 ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "Des tailles différentes peuvent modifier les chances : l'équiprobabilité n'est alors pas garantie.",
+              "id": "q7",
+              "options": [
+                "Oui, toujours, quelle que soit la taille",
+                "Oui, si l'urne est opaque",
+                "Non, uniquement parce qu'elles sont rondes",
+                "Pas sans information : les tailles peuvent favoriser certaines boules"
+              ],
+              "question": "Des boules de tailles différentes sont dans une urne. Peut-on affirmer l'équiprobabilité ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Quatre secteurs égaux se partagent la probabilité en quatre chances égales d'un quart.",
+              "id": "q8",
+              "options": ["1/4", "5/10", "4/4 toujours certain", "1/16"],
+              "question": "Une roue à 4 secteurs égaux rouge, bleu, vert, jaune tourne. Chaque couleur a quelle probabilité ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "Sans regarder, chacune des quatre lettres du mot CLUB a la même chance d'être choisie.",
+              "id": "q9",
+              "options": [
+                "Uniquement la lettre L au centre",
+                "Les quatre lettres C, L, U et B",
+                "La seule première lettre C",
+                "Les voyelles seulement"
+              ],
+              "question": "On pioche une lettre dans « CLUB » sans regarder, lettres toutes identiques. L'équiprobabilité porte sur…",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "Sans égalité des chances, il faut connaître les probabilités de chaque issue ou les estimer par des données.",
+              "id": "q10",
+              "options": [
+                "Le seul nombre total d'issues",
+                "La moyenne des issues",
+                "Une information sur les chances de chaque issue",
+                "Le nom de l'expérience"
+              ],
+              "question": "Si les issues ne sont pas équiprobables, que faut-il pour calculer exactement une probabilité ?",
+              "type": "single_choice"
+            }
+          ],
+          "title": "Équiprobabilité : quand les issues ont les mêmes chances"
+        },
+        {
+          "id": "q04",
+          "questions": [
+            {
+              "correctAnswers": [0, 1],
+              "explanation": "Chaque face précise a une seule issue favorable sur 6 ; les deux derniers événements en regroupent plusieurs.",
+              "id": "q1",
+              "options": [
+                "Obtenir le 3",
+                "Obtenir le 5",
+                "Obtenir un nombre pair",
+                "Obtenir au moins 2"
+              ],
+              "question": "Un dé équilibré à 6 faces est lancé. Quelles probabilités valent 1/6 ?",
+              "type": "multiple_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "Un prénom fixé correspond à une issue favorable parmi les 9 possibles.",
+              "id": "q2",
+              "options": ["9/9", "1/18", "9", "1/9"],
+              "question": "Mina tire un prénom au hasard parmi 9 prénoms inscrits sur des cartes identiques. Quelle est la probabilité d'un prénom précis ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Une case précise parmi 20 cases égales a une probabilité d'un vingtième.",
+              "id": "q3",
+              "options": ["1/20", "17/20", "20/20", "1/2"],
+              "question": "Une roue de loterie possède 20 cases égales numérotées. P(obtenir la case 17) vaut…",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "Lundi est une issue favorable parmi les 7 jours de la semaine.",
+              "id": "q4",
+              "options": ["7/7 certain", "1/7", "3/14", "12/14"],
+              "question": "On choisit au hasard un jour de la semaine (7 jours). P(lundi) égale…",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "Il existe 10 chiffres équiprobables, dont le 8 : la probabilité vaut un dixième.",
+              "id": "q5",
+              "options": ["8/10", "1/9", "1/10", "10/10"],
+              "question": "Un automate choisit un chiffre de 0 à 9 avec équiprobabilité. Quelle est la probabilité du chiffre 8 ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "Une seule issue favorable parmi les 15 jetons donne la probabilité 1/15.",
+              "id": "q6",
+              "options": ["15/15", "10/15", "12/15", "1/15"],
+              "question": "Dans un sac de 15 jetons identiques numérotés, un jeton précis a quelle probabilité d'être tiré ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Face est l'une des deux issues équiprobables d'une pièce équilibrée.",
+              "id": "q7",
+              "options": ["1/2", "1", "0", "2/2 certain aussi"],
+              "question": "Une pièce équilibrée est lancée une fois. P(face) vaut…",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "Avec 12 issues équiprobables, chacune reçoit une probabilité d'un douzième.",
+              "id": "q8",
+              "options": [
+                "6 issues au total",
+                "12 issues au total",
+                "24 issues au total",
+                "Une seule issue"
+              ],
+              "question": "Combien d'issues équiprobables faut-il pour que P(une issue précise) vaille 1/12 ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "Quatre est une carte parmi les huit cartes du jeu.",
+              "id": "q9",
+              "options": ["5/16", "9/16", "1/8", "3/16"],
+              "question": "Tom choisit une carte numérotée de 1 à 8 dans un jeu de 8 cartes toutes différentes. P(la carte 4) vaut…",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "Le dénominateur 25 indique qu'il y a 25 issues également probables.",
+              "id": "q10",
+              "options": [
+                "24 issues équiprobables",
+                "50 issues équiprobables",
+                "Une issue unique",
+                "25 issues équiprobables"
+              ],
+              "question": "Si une issue précise a probabilité 1/25, combien d'issues équiprobables compte l'expérience ?",
+              "type": "single_choice"
+            }
+          ],
+          "title": "Probabilité d'une issue en équiprobabilité"
+        },
+        {
+          "id": "q05",
+          "questions": [
+            {
+              "correctAnswers": [0, 1],
+              "explanation": "Il y a 4 issues rouges favorables parmi 10 billes : P(rouge) = 4/10 = 2/5.",
+              "id": "q1",
+              "options": [
+                "4 favorables sur 10 issues",
+                "4/10 soit 2/5",
+                "6/10 car il y a plus de bleues",
+                "4/6 car on compare rouge et bleu"
+              ],
+              "question": "Une urne contient 4 billes rouges et 6 bleues indiscernables. Quels calculs donnent P(rouge) ?",
+              "type": "multiple_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Trois billes vertes sont favorables parmi les 10 billes de l'urne.",
+              "id": "q2",
+              "options": ["3/10", "7/10", "3/7", "1/3"],
+              "question": "Yanis tire une bille dans une urne de 3 billes vertes et 7 rouges. P(verte) vaut…",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "Les faces impaires 1, 3 et 5 donnent trois issues favorables sur six.",
+              "id": "q3",
+              "options": ["1/12", "3/6", "2/12", "5/12"],
+              "question": "Au dé équilibré, P(obtenir un nombre impair) vaut…",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "Les nombres 1, 2, 3 et 4 réalisent l'événement : quatre issues favorables sur dix.",
+              "id": "q4",
+              "options": ["1/10", "6/10", "4/10", "4/6"],
+              "question": "Une roue à 10 secteurs égaux porte les nombres 1 à 10. P(nombre ≤ 4) vaut…",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "Cinq jetons favorables sont comptés parmi les douze jetons du sac.",
+              "id": "q5",
+              "options": ["7/12", "5/7", "12/12", "5/12"],
+              "question": "Dans un sac de 12 jetons, 5 sont étoilés. P(tirer un jeton étoilé) égale…",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Au moins 5 signifie 5 ou 6 : deux issues favorables sur six faces.",
+              "id": "q6",
+              "options": [
+                "5 et 6, soit une probabilité de 2/6",
+                "Uniquement le 5, soit 1/6",
+                "1, 2, 3 et 4, soit 4/6",
+                "Aucune face, probabilité nulle"
+              ],
+              "question": "Au dé, l'événement « obtenir au moins 5 » regroupe les faces…",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "Deux crayons bleus sont favorables parmi les huit crayons de la boîte.",
+              "id": "q7",
+              "options": ["6/16", "2/8", "4/12", "3/10"],
+              "question": "Une boîte contient 8 crayons dont 2 sont bleus. P(tirer un crayon bleu) vaut…",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "Les multiples de 4 sont 4, 8 et 12 : trois issues favorables sur douze.",
+              "id": "q8",
+              "options": ["1/12", "4/12", "1/4", "2/12"],
+              "question": "On pioche un nombre de 1 à 12 au hasard. P(nombre multiple de 4) vaut…",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "Neuf boules blanches sont favorables parmi les vingt boules.",
+              "id": "q9",
+              "options": ["11/20", "18/22", "10/20", "9/20"],
+              "question": "Une urne de 20 boules identiques contient 9 boules blanches. P(blanche) égale…",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Strictement inférieur à 3 regroupe les faces 1 et 2.",
+              "id": "q10",
+              "options": ["2/6", "1/12", "3/12", "5/12"],
+              "question": "Au lancer d'un dé équilibré, P(obtenir un nombre strictement inférieur à 3) vaut…",
+              "type": "single_choice"
+            }
+          ],
+          "title": "Probabilité d'un événement : favorables sur total"
+        },
+        {
+          "id": "q06",
+          "questions": [
+            {
+              "correctAnswers": [0, 1],
+              "explanation": "0,3 correspond à trois dixièmes, soit trente pour cent.",
+              "id": "q1",
+              "options": ["3/10", "30 %", "0,03", "3/100"],
+              "question": "Quelle probabilité vaut 0,3 dans une situation d'équiprobabilité ?",
+              "type": "multiple_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "7 divisé par 20 donne 0,35 : sept vingtièmes valent trente-cinq centièmes.",
+              "id": "q2",
+              "options": ["0,07", "0,35", "0,72", "3,5"],
+              "question": "Une probabilité de 7/20 s'écrit en nombre décimal…",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "Quarante-cinq pour cent se lit 45/100, soit le décimal 0,45.",
+              "id": "q3",
+              "options": ["4,5", "45", "0,45", "0,045"],
+              "question": "P(A) = 45 % correspond à quelle fraction décimale ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "Six et trois se divisent par 3 : 3/6 se simplifie en 1/2.",
+              "id": "q4",
+              "options": ["3/6 déjà simplifiée", "10/15", "5/15", "1/2"],
+              "question": "Au dé équilibré, P(pair) = 3/6. Sous forme simplifiée, on obtient…",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "En décimal : 5/12 ≈ 0,417, 2/5 = 0,40 et 1/3 ≈ 0,333.",
+              "id": "q5",
+              "options": [
+                "5/12",
+                "2/5, car son numérateur est petit",
+                "1/3, car son dénominateur est petit",
+                "Elles sont toutes égales"
+              ],
+              "question": "Quelle probabilité est la plus grande : 2/5, 1/3 ou 5/12 ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "Multiplier 0,62 par 100 donne 62 : la probabilité vaut 62 %.",
+              "id": "q6",
+              "options": ["6,2 %", "62 %", "620 %", "0,62 %"],
+              "question": "Une probabilité de 0,62 équivaut à quel pourcentage ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "4/16 se simplifie en divisant par 4 : le résultat est 1/4.",
+              "id": "q7",
+              "options": ["4/16 non simplifiée", "4/12", "1/4", "1/16"],
+              "question": "Dans une urne de 16 jetons, 4 sont gagnants. P(gagner) simplifiée vaut…",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "3/5 = 0,6, alors que 2/5 = 0,4 et 1/3 ≈ 0,33 : seul 3/5 dépasse 1/2.",
+              "id": "q8",
+              "options": ["4/10", "5/15", "49 pour cent", "3/5"],
+              "question": "Quelle écriture est supérieure à 1/2 ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Numérateur et dénominateur divisés par 3 donnent 3/10.",
+              "id": "q9",
+              "options": ["3/10", "9/30", "3/9", "1/3"],
+              "question": "La probabilité 9/30 simplifiée s'écrit…",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "Huit centièmes s'écrivent 8/100, que l'on peut simplifier ensuite en 2/25.",
+              "id": "q10",
+              "options": ["8/10", "8/100", "1/8", "80/100"],
+              "question": "Un événement a probabilité 0,08. En fraction, il vaut…",
+              "type": "single_choice"
+            }
+          ],
+          "title": "Probabilités en fraction, décimal et pourcentage"
+        },
+        {
+          "id": "q07",
+          "questions": [
+            {
+              "correctAnswers": [0, 1],
+              "explanation": "Le contraire couvre le reste des issues : sa probabilité vaut 1 − 0,4 = 0,6.",
+              "id": "q1",
+              "options": ["0,6", "1 − 0,4", "0,4 aussi", "1,4"],
+              "question": "P(A) = 0,4 dans une expérience. Que vaut la probabilité du contraire de A ?",
+              "type": "multiple_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "Le contraire a pour probabilité 1 − 7/12 = 5/12.",
+              "id": "q2",
+              "options": ["7/12", "1/12", "5/12", "12/5"],
+              "question": "Dans une urne, P(bleue) = 7/12. P(non bleue) vaut…",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "Les cinq autres faces réalisent le contraire : probabilité 5/6.",
+              "id": "q3",
+              "options": ["1/6", "0", "6/6", "5/6"],
+              "question": "Au dé équilibré, P(obtenir 6) = 1/6. P(ne pas obtenir 6) vaut…",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Le complément de 75 % dans 100 % vaut 25 % : c'est la probabilité de non-pluie.",
+              "id": "q4",
+              "options": [
+                "25 %",
+                "75 % aussi",
+                "0 % certain",
+                "125 % impossible"
+              ],
+              "question": "Si P(pluie) = 75 %, quelle est la probabilité qu'il ne pleuve pas selon ce modèle ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "Sept secteurs sur huit ne donnent pas le nombre 1.",
+              "id": "q5",
+              "options": ["1/16", "7/8", "0/16", "9/16"],
+              "question": "Une roue à 8 secteurs égaux : P(1) = 1/8. P(ne pas obtenir 1) égale…",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "1 − 0,15 = 0,85 : le contraire est très probable quand A est rare.",
+              "id": "q6",
+              "options": ["0,15", "1,15", "0,85", "0,5"],
+              "question": "P(A) = 0,15. La probabilité de l'événement contraire de A est…",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "Cinq billes ne sont pas rouges parmi les neuf billes du sac.",
+              "id": "q7",
+              "options": ["4/18", "2/18", "10/9", "5/9"],
+              "question": "Dans un sac de 9 billes dont 4 rouges, P(non rouge) vaut…",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "A et son contraire totalisent 1 : P(A) = 1 − 2/7 = 5/7.",
+              "id": "q8",
+              "options": ["5/7", "2/14", "14/2", "18/7"],
+              "question": "Si l'événement contraire a probabilité 2/7, alors P(A) vaut…",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "Le contraire de « impair » au dé est « pair » : les faces 2, 4 et 6.",
+              "id": "q9",
+              "options": [
+                "1, 3 et 5 uniquement",
+                "2, 4 et 6, avec probabilité 3/6",
+                "Uniquement le 6",
+                "Aucune face du dé"
+              ],
+              "question": "Au dé, P(nombre impair) = 3/6 car 1, 3, 5 sont impairs. Le contraire regroupe…",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "Une probabilité est comprise entre 0 et 1 : 1,2 est donc impossible dans ce modèle.",
+              "id": "q10",
+              "options": [
+                "Possible pour un événement certain",
+                "Possible pour deux événements",
+                "Impossible, car une probabilité ne dépasse pas 1",
+                "Normale en pourcentage"
+              ],
+              "question": "Une probabilité annoncée de 1,2 pour un événement est…",
+              "type": "single_choice"
+            }
+          ],
+          "title": "Événement contraire : passer par 1 moins P(A)"
+        },
+        {
+          "id": "q08",
+          "questions": [
+            {
+              "correctAnswers": [0, 1],
+              "explanation": "L'ordre des étapes compte : d'abord la pièce (pile ou face), ensuite le dé (1 à 6).",
+              "id": "q1",
+              "options": [
+                "Pile puis 3",
+                "Face puis 6",
+                "3 puis pile",
+                "Pile puis face"
+              ],
+              "question": "On lance une pièce équilibrée puis un dé équilibré. Quelles issues composées sont possibles ?",
+              "type": "multiple_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "Pour chaque entrée, 4 desserts : 3 × 4 = 12 menus composés.",
+              "id": "q2",
+              "options": ["7 menus", "34 menus", "1 seul menu", "12 menus"],
+              "question": "Un menu propose 3 entrées et 4 desserts. Combien de menus entrée + dessert peut-on former ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Chaque pièce donne 2 possibilités : 2 × 2 = 4 issues ordonnées.",
+              "id": "q3",
+              "options": [
+                "4 issues : PP, PF, FP et FF",
+                "2 issues seulement",
+                "3 issues : PP, PF et FF",
+                "8 issues ordonnées"
+              ],
+              "question": "Deux pièces équilibrées sont lancées. Combien d'issues ordonnées obtient-on ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "Une seule issue ordonnée FF parmi les quatre équiprobables donne 1/4.",
+              "id": "q4",
+              "options": ["2/4", "1/4", "6/8", "100 %"],
+              "question": "Avec une pièce équilibrée lancée deux fois, P(deux faces) vaut…",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "Trois lettres combinées à quatre chiffres donnent 3 × 4 = 12 codes.",
+              "id": "q5",
+              "options": ["7 codes", "34 codes", "12 codes", "24 codes"],
+              "question": "Un code choisit une lettre parmi A, B, C puis un chiffre parmi 1, 2, 3, 4. Combien de codes y a-t-il ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "Le premier tirage se fait dans l'urne complète de cinq billes : deux sont rouges.",
+              "id": "q6",
+              "options": ["7/10", "6/10", "5/10", "2/5"],
+              "question": "Une urne contient 2 billes rouges et 3 billes bleues identiques au toucher. Au premier tirage, P(rouge) vaut…",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Chaque chemin combine une branche du premier niveau et une du second : 2 × 3 = 6.",
+              "id": "q7",
+              "options": ["6 chemins", "5 chemins", "8 chemins", "23 chemins"],
+              "question": "Un arbre a 2 branches au premier niveau et 3 branches à chaque nœud du second. Combien de chemins compte-t-il ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "L'issue ordonnée (6, 1) est une seule parmi les 36 couples équiprobables.",
+              "id": "q8",
+              "options": ["12/36", "1/36", "16/36", "6/12"],
+              "question": "Au dé lancé deux fois avec remise de l'ordre, P(6 puis 1) vaut…",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "Trois couleurs combinées à six faces donnent 3 × 6 = 18 issues.",
+              "id": "q9",
+              "options": [
+                "9 issues composées",
+                "36 issues composées",
+                "18 issues composées",
+                "3 issues seulement"
+              ],
+              "question": "Une roue à 3 couleurs égales et un dé à 6 faces sont utilisés ensemble. Combien d'issues composées y a-t-il ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "Un chemin traverse les deux étapes : il décrit une issue complète de l'expérience.",
+              "id": "q10",
+              "options": [
+                "Une seule branche du premier niveau",
+                "La somme des deux étapes",
+                "Une probabilité supérieure à 1",
+                "Une issue composée formée d'un choix à chaque étape"
+              ],
+              "question": "Dans un arbre à deux étapes, que représente un chemin complet ?",
+              "type": "single_choice"
+            }
+          ],
+          "title": "Deux étapes : arbre et issues composées"
+        },
+        {
+          "id": "q09",
+          "questions": [
+            {
+              "correctAnswers": [0, 1],
+              "explanation": "La fréquence fluctue autour de la probabilité théorique : elle s'en rapproche sur de nombreux essais sans l'égaler obligatoirement.",
+              "id": "q1",
+              "options": [
+                "Il peut différer de 100, par exemple 92 ou 108",
+                "La fréquence se rapproche de 1/2 quand on répète beaucoup",
+                "Il vaudra exactement 100 à coup sûr",
+                "La probabilité de pile devient 92/200"
+              ],
+              "question": "Sur 200 lancers de pièce équilibrée, que peut-on dire du nombre de piles ?",
+              "type": "multiple_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Dix succès en quarante essais donnent la fréquence 10/40 = 1/4.",
+              "id": "q2",
+              "options": ["1/4", "5/40", "10/10", "1/6 obligatoire"],
+              "question": "En 40 lancers de dé, la face 5 sort 10 fois. La fréquence expérimentale de 5 vaut…",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "0,25 × 80 = 20 : la bille rouge est sortie vingt fois.",
+              "id": "q3",
+              "options": ["25 fois", "20 fois", "80 fois", "10 fois"],
+              "question": "Sur 80 tirages dans une urne, la fréquence de rouge est 0,25. Combien de fois la rouge est-elle sortie ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "498 succès sur 1 000 essais donnent la fréquence 498/1000 = 0,498.",
+              "id": "q4",
+              "options": ["498", "1/2 exactement", "0,498", "498/500"],
+              "question": "Une simulation de 1 000 lancers donne 498 piles. La fréquence de pile est…",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "Chaque lancer est indépendant : la probabilité de pile reste 1/2 si la pièce est équilibrée.",
+              "id": "q5",
+              "options": [
+                "Plus grande, car la pièce est chaude",
+                "Nulle, car pile est épuisé",
+                "Égale à 1 car la série continue",
+                "1/2, car les lancers sont indépendants"
+              ],
+              "question": "Après 3 piles de suite avec une pièce équilibrée, P(pile au lancer suivant) reste…",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Sur seulement dix essais, la fréquence peut s'écarter de la probabilité théorique.",
+              "id": "q6",
+              "options": [
+                "Une fluctuation possible sur un petit nombre d'essais",
+                "Une erreur de calcul obligatoire",
+                "Que la probabilité vaut désormais 0,6",
+                "Que l'événement est certain"
+              ],
+              "question": "Une fréquence expérimentale de 0,6 pour un événement de probabilité 0,5 sur 10 essais signifie…",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "Chaque face a probabilité 1/6 : sur 250 lancers, on en attend environ 250/6 ≈ 42.",
+              "id": "q7",
+              "options": [
+                "Exactement 250 fois",
+                "Environ 250 ÷ 6 fois, soit environ 42 fois",
+                "Exactement 6 fois",
+                "Jamais, car 250 ne se divise pas par 6"
+              ],
+              "question": "En 250 lancers de dé équilibré, on attend en moyenne combien de fois la face 2 ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "Les parts de toutes les catégories additionnées représentent le tout, soit 1.",
+              "id": "q8",
+              "options": [
+                "0, car les fréquences s'annulent",
+                "100, toujours sans conversion",
+                "1, si on additionne toutes les catégories",
+                "Le nombre de catégories"
+              ],
+              "question": "La fréquence d'un tableau complet d'effectifs totalise…",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "Une estimation fiable demande de nombreux essais afin de réduire la fluctuation.",
+              "id": "q9",
+              "options": [
+                "Lancer la pièce une seule fois",
+                "Regarder seulement le dernier lancer",
+                "Supposer 1/2 sans essai",
+                "Répéter de nombreux lancers et observer la fréquence de pile"
+              ],
+              "question": "Pour mieux estimer P(pile) d'une pièce douteuse, faut-il…",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Quinze succès en soixante tirages donnent 15/60, soit un quart.",
+              "id": "q10",
+              "options": ["15/60 soit 1/4", "60/15", "15/45", "1/15"],
+              "question": "Sur 60 tirages, un jeton gagnant sort 15 fois. Sa fréquence expérimentale vaut…",
+              "type": "single_choice"
+            }
+          ],
+          "title": "Fréquences expérimentales et fluctuation"
+        },
+        {
+          "id": "q10",
+          "questions": [
+            {
+              "correctAnswers": [0, 1],
+              "explanation": "Sept jaunes sur dix billes donnent P(jaune) = 7/10 ; le complément vaut 3/10, et leur somme vaut 1.",
+              "id": "q1",
+              "options": [
+                "P(jaune) = 7/10",
+                "P(verte) = 3/10",
+                "P(jaune) = 3/10",
+                "P(jaune) + P(verte) = 2"
+              ],
+              "question": "Dans un sac de 7 billes jaunes et 3 vertes identiques, quelles affirmations sont vraies ?",
+              "type": "multiple_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "Les multiples de 3 sont 3, 6, 9 et 12 : quatre issues favorables sur douze.",
+              "id": "q2",
+              "options": ["3/12", "4/12 soit 1/3", "6/12", "1/12"],
+              "question": "Une roue à 12 secteurs égaux est numérotée de 1 à 12. P(nombre multiple de 3) vaut…",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "2/5 = 0,40, soit 40 % de chances de gagner selon le modèle.",
+              "id": "q3",
+              "options": ["vingt-cinq %", "vingt %", "40 %", "2,5 %"],
+              "question": "Mina a 2 chances sur 5 de gagner un jeu équitable. En pourcentage, sa probabilité vaut…",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "Chaque élève a la même chance d'être tiré parmi les trente élèves.",
+              "id": "q4",
+              "options": ["30/30 certain", "1/2", "29/30", "1/30"],
+              "question": "Dans une classe de 30 élèves, un tirage désigne un élève au hasard. P(être désigné) vaut…",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Supérieur ou égal à 5 regroupe les faces 5 et 6, contre une seule face pour chacun des autres événements cités.",
+              "id": "q5",
+              "options": [
+                "Obtenir un nombre supérieur ou égal à 5",
+                "Obtenir exactement le 5",
+                "Obtenir exactement le 6",
+                "Obtenir un nombre inférieur à 2"
+              ],
+              "question": "Au dé équilibré, quel événement a la plus grande probabilité ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "1 − 0,28 = 0,72 : le contraire est la probabilité complémentaire de A.",
+              "id": "q6",
+              "options": ["0,28", "0,72", "1,28", "0,5"],
+              "question": "Un événement A a probabilité 0,28. Son contraire a probabilité…",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "Douze jetons sont perdants parmi les dix-huit jetons du sac.",
+              "id": "q7",
+              "options": ["6/18", "18/12", "12/18 soit 2/3", "1/3"],
+              "question": "Une urne de 18 jetons contient 6 jetons gagnants. P(perdre) avec un tirage vaut…",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "Sept mois sur douze comptent 31 jours : janvier, mars, mai, juillet, août, octobre et décembre.",
+              "id": "q8",
+              "options": ["10/24", "2/24", "14/31", "7/12"],
+              "question": "On choisit un mois au hasard parmi les 12 mois de l'année. P(obtenir un mois de 31 jours) est de…",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Toute probabilité est comprise entre 0 et 1 : 5/4 signale donc une erreur de calcul.",
+              "id": "q9",
+              "options": [
+                "Une erreur : une probabilité ne peut pas dépasser 1",
+                "Un événement certain déguisé",
+                "Une probabilité en pourcentage",
+                "Un calcul possible avec deux dés"
+              ],
+              "question": "Une probabilité calculée à 5/4 pour « gagner au dé » révèle…",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "Les nombres premiers parmi 1 à 6 sont 2, 3 et 5 : trois issues favorables sur six.",
+              "id": "q10",
+              "options": ["2/6", "3/6 soit 1/2", "5/6", "1/6"],
+              "question": "Six jetons numérotés 1 à 6 sont tirés au hasard. P(nombre premier : 2, 3 ou 5) vaut…",
+              "type": "single_choice"
+            }
+          ],
+          "title": "Probabilités : problèmes raisonnés de synthèse"
+        }
+      ],
+      "title": "Expériences aléatoires"
+    },
+    {
+      "id": "u2",
+      "order": 2,
+      "quizzes": [
+        {
+          "id": "q01",
+          "questions": [
+            {
+              "correctAnswers": [0, 1],
+              "explanation": "3/4 vaut les trois quarts, soit 75 % ou 0,75 ; 3/5 = 0,6 et 4/3 dépasse 1.",
+              "id": "q1",
+              "options": ["75 %", "0,75", "3/5", "4/3"],
+              "question": "Quelles écritures sont égales à 3/4 ?",
+              "type": "multiple_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "La multiplication est prioritaire : 6 × 3 = 18, puis 8 + 18 = 26.",
+              "id": "q2",
+              "options": [
+                "L'addition avant la multiplication : 42",
+                "Le calcul de gauche à droite : 42",
+                "La multiplication avant l'addition : 8 + 18 = 26",
+                "La soustraction imaginaire : 2"
+              ],
+              "question": "Sans parenthèses, la priorité dans 8 + 6 × 3 est…",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "Parenthèses d'abord : (8) × 2 − 4 = 16 − 4 = 12.",
+              "id": "q3",
+              "options": ["120", "100", "128", "12"],
+              "question": "Calcule (5 + 3) × 2 − 4 en respectant les priorités.",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Même dénominateur : on additionne les numérateurs, puis 9/12 se simplifie en 3/4.",
+              "id": "q4",
+              "options": ["9/12 soit 3/4", "9/24", "7/24", "5/12"],
+              "question": "Le résultat de 7/12 + 2/12 est…",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "1/4 = 2/8, donc 5/8 − 2/8 = 3/8.",
+              "id": "q5",
+              "options": ["4/8", "3/8", "6/8", "1/2"],
+              "question": "Calcule 5/8 − 1/4 en écriture fractionnaire.",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "On multiplie numérateur par numérateur et dénominateur par dénominateur : 18/15 = 6/5.",
+              "id": "q6",
+              "options": ["11/8", "18/40", "18/15 soit 6/5", "2/5"],
+              "question": "Le produit 2/3 × 9/5 vaut…",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "L'inverse échange numérateur et dénominateur : l'inverse de 4/7 est 7/4.",
+              "id": "q7",
+              "options": ["4/7 lui-même", "−4/7", "7/16", "7/4"],
+              "question": "L'inverse de 4/7 est…",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Diviser par 2/5 revient à multiplier par 5/2 : 3/4 × 5/2 = 15/8.",
+              "id": "q8",
+              "options": ["15/8", "30/40", "10/16", "12/40"],
+              "question": "Calcule 3/4 ÷ 2/5 à l'aide de l'inverse.",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "En décimal : 7/8 = 0,875, 5/6 ≈ 0,833 et 2/3 ≈ 0,667.",
+              "id": "q9",
+              "options": ["5/6", "7/8", "2/3", "Elles sont égales"],
+              "question": "Parmi 5/6, 7/8 et 2/3, la plus grande fraction est…",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "Parenthèses : 3 + 1 = 4 ; multiplication : 2 × 4 = 8 ; enfin 15 − 8 = 7.",
+              "id": "q10",
+              "options": ["16", "24", "7", "11"],
+              "question": "Calcule 15 − 2 × (3 + 1) : le résultat est…",
+              "type": "single_choice"
+            }
+          ],
+          "title": "Révision nombres : priorités et fractions"
+        },
+        {
+          "id": "q02",
+          "questions": [
+            {
+              "correctAnswers": [0, 1],
+              "explanation": "Le débit est le volume divisé par le temps : 12 ÷ 4 = 3 litres par minute.",
+              "id": "q1",
+              "options": [
+                "12 ÷ 4 = 3 L/min",
+                "3 L par minute",
+                "12 × 4 = 48 L/min",
+                "4 ÷ 12 L/min"
+              ],
+              "question": "Un robinet remplit 12 L en 4 min à débit constant. Quels calculs donnent son débit en L/min ?",
+              "type": "multiple_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "Le prix du kilo est 7,50 ÷ 3 = 2,50 €, donc 5 kg coûtent 5 × 2,50 € = 12,50 €.",
+              "id": "q2",
+              "options": ["10,00 €", "7,50 €", "15,00 €", "12,50 €"],
+              "question": "3 kg de pommes coûtent 7,50 €. Combien coûtent 5 kg au même prix ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "25 % de 80 € vaut 20 € : le nouveau prix est donc 80 € + 20 € = 100 €.",
+              "id": "q3",
+              "options": [
+                "20 €",
+                "10 €, pour obtenir 90 €",
+                "25 €, pour obtenir 105 €",
+                "80 €, pour doubler le prix"
+              ],
+              "question": "Augmenter 80 € de 25 % revient à ajouter…",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "3 cm × 50 000 = 150 000 cm, soit 1 500 m = 1,5 km.",
+              "id": "q4",
+              "options": ["500 m", "1,5 km", "150 m", "30 km"],
+              "question": "Sur une carte à l'échelle 1/50 000, 3 cm représentent en réalité…",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "La réduction est 30 % de 60 € = 18 €, donc le prix soldé est 60 € − 18 € = 42 €.",
+              "id": "q5",
+              "options": ["18 €", "30 €", "42 €", "90 €"],
+              "question": "Un pantalon à 60 € est soldé à −30 %. Son prix soldé vaut…",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "14 ÷ 4 = 3,5 et 21 ÷ 6 = 3,5 : le coefficient constant est 3,5.",
+              "id": "q6",
+              "options": ["2,5", "10", "0,5", "3,5"],
+              "question": "Le coefficient de proportionnalité qui fait passer de 4 à 14, puis de 6 à 21, est…",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "15 % de 200 vaut 0,15 × 200 = 30 élèves.",
+              "id": "q7",
+              "options": ["30 élèves", "15 élèves", "45 élèves", "185 élèves"],
+              "question": "15 % de 200 élèves est égal à…",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "4 cm × 200 = 800 cm, soit 8 m dans la réalité.",
+              "id": "q8",
+              "options": [
+                "2 m en réalité",
+                "8 m en réalité",
+                "800 m en réalité",
+                "200 m en réalité"
+              ],
+              "question": "Sur un plan à l'échelle 1/200, une longueur de 4 cm correspond à…",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "45 km ÷ 3 h = 15 km/h : c'est la vitesse moyenne du cycliste.",
+              "id": "q9",
+              "options": ["9 km/h", "48 km/h", "15 km/h", "135 km/h"],
+              "question": "Un cycliste parcourt 45 km en 3 h à vitesse constante. Sa vitesse moyenne vaut…",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "25/100 se simplifie en divisant par 25 : le résultat est 1/4.",
+              "id": "q10",
+              "options": ["25/100 non simplifiée", "2/10", "6/8", "1/4"],
+              "question": "Convertis 25 % en fraction simplifiée.",
+              "type": "single_choice"
+            }
+          ],
+          "title": "Révision proportionnalité, pourcentages et échelles"
+        },
+        {
+          "id": "q03",
+          "questions": [
+            {
+              "correctAnswers": [0, 1],
+              "explanation": "3x + 5x = 8x, donc l'expression réduite est 8x − 2.",
+              "id": "q1",
+              "options": [
+                "8x − 2",
+                "3x + 5x valent 8x",
+                "5x seulement",
+                "8 − 2x"
+              ],
+              "question": "Quelles expressions réduisent 3x + 5x − 2 ?",
+              "type": "multiple_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "On remplace a par 4 : 2 × 4 − 3 = 8 − 3 = 5.",
+              "id": "q2",
+              "options": ["5", "11", "18", "−3"],
+              "question": "Si a vaut 4, que vaut 2a − 3 ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "La distributivité donne 4 × x + 4 × 3 = 4x + 12.",
+              "id": "q3",
+              "options": ["4x + 3", "4x + 12", "x + 12", "4x − 6"],
+              "question": "Développe 4(x + 3) : on obtient…",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "3 divise 6 et 9 : 6a + 9 = 3(2a + 3).",
+              "id": "q4",
+              "options": [
+                "6, et 6a + 9 = 6(a + 9)",
+                "9, et 6a + 9 = 9(a + 1)",
+                "3, et 6a + 9 = 3(2a + 3)",
+                "a, et 6a + 9 = a(6 + 9)"
+              ],
+              "question": "Factorise 6a + 9 : le facteur commun est…",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "3² + 2 × 3 = 9 + 6 = 15.",
+              "id": "q5",
+              "options": ["9", "12", "36", "15"],
+              "question": "Si x = 3, l'expression x² + 2x vaut…",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Double distributivité : x² + 4x + 2x + 8, soit x² + 6x + 8 après réduction.",
+              "id": "q6",
+              "options": ["x² + 6x + 8", "x² + 8", "2x + 6", "x² + 4x + 8"],
+              "question": "Développe et réduis (x + 2)(x + 4) : on obtient…",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "Le tour du rectangle additionne deux longueurs et deux largeurs : 2L + 2l.",
+              "id": "q7",
+              "options": ["L × l", "2L + 2l", "L + l seulement", "2(L × l)"],
+              "question": "Le périmètre d'un rectangle de longueur L et largeur l s'écrit…",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "5y − 3y = 2y, le terme constant 7 reste inchangé : 2y + 7.",
+              "id": "q8",
+              "options": ["8y + 7", "2y − 1", "2y + 7", "y + 7"],
+              "question": "Simplifie 5y − 3y + 7 : le résultat est…",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "On obtient (5 × 6) ÷ 2 = 30 ÷ 2 = 15.",
+              "id": "q9",
+              "options": ["30", "11", "60", "15"],
+              "question": "Si b vaut 5, que vaut l'aire du triangle de base b et hauteur 6, donnée par (b × 6) ÷ 2 ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "En développant (a + b)(a + b), on obtient a² + 2ab + b².",
+              "id": "q10",
+              "options": [
+                "(a + b)² = a² + 2ab + b²",
+                "(a + b)² = a² + b²",
+                "a² − b² = (a − b)²",
+                "(a + b)² = a² + 2b"
+              ],
+              "question": "Quelle égalité est une identité remarquable ?",
+              "type": "single_choice"
+            }
+          ],
+          "title": "Révision calcul littéral : développer et factoriser"
+        },
+        {
+          "id": "q04",
+          "questions": [
+            {
+              "correctAnswers": [0, 1],
+              "explanation": "2x + 4 = 12 donne 2x = 8, donc x = 4 ; la vérification 2 × 4 + 4 = 12 confirme la solution.",
+              "id": "q1",
+              "options": ["x = 4", "2 × 4 + 4 = 12", "x = 8", "x = 2"],
+              "question": "Quelles valeurs vérifient l'équation 2x + 4 = 12 ?",
+              "type": "multiple_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "3x − 5 = 16 donne 3x = 21, donc x = 7.",
+              "id": "q2",
+              "options": ["x = 11", "x = 7", "x = 21", "x = 5"],
+              "question": "Résous 3x − 5 = 16 : la solution est…",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "x = 4 − 9 = −5 : la solution est négative, ce qui est autorisé.",
+              "id": "q3",
+              "options": ["x = 13", "x = 6", "x = −5", "x = −9"],
+              "question": "Résous x + 9 = 4 : la solution est…",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "5x − 10 = 20 donne 5x = 30, donc x = 6.",
+              "id": "q4",
+              "options": ["x = 10", "x = 2", "x = 22", "x = 6"],
+              "question": "Résous 5(x − 2) = 20 en développant d'abord.",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Ajouter 3 € au prix du cahier donne le prix du livre : x + 3.",
+              "id": "q5",
+              "options": [
+                "x + 3 euros",
+                "3x euros",
+                "x − 5 euros",
+                "3 euros exactement"
+              ],
+              "question": "Un livre coûte 3 € de plus qu'un cahier à x €. Le livre coûte…",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "Si l'âge de Zoé est x, alors 3x = 36, donc x = 12 ans.",
+              "id": "q6",
+              "options": ["9 ans", "12 ans", "18 ans", "33 ans"],
+              "question": "La mère de Zoé a 36 ans, soit le triple de l'âge de Zoé. L'âge de Zoé est…",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "Multiplier par 3 des deux côtés donne x = 24.",
+              "id": "q7",
+              "options": ["11", "8", "24", "5"],
+              "question": "Résous x/3 = 8 : la solution est…",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "Avec x = 3, le membre de gauche vaut 12 − 7 = 5 : c'est bien égal au second membre.",
+              "id": "q8",
+              "options": [
+                "Non, car 4 × 3 − 7 = 2",
+                "Non, car 3 est trop petit",
+                "Non, car 4 + 3 − 7 = 0",
+                "Oui, car 4 × 3 − 7 = 5"
+              ],
+              "question": "Vérifie si x = 3 est solution de 4x − 7 = 5.",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "2x − x = x, et l'équation devient x = 7.",
+              "id": "q9",
+              "options": ["x = 7", "x = 14", "x = 3,5", "x = 9"],
+              "question": "Résous 2x = x + 7 en regroupant les x.",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "9 € ÷ 3 = 3 € par crayon, si les trois crayons ont le même prix.",
+              "id": "q10",
+              "options": ["9 €", "3 €", "2 €", "6 €"],
+              "question": "Trois crayons identiques coûtent 9 € au total. Le prix d'un crayon vaut…",
+              "type": "single_choice"
+            }
+          ],
+          "title": "Révision équations : résoudre et vérifier"
+        },
+        {
+          "id": "q05",
+          "questions": [
+            {
+              "correctAnswers": [0, 1],
+              "explanation": "Le carré de l'hypoténuse égale la somme des carrés des deux autres côtés.",
+              "id": "q1",
+              "options": [
+                "Hypoténuse² = somme des carrés des autres côtés",
+                "a² + b² = c² si c est l'hypoténuse",
+                "a + b = c",
+                "a² = b² − c² sans condition"
+              ],
+              "question": "Dans un triangle rectangle, quelles égalités traduisent le théorème de Pythagore ?",
+              "type": "multiple_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "6² + 8² = 36 + 64 = 100, et √100 = 10 cm.",
+              "id": "q2",
+              "options": ["14 cm", "7 cm", "10 cm", "12 cm"],
+              "question": "Un triangle rectangle a pour côtés de l'angle droit 6 cm et 8 cm. Son hypoténuse mesure…",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "13² − 5² = 169 − 25 = 144, et √144 = 12 cm.",
+              "id": "q3",
+              "options": ["8 cm", "13 cm", "18 cm", "12 cm"],
+              "question": "L'hypoténuse d'un triangle rectangle mesure 13 cm, un côté de l'angle droit mesure 5 cm. L'autre côté mesure…",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "La réciproque de Pythagore : 81 + 144 = 225 = 15², le triangle est rectangle.",
+              "id": "q4",
+              "options": [
+                "9² + 12² = 15², car 225 = 225",
+                "9 + 12 = 15",
+                "15 − 9 = 12 seulement",
+                "9² + 15² = 12²"
+              ],
+              "question": "Pour prouver qu'un triangle de côtés 9, 12 et 15 est rectangle, on vérifie…",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "Échelle 5 m comme hypoténuse : √(25 − 9) = √16 = 4 m.",
+              "id": "q5",
+              "options": ["2 m", "4 m", "5 m", "8 m"],
+              "question": "Une échelle de 5 m appuyée à un mur est à 3 m du pied du mur. Sa hauteur d'appui est…",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "√(9² + 12²) = √225 = 15 cm : c'est la diagonale du rectangle.",
+              "id": "q6",
+              "options": ["21 cm", "10 cm", "15 cm", "13 cm"],
+              "question": "La diagonale d'un rectangle 9 cm par 12 cm mesure…",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "La diagonale vaut √(7² + 7²) = √98 cm, environ 9,9 cm.",
+              "id": "q7",
+              "options": [
+                "14 cm",
+                "7 cm",
+                "49 cm",
+                "√98 cm, soit environ 9,9 cm"
+              ],
+              "question": "Un carré de côté 7 cm a pour diagonale…",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "5² + 12² = 169 alors que 14² = 196 : l'égalité de Pythagore n'est pas vérifiée.",
+              "id": "q8",
+              "options": [
+                "Il n'est pas rectangle, car 5² + 12² ≠ 14²",
+                "Il est rectangle, car 5² + 12² = 14²",
+                "Il est équilatéral, car ses côtés se ressemblent",
+                "Il possède obligatoirement un angle droit"
+              ],
+              "question": "Un triangle a pour côtés 5 cm, 12 cm et 14 cm. Que dit le test de Pythagore ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "Écarts 3 et 4 : √(3² + 4²) = √25 = 5 unités.",
+              "id": "q9",
+              "options": ["7 unités", "5 unités", "3 unités", "12 unités"],
+              "question": "Dans un repère, la distance entre (1 ; 2) et (4 ; 6) vaut…",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "x² = 45, donc x = √45 ≈ 6,7 : on ne prend que la longueur positive.",
+              "id": "q10",
+              "options": ["9", "3", "√45, soit environ 6,7", "45"],
+              "question": "Le côté manquant vérifie x² = 81 − 36. Il vaut…",
+              "type": "single_choice"
+            }
+          ],
+          "title": "Révision Pythagore et triangle rectangle"
+        },
+        {
+          "id": "q06",
+          "questions": [
+            {
+              "correctAnswers": [0, 1],
+              "explanation": "Le rectangle non carré et le losange non carré ont deux axes ; le carré en a quatre et le cercle une infinité.",
+              "id": "q1",
+              "options": [
+                "Rectangle non carré",
+                "Losange non carré",
+                "Carré",
+                "Cercle"
+              ],
+              "question": "Quelles figures usuelles comportent exactement deux axes de symétrie ?",
+              "type": "multiple_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "180 − 48 − 76 = 56° : la somme des angles d'un triangle vaut 180°.",
+              "id": "q2",
+              "options": ["48°", "104°", "132°", "56°"],
+              "question": "Dans un triangle, les angles mesurent 48° et 76°. Le troisième angle mesure…",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Deux angles consécutifs d'un parallélogramme sont supplémentaires : 180 − 115 = 65°.",
+              "id": "q3",
+              "options": ["65°", "115° aussi", "90°", "245°"],
+              "question": "Un parallélogramme a un angle de 115°. L'angle adjacent sur le même côté mesure…",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "Chaque hauteur du triangle équilatéral est un axe de symétrie : il en a trois.",
+              "id": "q4",
+              "options": [
+                "Un seul axe",
+                "Trois axes",
+                "Deux axes",
+                "Six axes égaux"
+              ],
+              "question": "Un triangle équilatéral possède combien d'axes de symétrie ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "Tous les points du cercle sont à la même distance du centre : le rayon.",
+              "id": "q5",
+              "options": [
+                "9 cm du centre",
+                "0 cm du centre",
+                "4,5 cm du centre",
+                "18 cm du centre"
+              ],
+              "question": "Le centre d'un cercle de rayon 4,5 cm est à quelle distance des points du cercle ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "35 + 55 = 90 : ces deux angles adjacents forment ensemble un angle droit.",
+              "id": "q6",
+              "options": [
+                "Non : complémentaire veut dire 180°",
+                "Oui : deux angles droits font 90°",
+                "Non : 35° + 55° = 100°",
+                "Oui : 35° et 55° par exemple totalisent 90°"
+              ],
+              "question": "Un angle droit et un angle aigu sont-ils complémentaires s'ils forment 90° ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Les diagonales d'un parallélogramme, donc d'un rectangle, se coupent en leur milieu.",
+              "id": "q7",
+              "options": [
+                "En leur milieu commun",
+                "Perpendiculairement toujours",
+                "À un sommet opposé",
+                "Sans se rencontrer"
+              ],
+              "question": "Dans un rectangle, les diagonales se coupent…",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "La bissectrice partage l'angle en deux parties égales : 80 ÷ 2 = 40°.",
+              "id": "q8",
+              "options": [
+                "80° chacun",
+                "40° chacun",
+                "20° chacun",
+                "160° au total"
+              ],
+              "question": "La bissectrice d'un angle de 80° forme deux angles égaux de…",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "Dans un losange non carré, les diagonales sont perpendiculaires et se coupent en leur milieu.",
+              "id": "q9",
+              "options": [
+                "Égales et parallèles deux à deux",
+                "Toujours plus longues que les côtés",
+                "Perpendiculaires et qui se coupent en leur milieu",
+                "Confondus avec les côtés"
+              ],
+              "question": "Un losange non carré a des diagonales qui sont…",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "Tout point de l'axe de symétrie reste fixe lors de la symétrie axiale.",
+              "id": "q10",
+              "options": [
+                "Son symétrique opposé",
+                "Le milieu d'un segment quelconque",
+                "Un point extérieur à la figure",
+                "Lui-même, car l'axe est invariant"
+              ],
+              "question": "Un point sur l'axe de symétrie d'une figure a pour image…",
+              "type": "single_choice"
+            }
+          ],
+          "title": "Révision géométrie : angles, figures et symétries"
+        },
+        {
+          "id": "q07",
+          "questions": [
+            {
+              "correctAnswers": [0, 1],
+              "explanation": "Le rectangle et le triangle donnent des aires ; le périmètre est en unités de longueur et le volume en unités cubes.",
+              "id": "q1",
+              "options": [
+                "Rectangle : L × l",
+                "Triangle : (base × hauteur) ÷ 2",
+                "Périmètre du carré : 4 × côté",
+                "Volume du cube : côté × côté × côté"
+              ],
+              "question": "Quelles formules donnent des aires en unités carrées ?",
+              "type": "multiple_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "2 × (9 + 4) = 26 cm : le périmètre est la longueur du tour.",
+              "id": "q2",
+              "options": ["26 cm", "36 cm", "13 cm", "9 cm"],
+              "question": "Un rectangle de 9 cm sur 4 cm a pour périmètre…",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "7 × 7 = 49 : l'aire d'un carré est le carré de son côté.",
+              "id": "q3",
+              "options": ["28 cm²", "49 cm²", "14 cm²", "7 cm²"],
+              "question": "L'aire d'un carré de côté 7 cm vaut…",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "(10 × 6) ÷ 2 = 30 cm² : il faut diviser par deux.",
+              "id": "q4",
+              "options": ["60 cm²", "16 cm²", "30 cm²", "36 cm²"],
+              "question": "Un triangle de base 10 cm et hauteur 6 cm a pour aire…",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "1 m² = 10 000 cm², donc 3,5 m² = 35 000 cm².",
+              "id": "q5",
+              "options": ["350 cm²", "0,00035 cm²", "3 500 cm²", "35 000 cm²"],
+              "question": "Convertis 3,5 m² en cm² : on obtient…",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "5 × 4 × 3 = 60 : le volume est le produit des trois dimensions.",
+              "id": "q6",
+              "options": ["60 cm³", "12 cm³", "27 cm³", "57 cm³"],
+              "question": "Un pavé droit 5 cm × 4 cm × 3 cm a pour volume…",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "π × 3² × 10 = 90π cm³, environ 283 cm³.",
+              "id": "q7",
+              "options": [
+                "30π cm³",
+                "90π cm³, soit environ 283 cm³",
+                "13π cm³",
+                "900 cm³"
+              ],
+              "question": "Un cylindre de rayon 3 cm et hauteur 10 cm a un volume égal à…",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "2π × 6 ≈ 37,7 cm : on utilise le rayon dans la circonférence.",
+              "id": "q8",
+              "options": ["36 cm", "18,8 cm", "37,7 cm", "113 cm"],
+              "question": "Le périmètre d'un cercle de rayon 6 cm vaut environ…",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "1 L = 1 dm³ = 1 000 cm³, donc 2 L = 2 000 cm³.",
+              "id": "q9",
+              "options": ["2 cm³", "200 cm³", "20 000 cm³", "2 000 cm³"],
+              "question": "Convertis 2 L en cm³ : on obtient…",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "(6 + 10) × 4 ÷ 2 = 32 cm² : moyenne des bases fois hauteur.",
+              "id": "q10",
+              "options": ["32 cm²", "64 cm²", "40 cm²", "16 cm²"],
+              "question": "Un trapèze de bases 6 cm et 10 cm et de hauteur 4 cm a pour aire…",
+              "type": "single_choice"
+            }
+          ],
+          "title": "Révision aires, périmètres, volumes et conversions"
+        },
+        {
+          "id": "q08",
+          "questions": [
+            {
+              "correctAnswers": [0, 1],
+              "explanation": "Somme 40 ÷ 5 = 8 pour la moyenne ; étendue = 12 − 4 = 8.",
+              "id": "q1",
+              "options": ["Moyenne 8", "Étendue 8", "Moyenne 7", "Étendue 12"],
+              "question": "La série 4, 7, 7, 10, 12 a pour moyenne et étendue…",
+              "type": "multiple_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "5 + 8 + 7 = 20 élèves au total dans les trois groupes.",
+              "id": "q2",
+              "options": ["15 élèves", "20 élèves", "8 élèves", "56 élèves"],
+              "question": "Dans une classe, les effectifs sont 5, 8 et 7 pour trois groupes. L'effectif total vaut…",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "Somme pondérée 20 + 48 = 68, divisée par 5 : 68 ÷ 5 = 13,2.",
+              "id": "q3",
+              "options": ["13 exactement", "26 ÷ 3 seulement", "13,2", "16"],
+              "question": "La moyenne pondérée de 10 avec effectif 2 et de 16 avec effectif 3 vaut…",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "La hauteur de chaque barre indique l'effectif associé à sa catégorie.",
+              "id": "q4",
+              "options": [
+                "La moyenne des catégories",
+                "L'étendue de la série",
+                "Le périmètre du graphique",
+                "L'effectif de la catégorie"
+              ],
+              "question": "Sur un diagramme en bâtons, la hauteur d'une barre sert à lire…",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "90° est le quart de 360° : la part vaut un quart du total.",
+              "id": "q5",
+              "options": [
+                "Le quart du total",
+                "La moitié du total",
+                "90 % du total",
+                "Un angle droit seulement"
+              ],
+              "question": "Un diagramme circulaire consacre 90° à une part. Cette part représente…",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "12 ÷ 48 = 1/4, soit 25 % de l'effectif total.",
+              "id": "q6",
+              "options": ["25 élèves", "1/4 soit 25 %", "12 %", "1/12"],
+              "question": "La fréquence de 12 élèves sur 48 est…",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "19 − 3 = 16 : l'étendue est l'écart entre maximum et minimum.",
+              "id": "q7",
+              "options": ["8", "19", "16", "11"],
+              "question": "L'étendue de la série 3, 11, 5, 19, 8 est…",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "Hausse de 2 sur une base de 10 : 2 ÷ 10 = 0,20, soit 20 %.",
+              "id": "q8",
+              "options": ["2 %", "12 %", "10 %", "20 %"],
+              "question": "Si une température passe de 10 °C à 12 °C, l'augmentation en pourcentage par rapport à 10 °C est…",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Une courbe qui monte traduit une augmentation de la grandeur suivie.",
+              "id": "q9",
+              "options": [
+                "La valeur représentée augmente avec le temps",
+                "La valeur diminue régulièrement",
+                "L'effectif total double",
+                "L'axe horizontal est inversé"
+              ],
+              "question": "Une courbe croissante sur un graphique signifie que…",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "6 + 9 + 12 = 27, puis 27 ÷ 3 = 9.",
+              "id": "q10",
+              "options": ["27", "9", "3", "18"],
+              "question": "Moyenne de 6, 9 et 12 : elle vaut…",
+              "type": "single_choice"
+            }
+          ],
+          "title": "Révision statistiques et lecture de données"
+        },
+        {
+          "id": "q09",
+          "questions": [
+            {
+              "correctAnswers": [0, 1],
+              "explanation": "f(2) = 6 − 1 = 5 et f(0) = −1 ; f(3) = 8, pas 7.",
+              "id": "q1",
+              "options": ["f(2) = 5", "f(0) = −1", "f(2) = 6", "f(3) = 7"],
+              "question": "Pour la fonction f définie par f(x) = 3x − 1, quelles égalités sont vraies ?",
+              "type": "multiple_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "On lit f(4) = 11 : 11 est l'image du nombre 4.",
+              "id": "q2",
+              "options": [
+                "L'antécédent de 4 par f",
+                "La variable x elle-même",
+                "L'image de 4 par f",
+                "Le coefficient de f"
+              ],
+              "question": "Si f(4) = 11, alors 11 est…",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "f(5) = 2 × 5 + 3 = 13.",
+              "id": "q3",
+              "options": ["10", "8", "5", "13"],
+              "question": "Pour f(x) = 2x + 3, calcule f(5).",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "La colonne x = 7 se lit avec y = 4 : 4 est l'image de 7.",
+              "id": "q4",
+              "options": [
+                "4 est l'image de 7",
+                "7 est l'image de 4",
+                "7 et 4 sont le même nombre",
+                "La fonction est constante"
+              ],
+              "question": "Dans un tableau de valeurs, si x = 7 donne y = 4 pour une fonction, alors…",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "g(6) = −6 + 2 = −4.",
+              "id": "q5",
+              "options": ["5", "−4", "7", "−9"],
+              "question": "Pour g(x) = −x + 2, que vaut g(6) ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "On cherche x tel que x ÷ 2 = 10, donc x = 20.",
+              "id": "q6",
+              "options": [
+                "5, car 10 ÷ 2 = 5",
+                "10 lui-même",
+                "20, car 20 ÷ 2 = 10",
+                "0, car 10 disparaît"
+              ],
+              "question": "L'antécédent de 10 par la fonction h(x) = x ÷ 2 est…",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "Abscisse 3, ordonnée 9 : l'image de 3 par la fonction est 9.",
+              "id": "q7",
+              "options": [
+                "L'image de 9 vaut 3",
+                "Le point a pour abscisse 9",
+                "La fonction vaut 3 partout",
+                "L'image de 3 vaut 9"
+              ],
+              "question": "Sur une courbe représentative, un point d'abscisse 3 et d'ordonnée 9 signifie que…",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Une fonction constante garde toujours la même image, quel que soit x.",
+              "id": "q8",
+              "options": [
+                "La même valeur à tous les nombres",
+                "Une valeur différente à chaque nombre",
+                "Zéro à tous les nombres",
+                "Uniquement des nombres positifs"
+              ],
+              "question": "Une fonction constante associe…",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "Le carré de −3 vaut 9 : (−3)² = 9.",
+              "id": "q9",
+              "options": ["−8", "9", "6", "−7"],
+              "question": "Si f(x) = x², alors f(−3) vaut…",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "2 est le nombre de départ dont l'image est 7 : c'est un antécédent.",
+              "id": "q10",
+              "options": [
+                "L'image de 7",
+                "Le résultat final",
+                "Un antécédent de 7",
+                "La valeur interdite"
+              ],
+              "question": "Dans f(2) = 7, le nombre 2 est…",
+              "type": "single_choice"
+            }
+          ],
+          "title": "Révision fonctions : images, antécédents et courbes"
+        },
+        {
+          "id": "q10",
+          "questions": [
+            {
+              "correctAnswers": [0, 1],
+              "explanation": "4 rouges sur 10 donnent 2/5 ; 6 bleues sur 10 donnent 3/5, et la somme des deux probabilités vaut 1.",
+              "id": "q1",
+              "options": [
+                "P(rouge) = 2/5",
+                "P(bleue) = 3/5",
+                "P(rouge) = 3/5",
+                "P(rouge) + P(bleue) = 2"
+              ],
+              "question": "Quelles affirmations sont exactes pour un sac de 4 billes rouges et 6 bleues ?",
+              "type": "multiple_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "15² + 8² = 225 + 64 = 289, et √289 = 17 m.",
+              "id": "q2",
+              "options": ["23 m", "13 m", "120 m", "17 m"],
+              "question": "Un rectangle de 15 m sur 8 m a pour diagonale…",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "4x = 16, donc x = 4 : la vérification donne bien 19.",
+              "id": "q3",
+              "options": ["x = 4", "x = 8", "x = 22", "x = 5"],
+              "question": "Résous 4x + 3 = 19 : la solution est…",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "5 − 8 = −3 : l'image de 8 est négative.",
+              "id": "q4",
+              "options": ["2", "−3", "13", "−12"],
+              "question": "Si f(x) = 5 − x, alors f(8) vaut…",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "15 ÷ 25 = 0,60, soit 60 % de filles dans la classe.",
+              "id": "q5",
+              "options": ["15 %", "40 %", "15/25 soit 60 %", "25/15"],
+              "question": "Une classe de 25 élèves compte 15 filles. La fréquence des filles est…",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "4 × 11 = 44 cm : le périmètre additionne les quatre côtés.",
+              "id": "q6",
+              "options": ["121 cm", "22 cm", "11 cm", "44 cm"],
+              "question": "Le périmètre d'un carré de côté 11 cm vaut…",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Cinq vertes sur dix billes donnent 5/10, soit 1/2 après simplification.",
+              "id": "q7",
+              "options": [
+                "1/2",
+                "5/5 certain",
+                "1/5",
+                "5/10 non simplifiée seulement"
+              ],
+              "question": "La probabilité de tirer une bille verte parmi 5 vertes et 5 jaunes identiques vaut…",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "2 × 3x = 6x et 2 × (−4) = −8 : le développement est 6x − 8.",
+              "id": "q8",
+              "options": ["6x − 4", "6x − 8", "3x − 8", "6x + 10"],
+              "question": "Développe 2(3x − 4) : on obtient…",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "14 + 16 + 18 = 48, puis 48 ÷ 3 = 16.",
+              "id": "q9",
+              "options": ["48", "14", "16", "32"],
+              "question": "La moyenne de 14, 16 et 18 est…",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "(180 − 50) ÷ 2 = 65° : les deux angles à la base sont égaux.",
+              "id": "q10",
+              "options": [
+                "50° chacun",
+                "130° chacun",
+                "40° chacun",
+                "65° chacun"
+              ],
+              "question": "Un triangle isocèle a un angle au sommet de 50°. Ses angles à la base mesurent…",
+              "type": "single_choice"
+            }
+          ],
+          "title": "Révision générale : problèmes tous domaines"
+        }
+      ],
+      "title": "Révision"
+    }
+  ],
+  "year": "4e"
+}

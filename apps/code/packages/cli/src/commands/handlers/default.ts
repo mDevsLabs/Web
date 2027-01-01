@@ -45,6 +45,7 @@ function shouldRestartLocalServiceForSourceChange(registrationFilePath: string):
       path.join(repoPackagesDir, "server/src/remote-routes.ts"),
       path.join(repoPackagesDir, "server/src/routes.ts"),
       path.join(repoPackagesDir, "server/src/process.ts"),
+      path.join(repoPackagesDir, "server/src/cors.ts"),
       path.join(repoPackagesDir, "server/src/remote-runner.ts"),
       path.join(repoPackagesDir, "core/src/plugin/provider/mai.ts"),
       path.join(repoPackagesDir, "auth/src/models.ts"),

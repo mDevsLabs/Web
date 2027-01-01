@@ -1,0 +1,2784 @@
+{
+  "flashcards": [
+    {
+      "answer": "Le suffrage universel permet à tous les citoyens remplissant les conditions légales de participer à l’élection de leurs représentants, sans distinction de fortune, de naissance ou de diplôme.",
+      "hint": "Il s’oppose au suffrage censitaire, réservé aux seuls citoyens les plus riches.",
+      "id": "4e-histoire-geographie-06-fc-1",
+      "question": "Que signifie le suffrage universel ?"
+    },
+    {
+      "answer": "Dans un État unitaire, une seule Constitution et un seul gouvernement central s’appliquent à tout le territoire ; dans un État fédéral, les États membres disposent de leurs propres institutions dans le cadre d’une Constitution commune.",
+      "hint": "La décentralisation française ne fait pas de la France un État fédéral.",
+      "id": "4e-histoire-geographie-06-fc-2",
+      "question": "Quelle différence entre État unitaire et État fédéral ?"
+    },
+    {
+      "answer": "La moitié de la population dispose d’un revenu inférieur ou égal à la médiane et l’autre moitié d’un revenu supérieur ou égal : elle décrit le milieu de la distribution des revenus.",
+      "hint": "Elle résiste mieux que la moyenne à quelques revenus extrêmement élevés.",
+      "id": "4e-histoire-geographie-06-fc-3",
+      "question": "Qu’est-ce que le revenu médian ?"
+    },
+    {
+      "answer": "L’impôt progressif prélève une part croissante du revenu lorsque celui-ci augmente, tandis que les prestations ciblées complètent les ressources des ménages les plus modestes : ensemble, ils réduisent les inégalités de revenu disponible.",
+      "hint": "On parle de redistribution monétaire, distincte des services publics gratuits ou peu coûteux.",
+      "id": "4e-histoire-geographie-06-fc-4",
+      "question": "Comment impôts progressifs et prestations réduisent-ils les inégalités ?"
+    }
+  ],
+  "id": "4e-histoire-geographie-06",
+  "order": 6,
+  "subject": "histoire-geographie",
+  "summarySheet": {
+    "category": "humain",
+    "commonMistakes": [
+      "Confondre décentralisation et fédéralisme, ou croire que commune, département et région ont les mêmes compétences alors qu’elles gèrent des affaires locales différentes."
+    ],
+    "keyPoints": [
+      "L’État exerce une autorité souveraine sur un territoire délimité et auprès d’une population organisée par des lois et des institutions.",
+      "En France, le Parlement vote la loi, le gouvernement l’applique et les juges la font respecter, dans un État de droit encadré par la Constitution.",
+      "Les communes, départements et régions décident de leurs affaires locales par des conseils élus, sans former un État fédéral.",
+      "Les inégalités de revenus, de patrimoine et d’accès aux services se mesurent avec la médiane, les déciles, le seuil de pauvreté relative et des cartes par taux.",
+      "L’impôt progressif, les prestations ciblées et l’aménagement du territoire cherchent à réduire les inégalités sans imposer des situations toutes identiques."
+    ],
+    "summary": "Synthèse de Histoire-Géographie (4e) sur « Pouvoirs et sociétés » : Qui décide et Inégalités.",
+    "title": "Pouvoirs et sociétés"
+  },
+  "title": "Pouvoirs et sociétés",
+  "units": [
+    {
+      "id": "u1",
+      "order": 1,
+      "quizzes": [
+        {
+          "id": "q01",
+          "questions": [
+            {
+              "correctAnswers": [0, 1],
+              "explanation": "Un État réunit une population sur un territoire délimité et y exerce une autorité souveraine organisée par des institutions.",
+              "id": "q1",
+              "options": [
+                "Il exerce une autorité souveraine sur un territoire délimité.",
+                "Il regroupe durablement une population sous des lois et des institutions communes.",
+                "Il possède forcément plusieurs capitales situées dans des pays différents.",
+                "Il dirige directement toutes les entreprises privées implantées sur son territoire."
+              ],
+              "question": "Quelles affirmations définissent correctement un État ?",
+              "type": "multiple_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "L’État est une autorité publique durable qui édicte des règles communes, les fait appliquer et organise des services pour la population entière.",
+              "id": "q2",
+              "options": [
+                "Une autorité publique organisée qui impose des règles communes sur un territoire délimité",
+                "Un ensemble de bâtiments administratifs où travaillent chaque jour les fonctionnaires chargés de gérer les dossiers des habitants",
+                "Une entreprise très influente dans le pays",
+                "Un regroupement spontané de familles"
+              ],
+              "question": "Qu’est-ce qui distingue le pouvoir d’un État de celui d’un simple groupe d’habitants ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "La souveraineté s’exerce sur un territoire habité par une population : ces deux éléments fondent l’autorité de l’État.",
+              "id": "q3",
+              "options": [
+                "Sur la possession exclusive de toutes les richesses naturelles présentes dans le sous-sol du pays et à l’étranger",
+                "Le territoire et la population",
+                "Sur le nombre d’habitants qui votent chaque année dans la capitale administrative du pays",
+                "Sur la seule présence d’un palais officiel où les chefs de l’État reçoivent les délégations étrangères"
+              ],
+              "question": "Sur quoi repose notamment la souveraineté d’un État ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "On retient traditionnellement un territoire délimité, une population et un gouvernement capable d’exercer l’autorité publique.",
+              "id": "q4",
+              "options": [
+                "Un territoire délimité, une armée permanente et une monnaie nationale parfaitement stable chaque année",
+                "Une population nombreuse, une capitale très peuplée et un chef d’État élu directement par tous les habitants",
+                "Un territoire délimité, une population et un gouvernement qui exerce l’autorité publique",
+                "Un gouvernement central fort, des frontières fermées partout et l’interdiction des échanges avec les autres pays"
+              ],
+              "question": "Quels sont les trois éléments constitutifs classiques d’un État ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "Dans un État de droit, la force organisée relève d’agents publics encadrés par la loi, comme la police ou la gendarmerie.",
+              "id": "q5",
+              "options": [
+                "Chaque habitant peut faire justice lui-même dès qu’il estime avoir été lésé par un voisin ou par une entreprise",
+                "L’État peut utiliser la force sans aucune limite légale contre tous les citoyens, y compris pour des opinions politiques",
+                "Les entreprises privées ont le droit de créer leurs propres polices armées pour protéger leurs locaux et leurs dirigeants",
+                "Seuls des agents publics peuvent légalement recourir à la force, dans le cadre prévu par les lois"
+              ],
+              "question": "Que signifie l’expression « monopole de la violence légitime » pour un État ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Des règles partagées permettent de régler les conflits, d’assurer la sécurité, de lever l’impôt et de financer des services utiles à tous.",
+              "id": "q6",
+              "options": [
+                "Pour organiser la vie collective, garantir la sécurité et la justice, et financer des services utiles à tous",
+                "Pour définir précisément les horaires d’ouverture de tous les magasins privés situés dans les centres-villes des grandes métropoles du pays",
+                "Pour remplacer toutes les décisions prises dans les familles",
+                "Pour interdire toute discussion entre citoyens"
+              ],
+              "question": "Pourquoi un État fixe-t-il des règles communes à tous ses habitants ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "Les administrations — ministères, préfectures, services municipaux — traduisent les lois et décisions en actes concrets pour les habitants.",
+              "id": "q7",
+              "options": [
+                "Le groupe de citoyens réunis uniquement le jour d’une élection pour désigner leurs représentants dans les assemblées locales et nationales du pays",
+                "L’administration",
+                "L’ensemble des entreprises privées qui vendent des biens de consommation aux ménages sur le territoire national tout entier",
+                "La réunion des chefs d’entreprise et des représentants syndicaux chargés de négocier les salaires dans chaque branche professionnelle"
+              ],
+              "question": "Comment appelle-t-on l’ensemble des services chargés d’appliquer au quotidien les décisions publiques ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "Mettre à disposition un équipement culturel financé collectivement relève de la satisfaction de besoins d’intérêt général.",
+              "id": "q8",
+              "options": [
+                "Garantir aux habitants la possession exclusive d’un bien privé durablement soustrait à tout usage par les autres résidents de la commune",
+                "Imposer à tous les commerçants locaux le prix exact auquel ils devront vendre leurs livres et leurs supports multimédias chaque semaine",
+                "Assurer un service d’intérêt général ouvert à la population grâce à un financement collectif",
+                "Empêcher les habitants des communes voisines de pénétrer dans le bâtiment municipal pendant les horaires d’ouverture au public"
+              ],
+              "question": "Une commune ouvre une médiathèque accessible gratuitement à tous les habitants. Quel rôle de l’État ce choix illustre-t-il surtout ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "La Constitution, les lois et le juge encadrent l’action de l’État : celui-ci doit respecter les droits et les libertés des personnes.",
+              "id": "q9",
+              "options": [
+                "Oui, dès qu’un gouvernement a été élu, il peut supprimer durablement tous les droits des citoyens qu’il juge gênants pour son action",
+                "Oui, l’administration peut infliger une sanction grave à une personne sans jamais avoir à justifier sa décision devant un juge indépendant",
+                "Non, l’État ne peut plus jamais prélever d’impôt ni organiser de service public parce que ses pouvoirs auraient été entièrement supprimés",
+                "Non, la Constitution et les lois fixent des limites et protègent les droits des habitants"
+              ],
+              "question": "Le pouvoir d’un État démocratique est-il illimité envers ses habitants ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Réunir territoire, population et gouvernement effectif capable d’exercer seul l’autorité publique caractérise précisément la formation d’un État.",
+              "id": "q10",
+              "options": [
+                "Parce qu’un gouvernement exerce effectivement l’autorité publique sur un territoire délimité et une population organisée sous ses lois",
+                "Parce qu’elle choisit un nouveau drapeau national aux couleurs particulièrement vives afin de symboliser l’unité retrouvée de sa population",
+                "Parce qu’elle possède une équipe de football reconnue",
+                "Parce que sa capitale devient plus peuplée que les autres villes"
+              ],
+              "question": "Une région nouvellement indépendante proclame des lois, lève un impôt et organise une police. Pourquoi parle-t-on de la naissance d’un nouvel État ?",
+              "type": "single_choice"
+            }
+          ],
+          "title": "L’État : territoire, population et souveraineté"
+        },
+        {
+          "id": "q02",
+          "questions": [
+            {
+              "correctAnswers": [0, 2],
+              "explanation": "En France, le président est chef de l’État et le Premier ministre dirige le gouvernement, responsable devant l’Assemblée nationale.",
+              "id": "q1",
+              "options": [
+                "Le président de la République est le chef de l’État.",
+                "Le président vote personnellement chaque article de loi à la place des députés.",
+                "Le Premier ministre dirige le gouvernement et engage sa responsabilité devant l’Assemblée nationale.",
+                "Le Sénat peut à lui seul renverser le gouvernement par un vote de censure."
+              ],
+              "question": "Quelles affirmations sur les institutions françaises sont exactes ?",
+              "type": "multiple_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "Le président de la République représente le pays et incarne la continuité de l’État ; il n’est pas le chef du gouvernement au quotidien.",
+              "id": "q2",
+              "options": [
+                "Le Premier ministre, qui dirige chaque jour l’action du gouvernement et représente le pays lors des sommets internationaux les plus importants",
+                "Le président de la République",
+                "Le président de l’Assemblée nationale, qui préside les séances des députés et conserve le dernier mot sur l’ensemble des lois votées au Parlement français",
+                "Le maire de la commune où se trouve le palais officiel, chargé d’organiser les cérémonies protocolaires accueillant les chefs d’État étrangers en visite"
+              ],
+              "question": "Qui est le chef de l’État en France ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "Depuis la réforme de 2000, le mandat présidentiel dure cinq ans : on parle de quinquennat, renouvelable une fois consécutivement.",
+              "id": "q3",
+              "options": [
+                "Depuis très longtemps, le mandat dure exactement sept ans et il peut être renouvelé sans aucune limite dans le temps par les électeurs français",
+                "Le mandat ne dure que quatre ans, comme celui des conseillers municipaux élus dans les petites communes de France",
+                "Cinq ans, renouvelables une fois de suite",
+                "Aucune durée fixe n’existe, car le président reste en fonction tant que le Premier ministre accepte de rester à ses côtés au gouvernement"
+              ],
+              "question": "Combien de temps dure le mandat du président de la République élu au suffrage universel direct ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "Réunissant Assemblée nationale et Sénat, le Parlement vote les lois et le budget et contrôle l’action du gouvernement.",
+              "id": "q4",
+              "options": [
+                "À juger pénalement les personnes accusées d’avoir commis un délit grave dans une commune donnée",
+                "À administrer directement chaque école, chaque hôpital et chaque route du territoire national au quotidien",
+                "À désigner le président de la République lorsque les électeurs n’arrivent pas à se mettre d’accord entre les deux tours du scrutin présidentiel",
+                "À voter les lois et le budget, et à contrôler l’action du gouvernement"
+              ],
+              "question": "À quoi sert principalement le Parlement français ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Le Premier ministre peut être renversé par l’Assemblée : les députés disposent ainsi d’un moyen de contrôle politique sur le gouvernement.",
+              "id": "q5",
+              "options": [
+                "Parce que les députés peuvent renverser le gouvernement en adoptant une motion de censure",
+                "Parce que chaque ministre doit demander l’autorisation préalable des députés avant de pouvoir signer le moindre décret d’application d’une loi votée",
+                "Parce que le gouvernement siège en permanence au Palais Bourbon",
+                "Parce que les députés rédigent les décrets d’application"
+              ],
+              "question": "Pourquoi dit-on que le gouvernement est responsable devant l’Assemblée nationale ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "Il vérifie que les lois respectent la Constitution et peut être saisi notamment avant la promulgation d’une loi ou via une question prioritaire de constitutionnalité.",
+              "id": "q6",
+              "options": [
+                "Le Conseil constitutionnel organise matériellement le dépouillement des bulletins dans tous les bureaux de vote ouverts le jour de chaque élection nationale",
+                "Vérifier la conformité des lois à la Constitution",
+                "Il juge en dernier ressort les litiges opposant un particulier à son employeur privé lorsque les deux parties n’ont pas réussi à trouver un accord amiable",
+                "Il rédige lui-même le texte des lois nouvelles avant de les transmettre au gouvernement, qui se contente ensuite de les appliquer sans pouvoir les modifier"
+              ],
+              "question": "Quel rôle joue le Conseil constitutionnel ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "L’Assemblée nationale compte 577 députés élus pour cinq ans au suffrage universel direct dans des circonscriptions législatives.",
+              "id": "q7",
+              "options": [
+                "Il y a exactement 348 députés, élus pour six ans au suffrage indirect",
+                "Il y en a 577, mais ils sont tous nommés par le président",
+                "577 députés élus pour cinq ans",
+                "Il n’y a aucun nombre fixe, chaque région choisit librement ses députés"
+              ],
+              "question": "Combien de députés siègent à l’Assemblée nationale ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "La question prioritaire de constitutionnalité permet de contester devant le Conseil constitutionnel une disposition de loi déjà en vigueur portant atteinte aux droits garantis par la Constitution.",
+              "id": "q8",
+              "options": [
+                "Question prioritaire de citoyenneté, réservée aux seuls électeurs inscrits sur les listes électorales d’une commune depuis plus de cinq années consécutives",
+                "Qualité des procédures communales, contrôle interne réalisé chaque année par les services de la préfecture sur les budgets votés par les conseils municipaux",
+                "Quotient de participation citoyenne, indicateur statistique calculé après chaque scrutin pour mesurer le nombre de suffrages exprimés par rapport au nombre",
+                "Question prioritaire de constitutionnalité, qui permet de contester une loi au regard de la Constitution"
+              ],
+              "question": "Que signifie l’abréviation QPC ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Le président de la République nomme le Premier ministre, qui propose ensuite la composition du gouvernement au chef de l’État.",
+              "id": "q9",
+              "options": [
+                "Le président de la République",
+                "L’Assemblée nationale à la majorité absolue de ses membres, dès le premier jour suivant la publication officielle des résultats définitifs des élections",
+                "Le Sénat, réuni en congrès extraordinaire avec les conseillers régionaux, départementaux et municipaux désignés par les préfets dans chaque circonscription",
+                "Le plus âgé des députés élus, qui préside la première séance de la nouvelle assemblée et désigne ensuite librement le chef du gouvernement"
+              ],
+              "question": "Qui nomme le Premier ministre ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "Les sénateurs sont élus au suffrage universel indirect par des grands électeurs, principalement des élus locaux, pour six ans avec un renouvellement par moitié tous les trois ans.",
+              "id": "q10",
+              "options": [
+                "Au suffrage direct, par tous les électeurs inscrits pour cinq ans",
+                "Au suffrage indirect, par des grands électeurs locaux",
+                "Ils sont nommés directement par le président de la République",
+                "Ils sont tirés au sort parmi les électeurs âgés de plus de vingt-cinq ans"
+              ],
+              "question": "Le Sénat français compte 348 membres. Comment sont-ils élus ?",
+              "type": "single_choice"
+            }
+          ],
+          "title": "Les institutions de la République française"
+        },
+        {
+          "id": "q03",
+          "questions": [
+            {
+              "correctAnswers": [1, 3],
+              "explanation": "Communes, départements et régions sont des collectivités librement administrées par des conseils élus, dans le cadre fixé par la loi.",
+              "id": "q1",
+              "options": [
+                "Le préfet vote le budget de chaque commune à la place du conseil municipal.",
+                "Les conseils municipaux, départementaux et régionaux sont élus au suffrage universel direct.",
+                "Les départements ont été supprimés et remplacés par les seules régions depuis 2016.",
+                "Chaque collectivité décide de ses affaires locales dans les limites prévues par la loi."
+              ],
+              "question": "Quelles affirmations sur les collectivités territoriales françaises sont exactes ?",
+              "type": "multiple_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "La commune est la collectivité de proximité immédiate : elle gère notamment l’état civil, les écoles maternelles et élémentaires et la voirie locale.",
+              "id": "q2",
+              "options": [
+                "Le canton rural, directement administré par un préfet délégué",
+                "Le département, dont le siège se trouve dans la préfecture",
+                "La commune, administrée par un conseil municipal élu",
+                "La métropole, qui regroupe toutes les communes du pays"
+              ],
+              "question": "Quelle est la plus petite collectivité territoriale de France ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "Les conseillers municipaux sont élus dans la commune ; ils élisent ensuite le maire parmi eux lors du premier conseil.",
+              "id": "q3",
+              "options": [
+                "Uniquement dans les grandes villes de plus de cent mille habitants, car les petites communes sont administrées directement par la préfecture",
+                "Dans le département entier, selon un scrutin unique qui désigne ensuite la répartition des sièges entre toutes les communes rurales et urbaines du territoire",
+                "Dans la région, par les conseillers régionaux qui désignent ensuite librement les maires de chaque commune",
+                "Dans chaque commune, pour élire le conseil municipal"
+              ],
+              "question": "À quel niveau de collectivité le conseil municipal est-il élu ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Les départements financent et entretiennent les collèges, tandis que les régions s’occupent des lycées et de la formation professionnelle.",
+              "id": "q4",
+              "options": [
+                "Le département, qui gère notamment les collèges",
+                "La commune, dans la plupart des cas, pour ses écoles maternelles, ses rues et les services de proximité destinés aux habitants de chaque village",
+                "La région dans la plupart des cas",
+                "L’État dans la plupart des cas"
+              ],
+              "question": "Quelle collectivité est particulièrement compétente pour les collèges ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "Proche des habitants, la commune décide notamment de son plan local d’urbanisme et entretient les rues et places de son territoire.",
+              "id": "q5",
+              "options": [
+                "Voter la loi nationale qui fixe les règles de la circulation routière applicables à tous les conducteurs sur l’ensemble des routes du pays entier",
+                "Voter le plan local d’urbanisme qui encadre les constructions sur son territoire",
+                "Négocier un traité de libre-échange avec un État étranger",
+                "Fixer le barème national de l’impôt sur le revenu des ménages"
+              ],
+              "question": "Quelle décision relève typiquement d’une commune ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "Les régions sont responsables des lycées : construction, équipement et fonctionnement matériel, même si les enseignants restent des personnels de l’État.",
+              "id": "q6",
+              "options": [
+                "La commune, car les écoles et les lycées relèvent tous de la même collectivité de proximité dans toutes les villes françaises",
+                "Le département, car il est responsable de l’ensemble des établissements scolaires situés sur son territoire",
+                "La région",
+                "La préfecture de région, chargée de payer les enseignants et d’acheter chaque année les manuels scolaires utilisés par les élèves des lycées publics situés"
+              ],
+              "question": "Quelle collectivité gère principalement les lycées ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "Leur conseil élu règle les affaires locales par ses délibérations, sous le contrôle de légalité exercé a posteriori notamment par le préfet et le juge.",
+              "id": "q7",
+              "options": [
+                "Parce qu’elles peuvent ignorer entièrement les lois votées par le Parlement national dès lors qu’une majorité locale le souhaite pour son territoire propre",
+                "Parce que le préfet doit approuver chaque délibération municipale, départementale ou régionale avant même qu’elle puisse produire le moindre effet juridique",
+                "Parce qu’elles choisissent librement de ne plus organiser aucune élection et de désigner leurs dirigeants par cooptation entre les élus déjà en fonction dans",
+                "Parce que leurs conseils élus décident de leurs affaires locales dans le cadre de la loi"
+              ],
+              "question": "Pourquoi dit-on que les collectivités territoriales s’administrent librement ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "L’action sociale départementale comprend notamment l’aide aux personnes âgées et handicapées, au côté des communes et de l’État.",
+              "id": "q8",
+              "options": [
+                "L’action sociale et l’aide aux personnes âgées ou handicapées",
+                "La construction des autoroutes nationales et la délivrance des permis de conduire",
+                "La nomination des magistrats qui siègent dans les tribunaux judiciaires du département",
+                "La fixation des programmes nationaux enseignés dans les écoles maternelles et élémentaires"
+              ],
+              "question": "Un conseil départemental finance l’hébergement des personnes âgées en perte d’autonomie. De quelle compétence s’agit-il ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "Non : transférer des compétences à des collectivités élues ne transforme pas un État unitaire en fédération ; la loi reste nationale et une seule Constitution s’applique.",
+              "id": "q9",
+              "options": [
+                "Oui, chaque région peut adopter sa propre Constitution et quitter librement la République par un référendum",
+                "Non, car la France reste un État unitaire dont les collectivités agissent dans le cadre des lois nationales",
+                "Oui, les départements disposent chacun d’une armée propre et conduisent une politique étrangère indépendante de celle menée par le gouvernement",
+                "Non, car aucune collectivité locale n’existe plus en France et toutes les décisions sont désormais prises uniquement par les ministères installés dans"
+              ],
+              "question": "La décentralisation signifie-t-elle que la France est devenue un État fédéral ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "Le préfet représente l’État dans le département : il contrôle la légalité des actes locaux a posteriori et coordonne les services déconcentrés de l’État.",
+              "id": "q10",
+              "options": [
+                "Le préfet est élu directement par les habitants pour présider le conseil départemental et voter chaque année le budget départemental à la place",
+                "Le préfet remplace définitivement le maire dans toutes les communes du département dès qu’une décision locale lui paraît politiquement contestable aux yeux",
+                "Le préfet représente l’État et contrôle notamment la légalité des actes des collectivités",
+                "Le préfet fixe librement le montant des impôts locaux et peut modifier seul les délibérations adoptées par les assemblées élues des communes"
+              ],
+              "question": "Quel est le rôle du préfet dans un département ?",
+              "type": "single_choice"
+            }
+          ],
+          "title": "Communes, départements et régions : qui fait quoi ?"
+        },
+        {
+          "id": "q04",
+          "questions": [
+            {
+              "correctAnswers": [2, 3],
+              "explanation": "Voter est un droit ouvert à 18 ans ; manifester, pétitionner et s’associer sont d’autres moyens légaux d’exprimer des opinions.",
+              "id": "q1",
+              "options": [
+                "Seuls les propriétaires d’un logement peuvent voter aux élections municipales.",
+                "Les associations citoyennes n’ont aucun droit de s’exprimer sur les sujets publics.",
+                "En France, le droit de vote s’ouvre en principe à 18 ans pour les élections nationales.",
+                "Manifester pacifiquement est un moyen légal d’exprimer collectivement une opinion."
+              ],
+              "question": "Quelles affirmations sur la participation citoyenne sont exactes ?",
+              "type": "multiple_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "Le droit de vote est ouvert aux citoyens français âgés d’au moins 18 ans et inscrits sur les listes électorales.",
+              "id": "q2",
+              "options": [
+                "À partir de 16 ans pour toutes les élections nationales françaises",
+                "À partir de 21 ans, comme autrefois pour la majorité civile des jeunes Français",
+                "À partir de 25 ans, une fois le service national entièrement terminé",
+                "À partir de 18 ans, pour les citoyens inscrits sur les listes électorales"
+              ],
+              "question": "À partir de quel âge peut-on voter en France pour les élections nationales ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "L’inscription sur les listes électorales est indispensable : elle est souvent automatique à 18 ans pour les jeunes recensés, mais une vérification reste utile.",
+              "id": "q3",
+              "options": [
+                "Vérifier son inscription sur les listes électorales de sa commune",
+                "Attendre une autorisation spéciale du maire de sa commune, qui vérifierait alors personnellement l’identité et l’adresse du nouvel électeur concerné",
+                "Acheter une carte d’électeur dans une librairie",
+                "Présenter un casier judiciaire vierge en mairie"
+              ],
+              "question": "Que doit faire un jeune Français qui vient d’avoir 18 ans avant de voter pour la première fois ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "La carte électorale atteste de l’inscription sur les listes ; une pièce d’identité est aussi présentée dans le bureau de vote.",
+              "id": "q4",
+              "options": [
+                "Le livret de famille de ses parents ou de son conjoint",
+                "La carte électorale, accompagnée d’une pièce d’identité",
+                "Un relevé de notes délivré par son ancienne école",
+                "Une facture récente d’eau ou d’électricité à son nom uniquement"
+              ],
+              "question": "Quel document permet de prouver son inscription pour voter dans une commune ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "Lorsque beaucoup d’élus volontaires s’abstiennent, les résultats reflètent moins bien les préférences de l’ensemble des citoyens concernés.",
+              "id": "q5",
+              "options": [
+                "Elle rend automatiquement le scrutin invalide dans toute la commune et oblige à organiser un nouveau vote quelques semaines plus tard pour tous les électeurs",
+                "Elle oblige le maire à démissionner le lendemain",
+                "Elle réduit la représentativité du scrutin, car les élus reflètent alors surtout les votants",
+                "Elle supprime le droit de vote aux abstentionnistes"
+              ],
+              "question": "Pourquoi l’abstention pose-t-elle un problème démocratique ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "Un parti rassemble des citoyens partageant des valeurs et un projet pour la société afin de présenter des candidats et de conquérir le pouvoir par les élections.",
+              "id": "q6",
+              "options": [
+                "Une association sportive qui organise des compétitions entre clubs amateurs pendant le week-end et rassemble des bénévoles autour d’une discipline commune",
+                "Une entreprise commerciale",
+                "Un service de l’administration préfectorale",
+                "Une organisation qui rassemble des citoyens autour d’un projet politique et présente des candidats aux élections pour exercer le pouvoir"
+              ],
+              "question": "Qu’est-ce qu’un parti politique ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Un scrutin est la procédure par laquelle les électeurs expriment leur choix ; le résultat désigne l’élu ou la proposition retenue.",
+              "id": "q7",
+              "options": [
+                "Un scrutin",
+                "Un référendum local organisé",
+                "Une pétition signée par des habitants",
+                "Une manifestation autorisée en préfecture"
+              ],
+              "question": "Comment appelle-t-on le choix des électeurs entre plusieurs candidats ou propositions ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "La pétition recueille des signatures pour appuyer une demande ; elle n’impose pas la décision, mais interpelle les autorités compétentes.",
+              "id": "q8",
+              "options": [
+                "Occupation illégale d’un bâtiment municipal pendant plusieurs jours afin d’obtenir immédiatement la satisfaction complète de toutes les revendications",
+                "Signer une pétition",
+                "Diffusion anonyme de fausses informations sur les réseaux sociaux dans le seul but de discréditer durablement les élus locaux auprès de l’ensemble",
+                "Refus systématique de payer tout impôt local, décidé par un petit groupe d’habitants sans mandat des autres contribuables de la commune concernée par cette"
+              ],
+              "question": "Quel moyen légal permet à des habitants de soutenir publiquement une demande adressée aux pouvoirs publics ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "Une association poursuit un objet défini — culture, sport, solidarité… — sans viser par elle-même la conquête du pouvoir aux élections.",
+              "id": "q9",
+              "options": [
+                "Elle ne peut jamais formuler d’opinion publique sur les questions locales, car son objet associatif l’empêcherait de s’exprimer dans les débats de la commune",
+                "Elle remplace le conseil municipal élu",
+                "Elle poursuit un objet précis sans chercher directement à conquérir le pouvoir par les élections",
+                "Elle vote les lois à la place du Parlement"
+              ],
+              "question": "En quoi une association diffère-t-elle d’un parti politique ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "S’informer, questionner les élus et donner son avis avant une décision locale est une forme de participation à la vie démocratique au quotidien.",
+              "id": "q10",
+              "options": [
+                "Un scrutin national réservé aux seuls conseillers municipaux déjà élus dans la commune",
+                "Une obligation légale équivalente au paiement de l’impôt sur le revenu chaque année",
+                "Une fonction administrative exercée par un fonctionnaire territorial pendant ses heures de service",
+                "Une participation à la vie démocratique locale avant la prise d’une décision publique"
+              ],
+              "question": "Participer à une réunion publique organisée par une mairie sur un projet d’urbanisme relève de quel type d’engagement citoyen ?",
+              "type": "single_choice"
+            }
+          ],
+          "title": "Être citoyen : voter et participer"
+        },
+        {
+          "id": "q05",
+          "questions": [
+            {
+              "correctAnswers": [1, 2],
+              "explanation": "Le Parlement vote la loi, le gouvernement l’applique et les juges la font respecter dans les litiges : aucun pouvoir ne doit concentrer toutes les fonctions.",
+              "id": "q1",
+              "options": [
+                "Le gouvernement peut révoquer librement un juge dont les décisions lui déplaisent.",
+                "Le Parlement vote les lois, tandis que le gouvernement conduit la politique et fait appliquer ces lois.",
+                "Les juges tranchent les litiges de façon indépendante du gouvernement.",
+                "Le président de la République juge lui-même toutes les affaires pénales importantes."
+              ],
+              "question": "Quelles affirmations illustrent la séparation des pouvoirs en France ?",
+              "type": "multiple_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Le pouvoir législatif appartient au Parlement : Assemblée nationale et Sénat adoptent la loi selon la procédure prévue par la Constitution.",
+              "id": "q2",
+              "options": [
+                "Le Parlement, c’est-à-dire l’Assemblée nationale et le Sénat",
+                "Le gouvernement seul, réuni autour du Premier ministre pour conduire la politique de la nation et faire appliquer chaque jour les lois votées au Parlement",
+                "Le président seul",
+                "Les préfets réunis"
+              ],
+              "question": "Qui vote la loi au niveau national ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "Dans un État de droit, les autorités agissent dans le cadre de règles supérieures et peuvent voir leurs actes contestés devant un juge.",
+              "id": "q3",
+              "options": [
+                "L’abstention électorale organisée",
+                "L’État de droit",
+                "La diplomatie culturelle",
+                "Le service public facultatif"
+              ],
+              "question": "Comment appelle-t-on le principe selon lequel l’État doit respecter le droit qu’il édicte lui-même ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "Un juge indépendant peut appliquer le droit sans pression du gouvernement ni des parties, ce qui protège les justiciables et les libertés.",
+              "id": "q4",
+              "options": [
+                "Pour que chaque juge puisse réécrire librement les lois votées par le Parlement selon ses préférences personnelles et ses opinions politiques du moment",
+                "Pour permettre au gouvernement de désigner à l’avance le verdict attendu dans les affaires sensibles qui intéressent directement l’administration ou",
+                "Pour que le juge applique le droit sans subir de pression du gouvernement ou des parties au procès",
+                "Pour dispenser les tribunaux de motiver leurs décisions et d’entendre les arguments présentés par la défense avant de prononcer une condamnation pénale"
+              ],
+              "question": "Pourquoi l’indépendance des juges est-elle essentielle ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "Une personne mise en cause est considérée comme innocente tant que sa culpabilité n’a pas été établie par une décision de justice régulière.",
+              "id": "q5",
+              "options": [
+                "Toute personne arrêtée est automatiquement déclarée coupable par la police avant même que les juges aient pu entendre les arguments de sa défense au tribunal",
+                "Un innocent ne peut jamais être jugé",
+                "Le juge choisit seul le verdict",
+                "Toute personne est présumée innocente tant que sa culpabilité n’a pas été légalement établie"
+              ],
+              "question": "Une personne mise en examen attend encore son procès devant les juges. Comment doit-elle être traitée selon le principe de présomption d’innocence ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "La question prioritaire de constitutionnalité est transmise au Conseil constitutionnel, qui statue sur la conformité de la disposition contestée.",
+              "id": "q6",
+              "options": [
+                "Le Conseil constitutionnel",
+                "La Cour de cassation dans tous les cas",
+                "Le conseil municipal de la commune",
+                "Le ministère de la Justice directement"
+              ],
+              "question": "Quelle institution peut être saisie lorsqu’une loi porterait atteinte à un droit constitutionnel, par une QPC ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "La justice judiciaire juge notamment les litiges entre personnes privées et les infractions pénales ; la justice administrative juge les litiges impliquant l’administration.",
+              "id": "q7",
+              "options": [
+                "La justice judiciaire dépend du maire, la justice administrative du préfet",
+                "La première juge les litiges entre particuliers et les infractions pénales ; la seconde juge les litiges avec l’administration",
+                "Il n’existe en France qu’une seule juridiction compétente pour tous les litiges, sans distinction entre personnes privées et administrations publiques",
+                "La justice administrative ne peut jamais condamner une administration à indemniser un particulier lésé par une décision illégale prise contre lui"
+              ],
+              "question": "Quelle est la différence entre justice judiciaire et justice administrative ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "Presser un magistrat au sujet d’une affaire en cours menace l’indépendance de la justice, sans laquelle le procès équitable n’est pas garanti.",
+              "id": "q8",
+              "options": [
+                "La gratuité complète de tous les services publics pour tous les usagers, sans aucune distinction selon les revenus ou la situation particulière de chacun",
+                "La continuité territoriale de l’État",
+                "L’indépendance de la justice vis-à-vis du pouvoir exécutif",
+                "L’égalité des circonscriptions électorales"
+              ],
+              "question": "Un ministre critique publiquement un juge précisément parce qu’une décision rendue par ce tribunal déplaît au gouvernement. Quel principe est menacé ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "Il peut saisir le tribunal administratif compétent pour demander l’annulation de la décision et, le cas échéant, une réparation du préjudice subi.",
+              "id": "q9",
+              "options": [
+                "S’adresser directement au président pour qu’il annule la décision sans aucun contrôle du juge",
+                "Refuser durablement de payer tout impôt jusqu’à ce que l’administration retire spontanément la décision contestée et présente des excuses publiques",
+                "Organiser une manifestation interdite devant le tribunal chaque semaine afin de contraindre les magistrats à prononcer le jugement exact souhaité",
+                "Saisir le juge administratif pour demander l’annulation de la décision contestée"
+              ],
+              "question": "Dans un État de droit, que peut faire un citoyen qui conteste une décision administrative illégale ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Motiver une décision permet au destinataire de comprendre les raisons du refus et de contester utilement la décision devant le juge compétent.",
+              "id": "q10",
+              "options": [
+                "Elle permet de comprendre la décision et de la contester utilement devant un juge",
+                "Elle dispense l’administration de justifier sa décision auprès du demandeur et rend impossible toute contestation utile devant le juge administratif compétent",
+                "Elle rend la décision définitive",
+                "Elle supprime tout recours possible"
+              ],
+              "question": "Une administration doit motiver un refus d’autorisation opposé à une association. Pourquoi cette obligation est-elle importante ?",
+              "type": "single_choice"
+            }
+          ],
+          "title": "Séparation des pouvoirs et État de droit"
+        },
+        {
+          "id": "q06",
+          "questions": [
+            {
+              "correctAnswers": [0, 1],
+              "explanation": "Des élections libres et régulières, le pluralisme, la protection des libertés et un gouvernement limité par le droit caractérisent la démocratie représentative.",
+              "id": "q1",
+              "options": [
+                "Des élections libres et régulières permettent de choisir les gouvernants.",
+                "Les libertés fondamentales et un État de droit encadrent l’exercice du pouvoir.",
+                "Le chef de l’État est choisi uniquement par héritage familial.",
+                "Les opposants politiques sont interdits de présenter des candidats."
+              ],
+              "question": "Quelles caractéristiques définissent une démocratie représentative ?",
+              "type": "multiple_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "Le pouvoir y est concentré et peu limité : l’opposition et les libertés sont restreintes, même si des élections peuvent subsister sans réelle liberté de choix.",
+              "id": "q2",
+              "options": [
+                "Le pouvoir est partagé entre plusieurs institutions indépendantes qui se contrôlent mutuellement et empêchent toute concentration durable des décisions",
+                "Le pouvoir est concentré, l’opposition est limitée et les libertés sont restreintes",
+                "Les juges sont indépendants",
+                "La presse est entièrement libre"
+              ],
+              "question": "Dans un régime autoritaire, comment le pouvoir est-il généralement exercé ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "Le suffrage est universel lorsque tous les citoyens remplissant les conditions légales peuvent participer à l’élection, sans distinction de fortune ni de naissance.",
+              "id": "q3",
+              "options": [
+                "Tous les habitants votent dès seize ans aux élections nationales, y compris ceux qui n’ont pas encore atteint l’âge légal fixé par la Constitution pour voter",
+                "Seuls les chefs de famille votent",
+                "Tous les citoyens concernés peuvent voter selon des règles égales",
+                "Le vote est réservé aux personnes les plus riches"
+              ],
+              "question": "Que signifie « suffrage universel » ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "Sans libertés d’expression, pluralisme des candidatures et comptage sincère, le scrutin peut servir à légitimer un pouvoir déjà en place.",
+              "id": "q4",
+              "options": [
+                "Parce que les élections sont toujours interdites dans les régimes démocratiques modernes dès lors que les citoyens disposent déjà d’un parlement élu au",
+                "Parce que le nombre d’électeurs inscrits sur les listes électorales suffit à lui seul à garantir la liberté complète des débats publics pendant toute",
+                "Parce qu’un scrutin à candidat unique peut être considéré comme parfaitement libre dès lors que les autorités organisatrices annoncent officiellement un taux",
+                "Parce qu’elle exige aussi des libertés, le pluralisme et un choix réel entre des candidats concurrents"
+              ],
+              "question": "Pourquoi une élection n’est-elle pas automatiquement démocratique ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Lorsqu’une personne ou une oligarchie gouverne sans contre-pouvoir effectif et sans élections libres, on parle de dictature.",
+              "id": "q5",
+              "options": [
+                "Une dictature",
+                "Une démocratie parlementaire stable",
+                "Une république fédérale décentralisée",
+                "Une monarchie constitutionnelle encadrée"
+              ],
+              "question": "Comment appelle-t-on un régime où un seul homme ou un petit groupe concentre l’essentiel du pouvoir sans contrôle réel ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "Des médias libres informent les citoyens, débattent des décisions publiques et contrôlent les gouvernants, ce qui rend le choix électoral plus éclairé.",
+              "id": "q6",
+              "options": [
+                "Elle permet au gouvernement de censurer les journaux critiques et d’empêcher la diffusion des informations qui pourraient gêner son action quotidienne",
+                "Elle informe les citoyens et permet le contrôle critique des gouvernants",
+                "Elle remplace les élections nationales",
+                "Elle choisit les ministres en poste"
+              ],
+              "question": "Sans journaux indépendants pouvant enquêter sur les décisions du gouvernement, quel mécanisme démocratique s’affaiblit le plus directement ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "Le pluralisme signifie que plusieurs partis, opinions et médias peuvent exister, débattre et concourir pour convaincre les électeurs sans être interdits arbitrairement.",
+              "id": "q7",
+              "options": [
+                "L’obligation pour tous les citoyens d’adhérer au même parti officiel pendant toute la campagne électorale afin de garantir une unité parfaite du pays entier",
+                "La présence d’un candidat unique officiel",
+                "La coexistence de plusieurs partis et opinions pouvant débattre et concourir librement",
+                "L’interdiction de toute opposition politique"
+              ],
+              "question": "Plusieurs partis et journaux d’opinions différentes peuvent débattre librement avant une élection sans être interdits. De quel principe démocratique s’agit-il ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "Réprimer la presse et l’opposition en concentrant le pouvoir sans contrôle caractérise un régime autoritaire, éloigné des principes démocratiques.",
+              "id": "q8",
+              "options": [
+                "Une démocratie représentative respectueuse de l’État de droit et des libertés publiques garanties par la Constitution à l’ensemble des citoyens du pays concerné",
+                "Une fédération décentralisée où chaque État membre choisit librement son régime politique, ses institutions judiciaires et ses règles électorales propres",
+                "Une monarchie constitutionnelle où le parlement élu contrôle le gouvernement, où les juges statuent indépendamment et où la presse publie librement",
+                "Un régime autoritaire qui concentre le pouvoir et limite les libertés"
+              ],
+              "question": "Un gouvernement interdit les journaux critiques et emprisonne ses opposants. De quel type de régime s’agit-il le plus vraisemblablement ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "La démocratie repose sur le consentement des gouvernés exprimé par des élections libres et sur des contre-pouvoirs ; la dictature impose un pouvoir sans ce consentement réel.",
+              "id": "q9",
+              "options": [
+                "La démocratie repose sur des élections libres et des contre-pouvoirs ; la dictature impose le pouvoir sans consentement réel",
+                "La taille du pays concerné, car un grand territoire serait nécessairement démocratique alors qu’un petit État ne pourrait jamais organiser des élections libres",
+                "La richesse du pays",
+                "La langue parlée"
+              ],
+              "question": "Quelle différence permet de distinguer démocratie et dictature ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "En répartissant les fonctions entre législatif, exécutif et judiciaire, elle empêche qu’une seule autorité fasse la loi, l’applique et juge sans contrôle.",
+              "id": "q10",
+              "options": [
+                "Parce qu’elle supprime le besoin de tout contrôle entre institutions et permet à une seule autorité de concentrer durablement l’ensemble des décisions publiques",
+                "En empêchant qu’une seule autorité fasse la loi, l’applique et juge sans contrôle",
+                "Parce qu’elle interdit les élections",
+                "Parce qu’elle concentre tous les pouvoirs"
+              ],
+              "question": "Pourquoi la séparation des pouvoirs protège-t-elle la démocratie ?",
+              "type": "single_choice"
+            }
+          ],
+          "title": "Démocraties et régimes autoritaires : les principes"
+        },
+        {
+          "id": "q07",
+          "questions": [
+            {
+              "correctAnswers": [0, 2],
+              "explanation": "Un texte est examiné par les deux assemblées, adopté en termes identiques, puis promulgué par le président avant sa publication.",
+              "id": "q1",
+              "options": [
+                "Le texte est discuté et voté par l’Assemblée nationale puis par le Sénat.",
+                "Le président rédige seul la loi et la fait appliquer le lendemain sans vote du Parlement.",
+                "Après adoption, le président promulgue la loi, qui est ensuite publiée au Journal officiel.",
+                "Les préfets votent les lois de la République dans une assemblée réunissant tous les départements."
+              ],
+              "question": "Quelles étapes décrivent correctement l’adoption d’une loi en France ?",
+              "type": "multiple_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "Le projet de loi est déposé par le gouvernement, tandis que la proposition de loi est déposée par un ou plusieurs parlementaires.",
+              "id": "q2",
+              "options": [
+                "Le projet est voté par les maires réunis en assemblée nationale des communes, tandis que la proposition serait réservée aux seuls conseillers départementaux",
+                "La proposition est votée par les préfets",
+                "Le projet vient du gouvernement ; la proposition vient de parlementaires",
+                "Tous deux viennent du président"
+              ],
+              "question": "Un texte préparé par le gouvernement est déposé au Parlement, tandis qu’un autre texte est déposé par des députés. Comment distingue-t-on ces deux textes ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "Le texte fait des allers-retours entre l’Assemblée nationale et le Sénat jusqu’à ce que les deux assemblées l’adoptent dans les mêmes termes.",
+              "id": "q3",
+              "options": [
+                "Le transport des députés entre Paris et leur circonscription le week-end",
+                "La rotation des ministres au sein du gouvernement pendant une crise politique durable",
+                "L’échange de courriers entre la préfecture et les services municipaux au sujet d’une demande d’autorisation locale",
+                "Les allers-retours d’un texte entre les deux assemblées jusqu’à son adoption en termes identiques"
+              ],
+              "question": "Que désigne l’expression « navette parlementaire » ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "La loi promulguée est publiée au Journal officiel ; elle entre alors en vigueur, en principe le lendemain de sa publication sauf disposition contraire.",
+              "id": "q4",
+              "options": [
+                "Après sa publication au Journal officiel, selon la date d’entrée en vigueur prévue par le texte",
+                "Dès que le président l’annonce solennellement à la télévision lors d’une allocution officielle retransmise dans tous les foyers du pays entier le soir même",
+                "Dès le vote des députés",
+                "Seulement cinq ans après"
+              ],
+              "question": "Après son vote, quand une loi devient-elle applicable ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "Un décret, pris en Conseil des ministres ou signé par le Premier ministre selon le cas, précise les modalités d’application prévues par la loi.",
+              "id": "q5",
+              "options": [
+                "Un arrêté municipal organisant la circulation dans les rues de la commune",
+                "Un décret d’application",
+                "Une circulaire de presse",
+                "Une décision du conseil municipal"
+              ],
+              "question": "Quel texte permet au gouvernement de préciser les conditions d’application d’une loi ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "La loi pose des principes généraux ; les décrets précisent les seuils, délais et procédures pour que les administrations puissent l’appliquer concrètement.",
+              "id": "q6",
+              "options": [
+                "Parce que le Parlement interdit désormais au gouvernement de préciser les conditions concrètes d’application des principes généraux qu’il a lui-même votés",
+                "Parce que les ministres refusent",
+                "Parce que les décrets précisent les modalités concrètes prévues par les principes généraux posés par la loi",
+                "Parce que les juges rédigent"
+              ],
+              "question": "Pourquoi une loi a-t-elle souvent besoin de décrets d’application ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "Ministères, préfets et services locaux instruisent les dossiers, délivrent les autorisations et contrôlent le respect des règles sur le terrain.",
+              "id": "q7",
+              "options": [
+                "Elle vote les lois nationales à la place des députés réunis en séance au Palais Bourbon, après avoir débattu de chaque article du texte proposé au pays entier",
+                "Elle juge les affaires pénales",
+                "Elle élit le président",
+                "Elle traduit les règles générales en décisions et services concrets pour les usagers sur le terrain"
+              ],
+              "question": "Quel rôle joue l’administration dans l’application d’une loi ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Sans précision sur les compétences, les délais et les moyens, les acteurs locaux peuvent appliquer la règle de façon inégale ou tardive.",
+              "id": "q8",
+              "options": [
+                "Les acteurs locaux ne savent pas précisément qui doit appliquer la règle, avec quels moyens et dans quels délais",
+                "La loi devient automatiquement inapplicable dans toutes les communes, car aucun acteur local ne pourrait jamais connaître son contenu exact",
+                "Le Parlement doit voter",
+                "Les élèves sont dispensés"
+              ],
+              "question": "Une loi impose une nouvelle obligation aux écoles, mais aucun texte ne précise qui doit la financer. Quel problème survient ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "La loi, votée par le Parlement, fixe les règles principales ; le décret, pris par le gouvernement, en organise l’application dans le respect de la loi.",
+              "id": "q9",
+              "options": [
+                "Le décret est voté par le Sénat réuni en séance plénière, tandis que la loi serait simplement signée par le préfet du département concerné après publication",
+                "La loi fixe les règles principales votées par le Parlement ; le décret organise leur application",
+                "La loi est signée par le préfet",
+                "Le décret remplace la Constitution"
+              ],
+              "question": "Quelle différence existe-t-il entre une loi et un décret ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "Comprendre les textes applicables puis demander une explication écrite à l’administration avant de saisir éventuellement le juge compétent.",
+              "id": "q10",
+              "options": [
+                "Attendre silencieusement pendant plusieurs mois que l’administration revienne spontanément sur sa décision",
+                "Organiser un scrutin dans la commune",
+                "Lire les textes applicables, demander une explication écrite à l’administration, puis saisir le juge si le refus persiste",
+                "Écrire au président de la République"
+              ],
+              "question": "Une association demande pourquoi son dossier a été refusé alors qu’une circulaire semble lui donner raison. Quelle démarche est la plus utile en premier lieu ?",
+              "type": "single_choice"
+            }
+          ],
+          "title": "Fabriquer et appliquer une loi"
+        },
+        {
+          "id": "q08",
+          "questions": [
+            {
+              "correctAnswers": [1, 3],
+              "explanation": "La mairie prend des décisions de proximité, le préfet représente l’État et les services publics répondent à des besoins collectifs.",
+              "id": "q1",
+              "options": [
+                "Le maire peut annuler une loi nationale trop ancienne dans sa commune.",
+                "Le maire et le conseil municipal décident de nombreuses affaires de la vie quotidienne locale.",
+                "Le préfet est élu au suffrage universel direct par les habitants du département.",
+                "Le préfet représente l’État dans le département et coordonne ses services déconcentrés."
+              ],
+              "question": "Quelles affirmations sur le pouvoir local sont exactes ?",
+              "type": "multiple_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "Les communes sont responsables des écoles maternelles et élémentaires publiques : bâtiments, personnel non enseignant et fonctionnement matériel.",
+              "id": "q2",
+              "options": [
+                "La région, car elle finance tous les établissements scolaires depuis la maternelle jusqu’au lycée sans distinction selon le niveau enseigné aux élèves concernés",
+                "Le département, car il entretient l’ensemble des classes maternelles et primaires situées dans les bourgs et les villages de son territoire comme il le fait",
+                "L’État en totalité, car il recrute les enseignants et assure seul le paiement des factures d’eau",
+                "La commune, responsable des écoles maternelles et élémentaires"
+              ],
+              "question": "Un enfant est inscrit à l’école maternelle de sa commune. Quelle collectivité finance principalement le fonctionnement de cette école ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Un arrêté municipal peut réglementer temporairement l’usage de l’espace public afin d’assurer sécurité, circulation et tranquillité des habitants.",
+              "id": "q3",
+              "options": [
+                "Un arrêté municipal",
+                "Un traité international",
+                "Une proposition de loi",
+                "Une question prioritaire de constitutionnalité"
+              ],
+              "question": "Comment appelle-t-on la décision par laquelle une mairie autorise l’occupation du trottoir par la terrasse d’un café ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "En regroupant plusieurs démarches au plus près des habitants, ces guichets facilitent l’accès aux services publics dans les territoires moins bien desservis.",
+              "id": "q4",
+              "options": [
+                "À remplacer toutes les mairies du pays par un seul guichet national accessible uniquement par internet aux usagers déjà très familiers des démarches",
+                "À regrouper plusieurs démarches administratives au plus près des habitants",
+                "À élire les conseillers municipaux",
+                "À juger les litiges locaux"
+              ],
+              "question": "À quoi sert un guichet de services publics comme France Services ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "Le maire doit assurer l’ordre, la sécurité et la salubrité publics sur le territoire communal, dans le respect des lois et des libertés.",
+              "id": "q5",
+              "options": [
+                "Pour commander directement les forces armées stationnées dans sa commune et décider seul de l’engagement de soldats lors des opérations militaires extérieures",
+                "Pour fixer les peines de prison",
+                "Pour assurer l’ordre, la sécurité et la salubrité publics dans sa commune",
+                "Pour déclarer la guerre"
+              ],
+              "question": "Pourquoi le maire dispose-t-il de pouvoirs de police municipale ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "Le représentant de l’État contrôle a posteriori la légalité : il peut inviter la collectivité à retirer l’acte ou le déférer au juge administratif.",
+              "id": "q6",
+              "options": [
+                "Il annule lui-même définitivement toute décision municipale contestée, sans jamais saisir le juge administratif ni laisser le conseil élu expliquer",
+                "Il emprisonne le maire",
+                "Il dissout le conseil",
+                "Il peut demander le retrait de l’acte ou le déférer au juge administratif compétent"
+              ],
+              "question": "Que fait un préfet lorsqu’un acte d’une commune lui semble illégal ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "École, hôpital public ou transport subventionné relèvent du service public, organisé pour satisfaire un besoin d’intérêt général.",
+              "id": "q7",
+              "options": [
+                "Un service public",
+                "Une entreprise privée lucrative organisée",
+                "Un club sportif réservé aux adhérents payants",
+                "Une association familiale sans aucun financement public ni règle d’accès commune aux usagers du territoire concerné"
+              ],
+              "question": "Comment appelle-t-on un service financé collectivement et ouvert selon des règles communes à tous les usagers ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "Les mairies équipées recueillent les demandes de titres d’identité pour le compte de l’État, qui délivre ensuite le document officiel.",
+              "id": "q8",
+              "options": [
+                "La préfecture seule, située dans la capitale du département, où chaque habitant devrait se rendre personnellement pour déposer sa demande de carte d’identité",
+                "La mairie équipée pour recueillir les demandes de titres d’identité",
+                "Le conseil départemental",
+                "Le bureau de poste le plus proche"
+              ],
+              "question": "Une famille doit refaire une carte d’identité. Quelle administration l’accueille le plus souvent pour déposer la demande ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "Continuité du service, égalité de traitement des usagers et adaptation aux besoins nouveaux sont les principes traditionnels du service public.",
+              "id": "q9",
+              "options": [
+                "La rentabilité maximale pour l’administration, qui sélectionnerait ses usagers selon leur solvabilité et interromprait les services jugés insuffisamment",
+                "La sélection des usagers",
+                "La continuité, l’égalité de traitement et l’adaptation aux besoins des usagers",
+                "L’interruption sans préavis"
+              ],
+              "question": "Quels principes classiques encadrent le fonctionnement d’un service public ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "Rendre les délibérations publiques permet aux habitants de suivre les décisions, de comprendre les choix et de contrôler leurs élus entre les élections.",
+              "id": "q10",
+              "options": [
+                "La suppression du vote des habitants aux prochaines élections municipales, puisque les décisions locales seraient désormais prises",
+                "La nomination des fonctionnaires",
+                "La gratuité des services",
+                "La transparence des décisions locales et le contrôle des élus par les habitants entre les scrutins"
+              ],
+              "question": "Dans une petite commune, la mairie affiche la date du conseil municipal et invite les habitants à venir y assister. Que garantit surtout cette publicité ?",
+              "type": "single_choice"
+            }
+          ],
+          "title": "Le pouvoir près de chez nous : mairie, préfet et services"
+        },
+        {
+          "id": "q09",
+          "questions": [
+            {
+              "correctAnswers": [2, 3],
+              "explanation": "Le titre, la légende, l’échelle et la source permettent d’interpréter une carte sans confondre la taille d’un territoire et le nombre de ses habitants.",
+              "id": "q1",
+              "options": [
+                "Une circonscription très étendue compte toujours plus d’électeurs qu’une circonscription petite.",
+                "La couleur la plus foncée désigne automatiquement la capitale du pays représenté sur la carte.",
+                "La légende explique ce que représentent les couleurs et les symboles utilisés sur la carte.",
+                "L’échelle indique le rapport entre les distances sur la carte et les distances réelles au sol."
+              ],
+              "question": "Quelles affirmations aident à lire correctement une carte électorale ou institutionnelle ?",
+              "type": "multiple_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Chaque circonscription élit en principe un député : les limites regroupent des populations comparables, même si leur superficie varie selon la densité de population.",
+              "id": "q2",
+              "options": [
+                "Le territoire d’où est élu un député au scrutin législatif",
+                "Une commune ayant fusionné avec toutes ses voisines pour former un département entier administré uniquement par un préfet représentant l’État central dans",
+                "Une zone industrielle délimitée par les services fiscaux afin d’y appliquer un taux d’imposition réduit aux entreprises installées durablement",
+                "Un bassin de recrutement scolaire regroupant plusieurs collèges et lycées publics dont les élèves sont ensuite répartis chaque année par les inspecteurs"
+              ],
+              "question": "Sur une carte des circonscriptions législatives, que représente chaque zone délimitée ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "La flèche du nord oriente la lecture de la carte et permet de situer les lieux les uns par rapport aux autres sans inverser les directions.",
+              "id": "q3",
+              "options": [
+                "La légende des couleurs",
+                "La flèche du nord",
+                "L’échelle graphique",
+                "Le titre de la carte"
+              ],
+              "question": "Comment appelle-t-on le symbole cartographique qui indique l’orientation, généralement le nord ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "Des symboles différents et expliqués dans la légende permettent de distinguer des catégories de lieux sans confondre leur fonction administrative.",
+              "id": "q4",
+              "options": [
+                "À indiquer la superficie exacte de chaque commune représentée sur la carte, en remplaçant les limites administratives par des zones proportionnelles",
+                "À montrer la population",
+                "À distinguer visuellement des catégories de lieux grâce à des symboles expliqués dans la légende",
+                "À remplacer l’échelle"
+              ],
+              "question": "Une carte montre les préfectures par des étoiles et les sous-préfectures par des cercles. À quoi sert ce choix de symboles ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "Au 1/100 000, un centimètre sur la carte représente cent mille centimètres au sol, soit un kilomètre réel.",
+              "id": "q5",
+              "options": [
+                "1 cm vaut 100 km au sol, ce qui correspondrait à une échelle de un millionième utilisée pour les cartes murales destinées à représenter un continent entier",
+                "1 km vaut 1 cm seulement",
+                "L’échelle donne le nombre d’habitants",
+                "1 cm sur la carte vaut 1 km sur le terrain"
+              ],
+              "question": "Que permet de calculer une échelle graphique au 1/100 000 ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Le découpage cherche des populations électorales comparables : une zone peu dense occupe donc plus d’espace qu’une zone urbaine très dense.",
+              "id": "q6",
+              "options": [
+                "Parce qu’elles regroupent des populations comparables malgré des densités d’habitants très différentes",
+                "Parce que la carte est toujours dessinée à une échelle unique qui imposerait la même superficie réelle à toutes les circonscriptions électorales du pays",
+                "Parce que Paris est plus peuplé que toutes les autres villes",
+                "Parce que les députés choisissent eux-mêmes la superficie de leur circonscription"
+              ],
+              "question": "Pourquoi deux circonscriptions voisines peuvent-elles avoir des superficies très différentes ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "Toute projection transforme la sphère terrestre en surface plane : elle conserve certaines propriétés, comme les distances ou les surfaces, mais pas toutes à la fois.",
+              "id": "q7",
+              "options": [
+                "La carte est volontairement fausse dans toutes ses informations, car les géographes ne pourraient jamais représenter fidèlement la forme sphérique de la Terre",
+                "La sphère terrestre est représentée sur un plan, avec des déformations inévitables selon le choix de la projection",
+                "Les frontières ont été déplacées",
+                "L’échelle est devenue inutile"
+              ],
+              "question": "Que signifie une carte en projection qui déforme légèrement les surfaces ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "La concentration des sièges nationaux à Paris traduit le poids historique de la capitale, sans signifier que toutes les décisions sont prises uniquement dans cette ville.",
+              "id": "q8",
+              "options": [
+                "Toutes les lois sont votées uniquement à Paris par les seuls habitants de la capitale, qui disposeraient ainsi d’un poids électoral supérieur à celui de tous",
+                "Les régions n’existent plus",
+                "Paris concentre les sièges des principales institutions nationales, héritées d’une longue histoire politique et administrative",
+                "Les communes sont supprimées"
+              ],
+              "question": "Sur une carte des sièges d’institutions, Paris concentre de nombreux symboles. Quelle conclusion prudente peut-on en tirer ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "Une teinte peut représenter un taux, un nombre ou une densité : seule la légende et le titre indiquent la variable réellement cartographiée.",
+              "id": "q9",
+              "options": [
+                "La taille de la région représentée en rouge foncé sur la carte, car une zone plus étendue compterait toujours davantage d’habitants qu’une zone urbaine très",
+                "La couleur du fond",
+                "La position de la capitale",
+                "La légende et le titre, car la couleur peut représenter un taux, un nombre ou une densité différente"
+              ],
+              "question": "Que faut-il vérifier avant de conclure qu’une région en rouge foncé sur une carte est « la plus peuplée » ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Les inscrits sont les électeurs possibles, les exprimés les suffrages valablement comptés : confondre les deux fausse les taux de participation et de score des candidats.",
+              "id": "q10",
+              "options": [
+                "Parce que les inscrits et les suffrages exprimés ne désignent pas le même ensemble d’électeurs ni le même dénominateur de calcul",
+                "Parce que la carte change de couleur selon l’humeur du cartographe qui l’a dessinée pour illustrer un manuel scolaire de géographie destiné aux élèves",
+                "Parce que les couleurs mentent",
+                "Parce que le nord est perdu"
+              ],
+              "question": "Une carte des résultats électoraux distingue « inscrits » et « exprimés ». Pourquoi cette précision compte-t-elle ?",
+              "type": "single_choice"
+            }
+          ],
+          "title": "Lire une carte des institutions et des circonscriptions"
+        },
+        {
+          "id": "q10",
+          "questions": [
+            {
+              "correctAnswers": [1, 2],
+              "explanation": "Il faut distinguer inscrits, votants et exprimés, et rapporter chaque pourcentage au total explicité dans le tableau ou le graphique.",
+              "id": "q1",
+              "options": [
+                "Une participation de 40 % signifie toujours que 40 % des habitants du pays ont voté.",
+                "Il faut identifier le dénominateur de chaque pourcentage avant de comparer deux scrutins.",
+                "Les bulletins blancs et nuls ne sont pas comptés comme des suffrages exprimés.",
+                "Le candidat arrivé en tête au premier tour est automatiquement élu président."
+              ],
+              "question": "Quelles précautions permettent d’interpréter un tableau de participation électorale ?",
+              "type": "multiple_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "480 votants sur 800 inscrits donnent 480 ÷ 800 = 0,60, soit 60 % de participation.",
+              "id": "q2",
+              "options": [
+                "La participation serait de 40 %, car on aurait calculé par erreur le taux d’abstention en retirant les votants du total des électeurs inscrits sur les listes",
+                "60 %",
+                "La participation serait de 80 %, si l’on comparait les votants non pas aux inscrits mais à un nombre fictif de six cents électeurs présents dans la salle",
+                "La participation serait de 48 %, en confondant le nombre brut de votants exprimé en centaines de personnes avec un pourcentage directement calculable"
+              ],
+              "question": "Dans une commune fictive, 800 électeurs sont inscrits et 480 votent. Quel est le taux de participation ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "Les exprimés valent 480 − 30 = 450 ; le candidat obtient donc 240 ÷ 450, soit environ 53,3 % des suffrages exprimés.",
+              "id": "q3",
+              "options": [
+                "Exactement 50 % des suffrages exprimés, car le calcul ne doit jamais tenir compte des bulletins blancs ou nuls déposés dans l’urne par les électeurs présents",
+                "Environ 30 % des inscrits, car le score d’un candidat se calcule toujours en divisant ses voix par le nombre total d’électeurs inscrits sur les listes",
+                "Environ 53 % des suffrages exprimés",
+                "Environ 53 % des inscrits, alors que le candidat n’a en réalité recueilli que deux cent quarante voix sur huit cents électeurs inscrits sur les listes"
+              ],
+              "question": "Dans la même commune fictive, un candidat obtient 240 voix sur 480 votants, dont 30 bulletins blancs ou nuls. Quel est son score en suffrages exprimés ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "L’abstention désigne les inscrits qui ne participent pas au vote ; son taux se calcule en rapportant les non-votants au total des inscrits.",
+              "id": "q4",
+              "options": [
+                "Le quorum obligatoire",
+                "Le suffrage censitaire",
+                "La majorité relative",
+                "L’abstention"
+              ],
+              "question": "Comment appelle-t-on la part des électeurs inscrits qui ne votent pas lors d’un scrutin ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Sans données supplémentaires, on peut seulement constater l’écart : il faudrait comparer les inscriptions, les campagnes et des enquêtes pour expliquer ce recul.",
+              "id": "q5",
+              "options": [
+                "On constate un écart à expliquer, mais le graphique seul ne suffit pas à en établir la cause",
+                "La jeunesse refuse désormais toute participation politique sous toutes ses formes, alors même que les enquêtes citées dans l’exercice indiquent un intérêt",
+                "Les jeunes sont interdits de vote",
+                "Le scrutin est automatiquement annulé"
+              ],
+              "question": "Un graphique montre que la participation recule chez les jeunes électeurs entre deux élections. Quelle interprétation prudent est possible ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "Dans un scrutin majoritaire à deux tours, dépasser la moitié des suffrages exprimés au premier tour permet d’être élu immédiatement, sans second tour.",
+              "id": "q6",
+              "options": [
+                "Il faut atteindre la moitié des électeurs inscrits sur les listes de la circonscription, et non la moitié des suffrages réellement exprimés par les votants",
+                "Dépasser la moitié des voix exprimées permet souvent d’être élu dès le premier tour",
+                "Le candidat obtient un siège",
+                "Les perdants sont éliminés"
+              ],
+              "question": "Que signifie le seuil de 50 % des suffrages exprimés au premier tour d’une élection majoritaire ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "Une moyenne nationale masque les écarts locaux : agréger des communes aux populations très différentes exige de pondérer par le nombre d’électeurs concernés.",
+              "id": "q7",
+              "options": [
+                "Les communes votent toujours exactement comme la moyenne nationale, car les résultats locaux ne présenteraient jamais aucun écart significatif avec",
+                "Le total national est faux",
+                "Une moyenne nationale peut masquer de forts écarts entre communes, surtout lorsque leurs populations sont très différentes",
+                "Les résultats locaux sont illisibles"
+              ],
+              "question": "Pourquoi les résultats par commune et les résultats nationaux ne se lisent-ils pas de la même façon ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "L’intérêt déclaré et le comportement électoral ne se recouvrent pas entièrement : l’inscription, la mobilité ou le sentiment d’efficacité peuvent expliquer une partie de l’écart.",
+              "id": "q8",
+              "options": [
+                "Les jeunes ne s’intéressent pas du tout à la politique locale, alors que l’enquête fictive indiquée dans la question montre au contraire un intérêt déclaré",
+                "Les municipales sont interdites",
+                "Les sondages sont illégaux",
+                "L’intérêt déclaré pour la politique ne suffit pas à garantir la participation électorale effective de ces jeunes habitants"
+              ],
+              "question": "Dans une enquête fictive, 70 % des personnes âgées de 18 à 24 ans déclarent s’intéresser à la politique, mais seulement 35 % votent aux municipales. Qu’en déduit-on ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Selon le mode de scrutin, le nombre de sièges peut ne pas refléter les parts de voix : lier sièges et suffrages exige de connaître la règle de répartition utilisée.",
+              "id": "q9",
+              "options": [
+                "Parce que le mode de scrutin peut donner plus ou moins de sièges qu’une simple proportion des voix obtenues par chaque liste ou candidat",
+                "Parce que les chiffres sont tous faux dès qu’ils concernent les résultats d’un scrutin, et qu’aucun tableau statistique ne pourrait jamais décrire",
+                "Parce que les élus ne comptent pas",
+                "Parce que les voix disparaissent"
+              ],
+              "question": "Un tableau donne le nombre d’élus de chaque parti sans indiquer les voix obtenues. Pourquoi reste-t-il incomplet pour juger la représentativité du scrutin ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "Passer de 75 % à 55 % correspond à une baisse de 20 points de pourcentage, ce qui n’est pas la même chose qu’une baisse relative de 20 %.",
+              "id": "q10",
+              "options": [
+                "La participation a baissé de vingt pour cent exactement par rapport à son niveau initial de soixante-quinze pour cent des électeurs inscrits",
+                "La participation a baissé de 20 points de pourcentage entre les deux dates représentées sur ce graphique fictif",
+                "La participation a augmenté de vingt points parce que le graphique fictif serait nécessairement lu de droite à gauche par les lecteurs pressés qui confondent",
+                "La participation a été divisée par deux en vingt ans, alors que la baisse observée entre soixante-quinze et cinquante-cinq pour cent correspond en réalité"
+              ],
+              "question": "À partir d’un graphique fictif où la participation passe de 75 % à 55 % en vingt ans, quelle phrase de synthèse est correcte ?",
+              "type": "single_choice"
+            }
+          ],
+          "title": "Lire des données électorales et institutionnelles"
+        }
+      ],
+      "title": "Qui décide"
+    },
+    {
+      "id": "u2",
+      "order": 2,
+      "quizzes": [
+        {
+          "id": "q01",
+          "questions": [
+            {
+              "correctAnswers": [0, 1],
+              "explanation": "Des indicateurs comme le revenu médian, les écarts entre déciles et le seuil de pauvreté relative décrivent la dispersion des revenus, pas seulement leur moyenne.",
+              "id": "q1",
+              "options": [
+                "Le revenu médian partage la population en deux moitiés aux revenus égaux ou inférieurs et supérieurs.",
+                "Comparer les 10 % les plus riches aux 10 % les plus pauvres donne un rapport d’inégalité utile.",
+                "Si le revenu moyen augmente, les inégalités diminuent nécessairement.",
+                "Le revenu du ménage le plus riche suffit à décrire l’ensemble des inégalités."
+              ],
+              "question": "Quelles affirmations permettent de mesurer correctement des inégalités de revenus ?",
+              "type": "multiple_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "La moitié de la population dispose d’un revenu inférieur ou égal à la médiane, l’autre moitié d’un revenu supérieur ou égal à cette valeur centrale.",
+              "id": "q2",
+              "options": [
+                "C’est la moyenne arithmétique de tous les revenus de la population, calculée en additionnant l’ensemble des salaires puis en divisant le total obtenu",
+                "C’est le salaire du plus riche",
+                "La moitié des personnes gagne moins et l’autre moitié gagne plus que cette valeur centrale",
+                "C’est le salaire minimum légal"
+              ],
+              "question": "Que signifie concrètement le « revenu médian » dans une population ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "Quelques revenus extrêmement élevés tirent la moyenne vers le haut sans représenter la situation du milieu de la population, alors que la médiane y reste insensible.",
+              "id": "q3",
+              "options": [
+                "Parce que la médiane est toujours plus élevée que la moyenne dans tous les pays, quelle que soit la répartition réelle des revenus entre les habitants",
+                "Parce que la moyenne est interdite en statistique",
+                "Parce que les revenus extrêmes perturbent",
+                "Parce que quelques très hauts revenus tirent la moyenne vers le haut sans décrire la situation du milieu de la population"
+              ],
+              "question": "Pourquoi les statisticiens préfèrent-ils souvent la médiane à la moyenne pour décrire les revenus courants ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Avec dix valeurs, la médiane est la moyenne des cinquième et sixième valeurs : (18 + 20) ÷ 2 = 19 milliers d’euros.",
+              "id": "q4",
+              "options": [
+                "Environ 19 000 euros par an",
+                "Environ 28 200 euros, moyenne de la série",
+                "Exactement 18 000 euros, cinquième valeur seule",
+                "Exactement 100 000 euros, valeur maximale de la série"
+              ],
+              "question": "Dans une population fictive de dix personnes gagnant respectivement 10, 12, 14, 16, 18, 20, 22, 24, 26 et 100 (en milliers d’euros), quelle valeur approche le mieux la médiane ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "On divise le revenu seuil des 10 % les plus riches par celui des 10 % les plus pauvres pour mesurer l’écart entre les deux extrémités de la distribution.",
+              "id": "q5",
+              "options": [
+                "On additionne les deux seuils de revenu obtenus pour les 10 % les plus riches et pour les 10 % les plus pauvres",
+                "On divise le revenu des 10 % les plus riches par celui des 10 % les plus pauvres",
+                "On multiplie les deux populations",
+                "On soustrait les deux médianes"
+              ],
+              "question": "Comment calcule-ton le rapport interdécile D9/D1 ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "Proche de 0, l’indice indique une répartition presque parfaitement égale des revenus ; proche de 1, elle serait au contraire très concentrée.",
+              "id": "q6",
+              "options": [
+                "Une concentration maximale de tous les revenus entre les mains de quelques personnes, alors que l’immense majorité des habitants de la population étudiée ne",
+                "Une pauvreté généralisée",
+                "Une répartition des revenus presque parfaitement égale entre toutes les personnes de la population étudiée",
+                "Une absence totale de revenus"
+              ],
+              "question": "Que signifie un indice de Gini proche de 0 ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "L’Insee retient couramment 60 % du niveau de vie médian : en dessous, on parle de pauvreté monétaire relative, sans signifier une absence totale de ressources.",
+              "id": "q7",
+              "options": [
+                "50 % du salaire minimum mensuel en vigueur dans le pays, seuil fixe qui ne dépendrait jamais du niveau de vie général de l’ensemble de la population observée",
+                "Le revenu du premier décile",
+                "La moitié du revenu moyen",
+                "60 % du niveau de vie médian de la population"
+              ],
+              "question": "Comment définit-on souvent le seuil de pauvreté monétaire relative en France ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "60 % de 2 000 euros valent 1 200 euros : c’est le seuil mensuel fictif obtenu par le calcul proposé dans l’énoncé.",
+              "id": "q8",
+              "options": [
+                "1 200 euros par mois",
+                "800 euros par mois",
+                "2 000 euros par mois par personne ou par ménage selon les unités choisies dans le tableau fictif fourni aux élèves pour cet exercice de calcul simple de seuil",
+                "3 200 euros par mois si l’on ajoute par erreur le seuil médian complet au montant correspondant à soixante pour cent de ce même niveau de vie fictif"
+              ],
+              "question": "Si le niveau de vie médian fictif d’un pays vaut 2 000 euros par mois, quel seuil de pauvreté à 60 % en déduit-on ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "Un revenu moyen élevé peut coexister avec de fortes inégalités internes : médiane, pauvreté et répartition doivent être examinées en complément.",
+              "id": "q9",
+              "options": [
+                "Parce que les pays riches n’auraient aucun habitant pauvre sur leur territoire, alors même que les statistiques nationales montrent des situations",
+                "Parce qu’un revenu moyen élevé peut coexister avec de fortes inégalités internes entre groupes de population",
+                "Parce que la médiane est inutile",
+                "Parce que les monnaies comptent"
+              ],
+              "question": "Pourquoi comparer des revenus moyens entre pays peut-il être trompeur ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "L’augmentation est de 300 euros sur une base de 1 500 euros, soit 300 ÷ 1 500 = 20 %.",
+              "id": "q10",
+              "options": [
+                "Une hausse de 300 %",
+                "Une hausse de 3 % seulement",
+                "Une hausse de 20 % par rapport au niveau initial de 1 500 euros mensuels",
+                "Une baisse de 20 % du revenu médian fictif représenté sur le graphique fourni aux élèves pour cet exercice de lecture de données économiques simples"
+              ],
+              "question": "Dans un graphique fictif, le revenu mensuel médian passe de 1 500 à 1 800 euros. Quelle augmentation en pourcentage calcule-ton ?",
+              "type": "single_choice"
+            }
+          ],
+          "title": "Mesurer les inégalités de revenus"
+        },
+        {
+          "id": "q02",
+          "questions": [
+            {
+              "correctAnswers": [0, 2],
+              "explanation": "Le revenu est un flux périodique, le patrimoine un stock de biens accumulés et le pouvoir d’achat dépend aussi de l’évolution des prix.",
+              "id": "q1",
+              "options": [
+                "Le patrimoine désigne l’ensemble des biens possédés, nets des dettes éventuelles.",
+                "Le patrimoine se mesure uniquement par le salaire du mois en cours.",
+                "Le pouvoir d’achat dépend du revenu mais aussi de l’évolution des prix.",
+                "Si les salaires augmentent, le pouvoir d’achat augmente toujours dans les mêmes proportions."
+              ],
+              "question": "Quelles distinctions sont essentielles entre revenu, patrimoine et pouvoir d’achat ?",
+              "type": "multiple_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "Le brut comprend les cotisations sociales avant leur prélèvement ; le net est la somme effectivement versée au salarié après ces prélèvements obligatoires.",
+              "id": "q2",
+              "options": [
+                "Il n’y a aucune différence entre salaire brut et salaire net, car l’employeur verserait exactement la même somme au salarié avant et après le prélèvement",
+                "Le net est toujours plus élevé",
+                "Le brut est versé en espèces",
+                "Le brut inclut les cotisations sociales ; le net est le montant effectivement versé au salarié après prélèvements"
+              ],
+              "question": "Quelle différence existe-t-il entre un salaire brut et un salaire net ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Le pouvoir d’achat exprime la quantité de biens et de services qu’un revenu permet d’acheter, donc son évolution dépend à la fois des revenus et des prix.",
+              "id": "q3",
+              "options": [
+                "La quantité de biens et de services qu’un revenu permet effectivement d’acheter compte tenu des prix pratiqués",
+                "Le salaire le plus élevé du pays, versé au dirigeant de la plus grande entreprise nationale après le paiement de l’ensemble de ses impôts",
+                "Le montant total du patrimoine national",
+                "La somme des dettes des ménages français"
+              ],
+              "question": "Qu’est-ce que le pouvoir d’achat ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "Les prix progressant plus vite que les revenus, la même somme permet d’acheter moins de biens : le pouvoir d’achat recule d’environ 3 %.",
+              "id": "q4",
+              "options": [
+                "Il progresse de 5 % exactement, car la hausse des prix s’additionnerait toujours à la hausse des revenus pour augmenter mécaniquement la quantité de biens",
+                "Il recule d’environ 3 %, car les prix progressent plus vite que les revenus",
+                "Il reste exactement inchangé",
+                "Il augmente de 4 % exactement"
+              ],
+              "question": "Si les prix augmentent de 4 % et les revenus de 1 %, que devient approximativement le pouvoir d’achat ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "Logement, nombre de personnes à charge, dettes, patrimoine ou aides reçues modifient le niveau de vie réel malgré un revenu du travail identique.",
+              "id": "q5",
+              "options": [
+                "Parce que le salaire suffit toujours à couvrir l’ensemble des besoins d’un ménage, quels que soient le nombre de personnes à charge",
+                "Parce que les prix sont identiques",
+                "À cause du logement, de la taille du ménage, des dettes, du patrimoine et des aides éventuellement reçues",
+                "Parce que les aides sont interdites"
+              ],
+              "question": "Pourquoi deux ménages ayant le même revenu salarial peuvent-ils vivre très différemment ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "Les biens s’accumulent au fil de la vie et se transmettent par héritage, tandis que la plupart des revenus courants proviennent d’une activité professionnelle régulière.",
+              "id": "q6",
+              "options": [
+                "Parce que les salaires sont toujours parfaitement égaux entre tous les travailleurs du pays",
+                "Parce que les pauvres épargnent plus",
+                "Parce que les riches travaillent moins",
+                "Parce que les biens s’accumulent durablement et se transmettent notamment par héritage entre générations successives d’une même famille"
+              ],
+              "question": "Pourquoi le patrimoine est-il généralement plus inégalement réparti que les revenus du travail ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Le revenu disponible est ce qui reste après impôts directs et cotisations, augmenté des prestations reçues : c’est la ressource utilisable pour consommer ou épargner.",
+              "id": "q7",
+              "options": [
+                "Ce qui reste après impôts et cotisations, prestations comprises, pour consommer ou épargner",
+                "Le salaire brut inscrit en haut du bulletin mensuel de paie, avant même le prélèvement des cotisations sociales et de l’impôt à la source par l’employeur",
+                "La valeur totale des biens possédés",
+                "Le montant des dettes"
+              ],
+              "question": "Que signifie « revenu disponible » pour un ménage ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "2 400 − 400 + 300 = 2 300 euros de revenu disponible dans cet exemple fictif.",
+              "id": "q8",
+              "options": [
+                "2 000 euros par mois",
+                "2 300 euros par mois",
+                "2 700 euros par mois, car les prestations reçues par le ménage fictif devraient être ajoutées deux fois au salaire brut avant même de déduire les cotisations",
+                "2 400 euros par mois, car le revenu disponible correspondrait toujours exactement au salaire brut mensuel annoncé par l’employeur"
+              ],
+              "question": "Un ménage fictif gagne 2 400 euros bruts, paie 400 euros de cotisations et d’impôts, puis reçoit 300 euros de prestations. Quel est son revenu disponible ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "Les dépenses contraintes comme l’alimentation, l’énergie et le logement occupent une part plus grande de leur budget, donc une hausse de ces prix les touche proportionnellement plus fort.",
+              "id": "q9",
+              "options": [
+                "Parce que leurs revenus augmenteraient automatiquement au même rythme que les prix de l’alimentation, de l’énergie et du logement",
+                "Parce qu’ils n’ont pas de dettes",
+                "Parce que l’alimentation, l’énergie et le logement pèsent davantage dans leur budget",
+                "Parce que les prix les ignorent"
+              ],
+              "question": "Pourquoi l’inflation pèse-t-elle davantage sur les ménages modestes ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "Le logement et le patrimoine modifient fortement le reste à vivre : le seul salaire masque donc une inégalité de niveau de vie entre ces deux travailleurs.",
+              "id": "q10",
+              "options": [
+                "Une simple différence de préférences personnelles entre deux travailleurs, sans aucun lien avec le coût du logement",
+                "Aucune inégalité réelle",
+                "Un écart de nationalité",
+                "Une inégalité de niveau de vie liée au logement et au patrimoine, invisible dans le seul salaire"
+              ],
+              "question": "Deux travailleurs ont le même salaire net mensuel, mais l’un est propriétaire sans crédit et l’autre paie un loyer élevé. Quelle inégalité reste cachée si l’on ne regarde que le salaire ?",
+              "type": "single_choice"
+            }
+          ],
+          "title": "Revenu, patrimoine et pouvoir d’achat"
+        },
+        {
+          "id": "q03",
+          "questions": [
+            {
+              "correctAnswers": [1, 3],
+              "explanation": "L’accès dépend de la distance, du prix, des horaires et des compétences numériques : il ne suffit pas qu’un service existe sur le territoire.",
+              "id": "q1",
+              "options": [
+                "Il suffit qu’un hôpital existe dans le pays pour que tous les habitants y aient le même accès.",
+                "Un service présent loin du domicile peut être difficilement accessible au quotidien.",
+                "Les services dématérialisés suppriment automatiquement toutes les inégalités entre territoires.",
+                "Le coût et les horaires influencent autant l’accès qu’une simple présence sur une carte."
+              ],
+              "question": "Quelles affirmations décrivent des inégalités d’accès aux services ?",
+              "type": "multiple_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "L’expression désigne un territoire où l’offre de soins de proximité est insuffisante ou difficilement accessible, notamment faute de médecins généralistes disponibles.",
+              "id": "q2",
+              "options": [
+                "Un territoire où l’accès aux soins de proximité est insuffisant ou difficile",
+                "Un territoire sans aucun habitant installé durablement, où aucun service ni aucun commerce ne subsisterait parce que la population entière aurait",
+                "Une zone désertique sans médecin",
+                "Un hôpital fermé la nuit"
+              ],
+              "question": "Qu’appelle-t-on couramment un « désert médical » ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "Coût, horaires, transport, langue, démarches numériques et conditions d’accueil peuvent empêcher l’usage d’un service pourtant situé à proximité du domicile.",
+              "id": "q3",
+              "options": [
+                "Parce que la distance ne compte jamais",
+                "Parce que le coût, les horaires, les transports et les démarches numériques peuvent aussi empêcher d’utiliser un service proche",
+                "Parce que tous les services sont gratuits",
+                "Parce que les horaires sont identiques"
+              ],
+              "question": "Pourquoi la distance n’est-elle pas le seul obstacle à l’accès aux services ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "Le temps et l’effort nécessaires pour atteindre le même soin diffèrent selon le lieu de résidence et les moyens de transport disponibles.",
+              "id": "q4",
+              "options": [
+                "Une différence de goût personnel",
+                "Une simple différence d’âge entre les deux patientes",
+                "Une inégalité d’accès liée au temps de trajet et aux moyens de transport disponibles",
+                "Une inégalité de revenu salarial démontrée par la seule durée du trajet domicile-cabinet médical décrite dans l’énoncé"
+              ],
+              "question": "Une personne âgée doit prendre deux bus et marcher 20 minutes pour consulter un spécialiste, alors qu’une autre y accède en métro en dix minutes. De quelle inégalité s’agit-il ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "Le non-recours désigne le fait de ne pas bénéficier d’un droit ou d’un service existant, faute d’information, de démarches trop complexes ou par renoncement.",
+              "id": "q5",
+              "options": [
+                "Le plein-emploi",
+                "La mobilité quotidienne",
+                "L’urbanisation diffuse",
+                "Le non-recours à un droit ou à un service existant"
+              ],
+              "question": "Comment appelle-t-on le fait de ne pas pouvoir utiliser un service auquel on a théoriquement droit ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Subventionner le déploiement de la fibre ou garantir des points d’accès publics réduit l’écart entre territoires bien couverts et zones encore mal connectées.",
+              "id": "q6",
+              "options": [
+                "Subventionner le déploiement de réseaux rapides et créer des points d’accès publics accompagnés",
+                "Interdire les ordinateurs",
+                "Fermer les médiathèques locales",
+                "Réserver la fibre aux entreprises"
+              ],
+              "question": "Quelle politique facilite l’accès au numérique dans les zones mal desservies ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "Accueil physique, accompagnement dans les démarches et présence régulière sur le territoire rendent le service utilisable même pour les publics éloignés du numérique.",
+              "id": "q7",
+              "options": [
+                "Un guichet national uniquement accessible par internet à des usagers déjà très familiers des démarches administratives numériques complexes et des formulaires",
+                "Un accueil et un accompagnement concrets des usagers au plus près de leur lieu de vie",
+                "Une permanence syndicale réservée aux seuls salariés d’une entreprise donnée lors des négociations collectives annuelles organisées entre la direction",
+                "Un service commercial privé qui choisit librement sa clientèle solvable et ferme ses agences dès qu’un territoire rural paraît insuffisamment rentable"
+              ],
+              "question": "Qu’est-ce qu’un service public de proximité ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "Un horaire de transport inadapté peut rendre un service pourtant existant inaccessible aux habitants qui dépendent des transports collectifs pour leurs déplacements quotidiens.",
+              "id": "q8",
+              "options": [
+                "La nationalité des patients",
+                "Le prix des médicaments",
+                "Des horaires de transport inadaptés qui rendent le service existant inaccessible aux habitants concernés",
+                "La langue du médecin"
+              ],
+              "question": "Une famille sans voiture habite un village où le dernier bus repart avant la fin des consultations. Quel obstacle domine ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "À service identique, le temps d’accès diffère fortement selon le lieu de résidence, ce qui constitue une inégalité d’accès mesurable en minutes de trajet.",
+              "id": "q9",
+              "options": [
+                "Aucune inégalité n’existe",
+                "Le hameau est mieux desservi",
+                "La bibliothèque est gratuite",
+                "Le temps d’accès au même service varie fortement selon le lieu de résidence des élèves entre le centre-ville et le hameau éloigné décrit dans cet exercice"
+              ],
+              "question": "Dans un collège fictif, le temps moyen pour se rendre à la bibliothèque municipale est de 15 minutes au centre et de 50 minutes dans un hameau éloigné. Quelle lecture des inégalités d’accès est correcte ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Navette, maison de santé, accueil de proximité ou service numérique accompagné rapprochent le service des habitants au lieu de les obliger à de longs trajets répétés.",
+              "id": "q10",
+              "options": [
+                "En rapprochant le service des habitants par une navette, une maison de santé ou un accueil de proximité adapté au territoire concerné",
+                "En fermant le service",
+                "En augmentant les trajets",
+                "En supprimant les horaires"
+              ],
+              "question": "Comment une collectivité peut-elle réduire une inégalité d’accès aux services dans un territoire rural ?",
+              "type": "single_choice"
+            }
+          ],
+          "title": "Inégalités d’accès aux services"
+        },
+        {
+          "id": "q04",
+          "questions": [
+            {
+              "correctAnswers": [2, 3],
+              "explanation": "Emplois, diplômes, services et dynamisme démographique ne sont pas répartis uniformément : certaines métropoles concentrent les opportunités pendant que d’autres territoires perdent des habitants.",
+              "id": "q1",
+              "options": [
+                "Tous les territoires d’un même pays offrent exactement les mêmes opportunités d’emploi.",
+                "La croissance d’une métropole profite automatiquement à toutes les régions rurales situées à plusieurs centaines de kilomètres.",
+                "Les métropoles concentrent souvent davantage d’emplois qualifiés et de services que les territoires éloignés.",
+                "Un territoire peut perdre des habitants malgré la présence de paysages attractifs et d’un patrimoine culturel riche."
+              ],
+              "question": "Quelles affirmations décrivent des inégalités territoriales ?",
+              "type": "multiple_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "Capacité à attirer et retenir habitants, entreprises, étudiants ou visiteurs grâce aux emplois, services, transports et qualité de vie offerts.",
+              "id": "q2",
+              "options": [
+                "La superficie totale du territoire concerné mesurée en kilomètres carrés dans les statistiques officielles publiées par l’institut national de la statistique",
+                "La capacité d’un territoire à attirer et à retenir habitants, entreprises, étudiants et visiteurs",
+                "Le nombre de monuments historiques protégés conservés dans le centre ancien de la ville principale située au cœur de ce territoire départemental ou régional",
+                "La présence obligatoire d’une université, d’un aéroport international et d’un siège social de grande entreprise parmi les cinquante premières fortunes"
+              ],
+              "question": "Que signifie le terme « attractivité » pour un territoire ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "Elles concentrent davantage d’emplois variés, de formations, de transports et d’opportunités de carrière, même si le logement y coûte souvent plus cher.",
+              "id": "q3",
+              "options": [
+                "Parce que les loyers y sont beaucoup moins élevés qu’ailleurs",
+                "Parce qu’il n’y a aucun chômage",
+                "Parce qu’elles concentrent emplois variés, formations, transports et perspectives de carrière plus nombreuses",
+                "Parce que les campagnes offrent davantage d’emplois qualifiés"
+              ],
+              "question": "Pourquoi les jeunes diplômés sont-ils fortement attirés par les grandes métropoles ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "L’exode rural et l’urbanisation concentrent population et activités dans les grandes villes, ce qui accentue parfois les écarts avec les territoires en déclin démographique.",
+              "id": "q4",
+              "options": [
+                "Une dispersion identique",
+                "Une chute des emplois urbains",
+                "Une absence de migrations internes",
+                "Une concentration durable de population et d’activités dans les grandes villes au détriment relatif d’autres territoires"
+              ],
+              "question": "Quel phénomène décrit l’arrivée durable de nouveaux habitants dans une métropole dynamique ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Sa population diminue durablement parce que les départs dépassent les arrivées et les naissances, souvent faute d’emplois et de services suffisants.",
+              "id": "q5",
+              "options": [
+                "Un territoire dont la population diminue durablement faute d’emplois et de services suffisants pour retenir ses habitants",
+                "Un territoire dont la population augmente",
+                "Une ville en forte croissance économique",
+                "Un espace sans aucun habitant"
+              ],
+              "question": "Qu’est-ce qu’un territoire « en déclin » démographique ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "Sans emploi adapté, formation, transport ni services, beaucoup de jeunes partent étudier ou travailler ailleurs et ne reviennent pas s’installer durablement.",
+              "id": "q6",
+              "options": [
+                "Parce que les villages disposent déjà de tous les services nécessaires",
+                "Sans emploi adapté, formation ni transports suffisants, beaucoup de jeunes partent et ne reviennent pas s’installer",
+                "Parce que les jeunes détestent la vie au grand air et les espaces naturels",
+                "Parce que les écoles sont gratuites"
+              ],
+              "question": "Pourquoi un village peut-il perdre ses jeunes habitants malgré un cadre de vie agréable ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "L’exode rural désigne le départ durable des habitants des campagnes vers les villes, pour le travail, les études ou l’accès aux services.",
+              "id": "q7",
+              "options": [
+                "La périurbanisation résidentielle",
+                "La métropolisation économique",
+                "L’exode rural",
+                "La rurbanisation des cadres actifs"
+              ],
+              "question": "Comment appelle-t-on le mouvement des habitants qui quittent les campagnes pour s’installer en ville ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "Le taux de chômage rapporte les demandeurs d’emploi à la population active : il permet de comparer des territoires de tailles différentes à indicateur constant.",
+              "id": "q8",
+              "options": [
+                "Le nombre brut de chômeurs",
+                "La superficie du territoire",
+                "Le nombre de monuments",
+                "Le taux de chômage, qui rapporte les demandeurs d’emploi à la population active du territoire"
+              ],
+              "question": "Quel indicateur simple permet de comparer la situation de l’emploi entre deux territoires ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "L’attractivité économique peut coexister avec une exclusion résidentielle des ménages modestes, repoussés vers des communes plus éloignées et moins bien desservies.",
+              "id": "q9",
+              "options": [
+                "Une attractivité économique peut coexister avec une exclusion résidentielle des ménages modestes repoussés vers des communes plus éloignées",
+                "L’attractivité supprime tous les problèmes de logement des habitants",
+                "Les loyers baissent toujours",
+                "Tous les habitants profitent également"
+              ],
+              "question": "Une métropole attire des entreprises, mais ses loyers augmentent fortement. Quel effet contradictoire faut-il analyser ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "Une croissance concentrée dans la métropole coexiste avec un recul démographique rural : l’attractivité et le poids des services diffèrent fortement selon les lieux du département fictif.",
+              "id": "q10",
+              "options": [
+                "Tout le département croît",
+                "Une croissance concentrée dans la métropole coexiste avec un recul démographique rural, traduisant une attractivité très inégalement répartie dans ce",
+                "Aucune inégalité territoriale",
+                "La métropole décline aussi"
+              ],
+              "question": "Dans un département fictif, la métropole gagne 2 % d’habitants par an pendant que les zones rurales en perdent 1 %. Quelle description synthétise cette situation ?",
+              "type": "single_choice"
+            }
+          ],
+          "title": "Des territoires plus ou moins attractifs"
+        },
+        {
+          "id": "q05",
+          "questions": [
+            {
+              "correctAnswers": [1, 2],
+              "explanation": "Comparer les revenus ne suffit pas : santé, éducation et répartition interne des richesses doivent aussi être prises en compte pour décrire le développement.",
+              "id": "q1",
+              "options": [
+                "Le seul PIB par habitant suffit à classer parfaitement le bien-être de tous les habitants d’un pays.",
+                "L’indice de développement humain combine santé, éducation et revenu par habitant.",
+                "Un pays peut avoir un revenu élevé tout en connaissant de fortes inégalités internes.",
+                "Les inégalités existent uniquement entre les pays et jamais à l’intérieur d’un même pays."
+              ],
+              "question": "Quelles affirmations permettent de comparer les inégalités entre pays ?",
+              "type": "multiple_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "L’IDH combine espérance de vie, niveau d’éducation et revenu national brut par habitant pour donner une vision plus large que le seul revenu monétaire.",
+              "id": "q2",
+              "options": [
+                "Le seul produit intérieur brut par habitant mesuré en dollars courants sans tenir compte ni de la santé ni de la scolarisation des populations des pays",
+                "La seule espérance de vie à la naissance des habitants, indépendamment du niveau d’éducation atteint par les enfants et les jeunes adultes de chaque pays",
+                "La santé, l’éducation et le revenu par habitant combinés en un indice synthétique",
+                "Le seul taux de chômage des jeunes diplômés âgés de moins de vingt-cinq ans dans les grandes métropoles des pays dont le développement est comparé"
+              ],
+              "question": "Que mesure principalement l’indice de développement humain (IDH) ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "C’est une moyenne nationale : elle peut masquer de grandes différences entre riches et pauvres à l’intérieur du même pays.",
+              "id": "q3",
+              "options": [
+                "Parce qu’il ignore la population",
+                "Parce qu’il ne concerne que les entreprises",
+                "Parce qu’il est toujours faux",
+                "Parce que c’est une moyenne nationale qui peut masquer de grandes différences internes entre riches et pauvres"
+              ],
+              "question": "Pourquoi le PIB par habitant ne dit-il pas comment les richesses sont réparties ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Il mesure le pouvoir d’achat moyen en tenant compte du niveau des prix local, ce qui rend les comparaisons internationales plus pertinentes qu’avec un simple taux de change.",
+              "id": "q4",
+              "options": [
+                "Le pouvoir d’achat moyen, ajusté au niveau des prix de chaque pays pour rendre les comparaisons possibles",
+                "Le salaire mensuel minimum légal en vigueur dans chaque pays indépendamment du coût de la vie local et du nombre moyen de personnes vivant dans chaque ménage",
+                "La valeur totale des exportations annuelles divisée par le nombre d’entreprises étrangères installées dans le pays pendant l’année de référence retenue",
+                "Le montant moyen des aides publiques au développement versées chaque année par un pays riche à l’ensemble des pays partenaires situés dans les régions"
+              ],
+              "question": "Que signifie « revenu national brut par habitant ajusté » dans le calcul de l’IDH ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "Lorsque les filles sont scolarisées moins longtemps ou moins nombreuses que les garçons, on parle d’inégalité d’accès à l’éducation entre les sexes.",
+              "id": "q5",
+              "options": [
+                "Une convergence démographique",
+                "Une inégalité d’accès à l’éducation entre les sexes",
+                "Une transition alimentaire",
+                "Une spécialisation commerciale"
+              ],
+              "question": "Comment appelle-t-on l’écart durable d’accès à l’école entre filles et garçons dans certains pays ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "Un pays où l’espérance de vie, la scolarisation et le revenu moyen sont durablement très inférieurs à ceux d’un autre pays illustre un écart de développement entre les deux nations comparées.",
+              "id": "q6",
+              "options": [
+                "Une simple différence",
+                "Une différence de superficie",
+                "Des écarts durables d’espérance de vie, de scolarisation et de revenu moyen entre deux pays aux situations économiques et sociales très différentes",
+                "Une différence de langue officielle"
+              ],
+              "question": "Quelle situation illustre une inégalité de développement entre pays ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "Certains pays à revenu intermédiaire comptent à la fois des minorités très riches et de vastes populations pauvres, ce qui creuse les écarts internes malgré une moyenne nationale plus élevée.",
+              "id": "q7",
+              "options": [
+                "Parce que les moyennes nationales sont toujours égales entre pays",
+                "Parce que les pays riches concentreraient toute la pauvreté mondiale",
+                "Parce que les statistiques sont interdites",
+                "Parce que certains pays comptent à la fois des groupes très riches et de vastes populations pauvres malgré une moyenne nationale relativement élevée"
+              ],
+              "question": "Pourquoi les inégalités au sein d’un pays peuvent-elles être plus importantes que celles entre pays ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Pouvoir accéder en permanence à une nourriture suffisante, sûre et nutritive pour mener une vie active et saine constitue la sécurité alimentaire d’une population.",
+              "id": "q8",
+              "options": [
+                "Pouvoir accéder durablement à une nourriture suffisante, sûre et nutritive pour toute la population",
+                "Produire uniquement pour exporter",
+                "Importer toute la nourriture",
+                "Réserver l’alimentation aux plus riches"
+              ],
+              "question": "Qu’est-ce que la sécurité alimentaire ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "La richesse moyenne nationale ne garantit pas un partage équitable : une forte proportion de pauvres révèle des inégalités internes majeures malgré un indicateur moyen élevé.",
+              "id": "q9",
+              "options": [
+                "Le pays est sans pauvres",
+                "La richesse moyenne ne garantit pas un partage équitable, car une forte pauvreté interne peut coexister avec un PIB par habitant élevé dans ce pays fictif",
+                "Le PIB prouve l’égalité",
+                "Les pauvres ne comptent pas"
+              ],
+              "question": "Un pays affiche un PIB par habitant élevé, mais 40 % de sa population vit sous le seuil de pauvreté fictif retenu ici. Quelle conclusion est juste ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "Un tel écart traduit des conditions de santé, de nutrition et d’accès aux soins très différentes, éléments essentiels du niveau de développement humain des deux pays comparés.",
+              "id": "q10",
+              "options": [
+                "Une simple différence",
+                "Une différence de climat",
+                "Des conditions de santé, de nutrition et d’accès aux soins très inégales, essentielles pour comparer le développement humain des deux pays",
+                "Une différence de monnaie"
+              ],
+              "question": "Dans un rapport fictif, l’espérance de vie est de 52 ans dans un pays A et de 81 ans dans un pays B. Que révèle principalement cet écart de 29 ans ?",
+              "type": "single_choice"
+            }
+          ],
+          "title": "Inégalités dans le monde et développement"
+        },
+        {
+          "id": "q06",
+          "questions": [
+            {
+              "correctAnswers": [0, 1],
+              "explanation": "Emplois instables, revenus irréguliers, difficultés de logement et renoncements aux soins ou aux loisirs se cumulent dans la précarité durable.",
+              "id": "q1",
+              "options": [
+                "Des emplois très instables et des revenus irréguliers fragilisent durablement le quotidien.",
+                "Les difficultés se cumulent : logement, santé, transport et accès aux droits peuvent se dégrader ensemble.",
+                "Toute personne ayant un mois de salaire un peu inférieur à la moyenne vit nécessairement dans la précarité.",
+                "La précarité concerne uniquement les personnes qui choisissent librement de ne jamais travailler."
+              ],
+              "question": "Quelles situations relèvent de la précarité plutôt que d’une simple faiblesse passagère de revenu ?",
+              "type": "multiple_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "Vivre sous le seuil fixé à 60 % du niveau de vie médian définit la pauvreté monétaire relative, sans décrire à elle seule toutes les dimensions de la vie quotidienne.",
+              "id": "q2",
+              "options": [
+                "Ne posséder aucun bien matériel",
+                "Ne jamais avoir travaillé de sa vie",
+                "Vivre seul dans un logement insalubre",
+                "Vivre avec un niveau de vie inférieur à 60 % du niveau de vie médian de la population"
+              ],
+              "question": "Comment définir la pauvreté monétaire relative utilisée en France ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Être durablement écarté de l’emploi, du logement, des soins, de l’éducation ou des liens sociaux décrit un processus d’exclusion qui dépasse le seul manque d’argent.",
+              "id": "q3",
+              "options": [
+                "Être durablement écarté de l’emploi, du logement, des soins et des liens sociaux indispensables à la vie quotidienne",
+                "Avoir un revenu légèrement inférieur",
+                "Changer souvent de logement",
+                "Consommer peu de loisirs marchands"
+              ],
+              "question": "Qu’est-ce que l’exclusion sociale ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "Temps partiel subi, bas salaire, charges familiales et coût du logement peuvent maintenir un ménage sous le seuil de pauvreté malgré une activité professionnelle régulière.",
+              "id": "q4",
+              "options": [
+                "Parce que travailler rend toujours",
+                "Parce qu’un bas salaire, un temps partiel subi et des charges élevées peuvent laisser un ménage sous le seuil malgré le travail",
+                "Parce que les salaires sont identiques",
+                "Parce que les aides sont interdites"
+              ],
+              "question": "Pourquoi une famille peut-elle être pauvre alors qu’un adulte du foyer travaille ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "Renoncer à consulter, se soigner ou acheter des médicaments faute de moyens constitue un renoncement aux soins, révélateur de précarité sanitaire.",
+              "id": "q5",
+              "options": [
+                "Une prévention vaccinale",
+                "Une consultation programmée",
+                "Un renoncement aux soins pour des raisons financières",
+                "Un bilan de santé gratuit"
+              ],
+              "question": "Comment appelle-t-on le fait de renoncer à des soins pour des raisons financières ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "Construire des logements sociaux, rénover l’habitat indigne et héberger les personnes sans domicile attaquent les causes et les conséquences du mal-logement.",
+              "id": "q6",
+              "options": [
+                "Supprimer les aides au logement",
+                "Interdire la construction neuve",
+                "Réserver les logements aux plus riches",
+                "Construire des logements sociaux, rénover l’habitat indigne et héberger les personnes sans domicile"
+              ],
+              "question": "Quelle politique vise directement le mal-logement ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Après les dépenses contraintes comme le logement, l’énergie et les transports, il ne reste pas de quoi couvrir alimentation, santé et imprévus dans le budget du ménage concerné.",
+              "id": "q7",
+              "options": [
+                "L’argent restant après les dépenses contraintes, inférieur aux besoins essentiels du ménage",
+                "Le salaire net mensuel",
+                "La valeur du patrimoine",
+                "Le montant des impôts directs"
+              ],
+              "question": "Qu’est-ce qu’un « reste à vivre » insuffisant ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "Les privations matérielles des parents limitent l’alimentation, le logement stable, les loisirs et parfois la réussite scolaire des enfants qui en dépendent entièrement au quotidien.",
+              "id": "q8",
+              "options": [
+                "Parce que les enfants travaillent",
+                "Parce que les privations des parents limitent leur alimentation, leur logement stable et leurs chances de réussite scolaire au quotidien",
+                "Parce que l’école est payante",
+                "Parce que les aides familiales suffisent toujours à tous les besoins des enfants"
+              ],
+              "question": "Pourquoi les enfants sont-ils particulièrement exposés aux effets de la pauvreté familiale ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "Le cumul de travail instable, d’endettement et de mal-logement illustre une précarité multidimensionnelle, bien plus large qu’un simple écart temporaire de revenu mensuel.",
+              "id": "q9",
+              "options": [
+                "Un simple mois difficile",
+                "Une réussite professionnelle",
+                "Une précarité multidimensionnelle où l’instabilité du travail, les dettes et le mal-logement se renforcent mutuellement au quotidien",
+                "Une épargne de précaution"
+              ],
+              "question": "Une personne cumule petit boulot intermittent, dettes et absence de logement stable. Que décrit le mieux cette situation ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "Distribuer des repas, accompagner les démarches et orienter vers l’hébergement ou les droits sociaux répondent à des besoins immédiats tout en ouvrant des solutions plus durables.",
+              "id": "q10",
+              "options": [
+                "Interdire les distributions alimentaires",
+                "Supprimer les permanences d’accueil",
+                "Exiger un paiement immédiat",
+                "Distribuer des repas, accompagner les démarches et orienter vers l’hébergement ou les droits sociaux existants"
+              ],
+              "question": "Quelle action associative aide directement les personnes en situation de pauvreté ?",
+              "type": "single_choice"
+            }
+          ],
+          "title": "Pauvreté, précarité et exclusion"
+        },
+        {
+          "id": "q07",
+          "questions": [
+            {
+              "correctAnswers": [0, 2],
+              "explanation": "Un impôt progressif prélève davantage, en proportion, sur les hauts revenus, puis finance des prestations et des services accessibles à tous ou aux plus modestes.",
+              "id": "q1",
+              "options": [
+                "Un prélèvement progressif sur les revenus les plus élevés finance des services ouverts à tous.",
+                "Une taxe unique identique pour tous les revenus réduit toujours les inégalités.",
+                "Des prestations ciblées complètent les revenus des ménages les plus modestes.",
+                "Supprimer tout service public gratuit rendrait les riches et les pauvres parfaitement égaux."
+              ],
+              "question": "Quels mécanismes redistribuent des ressources des plus aisés vers les plus modestes ?",
+              "type": "multiple_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Le taux augmente avec le niveau de revenu : au-delà de certains seuils, chaque tranche supplémentaire de revenu est imposée un peu plus fortement que la précédente.",
+              "id": "q2",
+              "options": [
+                "Un impôt dont le taux augmente lorsque le revenu augmente, par tranches successives du barème applicable",
+                "Un impôt identique pour tous les revenus",
+                "Un impôt supprimé pour les riches",
+                "Un impôt uniquement sur les salaires"
+              ],
+              "question": "Qu’est-ce qu’un impôt progressif ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "La redistribution monétaire verse des allocations en espèces, tandis que la redistribution en nature fournit directement des services comme l’école ou les soins remboursés.",
+              "id": "q3",
+              "options": [
+                "La première supprime les impôts",
+                "La première verse de l’argent ; la seconde fournit directement des services comme l’école ou les soins",
+                "La seconde vend les services publics",
+                "Aucune ne concerne les pauvres"
+              ],
+              "question": "Quelle est la différence entre redistribution monétaire et redistribution en nature ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "Le RSA complète les revenus modestes des personnes sans emploi ou aux très faibles gains, afin de garantir un minimum de ressources et d’encourager la reprise d’activité.",
+              "id": "q4",
+              "options": [
+                "À financer les autoroutes nationales",
+                "À payer les députés en retraite",
+                "À garantir un minimum de ressources aux personnes sans emploi ou aux très faibles revenus d’activité",
+                "À subventionner les grandes entreprises"
+              ],
+              "question": "À quoi sert le revenu de solidarité active (RSA) ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "Sous condition de ressources signifie que l’attribution et éventuellement le montant dépendent du niveau de revenu du demandeur ou du foyer déclarant ses revenus à l’administration.",
+              "id": "q5",
+              "options": [
+                "Une aide universelle automatique",
+                "Un salaire versé par l’État",
+                "Une prime à l’investissement",
+                "Une aide sous condition de ressources"
+              ],
+              "question": "Comment appelle-t-on une aide réservée aux ménages dont les ressources sont inférieures à un plafond ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "En ouvrant l’accès à l’instruction sans exiger le paiement de frais de scolarité, elle donne à tous les enfants des chances de formation indépendamment du revenu de leurs parents.",
+              "id": "q6",
+              "options": [
+                "En donnant à tous les enfants une chance de s’instruire indépendamment du revenu de leurs parents",
+                "Parce qu’elle supprime les notes",
+                "Parce qu’elle interdit les devoirs",
+                "Parce qu’elle ferme les écoles privées"
+              ],
+              "question": "Pourquoi l’école publique gratuite réduit-elle les inégalités ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "En diminuant la part du budget consacrée au loyer, elle laisse davantage de ressources pour l’alimentation, la santé, les transports et les autres dépenses essentielles du ménage.",
+              "id": "q7",
+              "options": [
+                "En augmentant le prix des loyers",
+                "En réduisant la part du loyer dans le budget et en laissant davantage de ressources pour les autres besoins essentiels du ménage",
+                "En interdisant les déménagements",
+                "En supprimant les allocations familiales"
+              ],
+              "question": "En quoi une aide au logement peut-elle réduire la pauvreté ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "Les actifs cotisent pendant qu’ils travaillent pour financer notamment les pensions des retraités, ce qui organise une solidarité entre générations et entre situations différentes.",
+              "id": "q8",
+              "options": [
+                "Une aide uniquement entre voisins",
+                "Un prêt bancaire entre particuliers",
+                "Une solidarité entre actifs et retraités, ou entre personnes en bonne santé et personnes malades, organisée par les cotisations",
+                "Une cotisation réservée aux entreprises"
+              ],
+              "question": "Que signifie « solidarité horizontale » en matière de protection sociale ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "Les taux croissants par tranches de revenu définissent un barème progressif, où seule la part de revenu située dans chaque tranche est imposée au taux correspondant.",
+              "id": "q9",
+              "options": [
+                "Un barème proportionnel unique",
+                "Un barème régressif pour les riches",
+                "Une taxe forfaitaire par ménage",
+                "Un barème progressif, car le taux augmente par tranches successives de revenu imposable au fur et à mesure que le montant total augmente"
+              ],
+              "question": "Un barème fictif impose 0 % jusqu’à 10 000 euros, 10 % de 10 001 à 20 000 euros et 20 % au-delà. Quelle est la nature de ce barème ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Leur montant, leurs conditions d’accès et le coût du logement ou de la santé peuvent laisser subsister des situations de pauvreté malgré les transferts sociaux versés aux ménages modestes.",
+              "id": "q10",
+              "options": [
+                "Parce que leur montant ou leurs conditions d’accès peuvent laisser subsister des situations de pauvreté malgré les transferts versés",
+                "Parce que les prestations sont interdites",
+                "Parce que tous les ménages les reçoivent",
+                "Parce que les impôts les annulent"
+              ],
+              "question": "Pourquoi les prestations sociales ne suffisent-elles pas toujours à supprimer la pauvreté ?",
+              "type": "single_choice"
+            }
+          ],
+          "title": "Impôts et prestations : réduire les inégalités"
+        },
+        {
+          "id": "q08",
+          "questions": [
+            {
+              "correctAnswers": [1, 3],
+              "explanation": "Desservir les zones isolées, soutenir les services de proximité et favoriser l’activité économique équilibrent le développement entre territoires d’un même pays.",
+              "id": "q1",
+              "options": [
+                "Concentrer tous les investissements uniquement dans la capitale du pays.",
+                "Créer des dessertes de transport vers les zones isolées et mal reliées aux grandes villes.",
+                "Fermer systématiquement les services des petites communes pour économiser de l’argent public.",
+                "Soutenir des services de proximité dans les territoires qui en manquent."
+              ],
+              "question": "Quelles actions relèvent de l’aménagement du territoire pour réduire les écarts entre lieux ?",
+              "type": "multiple_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "Elle concentre des moyens sur les quartiers les plus défavorisés pour améliorer logement, éducation, emploi, sécurité et cadre de vie des habitants concernés.",
+              "id": "q2",
+              "options": [
+                "Rénover uniquement les centres touristiques",
+                "Améliorer le logement, l’éducation, l’emploi et le cadre de vie des quartiers les plus défavorisés",
+                "Supprimer les écoles des quartiers pauvres",
+                "Interdire les constructions neuves en ville"
+              ],
+              "question": "Que vise la politique de la ville en France ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "Les quartiers prioritaires de la politique de la ville sont des territoires urbains concentrant des difficultés sociales et économiques importantes pour leurs habitants.",
+              "id": "q3",
+              "options": [
+                "Un quartier historique protégé",
+                "Un quartier d’affaires international",
+                "Un quartier prioritaire de la politique de la ville",
+                "Un quartier résidentiel pavillonnaire"
+              ],
+              "question": "Comment appelle-t-on un quartier classé prioritaire dans la politique de la ville ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "Le FEDER finance des projets de développement régional, d’innovation et d’infrastructures dans les territoires européens les moins prospères ou en reconversion économique.",
+              "id": "q4",
+              "options": [
+                "À payer les salaires des députés",
+                "À rembourser les dettes des États",
+                "À financer uniquement les armées",
+                "À financer le développement des régions européennes les moins prospères ou en reconversion"
+              ],
+              "question": "À quoi sert le Fonds européen de développement régional (FEDER) ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Une maison de santé pluriprofessionnelle regroupe plusieurs professionnels au plus près des habitants et facilite la coordination des soins de premier recours sur le territoire concerné.",
+              "id": "q5",
+              "options": [
+                "Créer une maison de santé regroupant plusieurs professionnels au plus près des habitants du territoire rural",
+                "Fermer le cabinet médical",
+                "Imposer un long trajet quotidien",
+                "Réserver les soins aux urbains"
+              ],
+              "question": "Quelle mesure rapproche un service de santé des habitants d’un territoire rural ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "Outre l’instruction, l’école fait vivre le village, attire des familles et signale la présence durable d’un service public essentiel pour l’avenir du territoire rural concerné.",
+              "id": "q6",
+              "options": [
+                "Parce que les enfants refusent de prendre le car scolaire chaque matin",
+                "Parce qu’elle fait vivre le village et attire des familles, en signalant la présence durable d’un service public essentiel",
+                "Parce que le maire décide seul",
+                "Parce que les classes sont gratuites"
+              ],
+              "question": "Pourquoi maintenir une école dans un petit village peut-il être un enjeu d’aménagement ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "Réduire les écarts durables de développement entre régions, en garantissant à chacun des conditions de vie et d’accès aux services comparables malgré les différences géographiques.",
+              "id": "q7",
+              "options": [
+                "Supprimer toutes les régions",
+                "Uniformiser les paysages partout",
+                "Réduire les écarts durables de développement entre les territoires d’un même pays ou d’une union de pays",
+                "Interdire les migrations internes"
+              ],
+              "question": "Qu’est-ce que la cohésion territoriale ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "Sans voiture ni ligne régulière, les habitants dépendent de transports adaptés : la navette réduit l’inégalité d’accès géographique aux services essentiels du territoire fictif décrit ici.",
+              "id": "q8",
+              "options": [
+                "Augmenter le trafic routier",
+                "Supprimer la sous-préfecture",
+                "Fermer les cabinets médicaux",
+                "Réduire l’inégalité d’accès aux services essentiels pour les habitants sans voiture ni ligne de transport régulière adaptée à leurs rendez-vous"
+              ],
+              "question": "Un département fictif finance une navette reliant des villages à la sous-préfecture pour les démarches et rendez-vous médicaux. Quel objectif poursuit-il ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Emploi, formation, santé, logement, numérique et services culturels conditionnent ensemble l’attractivité réelle d’un territoire pour ses habitants et ses entreprises durablement installées.",
+              "id": "q9",
+              "options": [
+                "Parce que l’emploi, la santé, le logement et le numérique conditionnent aussi l’attractivité réelle d’un territoire pour ses habitants",
+                "Parce que les routes sont inutiles",
+                "Parce que les trains suffisent toujours",
+                "Parce que les habitants ne se déplacent jamais"
+              ],
+              "question": "Pourquoi l’aménagement du territoire ne consiste-t-il pas seulement à construire des routes ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "Agir sur la localisation des professionnels de santé pour corriger un déficit d’offre relève d’une politique d’aménagement destinée à réduire les inégalités territoriales d’accès aux soins.",
+              "id": "q10",
+              "options": [
+                "Une réforme du code électoral",
+                "Une politique d’aménagement visant à réduire les inégalités territoriales d’accès aux soins dans les bourgs mal desservis de cette région fictive",
+                "Une politique monétaire nationale",
+                "Une mesure de protection douanière"
+              ],
+              "question": "Une région fictive subventionne l’installation de médecins dans ses bourgs mal desservis. De quel type de politique s’agit-il ?",
+              "type": "single_choice"
+            }
+          ],
+          "title": "Services publics et aménagement du territoire"
+        },
+        {
+          "id": "q09",
+          "questions": [
+            {
+              "correctAnswers": [2, 3],
+              "explanation": "Le titre, la légende, l’unité et la période déterminent ce que la couleur signifie réellement, qu’il s’agisse d’un taux, d’un nombre ou d’une densité rapportée à la surface.",
+              "id": "q1",
+              "options": [
+                "Une couleur foncée signifie toujours un plus grand nombre d’habitants, quelle que soit la variable représentée.",
+                "Plus une zone est grande sur la carte, plus sa population est nécessairement importante en nombre d’habitants.",
+                "La légende précise si la carte montre un taux, un nombre ou une densité par habitant.",
+                "Le titre peut indiquer l’année et le territoire concernés par les données cartographiées."
+              ],
+              "question": "Quelles vérifications faut-il faire avant d’interpriter une carte des inégalités ?",
+              "type": "multiple_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "Chaque zone administrative ou territoriale est teintée selon la valeur d’une variable statistique rapportée à cette zone, comme un taux de chômage ou un revenu médian local.",
+              "id": "q2",
+              "options": [
+                "Un relief en trois dimensions",
+                "Un plan de transport détaillé",
+                "Des zones teintées selon la valeur d’une variable statistique dans chaque territoire représenté sur la carte",
+                "Une photographie satellite récente"
+              ],
+              "question": "Que représente une carte choroplèthe ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "Un grand territoire compte souvent davantage de personnes en valeur absolue : le taux rapporte à la population concernée et rend la comparaison plus équitable entre zones de tailles différentes.",
+              "id": "q3",
+              "options": [
+                "Parce que les nombres sont toujours faux",
+                "Parce que les taux suppriment les habitants",
+                "Parce que la légende devient inutile",
+                "Parce que le taux rapporte le nombre à la population concernée, ce qui rend la comparaison équitable entre territoires de tailles différentes"
+              ],
+              "question": "Pourquoi faut-il distinguer nombre brut et taux pour comparer deux territoires ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "La différence est de 900 euros sur une base de 1 800 euros pour A : 900 ÷ 1 800 = 50 %, donc B dépasse A de moitié dans ce pays fictif.",
+              "id": "q4",
+              "options": [
+                "B dépasse A de 50 %",
+                "B dépasse A de 900 %",
+                "B dépasse A de 9 % seulement",
+                "Les deux régions sont égales en revenu médian fictif malgré l’écart de neuf cents euros indiqué entre leurs niveaux de revenu mensuel respectifs dans l’énoncé"
+              ],
+              "question": "Dans un pays fictif, le revenu médian est de 1 800 euros dans la région A et de 2 700 euros dans la région B. Quel est l’écart relatif de B par rapport à A ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "Une carte en anamorphose déforme volontairement les surfaces pour représenter une autre variable, comme le nombre d’habitants, au lieu de la superficie réelle des territoires.",
+              "id": "q5",
+              "options": [
+                "Une carte topographique",
+                "Une carte en anamorphose",
+                "Une carte politique administrative",
+                "Une carte climatique régionale"
+              ],
+              "question": "Comment appelle-t-on une carte où la taille des territoires est modifiée selon la population ou le revenu ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "Deux variables évoluent ensemble de façon régulière sans que le graphique établisse à lui seul que l’une provoque nécessairement l’autre dans la réalité observée.",
+              "id": "q6",
+              "options": [
+                "Deux variables sont identiques",
+                "La cause est toujours prouvée",
+                "Deux variables évoluent ensemble sans que le graphique prouve que l’une cause nécessairement l’autre",
+                "Les données sont fausses"
+              ],
+              "question": "Que signifie « corréler » deux variables sur un graphique, sans prouver une cause ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "La couleur indique le taux de chômage de chaque territoire, mais pas le nombre total de chômeurs : une zone peu étendue peut concentrer beaucoup de demandeurs d’emploi par habitant sans dépasser leur nombre absolu ailleurs.",
+              "id": "q7",
+              "options": [
+                "La commune compte plus d’habitants que le département entier",
+                "Le département est sans chômage",
+                "La couleur est décorative",
+                "On ne peut pas conclure au nombre total de chômeurs, car la couleur indique un taux rapporté à la population active de chaque territoire représenté"
+              ],
+              "question": "Sur une carte fictive du chômage, une petite commune dense apparaît en rouge vif et un grand département rural en rose pâle. Que ne peut-on pas conclure directement ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "La barre la plus haute correspond à la région au revenu médian le plus élevé, à 2 800 euros, devant les trois autres régions représentées dans cet histogramme fictif.",
+              "id": "q8",
+              "options": [
+                "La région à 2 800 euros a le revenu médian le plus élevé des quatre régions représentées dans cet histogramme fictif de lecture scolaire",
+                "Toutes les régions sont égales",
+                "La plus petite barre est la plus riche",
+                "L’axe vertical est inutile"
+              ],
+              "question": "Un histogramme fictif montre des revenus médians de 1 600, 1 900, 2 100 et 2 800 euros dans quatre régions. Quelle lecture est correcte ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "Des seuils très resserrés ou un dégradé trompeur peuvent exagérer de petits écarts entre territoires voisins, alors que des classes larges peuvent au contraire masquer des différences réelles importantes.",
+              "id": "q9",
+              "options": [
+                "Parce que les couleurs sont interdites",
+                "Parce que des classes trop resserrées ou trop larges peuvent exagérer ou masquer les écarts réels entre les territoires représentés sur la carte étudiée",
+                "Parce que la légende suffit toujours",
+                "Parce que les territoires changent"
+              ],
+              "question": "Pourquoi une classe de couleurs mal choisie peut-elle induire en erreur ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "Passer de 20 % à 30 %, c’est gagner 10 points de pourcentage, ce qui correspond aussi à une hausse relative de 50 % par rapport au niveau initial de départ.",
+              "id": "q10",
+              "options": [
+                "Une hausse de 10 % seulement",
+                "Une baisse de dix points",
+                "Un gain de 10 points de pourcentage, soit une hausse relative de 50 % par rapport au niveau initial de 20 %",
+                "Un doublement exact de la part"
+              ],
+              "question": "Dans un tableau fictif, la part des diplômés du supérieur passe de 20 % à 30 % dans une région. Comment exprime-t-on correctement cette évolution ?",
+              "type": "single_choice"
+            }
+          ],
+          "title": "Lire cartes et chiffres des inégalités"
+        },
+        {
+          "id": "q10",
+          "questions": [
+            {
+              "correctAnswers": [1, 2],
+              "explanation": "Les sociétés débattent du niveau juste des impôts, des aides ciblées ou universelles et de l’égalité des chances par rapport à l’égalité des résultats.",
+              "id": "q1",
+              "options": [
+                "Réduire les inégalités signifie obliger tous les habitants à gagner exactement le même salaire.",
+                "Faut-il cibler les aides sur les plus modestes ou les verser plus largement à tous ?",
+                "La solidarité collective peut prendre la forme d’impôts, de cotisations et de services publics.",
+                "Les débats sur les inégalités concernent uniquement les pays étrangers et jamais la France contemporaine."
+              ],
+              "question": "Quelles affirmations décrivent des débats actuels sur la réduction des inégalités ?",
+              "type": "multiple_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "Chacun doit pouvoir réussir selon ses efforts et ses capacités sans être bloqué dès la naissance par le milieu familial, le lieu de résidence ou le revenu des parents.",
+              "id": "q2",
+              "options": [
+                "Gagner exactement le même salaire",
+                "Obtenir le même diplôme sans étudier",
+                "Vivre dans la même maison pour tous",
+                "Pouvoir réussir selon ses efforts sans être bloqué dès la naissance par son milieu familial ou son lieu de résidence"
+              ],
+              "question": "Que signifie « égalité des chances » ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Versée à tous les bénéficiaires d’une catégorie définie, sans condition de ressources détaillée, l’aide est dite universelle dans son principe d’attribution aux personnes concernées.",
+              "id": "q3",
+              "options": [
+                "Une aide universelle",
+                "Une aide sous condition de ressources",
+                "Une prestation contributive d’assurance",
+                "Un revenu différé du patrimoine"
+              ],
+              "question": "Comment appelle-t-on une aide versée à toutes les personnes remplissant une condition simple, sans examen détaillé des revenus ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "En concentrant des moyens limités sur ceux qui en ont le plus besoin, elle peut réduire davantage la pauvreté à budget égal qu’une aide diffusée très largement à toute la population.",
+              "id": "q4",
+              "options": [
+                "Elle supprime tout prélèvement public",
+                "Elle concentre des moyens limités sur les personnes qui en ont le plus besoin, ce qui peut réduire davantage la pauvreté à budget égal",
+                "Elle rend les démarches inutiles",
+                "Elle concerne tous les ménages riches"
+              ],
+              "question": "Quel est l’avantage principal d’une aide ciblée sur les plus modestes ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "Les habitants proposent ou choisissent certains projets d’investissement financés par la commune, ce qui les associe directement aux priorités locales sans remplacer le conseil municipal élu.",
+              "id": "q5",
+              "options": [
+                "Un impôt voté par les habitants",
+                "Un référendum national contraignant",
+                "Une procédure associant les habitants au choix de certains projets financés par la commune",
+                "Une élection du maire anticipée"
+              ],
+              "question": "Qu’est-ce qu’un budget participatif dans une commune ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "Ils défendent les intérêts des salariés, négocient salaires et conditions de travail et alertent sur les écarts de rémunération ou de précarité entre catégories professionnelles.",
+              "id": "q6",
+              "options": [
+                "Ils votent les lois au Parlement",
+                "Ils fixent le taux de chômage national",
+                "Ils remplacent les associations caritatives",
+                "Ils défendent les salariés et négocient salaires et conditions de travail avec les employeurs"
+              ],
+              "question": "Quel rôle jouent les syndicats dans les débats sur les inégalités ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Ceux qui vivent les difficultés connaissent des besoins concrets que des statistiques générales ne révèlent pas toujours, ce qui améliore la pertinence des décisions prises localement.",
+              "id": "q7",
+              "options": [
+                "Parce que les habitants connaissent des besoins concrets que les statistiques générales ne révèlent pas toujours dans les décisions locales prises",
+                "Parce que les élus ne servent plus",
+                "Parce que les statistiques sont interdites",
+                "Parce que tous les avis se valent juridiquement"
+              ],
+              "question": "Pourquoi associer les habitants concernés aux politiques territoriales est-il important ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "Moduler le prix selon les ressources des familles permet à tous les enfants d’accéder à la cantine sans renoncer pour des raisons financières au repas de midi à l’école.",
+              "id": "q8",
+              "options": [
+                "Supprimer toute tarification",
+                "Permettre à tous les enfants d’accéder à la cantine sans renoncer au repas de midi pour des raisons financières liées aux ressources de leur famille",
+                "Réserver la cantine aux riches",
+                "Interdire les repas chauds"
+              ],
+              "question": "Une commune fictive finance des repas de cantine à tarif réduit pour les familles modestes et gratuits pour les repas supplémentaires des enfants en difficulté dans un dispositif expérimental. Quel objectif de solidarité vise-t-elle ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "Le non-recours, la stigmatisation ou des effets de seuil peuvent empêcher certaines personnes éligibles de bénéficier réellement des aides prévues pour elles par les dispositifs sociaux existants aujourd’hui.",
+              "id": "q9",
+              "options": [
+                "L’absence totale de débat public",
+                "La suppression de tous les impôts",
+                "Le non-recours, la stigmatisation ou des effets de seuil peuvent empêcher des personnes éligibles de bénéficier réellement des aides prévues",
+                "L’égalité parfaite des revenus"
+              ],
+              "question": "Quelle limite les politiques de redistribution rencontrent-elles souvent ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "En accompagnant concrètement des personnes éloignées du numérique, l’atelier associatif comble un écart d’accès aux démarches en ligne qui se creuse lorsque tout devient dématérialisé.",
+              "id": "q10",
+              "options": [
+                "Une obligation fiscale nationale",
+                "Un service militaire volontaire",
+                "Un scrutin municipal anticipé",
+                "Une solidarité associative qui accompagne concrètement des personnes éloignées du numérique dans leurs démarches quotidiennes devenues largement dématérialisées"
+              ],
+              "question": "Une association organise un atelier gratuit d’aide aux démarches numériques pour des personnes âgées isolées. Quelle forme de solidarité illustre-t-elle ?",
+              "type": "single_choice"
+            }
+          ],
+          "title": "Solidarités et débats sur l’égalité"
+        }
+      ],
+      "title": "Inégalités"
+    }
+  ],
+  "year": "4e"
+}

@@ -8,7 +8,7 @@ const EXACT_MAI_ORIGINS = new Set([
   "https://mai-officiel.vercel.app",
 ])
 
-const LOOPBACK_ORIGIN_RE = /^http:\/\/(?:localhost|127\.0\.0\.1|\[\:\:1\]):(\d{1,5})$/
+const LOOPBACK_ORIGIN_RE = /^http:\/\/(?:localhost|127\.0\.0\.1|\[::1\]):(\d{1,5})$/
 
 export type CorsOptions = { readonly cors?: ReadonlyArray<string> }
 
@@ -34,6 +34,21 @@ export function isAllowedRequestOrigin(input: string | undefined, host: string |
   if (!input) return true
   if (host && sameHost(input, host)) return true
   return isAllowedCorsOrigin(input, opts)
+}
+
+/** Extrait les hôtes exacts (host et hostname) d'une liste d'URLs locales ou de tunnel. */
+export function extractAllowedHostsFromUrls(urls: ReadonlyArray<string>): ReadonlyArray<string> {
+  const hosts = new Set<string>()
+  for (const raw of urls) {
+    try {
+      const parsed = new URL(raw)
+      if (parsed.host) hosts.add(parsed.host.toLowerCase())
+      if (parsed.hostname) hosts.add(parsed.hostname.toLowerCase())
+    } catch {
+      // Ignorer une URL malformée.
+    }
+  }
+  return [...hosts]
 }
 
 /** SEC-49 : validation stricte de l'en-tête Host (anti DNS rebinding). */

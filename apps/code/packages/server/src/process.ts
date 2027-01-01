@@ -20,7 +20,7 @@ import { HttpBody, HttpMiddleware, HttpRouter, HttpServerRequest, HttpServerResp
 import { NetAddress } from "effect/net"
 import { createServer } from "node:http"
 import { ServerAuth } from "./auth"
-import { isAllowedCorsOrigin, isAllowedRequestHost } from "./cors"
+import { extractAllowedHostsFromUrls, isAllowedCorsOrigin, isAllowedRequestHost } from "./cors"
 import { machinesEnabled } from "./handlers/machine"
 import { onMaiAuthenticated, startDevicePresenceHeartbeatLoop } from "./mai-auth-routes"
 import {
@@ -105,7 +105,7 @@ const compressEventStream = HttpMiddleware.make((app) =>
     if (response.headers["content-encoding"] !== undefined) return response
     const contentType = response.headers["content-type"] ?? body.contentType
     if (!isEventStream(contentType)) return response
-    const vary = varyWithAcceptEncoding(response.headers["vary"])
+    const vary = varyWithAcceptEncoding(response.headers.vary)
     if (!acceptsExplicitGzip(request.headers["accept-encoding"])) {
       return HttpServerResponse.setHeader(response, "vary", vary)
     }
@@ -161,7 +161,14 @@ export const start = Effect.fn("ServerProcess.start")(function* <E, R>(
     const host = address.family === "IPv6" ? `[${address.address}]` : address.address
     return ServerInfo.connectionURLs(`http://${host}:${address.port}`, hostname)
   }
-  const urls = () => [...localURLs(), ...(remoteURLs?.() ?? [])]
+  let currentRemoteTunnelUrl: string | null = remoteURLs?.()[0] ?? null
+  const urls = () => {
+    const list = [...localURLs(), ...(remoteURLs?.() ?? [])]
+    if (currentRemoteTunnelUrl && !list.includes(currentRemoteTunnelUrl)) {
+      list.push(currentRemoteTunnelUrl)
+    }
+    return list
+  }
   const application = yield* Ref.make(Option.none<App>())
   // Off until the routes are up, which is when the flag can be read.
   const machinesFlag = yield* Ref.make(Effect.succeed(false))
@@ -240,7 +247,7 @@ export const start = Effect.fn("ServerProcess.start")(function* <E, R>(
     }
     yield* Ref.set(machinesFlag, yield* machinesEnabled.pipe(Effect.provide(context)))
     yield* Ref.set(application, Option.some(Context.get(context, HttpRouter.HttpRouter).asHttpEffect()))
-    let currentRemoteTunnelUrl: string | null = remoteURLs?.()[0] ?? null
+    currentRemoteTunnelUrl = currentRemoteTunnelUrl ?? remoteURLs?.()[0] ?? null
     const heartbeat = startDevicePresenceHeartbeatLoop({
       cliVersion: options.app?.version,
       getTunnelUrl: () => currentRemoteTunnelUrl ?? remoteURLs?.()[0] ?? null,
@@ -334,8 +341,9 @@ function dispatch(
   return Effect.gen(function* () {
     const request = yield* HttpServerRequest.HttpServerRequest
     // SEC-49 : validation stricte de l'en-tête Host (anti DNS rebinding).
+    // Autorise loopback + les hôtes exacts déclarés par cette instance (dont l'URL OpenTunnel active).
     const hostHeader = request.headers.host
-    if (hostHeader && !isAllowedRequestHost(hostHeader)) {
+    if (hostHeader && !isAllowedRequestHost(hostHeader, extractAllowedHostsFromUrls(urls()))) {
       return HttpServerResponse.jsonUnsafe({ message: "En-tête Host non autorisé." }, { status: 403 })
     }
     const clientIp =
@@ -359,7 +367,7 @@ function dispatch(
       ((request.method === "GET" &&
         (hasPtyConnectTicketURL(url) || hasPersistentPtyConnectTicketURL(url) || hasMcpClientTicketURL(url))) ||
         ((request.method === "GET" || request.method === "HEAD") && hasMachineFileTicketURL(url)))
-    const isRemoteRelayRoute = url !== undefined && url.pathname.startsWith("/api/remote/")
+    const isRemoteRelayRoute = Boolean(url?.pathname.startsWith("/api/remote/"))
     const needsAuthCheck =
       !(url !== undefined && isPairingConnectURL(url)) &&
       (!ready ||
