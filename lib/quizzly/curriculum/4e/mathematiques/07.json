@@ -1,0 +1,2484 @@
+{
+  "flashcards": [
+    {
+      "answer": "Dans un histogramme, les rectangles sont accolés car ils représentent des classes continues qui se suivent ; dans un diagramme en bâtons, les bâtons sont séparés car ils représentent des catégories distinctes.",
+      "hint": "Classes continues contre catégories distinctes : tout est dans les espacements.",
+      "id": "4e-mathematiques-07-fc-1",
+      "question": "Quelle différence entre un histogramme et un diagramme en bâtons ?"
+    },
+    {
+      "answer": "La fréquence d’une catégorie est son effectif divisé par l’effectif total : fréquence = effectif ÷ total, entre 0 et 1, soit un pourcentage en multipliant par 100.",
+      "hint": "Part de la catégorie dans le total, comme une fraction du tout.",
+      "id": "4e-mathematiques-07-fc-2",
+      "question": "Comment calcule-t-on la fréquence d’une catégorie ?"
+    },
+    {
+      "answer": "La moyenne est la somme de toutes les valeurs divisée par leur nombre. Si les valeurs sont données avec leurs effectifs, chaque valeur est d’abord multipliée par son effectif.",
+      "hint": "Somme des valeurs, ou somme pondérée, divisée par le nombre de valeurs ou l’effectif total.",
+      "id": "4e-mathematiques-07-fc-3",
+      "question": "Comment calcule-t-on la moyenne d’une série de valeurs ?"
+    },
+    {
+      "answer": "On lit les étiquettes des graduations et les unités des axes avant de comparer des hauteurs : si l’axe vertical ne commence pas à zéro, les hauteurs visibles ne sont plus proportionnelles aux valeurs.",
+      "hint": "Les étiquettes priment sur l’impression visuelle, surtout quand l’axe est tronqué.",
+      "id": "4e-mathematiques-07-fc-4",
+      "question": "Que faut-il vérifier sur les axes avant d’interpréter un graphique ?"
+    }
+  ],
+  "id": "4e-mathematiques-07",
+  "order": 7,
+  "subject": "mathematiques",
+  "summarySheet": {
+    "category": "sciences",
+    "commonMistakes": [
+      "Lire la hauteur d’un bâton sans regarder les étiquettes de l’axe vertical, ou confondre l’effectif d’une catégorie avec sa fréquence."
+    ],
+    "keyPoints": [
+      "Un diagramme en bâtons compare des catégories distinctes, un histogramme regroupe des valeurs continues par classes accolées, une courbe suit une évolution dans le temps et un diagramme circulaire montre des parts d’un total avec des angles proportionnels.",
+      "L’effectif total est la somme des effectifs des catégories, et la hauteur d’un bâton ou d’un rectangle se lit sur l’axe vertical gradué, en respectant son pas et ses unités.",
+      "La fréquence d’une catégorie est son effectif divisé par l’effectif total ; multipliée par 100, elle donne un pourcentage, et la somme des fréquences de toutes les catégories vaut 1, soit 100 %.",
+      "La moyenne d’une série est la somme des valeurs divisée par leur nombre ; avec des effectifs, on calcule d’abord la somme pondérée, chaque valeur multipliée par son effectif, divisée par l’effectif total.",
+      "Une lecture critique vérifie les étiquettes, les unités, l’échelle et l’origine des axes : si l’axe vertical ne commence pas à zéro ou si les échelles diffèrent, les impressions visuelles peuvent être trompeuses."
+    ],
+    "summary": "Synthèse de Mathématiques (4e) sur « Organisation de données » : Lire un graphique et Interpréter.",
+    "title": "Organisation de données"
+  },
+  "title": "Organisation de données",
+  "units": [
+    {
+      "id": "u1",
+      "order": 1,
+      "quizzes": [
+        {
+          "id": "q01",
+          "questions": [
+            {
+              "correctAnswers": [0, 1],
+              "explanation": "Plus le bâton est haut, plus l’effectif est grand, et l’axe vertical porte les effectifs. L’axe horizontal présente les sports, pas leurs effectifs.",
+              "id": "q1",
+              "options": [
+                "Le bâton du football est le plus haut, ce qui signifie que le football a le plus grand effectif.",
+                "La hauteur de chaque bâton se lit sur l’axe vertical gradué.",
+                "Le tennis est le sport le plus pratiqué car son bâton est le plus bas.",
+                "L’axe horizontal indique le nombre d’élèves pratiquant chaque sport."
+              ],
+              "question": "Un diagramme en bâtons présente les activités sportives des 96 élèves d’un collège : football, basket, tennis et natation. Quelles affirmations sont vraies ?",
+              "type": "multiple_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "On lit la hauteur du bâton sur l’axe vertical : elle atteint la graduation 6, donc 6 élèves viennent à vélo.",
+              "id": "q2",
+              "options": ["9 élèves", "12 élèves", "3 élèves", "6 élèves"],
+              "question": "Dans un diagramme en bâtons sur les moyens de transport des élèves d’une classe de 5e, le bâton « vélo » monte jusqu’à la graduation 6. Combien d’élèves viennent à vélo ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "Le bâton le plus haut correspond au plus grand effectif : 75 emprunts en avril, contre 60 en février.",
+              "id": "q3",
+              "options": [
+                "Janvier",
+                "Avril, avec 75 emprunts",
+                "Février",
+                "Mars"
+              ],
+              "question": "Une bibliothèque compte ses emprunts chaque mois : janvier 45, février 60, mars 50 et avril 75 emprunts, représentés par des bâtons. Quel mois a été le plus emprunteur ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Le bâton le plus bas correspond au plus petit effectif : l’orange avec 5 élèves, contre 8 pour la pomme.",
+              "id": "q4",
+              "options": [
+                "Orange",
+                "La pomme : 8 élèves",
+                "La banane : 12 élèves",
+                "Le raisin : 10 élèves"
+              ],
+              "question": "Les fruits préférés d’une classe donnent : pomme 8 élèves, banane 12 élèves, orange 5 élèves et raisin 10 élèves. Quel fruit est le moins choisi ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "On additionne les hauteurs des quatre bâtons : 14 + 22 + 18 + 6 = 60 élèves.",
+              "id": "q5",
+              "options": ["54 élèves", "66 élèves", "48 élèves", "60 élèves"],
+              "question": "Au self, les menus choisis donnent ces effectifs : végétarien 14, poisson 22, viande 18 et sans porc 6. Combien d’élèves déjeunent au total ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "À 17 h, on lit 240 entrées, et 120 à 10 h : la différence est 240 − 120 = 120 entrées.",
+              "id": "q6",
+              "options": [
+                "120 entrées",
+                "60 entrées",
+                "100 entrées",
+                "240 entrées"
+              ],
+              "question": "Les entrées d’un cinéma au fil d’une journée sont : 120 à 10 h, 180 à 14 h, 240 à 17 h et 200 à 20 h. Combien d’entrées y a-t-il de plus à 17 h qu’à 10 h ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "Le sommet du bâton est aligné avec la graduation 18, entre 15 et 20 : il y a donc 18 parts vendues.",
+              "id": "q7",
+              "options": ["20 parts", "15 parts", "18 parts", "25 parts"],
+              "question": "Sur un diagramme en bâtons des parts de goûter vendues, l’axe vertical est gradué 0, 5, 10, 15, 20 et le bâton « croissant » s’arrête au niveau de la graduation 18. Combien de parts de croissant ont été vendues ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "L’axe horizontal présente les catégories étudiées, ici les langues. Les effectifs se lisent sur l’axe vertical.",
+              "id": "q8",
+              "options": [
+                "Les effectifs mesurés pour chaque catégorie étudiée",
+                "Les catégories",
+                "Les valeurs numériques relevées sur l’axe gradué",
+                "La hauteur totale des bâtons du diagramme"
+              ],
+              "question": "Dans un diagramme en bâtons sur les langues parlées au collège, que représente l’axe horizontal ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "Si l’axe commence à zéro, les hauteurs sont proportionnelles aux effectifs : une hauteur double correspond à un effectif double.",
+              "id": "q9",
+              "options": [
+                "Il y a dix nageurs de plus.",
+                "Le tennis est plus pratiqué.",
+                "L’effectif de natation est le double de celui du tennis.",
+                "Les deux effectifs sont égaux."
+              ],
+              "question": "Sur un diagramme en bâtons dont l’axe vertical commence à zéro, le bâton de la natation est deux fois plus haut que celui du tennis. Que peut-on en déduire ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "Au moins 5 absents : mardi (7), mercredi (5) et jeudi (7), soit 3 jours.",
+              "id": "q10",
+              "options": ["2 jours", "4 jours", "5 jours", "3 jours"],
+              "question": "Les absences d’une classe sont : lundi 3, mardi 7, mercredi 5, jeudi 7, vendredi 4. Pendant combien de jours y a-t-il au moins 5 absents ?",
+              "type": "single_choice"
+            }
+          ],
+          "title": "Diagramme en bâtons : lire les effectifs"
+        },
+        {
+          "id": "q02",
+          "questions": [
+            {
+              "correctAnswers": [0, 1],
+              "explanation": "Chaque rectangle représente une tranche de durées et sa hauteur donne l’effectif de cette tranche. La tranche centrée sur 15 minutes est celle de 10 à 20 minutes, pas celle de plus de 30 minutes.",
+              "id": "q1",
+              "options": [
+                "Chaque rectangle correspond à une tranche de durées, par exemple de 10 à 20 minutes.",
+                "La hauteur de chaque rectangle indique l’effectif de la tranche correspondante.",
+                "Un rectangle centré sur 15 minutes regroupe les trajets de plus de 30 minutes.",
+                "On lit l’effectif dans la largeur du rectangle, jamais dans sa hauteur."
+              ],
+              "question": "Un histogramme présente les durées de trajet domicile-collège par tranches de 10 minutes : 0 à 10, 10 à 20, 20 à 30 et 30 à 40 minutes. Quelles affirmations sont vraies ?",
+              "type": "multiple_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "La hauteur du rectangle se lit sur l’axe vertical : elle atteint 18, donc 18 élèves sont dans la tranche de 15 à 20 minutes.",
+              "id": "q2",
+              "options": ["15 élèves", "18 élèves", "20 élèves", "35 élèves"],
+              "question": "Dans l’histogramme des durées de trajet, le rectangle de la tranche 15 à 20 minutes a une hauteur située au niveau de la graduation 18. Combien d’élèves mettent entre 15 et 20 minutes ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "On additionne les effectifs des tranches : 3 + 7 + 12 + 5 + 3 = 30 élèves.",
+              "id": "q3",
+              "options": ["27 élèves", "30 élèves", "33 élèves", "24 élèves"],
+              "question": "Un histogramme des notes à un devoir, par tranches de points, donne : 0 à 4 points : 3 élèves ; 4 à 8 : 7 élèves ; 8 à 12 : 12 élèves ; 12 à 16 : 5 élèves ; 16 à 20 : 3 élèves. Combien d’élèves ont passé ce devoir ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "Le rectangle le plus haut est celui de la tranche 12 à 18 ans, avec 26 personnes.",
+              "id": "q4",
+              "options": [
+                "La tranche 6-12 ans, avec 14 personnes",
+                "La tranche 18-30 ans, avec 20 personnes",
+                "12-18 ans",
+                "La tranche 30-45 ans, avec 10 personnes"
+              ],
+              "question": "Les âges des spectateurs d’un concert, par tranches, donnent : 6 à 12 ans : 14 personnes ; 12 à 18 ans : 26 personnes ; 18 à 30 ans : 20 personnes ; 30 à 45 ans : 10 personnes. Quelle tranche est la plus représentée ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "Dans l’intervalle [5, 10), la borne 5 est incluse et la borne 10 exclue : un colis de 5 kg y appartient.",
+              "id": "q5",
+              "options": [
+                "Dans [0, 5).",
+                "Dans la tranche [5, 10), car le 5 est inclus à gauche.",
+                "Dans les deux tranches à la fois.",
+                "Dans [10, 15)."
+              ],
+              "question": "Des colis sont classés par tranches de masse [0, 5), [5, 10) et [10, 15) kilogrammes. Selon cette écriture, dans quelle tranche se trouve un colis de exactement 5 kg ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "Au plus 2 heures regroupe les deux premières tranches : 8 + 15 = 23 lecteurs.",
+              "id": "q6",
+              "options": [
+                "32 lecteurs",
+                "23 lecteurs",
+                "17 lecteurs",
+                "15 lecteurs"
+              ],
+              "question": "Le temps de lecture hebdomadaire d’adolescents est représenté ainsi : moins d’1 heure : 8 ; de 1 à 2 heures : 15 ; de 2 à 3 heures : 9. Combien d’adolescents lisent au plus 2 heures par semaine ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Chaque classe s’étend sur 2 km : de 0 à 2, de 2 à 4 et de 4 à 6 kilomètres.",
+              "id": "q7",
+              "options": [
+                "2 km",
+                "6 km au total pour toutes les classes",
+                "4 km entre le début et la fin",
+                "1 km par graduation de l’axe"
+              ],
+              "question": "Un histogramme des distances domicile-école utilise les classes 0 à 2 km, 2 à 4 km et 4 à 6 km. Quelle est la largeur d’une classe dans cet histogramme ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "Les tranches de tailles se suivent sans trou : par exemple 1,50 à 1,60 m puis 1,60 à 1,70 m, donc les rectangles sont accolés.",
+              "id": "q8",
+              "options": [
+                "Parce que les catégories sont indépendantes.",
+                "Pour décorer davantage le graphique.",
+                "Parce que les classes se suivent sans laisser de valeur entre elles.",
+                "Parce que la hauteur des rectangles est nulle."
+              ],
+              "question": "Dans un histogramme des tailles d’élèves par tranches de 10 cm, pourquoi les rectangles se touchent-ils les uns les autres ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "L’absence de rectangle pour cette tranche signifie que son effectif est nul : aucun élève dans cette tranche.",
+              "id": "q9",
+              "options": ["3 élèves", "Aucun élève", "4 élèves", "12 élèves"],
+              "question": "Dans un histogramme du temps passé devant un écran, aucune barre n’apparaît pour la tranche de 3 à 4 heures. Combien d’élèves passent entre 3 et 4 heures devant un écran ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "On soustrait les effectifs : 24 − 16 = 8 élèves de plus dans la tranche de 20 à 30 minutes.",
+              "id": "q10",
+              "options": [
+                "8 élèves de plus",
+                "16 élèves",
+                "24 élèves",
+                "40 élèves"
+              ],
+              "question": "Les trajets des élèves donnent : 10 à 20 minutes : 16 élèves ; 20 à 30 minutes : 24 élèves. Combien d’élèves de plus mettent entre 20 et 30 minutes ?",
+              "type": "single_choice"
+            }
+          ],
+          "title": "Histogramme : classes et effectifs par intervalle"
+        },
+        {
+          "id": "q03",
+          "questions": [
+            {
+              "correctAnswers": [1, 3],
+              "explanation": "Chaque point de la courbe correspond à une mesure à une heure donnée, et l’enchaînement des points montre l’évolution. Quand la courbe monte, la température augmente ; la pente seule ne donne pas la valeur à 9 h.",
+              "id": "q1",
+              "options": [
+                "La pente de la courbe entre 8 h et 10 h donne directement la température à 9 h.",
+                "Un point de la courbe donne la température relevée à une heure précise.",
+                "Plus la courbe monte, plus la température diminue.",
+                "La courbe permet de suivre comment la température évolue au cours de la journée."
+              ],
+              "question": "Une courbe représente la température relevée toutes les deux heures au cours d’une journée. Quelles affirmations sont vraies ?",
+              "type": "multiple_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "À midi, c’est-à-dire à 12 h, le point de la courbe est à la hauteur de 19 °C.",
+              "id": "q2",
+              "options": ["15 °C", "17 °C", "12 °C", "19 °C"],
+              "question": "La température d’une journée est relevée ainsi : 8 h : 12 °C ; 10 h : 15 °C ; 12 h : 19 °C ; 14 h : 17 °C. Quelle température est relevée à midi ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "Le point le plus haut de la courbe est à 15 h, avec un niveau de 2,6 m.",
+              "id": "q3",
+              "options": ["À 12 h", "À 18 h", "À 15 h, avec 2,6 m.", "À 9 h"],
+              "question": "Le niveau d’eau d’un réservoir est relevé : 6 h : 1 m ; 9 h : 1,5 m ; 12 h : 2 m ; 15 h : 2,6 m ; 18 h : 2,2 m. À quel moment le niveau est-il le plus élevé ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "Le point le plus bas de la courbe est à 6 h, avec 1 °C.",
+              "id": "q4",
+              "options": [
+                "À 18 h, en début de soirée",
+                "6 h",
+                "À 0 h, au milieu de la nuit",
+                "À 9 h, le matin suivant"
+              ],
+              "question": "La température d’une nuit est relevée ainsi : 18 h : 9 °C ; 21 h : 6 °C ; 0 h : 3 °C ; 6 h : 1 °C ; 9 h : 5 °C. À quel moment fait-il le plus froid ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "L’augmentation est la différence des deux lectures : 22 − 14 = 8 degrés.",
+              "id": "q5",
+              "options": ["6 degrés", "22 degrés", "36 degrés", "8 degrés"],
+              "question": "La température passe de 14 °C à 9 h à 22 °C à 13 h. De combien de degrés la température a-t-elle augmenté entre ces deux heures ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "Entre lundi et mercredi, le niveau passe de 3,2 m à 2,1 m : la baisse est 3,2 − 2,1 = 1,1 m.",
+              "id": "q6",
+              "options": ["2,1 m", "0,7 m", "3,2 m", "1,1 m"],
+              "question": "Le niveau d’une rivière est relevé : lundi 3,2 m ; mardi 2,8 m ; mercredi 2,1 m ; jeudi 1,9 m. De combien le niveau a-t-il baissé entre lundi et mercredi ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "On suit l’horizontale de hauteur 40 jusqu’à la courbe : elle la rencontre à 15 h.",
+              "id": "q7",
+              "options": ["15 h", "14 h", "17 h", "12 h"],
+              "question": "La fréquentation d’une médiathèque donne : 10 h : 20 visiteurs ; 12 h : 30 visiteurs ; 14 h : 35 visiteurs ; 15 h : 40 visiteurs ; 17 h : 50 visiteurs. À quelle heure atteint-on 40 visiteurs ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "Un segment horizontal signifie que la valeur reste constante : la taille n’a pas changé entre les semaines 2 et 3.",
+              "id": "q8",
+              "options": [
+                "La plante a perdu 2 cm.",
+                "La taille de la plante n’a pas changé entre la semaine 2 et la semaine 3.",
+                "La plante a poussé de 3 cm.",
+                "La plante a disparu."
+              ],
+              "question": "La taille d’une plante est mesurée chaque semaine. Entre la semaine 2 et la semaine 3, le segment de courbe est horizontal. Que signifie ce tronçon horizontal ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "Entre 10 h et 11 h, la batterie gagne 60 points, contre 5 puis 15 points ensuite : la pente est la plus raide sur cet intervalle.",
+              "id": "q9",
+              "options": [
+                "De 11 h à 12 h, pendant une heure complète",
+                "De 12 h à 13 h, pendant une heure complète",
+                "De 10 h à 11 h",
+                "La courbe monte autant partout"
+              ],
+              "question": "Le niveau de batterie d’un téléphone donne : 10 h : 20 % ; 11 h : 80 % ; 12 h : 85 % ; 13 h : 100 %. Sur quel intervalle la courbe monte-t-elle le plus raide ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "À 11 h, exactement au milieu entre 10 h et 12 h, le segment est à mi-hauteur : environ 18 °C.",
+              "id": "q10",
+              "options": ["16 °C", "18 °C", "20 °C", "22 °C"],
+              "question": "La température passe de 16 °C à 10 h à 20 °C à 12 h, avec un segment de courbe rectiligne entre les deux points. Quelle température lit-on vers 11 h sur ce segment ?",
+              "type": "single_choice"
+            }
+          ],
+          "title": "Courbe : lire l’évolution dans le temps"
+        },
+        {
+          "id": "q04",
+          "questions": [
+            {
+              "correctAnswers": [0, 1],
+              "explanation": "L’angle d’un secteur est proportionnel à son effectif, et 90° est bien le quart d’un tour complet de 360°. En revanche, 180° représente la moitié, pas un tiers, et un diagramme circulaire n’a pas d’axe vertical.",
+              "id": "q1",
+              "options": [
+                "L’angle d’un secteur est proportionnel à l’effectif de la catégorie.",
+                "Un secteur de 90° représente le quart de l’effectif total.",
+                "Un secteur de 180° représente un tiers de l’effectif total.",
+                "L’angle d’un secteur se lit sur l’axe vertical du diagramme."
+              ],
+              "question": "Un diagramme circulaire présente les goûts musicaux de 36 élèves. Quelles affirmations sont vraies ?",
+              "type": "multiple_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "90° est le quart de 360°, donc le secteur représente le quart de l’effectif total.",
+              "id": "q2",
+              "options": ["Une moitié", "Un quart", "Un tiers", "Un huitième"],
+              "question": "Dans un diagramme circulaire, un secteur a un angle de 90° alors que le cercle entier vaut 360°. Quelle part de l’effectif total ce secteur représente-t-il ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "Les 12 élèves représentent 12 sur 48, soit un quart du total : l’angle vaut 360° × 1/4 = 90°.",
+              "id": "q3",
+              "options": ["45°", "90°", "120°", "180°"],
+              "question": "Sur les 48 élèves d’un collège, 12 font du théâtre. Quel angle obtient le secteur « théâtre » dans un diagramme circulaire de ces activités ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "120° est le tiers de 360° : le tiers de 60 personnes, soit 20 personnes, appartiennent à cette catégorie.",
+              "id": "q4",
+              "options": [
+                "30 personnes",
+                "15 personnes",
+                "20 personnes",
+                "40 personnes"
+              ],
+              "question": "Un secteur d’un diagramme circulaire a un angle de 120° et l’enquête porte sur 60 personnes. Combien de personnes appartiennent à cette catégorie ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Le plus grand secteur est celui de la comédie, avec 144°, donc c’est le genre le plus apprécié.",
+              "id": "q5",
+              "options": [
+                "La comédie, avec un secteur de 144°.",
+                "Le drame",
+                "L’action",
+                "Le documentaire"
+              ],
+              "question": "Les genres de films préférés donnent ces angles : comédie 144°, action 108°, drame 72°, documentaire 36°. Quel genre est le plus apprécié ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "36° représente 36 sur 360, soit un dixième du cercle et donc un dixième de l’effectif total.",
+              "id": "q6",
+              "options": [
+                "Un dixième",
+                "Un quart de l’effectif total des élèves interrogés",
+                "La moitié de l’effectif total des élèves interrogés",
+                "Un tiers de l’effectif total des élèves interrogés"
+              ],
+              "question": "Un secteur d’un diagramme circulaire a un angle de 36°. Quelle fraction de l’effectif total représente-t-il ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "15 personnes sur 90 représentent un sixième du total : l’angle vaut 360° ÷ 6 = 60°.",
+              "id": "q7",
+              "options": ["90°", "60°", "120°", "45°"],
+              "question": "Dans une enquête sur 90 personnes, 15 personnes choisissent la montagne. Quel angle vaut le secteur « montagne » du diagramme circulaire ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "120 + 90 + 60 + 90 = 360 : les secteurs recouvrent exactement le cercle complet.",
+              "id": "q8",
+              "options": ["270°", "360°", "180°", "450°"],
+              "question": "Les angles des quatre secteurs d’un diagramme circulaire sont 120°, 90°, 60° et 90°. Que vaut la somme de ces quatre angles ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "72° est le cinquième de 360° : le cinquième de 50 élèves, soit 10 élèves, choisissent la lecture.",
+              "id": "q9",
+              "options": ["10 élèves", "5 élèves", "20 élèves", "25 élèves"],
+              "question": "Le secteur « lecture » d’un diagramme circulaire a un angle de 72° et l’enquête porte sur 50 élèves. Combien d’élèves lisent ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "180° ÷ 60° = 3 : le secteur A est trois fois plus grand que le secteur B.",
+              "id": "q10",
+              "options": [
+                "Trois fois plus",
+                "Deux fois plus",
+                "Quatre fois plus",
+                "Huit fois plus"
+              ],
+              "question": "Dans un diagramme circulaire, le secteur A a un angle de 180° et le secteur B un angle de 60°. Le secteur A représente combien de fois le secteur B ?",
+              "type": "single_choice"
+            }
+          ],
+          "title": "Diagramme circulaire : parts et angles"
+        },
+        {
+          "id": "q05",
+          "questions": [
+            {
+              "correctAnswers": [1, 3],
+              "explanation": "L’intersection d’une ligne et d’une colonne correspond aux deux critères croisés, et le total général est la somme de toutes les cases. On peut aussi vérifier le total par les totaux de ligne.",
+              "id": "q1",
+              "options": [
+                "On ne peut jamais vérifier un total en additionnant les totaux de ligne.",
+                "La case à l’intersection d’une ligne et d’une colonne donne l’effectif correspondant aux deux critères.",
+                "Une case vide signifie toujours que l’effectif est égal au total général.",
+                "Le total général est la somme de tous les effectifs du tableau."
+              ],
+              "question": "Un tableau croise les sports pratiqués et le sexe des élèves d’un collège. Quelles affirmations sont vraies ?",
+              "type": "multiple_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "On additionne les deux cases de la ligne : 9 + 7 = 16 élèves.",
+              "id": "q2",
+              "options": ["9 élèves", "7 élèves", "32 élèves", "16 élèves"],
+              "question": "Dans un tableau des notes par tranches et par sexe, la ligne « 10 à 12 points » donne 9 garçons et 7 filles. Combien d’élèves ont entre 10 et 12 points au total ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "On additionne les effectifs du tableau : 24 + 18 + 15 + 13 = 70 matchs.",
+              "id": "q3",
+              "options": [
+                "57 matchs au total",
+                "63 matchs au total",
+                "70 matchs au total, toutes équipes confondues.",
+                "48 matchs au total"
+              ],
+              "question": "Les matchs gagnés par quatre équipes sont : A 24, B 18, C 15, D 13. Combien de matchs ont été gagnés au total par les quatre équipes ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "La case à l’intersection de la ligne des filles et de la colonne du vélo vaut 11 : il y a 11 filles à vélo.",
+              "id": "q4",
+              "options": [
+                "23 filles viennent à vélo chaque jour d’école",
+                "11 garçons viennent à vélo chaque jour",
+                "23 élèves utilisent le vélo au collège",
+                "11"
+              ],
+              "question": "Dans un tableau des transports par sexe, la case à l’intersection de la ligne « filles » et de la colonne « vélo » contient 11. Que signifie ce 11 ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "On additionne les trois mois : 40 + 35 + 45 = 120 adhésions.",
+              "id": "q5",
+              "options": [
+                "115 adhésions",
+                "125 adhésions",
+                "80 adhésions",
+                "120 adhésions"
+              ],
+              "question": "Les adhésions à un club sont : janvier 40, février 35, mars 45. Combien d’adhésions le club a-t-il enregistrées sur le trimestre ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "Le total d’une colonne est la somme de ses cases : 14 + 16 = 30 élèves viennent à pied.",
+              "id": "q6",
+              "options": [
+                "14 élèves",
+                "16 élèves",
+                "44 élèves",
+                "30 élèves, 14 garçons et 16 filles additionnés."
+              ],
+              "question": "Dans un tableau des transports, la colonne « à pied » donne 14 garçons et 16 filles, mais le total de la colonne est caché. Que vaut ce total ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "On compare les cases citées : 20 est la plus grande valeur, celle du football en 6e.",
+              "id": "q7",
+              "options": [
+                "Le basket en 5e : 18 élèves",
+                "La natation en 4e : 15 élèves",
+                "Le football en 6e : 20 élèves",
+                "Le tennis en 3e : 12 élèves"
+              ],
+              "question": "Un tableau des sports par niveau donne ces cases : football en 6e : 20 élèves ; basket en 5e : 18 élèves ; natation en 4e : 15 élèves ; tennis en 3e : 12 élèves. Quelle est la plus grande des cases citées ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "On additionne la ligne des garçons : 18 + 12 + 6 = 36 garçons.",
+              "id": "q8",
+              "options": [
+                "36 garçons",
+                "30 garçons",
+                "42 garçons",
+                "24 garçons"
+              ],
+              "question": "Dans un tableau des sports par sexe, les garçons se répartissent ainsi : football 18, basket 12, tennis 6. Combien de garçons pratiquent un de ces trois sports ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "La différence est 15 − 5 = 10 : il y a 10 filles de plus que de garçons.",
+              "id": "q9",
+              "options": [
+                "10",
+                "20 élèves de plus chez les filles que chez les garçons",
+                "5 garçons dansent aussi dans le groupe",
+                "15 filles dansent dans le groupe"
+              ],
+              "question": "Dans un groupe de danse, on compte 15 filles et 5 garçons. De combien les filles dépassent-elles les garçons ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "Un effectif nul dans une case signifie qu’aucune classe de 5e n’a visité le musée le jeudi.",
+              "id": "q10",
+              "options": [
+                "La visite du jeudi a été plus longue.",
+                "Aucune classe de 5e n’a visité le musée le jeudi.",
+                "Le jeudi, le musée était ouvert.",
+                "Tous les élèves de 5e étaient présents."
+              ],
+              "question": "Dans un tableau des visites de musée par classe et par jour, la case « 5e — jeudi » vaut 0. Que signifie ce zéro ?",
+              "type": "single_choice"
+            }
+          ],
+          "title": "Tableaux d’effectifs : totaux et doubles lectures"
+        },
+        {
+          "id": "q06",
+          "questions": [
+            {
+              "correctAnswers": [0, 1],
+              "explanation": "Le pas est l’écart entre deux graduations voisines, et le titre de l’axe précise la grandeur mesurée. Le pas est exprimé dans l’unité de l’axe, pas forcément en centimètres.",
+              "id": "q1",
+              "options": [
+                "Sur un axe gradué, deux graduations voisines permettent de connaître le pas de l’axe.",
+                "Le titre de l’axe indique la grandeur mesurée, par exemple la durée ou l’effectif.",
+                "Le pas d’un axe est toujours égal à 1, quelle que soit la graduation affichée.",
+                "Si le pas vaut 2, les graduations sont nécessairement espacées de 2 cm."
+              ],
+              "question": "Un graphique comporte un axe vertical gradué et un axe horizontal portant des catégories. Quelles affirmations sont vraies ?",
+              "type": "multiple_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Le pas est la différence entre deux graduations voisines : 10 − 0 = 10.",
+              "id": "q2",
+              "options": [
+                "10",
+                "20 unités entre chaque graduation voisine",
+                "20 unités entre la première et la troisième",
+                "30 unités pour atteindre la dernière"
+              ],
+              "question": "Un axe vertical est gradué ainsi : 0, 10, 20, 30, 40. Quel est le pas de cet axe ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "Le sommet du bâton est au milieu entre les graduations 6 et 8 : la valeur lue est 7 kg.",
+              "id": "q3",
+              "options": ["6 kg", "8 kg", "10 kg", "7 kg"],
+              "question": "L’axe vertical d’un diagramme en bâtons sur la masse des sacs de pommes est gradué : 0, 2, 4, 6, 8 kg. Un bâton s’arrête exactement entre 6 et 8, au milieu. Combien pèse ce sac ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "On lit l’étiquette de la graduation atteinte, pas le nombre de graduations comptées : la valeur est 14 élèves.",
+              "id": "q4",
+              "options": [
+                "7 élèves",
+                "28 élèves",
+                "12 élèves",
+                "14 élèves, car la graduation atteinte est étiquetée 14."
+              ],
+              "question": "Sur un axe gradué de 2 en 2 — 0, 2, 4, 6, …, 14 — le sommet d’un bâton arrive à l’étiquette 14. Combien d’élèves ce bâton représente-t-il ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "On monte verticalement depuis l’étiquette 6 h jusqu’au point le plus haut : le maximum est atteint à 6 h.",
+              "id": "q5",
+              "options": ["3 h", "8 h", "12 h", "6 h"],
+              "question": "Sur une courbe du temps de parcours en bus, l’axe horizontal est gradué en heures. Le point le plus haut est situé à la verticale de l’étiquette 6 h. À quelle heure ce maximum est-il atteint ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "On lit l’étiquette de la graduation atteinte par le sommet du bâton : 120 entrées, même si l’axe ne montre pas le zéro.",
+              "id": "q6",
+              "options": [
+                "20 entrées",
+                "120 entrées, l’étiquette de la graduation atteinte.",
+                "3 entrées",
+                "220 entrées"
+              ],
+              "question": "Un graphique des entrées au stade a un axe vertical dont les étiquettes commencent à 100, puis 110, 120. Un bâton arrive à l’étiquette 120. Combien d’entrées représente-t-il ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "Le titre de l’axe précise l’unité : les valeurs sont des prix en euros, donc 25 représente 25 euros.",
+              "id": "q7",
+              "options": [
+                "25 kilogrammes",
+                "25 litres",
+                "25 minutes",
+                "25 euros"
+              ],
+              "question": "L’axe vertical d’un graphique est intitulé « Prix (en €) » et un bâton y atteint la valeur 25. Que représente le nombre 25 dans ce graphique ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "L’écart entre deux graduations voisines est 5 − 0 = 5, exprimé dans l’unité de l’axe : 5 cm de taille.",
+              "id": "q8",
+              "options": [
+                "5 jours",
+                "5 cm de taille entre deux graduations voisines.",
+                "10 cm",
+                "1 semaine"
+              ],
+              "question": "Sur un axe vertical gradué 0, 5, 10, 15, 20 centimètres pour la taille d’une plante, que représente l’écart entre deux graduations voisines ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "Au milieu entre 20 et 30, la valeur lue est (20 + 30) ÷ 2 = 25.",
+              "id": "q9",
+              "options": ["20", "30", "35", "25"],
+              "question": "Un point d’une courbe est situé exactement au milieu entre les graduations 20 et 30 de l’axe vertical. Quelle valeur peut-on lui attribuer ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "Avant toute interprétation, on identifie ce que mesurent les deux axes et les unités employées, sinon les valeurs n’ont pas de sens.",
+              "id": "q10",
+              "options": [
+                "Conclure immédiatement.",
+                "Repérer ce que mesurent les deux axes et l’unité utilisée.",
+                "Choisir la courbe rouge.",
+                "Ignorer les graduations."
+              ],
+              "question": "Un graphique présente deux axes sans aucun titre ni aucune unité. Que faut-il faire en premier avant de l’interpréter ?",
+              "type": "single_choice"
+            }
+          ],
+          "title": "Axes, graduations et échelles : placer une lecture"
+        },
+        {
+          "id": "q07",
+          "questions": [
+            {
+              "correctAnswers": [0, 2],
+              "explanation": "Dans chaque sport, les deux bâtons côte à côte permettent la comparaison, à condition que les séries partagent la même échelle. Sans légende, on ne sait pas quelle couleur désigne quelle classe.",
+              "id": "q1",
+              "options": [
+                "Pour comparer les deux classes dans un même sport, on lit les deux bâtons placés côte à côte.",
+                "On peut comparer les séries même si les axes ont des unités différentes, sans le signaler.",
+                "Les deux séries doivent utiliser la même échelle pour être comparables.",
+                "La série la plus haute est toujours celle qui compte le plus d’élèves, même sans légende."
+              ],
+              "question": "Un diagramme en bâtons groupés compare deux classes, la 4e A et la 4e B, dans plusieurs sports. Quelles affirmations sont vraies ?",
+              "type": "multiple_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "On compare les deux bâtons du mois de mars : 75 − 60 = 15 emprunts de plus en 2024.",
+              "id": "q2",
+              "options": [
+                "60 emprunts",
+                "75 emprunts",
+                "15 emprunts de plus",
+                "135 emprunts"
+              ],
+              "question": "Les emprunts à la bibliothèque au mois de mars sont de 60 en 2023 et de 75 en 2024, représentés par deux bâtons groupés. Combien d’emprunts de plus y a-t-il en 2024 ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "La courbe de Lyon est au-dessus de celle de Nantes chaque mois : Lyon est donc plus chaud sur cette période.",
+              "id": "q3",
+              "options": [
+                "Nantes, car sa courbe est plus colorée",
+                "On ne peut pas lire les températures",
+                "Les deux villes ont la même température",
+                "Lyon"
+              ],
+              "question": "Sur une courbe des températures mensuelles de Lyon et de Nantes, la courbe de Lyon reste au-dessus de celle de Nantes de janvier à juillet. Que peut-on en déduire pour cette période ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "Au point de croisement, les deux courbes ont la même hauteur : les deux températures relevées en avril sont égales.",
+              "id": "q4",
+              "options": [
+                "En avril, il fait plus froid.",
+                "La courbe bleue gagne le match.",
+                "En avril, les deux températures relevées sont égales.",
+                "Les données s’arrêtent en avril."
+              ],
+              "question": "Deux courbes de températures de deux villes se croisent exactement au mois d’avril. Que signifie ce point de croisement ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "On compare les effectifs de filles lus sur les bâtons : 15 filles en classe B contre 12 en classe A.",
+              "id": "q5",
+              "options": [
+                "La classe A, avec 12 filles.",
+                "La classe B, avec 15 filles.",
+                "Les deux classes, avec 14 filles.",
+                "Aucune, les effectifs sont nuls."
+              ],
+              "question": "Dans une classe A de 20 élèves, il y a 12 filles ; dans une classe B de 30 élèves, il y a 15 filles. Quelle classe compte le plus de filles ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "L’augmentation est la différence des deux bâtons : 12 − 8 = 4 élèves de plus.",
+              "id": "q6",
+              "options": [
+                "4 élèves de plus",
+                "12 élèves",
+                "8 élèves",
+                "20 élèves"
+              ],
+              "question": "Les inscrits à un club passent de 8 la première année à 12 la deuxième année, représentés par deux bâtons. Quelle est l’augmentation en nombre d’élèves ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "D’après la légende, le rouge désigne les garçons : leur bâton plus haut au football signifie qu’ils y sont plus nombreux.",
+              "id": "q7",
+              "options": [
+                "Il y a plus de garçons que de filles au football.",
+                "Il y a plus de filles que de garçons au football.",
+                "Les garçons et les filles sont aussi nombreux.",
+                "On ne peut rien lire sur ce graphique."
+              ],
+              "question": "La légende d’un diagramme en bâtons groupés indique « rouge : garçons » et « bleu : filles ». Pour le football, le bâton rouge est plus haut que le bâton bleu. Que signifie-t-il ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "Des hauteurs sur deux graphiques séparés ne sont comparables que si les deux axes des effectifs utilisent la même échelle.",
+              "id": "q8",
+              "options": [
+                "Que les titres sont écrits en rouge.",
+                "Que les deux graphiques ont le même nombre de bâtons.",
+                "Que les couleurs sont identiques partout.",
+                "Que les deux graphiques utilisent la même échelle sur l’axe des effectifs."
+              ],
+              "question": "On veut comparer la hauteur d’un bâton sur un graphique de l’école X avec celle d’un bâton sur un graphique séparé de l’école Y. Que faut-il vérifier avant de les comparer ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "La courbe de A est beaucoup plus raide entre mai et juin : sa progression y est la plus forte.",
+              "id": "q9",
+              "options": [
+                "Celle de B, car sa courbe est plus longue",
+                "Les deux progressions sont exactement égales",
+                "Celle de A",
+                "On ne peut pas comparer deux courbes"
+              ],
+              "question": "La courbe des ventes d’un produit A monte fortement entre mai et juin, tandis que celle du produit B reste presque plate sur le même intervalle. Quelle progression est la plus forte entre mai et juin ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "On additionne les deux séries : 30 + 28 = 58 adhérents au total.",
+              "id": "q10",
+              "options": ["58 élèves", "30 élèves", "28 élèves", "2 élèves"],
+              "question": "Un club compte 30 garçons et 28 filles, représentés par deux bâtons. Combien le club compte-t-il d’adhérents au total ?",
+              "type": "single_choice"
+            }
+          ],
+          "title": "Comparer deux séries sur un même graphique"
+        },
+        {
+          "id": "q08",
+          "questions": [
+            {
+              "correctAnswers": [1, 3],
+              "explanation": "On lit un point en le projetant sur les deux axes : plus il est haut, plus son ordonnée est grande. Des points alignés horizontalement ont la même ordonnée, pas la même abscisse.",
+              "id": "q1",
+              "options": [
+                "La position horizontale d’un point n’a aucune importance.",
+                "Les coordonnées d’un point se lisent en projetant sur les deux axes.",
+                "Deux points alignés horizontalement ont toujours la même abscisse.",
+                "Un point situé plus haut correspond à une plus grande valeur sur l’axe vertical."
+              ],
+              "question": "Un point d’un graphique a pour abscisse 3 et pour ordonnée 12, l’abscisse étant lue sur l’axe horizontal et l’ordonnée sur l’axe vertical. Quelles affirmations sont vraies ?",
+              "type": "multiple_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "L’ordonnée donne la température : le point à 4 h est à la hauteur de 18 °C.",
+              "id": "q2",
+              "options": ["4 °C", "12 °C", "22 °C", "18 °C"],
+              "question": "Un point d’une courbe de températures a pour abscisse 4 heures et pour ordonnée 18 degrés. Quelle température est relevée à 4 h ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "L’abscisse donne l’année, 2018, et l’ordonnée donne la population, 1 200 habitants.",
+              "id": "q3",
+              "options": [
+                "2 018 habitants",
+                "1 200 habitants en 2020",
+                "2018 habitants",
+                "En 2018, le village comptait 1 200 habitants."
+              ],
+              "question": "Sur une courbe de population d’un village par année, le point d’abscisse 2018 est à la hauteur de l’étiquette 1 200. Que lit-on pour l’année 2018 ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "Des points de même ordonnée correspondent à la même valeur mesurée, ici la même taille, à des semaines différentes.",
+              "id": "q4",
+              "options": [
+                "Même semaine de mesure pour les deux plantes",
+                "Les deux plantes ont poussé de la même hauteur ce jour-là",
+                "Même valeur",
+                "Les deux mesures ont été faites le même jour"
+              ],
+              "question": "Deux points d’une courbe de croissance de plantes ont la même ordonnée mais des abscisses différentes, semaines 3 et 5. Que peut-on en déduire ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "Avec un axe commençant à zéro, les hauteurs sont proportionnelles aux effectifs : une hauteur double signifie un effectif double.",
+              "id": "q5",
+              "options": [
+                "Les deux effectifs sont égaux.",
+                "Le plus petit bâton est le plus grand effectif.",
+                "Le plus haut bâton représente le double de l’effectif de l’autre.",
+                "On ne peut rien dire sans les étiquettes."
+              ],
+              "question": "Sur un diagramme en bâtons dont l’axe vertical commence à zéro, un bâton est deux fois plus haut qu’un autre. Comment sont leurs effectifs ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "On soustrait les deux ordonnées : 20 − 12 = 8 unités.",
+              "id": "q6",
+              "options": ["20 unités", "12 unités", "8 unités", "32 unités"],
+              "question": "Deux points ont la même abscisse 5, mais leurs ordonnées sont 12 et 20. Quelle est la différence de leurs ordonnées ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "L’ordonnée se lit en suivant l’horizontale jusqu’à l’axe vertical : elle vaut 15.",
+              "id": "q7",
+              "options": ["6", "21", "15", "9"],
+              "question": "Un point d’une courbe est situé à l’abscisse 6. La droite horizontale passant par ce point rencontre l’axe vertical à la graduation 15. Que vaut l’ordonnée du point ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "Ce sont les étiquettes qui donnent les effectifs : 30 est plus grand que 20, quelle que soit l’apparence des bâtons.",
+              "id": "q8",
+              "options": [
+                "20, car son bâton paraît plus grand au premier regard",
+                "Les deux valeurs sont égales car les bâtons se ressemblent",
+                "30",
+                "On lit 10, la différence visible des hauteurs"
+              ],
+              "question": "Deux bâtons portent les étiquettes 20 et 30, mais le bâton du 20 paraît visuellement presque aussi grand. Lequel représente le plus grand effectif ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Les hauteurs sont proportionnelles aux effectifs : un effectif doublé, de 8 à 16, donne une hauteur doublée, de 4 cm à 8 cm.",
+              "id": "q9",
+              "options": [
+                "8 cm, car l’effectif est doublé.",
+                "4 cm",
+                "6 cm",
+                "16 cm"
+              ],
+              "question": "Avec une échelle où un effectif de 8 élèves donne un bâton de 4 cm, quelle hauteur donne un effectif de 16 élèves sur le même graphique ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Une même abscisse correspond à la même catégorie sur l’axe horizontal, mais les ordonnées différentes donnent deux valeurs différentes.",
+              "id": "q10",
+              "options": [
+                "Même catégorie, deux valeurs différentes.",
+                "Deux catégories, même valeur exactement.",
+                "Même valeur, deux catégories différentes.",
+                "Deux valeurs impossibles à comparer."
+              ],
+              "question": "Deux points sont placés exactement à la verticale l’un de l’autre, avec la même abscisse. Que peut-on en déduire ?",
+              "type": "single_choice"
+            }
+          ],
+          "title": "Lecture d’un point et proportionnalité visuelle"
+        },
+        {
+          "id": "q09",
+          "questions": [
+            {
+              "correctAnswers": [1, 3],
+              "explanation": "Le maximum est le point le plus haut de la courbe, et une courbe qui descend traduit une diminution du niveau. L’axe vertical reste indispensable pour lire les valeurs.",
+              "id": "q1",
+              "options": [
+                "Le maximum est toujours atteint le dernier jour de la période.",
+                "Quand la courbe descend, le niveau d’eau diminue.",
+                "Le maximum se lit sur l’axe horizontal, jamais sur l’axe vertical.",
+                "Le maximum sur la semaine est le point le plus haut de la courbe."
+              ],
+              "question": "Une courbe représente le niveau d’eau d’une rivière relevé chaque jour pendant une semaine. Quelles affirmations sont vraies ?",
+              "type": "multiple_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "Le point le plus haut de la courbe, samedi, est à la hauteur de la graduation 320 entrées.",
+              "id": "q2",
+              "options": [
+                "280 entrées",
+                "300 entrées",
+                "350 entrées",
+                "320 entrées"
+              ],
+              "question": "La fréquentation d’une piscine pendant une semaine atteint son sommet samedi avec 320 entrées, représentées sur une courbe. Combien d’entrées y a-t-il eu ce samedi-là ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Le point le plus bas de la courbe est à 5 h, à la hauteur de −2 °C.",
+              "id": "q3",
+              "options": ["À 5 h, avec −2 °C.", "À 22 h", "À 8 h", "À midi"],
+              "question": "La température d’une nuit passe par son point le plus bas à 5 h, avec −2 °C. À quel moment et avec quelle température ce minimum est-il atteint ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "La baisse est la différence des deux prix : 50 − 42 = 8 €.",
+              "id": "q4",
+              "options": ["8 €", "12 €", "18 €", "50 €"],
+              "question": "Le prix d’un article passe de 50 € lundi à 42 € vendredi. Quelle est la baisse de prix entre lundi et vendredi ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "La courbe monte le matin jusqu’au sommet de 15 h, puis elle redescend : elle monte, puis elle baisse.",
+              "id": "q5",
+              "options": [
+                "Elle monte, puis elle baisse.",
+                "Elle baisse régulièrement du matin jusqu’au soir",
+                "Elle reste exactement constante toute la journée",
+                "Elle monte régulièrement sans jamais redescendre"
+              ],
+              "question": "Une courbe de température monte régulièrement le matin, atteint un sommet à 15 h, puis redescend jusqu’au soir. Comment décrire l’évolution de cette journée ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "Un tronçon horizontal signifie une valeur constante : les ventes restent à 100 articles entre mars et avril.",
+              "id": "q6",
+              "options": [
+                "Elles doublent chaque semaine.",
+                "Elles restent constantes à 100 articles.",
+                "Elles tombent à zéro.",
+                "Elles augmentent de 50."
+              ],
+              "question": "Entre mars et avril, la courbe des ventes d’un magasin reste horizontale au niveau de 100 articles. Que peut-on dire des ventes sur cet intervalle ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "Les hausses sont 2, 8, 2 puis 13 articles : la plus forte est celle d’avril à mai, avec 35 − 22 = 13 articles.",
+              "id": "q7",
+              "options": [
+                "De janvier à février",
+                "D’avril à mai",
+                "De février à mars",
+                "De mars à avril"
+              ],
+              "question": "Les ventes mensuelles sont : janvier 10, février 12, mars 20, avril 22, mai 35 articles. Entre quels mois la hausse est-elle la plus forte ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "Le minimum de la courbe, le mardi, est à la hauteur de la graduation 2 élèves.",
+              "id": "q8",
+              "options": ["5 élèves", "2 élèves", "8 élèves", "4 élèves"],
+              "question": "La courbe des absences d’une classe atteint son point le plus bas le mardi, à la hauteur de 2 élèves. Combien d’absents y a-t-il le mardi ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "La courbe descend d’abord de 60 kg à 56 kg, puis remonte jusqu’à 60 kg le dernier jour.",
+              "id": "q9",
+              "options": [
+                "Il descend régulièrement jusqu’à la fin.",
+                "Il redescend, puis il remonte à 60 kg.",
+                "Il monte d’abord, puis il descend à 40 kg.",
+                "Il reste à 70 kg pendant toute la période."
+              ],
+              "question": "Le poids d’un paquet, relevé chaque jour, part de 60 kg, descend à 56 kg au milieu de la semaine, puis remonte à 60 kg le dernier jour. Comment décrire cette courbe ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "L’écart est la différence entre le maximum et le minimum : 24 − 9 = 15 °C.",
+              "id": "q10",
+              "options": ["24 °C", "9 °C", "15 °C", "33 °C"],
+              "question": "Au cours d’une journée, la température maximale est de 24 °C et la minimale de 9 °C, représentées par les points extrêmes d’une courbe. Quel est l’écart entre ces deux températures ?",
+              "type": "single_choice"
+            }
+          ],
+          "title": "Maximum, minimum et variations d’une courbe"
+        },
+        {
+          "id": "q10",
+          "questions": [
+            {
+              "correctAnswers": [0, 3],
+              "explanation": "Le bâton de 3e est le plus haut, avec 75 piles, et le total est 45 + 60 + 30 + 75 = 210 piles. La 4e, avec 30 piles, a collecté deux fois moins que la 5e.",
+              "id": "q1",
+              "options": [
+                "La classe de 3e a collecté le plus de piles.",
+                "La classe de 4e a collecté deux fois plus que celle de 5e.",
+                "Le bâton de 5e est plus haut que celui de 3e.",
+                "L’effectif total collecté par les quatre classes est 210 piles."
+              ],
+              "question": "Un graphique en bâtons présente les piles collectées par classe : 6e 45, 5e 60, 4e 30, 3e 75. Quelles affirmations sont vraies ?",
+              "type": "multiple_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "On soustrait les deux bâtons : 75 − 30 = 45 piles de plus pour la classe de 3e.",
+              "id": "q2",
+              "options": [
+                "30 piles",
+                "75 piles",
+                "105 piles",
+                "45 piles de plus pour la 3e."
+              ],
+              "question": "Avec les données de collecte de piles des classes — 6e 45, 5e 60, 4e 30, 3e 75 — combien de piles de plus la classe de 3e a-t-elle collectées par rapport à la classe de 4e ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "On additionne les deux classes : 45 + 60 = 105 piles collectées ensemble.",
+              "id": "q3",
+              "options": ["105 piles", "100 piles", "110 piles", "95 piles"],
+              "question": "Toujours avec la collecte de piles — 6e 45, 5e 60, 4e 30, 3e 75 — combien de piles les classes de 6e et de 5e ont-elles collectées ensemble ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "La différence est 60 − 45 = 15 piles.",
+              "id": "q4",
+              "options": [
+                "15",
+                "15 piles collectées de plus par la classe de 5e par rapport à la 6e",
+                "60 piles collectées par la classe de 5e dans le graphique",
+                "45 piles collectées par la classe de 6e dans le graphique"
+              ],
+              "question": "De combien de piles la classe de 5e dépasse-t-elle la classe de 6e dans la collecte, sachant que la 5e en a 60 et la 6e en a 45 ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "Le bâton le plus haut est celui du vendredi, avec 6 km, devant les 5 km du mercredi.",
+              "id": "q5",
+              "options": [
+                "Le mercredi, avec 5 km parcourus",
+                "Vendredi",
+                "Le jeudi, avec 4 km parcourus",
+                "Le mardi, avec 3 km parcourus"
+              ],
+              "question": "Les distances parcourues à vélo chaque jour d’école sont : lundi 2 km, mardi 3 km, mercredi 5 km, jeudi 4 km, vendredi 6 km. Quel jour la distance est-elle la plus grande ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "On additionne les cinq jours : 2 + 3 + 5 + 4 + 6 = 20 km.",
+              "id": "q6",
+              "options": [
+                "18 km",
+                "22 km",
+                "20 km parcourus sur les cinq jours.",
+                "14 km"
+              ],
+              "question": "Avec les distances à vélo de la semaine — 2, 3, 5, 4 et 6 km — quelle distance totale est parcourue sur les cinq jours ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "Au moins 4 km : mercredi (5 km), jeudi (4 km) et vendredi (6 km), soit 3 jours.",
+              "id": "q7",
+              "options": ["2 jours", "3 jours", "4 jours", "5 jours"],
+              "question": "Avec les distances à vélo — lundi 2 km, mardi 3 km, mercredi 5 km, jeudi 4 km, vendredi 6 km — pendant combien de jours parcourt-on au moins 4 km ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "Le tronçon horizontal à la hauteur 60 signifie que le nombre de visiteurs reste constant entre 14 h et 16 h.",
+              "id": "q8",
+              "options": [
+                "Il n’y a aucun visiteur.",
+                "Les visiteurs doublent.",
+                "Le nombre de visiteurs reste à 60 entre 14 h et 16 h.",
+                "La bibliothèque ferme."
+              ],
+              "question": "La courbe des visiteurs d’une bibliothèque donne : 10 h : 20 ; 12 h : 45 ; 14 h : 60 ; 16 h : 60 ; 18 h : 35 visiteurs. Que signifie le tronçon horizontal entre 14 h et 16 h ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "La baisse est la différence des deux lectures : 60 − 35 = 25 visiteurs.",
+              "id": "q9",
+              "options": [
+                "35 visiteurs",
+                "60 visiteurs",
+                "25 visiteurs",
+                "95 visiteurs"
+              ],
+              "question": "D’après la courbe des visiteurs de la bibliothèque — 60 visiteurs à 16 h et 35 à 18 h — de combien le nombre de visiteurs baisse-t-il entre 16 h et 18 h ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "Les bâtons montent régulièrement de 12 à 30 quand le niveau augmente : les inscriptions augmentent avec le niveau de classe.",
+              "id": "q10",
+              "options": [
+                "Les inscriptions diminuent quand le niveau augmente.",
+                "Le nombre d’inscrits est égal dans toutes les classes.",
+                "La classe de 6e compte le plus d’inscrits du club.",
+                "Les inscriptions augmentent avec le niveau de classe."
+              ],
+              "question": "Les inscrits au club d’échecs par niveau sont : 6e 12, 5e 18, 4e 24, 3e 30. Quelle conclusion les bâtons permettent-ils ?",
+              "type": "single_choice"
+            }
+          ],
+          "title": "Lire un graphique : synthèse en situation"
+        }
+      ],
+      "title": "Lire un graphique"
+    },
+    {
+      "id": "u2",
+      "order": 2,
+      "quizzes": [
+        {
+          "id": "q01",
+          "questions": [
+            {
+              "correctAnswers": [0, 2],
+              "explanation": "12/24 vaut un demi pour le football. Les fréquences sont 12/24, 8/24 et 4/24 et leur somme vaut 24/24 = 1. Le basket représente un tiers, pas deux tiers.",
+              "id": "q1",
+              "options": [
+                "La fréquence du football est 12/24, soit un demi.",
+                "La fréquence du basket est 8/24, soit deux tiers.",
+                "La somme des fréquences des trois activités vaut 1.",
+                "La fréquence du tennis est 4/24, soit un tiers."
+              ],
+              "question": "Sur 24 élèves, les activités du mercredi se répartissent ainsi : football 12, basket 8, tennis 4. Quelles affirmations sont vraies ?",
+              "type": "multiple_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "La fréquence est l’effectif divisé par l’effectif total : 14 ÷ 28 = 1/2.",
+              "id": "q2",
+              "options": [
+                "14/28, soit les trois quarts des élèves de la classe",
+                "28/14, soit le double de l’effectif total",
+                "1/2",
+                "1/28, soit un seul élève sur vingt-huit"
+              ],
+              "question": "Dans une classe de 28 élèves, 14 élèves font de la musique le mercredi. Quelle est la fréquence de la musique dans cette classe ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "Il y a 36 − 20 = 16 garçons, donc la fréquence des garçons est 16/36.",
+              "id": "q3",
+              "options": ["20/36", "9/36", "16/36", "36/16"],
+              "question": "Dans une classe de 36 élèves, il y a 20 filles. Quelle est la fréquence des garçons dans cette classe ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "L’effectif est la fréquence multipliée par l’effectif total : 0,25 × 40 = 10 élèves.",
+              "id": "q4",
+              "options": ["4 élèves", "25 élèves", "40 élèves", "10 élèves"],
+              "question": "La fréquence d’une activité est de 0,25 et l’effectif total est de 40 élèves. Combien d’élèves pratiquent cette activité ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "Les fréquences ont le même dénominateur 50 : la plus grande est celle des bleues, 18/50.",
+              "id": "q5",
+              "options": [
+                "Le rouge, avec 10 boules tirées",
+                "Le vert, avec 9 boules tirées dans l’urne",
+                "Bleu",
+                "Le jaune, avec 13 boules tirées"
+              ],
+              "question": "Dans une urne de 50 boules, on compte 10 rouges, 18 bleues, 9 vertes et 13 jaunes. Quelle couleur a la plus grande fréquence ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "Les catégories recouvrent tout l’effectif : la somme de leurs parts vaut l’effectif total divisé par lui-même, soit 1.",
+              "id": "q6",
+              "options": [
+                "100",
+                "28",
+                "1, car les parts recouvrent la totalité de l’effectif.",
+                "La moitié"
+              ],
+              "question": "Un tableau présente les fréquences de toutes les catégories d’une enquête complète, sans catégorie oubliée. Que vaut la somme de toutes ces fréquences ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "Les trois quarts de 32 élèves donnent 3/4 × 32 = 24 élèves.",
+              "id": "q7",
+              "options": ["8 élèves", "24 élèves", "12 élèves", "32 élèves"],
+              "question": "La fréquence d’un sport est de 3/4 et 32 élèves ont été interrogés. Combien d’élèves pratiquent ce sport ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "La fréquence de A est 12/24 = 1/2, celle de B est 15/50 = 3/10 : A a la plus grande fréquence malgré un effectif plus petit.",
+              "id": "q8",
+              "options": [
+                "A : 12 sur 24",
+                "B : 15 sur 50 élèves au total dans la seconde enquête",
+                "Les deux catégories ont exactement la même fréquence",
+                "Impossible, car les totaux sont différents à comparer"
+              ],
+              "question": "La catégorie A compte 12 personnes sur un total de 24, tandis que la catégorie B compte 15 personnes sur un total de 50. Quelle catégorie a la plus grande fréquence ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "Deux cinquièmes de 35 personnes donnent 2/5 × 35 = 14 personnes.",
+              "id": "q9",
+              "options": [
+                "5 personnes",
+                "14 personnes",
+                "35 personnes",
+                "21 personnes"
+              ],
+              "question": "La fréquence d’une activité est de 2/5 et 35 personnes ont été interrogées. Combien de personnes pratiquent cette activité ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "La fréquence est 0 ÷ 30 = 0 : cette catégorie est absente de l’enquête.",
+              "id": "q10",
+              "options": ["0", "1", "30", "1/30"],
+              "question": "Une catégorie d’une enquête sur 30 personnes ne contient aucun répondant, donc un effectif de 0. Quelle est la fréquence de cette catégorie ?",
+              "type": "single_choice"
+            }
+          ],
+          "title": "Fréquences : la part de chaque catégorie"
+        },
+        {
+          "id": "q02",
+          "questions": [
+            {
+              "correctAnswers": [1, 3],
+              "explanation": "50/200 = 0,25, soit 25 % : on multiplie la fréquence par 100 pour obtenir un pourcentage. Une fréquence de 1 correspond à 100 %.",
+              "id": "q1",
+              "options": [
+                "Une fréquence de 1 correspond à 1 %.",
+                "50 élèves sur 200 représentent 25 % de l’effectif total.",
+                "Pour passer d’une fréquence à un pourcentage, on la multiplie par 1 000.",
+                "Une fréquence de 0,25 correspond à 25 %."
+              ],
+              "question": "Sur 200 élèves, 50 choisissent le handball le mercredi. Quelles affirmations sont vraies ?",
+              "type": "multiple_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "La fréquence est 15/60 = 0,25, soit 25 % des élèves.",
+              "id": "q2",
+              "options": ["25 %", "15 %", "60 %", "4 %"],
+              "question": "Dans une classe de 60 élèves, 15 élèves portent des lunettes. Quel pourcentage des élèves portent des lunettes ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "8/40 = 0,20, soit 20 % des élèves de la classe utilisent le bus.",
+              "id": "q3",
+              "options": [
+                "8 %",
+                "20 % des élèves de la classe.",
+                "40 %",
+                "2 %"
+              ],
+              "question": "Sur les 40 élèves d’une classe, 8 viennent au collège en bus. Quel pourcentage d’élèves utilise le bus ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "45/180 = 0,25, soit 25 % des personnes interrogées.",
+              "id": "q4",
+              "options": ["45 %", "180 %", "10 %", "25 %"],
+              "question": "Dans un sondage de 180 personnes, 45 personnes choisissent le train pour partir en vacances. Quel est le pourcentage correspondant ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "75 % de 80 € donnent 0,75 × 80 = 60 €.",
+              "id": "q5",
+              "options": ["75 euros", "20 euros", "60 euros", "80 euros"],
+              "question": "Le budget d’un club représente 75 % des dépenses totales, qui s’élèvent à 80 €. Combien d’euros sont consacrés au club ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "Les catégories recouvrent tout le budget : la somme de leurs parts vaut 100 %.",
+              "id": "q6",
+              "options": [
+                "100 élèves au total dans toutes les catégories",
+                "100 %",
+                "La somme des effectifs de toutes les catégories",
+                "Le nombre de personnes interrogées dans l’enquête"
+              ],
+              "question": "Un diagramme circulaire présente toutes les catégories d’un budget familial, sans en oublier aucune. Que vaut la somme des pourcentages de toutes les catégories ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "La fréquence est 9/60 = 0,15, soit 15 % des adolescents.",
+              "id": "q7",
+              "options": ["9 %", "60 %", "6 %", "15 %"],
+              "question": "Dans un groupe de 60 adolescents, 9 adolescents jouent d’un instrument. Quel pourcentage jouent d’un instrument ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "30 % de 50 élèves donnent 0,30 × 50 = 15 élèves.",
+              "id": "q8",
+              "options": [
+                "30 élèves",
+                "15 élèves, soit 30 % de 50.",
+                "35 élèves",
+                "20 élèves"
+              ],
+              "question": "Les garçons représentent 30 % d’un effectif de 50 élèves. Combien de garçons y a-t-il dans cet effectif ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Un quart vaut 25 %, donc la part d’un quart est plus grande que la part de 20 %.",
+              "id": "q9",
+              "options": [
+                "1/4",
+                "20 %, car 20 est presque 25",
+                "Les deux parts sont égales entre elles",
+                "On ne peut pas comparer un pourcentage"
+              ],
+              "question": "On compare une part de 20 % à une part d’un quart. Laquelle des deux parts est la plus grande ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "On multiplie la fréquence par 100 : 0,4 × 100 = 40 %.",
+              "id": "q10",
+              "options": ["40 %", "4 %", "400 %", "14 %"],
+              "question": "Une fréquence vaut 0,4 dans une enquête. À quel pourcentage cette fréquence correspond-elle ?",
+              "type": "single_choice"
+            }
+          ],
+          "title": "Fréquences en pourcentages"
+        },
+        {
+          "id": "q03",
+          "questions": [
+            {
+              "correctAnswers": [0, 2],
+              "explanation": "La somme vaut 8 + 12 + 16 + 10 + 14 = 60, donc la moyenne est 60 ÷ 5 = 12. La plus grande note est 16, pas la moyenne.",
+              "id": "q1",
+              "options": [
+                "La moyenne des cinq notes est égale à 60 divisé par 5, soit 12.",
+                "La moyenne est la plus grande des cinq notes.",
+                "La somme des cinq notes est égale à 60.",
+                "On obtient la moyenne en additionnant seulement les deux plus grandes notes."
+              ],
+              "question": "Les notes de Léa à cinq contrôles sont 8, 12, 16, 10 et 14. Quelles affirmations sont vraies ?",
+              "type": "multiple_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "La somme est 4 + 6 + 8 + 10 + 12 = 40, et 40 ÷ 5 = 8.",
+              "id": "q2",
+              "options": ["40", "10", "8", "12"],
+              "question": "Calculez la moyenne des cinq valeurs suivantes : 4, 6, 8, 10 et 12.",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "La somme est 10 + 14 + 18 = 42, donc la moyenne est 42 ÷ 3 = 14.",
+              "id": "q3",
+              "options": ["42", "10", "18", "14, car 42 divisé par 3 vaut 14."],
+              "question": "Les notes de Sami à trois contrôles sont 10, 14 et 18. Quelle est la moyenne de ces trois notes ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "La somme est 10 + 15 + 20 + 15 = 60 minutes, et 60 ÷ 4 = 15 minutes.",
+              "id": "q4",
+              "options": [
+                "15 minutes",
+                "10 minutes",
+                "20 minutes",
+                "60 minutes"
+              ],
+              "question": "Les durées de trajet de quatre élèves sont 10, 15, 20 et 15 minutes. Quelle est la durée moyenne d’un trajet ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "La somme est la moyenne multipliée par le nombre de devoirs : 18 × 4 = 72 points.",
+              "id": "q5",
+              "options": ["72 points", "18 points", "36 points", "90 points"],
+              "question": "La moyenne de quatre devoirs de Manon est de 18 points sur 20. Quelle est la somme de ses quatre notes ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "Le nombre de donateurs est le total divisé par la moyenne : 90 ÷ 15 = 6 donateurs.",
+              "id": "q6",
+              "options": [
+                "60 donateurs ont participé à la collecte solidaire",
+                "15 euros donnés en moyenne par chaque donateur",
+                "6",
+                "90 euros donnés au total par les donateurs"
+              ],
+              "question": "Une collecte de 90 € a été réalisée par des donateurs qui ont chacun donné en moyenne 15 €. Combien y a-t-il de donateurs ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "La somme est 2 + 3 + 4 + 5 + 6 = 20 kg, et 20 ÷ 5 = 4 kg.",
+              "id": "q7",
+              "options": ["4 kg", "2 kg", "6 kg", "20 kg"],
+              "question": "Les masses de cinq colis sont 2, 3, 4, 5 et 6 kilogrammes. Quelle est la masse moyenne d’un colis ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "La somme des quatre notes vaut 13 × 4 = 52. Les trois notes connues totalisent 36, donc la quatrième est 52 − 36 = 16.",
+              "id": "q8",
+              "options": [
+                "13",
+                "12",
+                "16, car il manque 52 − 36 = 16 points.",
+                "9"
+              ],
+              "question": "Anas a quatre notes dont trois sont 12, 9 et 15, et sa moyenne sur les quatre notes est de 13 points. Quelle est sa quatrième note ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "La somme est 7 + 7 + 7 = 21, et 21 ÷ 3 = 7 °C.",
+              "id": "q9",
+              "options": [
+                "7 pour les trois valeurs",
+                "3 pour les trois valeurs",
+                "21 pour les trois valeurs",
+                "0 pour les trois valeurs"
+              ],
+              "question": "On relève trois fois la même température de 7 °C. Quelle est la moyenne de ces trois relevés ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "La somme est 12 + 14 + 16 + 14 + 18 + 16 = 90, et 90 ÷ 6 = 15 °C.",
+              "id": "q10",
+              "options": ["12 °C", "15 °C", "18 °C", "90 °C"],
+              "question": "Les températures relevées pendant six jours sont 12, 14, 16, 14, 18 et 16 degrés. Quelle est la température moyenne de ces six jours ?",
+              "type": "single_choice"
+            }
+          ],
+          "title": "Moyenne simple : somme divisée par le nombre de valeurs"
+        },
+        {
+          "id": "q04",
+          "questions": [
+            {
+              "correctAnswers": [0, 2],
+              "explanation": "On multiplie chaque valeur par son effectif, puis on divise la somme pondérée par l’effectif total, ici 4 + 4 + 2 = 10 élèves. Additionner 5, 10 et 15 sans tenir compte des effectifs donnerait 10, ce qui est faux.",
+              "id": "q1",
+              "options": [
+                "Chaque note est multipliée par le nombre d’élèves qui l’ont obtenue.",
+                "On additionne simplement 5, 10 et 15 puis on divise par 3.",
+                "La moyenne pondérée est égale à la somme pondérée divisée par l’effectif total.",
+                "L’effectif total est égal à 3, le nombre de notes différentes."
+              ],
+              "question": "Dans un jeu, 4 élèves marquent 5 points, 4 élèves marquent 10 points et 2 élèves marquent 15 points. Quelles affirmations sont vraies ?",
+              "type": "multiple_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "La somme pondérée est 4 × 5 + 4 × 10 + 2 × 15 = 90, et 90 ÷ 10 = 9 points.",
+              "id": "q2",
+              "options": ["10 points", "15 points", "9 points", "5 points"],
+              "question": "Avec les scores du jeu — 5 points pour 4 élèves, 10 points pour 4 élèves, 15 points pour 2 élèves — quelle est la moyenne pondérée des dix élèves ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "La somme pondérée est 2 × 10 + 3 × 20 = 80, et 80 ÷ 5 = 16 points.",
+              "id": "q3",
+              "options": [
+                "16 points, car (2×10 + 3×20) ÷ 5 = 16.",
+                "15 points",
+                "20 points",
+                "30 points"
+              ],
+              "question": "Deux élèves ont 10 points et trois élèves ont 20 points à un quiz. Quelle est la moyenne pondérée des cinq élèves ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "L’effectif total est la somme des effectifs : 4 + 6 + 5 + 5 = 20 élèves.",
+              "id": "q4",
+              "options": ["16 élèves", "14 élèves", "20 élèves", "42 élèves"],
+              "question": "La répartition des notes d’une classe est : 10 points pour 4 élèves, 12 points pour 6 élèves, 14 points pour 5 élèves, 16 points pour 5 élèves. Combien d’élèves composent la classe ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "La somme pondérée est 3 × 2 + 2 × 4 + 5 × 6 = 6 + 8 + 30 = 44 marches.",
+              "id": "q5",
+              "options": [
+                "44",
+                "144 marches gravies au total par les dix élèves",
+                "12 marches, 2+4+6 sans tenir compte des élèves",
+                "6 marches, le plus grand nombre de marches gravies"
+              ],
+              "question": "Pour monter un escalier, 3 élèves gravissent 2 marches, 2 élèves en gravissent 4 et 5 élèves en gravissent 6. Quelle est la somme pondérée des marches gravies ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "La somme pondérée est 5 × 11 + 3 × 15 + 2 × 13 = 55 + 45 + 26 = 126, et 126 ÷ 10 = 12,6 points.",
+              "id": "q6",
+              "options": ["13", "39", "10", "12,6"],
+              "question": "À un test, 5 élèves obtiennent 11 points, 3 élèves obtiennent 15 points et 2 élèves obtiennent 13 points. Quelle est la moyenne pondérée des dix élèves ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "La somme pondérée est 1 × 20 + 9 × 0 = 20, et 20 ÷ 10 = 2 points.",
+              "id": "q7",
+              "options": [
+                "10 points sur 20 pour la classe",
+                "20 points sur 20 pour la classe",
+                "2 points sur 20 pour la classe",
+                "11 points sur 20 pour la classe"
+              ],
+              "question": "Dans une classe de dix élèves, un seul élève a 20 points et les neuf autres ont 0 point. Quelle est la moyenne de la classe ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "La somme pondérée est 3 × 12 + 3 × 15 + 3 × 18 = 135, et 135 ÷ 9 = 15 points.",
+              "id": "q8",
+              "options": [
+                "12",
+                "18",
+                "15, car les trois effectifs sont égaux.",
+                "45"
+              ],
+              "question": "Trois élèves ont chacun 12 points, trois élèves ont chacun 15 points et trois élèves ont chacun 18 points. Quelle est la moyenne pondérée des neuf élèves ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "La somme pondérée est 3 × 6 + 1 × 18 = 36, et 36 ÷ 4 = 9 points.",
+              "id": "q9",
+              "options": ["12", "18", "6", "9"],
+              "question": "Trois élèves ont 6 points et un seul élève a 18 points. Quelle est la moyenne pondérée des quatre élèves ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "Le nombre d’élèves est la somme pondérée divisée par la moyenne : 240 ÷ 12 = 20 élèves.",
+              "id": "q10",
+              "options": ["12 élèves", "20 élèves", "240 élèves", "60 élèves"],
+              "question": "La somme pondérée des points d’un groupe est de 240 et la moyenne pondérée est de 12 points. Combien d’élèves composent le groupe ?",
+              "type": "single_choice"
+            }
+          ],
+          "title": "Moyenne pondérée : tenir compte des effectifs"
+        },
+        {
+          "id": "q05",
+          "questions": [
+            {
+              "correctAnswers": [1, 2],
+              "explanation": "Une moyenne de 12 signifie que la somme des notes divisée par leur nombre vaut 12, valeur comprise entre le minimum et le maximum. Tous les élèves n’ont pas forcément 12, et la moyenne n’est pas la note la plus fréquente.",
+              "id": "q1",
+              "options": [
+                "Tous les élèves ont exactement la moyenne comme note.",
+                "La moyenne peut être comprise entre le minimum et le maximum de la série.",
+                "La moyenne de 12 signifie que la somme des notes divisée par leur nombre vaut 12.",
+                "La moyenne est toujours égale à la note la plus fréquente."
+              ],
+              "question": "Une classe obtient une moyenne de 12 à un contrôle de mathématiques. Quelles affirmations sont vraies ?",
+              "type": "multiple_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "La moyenne est la somme des températures divisée par leur nombre : 14 °C ne signifie pas que chaque jour a fait 14 °C.",
+              "id": "q2",
+              "options": [
+                "Chaque jour, il a fait exactement 14 °C.",
+                "Le jour le plus chaud a fait 14 °C.",
+                "Il a fait 14 °C toute la semaine.",
+                "La somme des températures divisée par leur nombre vaut 14 °C."
+              ],
+              "question": "La température moyenne d’une semaine est de 14 °C, calculée à partir des températures relevées chaque jour. Que signifie concrètement ce 14 °C ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "Aucune note de la série ne vaut 14 : la moyenne n’est pas nécessairement une valeur observée.",
+              "id": "q3",
+              "options": [
+                "Oui, car la moyenne est une valeur de la série",
+                "Oui, tous les élèves ont la même note",
+                "Non",
+                "Oui, la moyenne est toujours observée"
+              ],
+              "question": "Les notes d’une série sont 4, 18 et 20, de moyenne 14. Un élève de cette série a-t-il forcément obtenu 14 points ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "25 minutes est la moyenne par trajet : chaque trajet n’a pas duré exactement 25 minutes.",
+              "id": "q4",
+              "options": [
+                "25 minutes pour chaque trajet effectué",
+                "40 minutes pour chaque trajet effectué",
+                "10 minutes pour chaque trajet effectué",
+                "25 minutes en moyenne par trajet"
+              ],
+              "question": "Le trajet domicile-collège dure en moyenne 25 minutes, alors que certains trajets ont duré 10 minutes et d’autres 40 minutes. Que signifie cette moyenne de 25 minutes ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "La moyenne vaut 10, mais les notes vont de 0 à 20 : la moyenne seule masque de très grands écarts.",
+              "id": "q5",
+              "options": [
+                "Toutes les notes valent 10.",
+                "La moyenne est le maximum de la série.",
+                "Malgré une moyenne de 10, les notes sont très écartées, de 0 à 20.",
+                "Aucun élève n’a moins de 10."
+              ],
+              "question": "Les notes d’un élève sont 0, 9, 11 et 20, de moyenne 10. Que peut-on dire en regardant aussi les notes extrêmes ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "Les cinq notes totalisent 5 × 12 = 60 points. Avec le 18, le total est 78, et 78 ÷ 6 = 13 points.",
+              "id": "q6",
+              "options": ["12", "13", "18", "15"],
+              "question": "Cinq notes ont une moyenne de 12 points. On ajoute une sixième note de 18 points. Quelle est la nouvelle moyenne des six notes ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "Les quatre notes totalisent 60 points. Avec le 6, le total est 66, et 66 ÷ 5 = 13,2 points : la moyenne baisse.",
+              "id": "q7",
+              "options": [
+                "14",
+                "15",
+                "16,2",
+                "13,2, car la nouvelle note est inférieure à 15."
+              ],
+              "question": "Quatre notes ont une moyenne de 15 points. On ajoute une cinquième note de 6 points. Quelle est la nouvelle moyenne des cinq notes ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Neuf personnes sur dix gagnent 1 000 € : le revenu de 10 000 € tire la moyenne à 1 900 € et masque la situation de la majorité.",
+              "id": "q8",
+              "options": [
+                "Elle est tirée vers le haut par le revenu de 10 000 €.",
+                "Elle vaut 1 000 € pour chaque personne.",
+                "Elle est inférieure au revenu le plus petit.",
+                "Elle indique que tout le monde gagne 1 900 €."
+              ],
+              "question": "Neuf personnes gagnent 1 000 € par mois et une personne gagne 10 000 € par mois, ce qui donne une moyenne de 1 900 €. Pourquoi cette moyenne est-elle trompeuse pour décrire la majorité ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "La moyenne de B est supérieure : globalement, B réussit mieux en moyenne, sans que chaque élève de B dépasse chaque élève de A.",
+              "id": "q9",
+              "options": [
+                "Tous les élèves de B dépassent tous ceux de A",
+                "Chaque élève de B a exactement 14 points",
+                "Les deux classes ont les mêmes notes",
+                "B en moyenne"
+              ],
+              "question": "Deux classes passent le même contrôle : la classe A a une moyenne de 12 et la classe B une moyenne de 14. Que peut-on en déduire ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "La somme est −4 + 2 + 8 = 6, et 6 ÷ 3 = 2 °C.",
+              "id": "q10",
+              "options": ["−4 °C", "8 °C", "2 °C", "6 °C"],
+              "question": "Les températures relevées sont −4 °C, 2 °C et 8 °C. Quelle est leur moyenne ?",
+              "type": "single_choice"
+            }
+          ],
+          "title": "Interpréter une moyenne : sens et limites"
+        },
+        {
+          "id": "q06",
+          "questions": [
+            {
+              "correctAnswers": [0, 2],
+              "explanation": "L’augmentation est 50 − 40 = 10 €, soit 10/40 = 25 % du prix initial. Le nouveau prix vaut 125 % de l’ancien, pas 25 %.",
+              "id": "q1",
+              "options": [
+                "L’augmentation est de 10 €.",
+                "Le prix a augmenté de 10 %.",
+                "L’augmentation relative est de 10/40, soit 25 %.",
+                "Le nouveau prix est égal à 25 % de l’ancien prix."
+              ],
+              "question": "Un article passe de 40 € à 50 €. Quelles affirmations sont vraies ?",
+              "type": "multiple_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "La baisse est de 20 € sur un prix initial de 80 € : 20/80 = 0,25, soit 25 %.",
+              "id": "q2",
+              "options": ["25 %", "20 %", "60 %", "75 %"],
+              "question": "Un billet passe de 80 € à 60 €. Quel est le pourcentage de baisse par rapport au prix initial ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "L’augmentation est de 6 élèves sur 30, soit 6/30 = 0,20, c’est-à-dire 20 %.",
+              "id": "q3",
+              "options": [
+                "20 %, car 6 élèves sur 30 représentent un cinquième.",
+                "6 %",
+                "16 %",
+                "66 %"
+              ],
+              "question": "Le nombre d’inscrits à un club passe de 30 à 36 élèves. Quelle est l’augmentation en pourcentage ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "La réduction est de 18 € sur 90 € : 18/90 = 0,20, soit 20 %.",
+              "id": "q4",
+              "options": ["18 %", "20 %", "72 %", "25 %"],
+              "question": "Un article à 90 € est soldé à 72 €. Quel est le pourcentage de réduction par rapport au prix initial ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "Une réduction de 15 % de 60 € vaut 9 € : le nouveau prix est 60 − 9 = 51 €, et non 60 − 15.",
+              "id": "q5",
+              "options": [
+                "45 € après une baisse de 15 euros sur le prix",
+                "51 €",
+                "60 € avant l’application de la réduction affichée",
+                "15 € le montant exact de la réduction appliquée"
+              ],
+              "question": "Un manteau à 60 € bénéficie d’une réduction de 15 %. Quel est son nouveau prix ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "La hausse de 20 % de 25 € vaut 5 € : le nouveau prix est 25 + 5 = 30 €.",
+              "id": "q6",
+              "options": ["45 €", "20 €", "30 €", "5 €"],
+              "question": "Un billet de train à 25 € augmente de 20 %. Combien coûte-t-il après cette hausse ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "La baisse est de 10 personnes sur 50, soit 10/50 = 20 %.",
+              "id": "q7",
+              "options": [
+                "Une baisse de 10 %.",
+                "Une baisse de 20 %, soit 10 personnes de moins.",
+                "Une baisse de 40 %.",
+                "Une hausse de 20 %."
+              ],
+              "question": "L’effectif d’un club passe de 50 à 40 personnes. Comment décrire cette évolution ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "Après la hausse de 25 %, le prix vaut 100 €. La baisse de 25 % de 100 € est 25 €, donc le prix final est 75 €, pas 80 €.",
+              "id": "q8",
+              "options": ["80 €", "75 €", "100 €", "50 €"],
+              "question": "Un prix de 80 € augmente de 25 %, puis le nouveau prix baisse de 25 %. Quel est le prix final ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "En points de pourcentage, l’augmentation est 30 − 20 = 10 points. L’augmentation relative de 50 % est un autre calcul.",
+              "id": "q9",
+              "options": [
+                "10 points",
+                "10 points de pourcentage entre les deux taux mesurés",
+                "50 % d’augmentation relative du taux de réussite",
+                "30 % le nouveau taux de réussite affiché"
+              ],
+              "question": "Le taux de réussite à un examen passe de 20 % à 30 %. De combien de points le taux augmente-t-il ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "L’augmentation est de 100 habitants sur 1 000, soit 100/1 000 = 0,10, c’est-à-dire 10 %.",
+              "id": "q10",
+              "options": ["100 %", "1 %", "110 %", "10 %"],
+              "question": "La population d’une ville passe de 1 000 à 1 100 habitants. Quel est le pourcentage d’augmentation ?",
+              "type": "single_choice"
+            }
+          ],
+          "title": "Évolutions en pourcentage : hausses et baisses"
+        },
+        {
+          "id": "q07",
+          "questions": [
+            {
+              "correctAnswers": [0, 2],
+              "explanation": "Sans zéro à l’origine, les hauteurs visibles ne respectent plus les proportions des valeurs : seules les étiquettes permettent de comparer. Des échelles différentes rendent les hauteurs non comparables.",
+              "id": "q1",
+              "options": [
+                "Lorsque l’axe vertical ne commence pas à zéro, les hauteurs visibles ne sont pas proportionnelles aux valeurs.",
+                "Le bâton qui semble deux fois plus haut a nécessairement une valeur double.",
+                "Il faut lire les étiquettes des graduations avant de comparer deux bâtons.",
+                "Une échelle différente entre deux graphiques rend les hauteurs directement comparables."
+              ],
+              "question": "Un graphique a un axe vertical qui commence à 100 au lieu de zéro, avec des bâtons étiquetés 110 et 120. Quelles affirmations sont vraies ?",
+              "type": "multiple_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "On lit les étiquettes, pas les hauteurs visibles tronquées : 120 est plus grand que 110.",
+              "id": "q2",
+              "options": [
+                "110, car l’étiquette lue sur l’axe vertical est plus élevée",
+                "120",
+                "110, car son bâton paraît plus grand visuellement",
+                "Les deux bâtons représentent la même valeur totale"
+              ],
+              "question": "Sur un axe vertical commençant à 100, deux bâtons portent les étiquettes 110 et 120 et paraissent presque égaux. Lequel représente le plus grand effectif ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "L’intervalle entre 20 et 100 est huit fois plus grand que les intervalles de 10 : les espacements ne sont pas réguliers.",
+              "id": "q3",
+              "options": [
+                "Toutes les graduations valent 10.",
+                "Le dernier intervalle est beaucoup plus grand que les précédents.",
+                "L’axe est nécessairement faux.",
+                "La hauteur se lit sans les étiquettes."
+              ],
+              "question": "Un axe vertical porte les étiquettes 0, 10, 20, 100, 110, avec un grand espace entre 20 et 100. Que remarque-t-on sur cet axe ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "Les étiquettes passent de 100 à 110 : l’augmentation réelle est de 10, l’impression de doublement vient de l’axe tronqué.",
+              "id": "q4",
+              "options": [
+                "Les ventes ont doublé en un an.",
+                "Les ventes n’augmentent que de 10, malgré l’impression visuelle.",
+                "Les ventes valent 20 au total.",
+                "Les ventes ont baissé de 10."
+              ],
+              "question": "Un graphique dont l’axe vertical commence à 100 fait paraître des ventes passées de 100 à 110 comme un énorme bond, sous le titre « Les ventes explosent ». Quelle est la réalité des ventes ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "La variation maximale est 21 − 19 = 2 °C : l’axe resserré amplifie visuellement de petites variations.",
+              "id": "q5",
+              "options": [
+                "20 degrés entre la valeur la plus basse et la plus haute relevées",
+                "20 degrés, la valeur centrale de l’axe vertical du graphique",
+                "2 °C",
+                "19 degrés, la première graduation visible sur l’axe"
+              ],
+              "question": "Sur une courbe dont l’axe vertical va seulement de 19 °C à 21 °C, la température varie entre ces deux extrêmes. De combien de degrés varie-t-elle au maximum ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "Pour des bâtons, un axe commençant à zéro rend les hauteurs proportionnelles aux effectifs et évite l’impression trompeuse.",
+              "id": "q6",
+              "options": [
+                "Un axe vertical commençant à 90.",
+                "Un axe sans aucune graduation.",
+                "Un axe vertical commençant à zéro.",
+                "Un axe qui change d’échelle en cours."
+              ],
+              "question": "Pour présenter honnêtement des bâtons d’effectifs allant de 95 à 115 élèves, quel axe vertical faut-il choisir ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "La courbe relie deux mesures quotidiennes : entre lundi et mardi, elle ne donne qu’une interpolation, pas une mesure précise.",
+              "id": "q7",
+              "options": [
+                "Il y avait exactement cinq absents mercredi.",
+                "On ne connaît pas précisément le nombre d’absents entre les deux jours mesurés.",
+                "La courbe donne le nombre d’absents à chaque minute.",
+                "Les absents ont augmenté de cinq par jour."
+              ],
+              "question": "Une courbe des absences journalières relie le lundi au mardi par un segment qui passe par la valeur 5 absents au milieu. Que peut-on affirmer sur ce milieu de journée ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Sans titre ni unité sur les axes, le nombre 12 n’a pas de signification identifiable dans ce graphique.",
+              "id": "q8",
+              "options": [
+                "On ne peut pas le savoir sans titre ni unité.",
+                "12 euros",
+                "12 élèves",
+                "12 kilogrammes"
+              ],
+              "question": "Un graphique montre un bâton à la hauteur 12, mais ni titre ni unité ne figurent sur les axes. Que représente ce nombre 12 ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Les deux courbes utilisent des unités et des échelles différentes : on les compare avec prudence, chacune selon son axe.",
+              "id": "q9",
+              "options": [
+                "Comparer les deux séries avec prudence, selon leurs unités.",
+                "Comparer les deux séries comme si elles avaient la même unité.",
+                "Additionner les deux séries sans regarder les axes.",
+                "Conclure que les deux grandeurs sont identiques."
+              ],
+              "question": "Un graphique utilise deux axes verticaux différents, l’un en élèves et l’autre en euros, pour deux courbes superposées. Quelle précaution faut-il prendre ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "Étirer ou resserrer les axes change l’apparence de la pente : seules les valeurs lues sur les axes donnent la hausse réelle.",
+              "id": "q10",
+              "options": [
+                "La pente seule donne la hausse exacte.",
+                "Les axes n’ont aucune influence.",
+                "La courbe monte de 20 °C.",
+                "L’allure de la courbe dépend aussi de l’échelle choisie sur les axes."
+              ],
+              "question": "Une courbe de température paraît très douce sur un graphique, mais l’étiquette montre une hausse de 2 °C par jour. Pourquoi l’allure visuelle peut-elle être trompeuse ?",
+              "type": "single_choice"
+            }
+          ],
+          "title": "Lecture critique : échelle, origine et impression visuelle"
+        },
+        {
+          "id": "q08",
+          "questions": [
+            {
+              "correctAnswers": [1, 3],
+              "explanation": "Une courbe convient à une évolution au fil du temps et des bâtons comparent des catégories distinctes comme les sports. Un camembert ne montre pas l’évolution sur dix ans.",
+              "id": "q1",
+              "options": [
+                "Pour une seule valeur isolée, une courbe de vingt points est nécessaire.",
+                "Pour montrer l’évolution d’une température au fil des jours, une courbe est adaptée.",
+                "Pour montrer l’évolution sur dix ans, un camembert est le meilleur choix.",
+                "Pour comparer des effectifs de sports distincts, des bâtons sont adaptés."
+              ],
+              "question": "On dispose de données sur les trajets, les sports et un budget. Quels choix de graphique sont adaptés ?",
+              "type": "multiple_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "La population est relevée chaque année : une courbe montre bien l’évolution de cette grandeur au fil du temps.",
+              "id": "q2",
+              "options": [
+                "Camembert des années prises une par une",
+                "Bâtons des parts de chaque année dans le total",
+                "Courbe",
+                "Histogramme des tranches d’âges des habitants"
+              ],
+              "question": "On veut montrer l’évolution de la population d’un village de 2015 à 2024, avec une valeur par année. Quel graphique est le mieux adapté ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "Les catégories forment des parts d’un total : un diagramme circulaire les représente par des secteurs proportionnels.",
+              "id": "q3",
+              "options": [
+                "Courbe des mois de l’année",
+                "Bâtons sans totaux",
+                "Tableau de notes",
+                "Diagramme circulaire, car il montre les parts du budget total."
+              ],
+              "question": "On veut montrer les parts du budget d’une famille entre loyer, nourriture, transport et loisirs, dont le total est connu. Quel graphique est le mieux adapté ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "Les classes sont des catégories distinctes à comparer : des bâtons séparés conviennent, sans suggérer de continuité entre elles.",
+              "id": "q4",
+              "options": [
+                "Diagramme circulaire",
+                "Courbe d’évolution annuelle",
+                "Diagramme en bâtons",
+                "Histogramme des tailles"
+              ],
+              "question": "On veut comparer le nombre d’élèves des classes de 6e, 5e, 4e et 3e, quatre catégories distinctes sans ordre chronologique. Quel graphique est le mieux adapté ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "Les tailles sont des valeurs continues regroupées par tranches : un histogramme à rectangles accolés est adapté.",
+              "id": "q5",
+              "options": [
+                "Camembert",
+                "Courbe de température",
+                "Bâtons des prénoms",
+                "Histogramme, car les tailles sont regroupées par tranches."
+              ],
+              "question": "On veut représenter la répartition des tailles des élèves par tranches de 10 cm, de 1,40 m à 1,90 m. Quel graphique est le mieux adapté ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "Le prix est relevé mois après mois : une courbe relie ces mesures et montre l’évolution au fil du temps.",
+              "id": "q6",
+              "options": [
+                "Le camembert des douze mois",
+                "Les bâtons des prénoms des pompistes",
+                "L’histogramme des tailles de voitures",
+                "La courbe"
+              ],
+              "question": "On relève le prix de l’essence le premier de chaque mois pendant un an. Quel graphique montre le mieux l’évolution de ce prix ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "Quatre catégories distinctes se comparent par des bâtons, dont les hauteurs donnent directement les effectifs.",
+              "id": "q7",
+              "options": [
+                "Un camembert pour comparer les catégories",
+                "Une courbe pour comparer les catégories",
+                "Un tableau sans lecture possible ici",
+                "Des bâtons pour comparer les catégories"
+              ],
+              "question": "On dispose des effectifs de quatre sports distincts, sans chercher à montrer des parts d’un total. Quel graphique privilégier pour comparer ces effectifs ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "Les notes sont regroupées en tranches continues : un histogramme à rectangles accolés représente leurs effectifs.",
+              "id": "q8",
+              "options": [
+                "Diagramme circulaire des notes",
+                "Histogramme",
+                "Courbe des températures du jour",
+                "Bâtons des prénoms des élèves"
+              ],
+              "question": "On veut représenter la répartition des notes d’un devoir par tranches de 5 points : 0 à 5, 5 à 10, 10 à 15, 15 à 20. Quel graphique est le mieux adapté ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "Les cinq postes forment des parts du budget total : un diagramme circulaire montre ces parts par des secteurs.",
+              "id": "q9",
+              "options": [
+                "Une courbe des dépenses mensuelles.",
+                "Des bâtons des dépenses par poste.",
+                "Un diagramme circulaire des dépenses.",
+                "Un histogramme des dépenses par tranche."
+              ],
+              "question": "On veut montrer la répartition des dépenses d’un foyer entre cinq postes, qui forment ensemble le budget total. Quel graphique est le mieux adapté ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Deux séries, garçons et filles, sont à comparer niveau par niveau : des bâtons groupés avec une légende conviennent.",
+              "id": "q10",
+              "options": [
+                "Des bâtons groupés, avec une couleur par série.",
+                "Un seul camembert",
+                "Une courbe sans légende",
+                "Un titre sans graphique"
+              ],
+              "question": "On veut comparer, pour chaque niveau de classe, le nombre de garçons et le nombre de filles inscrits à un club. Quel graphique est le mieux adapté ?",
+              "type": "single_choice"
+            }
+          ],
+          "title": "Choisir le graphique adapté aux données"
+        },
+        {
+          "id": "q09",
+          "questions": [
+            {
+              "correctAnswers": [0, 2],
+              "explanation": "On organise d’abord les données en tableau, puis on indique la grandeur mesurée sur chaque axe. On n’invente jamais une valeur manquante, et les couleurs seules n’expliquent rien.",
+              "id": "q1",
+              "options": [
+                "Avant de dessiner un graphique, on organise les données dans un tableau clair.",
+                "On peut inventer une valeur manquante pour compléter rapidement le graphique.",
+                "Chaque graphique doit indiquer la grandeur mesurée sur ses axes.",
+                "Les couleurs suffisent à expliquer les données sans aucun titre."
+              ],
+              "question": "Avant de tracer un graphique sur les trajets des élèves, on prépare les données. Quelles affirmations sont vraies ?",
+              "type": "multiple_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "Le jeudi, le tableau donne 19 °C : le point de la courbe pour jeudi est donc à l’ordonnée 19 °C.",
+              "id": "q2",
+              "options": ["17 °C", "14 °C", "16 °C", "19 °C"],
+              "question": "Un tableau donne les températures de la semaine : lundi 15 °C, mardi 17 °C, mercredi 14 °C, jeudi 19 °C, vendredi 16 °C. Si on trace la courbe, quelle ordonnée aura le point du jeudi ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "Le plus grand effectif est celui du chant, 24 élèves : son bâton est le plus haut.",
+              "id": "q3",
+              "options": [
+                "La danse",
+                "Le théâtre",
+                "Le chant, avec un bâton de 24 élèves.",
+                "Les trois activités"
+              ],
+              "question": "Les effectifs d’activités du mercredi sont : chant 24 élèves, danse 18 élèves, théâtre 12 élèves. Si on trace un diagramme en bâtons, quel bâton sera le plus haut ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "12 personnes sur 60 représentent un cinquième du total : l’angle vaut 360° ÷ 5 = 72°.",
+              "id": "q4",
+              "options": [
+                "60 degrés, un sixième du cercle complet de 360 degrés",
+                "60 degrés, l’effectif total des personnes interrogées",
+                "12 degrés, l’effectif de la catégorie concernée",
+                "72°"
+              ],
+              "question": "Pour tracer un diagramme circulaire, une catégorie compte 12 personnes sur un total de 60. Quel angle doit avoir son secteur ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "10/50 = 0,20, soit 20 % : telle est la fréquence en pourcentage à inscrire.",
+              "id": "q5",
+              "options": ["20 %", "10 %", "50 %", "80 %"],
+              "question": "Dans un tableau de fréquences, une catégorie compte 10 personnes sur un total de 50. Quelle fréquence en pourcentage doit-on inscrire ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Sur l’axe du temps, les mois doivent être dans l’ordre chronologique avant de relier les points de la courbe.",
+              "id": "q6",
+              "options": [
+                "Remettre les mois dans l’ordre chronologique avant de relier les points.",
+                "Relier les points au hasard.",
+                "Supprimer le mois de mars.",
+                "Changer les valeurs du tableau."
+              ],
+              "question": "Un tableau des températures mensuelles est présenté dans le désordre : mars, janvier, avril, février. Que faut-il faire avant de relier les points d’une courbe ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "Un axe de 0 à 100 par pas de 10 couvre toutes les valeurs, y compris 95, avec une lecture simple.",
+              "id": "q7",
+              "options": [
+                "Graduer l’axe de 0 à 10 par 100.",
+                "Ne mettre aucune graduation sur l’axe.",
+                "Graduer l’axe de 90 à 100 seulement.",
+                "Graduer l’axe de 0 à 100 par 10."
+              ],
+              "question": "On doit représenter des effectifs dont la plus grande valeur est 95. Quelle graduation de l’axe vertical est la plus pratique ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "Les tranches de masse se suivent sans trou : les rectangles de l’histogramme sont accolés les uns aux autres.",
+              "id": "q8",
+              "options": [
+                "Rectangles séparés par des espaces comme des catégories discrètes",
+                "Points reliés dans le désordre chronologique complet",
+                "Secteurs dont les angles sont proportionnels aux masses",
+                "Rectangles accolés"
+              ],
+              "question": "Comment tracer les rectangles d’un histogramme des masses par tranches de 1 kg ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "Le titre doit indiquer la grandeur, les jours et la période : les températures relevées chaque jour de la semaine.",
+              "id": "q9",
+              "options": [
+                "Température relevée chaque mois de l’année",
+                "Température relevée une seule fois en classe",
+                "Température relevée chaque jour de la semaine",
+                "Température relevée dans une autre ville"
+              ],
+              "question": "Quel titre convient pour un graphique qui représente les températures relevées chaque jour pendant une semaine ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "Les angles du diagramme circulaire se calculent à partir des fréquences, qui exigent le bon effectif total.",
+              "id": "q10",
+              "options": [
+                "Pour choisir la couleur rouge.",
+                "Pour supprimer une catégorie.",
+                "Pour éviter les titres.",
+                "Pour calculer chaque fréquence avec le bon effectif total."
+              ],
+              "question": "Pourquoi faut-il vérifier la somme des effectifs d’un tableau avant de tracer un diagramme circulaire ?",
+              "type": "single_choice"
+            }
+          ],
+          "title": "Représenter les données : tableau puis graphique"
+        },
+        {
+          "id": "q10",
+          "questions": [
+            {
+              "correctAnswers": [0, 3],
+              "explanation": "Une conclusion fiable s’appuie sur les valeurs lues et distingue hausse en effectif et hausse en pourcentage. Un graphique ne donne pas à lui seul la cause d’une évolution.",
+              "id": "q1",
+              "options": [
+                "Une conclusion fiable cite les valeurs lues sur le graphique.",
+                "Une conclusion peut affirmer des valeurs qui ne figurent pas dans les données.",
+                "Un graphique seul permet toujours de connaître la cause d’une évolution.",
+                "Il faut distinguer une hausse en effectif d’une hausse en pourcentage."
+              ],
+              "question": "On lit un graphique sur les résultats d’une enquête. Quelles précautions permettent une conclusion fiable ?",
+              "type": "multiple_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "Les deux courbes montent ensemble, mais cela ne prouve pas une cause : d’autres facteurs peuvent expliquer les deux évolutions.",
+              "id": "q2",
+              "options": [
+                "Non, pas seulement",
+                "Oui, la hausse de l’essence cause celle des vélos",
+                "Oui, les deux courbes montent exactement ensemble",
+                "Oui, le graphique donne la cause certaine"
+              ],
+              "question": "Sur un graphique, les ventes de vélos et le prix de l’essence augmentent tous les deux au fil des mois. Peut-on conclure que la hausse de l’essence cause la hausse des ventes de vélos ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "L’enquête ne porte que sur 30 élèves présents à la cantine : elle ne permet pas de généraliser à tous les élèves du collège.",
+              "id": "q3",
+              "options": [
+                "Non, l’enquête ne concerne qu’un petit groupe d’élèves interrogés.",
+                "Oui, tous les élèves aiment le chocolat.",
+                "Oui, 30 élèves suffisent toujours.",
+                "Oui, le résultat est certain."
+              ],
+              "question": "Une enquête sur le chocolat a interrogé seulement les 30 élèves présents à la cantine un jour donné. Peut-on affirmer que tous les élèves du collège partagent le même goût pour le chocolat ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [0],
+              "explanation": "200 est le double de 100 : les emprunts ont doublé entre 2020 et 2024.",
+              "id": "q4",
+              "options": [
+                "Les emprunts ont doublé entre 2020 et 2024.",
+                "Les emprunts ont triplé entre 2020 et 2024.",
+                "Les emprunts ont baissé entre 2020 et 2024.",
+                "Les emprunts sont restés stables entre 2020 et 2024."
+              ],
+              "question": "Les emprunts d’une bibliothèque passent de 100 en 2020 à 200 en 2024. Quelle conclusion ces deux valeurs permettent-elles ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "Sans unité sur l’axe, on ne sait pas si 12 sont des kilomètres, des mètres ou autre chose : la conclusion manque de précision.",
+              "id": "q5",
+              "options": [
+                "L’unité est inutile pour interpréter ce graphique",
+                "Il manque l’unité",
+                "12 représente forcément 12 kilomètres parcourus",
+                "12 élèves ont été interrogés dans l’enquête"
+              ],
+              "question": "Un graphique sur les distances domicile-école porte des valeurs comme 12, sans indiquer d’unité sur l’axe. Quel est le problème pour conclure ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "La moyenne de B, 14, est supérieure à celle de A, 12 : B a mieux réussi en moyenne, sans que chaque élève de B dépasse chaque élève de A.",
+              "id": "q6",
+              "options": [
+                "Chaque élève de B a une meilleure note que chaque élève de A.",
+                "La classe B a mieux réussi en moyenne que la classe A.",
+                "Tous les élèves de B ont exactement 14 points.",
+                "La classe A a mieux réussi que la classe B."
+              ],
+              "question": "La classe A obtient une moyenne de 12 à un contrôle et la classe B une moyenne de 14 au même contrôle. Quelle conclusion est correcte ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "Le pourcentage ne concerne que les élèves interrogés : il ne faut pas l’étendre à tous les élèves du collège ni aux professeurs.",
+              "id": "q7",
+              "options": [
+                "60 % des élèves du collège préfèrent le football.",
+                "60 % des professeurs préfèrent le football.",
+                "60 % des élèves interrogés détestent le football.",
+                "60 % des élèves interrogés préfèrent le football."
+              ],
+              "question": "Dans une enquête, 60 % des élèves interrogés déclarent préférer le football. Quelle conclusion respecte exactement les données de l’enquête ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [3],
+              "explanation": "Le graphique ne contient aucune donnée pour juillet : on ne peut pas affirmer la température de ce mois à partir de ces seules données.",
+              "id": "q8",
+              "options": [
+                "Oui, juillet sera le plus chaud.",
+                "Oui, la courbe continue toute seule.",
+                "Oui, 30 °C exactement.",
+                "Non, le graphique ne donne aucune valeur pour le mois de juillet."
+              ],
+              "question": "Une courbe de températures s’arrête au mois de juin. Peut-on affirmer qu’en juillet il fera obligatoirement plus chaud qu’en juin ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [1],
+              "explanation": "En ville A, les cyclistes sont 1 000/5 000 = 20 % des habitants ; en ville B, 300/1 000 = 30 % : la proportion est plus grande en ville B.",
+              "id": "q9",
+              "options": [
+                "La ville A, car elle compte 1 000 cyclistes au total",
+                "La ville B",
+                "Les deux villes, car leurs proportions sont égales",
+                "Impossible à déterminer avec les effectifs donnés"
+              ],
+              "question": "La ville A compte 1 000 cyclistes sur 5 000 habitants, tandis que la ville B compte 300 cyclistes sur 1 000 habitants. Dans quelle ville la proportion de cyclistes est-elle la plus grande ?",
+              "type": "single_choice"
+            },
+            {
+              "correctAnswers": [2],
+              "explanation": "Le loyer représente 50 % du budget, soit la moitié du cercle : c’est le plus gros poste de dépense.",
+              "id": "q10",
+              "options": [
+                "Le transport, avec 10 % du budget familial total",
+                "La nourriture, avec 20 % du budget familial total",
+                "Le loyer",
+                "Les loisirs, avec 20 % du budget familial total"
+              ],
+              "question": "Dans le budget d’une famille représenté par un camembert, le loyer occupe la moitié du cercle, soit 50 %, devant la nourriture à 20 %. Quel est le plus gros poste de dépense de cette famille ?",
+              "type": "single_choice"
+            }
+          ],
+          "title": "Interpréter : conclusion raisonnée et synthèse"
+        }
+      ],
+      "title": "Interpréter"
+    }
+  ],
+  "year": "4e"
+}

@@ -69,10 +69,12 @@ const WIDGET_POSITION_STORAGE_KEY = "mai.music-widget-pos.v1";
 export function GlobalMusicPlayerBarClient() {
   const pathname = usePathname();
   const {
+    abLoop,
     animatedCovers,
     applyEqPreset,
     audioEffects,
     cancelSleepTimer,
+    clearAbLoop,
     clearQueue,
     closePlayer,
     currentTime,
@@ -106,6 +108,8 @@ export function GlobalMusicPlayerBarClient() {
     setEqBand,
     setFullscreenOpen,
     setIsMinimized,
+    setLoopPointA,
+    setLoopPointB,
     setNormalizeVolume,
     setNowPlayingOpen,
     setPlaybackRate,
@@ -113,6 +117,7 @@ export function GlobalMusicPlayerBarClient() {
     setSleepEndOfTrack,
     setSleepTimerMinutes,
     setSoftFade,
+    setSpatialMode,
     setVisualizerMode,
     setVolume,
     sleepTimerMode,
@@ -181,7 +186,9 @@ export function GlobalMusicPlayerBarClient() {
   const hasActiveMixEffects =
     audioEffects.crossfadeSeconds > 0 ||
     audioEffects.eqPreset !== "flat" ||
-    audioEffects.normalizeVolume;
+    audioEffects.normalizeVolume ||
+    audioEffects.spatialMode ||
+    (abLoop.start !== null && abLoop.end !== null);
 
   const repeatLabel =
     repeatMode === "one"
@@ -264,6 +271,7 @@ export function GlobalMusicPlayerBarClient() {
       >
         {nowPlayingOpen ? (
           <MusicNowPlayingConsole
+            abLoop={abLoop}
             accentRgb={accentRgb}
             ambientGlowStyle={ambientGlowStyle}
             animatedCovers={animatedCovers}
@@ -274,6 +282,7 @@ export function GlobalMusicPlayerBarClient() {
             isCrossfading={isCrossfading}
             isPlaying={isPlaying}
             nowPlayingTab={nowPlayingTab}
+            onClearAbLoop={clearAbLoop}
             onClose={() => setNowPlayingOpen(false)}
             onOpenFullscreen={() => {
               setNowPlayingOpen(false);
@@ -282,8 +291,11 @@ export function GlobalMusicPlayerBarClient() {
             onResetAudioEffects={resetAudioEffects}
             onSetCrossfadeSeconds={setCrossfadeSeconds}
             onSetEqBand={setEqBand}
+            onSetLoopPointA={setLoopPointA}
+            onSetLoopPointB={setLoopPointB}
             onSetNormalizeVolume={setNormalizeVolume}
             onSetSoftFade={setSoftFade}
+            onSetSpatialMode={setSpatialMode}
             onSetTab={setNowPlayingTab}
             onSetVisualizerMode={setVisualizerMode}
             onToggleVinylMode={() => setVinylMode((v) => !v)}
@@ -297,7 +309,7 @@ export function GlobalMusicPlayerBarClient() {
           <div className="mx-auto mb-2 max-w-md md:mr-0">{queuePopover}</div>
         ) : null}
 
-        <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-3 md:grid-cols-[1fr_1.5fr_1fr]">
+        <div className="grid w-full grid-cols-1 items-center gap-3 md:grid-cols-[1fr_1.5fr_1fr]">
           <div className="flex min-w-0 items-center gap-3">
             <button
               aria-label="Afficher la pochette, le visualiseur et les effets"

@@ -200,10 +200,10 @@ export async function getMusicHomeData(
   }
 
   const featured = catalog.filter((t) => t.isFeatured).slice(0, 6);
-  const recentAdditions = catalog.slice(0, 12);
+  const recentAdditions = catalog.slice(0, 24);
   const topTracks = [...catalog]
     .sort((a, b) => b.playCount - a.playCount)
-    .slice(0, 10);
+    .slice(0, 12);
 
   const genreCounts = new Map<string, number>();
   const moodCounts = new Map<string, number>();

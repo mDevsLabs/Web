@@ -20,13 +20,15 @@ import {
   checkAuth,
   computeStatus,
   getActiveRemoteTunnelUrl,
+  notifyMaiAuthenticated,
+  onMaiAuthenticated,
   parseJsonBody,
   readString,
   sanitizeStepResult,
   startDevicePresenceHeartbeatLoop,
 } from "./mai-auth-routes/helpers"
 
-export { ClientFactory, getActiveRemoteTunnelUrl, startDevicePresenceHeartbeatLoop }
+export { ClientFactory, getActiveRemoteTunnelUrl, onMaiAuthenticated, startDevicePresenceHeartbeatLoop }
 
 /**
  * Routes HTTP `/mai-auth/*` exposées au client Desktop/Web pour gérer
@@ -113,12 +115,13 @@ export const layer = HttpRouter.use((router) =>
       const token = activeTokenForClient(client)
       if (!token) return reloadSyncedCatalog
       return Effect.gen(function* () {
+        yield* Effect.sync(notifyMaiAuthenticated)
         yield* Effect.tryPromise(() =>
           registerLocalDeviceWithServer({
             apiBase: client.baseUrl,
             fetchImpl: client.fetcher,
             token,
-            tunnelUrl: getActiveRemoteTunnelUrl(),
+            tunnelUrl: getActiveRemoteTunnelUrl() ?? undefined,
           }),
         ).pipe(Effect.catchCause(() => Effect.void))
         yield* refreshAndReloadSyncedCatalog(token, { apiBase: client.baseUrl, fetchImpl: client.fetcher })
@@ -200,6 +203,107 @@ export const layer = HttpRouter.use((router) =>
           const result = yield* Effect.promise(() => client.verifyTotp(totpChallengeToken, code))
           yield* reloadIfAuthenticated(client, result)
           return HttpServerResponse.jsonUnsafe(sanitizeStepResult(result), {
+            status: result.ok ? 200 : result.status,
+          })
+        }),
+      ),
+    )
+
+    yield* router.add(
+      "POST",
+      "/mai-auth/verification/methods",
+      guarded((client, body) =>
+        Effect.gen(function* () {
+          const totpChallengeToken = readString(body, "totpChallengeToken").trim()
+          if (!totpChallengeToken) {
+            return HttpServerResponse.jsonUnsafe(
+              { ok: false, status: 400, code: "missing_token", message: "Jeton de défi requis." },
+              { status: 400 },
+            )
+          }
+          const result = yield* Effect.promise(() => client.getVerificationMethods(totpChallengeToken))
+          return HttpServerResponse.jsonUnsafe(result, {
+            status: result.ok ? 200 : result.status,
+          })
+        }),
+      ),
+    )
+
+    yield* router.add(
+      "POST",
+      "/mai-auth/verification/email/send",
+      guarded((client, body) =>
+        Effect.gen(function* () {
+          const totpChallengeToken = readString(body, "totpChallengeToken").trim()
+          if (!totpChallengeToken) {
+            return HttpServerResponse.jsonUnsafe(
+              { ok: false, status: 400, code: "missing_token", message: "Jeton de défi requis." },
+              { status: 400 },
+            )
+          }
+          const result = yield* Effect.promise(() => client.sendChallengeEmailOtp(totpChallengeToken))
+          return HttpServerResponse.jsonUnsafe(result, {
+            status: result.ok ? 200 : result.status,
+          })
+        }),
+      ),
+    )
+
+    yield* router.add(
+      "POST",
+      "/mai-auth/verification/email/verify",
+      guarded((client, body) =>
+        Effect.gen(function* () {
+          const totpChallengeToken = readString(body, "totpChallengeToken").trim()
+          const code = readString(body, "code").trim()
+          if (!totpChallengeToken || !code) {
+            return HttpServerResponse.jsonUnsafe(
+              { ok: false, status: 400, code: "missing_code", message: "Code par e-mail et jeton de défi requis." },
+              { status: 400 },
+            )
+          }
+          const result = yield* Effect.promise(() => client.verifyChallengeEmailOtp(totpChallengeToken, code))
+          yield* reloadIfAuthenticated(client, result)
+          return HttpServerResponse.jsonUnsafe(sanitizeStepResult(result), {
+            status: result.ok ? 200 : result.status,
+          })
+        }),
+      ),
+    )
+
+    yield* router.add(
+      "POST",
+      "/mai-auth/browser/start",
+      guarded((client, body) =>
+        Effect.gen(function* () {
+          const deviceName = readString(body, "deviceName").trim() || undefined
+          const platform = readString(body, "platform").trim() || undefined
+          const result = yield* Effect.promise(() => client.startBrowserLogin({ deviceName, platform }))
+          return HttpServerResponse.jsonUnsafe(result, {
+            status: result.ok ? 200 : result.status,
+          })
+        }),
+      ),
+    )
+
+    yield* router.add(
+      "POST",
+      "/mai-auth/browser/poll",
+      guarded((client, body) =>
+        Effect.gen(function* () {
+          const pollCode = readString(body, "pollCode").trim()
+          if (!pollCode) {
+            return HttpServerResponse.jsonUnsafe(
+              { ok: false, status: 400, code: "missing_poll_code", message: "Jeton de suivi requis." },
+              { status: 400 },
+            )
+          }
+          const result = yield* Effect.promise(() => client.pollBrowserLogin(pollCode))
+          if (result.ok && result.status === "authenticated") {
+            yield* reloadIfAuthenticated(client, result)
+            return HttpServerResponse.jsonUnsafe(sanitizeStepResult(result), { status: 200 })
+          }
+          return HttpServerResponse.jsonUnsafe(result, {
             status: result.ok ? 200 : result.status,
           })
         }),

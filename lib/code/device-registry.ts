@@ -121,7 +121,10 @@ export function toPublicCliDevice(
     cliVersion: row.cliVersion,
     createdAt: row.createdAt.toISOString(),
     fingerprintShort: `${row.fingerprint.slice(0, 12)}…`,
-    hasTunnel: Boolean(row.tunnelUrlEncrypted && row.relaySecretEncrypted),
+    hasTunnel: Boolean(
+      decryptTunnelSecret(row.tunnelUrlEncrypted) &&
+        decryptTunnelSecret(row.relaySecretEncrypted)
+    ),
     id: row.id,
     lastSeenAt: row.lastSeenAt.toISOString(),
     name: row.name,

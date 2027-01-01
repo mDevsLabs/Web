@@ -21,9 +21,11 @@ import { Switch } from "@/components/ui/switch";
 import { Tabs } from "@/components/ui/tabs";
 import type { RgbTuple } from "@/lib/music/cover-color";
 import {
+  formatMusicDuration,
   labelForMood,
   MUSIC_CROSSFADE_OPTIONS,
   MUSIC_EQ_PRESETS,
+  type MusicAbLoopState,
   type MusicAudioEffectsConfig,
   type MusicEqBands,
   type MusicEqPresetId,
@@ -58,6 +60,7 @@ function formatDb(value: number): string {
  * principal mAI Music.
  */
 export function MusicNowPlayingConsole({
+  abLoop,
   accentRgb,
   ambientGlowStyle,
   animatedCovers,
@@ -68,13 +71,17 @@ export function MusicNowPlayingConsole({
   isCrossfading,
   isPlaying,
   nowPlayingTab,
+  onClearAbLoop,
   onClose,
   onOpenFullscreen,
   onResetAudioEffects,
   onSetCrossfadeSeconds,
   onSetEqBand,
+  onSetLoopPointA,
+  onSetLoopPointB,
   onSetNormalizeVolume,
   onSetSoftFade,
+  onSetSpatialMode,
   onSetTab,
   onSetVisualizerMode,
   onToggleVinylMode,
@@ -82,6 +89,7 @@ export function MusicNowPlayingConsole({
   readWaveformData,
   vinylMode,
 }: {
+  abLoop: MusicAbLoopState;
   accentRgb: RgbTuple | null;
   ambientGlowStyle?: CSSProperties;
   animatedCovers: boolean;
@@ -92,13 +100,17 @@ export function MusicNowPlayingConsole({
   isCrossfading: boolean;
   isPlaying: boolean;
   nowPlayingTab: NowPlayingTabId;
+  onClearAbLoop: () => void;
   onClose: () => void;
   onOpenFullscreen: () => void;
   onResetAudioEffects: () => void;
   onSetCrossfadeSeconds: (seconds: number) => void;
   onSetEqBand: (band: keyof MusicEqBands, db: number) => void;
+  onSetLoopPointA: () => void;
+  onSetLoopPointB: () => void;
   onSetNormalizeVolume: (enabled: boolean) => void;
   onSetSoftFade: (enabled: boolean) => void;
+  onSetSpatialMode: (enabled: boolean) => void;
   onSetTab: (tab: NowPlayingTabId) => void;
   onSetVisualizerMode: (mode: MusicVisualizerMode) => void;
   onToggleVinylMode: () => void;
@@ -261,7 +273,7 @@ export function MusicNowPlayingConsole({
         />
       </div>
 
-      <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+      <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
         <div className="flex items-center justify-between gap-3 rounded-xl border border-border/50 bg-background/50 p-3">
           <div className="min-w-0">
             <p className="font-medium text-foreground">Fondus doux</p>
@@ -277,7 +289,7 @@ export function MusicNowPlayingConsole({
         </div>
         <div className="flex items-center justify-between gap-3 rounded-xl border border-border/50 bg-background/50 p-3">
           <div className="min-w-0">
-            <p className="font-medium text-foreground">Normalisation audio</p>
+            <p className="font-medium text-foreground">Normalisation</p>
             <p className="text-[11px] text-muted-foreground">
               Compresseur doux pour équilibrer le volume.
             </p>
@@ -287,6 +299,60 @@ export function MusicNowPlayingConsole({
             checked={audioEffects.normalizeVolume}
             onCheckedChange={onSetNormalizeVolume}
           />
+        </div>
+        <div className="flex items-center justify-between gap-3 rounded-xl border border-border/50 bg-background/50 p-3">
+          <div className="min-w-0">
+            <p className="font-medium text-foreground">Spatialisation</p>
+            <p className="text-[11px] text-muted-foreground">
+              Élargissement stéréo doux sur scène sonore.
+            </p>
+          </div>
+          <Switch
+            aria-label="Activer la spatialisation stéréo"
+            checked={audioEffects.spatialMode}
+            onCheckedChange={onSetSpatialMode}
+          />
+        </div>
+      </div>
+
+      {/* Boucle A-B sur un passage */}
+      <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-border/50 bg-background/50 p-3">
+        <div className="min-w-0">
+          <p className="font-medium text-foreground">Boucle A-B</p>
+          <p className="text-[11px] text-muted-foreground">
+            {abLoop.start !== null && abLoop.end !== null
+              ? `Boucle active : ${formatMusicDuration(abLoop.start)} → ${formatMusicDuration(abLoop.end)}`
+              : abLoop.start === null
+                ? "Répétez en boucle un extrait précis (touches A et B)."
+                : `Point A : ${formatMusicDuration(abLoop.start)} — définissez le point B`}
+          </p>
+        </div>
+        <div className="flex flex-wrap items-center gap-1.5">
+          <button
+            className="chip text-[11px]"
+            data-active={abLoop.start === null ? undefined : "true"}
+            onClick={onSetLoopPointA}
+            type="button"
+          >
+            Point A
+          </button>
+          <button
+            className="chip text-[11px]"
+            data-active={abLoop.end === null ? undefined : "true"}
+            onClick={onSetLoopPointB}
+            type="button"
+          >
+            Point B
+          </button>
+          {abLoop.start !== null || abLoop.end !== null ? (
+            <button
+              className="chip text-[11px]"
+              onClick={onClearAbLoop}
+              type="button"
+            >
+              Effacer
+            </button>
+          ) : null}
         </div>
       </div>
 

@@ -4,6 +4,7 @@ import {
   ChevronDownIcon,
   CompassIcon,
   HomeIcon,
+  KeyboardIcon,
   LibraryIcon,
   ListMusicIcon,
   MenuIcon,
@@ -23,6 +24,10 @@ import useSWR from "swr";
 import { AppMenuItems } from "@/components/common/app-menu-items";
 import { MusicBrandLogo } from "@/components/music/music-brand-logo";
 import { useMusicPlayer } from "@/components/music/music-player-provider";
+import {
+  MAI_MUSIC_SHORTCUTS_DIALOG_EVENT,
+  MusicShortcutsDialog,
+} from "@/components/music/music-shortcuts-dialog";
 
 const MusicAiPanel = dynamic(
   () =>
@@ -70,6 +75,22 @@ export function MusicShell({ children }: { children: ReactNode }) {
   const [creatingPlaylist, setCreatingPlaylist] = useState(false);
   const [newPlaylistTitle, setNewPlaylistTitle] = useState("");
   const [showNewForm, setShowNewForm] = useState(false);
+  const [shortcutsOpen, setShortcutsOpen] = useState(false);
+
+  useEffect(() => {
+    const handleShortcutsEvent = () => {
+      setShortcutsOpen((prev) => !prev);
+    };
+    window.addEventListener(
+      MAI_MUSIC_SHORTCUTS_DIALOG_EVENT,
+      handleShortcutsEvent
+    );
+    return () =>
+      window.removeEventListener(
+        MAI_MUSIC_SHORTCUTS_DIALOG_EVENT,
+        handleShortcutsEvent
+      );
+  }, []);
 
   const toggleAiPanel = useCallback((next?: boolean) => {
     setAiPanelOpen((prev) => {
@@ -452,8 +473,19 @@ export function MusicShell({ children }: { children: ReactNode }) {
           </div>
         </header>
 
-        {/* Barre utilitaire discrète sur desktop pour ouvrir/fermer mAI */}
-        <div className="hidden items-center justify-end border-b border-border/40 bg-background/80 px-6 py-2 backdrop-blur-md md:flex">
+        {/* Barre utilitaire discrète sur desktop pour ouvrir/fermer mAI et les raccourcis */}
+        <div className="hidden items-center justify-end gap-2 border-b border-border/40 bg-background/80 px-6 py-2 backdrop-blur-md md:flex">
+          <Button
+            aria-label="Raccourcis clavier"
+            onClick={() => setShortcutsOpen(true)}
+            size="sm"
+            title="Raccourcis clavier (?)"
+            type="button"
+            variant="ghost"
+          >
+            <KeyboardIcon className="mr-1.5 size-3.5" />
+            Raccourcis
+          </Button>
           <Button
             aria-expanded={aiPanelOpen}
             aria-label={aiPanelOpen ? "Masquer mAI" : "Ouvrir mAI"}
@@ -469,12 +501,16 @@ export function MusicShell({ children }: { children: ReactNode }) {
 
         <main
           className={cn(
-            "mx-auto w-full max-w-6xl flex-1 px-4 py-5 md:px-8 md:py-6",
+            "w-full flex-1 px-4 py-5 md:px-6 md:py-6 lg:px-8",
             currentTrack ? "pb-44 md:pb-32" : "pb-10"
           )}
         >
           {children}
         </main>
+        <MusicShortcutsDialog
+          onClose={() => setShortcutsOpen(false)}
+          open={shortcutsOpen}
+        />
       </div>
 
       {/* Panneau mAI unique : tiroir superposé sur écrans compacts, panneau docké à droite sur grand écran */}

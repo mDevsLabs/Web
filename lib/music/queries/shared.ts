@@ -113,7 +113,7 @@ export async function hydratePlaylistsSummaries(
   const aggRows = await db
     .select({
       coverTrackIds: sql<string[]>`COALESCE(
-        (ARRAY_AGG(${musicTrack.id} ORDER BY ${musicPlaylistTrack.position} ASC)
+        (ARRAY_AGG(${musicTrack.id}::text ORDER BY ${musicPlaylistTrack.position} ASC)
           FILTER (WHERE ${musicTrack.coverImageUrl} IS NOT NULL))[1:4],
         ARRAY[]::text[]
       )`,

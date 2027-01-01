@@ -44,10 +44,22 @@ export function AgentShellHeader({
   vmLive: MayComputerLiveStateDTO | null;
   vmPanelOpen: boolean;
 }) {
+  const selectedDevice =
+    executionTarget.kind === "device"
+      ? devices?.find((d) => d.id === executionTarget.deviceId)
+      : undefined;
   const isSelectedDeviceOffline =
     executionTarget.kind === "device" &&
-    (devices?.find((d) => d.id === executionTarget.deviceId)?.status ??
-      "online") === "offline";
+    (selectedDevice?.status ?? "online") === "offline";
+  const isSelectedDeviceTunnelUnavailable =
+    executionTarget.kind === "device" && selectedDevice?.hasTunnel === false;
+  const isSelectedDeviceDegraded =
+    isSelectedDeviceOffline || isSelectedDeviceTunnelUnavailable;
+  const deviceButtonTitle = isSelectedDeviceOffline
+    ? "Appareil hors ligne — cliquez pour voir Fichiers, Diffs Git et Commandes CLI"
+    : isSelectedDeviceTunnelUnavailable
+      ? "Tunnel distant inactif sur cet appareil — relancez mAICLI ou « mai service restart »"
+      : "Ouvrir Fichiers, Diffs Git et Commandes CLI";
 
   return (
     <header className="flex h-[calc(env(safe-area-inset-top)+2.75rem)] shrink-0 items-center justify-between gap-2 border-b border-border/40 px-3 pt-[env(safe-area-inset-top)] md:px-5">
@@ -70,7 +82,7 @@ export function AgentShellHeader({
               aria-pressed={remoteDrawerOpen}
               className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-border/60 bg-card/70 px-2.5 py-1 text-xs font-medium text-foreground transition-colors hover:bg-muted/70"
               onClick={onToggleRemoteDrawer}
-              title="Ouvrir Fichiers, Diffs Git et Commandes CLI"
+              title={deviceButtonTitle}
               type="button"
             >
               <LaptopIcon className="size-3.5 text-muted-foreground" />
@@ -79,7 +91,7 @@ export function AgentShellHeader({
               </span>
               <span
                 className={
-                  isSelectedDeviceOffline
+                  isSelectedDeviceDegraded
                     ? "size-1.5 rounded-full bg-warning"
                     : "size-1.5 rounded-full bg-success"
                 }

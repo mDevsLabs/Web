@@ -15,10 +15,12 @@ import {
   PlusIcon,
   RepeatIcon,
   RotateCcwIcon,
+  ShuffleIcon,
   SlidersHorizontalIcon,
   SparklesIcon,
   TrendingUpIcon,
 } from "@mdevs/icons";
+import { motion, useReducedMotion } from "framer-motion";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { type ReactNode, useEffect, useMemo, useState } from "react";
@@ -27,9 +29,12 @@ import useSWR from "swr";
 import { MusicArtwork } from "@/components/music/music-artwork";
 import { MusicBrandLogo } from "@/components/music/music-brand-logo";
 import { useMusicPlayer } from "@/components/music/music-player-provider";
+import { MusicTrackCard } from "@/components/music/music-track-card";
 import { MusicTrackRow } from "@/components/music/music-track-row";
 import { Button } from "@/components/ui/button";
+import { extractCoverAccentRgb, type RgbTuple } from "@/lib/music/cover-color";
 import {
+  DEFAULT_MUSIC_COVER_SRC,
   DEFAULT_MUSIC_HOME_LAYOUT,
   formatMusicDuration,
   labelForMood,
@@ -52,8 +57,14 @@ export function MusicHomeClient({
   initialData?: MusicHomePayload;
 } = {}) {
   const router = useRouter();
-  const { animatedCovers, playQueue, playTrack, registerFavoriteStates } =
-    useMusicPlayer();
+  const prefersReducedMotion = useReducedMotion();
+  const {
+    animatedCovers,
+    currentTrack,
+    playQueue,
+    playTrack,
+    registerFavoriteStates,
+  } = useMusicPlayer();
   const { data, error, isLoading, mutate } = useSWR<MusicHomePayload>(
     "/api/music/home",
     fetcher,
@@ -66,6 +77,8 @@ export function MusicHomeClient({
   const [creatingFromMix, setCreatingFromMix] = useState<string | null>(null);
   const [editingLayout, setEditingLayout] = useState(false);
   const [savingLayout, setSavingLayout] = useState(false);
+  const [showAllCatalog, setShowAllCatalog] = useState(false);
+  const [heroAccentRgb, setHeroAccentRgb] = useState<RgbTuple | null>(null);
   const [layout, setLayout] = useState<MusicHomeLayoutConfig>(() =>
     normalizeMusicHomeLayout(initialData?.homeLayout)
   );
@@ -220,12 +233,61 @@ export function MusicHomeClient({
     }
   }
 
+  const heroTrack = data?.featured[0] ?? data?.recentAdditions[0] ?? null;
+  const ambientCoverSrc =
+    currentTrack?.coverSrc || heroTrack?.coverSrc || DEFAULT_MUSIC_COVER_SRC;
+
+  useEffect(() => {
+    let cancelled = false;
+    void extractCoverAccentRgb(ambientCoverSrc).then((rgb) => {
+      if (!cancelled) {
+        setHeroAccentRgb(rgb);
+      }
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [ambientCoverSrc]);
+
+  const heroAmbientStyle = useMemo(() => {
+    if (!heroAccentRgb) return;
+    const [r, g, b] = heroAccentRgb;
+    return {
+      backgroundImage: `radial-gradient(circle at 14% 22%, rgba(${r}, ${g}, ${b}, 0.2), transparent 52%), radial-gradient(circle at 86% 80%, rgba(${r}, ${g}, ${b}, 0.1), transparent 55%)`,
+    };
+  }, [heroAccentRgb]);
+
+  async function handleSurprisePlay() {
+    if (!data) return;
+    try {
+      const res = await fetch("/api/music/tracks?limit=50&sort=recent");
+      const payload = (await res.json().catch(() => ({}))) as {
+        tracks?: MusicTrackDTO[];
+      };
+      const pool =
+        payload.tracks && payload.tracks.length > 0
+          ? payload.tracks
+          : data.recentAdditions;
+      if (pool.length === 0) return;
+      const shuffled = [...pool].sort(() => Math.random() - 0.5);
+      playQueue(shuffled, 0);
+      toast.success(`Lecture surprise lancée (${shuffled.length} titres).`);
+    } catch {
+      const fallback = [...data.recentAdditions].sort(
+        () => Math.random() - 0.5
+      );
+      if (fallback.length > 0) {
+        playQueue(fallback, 0);
+      }
+    }
+  }
+
   if (isLoading) {
     return (
       <div className="space-y-6">
         <div className="h-44 animate-pulse rounded-2xl bg-muted/50" />
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {[1, 2, 3, 4].map((n) => (
+        <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6">
+          {[1, 2, 3, 4, 5, 6].map((n) => (
             <div
               className="h-48 animate-pulse rounded-2xl bg-muted/40"
               key={n}
@@ -258,7 +320,6 @@ export function MusicHomeClient({
   const pinnedPlaylists = (data.pinnedPlaylistIds ?? [])
     .map((id) => allVisiblePlaylists.find((p) => p.id === id))
     .filter((p): p is NonNullable<typeof p> => Boolean(p));
-  const heroTrack = data.featured[0] ?? data.recentAdditions[0] ?? null;
 
   if (data.totalTracks === 0) {
     return (
@@ -302,12 +363,18 @@ export function MusicHomeClient({
       case "hero":
         if (!heroTrack) return null;
         return (
-          <section className="surface-card relative overflow-hidden">
-            <div className="flex flex-col gap-5 sm:flex-row sm:items-center">
+          <motion.section
+            animate={prefersReducedMotion ? undefined : { opacity: 1, y: 0 }}
+            className="surface-card relative overflow-hidden transition-shadow duration-300 hover:shadow-md"
+            initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
+            style={heroAmbientStyle}
+            transition={{ duration: 0.28, ease: "easeOut" }}
+          >
+            <div className="relative flex flex-col gap-5 sm:flex-row sm:items-center">
               <MusicArtwork
                 alt={heroTrack.title}
                 animate={animatedCovers}
-                className="size-32 shrink-0 rounded-2xl shadow-md sm:size-40"
+                className="size-32 shrink-0 rounded-2xl shadow-lg sm:size-44"
                 gifSrc={heroTrack.coverGifSrc}
                 iconClassName="size-10"
                 priority
@@ -315,7 +382,7 @@ export function MusicHomeClient({
                 src={heroTrack.coverSrc}
               />
               <div className="min-w-0 flex-1 space-y-2.5">
-                <div className="inline-flex items-center gap-1.5 rounded-full border border-border/60 bg-muted/60 px-2.5 py-0.5 text-[11px] font-medium text-muted-foreground">
+                <div className="inline-flex items-center gap-1.5 rounded-full border border-border/60 bg-background/70 px-2.5 py-0.5 text-[11px] font-medium text-muted-foreground backdrop-blur-xs">
                   <SparklesIcon className="size-3" />À la une · Créations mAI
                 </div>
                 <h1 className="truncate text-2xl font-bold tracking-tight sm:text-3xl">
@@ -327,7 +394,7 @@ export function MusicHomeClient({
                   {formatMusicDuration(heroTrack.durationSeconds)}
                 </p>
                 {heroTrack.description ? (
-                  <p className="line-clamp-2 max-w-2xl text-xs text-muted-foreground">
+                  <p className="line-clamp-2 max-w-3xl text-xs text-muted-foreground">
                     {heroTrack.description}
                   </p>
                 ) : null}
@@ -339,6 +406,15 @@ export function MusicHomeClient({
                   >
                     <PlayIcon className="mr-1.5 size-3.5" />
                     Écouter maintenant
+                  </Button>
+                  <Button
+                    onClick={() => void handleSurprisePlay()}
+                    size="sm"
+                    type="button"
+                    variant="outline"
+                  >
+                    <ShuffleIcon className="mr-1.5 size-3.5" />
+                    Lecture surprise
                   </Button>
                   <Button
                     onClick={() => playQueue(data.recentAdditions, 0)}
@@ -361,7 +437,7 @@ export function MusicHomeClient({
                 </div>
               </div>
             </div>
-          </section>
+          </motion.section>
         );
 
       case "moods_genres":
@@ -429,10 +505,10 @@ export function MusicHomeClient({
                 Gérer →
               </Link>
             </div>
-            <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-              {pinnedPlaylists.slice(0, 8).map((pl) => (
+            <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5">
+              {pinnedPlaylists.slice(0, 10).map((pl) => (
                 <Link
-                  className="surface-card flex items-center gap-3 p-3 transition-colors hover:border-border"
+                  className="surface-card flex items-center gap-3 p-3 transition-all duration-200 hover:-translate-y-0.5 hover:border-border hover:shadow-xs"
                   href={`/music/playlists/${pl.id}`}
                   key={pl.id}
                 >
@@ -458,7 +534,17 @@ export function MusicHomeClient({
           </section>
         );
 
-      case "catalog":
+      case "catalog": {
+        const sortedCatalog = [...data.recentAdditions].sort((a, b) => {
+          if (catalogSort === "popular") return b.playCount - a.playCount;
+          if (catalogSort === "duration")
+            return b.durationSeconds - a.durationSeconds;
+          if (catalogSort === "bpm") return (b.bpm ?? 0) - (a.bpm ?? 0);
+          return 0;
+        });
+        const visibleCatalog = showAllCatalog
+          ? sortedCatalog
+          : sortedCatalog.slice(0, 12);
         return (
           <section className="space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-2">
@@ -487,62 +573,41 @@ export function MusicHomeClient({
                   ))}
                 </div>
               </div>
-              <Link
-                className="text-xs font-medium text-muted-foreground hover:text-foreground"
-                href="/music/search?sort=recent"
-              >
-                Tout voir ({data.totalTracks}) →
-              </Link>
-            </div>
-            <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
-              {[...data.recentAdditions]
-                .sort((a, b) => {
-                  if (catalogSort === "popular")
-                    return b.playCount - a.playCount;
-                  if (catalogSort === "duration")
-                    return b.durationSeconds - a.durationSeconds;
-                  if (catalogSort === "bpm") return (b.bpm ?? 0) - (a.bpm ?? 0);
-                  return 0;
-                })
-                .slice(0, 8)
-                .map((track) => (
-                  <div
-                    className="surface-card group flex flex-col gap-2.5 p-3 transition-colors hover:border-border"
-                    key={track.id}
+              <div className="flex items-center gap-3">
+                {sortedCatalog.length > 12 ? (
+                  <button
+                    className="cursor-pointer text-xs font-medium text-muted-foreground hover:text-foreground"
+                    onClick={() => setShowAllCatalog((prev) => !prev)}
+                    type="button"
                   >
-                    <button
-                      className="relative aspect-square w-full cursor-pointer overflow-hidden rounded-xl"
-                      onClick={() => playTrack(track, data.recentAdditions)}
-                      type="button"
-                    >
-                      <MusicArtwork
-                        alt={track.title}
-                        animate={animatedCovers}
-                        className="size-full rounded-xl"
-                        gifSrc={track.coverGifSrc}
-                        iconClassName="size-8"
-                        showGifBadge
-                        src={track.coverSrc}
-                      />
-                      <span className="absolute right-2 bottom-2 flex size-9 items-center justify-center rounded-full bg-primary text-primary-foreground opacity-90 shadow-md transition-transform group-hover:scale-105">
-                        <PlayIcon className="size-4 translate-x-0.5" />
-                      </span>
-                    </button>
-                    <div className="min-w-0">
-                      <p className="truncate text-sm font-semibold text-foreground">
-                        {track.title}
-                      </p>
-                      <p className="truncate text-xs text-muted-foreground">
-                        {track.genre} ·{" "}
-                        {formatMusicDuration(track.durationSeconds)}
-                        {track.bpm ? ` · ${track.bpm} BPM` : ""}
-                      </p>
-                    </div>
-                  </div>
-                ))}
+                    {showAllCatalog
+                      ? "Réduire"
+                      : `Afficher plus (${sortedCatalog.length})`}
+                  </button>
+                ) : null}
+                <Link
+                  className="text-xs font-medium text-muted-foreground hover:text-foreground"
+                  href="/music/search?sort=recent"
+                >
+                  Tout voir ({data.totalTracks}) →
+                </Link>
+              </div>
+            </div>
+            <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6">
+              {visibleCatalog.map((track, idx) => (
+                <MusicTrackCard
+                  index={idx}
+                  key={track.id}
+                  onStartRadio={handleStartSimilarRadio}
+                  playlistOptions={allUserOwnedPlaylists}
+                  queueContext={sortedCatalog}
+                  track={track}
+                />
+              ))}
             </div>
           </section>
         );
+      }
 
       case "mixes":
         if (data.mixes.length === 0) return null;
@@ -562,10 +627,10 @@ export function MusicHomeClient({
                 Tous les mix →
               </Link>
             </div>
-            <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-              {data.mixes.slice(0, 6).map((mix) => (
+            <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+              {data.mixes.slice(0, 8).map((mix) => (
                 <div
-                  className="surface-card flex flex-col justify-between gap-3 p-4"
+                  className="surface-card flex flex-col justify-between gap-3 p-4 transition-all duration-200 hover:-translate-y-0.5 hover:border-border hover:shadow-xs"
                   key={mix.id}
                 >
                   <div className="space-y-1.5">
@@ -657,17 +722,17 @@ export function MusicHomeClient({
                 </div>
               </div>
             ) : (
-              <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+              <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6">
                 {allVisiblePlaylists
                   .sort(
                     (a, b) =>
                       Number(pinnedIdSet.has(b.id)) -
                       Number(pinnedIdSet.has(a.id))
                   )
-                  .slice(0, 8)
+                  .slice(0, 12)
                   .map((pl) => (
                     <Link
-                      className="surface-card flex flex-col gap-2.5 p-3 transition-colors hover:border-border"
+                      className="surface-card flex flex-col gap-2.5 p-3 transition-all duration-200 hover:-translate-y-0.5 hover:border-border hover:shadow-xs"
                       href={`/music/playlists/${pl.id}`}
                       key={pl.id}
                     >
@@ -715,8 +780,8 @@ export function MusicHomeClient({
             <h2 className="text-base font-semibold tracking-tight">
               Écoutés récemment
             </h2>
-            <div className="space-y-1">
-              {data.recentlyPlayed.slice(0, 6).map((track, idx) => (
+            <div className="grid grid-cols-1 gap-1 xl:grid-cols-2 xl:gap-x-4">
+              {data.recentlyPlayed.slice(0, 8).map((track, idx) => (
                 <MusicTrackRow
                   index={idx}
                   key={track.id}
@@ -739,8 +804,8 @@ export function MusicHomeClient({
                 Les plus écoutés
               </h2>
             </div>
-            <div className="space-y-1">
-              {data.topTracks.slice(0, 6).map((track, idx) => (
+            <div className="grid grid-cols-1 gap-1 xl:grid-cols-2 xl:gap-x-4">
+              {data.topTracks.slice(0, 10).map((track, idx) => (
                 <MusicTrackRow
                   index={idx}
                   key={track.id}

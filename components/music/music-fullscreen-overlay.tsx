@@ -86,10 +86,12 @@ export function MusicFullscreenOverlay({
 }) {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const {
+    abLoop,
     animatedCovers,
     applyEqPreset,
     audioEffects,
     cancelSleepTimer,
+    clearAbLoop,
     clearQueue,
     currentTime,
     currentTrack,
@@ -116,11 +118,14 @@ export function MusicFullscreenOverlay({
     setAnimatedCovers,
     setCrossfadeSeconds,
     setEqBand,
+    setLoopPointA,
+    setLoopPointB,
     setNormalizeVolume,
     setPlaybackRate,
     setSleepEndOfTrack,
     setSleepTimerMinutes,
     setSoftFade,
+    setSpatialMode,
     setVisualizerMode,
     setVolume,
     sleepTimerMode,
@@ -383,6 +388,55 @@ export function MusicFullscreenOverlay({
               onCheckedChange={setNormalizeVolume}
             />
           </div>
+          <div className="flex items-center justify-between gap-2 rounded-xl border border-border/40 bg-background/50 px-3 py-2 sm:col-span-2">
+            <span>Spatialisation stéréo</span>
+            <Switch
+              aria-label="Activer la spatialisation stéréo"
+              checked={audioEffects.spatialMode}
+              onCheckedChange={setSpatialMode}
+            />
+          </div>
+        </div>
+      </div>
+
+      {/* Boucle A-B */}
+      <div className="space-y-2 rounded-2xl border border-border/60 bg-card/60 p-3.5">
+        <div className="flex items-center justify-between gap-2">
+          <p className="font-semibold text-foreground">Boucle A-B</p>
+          <span className="font-mono text-[11px] text-muted-foreground">
+            {abLoop.start !== null && abLoop.end !== null
+              ? `${formatMusicDuration(abLoop.start)} → ${formatMusicDuration(abLoop.end)}`
+              : abLoop.start === null
+                ? "Inactive"
+                : `A : ${formatMusicDuration(abLoop.start)}`}
+          </span>
+        </div>
+        <div className="flex flex-wrap gap-1.5">
+          <button
+            className="chip text-[11px]"
+            data-active={abLoop.start === null ? undefined : "true"}
+            onClick={setLoopPointA}
+            type="button"
+          >
+            Définir A
+          </button>
+          <button
+            className="chip text-[11px]"
+            data-active={abLoop.end === null ? undefined : "true"}
+            onClick={setLoopPointB}
+            type="button"
+          >
+            Définir B
+          </button>
+          {abLoop.start !== null || abLoop.end !== null ? (
+            <button
+              className="chip text-[11px]"
+              onClick={clearAbLoop}
+              type="button"
+            >
+              Effacer
+            </button>
+          ) : null}
         </div>
       </div>
 

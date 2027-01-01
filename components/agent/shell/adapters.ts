@@ -17,6 +17,7 @@ export type RemoteRunState = {
 };
 
 export type DeviceSummary = {
+  hasTunnel?: boolean;
   id: string;
   name: string;
   status: string;

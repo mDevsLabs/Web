@@ -7,6 +7,7 @@ import {
   useEffect,
 } from "react";
 import { toast } from "sonner";
+import { MAI_MUSIC_SHORTCUTS_DIALOG_EVENT } from "@/components/music/music-shortcuts-dialog";
 import {
   DEFAULT_MUSIC_COVER_SRC,
   MAI_MUSIC_PLAYER_EVENT,
@@ -38,12 +39,15 @@ export function usePlayerSystemIntegrations({
   seek,
   setAudioEffects,
   setFullscreenOpen,
+  setLoopPointA,
+  setLoopPointB,
   setPlaybackRate,
   setQueue,
   setRepeatModeValue,
   setShuffleValue,
   setSleepEndOfTrack,
   setSleepTimerMinutes,
+  toggleFavorite,
   toggleMute,
   togglePlay,
   toggleShuffle,
@@ -64,12 +68,15 @@ export function usePlayerSystemIntegrations({
   seek: (seconds: number) => void;
   setAudioEffects: (patch: Partial<MusicAudioEffectsConfig>) => void;
   setFullscreenOpen: Dispatch<SetStateAction<boolean>>;
+  setLoopPointA: () => void;
+  setLoopPointB: () => void;
   setPlaybackRate: (rate: MusicPlaybackRate) => void;
   setQueue: Dispatch<SetStateAction<MusicTrackDTO[]>>;
   setRepeatModeValue: (mode: MusicRepeatMode) => void;
   setShuffleValue: (value: boolean) => void;
   setSleepEndOfTrack: () => void;
   setSleepTimerMinutes: (minutes: number) => void;
+  toggleFavorite: (trackId: string) => Promise<void>;
   toggleMute: () => void;
   togglePlay: () => void;
   toggleShuffle: () => void;
@@ -78,7 +85,6 @@ export function usePlayerSystemIntegrations({
     if (typeof window === "undefined") return;
     const onKeyDown = (event: KeyboardEvent) => {
       if (!window.location.pathname.startsWith("/music")) return;
-      if (!currentTrackRef.current) return;
       if (event.metaKey || event.ctrlKey || event.altKey) return;
       const target = event.target as HTMLElement | null;
       if (
@@ -90,9 +96,21 @@ export function usePlayerSystemIntegrations({
       ) {
         return;
       }
+      if (event.key === "?") {
+        event.preventDefault();
+        window.dispatchEvent(new CustomEvent(MAI_MUSIC_SHORTCUTS_DIALOG_EVENT));
+        return;
+      }
+      if (!currentTrackRef.current) return;
       if (event.code === "Space") {
         event.preventDefault();
         togglePlay();
+      } else if (event.key === "ArrowRight" && event.shiftKey) {
+        event.preventDefault();
+        nextTrack();
+      } else if (event.key === "ArrowLeft" && event.shiftKey) {
+        event.preventDefault();
+        previousTrack();
       } else if (event.key === "ArrowRight") {
         event.preventDefault();
         const audio = getActiveAudio();
@@ -101,6 +119,9 @@ export function usePlayerSystemIntegrations({
         event.preventDefault();
         const audio = getActiveAudio();
         if (audio) seek(Math.max(0, audio.currentTime - 10));
+      } else if (event.key.toLowerCase() === "l") {
+        event.preventDefault();
+        void toggleFavorite(currentTrackRef.current.id);
       } else if (event.key.toLowerCase() === "m") {
         event.preventDefault();
         toggleMute();
@@ -113,6 +134,12 @@ export function usePlayerSystemIntegrations({
       } else if (event.key.toLowerCase() === "f") {
         event.preventDefault();
         setFullscreenOpen((prev) => !prev);
+      } else if (event.key.toLowerCase() === "a") {
+        event.preventDefault();
+        setLoopPointA();
+      } else if (event.key.toLowerCase() === "b") {
+        event.preventDefault();
+        setLoopPointB();
       }
     };
     window.addEventListener("keydown", onKeyDown);
@@ -121,8 +148,13 @@ export function usePlayerSystemIntegrations({
     currentTrackRef,
     cycleRepeatMode,
     getActiveAudio,
+    nextTrack,
+    previousTrack,
     seek,
     setFullscreenOpen,
+    setLoopPointA,
+    setLoopPointB,
+    toggleFavorite,
     toggleMute,
     togglePlay,
     toggleShuffle,

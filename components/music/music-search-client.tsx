@@ -1,11 +1,19 @@
 "use client";
 
-import { PlayIcon, SearchIcon, XIcon } from "@mdevs/icons";
+import {
+  LayoutGridIcon,
+  ListIcon,
+  PlayIcon,
+  SearchIcon,
+  ShuffleIcon,
+  XIcon,
+} from "@mdevs/icons";
 import { useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
 import useSWR from "swr";
 import { useMusicPlayer } from "@/components/music/music-player-provider";
+import { MusicTrackCard } from "@/components/music/music-track-card";
 import { MusicTrackRow } from "@/components/music/music-track-row";
 import { Button } from "@/components/ui/button";
 import {
@@ -25,6 +33,27 @@ export function MusicSearchClient() {
     (searchParams.get("sort") as "recent" | "popular" | "title" | "bpm") ||
       "recent"
   );
+  const [viewMode, setViewMode] = useState<"grid" | "list">("list");
+
+  useEffect(() => {
+    try {
+      const saved = window.localStorage.getItem("mai.music-search-view.v1");
+      if (saved === "grid" || saved === "list") {
+        setViewMode(saved);
+      }
+    } catch {
+      // Stockage local indisponible
+    }
+  }, []);
+
+  function handleViewModeChange(next: "grid" | "list") {
+    setViewMode(next);
+    try {
+      window.localStorage.setItem("mai.music-search-view.v1", next);
+    } catch {
+      // Stockage local indisponible
+    }
+  }
 
   const { playQueue, registerFavoriteStates } = useMusicPlayer();
 
@@ -167,32 +196,88 @@ export function MusicSearchClient() {
         </div>
       ) : (
         <section className="surface-card space-y-3 p-4">
-          <div className="flex items-center justify-between gap-2">
+          <div className="flex flex-wrap items-center justify-between gap-2">
             <span className="text-xs font-medium text-muted-foreground">
               {tracks.length} résultat{tracks.length > 1 ? "s" : ""}
             </span>
-            <Button
-              onClick={() => playQueue(tracks, 0)}
-              size="sm"
-              type="button"
-              variant="outline"
-            >
-              <PlayIcon className="mr-1.5 size-3.5" />
-              Tout écouter
-            </Button>
+            <div className="flex flex-wrap items-center gap-1.5">
+              <fieldset
+                aria-label="Mode d'affichage"
+                className="inline-flex items-center rounded-lg border border-border/60 bg-muted/40 p-0.5"
+              >
+                <button
+                  aria-label="Vue liste"
+                  className="chip rounded-md px-2 py-1 text-xs"
+                  data-active={viewMode === "list" ? "true" : undefined}
+                  onClick={() => handleViewModeChange("list")}
+                  type="button"
+                >
+                  <ListIcon className="size-3.5" />
+                </button>
+                <button
+                  aria-label="Vue grille"
+                  className="chip rounded-md px-2 py-1 text-xs"
+                  data-active={viewMode === "grid" ? "true" : undefined}
+                  onClick={() => handleViewModeChange("grid")}
+                  type="button"
+                >
+                  <LayoutGridIcon className="size-3.5" />
+                </button>
+              </fieldset>
+              {tracks.length > 1 ? (
+                <Button
+                  onClick={() => {
+                    const shuffled = [...tracks].sort(
+                      () => Math.random() - 0.5
+                    );
+                    playQueue(shuffled, 0);
+                  }}
+                  size="sm"
+                  type="button"
+                  variant="outline"
+                >
+                  <ShuffleIcon className="mr-1.5 size-3.5" />
+                  Aléatoire
+                </Button>
+              ) : null}
+              <Button
+                onClick={() => playQueue(tracks, 0)}
+                size="sm"
+                type="button"
+                variant="outline"
+              >
+                <PlayIcon className="mr-1.5 size-3.5" />
+                Tout écouter
+              </Button>
+            </div>
           </div>
-          <div className="space-y-1">
-            {tracks.map((track, idx) => (
-              <MusicTrackRow
-                index={idx}
-                key={track.id}
-                onStartRadio={handleRadio}
-                playlistOptions={userPlaylists}
-                queueContext={tracks}
-                track={track}
-              />
-            ))}
-          </div>
+          {viewMode === "grid" ? (
+            <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6">
+              {tracks.map((track, idx) => (
+                <MusicTrackCard
+                  index={idx}
+                  key={track.id}
+                  onStartRadio={handleRadio}
+                  playlistOptions={userPlaylists}
+                  queueContext={tracks}
+                  track={track}
+                />
+              ))}
+            </div>
+          ) : (
+            <div className="space-y-1">
+              {tracks.map((track, idx) => (
+                <MusicTrackRow
+                  index={idx}
+                  key={track.id}
+                  onStartRadio={handleRadio}
+                  playlistOptions={userPlaylists}
+                  queueContext={tracks}
+                  track={track}
+                />
+              ))}
+            </div>
+          )}
         </section>
       )}
     </div>

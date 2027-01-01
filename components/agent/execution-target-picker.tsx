@@ -5,6 +5,7 @@ import useSWR from "swr";
 import { fetcher } from "@/lib/utils";
 
 type DeviceOption = {
+  hasTunnel?: boolean;
   id: string;
   name: string;
   status: "online" | "offline" | "cli_open_only";
@@ -83,9 +84,11 @@ export function ExecutionTargetPicker({
       </button>
 
       {devices.map((device) => {
+        const tunnelReady = device.hasTunnel !== false;
         const selectable =
           remoteEnabled &&
           device.status !== "offline" &&
+          tunnelReady &&
           device.protocolCompatible &&
           device.roots.some((r) => r.status === "approved");
         const isActive =
@@ -95,11 +98,13 @@ export function ExecutionTargetPicker({
           ? data?.remoteControlEnabled
             ? device.status === "offline"
               ? `Appareil hors ligne (vu le ${new Date(device.lastSeenAt).toLocaleString("fr-FR")})`
-              : device.protocolCompatible
-                ? firstRoot
-                  ? undefined
-                  : "Ajoutez d'abord un dossier autorisé avec « mai dossiers ajouter »"
-                : "Mettez à jour le CLI avec « mai update »"
+              : tunnelReady
+                ? device.protocolCompatible
+                  ? firstRoot
+                    ? undefined
+                    : "Ajoutez d'abord un dossier autorisé avec « mai dossiers ajouter »"
+                  : "Mettez à jour le CLI avec « mai update »"
+                : "Tunnel distant inactif sur cet appareil. Relancez mAICLI ou exécutez « mai service set remote true »."
             : "Contrôle à distance désactivé sur cette instance"
           : "Contrôle à distance réservé aux forfaits Plus, Pro et Max";
 

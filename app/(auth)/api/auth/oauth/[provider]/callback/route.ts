@@ -22,6 +22,7 @@ import {
   LOGIN_VERIFY_COOKIE,
   OTP_CHALLENGE_COOKIE,
   TOTP_CHALLENGE_COOKIE,
+  TOTP_OAUTH_LINK_COOKIE,
 } from "@/lib/auth/otp-challenge";
 import { requireSensitiveUser } from "@/lib/auth/require-user";
 import { getSafeReturnTo } from "@/lib/auth/return-to";
@@ -268,6 +269,7 @@ export async function GET(
         response.cookies.delete(MAI_SESSION_COOKIE_LEGACY);
       }
       response.cookies.delete(TOTP_CHALLENGE_COOKIE);
+      response.cookies.delete(TOTP_OAUTH_LINK_COOKIE);
       response.cookies.delete(LOGIN_VERIFY_COOKIE);
       response.cookies.delete(OTP_CHALLENGE_COOKIE);
       applyLastLoginMethodCookie(response, provider);
@@ -306,6 +308,19 @@ export async function GET(
           secure: isProductionEnvironment,
         }
       );
+      if (resolved.pendingOAuthLinkCookie) {
+        challengeRes.cookies.set(
+          TOTP_OAUTH_LINK_COOKIE,
+          resolved.pendingOAuthLinkCookie,
+          {
+            httpOnly: true,
+            maxAge: 5 * 60,
+            path: "/",
+            sameSite: "lax",
+            secure: isProductionEnvironment,
+          }
+        );
+      }
       return clearNonce(challengeRes);
     }
 

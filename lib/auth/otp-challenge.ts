@@ -2,6 +2,7 @@ import "server-only";
 
 import { hkdfSync, randomBytes } from "node:crypto";
 import { jwtVerify, SignJWT } from "jose";
+import { cookies } from "next/headers";
 import { readMaiJwtSecret } from "@/lib/auth/jwt-secret";
 import type {
   AuthLoginMethod,
@@ -115,6 +116,11 @@ export async function verifyOtpChallengeToken(params: {
  * session complète.
  */
 export const TOTP_CHALLENGE_COOKIE = "mai_totp_challenge";
+/**
+ * Cookie `httpOnly` chiffré AES-256-GCM transportant la liaison OAuth différée
+ * en repli sans Redis (ex. Netlify Preview serverless multi-instances).
+ */
+export const TOTP_OAUTH_LINK_COOKIE = "mai_totp_oauth_link";
 const TOTP_CHALLENGE_AUDIENCE = "mai-totp-login";
 const TOTP_CHALLENGE_TYPE = "totp_challenge";
 const TOTP_CHALLENGE_TTL_SECONDS = 5 * 60;
@@ -181,6 +187,28 @@ function pendingOAuthLinkContext(jti: string, userId: string): string {
 }
 
 /**
+ * Chiffre une liaison OAuth différée avec date d'expiration (5 min) afin de la
+ * transporter dans un cookie `httpOnly` en repli sans Redis (serverless).
+ */
+export function sealPendingOAuthTotpLink(params: {
+  jti: string;
+  link: PendingOAuthTotpLink;
+  userId: string;
+}): string | null {
+  if (!isEncryptionConfigured()) {
+    return null;
+  }
+  return encrypt(
+    JSON.stringify({
+      expiresAt: Date.now() + TOTP_CHALLENGE_TTL_SECONDS * 1000,
+      link: params.link,
+      userId: params.userId,
+    }),
+    pendingOAuthLinkContext(params.jti, params.userId)
+  );
+}
+
+/**
  * Stocke de manière éphémère (5 min) et chiffrée une liaison OAuth par e-mail
  * vérifié en attente de validation 2FA TOTP (R-02b). Aucune ligne n'est écrite
  * dans `user_oauth_accounts` avant validation effective du second facteur.
@@ -190,14 +218,11 @@ export async function storePendingOAuthTotpLink(params: {
   link: PendingOAuthTotpLink;
   userId: string;
 }): Promise<boolean> {
-  if (!isEncryptionConfigured()) {
+  const encrypted = sealPendingOAuthTotpLink(params);
+  if (!encrypted) {
     return false;
   }
   const key = `${TOTP_OAUTH_LINK_REDIS_PREFIX}${params.jti}`;
-  const encrypted = encrypt(
-    JSON.stringify({ link: params.link, userId: params.userId }),
-    pendingOAuthLinkContext(params.jti, params.userId)
-  );
   const redis = await getRedisClient().catch(() => null);
   if (redis?.isReady) {
     try {
@@ -227,6 +252,7 @@ export async function storePendingOAuthTotpLink(params: {
  * Fail-closed : retourne `null` si expirée, absente ou incohérente.
  */
 export async function consumePendingOAuthTotpLink(params: {
+  cookiePayload?: string | null;
   jti: string;
   userId: string;
 }): Promise<PendingOAuthTotpLink | null> {
@@ -244,10 +270,29 @@ export async function consumePendingOAuthTotpLink(params: {
     }
     const entry = previewPendingOAuthLinks.get(key);
     previewPendingOAuthLinks.delete(key);
-    if (!entry || Date.now() >= entry.expiresAt) {
-      return null;
+    if (entry && Date.now() < entry.expiresAt) {
+      raw = entry.encrypted;
     }
-    raw = entry.encrypted;
+    if (!raw) {
+      if (typeof params.cookiePayload === "string" && params.cookiePayload) {
+        raw = params.cookiePayload;
+      } else {
+        try {
+          const cookieStore = await cookies();
+          const cookieVal = cookieStore.get(TOTP_OAUTH_LINK_COOKIE)?.value;
+          if (cookieVal) {
+            raw = cookieVal;
+            try {
+              cookieStore.delete(TOTP_OAUTH_LINK_COOKIE);
+            } catch {
+              // Lecture seule en contexte sans écriture cookies.
+            }
+          }
+        } catch {
+          // Hors contexte requête Next.js.
+        }
+      }
+    }
   }
   if (!raw) {
     return null;
@@ -261,9 +306,16 @@ export async function consumePendingOAuthTotpLink(params: {
   }
   try {
     const parsed = JSON.parse(plain) as {
+      expiresAt?: number;
       link?: PendingOAuthTotpLink;
       userId?: string;
     };
+    if (
+      typeof parsed.expiresAt === "number" &&
+      Date.now() >= parsed.expiresAt
+    ) {
+      return null;
+    }
     if (
       parsed.userId !== params.userId ||
       !parsed.link ||

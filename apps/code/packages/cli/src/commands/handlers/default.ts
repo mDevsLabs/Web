@@ -40,12 +40,15 @@ function shouldRestartLocalServiceForSourceChange(registrationFilePath: string):
     const repoPackagesDir = path.resolve(import.meta.dirname, "../../../..")
     const watchedFiles = [
       path.join(repoPackagesDir, "server/src/mai-auth-routes.ts"),
+      path.join(repoPackagesDir, "server/src/mai-auth-routes/helpers.ts"),
+      path.join(repoPackagesDir, "server/src/mai-auth-routes/device-routes.ts"),
       path.join(repoPackagesDir, "server/src/remote-routes.ts"),
       path.join(repoPackagesDir, "server/src/routes.ts"),
       path.join(repoPackagesDir, "server/src/process.ts"),
       path.join(repoPackagesDir, "server/src/remote-runner.ts"),
       path.join(repoPackagesDir, "core/src/plugin/provider/mai.ts"),
       path.join(repoPackagesDir, "auth/src/models.ts"),
+      path.join(repoPackagesDir, "cli/src/server-process.ts"),
       path.join(repoPackagesDir, "cli/src/services/remote-tunnel.ts"),
       path.join(repoPackagesDir, "auth/src/api-base.ts"),
     ]

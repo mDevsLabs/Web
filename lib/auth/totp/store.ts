@@ -4,7 +4,7 @@ import { and, eq, isNull, lt, or } from "drizzle-orm";
 import { dbReady, getHttpDb } from "@/lib/db/queries/connection";
 import { userTotp } from "@/lib/db/schema";
 import {
-  decrypt,
+  decryptWithLegacyContextInfo,
   encrypt,
   isEncryptionConfigured,
   needsReencrypt,
@@ -14,6 +14,8 @@ import { isCloudflareRuntime } from "@/lib/runtime/platform";
 import {
   buildTotpOtpauthUrl,
   generateTotpSecret,
+  getTotpStep,
+  TOTP_DEFAULT_WINDOW,
   verifyTotpCodeWithStep,
 } from "./core";
 import {
@@ -39,15 +41,28 @@ export function encryptTotpSecret(
   return encrypt(secretBase32, totpSecretContext({ userId }));
 }
 
+export function decryptTotpSecretInfo(
+  storedSecret: string,
+  userId: string
+): { plain: string | null; usedLegacyContext: boolean } {
+  if (!storedSecret) {
+    return { plain: null, usedLegacyContext: false };
+  }
+  const { plain, usedFallbackContext } = decryptWithLegacyContextInfo(
+    storedSecret,
+    totpSecretContext({ userId })
+  );
+  return {
+    plain: plain || null,
+    usedLegacyContext: usedFallbackContext,
+  };
+}
+
 export function decryptTotpSecret(
   storedSecret: string,
   userId: string
 ): string | null {
-  if (!storedSecret) {
-    return null;
-  }
-  const plain = decrypt(storedSecret, totpSecretContext({ userId }));
-  return plain || null;
+  return decryptTotpSecretInfo(storedSecret, userId).plain;
 }
 
 export function isTotpVaultConfigured(): boolean {
@@ -58,10 +73,24 @@ export type UserTotpStatus = {
   backupCodesRemaining: number;
   enrolled: boolean;
   recoveryCodesTotal: number;
+  secretReadable: boolean;
   vaultConfigured: boolean;
   verified: boolean;
   verifiedAt: string | null;
 };
+
+export type TotpVerificationFailureReason =
+  | "code_mismatch"
+  | "decrypt_failed"
+  | "missing"
+  | "not_verified"
+  | "replay_step"
+  | "update_conflict"
+  | "vault_unconfigured";
+
+export type VerifyUserTotpDetailedResult =
+  | { reason: "ok"; valid: true }
+  | { reason: TotpVerificationFailureReason; valid: false };
 
 async function resolveTotpReadDb() {
   if (
@@ -81,6 +110,7 @@ export async function getUserTotpStatus(
   const [row] = await db
     .select({
       backupCodes: userTotp.backupCodes,
+      secret: userTotp.secret,
       verified: userTotp.verified,
       verifiedAt: userTotp.verifiedAt,
     })
@@ -93,11 +123,15 @@ export async function getUserTotpStatus(
       backupCodesRemaining: 0,
       enrolled: false,
       recoveryCodesTotal: BACKUP_CODE_COUNT,
+      secretReadable: true,
       vaultConfigured,
       verified: false,
       verifiedAt: null,
     };
   }
+
+  const secretReadable =
+    vaultConfigured && Boolean(decryptTotpSecret(row.secret, userId));
 
   return {
     backupCodesRemaining: Array.isArray(row.backupCodes)
@@ -105,6 +139,7 @@ export async function getUserTotpStatus(
       : 0,
     enrolled: true,
     recoveryCodesTotal: BACKUP_CODE_COUNT,
+    secretReadable,
     vaultConfigured,
     verified: Boolean(row.verified),
     verifiedAt: row.verifiedAt ? row.verifiedAt.toISOString() : null,
@@ -181,12 +216,12 @@ export async function enrollUserTotp(params: {
   };
 }
 
-export async function verifyUserTotp(params: {
+export async function verifyUserTotpDetailed(params: {
   code: string;
   requireVerified?: boolean;
   timestampMs?: number;
   userId: string;
-}): Promise<boolean> {
+}): Promise<VerifyUserTotpDetailedResult> {
   const db = await dbReady();
   const [row] = await db
     .select()
@@ -195,31 +230,78 @@ export async function verifyUserTotp(params: {
     .limit(1);
 
   if (!row) {
-    return false;
+    return { reason: "missing", valid: false };
   }
   if (params.requireVerified && !row.verified) {
-    return false;
+    return { reason: "not_verified", valid: false };
   }
 
-  const secret = decryptTotpSecret(row.secret, params.userId);
+  if (!isTotpVaultConfigured()) {
+    console.error("[totp] Coffre de chiffrement TOTP non configuré", {
+      userId: params.userId,
+    });
+    return { reason: "vault_unconfigured", valid: false };
+  }
+
+  const { plain: secret, usedLegacyContext } = decryptTotpSecretInfo(
+    row.secret,
+    params.userId
+  );
   if (!secret) {
-    return false;
+    console.error(
+      "[totp] Impossible de déchiffrer le secret TOTP stocké (clé MCP_ENCRYPTION_KEY ou contexte incompatible)",
+      { userId: params.userId }
+    );
+    return { reason: "decrypt_failed", valid: false };
   }
 
+  const timestampMs = params.timestampMs ?? Date.now();
+  const currentBaseStep = getTotpStep(timestampMs);
   const match = verifyTotpCodeWithStep(secret, params.code, {
-    timestampMs: params.timestampMs,
+    timestampMs,
+    window: TOTP_DEFAULT_WINDOW,
   });
   if (!match.matched) {
-    return false;
+    return { reason: "code_mismatch", valid: false };
   }
 
   // Protection anti-rejeu (RFC 6238 §5.2) : un pas déjà consommé ou antérieur
   // est systématiquement refusé, y compris lors d'appels concurrents.
-  if (row.lastUsedStep !== null && match.step <= row.lastUsedStep) {
-    return false;
+  // En revanche, un `last_used_step` impossible dans le futur (> baseStep + fenêtre),
+  // par exemple enregistré par une horloge locale avancée sur une base partagée,
+  // ne doit pas verrouiller le compte indéfiniment : on le détecte et on le
+  // réaligne atomiquement sur le pas courant légitime.
+  const rawLastUsedStep =
+    row.lastUsedStep === null || row.lastUsedStep === undefined
+      ? null
+      : Number(row.lastUsedStep);
+  const isCorruptedFutureStep =
+    rawLastUsedStep !== null &&
+    Number.isFinite(rawLastUsedStep) &&
+    rawLastUsedStep > currentBaseStep + TOTP_DEFAULT_WINDOW;
+
+  if (isCorruptedFutureStep) {
+    console.warn(
+      "[totp] last_used_step aberrant dans le futur détecté et réaligné sur l'horloge serveur",
+      {
+        currentBaseStep,
+        storedLastUsedStep: rawLastUsedStep,
+        userId: params.userId,
+      }
+    );
+  } else if (
+    rawLastUsedStep !== null &&
+    Number.isFinite(rawLastUsedStep) &&
+    match.step <= rawLastUsedStep
+  ) {
+    return { reason: "replay_step", valid: false };
   }
 
-  const shouldReencrypt = needsReencrypt(row.secret);
+  const shouldReencrypt = usedLegacyContext || needsReencrypt(row.secret);
+  const stepGuard = isCorruptedFutureStep
+    ? eq(userTotp.lastUsedStep, rawLastUsedStep)
+    : or(isNull(userTotp.lastUsedStep), lt(userTotp.lastUsedStep, match.step));
+
   const updated = await db
     .update(userTotp)
     .set({
@@ -229,15 +311,22 @@ export async function verifyUserTotp(params: {
         : {}),
       ...(row.verified ? {} : { verified: true, verifiedAt: new Date() }),
     })
-    .where(
-      and(
-        eq(userTotp.userId, params.userId),
-        or(isNull(userTotp.lastUsedStep), lt(userTotp.lastUsedStep, match.step))
-      )
-    )
+    .where(and(eq(userTotp.userId, params.userId), stepGuard))
     .returning({ userId: userTotp.userId });
 
-  return updated.length > 0;
+  return updated.length > 0
+    ? { reason: "ok", valid: true }
+    : { reason: "update_conflict", valid: false };
+}
+
+export async function verifyUserTotp(params: {
+  code: string;
+  requireVerified?: boolean;
+  timestampMs?: number;
+  userId: string;
+}): Promise<boolean> {
+  const result = await verifyUserTotpDetailed(params);
+  return result.valid;
 }
 
 export async function verifyUserBackupCode(params: {
@@ -290,28 +379,37 @@ export async function verifyUserTotpOrBackupCode(params: {
   requireVerified?: boolean;
   timestampMs?: number;
   userId: string;
-}): Promise<{ method?: "backup_code" | "totp"; valid: boolean }> {
+}): Promise<{
+  method?: "backup_code" | "totp";
+  reason?: TotpVerificationFailureReason;
+  valid: boolean;
+}> {
   const cleaned = params.code.trim();
   if (!cleaned) {
-    return { valid: false };
+    return { reason: "code_mismatch", valid: false };
   }
-  if (/^\d{6}$/.test(cleaned)) {
-    const ok = await verifyUserTotp({
-      code: cleaned,
+  const compactDigits = cleaned.replace(/[\s-]+/g, "");
+  if (/^\d{6}$/.test(compactDigits)) {
+    const detailed = await verifyUserTotpDetailed({
+      code: compactDigits,
       requireVerified: params.requireVerified,
       timestampMs: params.timestampMs,
       userId: params.userId,
     });
     // Un code de récupération fait 40 caractères (ou 10 en format historique) :
     // court-circuiter sur 6 chiffres évite 10 dérivations `scrypt` inutiles.
-    return ok ? { method: "totp", valid: true } : { valid: false };
+    return detailed.valid
+      ? { method: "totp", valid: true }
+      : { reason: detailed.reason, valid: false };
   }
   const backupOk = await verifyUserBackupCode({
     code: cleaned,
     requireVerified: params.requireVerified,
     userId: params.userId,
   });
-  return backupOk ? { method: "backup_code", valid: true } : { valid: false };
+  return backupOk
+    ? { method: "backup_code", valid: true }
+    : { reason: "code_mismatch", valid: false };
 }
 
 /** Suppression réelle de l'enrôlement TOTP (jamais de soft-delete trompeur). */

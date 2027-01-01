@@ -89,11 +89,21 @@ export async function GET(
             status: 307,
           });
         }
-        return serveLocalMusicMedia({
+        const localResponse = serveLocalMusicMedia({
           entry: localEntry,
           kind,
           rangeHeader: request.headers.get("range"),
         });
+        if (kind === "cover" && localResponse.status === 404) {
+          return new Response(null, {
+            headers: {
+              "Cache-Control": "public, max-age=3600",
+              Location: `${basePath}/music.png`,
+            },
+            status: 307,
+          });
+        }
+        return localResponse;
       }
     }
 

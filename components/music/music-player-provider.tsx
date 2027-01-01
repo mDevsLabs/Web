@@ -16,7 +16,11 @@ import {
   type MusicDeckId,
   MusicWebAudioGraph,
 } from "@/lib/music/audio-engine";
-import type { MusicPlaybackRate, MusicTrackDTO } from "@/lib/music/types";
+import type {
+  MusicAbLoopState,
+  MusicPlaybackRate,
+  MusicTrackDTO,
+} from "@/lib/music/types";
 import {
   type MusicPlayerContextValue,
   readPersistedPlayerState,
@@ -60,6 +64,19 @@ export function MusicPlayerProvider({ children }: { children: ReactNode }) {
   const [fullscreenOpen, setFullscreenOpen] = useState(false);
   const [playbackRate, setPlaybackRateState] = useState<MusicPlaybackRate>(1);
   const [animatedCovers, setAnimatedCovers] = useState(true);
+  const [abLoop, setAbLoop] = useState<MusicAbLoopState>({
+    end: null,
+    start: null,
+  });
+  const abLoopRef = useRef<MusicAbLoopState>(abLoop);
+  abLoopRef.current = abLoop;
+
+  // Réinitialise la boucle A-B à chaque changement de piste.
+  const currentTrackId = currentTrack?.id ?? null;
+  useEffect(() => {
+    void currentTrackId;
+    setAbLoop({ end: null, start: null });
+  }, [currentTrackId]);
 
   const effects = usePlayerAudioEffects();
   const favorites = usePlayerFavorites();
@@ -704,6 +721,44 @@ export function MusicPlayerProvider({ children }: { children: ReactNode }) {
     }
   }, [effects.audioEffects, isMuted, playbackRate, volume]);
 
+  const clearAbLoop = useCallback(() => {
+    setAbLoop({ end: null, start: null });
+  }, []);
+
+  const setLoopPointA = useCallback(() => {
+    const audio = getActiveAudio();
+    if (!audio) return;
+    const t = Math.max(0, audio.currentTime);
+    setAbLoop((prev) => ({
+      end: prev.end !== null && prev.end > t + 0.5 ? prev.end : null,
+      start: t,
+    }));
+    toast.info(`Point A défini à ${Math.floor(t)} s.`);
+  }, [getActiveAudio]);
+
+  const setLoopPointB = useCallback(() => {
+    const audio = getActiveAudio();
+    if (!audio) return;
+    const t = Math.max(0, audio.currentTime);
+    const current = abLoopRef.current;
+    if (current.start !== null && current.end !== null) {
+      setAbLoop({ end: null, start: null });
+      toast.info("Boucle A-B désactivée.");
+      return;
+    }
+    if (current.start === null) {
+      setAbLoop({ end: null, start: t });
+      toast.info(`Point A défini à ${Math.floor(t)} s.`);
+      return;
+    }
+    if (t <= current.start + 0.5) {
+      toast.info("Le point B doit être après le point A.");
+      return;
+    }
+    setAbLoop({ end: t, start: current.start });
+    toast.success("Boucle A-B activée.");
+  }, [getActiveAudio]);
+
   usePlayerSystemIntegrations({
     cancelSleepTimer: sleepTimer.cancelSleepTimer,
     clearQueue,
@@ -721,12 +776,15 @@ export function MusicPlayerProvider({ children }: { children: ReactNode }) {
     seek,
     setAudioEffects: effects.setAudioEffects,
     setFullscreenOpen,
+    setLoopPointA,
+    setLoopPointB,
     setPlaybackRate,
     setQueue,
     setRepeatModeValue,
     setShuffleValue,
     setSleepEndOfTrack: sleepTimer.setSleepEndOfTrack,
     setSleepTimerMinutes: sleepTimer.setSleepTimerMinutes,
+    toggleFavorite: favorites.toggleFavorite,
     toggleMute,
     togglePlay,
     toggleShuffle,
@@ -735,6 +793,16 @@ export function MusicPlayerProvider({ children }: { children: ReactNode }) {
   const handleDeckTimeUpdate = useCallback(
     (deck: MusicDeckId, el: HTMLAudioElement) => {
       if (deck !== activeDeckRef.current) return;
+      const loop = abLoopRef.current;
+      if (
+        loop.start !== null &&
+        loop.end !== null &&
+        el.currentTime >= loop.end
+      ) {
+        el.currentTime = loop.start;
+        setCurrentTime(loop.start);
+        return;
+      }
       setCurrentTime(el.currentTime);
 
       const cfSec = effects.audioEffectsRef.current.crossfadeSeconds;
@@ -793,11 +861,13 @@ export function MusicPlayerProvider({ children }: { children: ReactNode }) {
 
   const value = useMemo<MusicPlayerContextValue>(
     () => ({
+      abLoop,
       animatedCovers,
       applyEqPreset: effects.applyEqPreset,
       applyFavoriteChanges: favorites.applyFavoriteChanges,
       audioEffects: effects.audioEffects,
       cancelSleepTimer: sleepTimer.cancelSleepTimer,
+      clearAbLoop,
       clearQueue,
       closePlayer,
       currentTime,
@@ -840,6 +910,8 @@ export function MusicPlayerProvider({ children }: { children: ReactNode }) {
       setEqBand: effects.setEqBand,
       setFullscreenOpen,
       setIsMinimized,
+      setLoopPointA,
+      setLoopPointB,
       setNormalizeVolume: effects.setNormalizeVolume,
       setNowPlayingOpen,
       setPlaybackRate,
@@ -849,6 +921,7 @@ export function MusicPlayerProvider({ children }: { children: ReactNode }) {
       setSleepEndOfTrack: sleepTimer.setSleepEndOfTrack,
       setSleepTimerMinutes: sleepTimer.setSleepTimerMinutes,
       setSoftFade: effects.setSoftFade,
+      setSpatialMode: effects.setSpatialMode,
       setVisualizerMode: effects.setVisualizerMode,
       setVolume,
       sleepTimerMode: sleepTimer.sleepTimerMode,
@@ -860,7 +933,9 @@ export function MusicPlayerProvider({ children }: { children: ReactNode }) {
       volume,
     }),
     [
+      abLoop,
       animatedCovers,
+      clearAbLoop,
       clearQueue,
       closePlayer,
       currentTime,
@@ -896,6 +971,8 @@ export function MusicPlayerProvider({ children }: { children: ReactNode }) {
       repeatMode,
       resumePlayback,
       seek,
+      setLoopPointA,
+      setLoopPointB,
       setPlaybackRate,
       setRepeatModeValue,
       setShuffleValue,

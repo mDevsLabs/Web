@@ -1,5 +1,3 @@
-import "server-only";
-
 import type { getCache as getVercelCache } from "@vercel/functions";
 import { isVercelRuntime } from "@/lib/runtime/platform";
 
@@ -9,6 +7,11 @@ import { isVercelRuntime } from "@/lib/runtime/platform";
  * Pourquoi un espace de noms dédié (`mai-web`) : sur le plan Hobby, le Runtime
  * Cache est partagé au niveau de l'équipe Vercel. Préfixer toutes les clés via
  * `namespace: "mai-web"` garantit l'étanchéité inter-projets.
+ *
+ * Pourquoi sans `server-only` : ce module ne touche ni la base ni les secrets,
+ * et il est importé transitivement par `scripts/admin.ts` via
+ * `lib/maintenance/maintenance-service.ts` (exécuté par Bun/Node hors React
+ * Server Components, où `server-only` lève une erreur dès le chargement).
  *
  * Pourquoi un import dynamique paresseux : `proxy.ts` importe ce module via
  * `maintenance-service.ts`. Un import statique de `@vercel/functions` évalue

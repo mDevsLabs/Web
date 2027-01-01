@@ -26,6 +26,7 @@ import {
 import { cn, fetcher } from "@/lib/utils";
 
 export type ExecutionDeviceOption = {
+  hasTunnel?: boolean;
   id: string;
   name: string;
   status: "online" | "offline" | "cli_open_only";
@@ -161,32 +162,36 @@ export function ExecutionTargetDropdown({
             const approvedRoots = device.roots.filter(
               (r) => r.status === "approved"
             );
+            const tunnelReady = device.hasTunnel !== false;
             const selectable =
               remoteEnabled &&
               device.status !== "offline" &&
+              tunnelReady &&
               device.protocolCompatible &&
               approvedRoots.length > 0;
             const isSelectedDevice =
               value.kind === "device" && value.deviceId === device.id;
 
             const statusDotClass =
-              device.status === "online"
-                ? "bg-success"
-                : device.status === "cli_open_only"
+              device.status === "offline"
+                ? "bg-muted-foreground/40"
+                : !tunnelReady || device.status === "cli_open_only"
                   ? "bg-warning"
-                  : "bg-muted-foreground/40";
+                  : "bg-success";
 
             const statusText = canUseRemote
               ? data?.remoteControlEnabled
                 ? device.status === "offline"
                   ? "Hors ligne"
-                  : device.protocolCompatible
-                    ? approvedRoots.length === 0
-                      ? "Aucun dossier autorisé (mai dossiers ajouter)"
-                      : device.status === "online"
-                        ? "En ligne"
-                        : "CLI ouvert"
-                    : "Mise à jour CLI requise"
+                  : tunnelReady
+                    ? device.protocolCompatible
+                      ? approvedRoots.length === 0
+                        ? "Aucun dossier autorisé (mai dossiers ajouter)"
+                        : device.status === "online"
+                          ? "En ligne"
+                          : "CLI ouvert"
+                      : "Mise à jour CLI requise"
+                    : "Tunnel distant inactif (relancez mAICLI)"
                 : "Contrôle à distance désactivé"
               : "Forfait Plus, Pro ou Max requis";
 

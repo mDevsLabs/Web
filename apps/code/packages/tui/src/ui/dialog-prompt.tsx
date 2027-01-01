@@ -16,6 +16,13 @@ export type DialogPromptAction = {
   onTrigger: (prompt: { setValue: (value: string) => void }) => void
 }
 
+export type DialogPromptSecondaryButton = {
+  label: string
+  /** Optional keybinding (e.g. "ctrl+o") active while the prompt is open. */
+  bind?: string
+  onTrigger: () => void
+}
+
 export type DialogPromptProps = {
   title: string
   size?: DialogSize
@@ -31,6 +38,7 @@ export type DialogPromptProps = {
   busy?: boolean
   busyText?: string
   actions?: DialogPromptAction[]
+  secondaryButton?: DialogPromptSecondaryButton
   onConfirm?: (value: string) => void
   onCancel?: () => void
 }
@@ -108,6 +116,18 @@ export function DialogPrompt(props: DialogPromptProps) {
             },
           ]
         : []),
+      ...(props.secondaryButton?.bind
+        ? [
+            {
+              bind: props.secondaryButton.bind,
+              title: props.secondaryButton.label,
+              group: "Dialogue",
+              run: () => {
+                if (!props.busy) props.secondaryButton?.onTrigger()
+              },
+            },
+          ]
+        : []),
       ...(props.actions ?? []).map((action) => ({
         id: action.command,
         title: action.commandTitle ?? action.title,
@@ -176,14 +196,59 @@ export function DialogPrompt(props: DialogPromptProps) {
       }
       buttons={
         newDesigns() ? (
-          <DialogButtons buttons={[{ label: "Valider", run: confirm }]} active={0} hints={extraActions()} />
+          <DialogButtons
+            buttons={
+              props.secondaryButton
+                ? [
+                    {
+                      label: props.secondaryButton.label,
+                      run: () => {
+                        if (!props.busy) props.secondaryButton?.onTrigger()
+                      },
+                    },
+                    { label: "Valider", run: confirm },
+                  ]
+                : [{ label: "Valider", run: confirm }]
+            }
+            active={props.secondaryButton ? 1 : 0}
+            hints={[
+              ...(props.secondaryButton?.bind
+                ? [
+                    {
+                      title: props.secondaryButton.label,
+                      key: props.secondaryButton.bind,
+                      disabled: props.busy,
+                      onTrigger: () => {
+                        if (!props.busy) props.secondaryButton?.onTrigger()
+                      },
+                    },
+                  ]
+                : []),
+              ...extraActions(),
+            ]}
+          />
         ) : undefined
       }
       legacyFooter={
         <Show when={!props.busy} fallback={<text fg={theme.text.muted}>traitement…</text>}>
           <DialogFooter
             actions={{
-              secondary: [{ title: "valider", command: "dialog.prompt.submit", onTrigger: confirm }, ...extraActions()],
+              secondary: [
+                { title: "valider", command: "dialog.prompt.submit", onTrigger: confirm },
+                ...(props.secondaryButton
+                  ? [
+                      {
+                        title: props.secondaryButton.label,
+                        key: props.secondaryButton.bind,
+                        disabled: props.busy,
+                        onTrigger: () => {
+                          if (!props.busy) props.secondaryButton?.onTrigger()
+                        },
+                      },
+                    ]
+                  : []),
+                ...extraActions(),
+              ],
             }}
           />
         </Show>

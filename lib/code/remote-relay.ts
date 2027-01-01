@@ -11,6 +11,7 @@ import { signRelayRequest } from "@/lib/code/device-signature";
 import { isPathConfinedToRootsLexical } from "@/lib/code/path-policy-pure";
 import {
   assertSafeTunnelOrigin,
+  isTunnelVaultConfigured,
   redactTunnelArtifacts,
 } from "@/lib/code/tunnel-vault";
 
@@ -99,11 +100,36 @@ export async function relaySignedDeviceRequest<
   }
 
   if (!owned.tunnelUrl || !owned.relaySecret) {
+    const vaultReady = isTunnelVaultConfigured();
+    const reason = vaultReady
+      ? owned.device.tunnelUrlEncrypted && !owned.tunnelUrl
+        ? "tunnel_decrypt_mismatch"
+        : owned.device.relaySecretEncrypted && !owned.relaySecret
+          ? "relay_secret_decrypt_mismatch"
+          : owned.tunnelUrl
+            ? "relay_secret_missing"
+            : "tunnel_not_registered"
+      : "vault_unconfigured";
+    await recordCliRemoteAudit({
+      action: `${params.auditAction}:tunnel_unavailable`,
+      chatId: params.chatId,
+      deviceId: params.deviceId,
+      metadata: { reason },
+      result: "error",
+      runId: params.runId,
+      surface: "web",
+      userId: params.userId,
+    });
+    const message = vaultReady
+      ? reason === "tunnel_decrypt_mismatch" ||
+        reason === "relay_secret_decrypt_mismatch"
+        ? "Le tunnel sécurisé de cet appareil a été enregistré avec une autre clé d'environnement. Redémarrez mAICLI ou lancez « mai login » puis « mai service restart »."
+        : "Le tunnel sécurisé de cet appareil n'est pas actif. Lancez « mai service set remote true » puis « mai service restart » (ou redémarrez mAICLI)."
+      : "Le coffre de chiffrement des tunnels distants n'est pas configuré sur cette instance.";
     return {
       canForkToCloud: true,
       code: "tunnel_unavailable",
-      message:
-        "Le tunnel sécurisé de cet appareil n'est pas disponible actuellement.",
+      message,
       ok: false,
       status: 503,
     };

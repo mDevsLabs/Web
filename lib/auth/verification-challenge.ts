@@ -16,6 +16,7 @@ import {
   LOGIN_VERIFY_COOKIE,
   OTP_CHALLENGE_COOKIE,
   TOTP_CHALLENGE_COOKIE,
+  TOTP_OAUTH_LINK_COOKIE,
   verifyLoginVerifyChallengeToken,
   verifyTotpChallengeToken,
 } from "@/lib/auth/otp-challenge";
@@ -140,6 +141,7 @@ export async function clearAllVerificationChallengeCookies(): Promise<void> {
   try {
     const cookieStore = await cookies();
     cookieStore.delete(TOTP_CHALLENGE_COOKIE);
+    cookieStore.delete(TOTP_OAUTH_LINK_COOKIE);
     cookieStore.delete(LOGIN_VERIFY_COOKIE);
     cookieStore.delete(OTP_CHALLENGE_COOKIE);
   } catch {
@@ -157,6 +159,7 @@ export async function getAvailableVerificationMethods(
       backupCodesRemaining: 0,
       enrolled: false,
       recoveryCodesTotal: 10,
+      secretReadable: true,
       vaultConfigured: false,
       verified: false,
       verifiedAt: null,

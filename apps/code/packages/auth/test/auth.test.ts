@@ -617,4 +617,102 @@ describe("@mdevs/mai-auth", () => {
     expect(readStoredMaiDevApiConfig(devEnv)).toBeNull()
     expect(getMaiCodeApiBase(devEnv)).toBe(DEFAULT_MAI_CODE_API_BASE)
   })
+
+  test("gère les autres méthodes de connexion (méthodes, code par e-mail et navigateur)", async () => {
+    const dir = makeTempDir()
+    const env = { MAI_CODE_DATA_DIR: dir }
+    const jwt = makeJwt({
+      email: "alice@mai.test",
+      exp: Math.floor(Date.now() / 1000) + 3600,
+      sub: "user-alice",
+      tier: "Pro",
+      username: "alice",
+    })
+
+    const client = new MaiAuthClient({
+      apiBase: "https://mai.test/api/code",
+      env,
+      fetchImpl: async (input) => {
+        const url = String(input)
+        if (url.endsWith("/auth/verification/methods")) {
+          return Response.json({
+            ok: true,
+            email: "alice@mai.test",
+            emailMasked: "al***@mai.test",
+            methods: {
+              browser: { available: true },
+              emailOtp: { available: true },
+              recoveryCode: { available: true, remainingCount: 9 },
+              totp: { available: true },
+            },
+          })
+        }
+        if (url.endsWith("/auth/verification/email/send")) {
+          return Response.json({
+            ok: true,
+            email: "alice@mai.test",
+            emailMasked: "al***@mai.test",
+            retryAfterSeconds: 60,
+            sent: true,
+          })
+        }
+        if (url.endsWith("/auth/verification/email/verify")) {
+          return Response.json({
+            ok: true,
+            status: "authenticated",
+            tier: "Pro",
+            token: jwt,
+          })
+        }
+        if (url.endsWith("/auth/browser/start")) {
+          return Response.json({
+            ok: true,
+            pollCode: "poll-secret-1234567890",
+            userCode: "ABCD-EFGH",
+            expiresAt: "2027-01-01T14:00:00.000Z",
+            verificationPath: "/settings?tab=devices&cliLogin=ABCD-EFGH",
+          })
+        }
+        if (url.endsWith("/auth/browser/poll")) {
+          return Response.json({
+            status: "approved",
+            token: jwt,
+            tier: "Pro",
+            email: "alice@mai.test",
+            username: "alice",
+          })
+        }
+        return Response.json({ message: "Not found" }, { status: 404 })
+      },
+    })
+
+    const methods = await client.getVerificationMethods("challenge-tok-12345")
+    expect(methods.ok).toBe(true)
+    if (methods.ok) {
+      expect(methods.emailMasked).toBe("al***@mai.test")
+      expect(methods.methods.emailOtp.available).toBe(true)
+      expect(methods.methods.recoveryCode.remainingCount).toBe(9)
+    }
+
+    const sent = await client.sendChallengeEmailOtp("challenge-tok-12345")
+    expect(sent.ok).toBe(true)
+
+    const verified = await client.verifyChallengeEmailOtp("challenge-tok-12345", "654321")
+    expect(verified.ok).toBe(true)
+    if (verified.ok && verified.status === "authenticated") {
+      expect(verified.tier).toBe("Pro")
+    }
+
+    const started = await client.startBrowserLogin({ deviceName: "devbox", platform: "linux" })
+    expect(started.ok).toBe(true)
+    if (started.ok) {
+      expect(started.verificationUrl).toBe("https://mai.test/settings?tab=devices&cliLogin=ABCD-EFGH")
+    }
+
+    const polled = await client.pollBrowserLogin("poll-secret-1234567890")
+    expect(polled.ok).toBe(true)
+    if (polled.ok) {
+      expect(polled.status).toBe("authenticated")
+    }
+  })
 })

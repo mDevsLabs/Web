@@ -176,6 +176,11 @@ export function DialogMaiAccount(props: {
     value?: string
     secret?: boolean
     busyText?: string
+    secondaryButton?: {
+      label: string
+      bind?: string
+      resolveValue: T
+    }
     validate?: (value: string) => string | undefined
     onSubmit: (
       value: string,
@@ -202,6 +207,19 @@ export function DialogMaiAccount(props: {
               busyText={opts.busyText}
               error={stepError()}
               validate={opts.validate}
+              secondaryButton={(() => {
+                const secondary = opts.secondaryButton
+                if (!secondary) return undefined
+                return {
+                  label: secondary.label,
+                  bind: secondary.bind,
+                  onTrigger: () => {
+                    if (busy() || settled) return
+                    settled = true
+                    resolve(secondary.resolveValue)
+                  },
+                }
+              })()}
               description={() => {
                 const desc = opts.description?.()
                 const info = notice()
@@ -267,6 +285,186 @@ export function DialogMaiAccount(props: {
     email?: string
     totpChallengeToken?: string
     message?: string
+  }
+
+  type VerificationMethodsResponse = {
+    ok?: boolean
+    email?: string
+    emailMasked?: string
+    methods?: {
+      browser?: { available?: boolean }
+      emailOtp?: { available?: boolean }
+      recoveryCode?: { available?: boolean; remainingCount?: number }
+      totp?: { available?: boolean }
+    }
+    message?: string
+  }
+
+  type BrowserLoginStartPayload = {
+    ok?: boolean
+    pollCode?: string
+    userCode?: string
+    verificationUrl?: string
+    expiresAt?: string
+    message?: string
+  }
+
+  const startBrowserLoginFlow = async (): Promise<boolean> => {
+    const started = await request<BrowserLoginStartPayload>("/mai-auth/browser/start", {
+      method: "POST",
+      body: JSON.stringify({}),
+    })
+    if (!started.ok || !started.pollCode || !started.verificationUrl) {
+      reopenAccountMenu(started.message ?? "Impossible de démarrer la connexion par navigateur.")
+      return false
+    }
+
+    const verificationUrl = started.verificationUrl
+    const userCode = started.userCode ?? ""
+    const pollCode = started.pollCode
+
+    const outcome = await new Promise<AuthStepPayload | typeof CANCELLED>((resolve) => {
+      let settled = false
+      let stopped = false
+
+      const finish = (value: AuthStepPayload | typeof CANCELLED) => {
+        if (settled) return
+        settled = true
+        stopped = true
+        resolve(value)
+      }
+
+      const pollLoop = async () => {
+        while (!stopped) {
+          await new Promise((r) => setTimeout(r, 2000))
+          if (stopped) return
+          const res = await request<AuthStepPayload>("/mai-auth/browser/poll", {
+            method: "POST",
+            body: JSON.stringify({ pollCode }),
+          })
+          if (stopped) return
+          if (res.ok && res.status === "authenticated") {
+            finish(res)
+            return
+          }
+          if (res.status === "expired" || res.status === "denied") {
+            finish({
+              ok: false,
+              message:
+                res.status === "denied"
+                  ? "Connexion refusée dans le navigateur."
+                  : "Le délai de connexion par navigateur a expiré.",
+            })
+            return
+          }
+        }
+      }
+
+      void pollLoop()
+
+      dialog.replace(
+        () => (
+          <DialogSelect
+            title="Connexion via le navigateur (OAuth / Passkey)"
+            description={`Ouvrez cette page dans votre navigateur pour vous connecter (Google, GitHub, Passkey, e-mail) et approuver le code ${userCode} :\n${verificationUrl}`}
+            options={[
+              {
+                title: "En attente de validation dans le navigateur…",
+                value: "waiting",
+                description: `Code d'appareil : ${userCode}`,
+                disabled: true,
+              },
+              {
+                title: "Annuler et revenir au menu",
+                value: "cancel",
+                onSelect: () => finish(CANCELLED),
+              },
+            ]}
+          />
+        ),
+        () => finish(CANCELLED),
+      )
+    })
+
+    if (outcome === CANCELLED) {
+      reopenAccountMenu()
+      return false
+    }
+    if (!outcome.ok || outcome.status !== "authenticated") {
+      reopenAccountMenu(outcome.message ?? "La connexion par navigateur n'a pas abouti.")
+      return false
+    }
+    props.onAuthChange?.(true)
+    finishAuthentication()
+    return true
+  }
+
+  type SecondFactorMode = "totp" | "email_otp" | "recovery" | "browser"
+
+  const openVerificationMethodChooser = async (input: {
+    challengeToken: string
+    fallbackEmail: string
+    currentMode: SecondFactorMode
+  }): Promise<SecondFactorMode | typeof CANCELLED> => {
+    const methodsRes = await request<VerificationMethodsResponse>("/mai-auth/verification/methods", {
+      method: "POST",
+      body: JSON.stringify({ totpChallengeToken: input.challengeToken }),
+    })
+    const maskedEmail = methodsRes.emailMasked || methodsRes.email || input.fallbackEmail
+    const recoveryCount = methodsRes.methods?.recoveryCode?.remainingCount ?? 0
+
+    return await new Promise<SecondFactorMode | typeof CANCELLED>((resolve) => {
+      let settled = false
+      const pick = (mode: SecondFactorMode | typeof CANCELLED) => {
+        if (settled) return
+        settled = true
+        resolve(mode)
+      }
+
+      dialog.replace(
+        () => (
+          <DialogSelect
+            title="Autres méthodes de connexion"
+            description={`Choisissez comment confirmer votre identité pour ${maskedEmail}`}
+            options={[
+              {
+                title: "Recevoir un code par e-mail",
+                value: "email_otp",
+                description: `Envoyer un code à 6 chiffres à ${maskedEmail}`,
+                onSelect: () => pick("email_otp"),
+              },
+              {
+                title: "Application d'authentification (2FA TOTP)",
+                value: "totp",
+                description: "Saisir le code à 6 chiffres (Google Authenticator, Authy, 1Password…)",
+                onSelect: () => pick("totp"),
+              },
+              {
+                title: "Code de récupération à usage unique",
+                value: "recovery",
+                description:
+                  recoveryCount > 0
+                    ? `${recoveryCount} code(s) de secours disponible(s)`
+                    : "Saisir l'un de vos codes de secours",
+                onSelect: () => pick("recovery"),
+              },
+              {
+                title: "Se connecter via le navigateur (OAuth / Passkey)",
+                value: "browser",
+                description: "Google, GitHub, clé d'accès (Passkey) ou vérification Web",
+                onSelect: () => pick("browser"),
+              },
+              {
+                title: "Retour",
+                value: "back",
+                onSelect: () => pick(input.currentMode),
+              },
+            ]}
+          />
+        ),
+        () => pick(input.currentMode),
+      )
+    })
   }
 
   const finishAuthentication = () => {
@@ -364,42 +562,209 @@ export function DialogMaiAccount(props: {
 
     if (step.status === "totp_required" && step.totpChallengeToken) {
       const challengeToken = step.totpChallengeToken
-      const nextStep = await openStepPrompt<AuthStepPayload>({
-        title: "Double authentification (2FA TOTP)",
-        subtitle: "Aucun e-mail n'est envoyé : utilisez votre application d'authentification",
-        description: () =>
-          "Saisissez le code TOTP à 6 chiffres (Google Authenticator, Authy, 1Password…) ou un code de secours.",
-        placeholder: "123456",
-        busyText: "Vérification du code 2FA…",
-        validate: (raw) => {
-          const trimmed = raw.trim()
-          if (!trimmed) return "Veuillez saisir votre code 2FA ou un code de secours."
-          if (/^\d{6}$/.test(trimmed)) return undefined
-          const compact = trimmed.replace(/[\s-]+/g, "")
-          if (/^[a-zA-Z0-9]{8,64}$/.test(compact) && !/^\d+$/.test(compact)) {
-            return undefined
-          }
-          return "Saisissez exactement 6 chiffres (TOTP) ou un code de récupération valide."
-        },
-        onSubmit: async (raw, { setError }) => {
-          const compact = raw.replace(/[\s-]+/g, "").trim()
-          const verified = await request<AuthStepPayload>("/mai-auth/verify-totp", {
-            method: "POST",
-            body: JSON.stringify({ totpChallengeToken: challengeToken, code: compact }),
-          })
-          if (!verified.ok) {
-            setError(verified.message ?? "Code 2FA invalide ou expiré.")
-            return { done: false }
-          }
-          return { done: true, value: verified }
-        },
-      })
+      const SWITCH_METHODS = { __switchMethods: true as const }
+      type TotpStepOutcome = AuthStepPayload | typeof SWITCH_METHODS
 
-      if (nextStep === CANCELLED) {
-        reopenAccountMenu()
-        return false
+      let mode: SecondFactorMode = "totp"
+      let emailOtpSent = false
+      let emailMaskedLabel = step.email ?? input.fallbackEmail
+      let lastChallengeEmailResendAt: number | null = null
+
+      while (true) {
+        if (mode === "browser") {
+          return await startBrowserLoginFlow()
+        }
+
+        if (mode === "email_otp") {
+          if (!emailOtpSent) {
+            const sent = await request<{
+              ok?: boolean
+              emailMasked?: string
+              message?: string
+            }>("/mai-auth/verification/email/send", {
+              method: "POST",
+              body: JSON.stringify({ totpChallengeToken: challengeToken }),
+            })
+            if (sent.ok) {
+              emailOtpSent = true
+              lastChallengeEmailResendAt = Date.now()
+              if (sent.emailMasked) emailMaskedLabel = sent.emailMasked
+              toast.show({
+                variant: "success",
+                message: sent.message ?? `Code envoyé par e-mail à ${emailMaskedLabel}.`,
+              })
+            } else {
+              toast.show({
+                variant: "error",
+                message: sent.message ?? "Impossible d'envoyer le code par e-mail.",
+              })
+            }
+          }
+
+          const emailStep = await openStepPrompt<TotpStepOutcome>({
+            title: "Code de vérification par e-mail",
+            subtitle: `Code envoyé à ${emailMaskedLabel}`,
+            description: () =>
+              "Saisissez le code à 6 chiffres reçu par e-mail, tapez « renvoyer », ou appuyez sur Ctrl+O pour changer de méthode.",
+            placeholder: "123456",
+            busyText: "Vérification du code par e-mail…",
+            secondaryButton: {
+              label: "Autres méthodes",
+              bind: "ctrl+o",
+              resolveValue: SWITCH_METHODS,
+            },
+            validate: (raw) => {
+              const lower = raw.trim().toLowerCase()
+              if (!lower) return "Veuillez saisir le code reçu par e-mail."
+              if (
+                lower === "renvoyer" ||
+                lower === "resend" ||
+                lower === "r" ||
+                lower === "autres" ||
+                lower === "autre"
+              ) {
+                return undefined
+              }
+              const compact = raw.replace(/[\s-]+/g, "").trim()
+              if (!/^\d{6}$/.test(compact)) {
+                return "Le code doit contenir exactement 6 chiffres (ou « renvoyer »)."
+              }
+              return undefined
+            },
+            onSubmit: async (raw, { setError, setNotice }) => {
+              const lower = raw.trim().toLowerCase()
+              if (lower === "autres" || lower === "autre") {
+                return { done: true, value: SWITCH_METHODS }
+              }
+              if (lower === "renvoyer" || lower === "resend" || lower === "r") {
+                setNotice(undefined)
+                const now = Date.now()
+                if (lastChallengeEmailResendAt !== null && now - lastChallengeEmailResendAt < 60_000) {
+                  const waitSec = Math.max(1, Math.ceil((60_000 - (now - lastChallengeEmailResendAt)) / 1000))
+                  setError(`Veuillez patienter ${waitSec} s avant de demander un nouveau code.`)
+                  return { done: false }
+                }
+                const resend = await request<{ ok?: boolean; message?: string }>("/mai-auth/verification/email/send", {
+                  method: "POST",
+                  body: JSON.stringify({ totpChallengeToken: challengeToken }),
+                })
+                if (!resend.ok) {
+                  setError(resend.message ?? "Impossible de renvoyer le code par e-mail.")
+                  return { done: false }
+                }
+                lastChallengeEmailResendAt = Date.now()
+                emailOtpSent = true
+                setNotice(resend.message ?? `Un nouveau code a été envoyé à ${emailMaskedLabel}.`)
+                return { done: false }
+              }
+
+              const compact = raw.replace(/[\s-]+/g, "").trim()
+              const verified = await request<AuthStepPayload>("/mai-auth/verification/email/verify", {
+                method: "POST",
+                body: JSON.stringify({ totpChallengeToken: challengeToken, code: compact }),
+              })
+              if (!verified.ok) {
+                setError(verified.message ?? "Code de vérification invalide ou expiré.")
+                return { done: false }
+              }
+              return { done: true, value: verified }
+            },
+          })
+
+          if (emailStep === CANCELLED) {
+            reopenAccountMenu()
+            return false
+          }
+          if ("__switchMethods" in emailStep) {
+            const chosen = await openVerificationMethodChooser({
+              challengeToken,
+              fallbackEmail: emailMaskedLabel,
+              currentMode: mode,
+            })
+            if (chosen === CANCELLED) {
+              reopenAccountMenu()
+              return false
+            }
+            mode = chosen
+            continue
+          }
+          step = emailStep
+          break
+        }
+
+        const isRecovery = mode === "recovery"
+        const nextStep = await openStepPrompt<TotpStepOutcome>({
+          title: isRecovery ? "Code de récupération (2FA)" : "Double authentification (2FA TOTP)",
+          subtitle: isRecovery
+            ? "Saisissez l'un de vos codes de récupération à usage unique"
+            : "Utilisez votre application d'authentification ou choisissez « Autres méthodes » (Ctrl+O)",
+          description: () =>
+            isRecovery
+              ? "Saisissez un code de récupération (lettres, chiffres et tirets) ou appuyez sur Ctrl+O pour d'autres méthodes."
+              : "Saisissez le code TOTP à 6 chiffres (Google Authenticator, Authy, 1Password…) ou un code de secours. Appuyez sur Ctrl+O (ou tapez « autres ») pour recevoir un code par e-mail.",
+          placeholder: isRecovery ? "XXXXX-XXXXX-XXXXX-..." : "123456",
+          busyText: "Vérification du code 2FA…",
+          secondaryButton: {
+            label: "Autres méthodes",
+            bind: "ctrl+o",
+            resolveValue: SWITCH_METHODS,
+          },
+          validate: (raw) => {
+            const trimmed = raw.trim()
+            const lower = trimmed.toLowerCase()
+            if (!trimmed) {
+              return isRecovery
+                ? "Veuillez saisir un code de récupération."
+                : "Veuillez saisir votre code 2FA ou un code de secours."
+            }
+            if (lower === "autres" || lower === "autre" || lower === "email") return undefined
+            const compact = trimmed.replace(/[\s-]+/g, "")
+            if (!isRecovery && /^\d{6}$/.test(compact)) return undefined
+            if (/^[a-zA-Z0-9]{8,64}$/.test(compact) && !/^\d+$/.test(compact)) {
+              return undefined
+            }
+            return isRecovery
+              ? "Saisissez un code de récupération valide (lettres, chiffres et tirets)."
+              : "Saisissez exactement 6 chiffres (TOTP), un code de récupération, ou « autres »."
+          },
+          onSubmit: async (raw, { setError }) => {
+            const lower = raw.trim().toLowerCase()
+            if (lower === "autres" || lower === "autre" || lower === "email") {
+              return { done: true, value: SWITCH_METHODS }
+            }
+            const compact = raw.replace(/[\s-]+/g, "").trim()
+            const verified = await request<AuthStepPayload>("/mai-auth/verify-totp", {
+              method: "POST",
+              body: JSON.stringify({ totpChallengeToken: challengeToken, code: compact }),
+            })
+            if (!verified.ok) {
+              setError(verified.message ?? "Code 2FA invalide ou expiré.")
+              return { done: false }
+            }
+            return { done: true, value: verified }
+          },
+        })
+
+        if (nextStep === CANCELLED) {
+          reopenAccountMenu()
+          return false
+        }
+        if ("__switchMethods" in nextStep) {
+          const chosen = await openVerificationMethodChooser({
+            challengeToken,
+            fallbackEmail: emailMaskedLabel,
+            currentMode: mode,
+          })
+          if (chosen === CANCELLED) {
+            reopenAccountMenu()
+            return false
+          }
+          mode = chosen
+          continue
+        }
+        step = nextStep
+        break
       }
-      step = nextStep
     }
 
     if (!step.ok || step.status !== "authenticated") {
@@ -587,8 +952,14 @@ export function DialogMaiAccount(props: {
         {
           title: "Se connecter à mAI",
           value: "login",
-          description: "E-mail ou identifiant, mot de passe masqué et code OTP / 2FA",
+          description: "E-mail ou identifiant, mot de passe masqué et code OTP / 2FA (avec autres méthodes)",
           onSelect: () => void startLoginFlow(),
+        },
+        {
+          title: "Se connecter via le navigateur (OAuth / Passkey)",
+          value: "browser-login",
+          description: "Google, GitHub, clé d'accès (Passkey) ou connexion Web",
+          onSelect: () => void startBrowserLoginFlow(),
         },
         {
           title: "Créer un compte mAI",

@@ -13,6 +13,8 @@ import { createHmac, randomBytes, timingSafeEqual } from "node:crypto";
 const BASE32_ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZ234567";
 export const TOTP_PERIOD_SECONDS = 30;
 export const TOTP_DIGITS = 6;
+/** Fenêtre par défaut ±2 pas (±60 s) pour absorber les dérives d'horloge mobiles. */
+export const TOTP_DEFAULT_WINDOW = 2;
 
 function encodeBase32(bytes: Buffer): string {
   let bits = 0;
@@ -143,12 +145,12 @@ export function verifyTotpCodeWithStep(
   code: string,
   options?: { timestampMs?: number; window?: number }
 ): TotpStepMatch {
-  const normalized = code.trim();
+  const normalized = code.replace(/[\s-]+/g, "").trim();
   if (!/^\d{6}$/.test(normalized)) {
     return { matched: false, step: null };
   }
   const timestampMs = options?.timestampMs ?? Date.now();
-  const window = options?.window ?? 1;
+  const window = options?.window ?? TOTP_DEFAULT_WINDOW;
   const baseStep = getTotpStep(timestampMs);
   const providedBuf = Buffer.from(normalized, "utf8");
 

@@ -3,6 +3,8 @@
 import {
   CopyIcon,
   HeartIcon,
+  LayoutGridIcon,
+  ListIcon,
   ListMusicIcon,
   PinIcon,
   PlayIcon,
@@ -19,6 +21,7 @@ import { toast } from "sonner";
 import useSWR, { useSWRConfig } from "swr";
 import { MusicArtwork } from "@/components/music/music-artwork";
 import { useMusicPlayer } from "@/components/music/music-player-provider";
+import { MusicTrackCard } from "@/components/music/music-track-card";
 import { MusicTrackRow } from "@/components/music/music-track-row";
 import { Button } from "@/components/ui/button";
 import {
@@ -46,6 +49,27 @@ export function MusicLibraryClient() {
   const [playlistSearch, setPlaylistSearch] = useState("");
   const [playlistSort, setPlaylistSort] =
     useState<PlaylistLibrarySort>("pinned");
+  const [tracksViewMode, setTracksViewMode] = useState<"grid" | "list">("list");
+
+  useEffect(() => {
+    try {
+      const saved = window.localStorage.getItem("mai.music-library-view.v1");
+      if (saved === "grid" || saved === "list") {
+        setTracksViewMode(saved);
+      }
+    } catch {
+      // Stockage local indisponible
+    }
+  }, []);
+
+  function handleTracksViewModeChange(next: "grid" | "list") {
+    setTracksViewMode(next);
+    try {
+      window.localStorage.setItem("mai.music-library-view.v1", next);
+    } catch {
+      // Stockage local indisponible
+    }
+  }
 
   const { playQueue, registerFavoriteStates } = useMusicPlayer();
 
@@ -378,12 +402,12 @@ export function MusicLibraryClient() {
                   : "Vous n'avez pas encore créé de playlist personnelle."}
               </p>
             ) : (
-              <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+              <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5">
                 {userPlaylists.map((pl) => {
                   const isPinned = pinnedSet.has(pl.id);
                   return (
                     <div
-                      className="surface-card flex flex-col gap-2.5 p-3"
+                      className="surface-card flex flex-col gap-2.5 p-3 transition-all duration-200 hover:-translate-y-0.5 hover:border-border hover:shadow-xs"
                       key={pl.id}
                     >
                       <div className="flex items-center gap-3">
@@ -489,12 +513,12 @@ export function MusicLibraryClient() {
               <h2 className="text-base font-semibold">
                 Playlists officielles mAI
               </h2>
-              <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+              <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5">
                 {officialPlaylists.map((pl) => {
                   const isPinned = pinnedSet.has(pl.id);
                   return (
                     <div
-                      className="surface-card flex flex-col gap-2.5 p-3"
+                      className="surface-card flex flex-col gap-2.5 p-3 transition-all duration-200 hover:-translate-y-0.5 hover:border-border hover:shadow-xs"
                       key={pl.id}
                     >
                       <Link
@@ -563,18 +587,43 @@ export function MusicLibraryClient() {
 
       {tab === "favorites" ? (
         <section className="surface-card space-y-3 p-4">
-          <div className="flex items-center justify-between gap-2">
+          <div className="flex flex-wrap items-center justify-between gap-2">
             <h2 className="text-base font-semibold">Titres aimés</h2>
-            {favorites.length > 0 ? (
-              <Button
-                onClick={() => playQueue(favorites, 0)}
-                size="sm"
-                type="button"
+            <div className="flex items-center gap-1.5">
+              <fieldset
+                aria-label="Mode d'affichage"
+                className="inline-flex items-center rounded-lg border border-border/60 bg-muted/40 p-0.5"
               >
-                <PlayIcon className="mr-1.5 size-3.5" />
-                Lire mes favoris
-              </Button>
-            ) : null}
+                <button
+                  aria-label="Vue liste"
+                  className="chip rounded-md px-2 py-1 text-xs"
+                  data-active={tracksViewMode === "list" ? "true" : undefined}
+                  onClick={() => handleTracksViewModeChange("list")}
+                  type="button"
+                >
+                  <ListIcon className="size-3.5" />
+                </button>
+                <button
+                  aria-label="Vue grille"
+                  className="chip rounded-md px-2 py-1 text-xs"
+                  data-active={tracksViewMode === "grid" ? "true" : undefined}
+                  onClick={() => handleTracksViewModeChange("grid")}
+                  type="button"
+                >
+                  <LayoutGridIcon className="size-3.5" />
+                </button>
+              </fieldset>
+              {favorites.length > 0 ? (
+                <Button
+                  onClick={() => playQueue(favorites, 0)}
+                  size="sm"
+                  type="button"
+                >
+                  <PlayIcon className="mr-1.5 size-3.5" />
+                  Lire mes favoris
+                </Button>
+              ) : null}
+            </div>
           </div>
           {favLoading ? (
             <p className="text-xs text-muted-foreground">Chargement…</p>
@@ -583,6 +632,18 @@ export function MusicLibraryClient() {
               Cliquez sur l&apos;icône cœur d&apos;une musique pour la retrouver
               ici.
             </p>
+          ) : tracksViewMode === "grid" ? (
+            <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6">
+              {favorites.map((track, idx) => (
+                <MusicTrackCard
+                  index={idx}
+                  key={track.id}
+                  playlistOptions={rawUserPlaylists}
+                  queueContext={favorites}
+                  track={track}
+                />
+              ))}
+            </div>
           ) : (
             <div className="space-y-1">
               {favorites.map((track, idx) => (
@@ -601,12 +662,49 @@ export function MusicLibraryClient() {
 
       {tab === "history" ? (
         <section className="surface-card space-y-3 p-4">
-          <h2 className="text-base font-semibold">Écoutés récemment</h2>
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <h2 className="text-base font-semibold">Écoutés récemment</h2>
+            <fieldset
+              aria-label="Mode d'affichage"
+              className="inline-flex items-center rounded-lg border border-border/60 bg-muted/40 p-0.5"
+            >
+              <button
+                aria-label="Vue liste"
+                className="chip rounded-md px-2 py-1 text-xs"
+                data-active={tracksViewMode === "list" ? "true" : undefined}
+                onClick={() => handleTracksViewModeChange("list")}
+                type="button"
+              >
+                <ListIcon className="size-3.5" />
+              </button>
+              <button
+                aria-label="Vue grille"
+                className="chip rounded-md px-2 py-1 text-xs"
+                data-active={tracksViewMode === "grid" ? "true" : undefined}
+                onClick={() => handleTracksViewModeChange("grid")}
+                type="button"
+              >
+                <LayoutGridIcon className="size-3.5" />
+              </button>
+            </fieldset>
+          </div>
           {recentHistory.length === 0 ? (
             <p className="text-sm text-muted-foreground">
               Votre historique d&apos;écoute apparaîtra ici dès votre première
               lecture.
             </p>
+          ) : tracksViewMode === "grid" ? (
+            <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6">
+              {recentHistory.map((track, idx) => (
+                <MusicTrackCard
+                  index={idx}
+                  key={track.id}
+                  playlistOptions={rawUserPlaylists}
+                  queueContext={recentHistory}
+                  track={track}
+                />
+              ))}
+            </div>
           ) : (
             <div className="space-y-1">
               {recentHistory.map((track, idx) => (

@@ -24,6 +24,10 @@ export const MUSIC_EQ_PRESET_IDS = [
   "night",
   "cinema",
   "electro",
+  "lofi",
+  "studio",
+  "club",
+  "ambient",
   "custom",
 ] as const;
 export type MusicEqPresetId = (typeof MUSIC_EQ_PRESET_IDS)[number];
@@ -34,10 +38,20 @@ export type MusicEqBands = {
   treble: number;
 };
 
+export type MusicAbLoopState = {
+  end: number | null;
+  start: number | null;
+};
+
 export const MUSIC_EQ_PRESETS: Record<
   Exclude<MusicEqPresetId, "custom">,
   { bands: MusicEqBands; description: string; label: string }
 > = {
+  ambient: {
+    bands: { bass: 1.5, mid: -1, treble: 3 },
+    description: "Aération douce et brillance atmosphérique",
+    label: "Ambiance",
+  },
   bass_boost: {
     bands: { bass: 5.5, mid: 0.5, treble: 1 },
     description: "Graves plus profonds et chaleureux",
@@ -47,6 +61,11 @@ export const MUSIC_EQ_PRESETS: Record<
     bands: { bass: 4, mid: -1, treble: 3.5 },
     description: "Ampleur cinématique et relief dynamique",
     label: "Cinéma",
+  },
+  club: {
+    bands: { bass: 6.5, mid: -0.5, treble: 3.5 },
+    description: "Punch rythmique prononcé pour l'énergie",
+    label: "Club",
   },
   electro: {
     bands: { bass: 5, mid: -1.5, treble: 4.5 },
@@ -58,10 +77,20 @@ export const MUSIC_EQ_PRESETS: Record<
     description: "Restitution fidèle sans coloration",
     label: "Neutre",
   },
+  lofi: {
+    bands: { bass: 3, mid: 1.5, treble: -4 },
+    description: "Texture chaude et aigus feutrés façon vinyle",
+    label: "Lo-Fi",
+  },
   night: {
     bands: { bass: -3, mid: 1, treble: -2 },
     description: "Écoute douce et équilibrée à faible volume",
     label: "Nocturne",
+  },
+  studio: {
+    bands: { bass: 1, mid: 1.5, treble: 2 },
+    description: "Clarté analytique et équilibre de monitoring",
+    label: "Studio",
   },
   vocal: {
     bands: { bass: -1.5, mid: 4, treble: 2 },
@@ -81,6 +110,7 @@ export type MusicAudioEffectsConfig = {
   eqPreset: MusicEqPresetId;
   normalizeVolume: boolean;
   softFade: boolean;
+  spatialMode: boolean;
   visualizerMode: MusicVisualizerMode;
 };
 
@@ -90,6 +120,7 @@ export const DEFAULT_MUSIC_AUDIO_EFFECTS: MusicAudioEffectsConfig = {
   eqPreset: "flat",
   normalizeVolume: false,
   softFade: true,
+  spatialMode: false,
   visualizerMode: "bars",
 };
 
@@ -174,6 +205,10 @@ export function normalizeMusicAudioEffects(
       typeof rec.softFade === "boolean"
         ? rec.softFade
         : DEFAULT_MUSIC_AUDIO_EFFECTS.softFade,
+    spatialMode:
+      typeof rec.spatialMode === "boolean"
+        ? rec.spatialMode
+        : DEFAULT_MUSIC_AUDIO_EFFECTS.spatialMode,
     visualizerMode,
   };
 }

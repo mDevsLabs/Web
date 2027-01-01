@@ -9,6 +9,7 @@ import {
   LOGIN_VERIFY_COOKIE,
   OTP_CHALLENGE_COOKIE,
   TOTP_CHALLENGE_COOKIE,
+  TOTP_OAUTH_LINK_COOKIE,
   verifyLoginVerifyChallengeToken,
   verifyTotpChallengeToken,
 } from "@/lib/auth/otp-challenge";
@@ -97,8 +98,19 @@ export async function POST(request: Request) {
 
   if (!verification.valid) {
     console.info("[totp] Échec de vérification du challenge de connexion", {
+      reason: verification.reason ?? "unknown",
       userId: challenge.userId,
     });
+    if (
+      verification.reason === "decrypt_failed" ||
+      verification.reason === "vault_unconfigured"
+    ) {
+      return errorResponse("service_unavailable", {
+        message:
+          "Votre clé TOTP ne peut pas être vérifiée sur cette instance. Utilisez « Autres méthodes de connexion » (code par e-mail ou code de récupération) puis ré-activez la 2FA dans vos paramètres.",
+        status: 503,
+      });
+    }
     return errorResponse("invalid_credentials", {
       message: GENERIC_CHALLENGE_ERROR,
       status: 401,
@@ -117,6 +129,7 @@ export async function POST(request: Request) {
     if (!pendingLink) {
       try {
         cookieStore.delete(TOTP_CHALLENGE_COOKIE);
+        cookieStore.delete(TOTP_OAUTH_LINK_COOKIE);
         cookieStore.delete(LOGIN_VERIFY_COOKIE);
         cookieStore.delete(OTP_CHALLENGE_COOKIE);
       } catch {
@@ -138,6 +151,7 @@ export async function POST(request: Request) {
     if (!linked.ok) {
       try {
         cookieStore.delete(TOTP_CHALLENGE_COOKIE);
+        cookieStore.delete(TOTP_OAUTH_LINK_COOKIE);
         cookieStore.delete(LOGIN_VERIFY_COOKIE);
         cookieStore.delete(OTP_CHALLENGE_COOKIE);
       } catch {
@@ -167,6 +181,7 @@ export async function POST(request: Request) {
   await setLastLoginMethodCookie(challenge.loginMethod ?? "email");
   try {
     cookieStore.delete(TOTP_CHALLENGE_COOKIE);
+    cookieStore.delete(TOTP_OAUTH_LINK_COOKIE);
     cookieStore.delete(LOGIN_VERIFY_COOKIE);
     cookieStore.delete(OTP_CHALLENGE_COOKIE);
   } catch {

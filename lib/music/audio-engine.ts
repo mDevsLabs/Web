@@ -7,8 +7,9 @@ import {
 
 /**
  * Moteur audio Web Audio API pour mAI Music (double platine A/B pour fondu
- * enchaîné à puissance constante, égaliseur 3 bandes, compresseur/normalisation
- * et analyseur temps réel) + algorithmes purs de courbe d'énergie de session.
+ * enchaîné à puissance constante, égaliseur 3 bandes, compresseur/normalisation,
+ * élargissement stéréo doux et analyseur temps réel) + algorithmes purs de
+ * courbe d'énergie de session.
  */
 
 export type MusicDeckId = "A" | "B";
@@ -185,6 +186,8 @@ export class MusicWebAudioGraph {
   private highFilter: BiquadFilterNode | null = null;
   private compressor: DynamicsCompressorNode | null = null;
   private makeupGain: GainNode | null = null;
+  private spatialDryGain: GainNode | null = null;
+  private spatialWetGain: GainNode | null = null;
   private masterGain: GainNode | null = null;
   private analyser: AnalyserNode | null = null;
   private attached = false;
@@ -235,6 +238,18 @@ export class MusicWebAudioGraph {
       const makeupGain = ctx.createGain();
       makeupGain.gain.value = 1;
 
+      // Étage d'élargissement stéréo doux (micro-délai 11 ms sur canal droit),
+      // mixé proprement via spatialDryGain / spatialWetGain sans clic au basculement.
+      const spatialDryGain = ctx.createGain();
+      spatialDryGain.gain.value = 1;
+      const spatialWetGain = ctx.createGain();
+      spatialWetGain.gain.value = 0;
+
+      const splitter = ctx.createChannelSplitter(2);
+      const merger = ctx.createChannelMerger(2);
+      const rightDelay = ctx.createDelay(0.05);
+      rightDelay.delayTime.value = 0.011;
+
       const masterGain = ctx.createGain();
       masterGain.gain.value = 0.85;
 
@@ -259,7 +274,19 @@ export class MusicWebAudioGraph {
       midFilter.connect(highFilter);
       highFilter.connect(compressor);
       compressor.connect(makeupGain);
-      makeupGain.connect(masterGain);
+
+      // Chemin direct (sec)
+      makeupGain.connect(spatialDryGain);
+      spatialDryGain.connect(masterGain);
+
+      // Chemin spatialisé (humide)
+      makeupGain.connect(splitter);
+      splitter.connect(merger, 0, 0);
+      splitter.connect(rightDelay, 1);
+      rightDelay.connect(merger, 0, 1);
+      merger.connect(spatialWetGain);
+      spatialWetGain.connect(masterGain);
+
       masterGain.connect(analyser);
       analyser.connect(ctx.destination);
 
@@ -270,6 +297,8 @@ export class MusicWebAudioGraph {
       this.highFilter = highFilter;
       this.compressor = compressor;
       this.makeupGain = makeupGain;
+      this.spatialDryGain = spatialDryGain;
+      this.spatialWetGain = spatialWetGain;
       this.masterGain = masterGain;
       this.analyser = analyser;
       this.attached = true;
@@ -338,6 +367,15 @@ export class MusicWebAudioGraph {
         this.makeupGain.gain.setTargetAtTime(1, now, tau);
       }
     }
+    if (this.spatialDryGain && this.spatialWetGain) {
+      if (effects.spatialMode) {
+        this.spatialDryGain.gain.setTargetAtTime(0.68, now, tau);
+        this.spatialWetGain.gain.setTargetAtTime(0.42, now, tau);
+      } else {
+        this.spatialDryGain.gain.setTargetAtTime(1, now, tau);
+        this.spatialWetGain.gain.setTargetAtTime(0, now, tau);
+      }
+    }
   }
 
   setMasterVolume(volume: number, muted: boolean): void {
@@ -386,6 +424,8 @@ export class MusicWebAudioGraph {
     this.highFilter = null;
     this.compressor = null;
     this.makeupGain = null;
+    this.spatialDryGain = null;
+    this.spatialWetGain = null;
     this.masterGain = null;
     this.analyser = null;
   }

@@ -12,6 +12,7 @@ export {
   generateTotpCode,
   generateTotpSecret,
   getTotpStep,
+  TOTP_DEFAULT_WINDOW,
   TOTP_DIGITS,
   TOTP_PERIOD_SECONDS,
   type TotpStepMatch,
@@ -33,6 +34,7 @@ export {
 } from "./totp/recovery-codes";
 export {
   decryptTotpSecret,
+  decryptTotpSecretInfo,
   disableUserTotp,
   encryptTotpSecret,
   enrollUserTotp,
@@ -40,8 +42,11 @@ export {
   isTotpVaultConfigured,
   isUserTotpEnabled,
   regenerateUserBackupCodes,
+  type TotpVerificationFailureReason,
   type UserTotpStatus,
+  type VerifyUserTotpDetailedResult,
   verifyUserBackupCode,
   verifyUserTotp,
+  verifyUserTotpDetailed,
   verifyUserTotpOrBackupCode,
 } from "./totp/store";

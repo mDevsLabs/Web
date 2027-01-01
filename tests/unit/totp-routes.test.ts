@@ -377,4 +377,70 @@ describe("Routes TOTP, anti-rejeu, ré-enrôlement protégé et codes 10×40", (
     );
     expect(res.status).toBe(403);
   });
+
+  it("réaligne un last_used_step aberrant dans le futur et retourne 503 si le secret est indéchiffrable", async () => {
+    const { POST: enrollPost } = await import(
+      "@/app/(auth)/api/auth/totp/enroll/route"
+    );
+    const { POST: verifyPost } = await import(
+      "@/app/(auth)/api/auth/totp/verify/route"
+    );
+    const { POST: challengePost } = await import(
+      "@/app/(auth)/api/auth/totp/challenge/route"
+    );
+    const { generateTotpCode } = await import("@/lib/auth/totp");
+    const { createTotpChallengeToken, TOTP_CHALLENGE_COOKIE } = await import(
+      "@/lib/auth/otp-challenge"
+    );
+
+    const enrollRes = await enrollPost(
+      sameOriginPost("https://mai.example/api/auth/totp/enroll")
+    );
+    const enrollJson = (await enrollRes.json()) as { secret: string };
+    const now = Date.now();
+    await verifyPost(
+      sameOriginPost("https://mai.example/api/auth/totp/verify", {
+        code: generateTotpCode(enrollJson.secret, now),
+      })
+    );
+
+    // Simule un last_used_step corrompu très loin dans le futur (ex. horloge avancée)
+    if (storedRow) {
+      storedRow = {
+        ...storedRow,
+        lastUsedStep: Math.floor(now / 30_000) + 500,
+      };
+    }
+    const token = await createTotpChallengeToken({
+      email: "alice@exemple.fr",
+      userId: "user-alice",
+    });
+    expect(token).toBeTruthy();
+    if (token) {
+      cookieJar.set(TOTP_CHALLENGE_COOKIE, token);
+    }
+
+    const healedRes = await challengePost(
+      sameOriginPost("https://mai.example/api/auth/totp/challenge", {
+        code: generateTotpCode(enrollJson.secret, now),
+      })
+    );
+    expect(healedRes.status).toBe(200);
+    expect(sessionCookieSet).toBe("jwt-final-user-alice");
+
+    // Simule une clé MCP_ENCRYPTION_KEY différente (secret stocké indéchiffrable)
+    process.env.MCP_ENCRYPTION_KEY =
+      "autre-cle-maitresse-totp-incompatible-minimum-32-octets!!";
+    if (token) {
+      cookieJar.set(TOTP_CHALLENGE_COOKIE, token);
+    }
+    sessionCookieSet = null;
+    const undecryptableRes = await challengePost(
+      sameOriginPost("https://mai.example/api/auth/totp/challenge", {
+        code: generateTotpCode(enrollJson.secret, now + 60_000),
+      })
+    );
+    expect(undecryptableRes.status).toBe(503);
+    expect(sessionCookieSet).toBeNull();
+  });
 });

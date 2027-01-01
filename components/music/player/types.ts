@@ -1,5 +1,6 @@
 import {
   MUSIC_PLAYBACK_RATES,
+  type MusicAbLoopState,
   type MusicAudioEffectsConfig,
   type MusicEqBands,
   type MusicEqPresetId,
@@ -31,6 +32,7 @@ export type PersistedPlayerState = {
 export type SleepTimerMode = "off" | "timer" | "end_of_track";
 
 export type MusicPlayerContextValue = {
+  abLoop: MusicAbLoopState;
   animatedCovers: boolean;
   applyEqPreset: (preset: MusicEqPresetId) => void;
   applyFavoriteChanges: (
@@ -38,6 +40,7 @@ export type MusicPlayerContextValue = {
   ) => void;
   audioEffects: MusicAudioEffectsConfig;
   cancelSleepTimer: () => void;
+  clearAbLoop: () => void;
   clearQueue: () => void;
   closePlayer: () => void;
   currentTime: number;
@@ -80,6 +83,8 @@ export type MusicPlayerContextValue = {
   setEqBand: (band: keyof MusicEqBands, db: number) => void;
   setFullscreenOpen: (value: boolean) => void;
   setIsMinimized: (value: boolean) => void;
+  setLoopPointA: () => void;
+  setLoopPointB: () => void;
   setNormalizeVolume: (enabled: boolean) => void;
   setNowPlayingOpen: (value: boolean) => void;
   setPlaybackRate: (rate: MusicPlaybackRate) => void;
@@ -89,6 +94,7 @@ export type MusicPlayerContextValue = {
   setSleepEndOfTrack: () => void;
   setSleepTimerMinutes: (minutes: number) => void;
   setSoftFade: (enabled: boolean) => void;
+  setSpatialMode: (enabled: boolean) => void;
   setVisualizerMode: (mode: MusicVisualizerMode) => void;
   setVolume: (value: number) => void;
   sleepTimerMode: SleepTimerMode;

@@ -239,9 +239,12 @@ export function MusicMixesClient() {
             catalogue.
           </p>
         ) : (
-          <div className="grid gap-4 lg:grid-cols-2">
+          <div className="grid gap-4 lg:grid-cols-2 2xl:grid-cols-3">
             {mixes.map((mix) => (
-              <div className="surface-card space-y-3 p-4" key={mix.id}>
+              <div
+                className="surface-card space-y-3 p-4 transition-all duration-200 hover:-translate-y-0.5 hover:border-border hover:shadow-xs"
+                key={mix.id}
+              >
                 <div className="flex items-start justify-between gap-2">
                   <div>
                     <h3 className="text-base font-semibold">{mix.title}</h3>

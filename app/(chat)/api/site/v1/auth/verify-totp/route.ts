@@ -78,6 +78,23 @@ export async function POST(request: NextRequest): Promise<Response> {
       userId: challenge.userId,
     });
     if (!verification.valid) {
+      console.info(
+        "[totp] Échec de vérification /api/site/v1/auth/verify-totp",
+        {
+          reason: verification.reason ?? "unknown",
+          userId: challenge.userId,
+        }
+      );
+      if (
+        verification.reason === "decrypt_failed" ||
+        verification.reason === "vault_unconfigured"
+      ) {
+        return errorResponse("service_unavailable", {
+          message:
+            "Votre clé TOTP ne peut pas être vérifiée sur cette instance. Utilisez un code de récupération ou connectez-vous via e-mail puis ré-activez la 2FA.",
+          status: 503,
+        });
+      }
       return errorResponse("invalid_credentials", {
         message: GENERIC_TOTP_ERROR,
       });

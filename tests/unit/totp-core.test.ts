@@ -58,7 +58,7 @@ describe("TOTP core (RFC 6238) & compatibilité applications", () => {
     expect(url).not.toContain("+");
   });
 
-  it("retourne le pas de temps exact dans la fenêtre ±1", () => {
+  it("retourne le pas de temps exact dans la fenêtre ±2 et accepte espaces/tirets", () => {
     const secret = generateTotpSecret();
     const now = 1_800_000_000_000;
     const expectedStep = getTotpStep(now);
@@ -68,6 +68,15 @@ describe("TOTP core (RFC 6238) & compatibilité applications", () => {
       timestampMs: now + 30_000,
     });
     expect(match).toEqual({ matched: true, step: expectedStep });
+
+    // Fenêtre ±2 (±60 s) et normalisation des espaces/tirets
+    const formattedCode = `${code.slice(0, 3)} ${code.slice(3)}`;
+    expect(
+      verifyTotpCodeWithStep(secret, formattedCode, {
+        timestampMs: now + 60_000,
+      })
+    ).toEqual({ matched: true, step: expectedStep });
+
     expect(
       verifyTotpCodeWithStep(secret, "abcdef", { timestampMs: now })
     ).toEqual({ matched: false, step: null });

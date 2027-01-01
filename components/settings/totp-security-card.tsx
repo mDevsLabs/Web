@@ -23,6 +23,7 @@ type TotpStatusResponse = {
   backupCodesRemaining: number;
   enrolled: boolean;
   recoveryCodesTotal?: number;
+  secretReadable?: boolean;
   vaultConfigured: boolean;
   verified: boolean;
   verifiedAt: string | null;
@@ -325,6 +326,23 @@ export function TotpSecurityCard({ accountLabel }: { accountLabel?: string }) {
 
       {data?.verified && (
         <div className="flex flex-col gap-3">
+          {data.secretReadable === false && (
+            <div className="surface-muted flex items-start gap-2.5 border border-warning/30 bg-warning/10 text-xs text-foreground">
+              <AlertTriangleIcon className="mt-0.5 size-4 shrink-0 text-warning" />
+              <div>
+                <p className="font-medium">
+                  Votre clé TOTP enregistrée doit être ré-initialisée.
+                </p>
+                <p className="mt-0.5 text-muted-foreground">
+                  La clé chiffrée de votre application d&apos;authentification
+                  n&apos;est plus lisible sur cette instance. Cliquez sur «
+                  Remplacer l&apos;application » et confirmez avec votre mot de
+                  passe actuel pour restaurer les codes à 6 chiffres.
+                </p>
+              </div>
+            </div>
+          )}
+
           <p className="text-xs text-muted-foreground">
             Codes de récupération restants :{" "}
             <strong className="text-foreground">

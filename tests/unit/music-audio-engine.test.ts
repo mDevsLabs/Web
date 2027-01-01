@@ -50,7 +50,7 @@ describe("mAI Music — moteur audio, égaliseur et sessions intelligentes", () 
     expect(clampEqGainDb(Number.NaN)).toBe(0);
   });
 
-  it("résout correctement les 6 préréglages d'égaliseur et le mode personnalisé", () => {
+  it("résout correctement les 10 préréglages d'égaliseur et le mode personnalisé", () => {
     expect(resolveEqBandsForPreset("flat")).toEqual({
       bass: 0,
       mid: 0,
@@ -58,6 +58,18 @@ describe("mAI Music — moteur audio, égaliseur et sessions intelligentes", () 
     });
     expect(resolveEqBandsForPreset("bass_boost")).toEqual(
       MUSIC_EQ_PRESETS.bass_boost.bands
+    );
+    expect(resolveEqBandsForPreset("lofi")).toEqual(
+      MUSIC_EQ_PRESETS.lofi.bands
+    );
+    expect(resolveEqBandsForPreset("studio")).toEqual(
+      MUSIC_EQ_PRESETS.studio.bands
+    );
+    expect(resolveEqBandsForPreset("club")).toEqual(
+      MUSIC_EQ_PRESETS.club.bands
+    );
+    expect(resolveEqBandsForPreset("ambient")).toEqual(
+      MUSIC_EQ_PRESETS.ambient.bands
     );
     expect(
       resolveEqBandsForPreset("custom", { bass: 14, mid: -2.4, treble: 4 })
@@ -74,6 +86,7 @@ describe("mAI Music — moteur audio, égaliseur et sessions intelligentes", () 
       eqPreset: "custom",
       normalizeVolume: true,
       softFade: false,
+      spatialMode: true,
       visualizerMode: "halo",
     });
     expect(custom).toEqual({
@@ -82,16 +95,19 @@ describe("mAI Music — moteur audio, égaliseur et sessions intelligentes", () 
       eqPreset: "custom",
       normalizeVolume: true,
       softFade: false,
+      spatialMode: true,
       visualizerMode: "halo",
     });
 
     const invalid = normalizeMusicAudioEffects({
       crossfadeSeconds: -5,
       eqPreset: "inconnu",
+      spatialMode: "oui",
       visualizerMode: "invalide",
     });
     expect(invalid.crossfadeSeconds).toBe(0);
     expect(invalid.eqPreset).toBe("flat");
+    expect(invalid.spatialMode).toBe(false);
     expect(invalid.visualizerMode).toBe("bars");
   });
 

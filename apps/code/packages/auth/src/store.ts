@@ -107,6 +107,77 @@ export type MaiAuthStepResult =
       readonly message: string
     }
 
+export type MaiVerificationMethodsResult =
+  | {
+      readonly ok: true
+      readonly email: string
+      readonly emailMasked: string
+      readonly methods: {
+        readonly browser: { readonly available: boolean }
+        readonly emailOtp: { readonly available: boolean }
+        readonly recoveryCode: { readonly available: boolean; readonly remainingCount: number }
+        readonly totp: { readonly available: boolean }
+      }
+    }
+  | {
+      readonly ok: false
+      readonly status: number
+      readonly code: string
+      readonly message: string
+    }
+
+export type MaiSendChallengeEmailResult =
+  | {
+      readonly ok: true
+      readonly email: string
+      readonly emailMasked: string
+      readonly retryAfterSeconds: number
+      readonly message: string
+    }
+  | {
+      readonly ok: false
+      readonly status: number
+      readonly code: string
+      readonly message: string
+      readonly retryAfterSeconds?: number
+    }
+
+export type MaiBrowserLoginStartResult =
+  | {
+      readonly ok: true
+      readonly pollCode: string
+      readonly userCode: string
+      readonly expiresAt: string
+      readonly verificationPath: string
+      readonly verificationUrl: string
+    }
+  | {
+      readonly ok: false
+      readonly status: number
+      readonly code: string
+      readonly message: string
+    }
+
+export type MaiBrowserLoginPollResult =
+  | {
+      readonly ok: true
+      readonly status: "pending" | "expired" | "denied"
+    }
+  | {
+      readonly ok: true
+      readonly status: "authenticated"
+      readonly token: string
+      readonly tier: string
+      readonly email?: string
+      readonly username?: string
+    }
+  | {
+      readonly ok: false
+      readonly status: number
+      readonly code: string
+      readonly message: string
+    }
+
 export type MaiUsageResult =
   | MaiUsageSnapshot
   | {
@@ -466,6 +537,213 @@ export class MaiAuthClient {
         status: 503,
         code: "network_error",
         message: "Impossible de joindre le serveur mAI pour la vérification 2FA.",
+      }
+    }
+  }
+
+  async getVerificationMethods(totpChallengeToken: string): Promise<MaiVerificationMethodsResult> {
+    try {
+      const res = await this.requestJson("/auth/verification/methods", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ totpChallengeToken }),
+      })
+      if (!res.ok) {
+        const info = formatMaiHttpError(
+          res.status,
+          res.data,
+          "Impossible de charger les autres méthodes de connexion.",
+          { context: "auth" },
+        )
+        return { ok: false, status: info.status, code: info.code, message: info.message }
+      }
+      const rawMethods =
+        res.data.methods && typeof res.data.methods === "object"
+          ? (res.data.methods as Record<string, Record<string, unknown>>)
+          : {}
+      return {
+        ok: true,
+        email: typeof res.data.email === "string" ? res.data.email : "",
+        emailMasked: typeof res.data.emailMasked === "string" ? res.data.emailMasked : "",
+        methods: {
+          browser: { available: rawMethods.browser?.available !== false },
+          emailOtp: { available: rawMethods.emailOtp?.available !== false },
+          recoveryCode: {
+            available: Boolean(rawMethods.recoveryCode?.available),
+            remainingCount:
+              typeof rawMethods.recoveryCode?.remainingCount === "number" ? rawMethods.recoveryCode.remainingCount : 0,
+          },
+          totp: { available: rawMethods.totp?.available !== false },
+        },
+      }
+    } catch {
+      return {
+        ok: false,
+        status: 503,
+        code: "network_error",
+        message: "Impossible de joindre le serveur mAI pour consulter les méthodes de vérification.",
+      }
+    }
+  }
+
+  async sendChallengeEmailOtp(totpChallengeToken: string): Promise<MaiSendChallengeEmailResult> {
+    try {
+      const res = await this.requestJson("/auth/verification/email/send", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ totpChallengeToken }),
+      })
+      if (!res.ok) {
+        const info = formatMaiHttpError(
+          res.status,
+          res.data,
+          "Impossible d'envoyer le code de vérification par e-mail.",
+          { context: "auth" },
+        )
+        const details =
+          res.data.details && typeof res.data.details === "object"
+            ? (res.data.details as Record<string, unknown>)
+            : undefined
+        const retryAfterSeconds =
+          typeof details?.retryAfterSeconds === "number"
+            ? details.retryAfterSeconds
+            : typeof res.data.retryAfterSeconds === "number"
+              ? res.data.retryAfterSeconds
+              : undefined
+        return {
+          ok: false,
+          status: info.status,
+          code: info.code,
+          message: info.message,
+          ...(retryAfterSeconds !== undefined ? { retryAfterSeconds } : {}),
+        }
+      }
+      const emailMasked = typeof res.data.emailMasked === "string" ? res.data.emailMasked : ""
+      const email = typeof res.data.email === "string" ? res.data.email : emailMasked
+      const retryAfterSeconds = typeof res.data.retryAfterSeconds === "number" ? res.data.retryAfterSeconds : 60
+      return {
+        ok: true,
+        email,
+        emailMasked: emailMasked || email,
+        retryAfterSeconds,
+        message: `Un code de vérification à 6 chiffres a été envoyé à ${emailMasked || email}.`,
+      }
+    } catch {
+      return {
+        ok: false,
+        status: 503,
+        code: "network_error",
+        message: "Impossible de joindre le serveur mAI pour envoyer le code par e-mail.",
+      }
+    }
+  }
+
+  async verifyChallengeEmailOtp(totpChallengeToken: string, code: string): Promise<MaiAuthStepResult> {
+    try {
+      const res = await this.requestJson("/auth/verification/email/verify", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ totpChallengeToken, code: code.trim() }),
+      })
+      if (!res.ok) {
+        const info = formatMaiHttpError(res.status, res.data, "Code de vérification invalide ou expiré.", {
+          context: "auth",
+        })
+        return { ok: false, status: info.status, code: info.code, message: info.message }
+      }
+      return this.handleAuthenticatedPayload(res.data)
+    } catch {
+      return {
+        ok: false,
+        status: 503,
+        code: "network_error",
+        message: "Impossible de joindre le serveur mAI pour vérifier le code par e-mail.",
+      }
+    }
+  }
+
+  async startBrowserLogin(meta?: {
+    readonly deviceName?: string
+    readonly platform?: string
+  }): Promise<MaiBrowserLoginStartResult> {
+    try {
+      const res = await this.requestJson("/auth/browser/start", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          ...(meta?.deviceName ? { deviceName: meta.deviceName } : {}),
+          ...(meta?.platform ? { platform: meta.platform } : {}),
+        }),
+      })
+      if (!res.ok) {
+        const info = formatMaiHttpError(res.status, res.data, "Impossible de démarrer la connexion par navigateur.", {
+          context: "auth",
+        })
+        return { ok: false, status: info.status, code: info.code, message: info.message }
+      }
+      const pollCode = typeof res.data.pollCode === "string" ? res.data.pollCode : ""
+      const userCode = typeof res.data.userCode === "string" ? res.data.userCode : ""
+      const expiresAt = typeof res.data.expiresAt === "string" ? res.data.expiresAt : ""
+      const verificationPath = typeof res.data.verificationPath === "string" ? res.data.verificationPath : ""
+      if (!pollCode || !userCode || !verificationPath) {
+        return {
+          ok: false,
+          status: 502,
+          code: "invalid_response",
+          message: "Réponse invalide lors du démarrage de la connexion navigateur.",
+        }
+      }
+      const webOrigin = this.baseUrl.replace(/\/api\/code\/?$/i, "").replace(/\/+$/, "")
+      const verificationUrl = verificationPath.startsWith("http")
+        ? verificationPath
+        : `${webOrigin}${verificationPath.startsWith("/") ? verificationPath : `/${verificationPath}`}`
+      return {
+        ok: true,
+        pollCode,
+        userCode,
+        expiresAt,
+        verificationPath,
+        verificationUrl,
+      }
+    } catch {
+      return {
+        ok: false,
+        status: 503,
+        code: "network_error",
+        message: "Impossible de joindre le serveur mAI pour la connexion navigateur.",
+      }
+    }
+  }
+
+  async pollBrowserLogin(pollCode: string): Promise<MaiBrowserLoginPollResult> {
+    try {
+      const res = await this.requestJson("/auth/browser/poll", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ pollCode: pollCode.trim() }),
+      })
+      if (!res.ok) {
+        const info = formatMaiHttpError(res.status, res.data, "Impossible de vérifier la connexion navigateur.", {
+          context: "auth",
+        })
+        return { ok: false, status: info.status, code: info.code, message: info.message }
+      }
+      const status = typeof res.data.status === "string" ? res.data.status : "expired"
+      if (status === "approved" && typeof res.data.token === "string") {
+        const authResult = this.handleAuthenticatedPayload(res.data)
+        if (!authResult.ok) return authResult
+        if (authResult.status === "authenticated") return authResult
+      }
+      if (status === "pending" || status === "expired" || status === "denied") {
+        return { ok: true, status }
+      }
+      return { ok: true, status: "expired" }
+    } catch {
+      return {
+        ok: false,
+        status: 503,
+        code: "network_error",
+        message: "Impossible de joindre le serveur mAI pour suivre la connexion navigateur.",
       }
     }
   }

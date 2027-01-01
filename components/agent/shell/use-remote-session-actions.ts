@@ -472,6 +472,19 @@ export function useRemoteSessionActions({
               prev.filter((m) => m.id !== optimisticMsgId)
             );
           }
+          if (createdNewConversation && targetChatId) {
+            // Évite de laisser une conversation vide orpheline dans l'historique
+            // lorsque le démarrage du run distant échoue (ex. tunnel indisponible).
+            void fetch(apiEndpoints.chatById(targetChatId), {
+              method: "DELETE",
+            })
+              .then(() => {
+                void globalMutate(
+                  unstable_serialize(getChatHistoryPaginationKey)
+                );
+              })
+              .catch(() => undefined);
+          }
           toast.error(
             runData.message ??
               "Impossible de démarrer l'exécution sur cet appareil."

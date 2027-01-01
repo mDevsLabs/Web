@@ -81,15 +81,39 @@ describe("mAI Music — catalogue local public/music et priorité sur la base", 
       "souvenirs-d-enfance",
     ]);
 
+    // Vérifie que TOUTES les 30 pistes avec pochette disposent bien d'un fichier extrait
+    // sur disque (évite tout 404 en environnement serverless Netlify/Vercel).
+    for (const entry of withCover) {
+      expect(
+        entry.extractedCoverFileName,
+        `pochette extraite manquante pour ${entry.slug}`
+      ).not.toBeNull();
+      expect(
+        entry.extractedCoverPath,
+        `chemin de pochette extrait manquant pour ${entry.slug}`
+      ).not.toBeNull();
+      if (entry.extractedCoverPath) {
+        expect(
+          fs.existsSync(entry.extractedCoverPath),
+          `fichier de pochette absent : ${entry.extractedCoverPath}`
+        ).toBe(true);
+      }
+    }
+
     // Vérifie que les pochettes extraites JPEG sont servies en priorité.
     for (const slug of [
       "bankroll",
+      "bay-from-above",
+      "euphoric-horizons",
       "midnight-study",
+      "neon-skyline",
+      "skyward",
       "summer-gold",
       "digital-cosmos",
       "furia-noturna",
       "obsidian-pulse",
       "stellar-horizon",
+      "velocity-shift",
     ]) {
       const entry = bySlug.get(slug);
       expect(entry).toBeDefined();

@@ -5,6 +5,7 @@ import { sql } from "drizzle-orm";
 import { syncAccountState } from "@/lib/auth/account-state";
 import {
   createTotpChallengeToken,
+  sealPendingOAuthTotpLink,
   storePendingOAuthTotpLink,
 } from "@/lib/auth/otp-challenge";
 import { signUserToken } from "@/lib/auth/server/session";
@@ -44,6 +45,7 @@ export type ResolveOAuthLoginResult =
   | {
       email: string;
       ok: true;
+      pendingOAuthLinkCookie?: string;
       status: "totp_required";
       totpChallengeToken: string;
       userId: string;
@@ -278,20 +280,27 @@ export async function resolveOAuthLogin(params: {
     }
     if (totpEnabled) {
       const jti = randomBytes(16).toString("base64url");
+      const pendingLinkPayload = {
+        emailVerified: true,
+        provider: params.provider,
+        providerAccountId: params.identity.providerAccountId,
+        providerEmail: email,
+        providerLabel: params.identity.label,
+      };
       const storedPending = await storePendingOAuthTotpLink({
         jti,
-        link: {
-          emailVerified: true,
-          provider: params.provider,
-          providerAccountId: params.identity.providerAccountId,
-          providerEmail: email,
-          providerLabel: params.identity.label,
-        },
+        link: pendingLinkPayload,
         userId: existingUser.id,
       });
       if (!storedPending) {
         return { errorCode: "service_unavailable", ok: false };
       }
+      const pendingOAuthLinkCookie =
+        sealPendingOAuthTotpLink({
+          jti,
+          link: pendingLinkPayload,
+          userId: existingUser.id,
+        }) ?? undefined;
       const totpChallengeToken = await createTotpChallengeToken({
         email: existingUser.email,
         hasPendingOAuthLink: true,
@@ -306,6 +315,7 @@ export async function resolveOAuthLogin(params: {
       return {
         email: existingUser.email,
         ok: true,
+        ...(pendingOAuthLinkCookie ? { pendingOAuthLinkCookie } : {}),
         status: "totp_required",
         totpChallengeToken,
         userId: existingUser.id,

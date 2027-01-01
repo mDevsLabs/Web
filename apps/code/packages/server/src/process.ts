@@ -22,7 +22,7 @@ import { createServer } from "node:http"
 import { ServerAuth } from "./auth"
 import { isAllowedCorsOrigin, isAllowedRequestHost } from "./cors"
 import { machinesEnabled } from "./handlers/machine"
-import { startDevicePresenceHeartbeatLoop } from "./mai-auth-routes"
+import { onMaiAuthenticated, startDevicePresenceHeartbeatLoop } from "./mai-auth-routes"
 import {
   authorizedRequest,
   checkAuthRateLimit,
@@ -256,9 +256,12 @@ export const start = Effect.fn("ServerProcess.start")(function* <E, R>(
       remoteAccessDenied: yield* RemoteAccess.make.pipe(Effect.provide(context)),
       /** Publie immédiatement une nouvelle URL OpenTunnel vers mAI Web. */
       setRemoteTunnelUrl: (url: string | null) => {
+        const hadTunnel = currentRemoteTunnelUrl !== null
         currentRemoteTunnelUrl = url
-        heartbeat.triggerNow()
+        heartbeat.triggerNow({ clearTunnel: url === null && hadTunnel })
       },
+      /** S'abonne à la réussite d'une authentification mAI (/login) sur ce serveur. */
+      onMaiAuthenticated,
       updateAvailable: (version: string) =>
         bus.publish(InstallationEvent.UpdateAvailable, { version }).pipe(Effect.asVoid),
       updated: (version: string) => bus.publish(InstallationEvent.Updated, { version }).pipe(Effect.asVoid),

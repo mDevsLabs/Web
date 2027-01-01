@@ -14,7 +14,7 @@ import {
   VolumeXIcon,
 } from "@mdevs/icons";
 import equal from "fast-deep-equal";
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { memo, useCallback, useState } from "react";
 import { toast } from "sonner";
 import useSWR, { useSWRConfig } from "swr";
@@ -74,7 +74,9 @@ export function PureMessageActions({
   onSetMessages?: UseChatHelpers<ChatMessage>["setMessages"];
 }) {
   const { mutate } = useSWRConfig();
+  const pathname = usePathname();
   const router = useRouter();
+  const isHome = pathname === "/";
   const [_, copyToClipboard] = useCopyToClipboard();
   const activeChat = useActiveChat();
   const messages = allMessages ?? activeChat.messages;
@@ -97,10 +99,16 @@ export function PureMessageActions({
   const regenerateMode: "truncate" | "fork" =
     notifPrefs?.regenerateMode === "fork" ? "fork" : "truncate";
 
+  // Ne jamais interroger `/api/chats/[id]` depuis la page d'accueil `/` où
+  // l'UUID client n'est pas encore persisté en base (évite un 404 sur chaque
+  // premier message optimiste).
   const { data: chatData } = useSWR(
-    chatId ? `/api/chats/${chatId}` : null,
+    !isHome && chatId ? `/api/chats/${chatId}` : null,
     fetcher,
-    { dedupingInterval: 10_000 }
+    {
+      dedupingInterval: 10_000,
+      shouldRetryOnError: false,
+    }
   );
   const visibility = (chatData as any)?.visibility ?? "private";
 

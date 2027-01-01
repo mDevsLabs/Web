@@ -826,7 +826,7 @@ function AgentShellInner({
                 <AgentConversationMessages
                   activityFlagEnabled={Boolean(flags["agent.activity"])}
                   addToolApprovalResponse={addToolApprovalResponse}
-                  chatId={chatId}
+                  chatId={remote.effectiveRemoteChatId || chatId}
                   deviceOnline={deviceOnline}
                   errorMessage={errorMessage}
                   executePlanButton={executePlanButton}

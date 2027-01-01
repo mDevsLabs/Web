@@ -80,6 +80,10 @@ export function usePlayerAudioEffects() {
     setAudioEffectsState((prev) => ({ ...prev, normalizeVolume: enabled }));
   }, []);
 
+  const setSpatialMode = useCallback((enabled: boolean) => {
+    setAudioEffectsState((prev) => ({ ...prev, spatialMode: enabled }));
+  }, []);
+
   const setVisualizerMode = useCallback((mode: MusicVisualizerMode) => {
     setAudioEffectsState((prev) => ({ ...prev, visualizerMode: mode }));
   }, []);
@@ -99,6 +103,7 @@ export function usePlayerAudioEffects() {
     setEqBand,
     setNormalizeVolume,
     setSoftFade,
+    setSpatialMode,
     setVisualizerMode,
   };
 }

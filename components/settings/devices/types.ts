@@ -21,6 +21,7 @@ export type CliDeviceDTO = {
   protocolCompatible: boolean;
   updateRecommended: boolean;
   availabilityMode: "background_service" | "cli_open_only";
+  hasTunnel?: boolean;
   serviceInstalled: boolean;
   status: "online" | "offline" | "cli_open_only";
   autoApproveMode: "off" | "auto" | "yolo";

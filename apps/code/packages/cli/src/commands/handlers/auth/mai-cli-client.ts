@@ -3,7 +3,7 @@
  * et de compte mAI dans la CLI (handoff Desktop ou session locale 0600).
  */
 
-import { CANCEL_SYMBOL, confirm, intro, log, outro, spinner, text, password } from "@clack/prompts"
+import { CANCEL_SYMBOL, confirm, intro, log, outro, select, spinner, text, password } from "@clack/prompts"
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs"
 import os from "node:os"
 import path from "node:path"
@@ -201,6 +201,49 @@ export function formatCliReloginMessage(message: string, requiresRelogin: boolea
   return `${message} Exécutez « mai login » pour vous reconnecter (OTP).`
 }
 
+const runBrowserCliLogin = Effect.fn("cli.auth.browser-login")(function* (client: MaiAuthClient) {
+  const startSpinner = spinner()
+  startSpinner.start("Initialisation de la connexion via le navigateur…")
+  const started = yield* Effect.tryPromise(() =>
+    client.startBrowserLogin({
+      deviceName: os.hostname(),
+      platform: process.platform,
+    }),
+  )
+  if (!started.ok) {
+    startSpinner.stop(started.message)
+    return yield* Effect.fail(new Error(started.message))
+  }
+  startSpinner.stop(`Code d'appareil : ${started.userCode}`)
+  log.info(`Ouvrez cette URL dans votre navigateur (Google, GitHub, Passkey ou e-mail) :\n${started.verificationUrl}`)
+
+  const waitSpinner = spinner()
+  waitSpinner.start("En attente de validation dans votre navigateur…")
+  const deadline = Date.now() + 5 * 60_000
+  while (Date.now() < deadline) {
+    yield* Effect.sleep("2 seconds")
+    const polled = yield* Effect.tryPromise(() => client.pollBrowserLogin(started.pollCode))
+    if (!polled.ok) {
+      waitSpinner.stop(polled.message)
+      return yield* Effect.fail(new Error(polled.message))
+    }
+    if (polled.status === "authenticated") {
+      waitSpinner.stop("Connexion approuvée dans le navigateur.")
+      return polled
+    }
+    if (polled.status === "denied") {
+      waitSpinner.stop("Connexion refusée dans le navigateur.")
+      return yield* Effect.fail(new Error("Connexion refusée dans le navigateur."))
+    }
+    if (polled.status === "expired") {
+      waitSpinner.stop("La demande de connexion navigateur a expiré.")
+      return yield* Effect.fail(new Error("La demande de connexion navigateur a expiré."))
+    }
+  }
+  waitSpinner.stop("Délai d'attente dépassé.")
+  return yield* Effect.fail(new Error("Délai d'attente de la connexion navigateur dépassé."))
+})
+
 export const runInteractiveCliLogin = Effect.fn("cli.auth.interactive-login")(function* (
   input: { readonly identifier?: string; readonly code?: string } = {},
 ) {
@@ -211,6 +254,58 @@ export const runInteractiveCliLogin = Effect.fn("cli.auth.interactive-login")(fu
   intro("Connexion à votre compte mAI")
   const client = createCliAuthClient()
   const rememberedIdentifier = readLastIdentifier()
+
+  if (!input.identifier?.trim()) {
+    const loginMode = yield* prompt(() =>
+      select({
+        message: "Choisissez votre méthode de connexion mAI",
+        options: [
+          {
+            value: "email" as const,
+            label: "E-mail ou nom d’utilisateur",
+            hint: "Mot de passe + OTP / 2FA (avec autres méthodes)",
+          },
+          {
+            value: "browser" as const,
+            label: "Navigateur (OAuth / Passkey / Web)",
+            hint: "Google, GitHub, clé d’accès ou session Web existante",
+          },
+        ],
+      }),
+    )
+    if (loginMode === "browser") {
+      const browserAuth = yield* runBrowserCliLogin(client)
+      setInMemoryMaiSessionToken(browserAuth.token)
+      delete process.env.MAI_SESSION_TOKEN
+      const deviceSpinner = spinner()
+      deviceSpinner.start("Enregistrement de cet appareil sur votre compte mAI…")
+      const deviceRegistration = yield* Effect.promise(() =>
+        registerLocalDeviceWithServer({
+          apiBase: client.baseUrl,
+          cliVersion: MAI_CODE_VERSION,
+          fetchImpl: client.fetcher,
+          token: browserAuth.token,
+        }),
+      )
+      if (deviceRegistration.ok) {
+        deviceSpinner.stop(
+          deviceRegistration.reassociated
+            ? `Appareil synchronisé : ${deviceRegistration.device.name} (${deviceRegistration.device.id}).`
+            : `Appareil enregistré : ${deviceRegistration.device.name} (${deviceRegistration.device.id}).`,
+        )
+      } else {
+        deviceSpinner.stop(`Enregistrement d'appareil ignoré : ${deviceRegistration.message}`)
+      }
+      log.success(
+        `Connecté en tant que ${browserAuth.email || browserAuth.username || "compte mAI"} (forfait ${browserAuth.tier}).`,
+      )
+      outro("Session mAI enregistrée localement (0600).")
+      return {
+        step: browserAuth,
+        usage: undefined as MaiUsageSnapshot | undefined,
+      }
+    }
+  }
 
   const identifier = input.identifier?.trim()
     ? input.identifier.trim()
@@ -423,42 +518,192 @@ export const completeOtpAndTotp = Effect.fn("cli.auth.complete-otp")(function* (
 
   while (step.ok && step.status === "totp_required") {
     const challengeToken: string = step.totpChallengeToken
+    const challengeEmail: string = step.email
     let totpCode = suppliedCode
     suppliedCode = undefined
+
+    let secondFactorMode: "totp" | "email_otp" | "recovery" | "browser" = "totp"
+    let challengeEmailSent = false
+    let challengeEmailMasked = challengeEmail
 
     if (!totpCode) {
       yield* requireInteractive("Un code 2FA TOTP est requis (--code <TOTP>).")
       log.info(
-        "Aucun e-mail n'est envoyé car la double authentification (2FA) est activée sur ce compte. Ouvrez votre application d'authentification (Google Authenticator, Authy, 1Password…) ou utilisez un code de secours.",
+        "Double authentification (2FA) requise. Saisissez le code à 6 chiffres de votre application, un code de secours, ou tapez « autres » pour utiliser d’autres méthodes (e-mail, navigateur OAuth / Passkey).",
       )
-      const entered: string = yield* prompt(() =>
-        text({
-          message: "Code TOTP à 6 chiffres (application 2FA) ou code de secours",
-          placeholder: "123456",
-          validate: (value) => {
-            const compact = (value ?? "").replace(/[\s-]+/g, "").trim()
-            return compact.length >= 6
-              ? undefined
-              : "Saisissez le code à 6 chiffres de votre application 2FA (ou un code de secours)."
-          },
-        }),
-      )
-      totpCode = entered.replace(/[\s-]+/g, "").trim()
     }
 
-    const codeValue: string = totpCode
-    const progress = spinner()
-    progress.start("Vérification du code 2FA…")
-    const next: MaiAuthStepResult = yield* Effect.tryPromise(() => input.client.verifyTotp(challengeToken, codeValue))
-    if (!next.ok) {
-      progress.stop(next.message)
-      if (!process.stdin.isTTY || !process.stdout.isTTY) {
-        return yield* Effect.fail(new Error(next.message))
+    while (step.ok && step.status === "totp_required") {
+      if (secondFactorMode === "browser") {
+        step = yield* runBrowserCliLogin(input.client)
+        break
       }
-      continue
+
+      if (secondFactorMode === "email_otp") {
+        if (!challengeEmailSent) {
+          const sendSpinner = spinner()
+          sendSpinner.start("Envoi d’un code de vérification par e-mail…")
+          const sent = yield* Effect.tryPromise(() => input.client.sendChallengeEmailOtp(challengeToken))
+          sendSpinner.stop(sent.message)
+          if (sent.ok) {
+            challengeEmailSent = true
+            challengeEmailMasked = sent.emailMasked
+          } else {
+            secondFactorMode = "totp"
+            continue
+          }
+        }
+
+        const enteredEmailCode: string = yield* prompt(() =>
+          text({
+            message: `Code reçu par e-mail à ${challengeEmailMasked} (6 chiffres, « renvoyer » ou « autres »)`,
+            placeholder: "123456",
+            validate: (value) => {
+              const cleaned = (value ?? "").replace(/[\s-]+/g, "").trim()
+              const lower = cleaned.toLowerCase()
+              if (!cleaned) return "Veuillez saisir le code reçu par e-mail."
+              if (
+                lower === "renvoyer" ||
+                lower === "resend" ||
+                lower === "r" ||
+                lower === "autres" ||
+                lower === "autre"
+              ) {
+                return undefined
+              }
+              return /^\d{6}$/.test(cleaned) ? undefined : "Le code doit contenir exactement 6 chiffres."
+            },
+          }),
+        )
+
+        const normalizedEmailCode = enteredEmailCode.replace(/[\s-]+/g, "").trim()
+        const lowerEmail = normalizedEmailCode.toLowerCase()
+        if (lowerEmail === "autres" || lowerEmail === "autre") {
+          secondFactorMode = yield* prompt(() =>
+            select({
+              message: "Autres méthodes de connexion",
+              options: [
+                { value: "email_otp" as const, label: "Code par e-mail", hint: challengeEmailMasked },
+                { value: "totp" as const, label: "Application d’authentification (TOTP)", hint: "6 chiffres" },
+                { value: "recovery" as const, label: "Code de récupération à usage unique" },
+                { value: "browser" as const, label: "Navigateur (OAuth / Passkey / Web)" },
+              ],
+            }),
+          )
+          continue
+        }
+        if (lowerEmail === "renvoyer" || lowerEmail === "resend" || lowerEmail === "r") {
+          const sendSpinner = spinner()
+          sendSpinner.start("Renvoi du code par e-mail…")
+          const resent = yield* Effect.tryPromise(() => input.client.sendChallengeEmailOtp(challengeToken))
+          sendSpinner.stop(resent.message)
+          continue
+        }
+
+        const verifySpinner = spinner()
+        verifySpinner.start("Vérification du code par e-mail…")
+        const nextEmail: MaiAuthStepResult = yield* Effect.tryPromise(() =>
+          input.client.verifyChallengeEmailOtp(challengeToken, normalizedEmailCode),
+        )
+        if (!nextEmail.ok) {
+          verifySpinner.stop(nextEmail.message)
+          continue
+        }
+        verifySpinner.stop("Connexion confirmée par e-mail.")
+        step = nextEmail
+        break
+      }
+
+      let codeValue = totpCode
+      totpCode = undefined
+      if (!codeValue) {
+        const entered: string = yield* prompt(() =>
+          text({
+            message:
+              secondFactorMode === "recovery"
+                ? "Code de récupération à usage unique (ou « autres »)"
+                : "Code TOTP à 6 chiffres, code de secours, ou « autres »",
+            placeholder: secondFactorMode === "recovery" ? "XXXXX-XXXXX-XXXXX-..." : "123456",
+            validate: (value) => {
+              const trimmed = (value ?? "").trim()
+              const lower = trimmed.toLowerCase()
+              if (lower === "autres" || lower === "autre" || lower === "email") return undefined
+              const compact = trimmed.replace(/[\s-]+/g, "")
+              return compact.length >= 6
+                ? undefined
+                : "Saisissez le code à 6 chiffres (TOTP), un code de secours, ou « autres »."
+            },
+          }),
+        )
+        const lower = entered.trim().toLowerCase()
+        if (lower === "autres" || lower === "autre" || lower === "email") {
+          secondFactorMode =
+            lower === "email"
+              ? "email_otp"
+              : yield* prompt(() =>
+                  select({
+                    message: "Autres méthodes de connexion",
+                    options: [
+                      {
+                        value: "email_otp" as const,
+                        label: "Recevoir un code par e-mail",
+                        hint: challengeEmailMasked,
+                      },
+                      {
+                        value: "totp" as const,
+                        label: "Application d’authentification (TOTP)",
+                        hint: "Code à 6 chiffres",
+                      },
+                      { value: "recovery" as const, label: "Code de récupération à usage unique" },
+                      {
+                        value: "browser" as const,
+                        label: "Se connecter via le navigateur (OAuth / Passkey)",
+                      },
+                    ],
+                  }),
+                )
+          continue
+        }
+        codeValue = entered.replace(/[\s-]+/g, "").trim()
+      }
+
+      const progress = spinner()
+      progress.start("Vérification du code 2FA…")
+      const next: MaiAuthStepResult = yield* Effect.tryPromise(() => input.client.verifyTotp(challengeToken, codeValue))
+      if (!next.ok) {
+        progress.stop(next.message)
+        if (!process.stdin.isTTY || !process.stdout.isTTY) {
+          return yield* Effect.fail(new Error(next.message))
+        }
+        const wantsOther: boolean = yield* prompt(() =>
+          confirm({
+            message: "Utiliser une autre méthode de connexion (code par e-mail, navigateur…)?",
+            initialValue: false,
+          }),
+        )
+        if (wantsOther) {
+          secondFactorMode = yield* prompt(() =>
+            select({
+              message: "Autres méthodes de connexion",
+              options: [
+                {
+                  value: "email_otp" as const,
+                  label: "Recevoir un code par e-mail",
+                  hint: challengeEmailMasked,
+                },
+                { value: "totp" as const, label: "Réessayer le code TOTP (6 chiffres)" },
+                { value: "recovery" as const, label: "Code de récupération à usage unique" },
+                { value: "browser" as const, label: "Se connecter via le navigateur (OAuth / Passkey)" },
+              ],
+            }),
+          )
+        }
+        continue
+      }
+      progress.stop("Vérification 2FA terminée.")
+      step = next
+      break
     }
-    progress.stop("Vérification 2FA terminée.")
-    step = next
   }
 
   if (!step.ok || step.status !== "authenticated") {

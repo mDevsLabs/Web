@@ -516,6 +516,15 @@ export function DevicesTab() {
                     <span className={`text-xs font-medium ${statusTone}`}>
                       • {statusLabel}
                     </span>
+                    {device.status !== "offline" &&
+                      device.hasTunnel === false && (
+                        <span
+                          className="inline-flex items-center gap-1 rounded-full bg-warning/10 px-2 py-0.5 text-xs font-medium text-warning"
+                          title="Relancez mAICLI ou exécutez « mai service set remote true » puis « mai service restart » sur cet appareil."
+                        >
+                          Tunnel distant inactif
+                        </span>
+                      )}
                     {device.autoApproveMode !== "off" && (
                       <span className="inline-flex items-center gap-1 rounded-full bg-warning/10 px-2 py-0.5 text-xs font-medium text-warning">
                         <ShieldAlertIcon className="size-3" />

@@ -191,15 +191,38 @@ export type GuardedGetFn = (
 const DEVICE_PRESENCE_HEARTBEAT_INTERVAL_MS = 90_000
 
 let activeRemoteTunnelUrlGetter: (() => string | null) | undefined
+const maiAuthenticatedListeners = new Set<() => void>()
 
 export function getActiveRemoteTunnelUrl(): string | null {
   return activeRemoteTunnelUrlGetter?.() ?? null
 }
 
 /**
+ * S'abonne à la réussite d'une authentification mAI sur ce serveur local afin
+ * de pouvoir démarrer immédiatement le tunnel distant sans redémarrer le service.
+ */
+export function onMaiAuthenticated(listener: () => void): () => void {
+  maiAuthenticatedListeners.add(listener)
+  return () => {
+    maiAuthenticatedListeners.delete(listener)
+  }
+}
+
+export function notifyMaiAuthenticated(): void {
+  for (const listener of maiAuthenticatedListeners) {
+    try {
+      listener()
+    } catch {
+      // Un écouteur défaillant ne doit jamais interrompre la réponse d'authentification.
+    }
+  }
+}
+
+/**
  * Maintient la présence de l'appareil CLI auprès de `/api/code/devices/heartbeat`
  * tant que le serveur local tourne (intervalle 90 s < expiration serveur 180 s).
- * Publie également l'URL OpenTunnel active dès qu'elle est établie ou renouvelée.
+ * Publie également l'URL OpenTunnel active dès qu'elle est établie ou renouvelée,
+ * sans jamais écraser un tunnel actif avec `null` lors d'un tick transitoire.
  */
 export function startDevicePresenceHeartbeatLoop(
   options: {
@@ -207,7 +230,10 @@ export function startDevicePresenceHeartbeatLoop(
     readonly getTunnelUrl?: () => string | null
     readonly isBackgroundService?: boolean
   } = {},
-): { readonly stop: () => void; readonly triggerNow: () => void } {
+): {
+  readonly stop: () => void
+  readonly triggerNow: (opts?: { readonly clearTunnel?: boolean }) => void
+} {
   if (options.getTunnelUrl) {
     activeRemoteTunnelUrlGetter = options.getTunnelUrl
   }
@@ -225,19 +251,43 @@ export function startDevicePresenceHeartbeatLoop(
   let stopped = false
   let inFlight = false
   let pendingRetry = false
+  let pendingClearTunnel = false
+  let publishedTunnelInThisProcess = false
 
-  const tick = async () => {
+  const tick = async (opts?: { readonly clearTunnel?: boolean }) => {
     if (stopped) return
+    if (opts?.clearTunnel) {
+      pendingClearTunnel = true
+    }
     if (inFlight) {
       pendingRetry = true
       return
     }
     const client = new MaiAuthClient()
     const token = activeTokenForClient(client)
-    if (!token) return
+    if (!token) {
+      pendingClearTunnel = false
+      return
+    }
     inFlight = true
+    const shouldClearTunnel = pendingClearTunnel
+    pendingClearTunnel = false
     try {
-      const tunnelUrl = options.getTunnelUrl?.() ?? null
+      const currentTunnel = options.getTunnelUrl?.()?.trim() || null
+      if (currentTunnel) {
+        publishedTunnelInThisProcess = true
+      }
+      // N'efface le tunnel en base (tunnelUrl: null) que si ce processus l'a
+      // explicitement fermé après l'avoir publié ; sinon omet le champ pour ne
+      // jamais écraser le tunnel d'un autre processus (ex. service d'arrière-plan).
+      const tunnelUrl: string | null | undefined = currentTunnel
+        ? currentTunnel
+        : shouldClearTunnel && publishedTunnelInThisProcess
+          ? null
+          : undefined
+      if (tunnelUrl === null) {
+        publishedTunnelInThisProcess = false
+      }
       await sendLocalDeviceHeartbeat({
         apiBase: getMaiCodeApiBase(),
         cliVersion: options.cliVersion,
@@ -272,6 +322,11 @@ export function startDevicePresenceHeartbeatLoop(
       if (activeRemoteTunnelUrlGetter === options.getTunnelUrl) {
         activeRemoteTunnelUrlGetter = undefined
       }
+      // Un client stdio éphémère qui n'a pas ouvert de tunnel ne doit pas
+      // marquer le service d'arrière-plan hors ligne ni effacer son tunnel.
+      if (!options.isBackgroundService && !publishedTunnelInThisProcess) {
+        return
+      }
       const client = new MaiAuthClient()
       const token = activeTokenForClient(client)
       if (!token) return
@@ -281,11 +336,11 @@ export function startDevicePresenceHeartbeatLoop(
         serviceInstalled: Boolean(options.isBackgroundService),
         status: "offline",
         token,
-        tunnelUrl: null,
+        tunnelUrl: publishedTunnelInThisProcess ? null : undefined,
       }).catch(() => undefined)
     },
-    triggerNow: () => {
-      void tick()
+    triggerNow: (opts) => {
+      void tick(opts)
     },
   }
 }

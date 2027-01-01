@@ -75,7 +75,7 @@ export function registerMaiDeviceRoutes({ guarded, guardedGet, router }: MaiDevi
               apiBase: client.baseUrl,
               fetchImpl: client.fetcher,
               token,
-              tunnelUrl: getActiveRemoteTunnelUrl(),
+              tunnelUrl: getActiveRemoteTunnelUrl() ?? undefined,
             })
             if (reg.ok) {
               const refreshed = await fetchList()
@@ -100,7 +100,7 @@ export function registerMaiDeviceRoutes({ guarded, guardedGet, router }: MaiDevi
                 fetchImpl: client.fetcher,
                 status: "cli_open_only",
                 token,
-                tunnelUrl: getActiveRemoteTunnelUrl(),
+                tunnelUrl: getActiveRemoteTunnelUrl() ?? undefined,
               }).catch(() => ({ ok: false }))
               if (hb.ok) {
                 const refreshed = await fetchList()
@@ -124,7 +124,7 @@ export function registerMaiDeviceRoutes({ guarded, guardedGet, router }: MaiDevi
                 fetchImpl: client.fetcher,
                 status: "cli_open_only",
                 token,
-                tunnelUrl: getActiveRemoteTunnelUrl(),
+                tunnelUrl: getActiveRemoteTunnelUrl() ?? undefined,
               }).catch(() => undefined)
             }
           }
@@ -172,7 +172,7 @@ export function registerMaiDeviceRoutes({ guarded, guardedGet, router }: MaiDevi
             apiBase: client.baseUrl,
             fetchImpl: client.fetcher,
             token,
-            tunnelUrl: getActiveRemoteTunnelUrl(),
+            tunnelUrl: getActiveRemoteTunnelUrl() ?? undefined,
           })
           if (!result.ok) {
             return HttpServerResponse.jsonUnsafe(
